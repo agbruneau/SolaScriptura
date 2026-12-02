@@ -6,18 +6,11 @@ Auteur : André-Guy Bruneau
 
 ## Point d'entrée
 
-[`index.html`](index.html), à ouvrir dans un navigateur, est la page d'accueil du dossier. Elle reprend la synthèse [`Apôtre Paul - Histoire.pdf`](<Apôtre Paul - Histoire.pdf>) : cinq constats, chronologie de 33 à 67/68, vie et ministère, épîtres de la captivité, portrait. Elle mène aussi aux portails des quinze études, de Galates à Jacques, rangés selon les périodes de la vie de Paul (puis ses proches et collègues apostoliques) et datés d'après MacArthur.
+[`index.html`](index.html), à ouvrir dans un navigateur, est la page d'accueil du dossier. Elle présente une synthèse historique sur la vie de Paul : cinq constats, chronologie de 33 à 67/68, vie et ministère, épîtres de la captivité, portrait. Elle mène aussi aux portails des quinze études, de Galates à Jacques, rangés selon les périodes de la vie de Paul (puis ses proches et collègues apostoliques) et datés d'après MacArthur.
 
-La page suit la synthèse, à quelques ajustements près. Les citations bibliques y sont alignées sur la NEG79 (Phœbé « diaconesse », Alexandre « le forgeron »). Évodie et Syntyche y sont rattachées à Philippiens 4.2-3, et non à Romains 16. Le grand-prêtre de 36 n'y est plus nommé Ananias, qui ne l'était pas encore. Enfin, le sens de la croix y est formulé d'après Galates 3.13.
+Les citations bibliques y sont alignées sur la NEG79 (Phœbé « diaconesse », Alexandre « le forgeron »). Évodie et Syntyche y sont rattachées à Philippiens 4.2-3, et non à Romains 16. Le grand-prêtre de 36 n'y est pas nommé Ananias, qui ne l'était pas encore. Enfin, le sens de la croix y est formulé d'après Galates 3.13.
 
 La page est autonome comme les portails (CSS et JS en ligne, aucune ressource externe) et se maintient à la main : un nouveau livre, ou un titre de série modifié, doit y être reporté. En retour, chaque portail de livre y renvoie par un lien « Accueil · Paulus » en tête et en pied de page, que `etude_livre.py portal` produit par défaut (option `--accueil`).
-
-## Ressources générales sur l'apôtre Paul
-
-Deux documents de synthèse à la racine du dossier fournissent le contexte biographique, chronologique et historique en appui à l'ensemble du corpus paulinien :
-
-- [`Apôtre Paul - Histoire.pdf`](<Apôtre Paul - Histoire.pdf>) : Synthèse exhaustive (11 pages) sur la vie, le ministère, le contexte socio-culturel, les voyages missionnaires, les captivités et l'héritage de l'apôtre Paul (notamment d'après les travaux d'Alfred Kuen).
-- [`Apôtre Paul - Présentation.pdf`](<Apôtre Paul - Présentation.pdf>) : Support visuel de présentation (diaporama de 30 diapositives) retraçant la chronologie, le parcours et le ministère de Paul.
 
 ## Les épîtres de Paul, dans l'ordre de leur rédaction
 
