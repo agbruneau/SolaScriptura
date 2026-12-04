@@ -1,0 +1,833 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Actes 25 · L&#x27;appel à César devant Festus et le faste royal d&#x27;Agrippa face au prisonnier innocent · Recherche exégétique</title>
+<meta name="description" content="Recherche exégétique de Actes 25 dans la perspective de John MacArthur : L&#x27;appel à César devant Festus et le faste royal d&#x27;Agrippa face au prisonnier innocent.">
+<meta name="author" content="André-Guy Bruneau">
+<style>
+  :root{
+    /* ---- Palette Noir + orange ---- */
+    --nuit:#0a0a0a;        /* fond noir profond */
+    --nuit-1:#121212;
+    --nuit-2:#1b1b1b;      /* panneaux */
+    --encre:#f3f0ec;       /* texte principal, contraste élevé */
+    --encre-doux:#c9c2ba;  /* texte secondaire, demeure lisible */
+    --or:#e8843c;          /* orange chaud (accent principal) */
+    --or-clair:#f6a85c;
+    --feuille:#f0b659;     /* ambre lumineux (accent secondaire) */
+    --feuille-vif:#f7c97a;
+    --filet:rgba(232,132,60,.28);
+    --filet-fort:rgba(232,132,60,.52);
+    /* Largeur de contenu proportionnelle : ~80% de l'écran sur grand écran,
+       plancher 58rem pour que mobile/tablette gardent une lecture confortable */
+    --max:max(58rem,80vw);
+  }
+
+  *{box-sizing:border-box;}
+  html{
+    scroll-behavior:smooth;-webkit-text-size-adjust:100%;
+    scrollbar-color:var(--or) var(--nuit);scrollbar-width:thin;
+  }
+
+  body{
+    margin:0;
+    font-family:"EB Garamond",Georgia,"Times New Roman",serif;
+    /* Lecture confortable pour personnes aînées : grands caractères, interligne aéré */
+    font-size:clamp(1.2rem,.95rem + .85vw,1.45rem);
+    line-height:1.85;
+    color:var(--encre);
+    background:var(--nuit);
+    background-image:
+      radial-gradient(120% 80% at 50% -10%, rgba(240,182,89,.10), transparent 55%),
+      radial-gradient(90% 60% at 85% 8%, rgba(232,132,60,.06), transparent 60%),
+      radial-gradient(100% 70% at 12% 35%, rgba(232,132,60,.05), transparent 58%);
+    background-attachment:fixed;
+    overflow-x:hidden;
+  }
+
+  /* Grain de parchemin, très discret pour ne pas gêner la lecture */
+  .grain{
+    position:fixed;inset:0;z-index:3;pointer-events:none;
+    opacity:.03;mix-blend-mode:overlay;
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+  /* Voile sombre sur les bords, pour la profondeur */
+  .vignette{
+    position:fixed;inset:0;z-index:1;pointer-events:none;
+    background:radial-gradient(135% 105% at 50% 35%, transparent 56%, rgba(0,0,0,.42) 100%);
+  }
+
+  a{color:var(--feuille);text-decoration:none;}
+  a:focus-visible,.nav__links a:focus-visible{outline:2px solid var(--or);outline-offset:3px;border-radius:3px;}
+
+  ::selection{background:rgba(232,132,60,.34);color:#fff;}
+  ::-webkit-scrollbar{width:12px;}
+  ::-webkit-scrollbar-track{background:var(--nuit);}
+  ::-webkit-scrollbar-thumb{background:linear-gradient(var(--or),#7a4218);border:3px solid var(--nuit);border-radius:10px;}
+  ::-webkit-scrollbar-thumb:hover{background:var(--or-clair);}
+
+  /* ---- Barre de progression ---- */
+  .progress{
+    position:fixed;top:0;left:0;height:3px;width:0;z-index:60;
+    background:linear-gradient(90deg,var(--or),var(--or-clair),var(--feuille));
+    box-shadow:0 0 12px rgba(232,132,60,.6);
+    transition:width .1s linear;
+  }
+
+  /* ---- Navigation ---- */
+  .nav{
+    position:fixed;top:0;left:0;right:0;z-index:50;
+    display:flex;align-items:center;gap:1.5rem;
+    padding:.85rem clamp(1rem,4vw,2.5rem);
+    background:rgba(10,10,10,.82);
+    backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);
+    border-bottom:1px solid var(--filet);
+    transform:translateY(-110%);
+    transition:transform .45s cubic-bezier(.2,.7,.2,1);
+  }
+  .nav.show{transform:translateY(0);}
+  /* Barre de progression de lecture, intégrée au bas de la navigation */
+  .nav__progress{
+    position:absolute;left:0;bottom:-1px;height:2px;width:0;
+    background:linear-gradient(90deg,var(--or),var(--or-clair),var(--feuille));
+    box-shadow:0 0 10px rgba(232,132,60,.55);
+    transition:width .1s linear;
+  }
+  .nav__logo{
+    flex:none;display:block;
+  }
+  .nav__logo img{height:clamp(2.2rem,2rem + 1vw,2.9rem);width:auto;display:block;}
+  .nav__brand{
+    font-family:"Cormorant Garamond",serif;font-size:1.55rem;font-weight:600;
+    letter-spacing:.16em;text-transform:uppercase;color:var(--or-clair);
+    white-space:nowrap;
+  }
+  .nav__links{
+    display:flex;gap:.15rem;margin-left:auto;
+    overflow-x:auto;scrollbar-width:none;-ms-overflow-style:none;
+  }
+  .nav__links::-webkit-scrollbar{display:none;}
+  .nav__links a{
+    position:relative;
+    font-size:.86rem;letter-spacing:.14em;text-transform:uppercase;
+    color:var(--encre-doux);padding:.5rem .8rem;border-radius:2px;
+    white-space:nowrap;transition:color .25s;
+  }
+  .nav__links a::after{
+    content:"";position:absolute;left:.8rem;right:.8rem;bottom:.18rem;height:1px;
+    background:var(--or);transform:scaleX(0);transform-origin:left;transition:transform .3s;
+  }
+  .nav__links a:hover{color:var(--or-clair);}
+  .nav__links a:hover::after{transform:scaleX(1);}
+
+  /* ---- Hero / page-titre ---- */
+  .hero{
+    position:relative;min-height:100svh;
+    display:flex;flex-direction:column;align-items:center;justify-content:center;
+    text-align:center;padding:6rem 1.4rem 4rem;
+  }
+  .hero__frame{
+    position:absolute;inset:clamp(.9rem,3.5vw,2.4rem);
+    border:1px solid var(--filet);pointer-events:none;
+    opacity:0;animation:frameIn 1.5s ease .15s forwards;
+  }
+  .hero__frame::before,.hero__frame::after{
+    content:"";position:absolute;width:16px;height:16px;
+  }
+  .hero__frame::before{top:-1px;left:-1px;border-top:2px solid var(--or);border-left:2px solid var(--or);}
+  .hero__frame::after{bottom:-1px;right:-1px;border-bottom:2px solid var(--or);border-right:2px solid var(--or);}
+
+  .hero__kicker{
+    font-size:clamp(.85rem,.65rem + .6vw,1rem);
+    letter-spacing:.42em;text-transform:uppercase;
+    color:var(--or);margin:0 0 .2em .42em;
+  }
+  .hero__title{
+    font-family:"Cormorant Garamond",serif;
+    font-weight:600;
+    font-size:clamp(3.8rem,8vw + 1rem,9rem);
+    line-height:1;letter-spacing:.04em;margin:0;
+    /* Espace bas/côtés pour que les jambages du J et du q ne soient pas rognés par background-clip:text */
+    padding:.06em .08em .2em;
+    background:linear-gradient(176deg,#f9e1bb 0%,var(--or-clair) 45%,var(--or) 100%);
+    -webkit-background-clip:text;background-clip:text;
+    color:transparent;-webkit-text-fill-color:transparent;
+    filter:drop-shadow(0 0 34px rgba(240,182,89,.30)) drop-shadow(0 2px 3px rgba(0,0,0,.5));
+  }
+  .ornament{
+    display:flex;align-items:center;justify-content:center;gap:1rem;
+    margin:1.7rem 0;color:var(--or);width:min(22rem,80%);
+  }
+  .ornament::before,.ornament::after{
+    content:"";height:1px;flex:1;
+    background:linear-gradient(90deg,transparent,var(--filet-fort),transparent);
+  }
+  .ornament span{font-size:.8rem;}
+
+  .hero__verse{
+    font-family:"Cormorant Garamond",serif;font-style:italic;
+    font-weight:500;
+    font-size:clamp(1.5rem,1.1rem + 1.5vw,2.25rem);
+    line-height:1.55;color:var(--encre);
+    max-width:max(46rem,72vw);margin:0 auto;
+    text-wrap:balance;
+  }
+  .hero__verse .q{color:var(--or);font-style:normal;}
+  .hero__ref{
+    margin-top:1.7rem;font-size:.95rem;letter-spacing:.28em;
+    text-transform:uppercase;color:var(--or);
+  }
+  .hero__series{
+    margin-top:2.6rem;font-size:.88rem;letter-spacing:.28em;
+    text-transform:uppercase;color:var(--encre-doux);
+  }
+  .hero__series b{color:var(--feuille);font-weight:600;}
+  .scrollcue{
+    position:absolute;bottom:1.7rem;left:50%;transform:translateX(-50%);
+    color:var(--or);font-size:1.3rem;opacity:.75;
+    animation:bob 2.4s ease-in-out infinite;
+  }
+  @keyframes bob{0%,100%{transform:translate(-50%,0);}50%{transform:translate(-50%,7px);}}
+
+  /* Entrée orchestrée du hero (douce) */
+  @keyframes riseIn{from{opacity:0;transform:translateY(18px);}to{opacity:1;transform:none;}}
+  @keyframes frameIn{from{opacity:0;}to{opacity:1;}}
+  .hero__kicker,.hero__title,.ornament,.hero__verse,.hero__ref,.hero__series,.hero__meta{
+    opacity:0;animation:riseIn .95s cubic-bezier(.2,.7,.2,1) forwards;
+  }
+  .hero__kicker{animation-delay:.15s;}
+  .hero__title{animation-delay:.3s;}
+  .ornament{animation-delay:.6s;}
+  .hero__verse{animation-delay:.75s;}
+  .hero__ref{animation-delay:1s;}
+  .hero__series{animation-delay:1.15s;}
+  .hero__meta{animation-delay:1.3s;}
+
+  /* ---- Sections ---- */
+  main{position:relative;z-index:2;}
+  .section{
+    max-width:var(--max);margin:0 auto;
+    padding:clamp(3.5rem,9vw,7rem) clamp(1.4rem,5vw,2rem);
+    scroll-margin-top:5rem;
+  }
+  .sec-head{text-align:center;margin-bottom:2.8rem;}
+  .sec-num{
+    display:flex;align-items:center;justify-content:center;gap:1rem;
+    font-family:"Cormorant Garamond",serif;font-weight:500;
+    font-size:clamp(2.8rem,2rem + 3vw,4.2rem);line-height:1;
+    color:var(--or);letter-spacing:.05em;margin-bottom:.4rem;
+    filter:drop-shadow(0 0 22px rgba(232,132,60,.28));
+  }
+  .sec-num::before,.sec-num::after{
+    content:"";width:clamp(1.6rem,6vw,3rem);height:1px;
+    background:linear-gradient(90deg,transparent,var(--filet-fort));
+  }
+  .sec-num::after{background:linear-gradient(90deg,var(--filet-fort),transparent);}
+  .kicker{
+    font-size:.95rem;letter-spacing:.3em;text-transform:uppercase;
+    color:var(--or);margin:0 0 .65rem;
+  }
+  .sec-title{
+    font-family:"Cormorant Garamond",serif;font-weight:600;
+    font-size:clamp(2.1rem,1.4rem + 2.6vw,3.2rem);line-height:1.12;
+    color:var(--encre);margin:0;text-wrap:balance;
+  }
+  .sec-head .sec-title::after{
+    content:"";display:block;width:2.6rem;height:1px;
+    background:var(--filet-fort);margin:1.2rem auto 0;
+  }
+  .ref{
+    margin:1rem 0 0;font-size:.92rem;letter-spacing:.2em;
+    text-transform:uppercase;color:var(--encre-doux);
+  }
+
+  .lead{
+    font-size:1.22em;line-height:1.72;color:#faf3ec;
+    font-weight:500;
+    border-left:3px solid var(--or);
+    padding-left:1.3rem;margin:0 0 2.2rem;
+    text-wrap:pretty;
+  }
+  .section p{margin:0 0 1.45rem;text-wrap:pretty;}
+  .section .body p:first-of-type::first-letter{
+    font-family:"Cormorant Garamond",serif;font-weight:600;
+    float:left;font-size:3.6em;line-height:.66;
+    padding:.06em .14em 0 0;margin-top:.04em;
+    color:var(--or-clair);
+    text-shadow:0 0 22px rgba(232,132,60,.32);
+  }
+
+  /* ---- Points de forme structurés (repérage rapide) ---- */
+  .points{list-style:none;margin:0 0 2.2rem;padding:0;}
+  .points li{
+    position:relative;margin:0 0 1.5rem;padding-left:2rem;
+    text-wrap:pretty;
+  }
+  .points li:last-child{margin-bottom:0;}
+  .points li::before{
+    content:"\25C6";position:absolute;left:.2rem;top:.55em;
+    font-size:.6em;color:var(--or);
+    filter:drop-shadow(0 0 8px rgba(232,132,60,.4));
+  }
+  .points b{color:var(--or-clair);font-weight:600;}
+
+  /* ---- Texte souligné (mise en évidence) ; ajouter .italique pour l'italique ---- */
+  .surligne{
+    text-decoration:underline;
+    text-decoration-color:var(--or);
+    text-decoration-thickness:.08em;
+    text-underline-offset:.18em;
+  }
+  .surligne.italique{font-style:italic;}
+
+  /* ---- Texte justifié (lecture confortable, gauche et droite) ----
+     `.section > p` et `.section .body p` visent le corps du texte sans
+     toucher aux titres : les <p> de .sec-head sont des petits-enfants
+     de .section et restent donc centrés. */
+  .lead,.points li,.section > p,.section .body p{
+    text-align:justify;-webkit-hyphens:auto;hyphens:auto;
+  }
+
+  /* ---- Versets ---- */
+  .verses{margin:2.4rem 0;}
+  .verse{
+    position:relative;margin:0 0 1.1rem;
+    padding:1.3rem 1.4rem 1.3rem 1.6rem;
+    background:linear-gradient(180deg,rgba(232,132,60,.07),rgba(232,132,60,.03));
+    border:1px solid var(--filet);border-left:3px solid var(--or);
+    border-radius:0 5px 5px 0;
+    transition:border-left-color .3s,transform .3s,background .3s;
+  }
+  .verse:hover{border-left-color:var(--or-clair);transform:translateX(3px);}
+  .verse__text{
+    font-family:"Cormorant Garamond",serif;font-style:italic;
+    font-size:1.25em;line-height:1.55;color:var(--encre);margin:0;
+  }
+  .verse__text::before{content:"\201C";color:var(--or);font-size:1.1em;}
+  .verse__text::after{content:"\201D";color:var(--or);font-size:1.1em;}
+  .verse__ref{
+    display:block;margin-top:.8rem;
+    font-family:"EB Garamond",serif;font-style:normal;
+    font-size:.82rem;letter-spacing:.2em;text-transform:uppercase;
+    color:var(--or);
+  }
+
+  /* ---- Séparateur ---- */
+  .divider{
+    display:flex;align-items:center;justify-content:center;gap:1.4rem;
+    max-width:var(--max);margin:0 auto;
+    padding:0 2rem;color:var(--or);
+  }
+  .divider::before,.divider::after{
+    content:"";height:1px;width:min(7rem,22%);
+    background:linear-gradient(90deg,transparent,var(--filet-fort),transparent);
+  }
+  .divider span{font-size:.8rem;}
+
+  /* Variantes intro / conclusion */
+  .section--intro .sec-title,.section--conclusion .sec-title{color:var(--or-clair);}
+
+  /* ---- Pied de page ---- */
+  .footer{
+    position:relative;z-index:2;text-align:center;
+    border-top:1px solid var(--filet);
+    margin-top:2rem;padding:3.6rem 1.4rem 3.2rem;
+    background:linear-gradient(180deg,transparent,rgba(16,16,16,.7));
+  }
+  .footer__logo{
+    display:block;width:auto;
+    height:clamp(5rem,12vw,7rem);
+    margin:0 auto 1.6rem;
+  }
+  .footer__church{
+    font-family:"Cormorant Garamond",serif;font-size:1.7rem;font-weight:600;
+    letter-spacing:.04em;color:var(--encre);margin:0 0 .3rem;
+  }
+  .footer__line{font-size:1rem;color:var(--encre-doux);margin:.2rem 0;}
+  .footer__sdg{
+    margin-top:1.8rem;font-size:.86rem;letter-spacing:.36em;
+    text-transform:uppercase;color:var(--or);
+  }
+
+  /* ---- Révélation au défilement (groupes de contenu en cascade douce) ---- */
+  .reveal > *{
+    opacity:0;transform:translateY(16px);
+    transition:opacity .75s ease,transform .75s cubic-bezier(.2,.7,.2,1);
+  }
+  .reveal.in > *{opacity:1;transform:none;}
+  .reveal.in > *:nth-child(1){transition-delay:.04s;}
+  .reveal.in > *:nth-child(2){transition-delay:.13s;}
+  .reveal.in > *:nth-child(3){transition-delay:.22s;}
+  .reveal.in > *:nth-child(4){transition-delay:.31s;}
+  .reveal.in > *:nth-child(5){transition-delay:.40s;}
+  .reveal.in > *:nth-child(6){transition-delay:.49s;}
+
+  @media (max-width:560px){
+    .nav__brand{font-size:1.3rem;}
+    .lead{padding-left:1rem;}
+  }
+  @media (prefers-reduced-motion:reduce){
+    html{scroll-behavior:auto;}
+    .reveal > *{opacity:1;transform:none;transition:none;}
+    .scrollcue{animation:none;}
+    .hero__kicker,.hero__title,.ornament,.hero__verse,.hero__ref,.hero__series,.hero__meta,.hero__frame{
+      opacity:1;animation:none;
+    }
+  }
+
+  /* ============================================================
+     COMPOSANTS PROPRES À LA PAGE DE RECHERCHE
+     (s'ajoutent au gabarit, dans le même langage visuel)
+     ============================================================ */
+
+  /* Titre-héros thématique (plus long) + marque de nav (référence) */
+  .hero__title{font-size:clamp(3rem,5vw + 1.4rem,6rem);text-wrap:balance;}
+  .nav__brand{font-size:clamp(1.05rem,.9rem + .55vw,1.4rem);letter-spacing:.08em;}
+  .hero__meta{
+    margin-top:1.4rem;font-size:.8rem;letter-spacing:.26em;
+    text-transform:uppercase;color:var(--encre-doux);
+  }
+
+  /* ---- Tableau des mots-clés ---- */
+  .table-wrap{
+    margin:2.4rem 0 0;overflow-x:auto;-webkit-overflow-scrolling:touch;
+    border:1px solid var(--filet);border-radius:6px;
+  }
+  .mots{border-collapse:collapse;width:100%;min-width:52rem;}
+  .mots th,.mots td{
+    padding:1rem 1.15rem;text-align:left;vertical-align:top;
+    border-bottom:1px solid var(--filet);
+  }
+  .mots thead th{
+    background:var(--nuit-2);
+    font-family:"Cormorant Garamond",serif;font-weight:600;
+    font-size:.82rem;letter-spacing:.14em;text-transform:uppercase;
+    color:var(--or);border-bottom:1px solid var(--filet-fort);
+    white-space:nowrap;
+  }
+  .mots tbody tr:last-child td{border-bottom:none;}
+  .mots tbody tr:hover{background:rgba(232,132,60,.045);}
+  .mots td{font-size:.98rem;line-height:1.6;color:var(--encre-doux);}
+  .mot-fr{display:block;font-weight:600;color:var(--encre);}
+  .mot-gr{
+    display:block;margin-top:.25rem;
+    font-family:"Cormorant Garamond",serif;font-style:italic;
+    font-size:1.12em;color:var(--or-clair);
+  }
+  .col-sens{min-width:12rem;color:var(--encre);}
+  .trad{display:flex;flex-direction:column;gap:.3rem;font-size:.84rem;white-space:nowrap;}
+  .trad b{color:var(--or-clair);font-weight:600;letter-spacing:.03em;}
+
+  /* ---- Renvois / passages parallèles ---- */
+  .renvois{display:grid;gap:1.1rem;margin:2.4rem 0 0;grid-template-columns:1fr;}
+  @media (min-width:48rem){.renvois{grid-template-columns:1fr 1fr;}}
+  .renvoi{
+    border:1px solid var(--filet);border-left:3px solid var(--or);
+    border-radius:0 6px 6px 0;padding:1.1rem 1.3rem;
+    background:linear-gradient(180deg,rgba(232,132,60,.06),rgba(232,132,60,.015));
+  }
+  .renvoi__head{
+    display:flex;align-items:baseline;justify-content:space-between;
+    gap:.7rem;flex-wrap:wrap;margin-bottom:.55rem;
+  }
+  .renvoi__ref{
+    font-family:"Cormorant Garamond",serif;font-weight:600;
+    font-size:1.2rem;color:var(--or-clair);letter-spacing:.02em;
+  }
+  .renvoi__tag{
+    font-size:.66rem;letter-spacing:.16em;text-transform:uppercase;
+    color:var(--or);border:1px solid var(--filet-fort);
+    border-radius:999px;padding:.22rem .65rem;white-space:nowrap;
+  }
+  .renvoi__desc{margin:0;font-size:.95rem;line-height:1.6;color:var(--encre-doux);text-align:justify;hyphens:auto;}
+
+  /* ---- Thèmes théologiques (deux volets : texte / assemblée) ---- */
+  .theme{
+    margin:0;padding:1.6rem 1.7rem 1.5rem;
+    border:1px solid var(--filet);border-radius:9px;
+    background:linear-gradient(180deg,rgba(27,27,27,.55),rgba(18,18,18,.35));
+  }
+  .theme + .theme{margin-top:1.6rem;}
+  .theme__title{
+    display:flex;align-items:center;gap:.75rem;margin:0 0 1.2rem;
+    font-family:"Cormorant Garamond",serif;font-weight:600;
+    font-size:clamp(1.4rem,1.1rem + .9vw,1.8rem);color:var(--or-clair);
+  }
+  .theme__title::before{
+    content:"\25C6";font-size:.52em;color:var(--or);
+    filter:drop-shadow(0 0 8px rgba(232,132,60,.4));
+  }
+  .theme__grid{display:grid;gap:1.2rem;}
+  @media (min-width:47rem){.theme__grid{grid-template-columns:1fr 1fr;align-items:start;}}
+  .theme__label{
+    display:flex;align-items:center;gap:.6rem;margin:0 0 .55rem;
+    font-size:.74rem;letter-spacing:.2em;text-transform:uppercase;color:var(--or);
+  }
+  .theme__label::after{content:"";flex:1;height:1px;background:var(--filet);}
+  .theme__part p{margin:0;font-size:.95rem;line-height:1.64;color:var(--encre-doux);text-align:justify;hyphens:auto;}
+  .theme__part--app{
+    padding:1.05rem 1.15rem;border:1px solid var(--filet);border-radius:6px;
+    background:linear-gradient(180deg,rgba(232,132,60,.07),transparent);
+  }
+
+  /* ---- Pistes de réflexion (questions numérotées) ---- */
+  .questions{list-style:none;counter-reset:q;margin:2.4rem 0 0;padding:0;display:grid;gap:1.5rem;}
+  .questions li{
+    position:relative;counter-increment:q;padding-left:3.6rem;
+    text-align:justify;-webkit-hyphens:auto;hyphens:auto;
+  }
+  .questions li::before{
+    content:counter(q);position:absolute;left:0;top:-.15rem;
+    width:2.5rem;height:2.5rem;display:flex;align-items:center;justify-content:center;
+    font-family:"Cormorant Garamond",serif;font-weight:600;font-size:1.35rem;
+    color:var(--or);border:1px solid var(--filet-fort);border-radius:50%;
+    background:rgba(232,132,60,.06);
+    filter:drop-shadow(0 0 10px rgba(232,132,60,.18));
+  }
+
+  /* ============================================================
+     PAGE DE RECHERCHE : ERGONOMIE DE LECTURE (body.recherche)
+     Mêmes grands caractères, mais une colonne de texte d'environ
+     70 caractères; cartes, grilles et tableaux gardent plus de
+     largeur. Sans effet sur les autres pages du gabarit.
+     ============================================================ */
+  .recherche{--max:66rem;--colonne:44rem;}
+  .recherche .section > .lead,.recherche .section > .body,.recherche .section > p,
+  .recherche .verses,.recherche .points,.recherche .questions,
+  .recherche .sommaire,.recherche .sources,.recherche .mots-index,.recherche .mots-legende{
+    max-width:var(--colonne);margin-left:auto;margin-right:auto;
+  }
+  .recherche .lead{font-size:1.12em;}
+  .recherche .verse__text::before{content:"\00AB\00A0";}
+  .recherche .verse__text::after{content:"\00A0\00BB";}
+  .recherche .renvoi__desc,.recherche .theme__part p{font-size:1.04rem;line-height:1.7;}
+  .recherche .nav__links a.actif{color:var(--or-clair);}
+  .recherche .nav__links a.actif::after{transform:scaleX(1);}
+
+  /* Intertitres du corps (un par texte étudié) */
+  .intertitre{
+    font-family:"Cormorant Garamond",serif;font-weight:600;
+    font-size:clamp(1.55rem,1.2rem + 1vw,2rem);line-height:1.15;color:var(--or-clair);
+    margin:3.4rem 0 1.2rem;padding-top:1.6rem;border-top:1px solid var(--filet);
+    scroll-margin-top:5.5rem;text-wrap:balance;
+  }
+  .intertitre__ref{
+    display:block;margin-bottom:.45rem;
+    font-family:"EB Garamond",serif;font-weight:500;font-size:.46em;
+    letter-spacing:.24em;text-transform:uppercase;color:var(--or);
+  }
+  .recherche .body p.p-cle{margin-top:2.2rem;}
+  .recherche .body p.p-cle > b:first-child{color:var(--or-clair);}
+
+  /* Sommaire local d'une section */
+  .sommaire{margin-bottom:2.2rem;padding:1.15rem 1.3rem 1.3rem;border:1px solid var(--filet);border-radius:8px;
+    background:linear-gradient(180deg,rgba(27,27,27,.6),rgba(18,18,18,.3));}
+  .sommaire__titre{margin:0 0 .8rem !important;font-size:.74rem;letter-spacing:.24em;text-transform:uppercase;color:var(--or);text-align:left !important;}
+  .sommaire ol{list-style:none;margin:0;padding:0;counter-reset:s;
+    display:grid;gap:.55rem;grid-template-columns:repeat(auto-fill,minmax(12.5rem,1fr));}
+  .sommaire li{counter-increment:s;}
+  .sommaire a{position:relative;display:flex;flex-direction:column;height:100%;
+    padding:.55rem .8rem .6rem 2.3rem;border:1px solid var(--filet);border-radius:6px;
+    color:var(--encre);line-height:1.3;transition:border-color .25s,background .25s;}
+  .sommaire a::before{content:counter(s);position:absolute;left:.8rem;top:.5rem;
+    font-family:"Cormorant Garamond",serif;font-weight:600;font-size:1.15rem;color:var(--or);}
+  .sommaire a:hover{border-color:var(--or);background:rgba(232,132,60,.07);}
+  .sommaire__ref{font-size:.68rem;letter-spacing:.16em;text-transform:uppercase;color:var(--or);}
+  .sommaire__lib{font-size:1.02rem;}
+
+  /* Sources repliables : le niveau reste visible */
+  .sources{margin-bottom:2.6rem;border:1px solid var(--filet);border-radius:8px;background:rgba(18,18,18,.35);}
+  .sources > summary{
+    cursor:pointer;list-style:none;display:flex;align-items:center;gap:.8rem;
+    padding:.85rem 1.2rem;font-size:1rem;color:var(--encre-doux);
+  }
+  .sources > summary::-webkit-details-marker{display:none;}
+  .sources > summary::after{content:"+";margin-left:auto;font-size:1.4rem;line-height:1;color:var(--or);}
+  .sources[open] > summary::after{content:"\2212";}
+  .sources > summary:hover{color:var(--encre);}
+  .sources__niveau{
+    flex:none;padding:.18rem .7rem;border-radius:999px;background:var(--or);color:var(--nuit);
+    font-size:.72rem;font-weight:600;letter-spacing:.16em;text-transform:uppercase;
+  }
+  .sources__corps{padding:0 1.2rem 1.2rem;}
+  .sources__corps p{font-size:1rem;line-height:1.65;color:var(--encre-doux);text-align:justify;hyphens:auto;}
+  .sources .table-wrap{margin-top:1rem;}
+  .sources .mots{min-width:0;}
+
+  /* Mots-clés : une carte par mot (fiche de dictionnaire) */
+  .mots-index{display:flex;flex-wrap:wrap;justify-content:center;gap:.5rem;margin-bottom:1rem;}
+  .mots-index a{padding:.3rem .9rem;border:1px solid var(--filet-fort);border-radius:999px;
+    font-size:.95rem;color:var(--encre);transition:border-color .25s,color .25s;}
+  .mots-index a:hover{border-color:var(--or);color:var(--or-clair);}
+  .mots-legende{margin-bottom:2rem !important;font-size:.92rem;font-style:italic;color:var(--encre-doux);text-align:center !important;}
+  .mots-cartes{display:grid;gap:1.4rem;}
+  .mot{
+    display:grid;gap:1rem 2.2rem;align-content:start;padding:1.5rem 1.6rem;
+    border:1px solid var(--filet);border-left:3px solid var(--or);border-radius:0 8px 8px 0;
+    background:linear-gradient(180deg,rgba(27,27,27,.6),rgba(18,18,18,.35));scroll-margin-top:5.5rem;
+  }
+  @media (min-width:56rem){
+    .mot{grid-template-columns:15rem 1fr;grid-template-rows:auto auto 1fr;}
+    .mot__champ{grid-column:2;grid-row:1 / span 3;}
+  }
+  .mot__fr{margin:0;font-family:"Cormorant Garamond",serif;font-weight:600;font-size:1.75rem;line-height:1.15;color:var(--or-clair);}
+  .mot__translit{margin:.25rem 0 0 !important;font-family:"Cormorant Garamond",serif;font-style:italic;font-size:1.3rem;color:var(--feuille);}
+  .mot__sens{margin:0 !important;font-size:1rem;line-height:1.5;color:var(--encre);}
+  .mot__label{display:block;margin-bottom:.2rem;font-size:.7rem;letter-spacing:.2em;text-transform:uppercase;color:var(--or);}
+  .mot__champ{margin:0 !important;font-size:1.04rem;line-height:1.72;color:var(--encre-doux);text-align:justify;hyphens:auto;}
+  .mot__trad{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:.4rem;align-self:start;}
+  .mot__trad li{padding:.15rem .55rem;border:1px solid var(--filet);border-radius:4px;font-size:.86rem;color:var(--encre-doux);}
+  .mot__trad b{margin-right:.3rem;font-size:.86em;font-weight:600;letter-spacing:.04em;color:var(--or);}
+  .mot__trad li.ecart{border-color:var(--or);background:rgba(232,132,60,.12);color:var(--encre);}
+  @media (max-width:560px){.mot{padding:1.2rem 1.1rem;}}
+
+  /* Texte et marge : une colonne sur petit écran (ordre de lecture du balisage);
+     sur grand écran, texte à gauche (~75 caractères), marge à droite
+     (versets, détails, sommaire), collante quand elle accompagne un long texte. */
+  .recherche .grille{max-width:var(--colonne);margin:0 auto;}
+  .sommaire a.actif{border-color:var(--or);background:rgba(232,132,60,.13);}
+  .marge__titre{
+    margin:0 0 1.2rem !important;font-size:.8rem;letter-spacing:.2em;
+    text-transform:uppercase;color:var(--or);
+  }
+
+  /* État du texte, Structure et grammaire : variantes en fiches (comme .mot), témoins
+     et observations entre filets, plan à gouttière de références. Ces blocs, chargés
+     de translittérations, sont alignés à gauche : pas de rivières. */
+  h3.marge__titre{font-family:inherit;font-weight:500;line-height:1.4;}
+  h3.marge__titre:not(:first-child){margin-top:2.6rem !important;}
+  .critique{max-width:var(--colonne,46rem);margin:0 auto;}  /* sermon-series : section sans grille */
+  .grille--apparat > .grille__texte + .grille__marge{margin-top:2.6rem;}  /* une colonne : la marge suit le texte */
+  .grille--apparat > .grille__texte{padding-top:1.2rem;}
+  .grille--apparat .lead,.critique .lead{text-align:left;}
+  .rangs dd,.temoins li,.encadre p,.section .plan p,.observations dd{
+    margin:0;text-align:left;-webkit-hyphens:auto;hyphens:auto;overflow-wrap:break-word;text-wrap:pretty;
+  }
+  .variante{padding:1.2rem 1.5rem .5rem;border:1px solid var(--filet);border-left:3px solid var(--or);
+    border-radius:0 8px 8px 0;background:linear-gradient(180deg,rgba(27,27,27,.6),rgba(18,18,18,.35));}
+  .variante + .variante{margin-top:1.3rem;}
+  .variante__ref,.observations dt{font-family:"Cormorant Garamond",serif;font-weight:600;line-height:1.2;color:var(--or-clair);}
+  .variante__ref{margin:0 0 .6rem;font-size:1.45rem;}
+  .rangs{margin:0;}
+  .rangs > div{display:grid;grid-template-columns:5.6rem minmax(0,1fr);column-gap:1.2rem;padding:.75rem 0;border-top:1px solid var(--filet);}
+  .rangs dt{padding-top:.3rem;}
+  .rangs dd{font-size:.9em;line-height:1.7;color:var(--encre-doux);}
+  .rangs .rangs__portee{color:var(--encre);}
+  .temoins{list-style:none;margin:0 0 2.2rem;padding:0;border-bottom:1px solid var(--filet);}
+  .temoins li{padding:.75rem 0;border-top:1px solid var(--filet);font-size:.9em;line-height:1.62;color:var(--encre-doux);}
+  .encadre{padding:1.15rem 1.3rem 1.3rem;border:1px solid var(--filet);border-radius:8px;
+    background:linear-gradient(180deg,rgba(27,27,27,.6),rgba(18,18,18,.3));}
+  .encadre .marge__titre{margin-bottom:.7rem !important;}
+  .encadre p{font-size:.9em;line-height:1.65;color:var(--encre-doux);}
+  /* Plan : références en gouttière, un filet et un losange par mouvement, le marqueur sous son titre */
+  .plan{--gouttiere:9.6rem;--ecart:1.3rem;list-style:none;margin:0;padding:0;}
+  .plan li{position:relative;display:grid;grid-template-columns:var(--gouttiere) minmax(0,1fr);column-gap:var(--ecart);}
+  .plan li::before{content:"";position:absolute;left:calc(var(--gouttiere) + var(--ecart) - .22rem);top:.62rem;
+    width:.45rem;height:.45rem;background:var(--or);transform:rotate(45deg);}
+  .section .plan .plan__ref{padding-top:.05rem;text-align:right;font-family:"Cormorant Garamond",serif;font-weight:600;
+    font-size:1.25rem;line-height:1.2;color:var(--or-clair);}
+  .plan__ref span{white-space:nowrap;}
+  .plan__corps{padding:0 0 1.6rem 1.5rem;border-left:1px solid var(--filet-fort);}
+  .plan li:last-child .plan__corps{padding-bottom:.2rem;}
+  .plan li:first-child,.plan li:first-child .plan__corps{border-image:linear-gradient(transparent .7rem,var(--filet-fort) 0) 1;}
+  .section .plan .plan__titre{margin-bottom:.55rem;font-family:"Cormorant Garamond",serif;font-weight:600;
+    font-size:1.3rem;line-height:1.3;color:var(--encre);text-wrap:balance;}
+  .section .plan .plan__marqueur{font-size:.9em;line-height:1.62;color:var(--encre-doux);}
+  .rangs dt,.plan__marqueur .mot__label{font-size:.8rem;}
+  .observations{margin:0;}
+  .observations > div + div{margin-top:1.4rem;padding-top:1.3rem;border-top:1px solid var(--filet);}
+  .observations dt{margin-bottom:.4rem;font-size:1.25rem;}
+  .observations dd{font-size:.9em;line-height:1.72;color:var(--encre-doux);}
+  @media (max-width:35rem){
+    .rangs > div{grid-template-columns:1fr;}
+    .rangs dt{padding-top:0;}
+    .variante{padding:1rem 1.1rem .4rem;}
+    .plan li{display:block;padding:0 0 1.4rem 1.3rem;border-left:1px solid var(--filet-fort);}
+    .plan li:last-child{padding-bottom:.2rem;}
+    .plan li::before{left:-.25rem;top:.45rem;}
+    .section .plan .plan__ref{margin-bottom:.25rem;text-align:left;}
+    .plan__corps,.plan li:last-child .plan__corps{padding:0;border:0;}
+  }
+  @media (min-width:72rem){
+    .recherche{--max:min(96vw,100rem);--large:96rem;}
+    /* Sections à grille : l'exergue, l'index et la légende s'alignent sur la grille */
+    .recherche .section > .lead,.recherche .mots-index,.recherche .mots-legende{max-width:var(--large);}
+    .recherche .mots-index{justify-content:flex-start;}
+    .recherche .mots-legende{text-align:left !important;}
+    .recherche .grille{
+      max-width:var(--large);display:grid;align-items:start;
+      grid-template-columns:minmax(0,48rem) minmax(18rem,1fr);
+      grid-template-rows:auto 1fr;grid-template-areas:"tete marge" "texte marge";
+      column-gap:clamp(2.5rem,4vw,4.5rem);
+    }
+    .recherche .grille--apparat{grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);}
+    .grille--apparat > .grille__texte + .grille__marge{margin-top:0;}
+    .grille__tete{grid-area:tete;}
+    .grille__texte{grid-area:texte;}
+    .grille__marge{grid-area:marge;}
+    .grille__marge > :first-child{margin-top:0;}
+    .grille__marge--collante{
+      position:sticky;top:5.5rem;max-height:calc(100vh - 7rem);
+      overflow-y:auto;scrollbar-width:thin;
+    }
+    .grille__marge .sommaire ol{grid-template-columns:1fr;}
+    .recherche .mots-cartes{max-width:var(--large);margin:0 auto;grid-template-columns:1fr 1fr;}
+    .recherche .mot{grid-template-columns:1fr;grid-template-rows:none;}
+    .recherche .mot__champ{grid-column:auto;grid-row:auto;}
+    .recherche .renvois{max-width:var(--large);margin-left:auto;margin-right:auto;grid-template-columns:repeat(3,1fr);}
+    /* Thèmes : trois fiches par rangée, volets empilés (lignes d'environ 60 caractères) */
+    .recherche .themes{max-width:var(--large);margin:0 auto;display:grid;gap:1.6rem;grid-template-columns:repeat(3,1fr);}
+    .recherche .themes .theme + .theme{margin-top:0;}
+    .recherche .themes .theme__grid{grid-template-columns:1fr;}
+    .recherche .themes .theme__title{align-items:baseline;line-height:1.25;}
+    .recherche .questions{max-width:var(--large);grid-template-columns:1fr 1fr;column-gap:3.5rem;}
+  }
+</style>
+</head>
+<body class="recherche">
+<div class="grain" aria-hidden="true"></div>
+<div class="vignette" aria-hidden="true"></div>
+<div class="progress" id="progress" aria-hidden="true"></div>
+
+<header class="nav" id="nav">
+  <div class="nav__progress" id="navProgress" aria-hidden="true"></div>
+  <a class="nav__brand" href="#hero">Actes 25</a>
+  <nav class="nav__links" aria-label="Sections"><a href="#contexte">Contexte</a><a href="#arriere-plan">Arrière-plan</a><a href="#texte">Texte</a><a href="#structure">Structure</a><a href="#mots-cles">Mots-clés</a><a href="#commentateurs">Commentateurs</a><a href="#renvois">Parallèles</a><a href="#themes">Thèmes</a><a href="#reflexion">Réflexion</a></nav>
+</header>
+
+<main>
+  <section class="hero" id="hero">
+    <div class="hero__frame" aria-hidden="true"></div>
+    <p class="hero__kicker">Recherche · <span style="white-space:nowrap">Actes 25</span></p>
+    <h1 class="hero__title">L'appel à César devant Festus et le faste royal d'Agrippa face au prisonnier innocent</h1>
+    <div class="ornament" aria-hidden="true"><span>◆</span></div>
+    <p class="hero__verse"><span class="q">«</span>&nbsp;Si j’ai commis quelque injustice, ou quelque crime digne de mort, je ne refuse pas de mourir; mais, si les choses dont ils m’accusent sont fausses, personne n’a le droit de me livrer à eux. J’en appelle à César.&nbsp;<span class="q">»</span></p>
+    <p class="hero__ref">Actes 25.11 · NEG</p>
+    <p class="hero__meta">Recherche exégétique · 4 décembre 2026 · André-Guy Bruneau</p>
+    <div class="scrollcue" aria-hidden="true">↓</div>
+  </section>
+
+<article class="section section--intro reveal" id="contexte">
+<header class="sec-head"><p class="kicker">Le passage</p><h2 class="sec-title">Contexte du passage</h2><p class="ref">Actes 25</p></header>
+<div class="grille"><div class="grille__tete"><p class="lead">Actes 25 marque le tournant judiciaire décisif de la captivité de Paul : acculé par un gouverneur prêt à céder aux pressions politiques de Jérusalem, l'apôtre prononce l'appel souverain « J'en appelle à César » (25.11), verrouillant irrévocablement sa route vers Rome (1795, 1796).</p></div><aside class="grille__marge"><div class="verses"><figure class="verse"><p class="verse__text">Festus, étant arrivé dans la province, monta trois jours après de Césarée à Jérusalem.</p><cite class="verse__ref">Actes 25.1 · NEG</cite></figure><figure class="verse"><p class="verse__text">Les principaux sacrificateurs et les principaux d’entre les Juifs portèrent plainte contre Paul devant lui. Ils firent des instances auprès de lui, et, dans des vues hostiles,</p><cite class="verse__ref">Actes 25.2 · NEG</cite></figure><figure class="verse"><p class="verse__text">lui demandèrent comme une faveur qu’il le fasse venir à Jérusalem. Ils préparaient un guet-apens, pour le tuer en chemin.</p><cite class="verse__ref">Actes 25.3 · NEG</cite></figure><figure class="verse"><p class="verse__text">Festus répondit que Paul était gardé à Césarée, et que lui-même devait partir sous peu.</p><cite class="verse__ref">Actes 25.4 · NEG</cite></figure><figure class="verse"><p class="verse__text">Que les principaux d’entre vous descendent avec moi, dit-il, et s’il y a quelque chose de coupable en cet homme, qu’ils l’accusent.</p><cite class="verse__ref">Actes 25.5 · NEG</cite></figure><figure class="verse"><p class="verse__text">Festus ne passa que huit à dix jours parmi eux, puis il descendit à Césarée. Le lendemain, siégeant au tribunal, il donna l’ordre qu’on amène Paul.</p><cite class="verse__ref">Actes 25.6 · NEG</cite></figure><figure class="verse"><p class="verse__text">Quand il fut arrivé, les Juifs qui étaient venus de Jérusalem l’entourèrent, et portèrent contre lui de nombreuses et graves accusations, qu’ils n’étaient pas en état de prouver.</p><cite class="verse__ref">Actes 25.7 · NEG</cite></figure><figure class="verse"><p class="verse__text">Paul entreprit sa défense, en disant: Je n’ai rien fait de coupable, ni contre la loi des Juifs, ni contre le temple, ni contre César.</p><cite class="verse__ref">Actes 25.8 · NEG</cite></figure><figure class="verse"><p class="verse__text">Festus, désirant plaire aux Juifs, répondit à Paul: Veux-tu monter à Jérusalem, et y être jugé sur ces choses en ma présence?</p><cite class="verse__ref">Actes 25.9 · NEG</cite></figure><figure class="verse"><p class="verse__text">Paul dit: C’est devant le tribunal de César que je comparais, c’est là que je dois être jugé. Je n’ai fait aucun tort aux Juifs, comme tu le sais fort bien.</p><cite class="verse__ref">Actes 25.10 · NEG</cite></figure><figure class="verse"><p class="verse__text">Si j’ai commis quelque injustice, ou quelque crime digne de mort, je ne refuse pas de mourir; mais, si les choses dont ils m’accusent sont fausses, personne n’a le droit de me livrer à eux. J’en appelle à César.</p><cite class="verse__ref">Actes 25.11 · NEG</cite></figure><figure class="verse"><p class="verse__text">Alors Festus, après avoir délibéré avec le conseil, répondit: Tu en as appelé à César; tu iras devant César.</p><cite class="verse__ref">Actes 25.12 · NEG</cite></figure><figure class="verse"><p class="verse__text">Quelques jours après, le roi Agrippa et Bérénice arrivèrent à Césarée, pour saluer Festus.</p><cite class="verse__ref">Actes 25.13 · NEG</cite></figure><figure class="verse"><p class="verse__text">Comme ils passèrent là plusieurs jours, Festus exposa au roi l’affaire de Paul, et dit: Félix a laissé prisonnier un homme</p><cite class="verse__ref">Actes 25.14 · NEG</cite></figure><figure class="verse"><p class="verse__text">contre lequel, lorsque j’étais à Jérusalem, les principaux sacrificateurs et les anciens des Juifs ont porté plainte, en demandant sa condamnation.</p><cite class="verse__ref">Actes 25.15 · NEG</cite></figure><figure class="verse"><p class="verse__text">Je leur ai répondu que ce n’est pas la coutume des Romains de livrer un homme avant que l’inculpé ait été mis en présence de ses accusateurs, et qu’il ait eu la faculté de se défendre sur les choses dont on l’accuse.</p><cite class="verse__ref">Actes 25.16 · NEG</cite></figure><figure class="verse"><p class="verse__text">Ils sont donc venus ici, et, sans différer, je siégeai le lendemain au tribunal, et je donnai l’ordre qu’on amène cet homme.</p><cite class="verse__ref">Actes 25.17 · NEG</cite></figure><figure class="verse"><p class="verse__text">Les accusateurs, s’étant présentés, ne lui imputèrent rien de ce que je supposais;</p><cite class="verse__ref">Actes 25.18 · NEG</cite></figure><figure class="verse"><p class="verse__text">ils avaient avec lui des discussions relatives à leur religion particulière, et à un certain Jésus qui est mort, et que Paul affirmait être vivant.</p><cite class="verse__ref">Actes 25.19 · NEG</cite></figure><figure class="verse"><p class="verse__text">Ne sachant quel parti prendre dans ce débat, je lui demandai s’il voulait aller à Jérusalem, et y être jugé sur ces choses.</p><cite class="verse__ref">Actes 25.20 · NEG</cite></figure><figure class="verse"><p class="verse__text">Mais Paul en ayant appelé, pour que sa cause soit réservée à la connaissance de l’empereur, j’ai ordonné qu’on le garde jusqu’à ce que je l’envoie à César.</p><cite class="verse__ref">Actes 25.21 · NEG</cite></figure><figure class="verse"><p class="verse__text">Agrippa dit à Festus: Je voudrais aussi entendre cet homme. Demain, répondit Festus, tu l’entendras.</p><cite class="verse__ref">Actes 25.22 · NEG</cite></figure><figure class="verse"><p class="verse__text">Le lendemain donc, Agrippa et Bérénice vinrent en grande pompe, et entrèrent dans la salle d’audience avec les tribuns et les principaux de la ville. Sur l’ordre de Festus, Paul fut amené.</p><cite class="verse__ref">Actes 25.23 · NEG</cite></figure><figure class="verse"><p class="verse__text">Alors Festus dit: Roi Agrippa, et vous tous qui êtes présents avec nous, vous voyez cet homme au sujet duquel toute la multitude des Juifs s’est adressée à moi, soit à Jérusalem, soit ici, en s’écriant qu’il ne devait plus vivre.</p><cite class="verse__ref">Actes 25.24 · NEG</cite></figure><figure class="verse"><p class="verse__text">Pour moi, ayant reconnu qu’il n’a rien fait qui mérite la mort, et lui-même en ayant appelé à l’empereur, j’ai résolu de le faire partir.</p><cite class="verse__ref">Actes 25.25 · NEG</cite></figure><figure class="verse"><p class="verse__text">Je n’ai rien de certain à écrire à l’empereur sur son compte; c’est pourquoi je l’ai fait paraître devant vous, et surtout devant toi, roi Agrippa, afin de savoir qu’écrire, après qu’il aura été examiné.</p><cite class="verse__ref">Actes 25.26 · NEG</cite></figure><figure class="verse"><p class="verse__text">Car il me semble absurde d’envoyer un prisonnier sans indiquer de quoi on l’accuse.</p><cite class="verse__ref">Actes 25.27 · NEG</cite></figure></div></aside><div class="grille__texte"><div class="body"><p>Le genre narratif et judiciaire des Actes s'enrichit ici de dialogues diplomatiques entre autorités romaines et hérodiennes (Festus et Agrippa II), qui offrent au lecteur une nouvelle attestation impartiale de l'innocence de Paul (25.18-⁠19, 25). MacArthur aborde 25.1-⁠12 comme un récit en apparence sec mais riche en principes spirituels souterrains sur la persécution, la providence et l'impact d'une vie consacrée (1794, 1795).</p><p>En amont, le verset 25.1 reprend le fil chronologique immédiatement après la relève de Félix par Porcius Festus en 24.27 (vers 59 ap. J.-C.). En aval, les versets 25.13-⁠27 ouvrent la grande scène de l'auditoire de Césarée qui se poursuit sans coupure en Actes 26.1-⁠32 : le chapitre 25 s'achève sur l'embarras administratif de Festus qui demande au roi Agrippa de l'aider à formuler un motif précis à envoyer à l'empereur (25.26-⁠27; 1796).</p></div></div></div>
+</article>
+<div class="divider" aria-hidden="true"><span>◆</span></div>
+<article class="section reveal" id="arriere-plan">
+<header class="sec-head"><p class="kicker">Monde du texte</p><h2 class="sec-title">Arrière-plan historique et culturel</h2><p class="ref">Actes 25</p></header>
+<div class="grille"><div class="grille__texte"><p class="lead">Porcius Festus succède à Félix comme procurateur de Judée vers 59 ap. J.-C. et mourra en poste deux ans plus tard; plus énergique et plus soucieux de procédure que son prédécesseur, il visite Jérusalem trois jours après son arrivée dans la province et tente d'apaiser une situation politique explosive (25.1, 9; 1794, 1795). Deux années entières de détention n'ont nullement refroidi la haine des principaux sacrificateurs, qui réclament aussitôt le transfert de Paul à Jérusalem pour lui tendre une nouvelle embuscade mortelle sur la route (25.2-⁠3; 1794).</p><div class="body"><p>Le recours de Paul (« J'en appelle à César », 25.11) exerce le droit d'appel à l'empereur, privilège fondamental du citoyen romain lui permettant de dessaisir un magistrat provincial au profit du tribunal impérial de Rome. L'empereur auquel Paul en appelle, désigné par le titre grec <i>Sebastos</i> (« Auguste », 25.21, 25), est Néron, alors dans la première moitié de son règne avant la grande persécution de 64 ap. J.-C., mais déjà connu pour son instabilité (1795, 1796).</p><p>Quelques jours plus tard, le roi Hérode Agrippa II (arrière-petit-fils d'Hérode le Grand, souverain vassal de territoires du nord de la Palestine et surintendant romain du temple et de la nomination des souverains sacrificateurs) vient saluer le nouveau gouverneur avec sa sœur Bérénice, avec qui il vivait dans une relation incestueuse notoire à Rome comme en Judée (25.13, 23; 1796).</p></div></div><aside class="grille__marge"><p class="marge__titre">Trois détails échappent au lecteur moderne.</p><ul class="points"><li><b>Le titre impérial d'Auguste (Sebastos).</b> Aux versets 25.21 et 25.25, Festus désigne Néron par le titre <i>ho Sebastos</i>, équivalent grec du latin <i>Augustus</i>, dérivé d'un verbe signifiant « vénérer, révérer » (Thayer). MacArthur souligne le contraste saisissant entre un empereur païen revendiquant la vénération et le prisonnier qui appartient au seul vrai Seigneur (1796).</li><li><b>La salle d'audience (akroatērion).</b> Hapax du Nouveau Testament (25.23), <i>akroatērion</i> désigne dans l'usage juridique romain une salle solennelle d'audition et de délibération (Thayer). Festus y convoque les tribuns militaires stationnés à Césarée et les notables de la ville : cette assemblée prestigieuse n'est pas un procès officiel mais une enquête consultative qui devient, par la providence de Dieu, la plus illustre tribune d'évangélisation de Paul en Palestine (1796).</li><li><b>La mention répétée « et Bérénice ».</b> Luc associe systématiquement Bérénice à Agrippa (25.13, 23; 26.30). MacArthur observe que cette mention récurrente, connue des contemporains pour le scandale de leur liaison incestueuse, appose discrètement la marque morale du péché sur toute la pompe royale qui entre dans la salle d'audience (1796).</li></ul></aside></div>
+</article>
+<div class="divider" aria-hidden="true"><span>◆</span></div>
+<article class="section reveal" id="texte">
+<header class="sec-head"><p class="kicker">Établir le texte</p><h2 class="sec-title">État du texte</h2><p class="ref">Actes 25</p></header>
+<div class="grille grille--apparat"><div class="grille__tete"><p class="lead">Les variantes qui touchent le sens, la leçon que suit la NEG79 et leur portée, puis les témoins consultés et la numérotation.</p></div><div class="grille__texte"><h3 class="marge__titre">Variantes</h3><section class="variante"><h4 class="variante__ref">Actes 25.6</h4><dl class="rangs"><div><dt class="mot__label">Leçons</dt><dd><i>ou pleious oktō ē deka</i>, « pas plus de huit ou dix jours » (SBLGNT, WH, Treg, NA28, Nestle 1904, Tischendorf); <i>pleious ē deka</i>, « plus de dix jours » (RP, Église orthodoxe grecque 1904, Textus Receptus); ou <i>oktō ē deka</i> (« huit ou dix » dans NIV).</dd></div><div><dt class="mot__label">NEG79</dt><dd>« ne passa que huit à dix jours » : la NEG79 suit la leçon critique courte (comme LSG, S21, Darby et NBS).</dd></div><div><dt class="mot__label">Portée</dt><dd class="rangs__portee">MacArthur mentionne expressément cette variante en 1794 en confirmant que les meilleures sources portent « pas plus de huit ou dix jours » : cela accentue l'empressement administratif de Festus à trancher rapidement le dossier.</dd></div></dl></section><section class="variante"><h4 class="variante__ref">Actes 25.15</h4><dl class="rangs"><div><dt class="mot__label">Leçons</dt><dd><i>katadikēn</i>, « sentence de condamnation » (SBLGNT, WH, Treg, NA28, Nestle 1904) ou <i>dikēn</i>, « jugement / châtiment » (RP, Église orthodoxe grecque 1904, Textus Receptus).</dd></div><div><dt class="mot__label">NEG79</dt><dd>« demandant sa condamnation » : la NEG79 (comme LSG, S21, Darby et NBS) rend l'idée précise de condamnation sans jugement préalable.</dd></div><div><dt class="mot__label">Portée</dt><dd class="rangs__portee">Le composé <i>katadikē</i> renforce la demande d'une condamnation sommaire sans procès, ce qui éclaire la riposte juridique de Festus au verset 16.</dd></div></dl></section><section class="variante"><h4 class="variante__ref">Actes 25.16</h4><dl class="rangs"><div><dt class="mot__label">Leçons</dt><dd><i>charizesthai tina anthrōpon</i> sans complément final (SBLGNT, WH, Treg, NA28, Nestle 1904, Tischendorf) ou addition <i>eis apōleian</i>, « à la mort / à la perte » (RP, Église orthodoxe grecque 1904, Textus Receptus).</dd></div><div><dt class="mot__label">NEG79</dt><dd>« de livrer un homme » : la NEG79 suit la leçon courte (comme LSG, Darby et NBS); la S21 ajoute « [à la mort] » entre crochets.</dd></div><div><dt class="mot__label">Portée</dt><dd class="rangs__portee">Dans le contexte de 25.15 (« sa condamnation »), l'enjeu capital est déjà clair dans la leçon courte; l'addition ne fait que l'expliciter.</dd></div></dl></section></div><div class="grille__marge"><h3 class="marge__titre">Témoins consultés</h3><ul class="temoins" role="list"><li>grec : SBLGNT 2010 et son apparat (WH, Treg, NA28, RP, NIV), lus sur Actes 25.1-⁠27</li><li>éditions comparées sur Bible Hub (Nestle 1904, Westcott et Hort 1881, texte byzantin RP 2005, Église orthodoxe grecque 1904, Textus Receptus de Scrivener 1894 et de Stephanus 1550) vérifiées aux versets à variantes</li><li>versions françaises : NEG79, LSG, S21, Darby et NBS comparées aux variantes et aux mots-clés</li></ul><div class="encadre"><h3 class="marge__titre">Numérotation</h3><p>Aucun écart de numérotation des versets 1 à 27 entre le SBLGNT, la NEG79, les autres versions françaises et les sermons de MacArthur.</p></div></div></div>
+</article>
+<div class="divider" aria-hidden="true"><span>◆</span></div>
+<article class="section reveal" id="structure">
+<header class="sec-head"><p class="kicker">Lire le texte</p><h2 class="sec-title">Structure et grammaire</h2><p class="ref">Actes 25</p></header>
+<div class="grille grille--apparat"><div class="grille__tete"><p class="lead">Le plan de la péricope, appuyé sur les marqueurs du texte, puis les observations grammaticales qui portent le sens.</p></div><div class="grille__texte"><h3 class="marge__titre">Plan de la péricope</h3><ol class="plan" role="list"><li><p class="plan__ref"><span>Actes</span> <span>25.1-⁠5</span></p><div class="plan__corps"><p class="plan__titre">Renouveau du complot d'assassinat à l'arrivée de Festus et refus providentiel du transfert</p><p class="plan__marqueur"><span class="mot__label">Marqueur</span> entrée en fonction de Festus (<i>Phēstos oun epibas</i>, 25.1), requête insidieuse des chefs juifs (25.2-⁠3) et décision ferme du gouverneur de juger à Césarée (25.4-⁠5).</p></div></li><li><p class="plan__ref"><span>Actes</span> <span>25.6-⁠8</span></p><div class="plan__corps"><p class="plan__titre">Comparution au tribunal de Césarée : accusations multiples sans preuve et triple dénégation de Paul</p><p class="plan__marqueur"><span class="mot__label">Marqueur</span> retour à Césarée et installation au <i>bēma</i> (25.6), plaintes graves non prouvées (25.7) et défense brève en trois négations parallèles <i>oute ... oute ... oute</i> (25.8).</p></div></li><li><p class="plan__ref"><span>Actes</span> <span>25.9-⁠12</span></p><div class="plan__corps"><p class="plan__titre">Compromis politique de Festus et appel solennel de Paul à César</p><p class="plan__marqueur"><span class="mot__label">Marqueur</span> motif politique dévoilé (<i>thelōn tois Ioudaiois charin katathesthai</i>, 25.9), fermeté juridique de Paul (25.10-⁠11) et ratification officielle après conseil (25.12).</p></div></li><li><p class="plan__ref"><span>Actes</span> <span>25.13-⁠22</span></p><div class="plan__corps"><p class="plan__titre">Visite d'Agrippa et Bérénice : consultation sur un différend centré sur un Jésus vivant</p><p class="plan__marqueur"><span class="mot__label">Marqueur</span> arrivée royale à Césarée (25.13), exposé du dossier par Festus soulignant le droit romain (25.16) et la résurrection de Jésus (25.19), suscitant le désir d'Agrippa d'entendre Paul (25.22).</p></div></li><li><p class="plan__ref"><span>Actes</span> <span>25.23-⁠27</span></p><div class="plan__corps"><p class="plan__titre">Entrée en grande pompe dans la salle d'audience et aveu officiel de l'innocence de Paul</p><p class="plan__marqueur"><span class="mot__label">Marqueur</span> repère <i>Tē oun epaurion</i> (25.23), mise en scène fastueuse (25.23) et discours d'ouverture de Festus reconnaissant n'avoir rien de précis à écrire à l'empereur (25.25-⁠27).</p></div></li></ol></div><div class="grille__marge"><h3 class="marge__titre">Observations grammaticales</h3><dl class="observations"><div><dt>Actes 25.8</dt><dd>Dans le génitif absolu <i>tou Paulou apologoumenou</i> (« Paul présentant sa défense »), la réplique s'articule en trois négations coordonnées <i>Oute eis ton nomon ... oute eis to hieron oute eis Kaisara ti hēmarton</i> : l'aoriste <i>hēmarton</i> réfute d'un seul coup les trois ordres d'accusation (religieux, cultuel et politique).</dd></div><div><dt>Actes 25.10-⁠11</dt><dd>La périphrase parfaite <i>Hestōs epi tou bēmatos Kaisaros eimi</i> (« je me tiens debout devant le tribunal de César ») affirme une position légale acquise, renforcée par <i>hou me dei krinesthai</i> (« là où je dois être jugé »). Au verset 11, le présent moyen performatif <i>Kaisara epikaloumai</i> (« J'en appelle à César ») accomplit l'acte juridique au moment même où Paul le prononce.</dd></div><div><dt>Actes 25.16</dt><dd>Luc place deux optatifs obliques (<i>echoi</i> et <i>laboi</i>) dans la subordonnée introduite par <i>prin ē</i> (« avant que l'accusé n'ait ses accusateurs en face et n'obtienne lieu de défense ») : syntaxe grecque soutenue qui reflète la rigueur procédurale du discours officiel de Festus.</dd></div><div><dt>Actes 25.19</dt><dd>L'opposition aspectuelle est remarquable : Festus décrit Jésus par le participe parfait <i>tethnēkotos</i> (« un certain Jésus qui est mort et demeure mort »), mais résume le témoignage de Paul par l'imparfait réitératif <i>ephasken</i> et l'infinitif présent <i>zēn</i> (« que Paul affirmait sans cesse être vivant »).</dd></div><div><dt>Actes 25.23</dt><dd>Une longue suite de génitifs absolus accumule tout l'apparat du cortège (<i>elthontos tou Agrippa ... eiselthontōn eis to akroatērion ... keleusantos tou Phēstou</i>) pour ne laisser apparaître qu'au tout dernier verbe principal, passif et dépouillé, le sujet véritable de la scène : <i>ēchthē ho Paulos</i> (« Paul fut amené »).</dd></div></dl></div></div>
+</article>
+<div class="divider" aria-hidden="true"><span>◆</span></div>
+<article class="section reveal" id="mots-cles">
+<header class="sec-head"><p class="kicker">Vocabulaire</p><h2 class="sec-title">Étude des mots-clés</h2><p class="ref">Cinq mots-clés</p></header>
+<p class="lead">Cinq mots portent le poids théologique du passage. Le sens vient du lexique; les versions montrent des rendus, non le sens.</p><nav class="mots-index" aria-label="Mots étudiés"><a href="#mot-1">tribunal</a><a href="#mot-2">livrer</a><a href="#mot-3">en appelle</a><a href="#mot-4">religion particulière</a><a href="#mot-5">grande pompe</a></nav><p class="mots-legende">Traductions comparées : en relief, les versions qui s'écartent de la NEG79.</p><div class="mots-cartes"><article class="mot" id="mot-1"><header class="mot__tete"><h3 class="mot__fr">tribunal</h3><p class="mot__translit">bēmatos (bēma)</p></header><p class="mot__sens"><span class="mot__label">Sens littéral</span>estrade surélevée, siège officiel du juge</p><p class="mot__champ"><span class="mot__label">Lexique · Thayer</span>Après le sens concret de « pas, espace d'un pied » (Actes 7.5), Thayer indique que <i>bēma</i> désigne la plateforme élevée où siège le magistrat pour rendre justice (Matthieu 27.19; Jean 19.13; Actes 18.12; 25.6, 10, 17), et par extension le tribunal de Christ ou de Dieu devant lequel tout homme comparaîtra (Romains 14.10; 2 Corinthiens 5.10).<span class="mot__label" style="margin-top:.9rem">Lecture retenue</span>MacArthur souligne que Paul reconnaît le tribunal impérial comme juridiction légitime établie par Dieu (Romains 13.1-⁠6) et se soumet même à la peine de mort s'il était coupable, tout en refusant l'arbitraire d'un renvoi à Jérusalem (1795). Le terme réapparaît trois fois dans le chapitre (v. 6, 10, 17) pour ancrer la légalité du débat.</p><ul class="mot__trad" aria-label="Traductions comparées"><li><b>S21</b> tribunal</li><li><b>NEG79</b> tribunal</li><li><b>Darby</b> tribunal</li><li><b>LSG</b> tribunal</li><li><b>NBS</b> tribunal</li></ul></article><article class="mot" id="mot-2"><header class="mot__tete"><h3 class="mot__fr">livrer</h3><p class="mot__translit">charisasthai / charizesthai (charizomai)</p></header><p class="mot__sens"><span class="mot__label">Sens littéral</span>accorder par faveur, concéder gracieusement</p><p class="mot__champ"><span class="mot__label">Lexique · Thayer</span>De la même famille que <i>charis</i> (grâce), <i>charizomai</i> signifie d'abord faire une faveur, pardonner ou donner gracieusement (Romains 8.32; Actes 27.24); Thayer relève son emploi juridique particulier en Actes 25.11 et 25.16 : « livrer quelqu'un par complaisance à un autre pour qu'il le punisse ou le mette à mort » (trad.).<span class="mot__label" style="margin-top:.9rem">Lecture retenue</span>MacArthur relève l'ironie mordante du verbe : Festus voulait « faire une faveur » (<i>charin</i>, v. 9) aux Juifs, mais Paul lui rappelle que personne n'a le droit de « faire cadeau » de sa vie à ses accusateurs sans preuve (v. 11), principe que Festus lui-même se voit contraint de répéter fièrement devant Agrippa (v. 16) (1795, 1796). Le lexique dévoile ce jeu de mots juridique.</p><ul class="mot__trad" aria-label="Traductions comparées"><li><b>S21</b> livrer</li><li><b>NEG79</b> livrer</li><li><b>Darby</b> livrer</li><li><b>LSG</b> livrer</li><li><b>NBS</b> livrer</li></ul></article><article class="mot" id="mot-3"><header class="mot__tete"><h3 class="mot__fr">en appelle</h3><p class="mot__translit">epikaloumai (epikaleō)</p></header><p class="mot__sens"><span class="mot__label">Sens littéral</span>invoquer, faire appel à une autorité supérieure</p><p class="mot__champ"><span class="mot__label">Lexique · Thayer</span>Au moyen, <i>epikaleomai</i> signifie invoquer un nom ou appeler en aide (Actes 22.16; Romains 10.13); dans le lexique juridique romain, Thayer note son sens technique de « faire appel à un tribunal supérieur », illustré précisément par Actes 25.11, 12, 21, 25 et 26.32.<span class="mot__label" style="margin-top:.9rem">Lecture retenue</span>MacArthur montre que l'appel à Néron n'est ni un manque de foi ni une fuite : fort de la promesse du Seigneur en Actes 23.11, Paul use avec courage du droit impérial pour déjouer le piège de Jérusalem et ouvrir la voie officielle vers Rome (1795). Le lexique confirme le poids légal irrévocable de la formule.</p><ul class="mot__trad" aria-label="Traductions comparées"><li><b>S21</b> J’en appelle</li><li><b>NEG79</b> J’en appelle</li><li><b>Darby</b> j’en appelle</li><li><b>LSG</b> J’en appelle</li><li class="ecart"><b>NBS</b> J'en appelle</li></ul></article><article class="mot" id="mot-4"><header class="mot__tete"><h3 class="mot__fr">religion particulière</h3><p class="mot__translit">deisidaimonias (deisidaimonia)</p></header><p class="mot__sens"><span class="mot__label">Sens littéral</span>crainte des divinités, religion ou superstition</p><p class="mot__champ"><span class="mot__label">Lexique · Thayer</span>Hapax du Nouveau Testament (25.19), <i>deisidaimonia</i> peut signifier en bonne part « piété, révérence religieuse » ou en mauvaise part « superstition ». Thayer précise qu'en présence du roi juif Agrippa, Festus choisit délibérément ce terme ambigu et prudent pour désigner la religion juive de façon neutre tout en gardant ses distances de Romain sceptique.<span class="mot__label" style="margin-top:.9rem">Lecture retenue</span>MacArthur relève l'aveuglement involontairement révélateur du gouverneur païen : pour Festus, le conflit n'est qu'une querelle obscure de « religion particulière », mais il réussit malgré lui à résumer en une phrase le cœur de l'Évangile : « un certain Jésus qui est mort, et que Paul affirmait être vivant » (1796). Le lexique éclaire la prudence diplomatique du terme.</p><ul class="mot__trad" aria-label="Traductions comparées"><li><b>S21</b> leur religion particulière</li><li><b>NEG79</b> leur religion particulière</li><li class="ecart"><b>Darby</b> leur culte religieux</li><li><b>LSG</b> leur religion particulière</li><li class="ecart"><b>NBS</b> leur propre religion</li></ul></article><article class="mot" id="mot-5"><header class="mot__tete"><h3 class="mot__fr">grande pompe</h3><p class="mot__translit">phantasias (phantasia)</p></header><p class="mot__sens"><span class="mot__label">Sens littéral</span>apparat, déploiement ostentatoire, spectacle</p><p class="mot__champ"><span class="mot__label">Lexique · Thayer</span>Hapax du Nouveau Testament (25.23), <i>phantasia</i> désigne selon Thayer « l'étalage, l'apparence voyante, la pompe, le grand spectacle » (trad.), attesté chez Polybe et Diodore pour les cortèges royaux destinés à impressionner le public.<span class="mot__label" style="margin-top:.9rem">Lecture retenue</span>MacArthur insiste sur le contraste dramatique voulu par Luc : face à ce cirque royal d'éclat éphémère, un seul homme enchaîné va dominer toute la salle d'audience par la puissance de la vérité et transformer cette enquête facultative en tribune d'évangélisation (1796). Le lexique confirme la nuance d'apparence extérieure sans substance durable.</p><ul class="mot__trad" aria-label="Traductions comparées"><li><b>S21</b> grande pompe</li><li><b>NEG79</b> grande pompe</li><li><b>Darby</b> grande pompe</li><li><b>LSG</b> grande pompe</li><li><b>NBS</b> grande pompe</li></ul></article></div>
+</article>
+<div class="divider" aria-hidden="true"><span>◆</span></div>
+<article class="section reveal" id="commentateurs">
+<header class="sec-head"><p class="kicker">Perspective MacArthur</p><h2 class="sec-title">Apports des commentateurs</h2><p class="ref">Actes 25</p></header>
+<div class="grille"><div class="grille__tete"><p class="lead">Sous l'apparence d'une simple étape procédurale entre Félix et Agrippa, Actes 25 révèle la souveraineté absolue de Dieu qui retourne les manœuvres humaines en instrument pour mener un apôtre innocent jusqu'à Rome et devant les rois (1794, 1795, 1796).</p></div><aside class="grille__marge grille__marge--collante"><nav class="sommaire" aria-label="Dans cette section"><p class="sommaire__titre">Dans cette section</p><ol><li><a href="#t1-actes-25-1-12-dix-principes-sous-la-surface-du-proces-devant-festus"><span class="sommaire__ref">Actes 25.1-⁠12</span><span class="sommaire__lib">Dix principes sous la surface du procès devant Festus</span></a></li><li><a href="#t2-actes-25-13-22-la-consultation-d-agrippa-et-le-cur-du-debat"><span class="sommaire__ref">Actes 25.13-⁠22</span><span class="sommaire__lib">La consultation d'Agrippa et le cœur du débat</span></a></li><li><a href="#t3-actes-25-23-27-le-faste-ephemere-et-l-innocence-officiellement-proclamee"><span class="sommaire__ref">Actes 25.23-⁠27</span><span class="sommaire__lib">Le faste éphémère et l'innocence officiellement proclamée</span></a></li></ol></nav><details class="sources"><summary><span class="sources__niveau">Niveau 1</span>Sources de l'exposition : trois sermons Grace to You</summary><div class="sources__corps"><p>Niveau 1 : sermons Grace to You sur Actes 25 (1794, 1795 et 1796) et introduction de la MacArthur Study Bible aux Actes</p><div class="table-wrap"><table class="mots"><thead><tr><th scope="col">Code</th><th scope="col">Sermon</th><th scope="col">Passage</th></tr></thead><tbody><tr><th scope="row"><span class="mot-fr">1794</span></th><td><a href="https://www.gty.org/sermons/1794" target="_blank" rel="noopener">Paul Before Festus, Part 1</a></td><td>Ac 25.1-⁠7</td></tr><tr><th scope="row"><span class="mot-fr">1795</span></th><td><a href="https://www.gty.org/sermons/1795" target="_blank" rel="noopener">Paul Before Festus, Part 2: The Power of a Dedicated Life</a></td><td>Ac 25.7-⁠12</td></tr><tr><th scope="row"><span class="mot-fr">1796</span></th><td><a href="https://www.gty.org/sermons/1796" target="_blank" rel="noopener">Paul Before Agrippa, Part 1</a></td><td>Ac 25.13-⁠26.3</td></tr></tbody></table></div></div></details></aside><div class="grille__texte"><div class="body"><h3 class="intertitre" id="t1-actes-25-1-12-dix-principes-sous-la-surface-du-proces-devant-festus"><span class="intertitre__ref">Actes 25.1-⁠12</span>Dix principes sous la surface du procès devant Festus</h3><p>Dans les sermons 1794 et 1795, MacArthur structure 25.1-⁠12 en quatre étapes : l'assassinat comploté (v. 1-⁠5), l'accusation présentée (v. 6-⁠7a), l'absence de preuve (v. 7b-10) et l'appel proposé (v. 11-⁠12). Il y extrait dix réalités spirituelles majeures : la haine implacable de la fausse religion contre la vérité (Jean 15.18-⁠25) et la providence souveraine de Dieu qui incline Festus à refuser le transfert à Jérusalem (Daniel 4.35; Jean 19.10-⁠11) (1794), ainsi que l'esclavage du péché qui maintient pendant deux ans une soif intacte de meurtre (Jean 8.34), le caractère mensonger de la persécution du monde (Matthieu 5.11), la force apologétique d'une vie irréprochable (1 Pierre 3.14-⁠16), l'exonération répétée du christianisme face à l'accusation de sédition politique, le courage né de la foi qui ose en appeler à Néron en s'appuyant sur Actes 23.11, la soumission biblique à l'autorité civile (Romains 13.1-⁠6; 1 Pierre 2.12-⁠17), l'attitude chrétienne dans l'épreuve et l'impact d'une seule vie totalement consacrée (1795).</p><h3 class="intertitre" id="t2-actes-25-13-22-la-consultation-d-agrippa-et-le-cur-du-debat"><span class="intertitre__ref">Actes 25.13-⁠22</span>La consultation d'Agrippa et le cœur du débat</h3><p>Dans le sermon 1796, MacArthur ouvre l'ensemble unifié d'Actes 25.13-⁠26.32 par la consultation (25.13-⁠22) et les circonstances (25.23-⁠27). Festus expose son embarras au roi Agrippa II, expert des coutumes juives : les accusateurs n'ont apporté aucun des crimes politiques qu'il redoutait (25.18), mais seulement des débats sur leur religion et sur « un certain Jésus qui est mort, et que Paul affirmait être vivant » (25.19). MacArthur relève que même dans la bouche indifférente d'un magistrat païen, la résurrection de Jésus transparaît comme l'unique pivot de toute l'affaire (1796). Le droit romain (25.16) et la curiosité d'Agrippa (25.22) s'imbriquent alors pour ouvrir la tribune royale annoncée dès Actes 9.15.</p><h3 class="intertitre" id="t3-actes-25-23-27-le-faste-ephemere-et-l-innocence-officiellement-proclamee"><span class="intertitre__ref">Actes 25.23-⁠27</span>Le faste éphémère et l'innocence officiellement proclamée</h3><p>L'entrée d'Agrippa et de Bérénice « en grande pompe » (<i>phantasia</i>) dans la salle d'audience (<i>akroatērion</i>) au milieu des tribuns et des notables met en scène tout l'éclat du pouvoir terrestre, tandis que le nom répété de Bérénice rappelle la corruption morale qui s'y attache (1796). Avant même que Paul n'ouvre la bouche, Festus proclame publiquement devant toute l'assemblée qu'il a reconnu que cet homme « n'a rien fait qui mérite la mort » (25.25) et qu'il ne possède « rien de certain à écrire à son sujet au souverain » (25.26). Pour MacArthur, Paul n'est même pas obligé de se défendre à nouveau puisqu'il a déjà fait appel à César : s'il va parler au chapitre 26, ce n'est pas pour sauver sa peau, mais pour prêcher Christ à un roi et à toute l'élite de Césarée (1796).</p></div><p class="marge__titre">Indices du texte</p><ul class="points"><li><b>Actes 25.2-⁠5.</b> Trois jours après son arrivée, Festus refuse le transfert demandé par les principaux sacrificateurs sans même connaître l'embuscade préparée (25.3) : le texte met en relief la protection providentielle de Paul.</li><li><b>Actes 25.7-⁠8.</b> Luc résume en une seule phrase la disproportion du procès : « beaucoup de graves accusations, qu'ils n'étaient pas en état de prouver », face à la triple négation nette et calme de Paul.</li><li><b>Actes 25.9-⁠11.</b> Le texte dévoile le mobile politique de Festus (« désirant plaire aux Juifs ») et montre comment Paul accepte la justice romaine jusqu'à la mort s'il est coupable, mais invoque César pour bloquer une livraison illégale.</li><li><b>Actes 25.18-⁠19 et 25.25-⁠26.</b> Par deux fois devant Agrippa puis devant toute la salle d'audience, le gouverneur romain déclare explicitement l'innocence de Paul et l'absence de tout chef d'inculpation sérieux.</li><li><b>Actes 25.23.</b> L'accumulation des titres (roi, Bérénice, tribuns, principaux de la ville, grande pompe) s'oppose délibérément à la simplicité de la finale : « Sur l'ordre de Festus, Paul fut amené. »</li></ul></div></div>
+</article>
+<div class="divider" aria-hidden="true"><span>◆</span></div>
+<article class="section reveal" id="renvois">
+<header class="sec-head"><p class="kicker">Échos bibliques</p><h2 class="sec-title">Renvois et passages parallèles</h2><p class="ref">Sept passages</p></header>
+<p class="lead">Sept passages éclairent le texte.</p><div class="renvois"><article class="renvoi"><div class="renvoi__head"><span class="renvoi__ref">Actes 23.11</span><span class="renvoi__tag">Parallèle direct</span></div><p class="renvoi__desc">La promesse du Seigneur (« il faut aussi que tu rendes témoignage dans Rome ») soutient le courage de Paul lorsqu'il prononce l'appel à César en 25.11 (1795).</p></article><article class="renvoi"><div class="renvoi__head"><span class="renvoi__ref">Actes 9.15</span><span class="renvoi__tag">Parallèle direct</span></div><p class="renvoi__desc">Dès la conversion de Paul, le Seigneur avait annoncé qu'il porterait son nom « devant les nations, devant les rois, et devant les fils d'Israël » : l'audience devant le roi Agrippa II (25.23) accomplit directement cette parole.</p></article><article class="renvoi"><div class="renvoi__head"><span class="renvoi__ref">Romains 13.1-⁠6</span><span class="renvoi__tag">Lien thématique</span></div><p class="renvoi__desc">L'enseignement de Paul sur le magistrat serviteur de Dieu qui porte l'épée éclaire son acceptation explicite de la peine capitale en 25.11 s'il avait commis un crime digne de mort (1795).</p></article><article class="renvoi"><div class="renvoi__head"><span class="renvoi__ref">1 Pierre 3.14-⁠16</span><span class="renvoi__tag">Lien thématique</span></div><p class="renvoi__desc">Avoir une bonne conscience afin que ceux qui calomnient la bonne conduite en Christ soient confondus : principe illustré par les accusations sans preuve de 25.7-⁠8 (1795).</p></article><article class="renvoi"><div class="renvoi__head"><span class="renvoi__ref">Daniel 4.35</span><span class="renvoi__tag">Arrière-plan AT</span></div><p class="renvoi__desc">Dieu « agit comme il lui plaît avec l'armée des cieux et avec les habitants de la terre » : fondement de la souveraineté absolue que MacArthur cite pour expliquer comment Dieu dirige les décisions de Festus (1794).</p></article><article class="renvoi"><div class="renvoi__head"><span class="renvoi__ref">Jean 19.10-⁠11</span><span class="renvoi__tag">Parallèle direct</span></div><p class="renvoi__desc">Comme Pilate devant Jésus, Festus n'a sur Paul aucun pouvoir qui ne lui ait été donné d'en haut; et comme Pilate, il reconnaît l'innocence de l'accusé tout en cédant à la pression politique (25.9, 25; 1794).</p></article><article class="renvoi"><div class="renvoi__head"><span class="renvoi__ref">1 Pierre 2.13-⁠17</span><span class="renvoi__tag">Lien thématique</span></div><p class="renvoi__desc">Soumission au roi et aux gouverneurs pour réduire au silence l'ignorance des hommes insensés, parallèlement à l'attitude respectueuse et ferme de Paul en 25.10-⁠11 (1795).</p></article></div>
+</article>
+<div class="divider" aria-hidden="true"><span>◆</span></div>
+<article class="section reveal" id="themes">
+<header class="sec-head"><p class="kicker">Doctrine</p><h2 class="sec-title">Thèmes théologiques</h2><p class="ref">Quatre axes</p></header>
+<p class="lead">Pour chaque thème, ce que le texte affirme, puis ce qu'il demande à l'assemblée.</p><div class="themes"><section class="theme"><h3 class="theme__title">La souveraineté providentielle de Dieu sur les tribunaux humains</h3><div class="theme__grid"><div class="theme__part"><p class="theme__label">Dans le texte</p><p>Festus refuse le transfert qui aurait livré Paul à l'embuscade (25.4), ratifie son appel à César (25.12) et organise une audience royale devant Agrippa et les notables de Césarée (25.23).</p></div><div class="theme__part"><p class="theme__label">Ancrage doctrinal</p><p>Théologie propre : souveraineté et providence de Dieu gouvernant les décisions libres des gouvernants (<i>Biblical Doctrine</i>; Daniel 4.35); MacArthur montre que Dieu utilise même l'embarras et le calcul politique de Festus pour accomplir sa promesse d'Actes 23.11 (1794, 1796).</p></div><div class="theme__part"><p class="theme__label">Révélation progressive</p><p>De Joseph en Égypte (Genèse 45.7-⁠8) jusqu'au procès de Jésus devant Pilate (Jean 19.11), les tribunaux de la terre servent malgré eux le plan rédempteur de Dieu.</p></div><div class="theme__part theme__part--app"><p class="theme__label">Pour votre assemblée</p><p>Lorsque la justice humaine paraît lente, partiale ou opportuniste, le croyant n'est jamais livré au hasard : Dieu reste souverain sur les dossiers et sur les juges.</p></div></div></section><section class="theme"><h3 class="theme__title">L'innocence civique du chrétien et le respect légitime de la loi</h3><div class="theme__grid"><div class="theme__part"><p class="theme__label">Dans le texte</p><p>Paul réfute toute faute contre la loi, le temple ou César (25.8), accepte de mourir s'il a commis un crime capital et invoque son droit d'appel à l'empereur (25.11), tandis que Festus confirme qu'il n'a rien fait qui mérite la mort (25.25).</p></div><div class="theme__part"><p class="theme__label">Ancrage doctrinal</p><p>Éthique chrétienne et rapports Église-État : soumission aux autorités établies et légitimité de la justice civile (<i>Biblical Doctrine</i>; Romains 13.1-⁠6); MacArthur relève que la foi chrétienne n'est pas subversive et que le croyant peut exercer ses recours légaux sans renier sa confiance en Dieu (1795).</p></div><div class="theme__part"><p class="theme__label">Révélation progressive</p><p>Après Gallion (18.14-⁠15), le secrétaire d'Éphèse (19.37), Lysias (23.29) et Félix (24.22), Festus apporte un cinquième verdict d'innocence civile en faveur de l'Évangile.</p></div><div class="theme__part theme__part--app"><p class="theme__label">Pour votre assemblée</p><p>Une vie chrétienne irréprochable enlève à l'opposition toute accusation légitime et oblige le monde à se confronter au seul scandale véritable : Christ ressuscité.</p></div></div></section><section class="theme"><h3 class="theme__title">La résurrection de Jésus comme véritable objet du procès</h3><div class="theme__grid"><div class="theme__part"><p class="theme__label">Dans le texte</p><p>Festus résume l'affaire à Agrippa : les accusateurs avaient des discussions avec Paul « relatives à leur religion particulière, et à un certain Jésus qui est mort, et que Paul affirmait être vivant » (25.19).</p></div><div class="theme__part"><p class="theme__label">Ancrage doctrinal</p><p>Christologie et apologétique : historicité et centralité de la résurrection corporelle de Jésus-Christ (<i>Biblical Doctrine</i>); MacArthur souligne que toute l'opposition religieuse et l'incompréhension du monde séculier convergent vers cette seule affirmation (1796).</p></div><div class="theme__part"><p class="theme__label">Révélation progressive</p><p>Ce que les apôtres prêchaient dès la Pentecôte (Actes 2.24, 32) demeure intact après vingt-cinq ans de mission : Jésus n'est pas un sage mort, mais le Seigneur vivant.</p></div><div class="theme__part theme__part--app"><p class="theme__label">Pour votre assemblée</p><p>Aux yeux d'une société sécularisée qui range le christianisme parmi les « religions particulières », l'Église doit ramener sans relâche la conversation à un fait historique décisif : Jésus est vivant.</p></div></div></section><section class="theme"><h3 class="theme__title">La persistance de la haine contre la vérité et la liberté du témoin enchaîné</h3><div class="theme__grid"><div class="theme__part"><p class="theme__label">Dans le texte</p><p>Après deux ans, les chefs religieux conspirent encore pour tuer Paul en chemin (25.2-⁠3) et réclament sa mort en foule (25.24), alors que le prisonnier entre calmement dans une salle d'audience remplie de pompe royale (25.23).</p></div><div class="theme__part"><p class="theme__label">Ancrage doctrinal</p><p>Hamartiologie et missiologie : esclavage spirituel du péché et liberté souveraine de la Parole (<i>Biblical Doctrine</i>; 2 Timothée 2.9); MacArthur oppose le faste creux d'Agrippa et de Bérénice à la puissance spirituelle d'une seule vie entièrement consacrée (1794, 1795, 1796).</p></div><div class="theme__part"><p class="theme__label">Révélation progressive</p><p>La haine qui avait réclamé la mort de Jésus devant Pilate (Luc 23.18-⁠23) poursuit son serviteur (Jean 15.20), mais devient le tremplin d'un témoignage devant les grands de ce monde.</p></div><div class="theme__part theme__part--app"><p class="theme__label">Pour votre assemblée</p><p>La vraie autorité spirituelle ne dépend ni du prestige social ni de l'absence d'opposition : un croyant fidèle, même limité dans sa liberté, demeure l'ambassadeur libre de son Roi.</p></div></div></section></div>
+</article>
+<div class="divider" aria-hidden="true"><span>◆</span></div>
+<article class="section section--conclusion reveal" id="reflexion">
+<header class="sec-head"><p class="kicker">Vers la chaire</p><h2 class="sec-title">Pistes de réflexion</h2><p class="ref">Six questions</p></header>
+<p class="lead">Non des réponses toutes faites, mais les tensions que la prédication devra tenir.</p><ol class="questions"><li>En 25.1-⁠3, deux ans d'attente n'ont en rien apaisé la haine meurtrière des adversaires de Paul. Comment cette persistance illustre-t-elle l'esclavage du péché et prépare-t-elle l'Église à une opposition durable?</li><li>Paul déclare : « Si j'ai commis quelque crime digne de mort, je ne refuse pas de mourir » (25.11). Comment aborder avec nuance et fidélité biblique son rapport à la justice civile et à l'autorité de l'État?</li><li>L'appel à César mène Paul devant Néron : en quoi ce choix relève-t-il du courage de la foi fondé sur Actes 23.11 plutôt que d'une simple habileté procédurale?</li><li>Festus résume le christianisme en une phrase sceptique : « un certain Jésus qui est mort, et que Paul affirmait être vivant » (25.19). Votre prédication laisse-t-elle ce même fait central parfaitement clair aux auditeurs extérieurs?</li><li>En 25.23, Agrippa et Bérénice entrent « en grande pompe » tandis que Paul est amené en prisonnier. Comment garder votre assemblée de se laisser intimider par le prestige culturel ou politique face à l'Évangile?</li><li>Comment articuler la transition d'Actes 25.13-⁠27 avec le discours d'Actes 26 si vous prêchez le chapitre 25 seul sans priver vos auditeurs de la réponse de Paul?</li></ol>
+</article>
+
+</main>
+
+<footer class="footer">
+  <p class="footer__church">André-Guy Bruneau</p>
+  <p class="footer__line">Recherche exégétique · Actes 25 · 4 décembre 2026</p>
+  <p class="footer__line">Citations bibliques : Nouvelle Édition de Genève 1979 (NEG)</p>
+  <p class="footer__line"><a href="Recherche-MacArthur-Actes-25.pdf" target="_blank" rel="noopener">Version PDF&nbsp;↗</a></p>
+  <p class="footer__sdg">Soli Deo Gloria</p>
+</footer>
+
+<script>
+  // Barre de progression de lecture
+  var progress = document.getElementById('progress');
+  var navProgress = document.getElementById('navProgress');
+  var nav = document.getElementById('nav');
+  var hero = document.getElementById('hero');
+
+  function onScroll(){
+    var h = document.documentElement;
+    var max = h.scrollHeight - h.clientHeight;
+    var pct = max > 0 ? (h.scrollTop || document.body.scrollTop) / max * 100 : 0;
+    progress.style.width = pct + '%';
+    if (navProgress) navProgress.style.width = pct + '%';
+  }
+  window.addEventListener('scroll', onScroll, {passive:true});
+  onScroll();
+
+  // Apparition de la navigation après le hero
+  if ('IntersectionObserver' in window){
+    var navObs = new IntersectionObserver(function(entries){
+      entries.forEach(function(e){
+        if (e.isIntersecting) nav.classList.remove('show');
+        else nav.classList.add('show');
+      });
+    }, {rootMargin:'-70px 0px 0px 0px'});
+    navObs.observe(hero);
+
+    // Révélation au défilement
+    var revObs = new IntersectionObserver(function(entries){
+      entries.forEach(function(e){
+        if (e.isIntersecting){ e.target.classList.add('in'); revObs.unobserve(e.target); }
+      });
+    }, {rootMargin:'0px 0px -12% 0px'}); // pas de threshold : une section plus haute que 8 écrans n'atteindrait jamais 12 %
+    document.querySelectorAll('.reveal').forEach(function(el){ revObs.observe(el); });
+
+    // Section en cours : lien de navigation marqué (classe « actif », mise en forme par la page)
+    var liens = {};
+    document.querySelectorAll('.nav__links a').forEach(function(a){ liens[a.getAttribute('href').slice(1)] = a; });
+    var secObs = new IntersectionObserver(function(entries){
+      entries.forEach(function(e){
+        var a = liens[e.target.id];
+        if (!e.isIntersecting || !a) return;
+        Object.keys(liens).forEach(function(k){ liens[k].classList.remove('actif'); liens[k].removeAttribute('aria-current'); });
+        a.classList.add('actif'); a.setAttribute('aria-current', 'location');
+        var barre = a.parentNode;
+        barre.scrollLeft = a.offsetLeft - (barre.clientWidth - a.offsetWidth) / 2;
+      });
+    }, {rootMargin:'-40% 0px -55% 0px'});
+    document.querySelectorAll('main > article[id]').forEach(function(s){ secObs.observe(s); });
+
+    // Intertitre en cours : entrée du sommaire local marquée (classe « actif »)
+    var entrees = {};
+    document.querySelectorAll('.sommaire a').forEach(function(a){ entrees[a.getAttribute('href').slice(1)] = a; });
+    var titObs = new IntersectionObserver(function(entries){
+      entries.forEach(function(e){
+        if (!e.isIntersecting) return;
+        Object.keys(entrees).forEach(function(k){ entrees[k].classList.remove('actif'); });
+        entrees[e.target.id].classList.add('actif');
+      });
+    }, {rootMargin:'0px 0px -70% 0px'});
+    document.querySelectorAll('.intertitre[id]').forEach(function(t){ if (entrees[t.id]) titObs.observe(t); });
+  } else {
+    document.querySelectorAll('.reveal').forEach(function(el){ el.classList.add('in'); });
+  }
+</script>
+</body>
+</html>

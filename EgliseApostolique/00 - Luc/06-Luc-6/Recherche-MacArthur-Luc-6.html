@@ -1,0 +1,835 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Luc 6 · Le Maître du sabbat, les Douze et le vrai disciple · Recherche exégétique</title>
+<meta name="description" content="Recherche exégétique de Luc 6 dans la perspective de John MacArthur : Le Maître du sabbat, les Douze et le vrai disciple.">
+<meta name="author" content="André-Guy Bruneau">
+<style>
+  :root{
+    /* ---- Palette Noir + orange ---- */
+    --nuit:#0a0a0a;        /* fond noir profond */
+    --nuit-1:#121212;
+    --nuit-2:#1b1b1b;      /* panneaux */
+    --encre:#f3f0ec;       /* texte principal, contraste élevé */
+    --encre-doux:#c9c2ba;  /* texte secondaire, demeure lisible */
+    --or:#e8843c;          /* orange chaud (accent principal) */
+    --or-clair:#f6a85c;
+    --feuille:#f0b659;     /* ambre lumineux (accent secondaire) */
+    --feuille-vif:#f7c97a;
+    --filet:rgba(232,132,60,.28);
+    --filet-fort:rgba(232,132,60,.52);
+    /* Largeur de contenu proportionnelle : ~80% de l'écran sur grand écran,
+       plancher 58rem pour que mobile/tablette gardent une lecture confortable */
+    --max:max(58rem,80vw);
+  }
+
+  *{box-sizing:border-box;}
+  html{
+    scroll-behavior:smooth;-webkit-text-size-adjust:100%;
+    scrollbar-color:var(--or) var(--nuit);scrollbar-width:thin;
+  }
+
+  body{
+    margin:0;
+    font-family:"EB Garamond",Georgia,"Times New Roman",serif;
+    /* Lecture confortable pour personnes aînées : grands caractères, interligne aéré */
+    font-size:clamp(1.2rem,.95rem + .85vw,1.45rem);
+    line-height:1.85;
+    color:var(--encre);
+    background:var(--nuit);
+    background-image:
+      radial-gradient(120% 80% at 50% -10%, rgba(240,182,89,.10), transparent 55%),
+      radial-gradient(90% 60% at 85% 8%, rgba(232,132,60,.06), transparent 60%),
+      radial-gradient(100% 70% at 12% 35%, rgba(232,132,60,.05), transparent 58%);
+    background-attachment:fixed;
+    overflow-x:hidden;
+  }
+
+  /* Grain de parchemin, très discret pour ne pas gêner la lecture */
+  .grain{
+    position:fixed;inset:0;z-index:3;pointer-events:none;
+    opacity:.03;mix-blend-mode:overlay;
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+  /* Voile sombre sur les bords, pour la profondeur */
+  .vignette{
+    position:fixed;inset:0;z-index:1;pointer-events:none;
+    background:radial-gradient(135% 105% at 50% 35%, transparent 56%, rgba(0,0,0,.42) 100%);
+  }
+
+  a{color:var(--feuille);text-decoration:none;}
+  a:focus-visible,.nav__links a:focus-visible{outline:2px solid var(--or);outline-offset:3px;border-radius:3px;}
+
+  ::selection{background:rgba(232,132,60,.34);color:#fff;}
+  ::-webkit-scrollbar{width:12px;}
+  ::-webkit-scrollbar-track{background:var(--nuit);}
+  ::-webkit-scrollbar-thumb{background:linear-gradient(var(--or),#7a4218);border:3px solid var(--nuit);border-radius:10px;}
+  ::-webkit-scrollbar-thumb:hover{background:var(--or-clair);}
+
+  /* ---- Barre de progression ---- */
+  .progress{
+    position:fixed;top:0;left:0;height:3px;width:0;z-index:60;
+    background:linear-gradient(90deg,var(--or),var(--or-clair),var(--feuille));
+    box-shadow:0 0 12px rgba(232,132,60,.6);
+    transition:width .1s linear;
+  }
+
+  /* ---- Navigation ---- */
+  .nav{
+    position:fixed;top:0;left:0;right:0;z-index:50;
+    display:flex;align-items:center;gap:1.5rem;
+    padding:.85rem clamp(1rem,4vw,2.5rem);
+    background:rgba(10,10,10,.82);
+    backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);
+    border-bottom:1px solid var(--filet);
+    transform:translateY(-110%);
+    transition:transform .45s cubic-bezier(.2,.7,.2,1);
+  }
+  .nav.show{transform:translateY(0);}
+  /* Barre de progression de lecture, intégrée au bas de la navigation */
+  .nav__progress{
+    position:absolute;left:0;bottom:-1px;height:2px;width:0;
+    background:linear-gradient(90deg,var(--or),var(--or-clair),var(--feuille));
+    box-shadow:0 0 10px rgba(232,132,60,.55);
+    transition:width .1s linear;
+  }
+  .nav__logo{
+    flex:none;display:block;
+  }
+  .nav__logo img{height:clamp(2.2rem,2rem + 1vw,2.9rem);width:auto;display:block;}
+  .nav__brand{
+    font-family:"Cormorant Garamond",serif;font-size:1.55rem;font-weight:600;
+    letter-spacing:.16em;text-transform:uppercase;color:var(--or-clair);
+    white-space:nowrap;
+  }
+  .nav__links{
+    display:flex;gap:.15rem;margin-left:auto;
+    overflow-x:auto;scrollbar-width:none;-ms-overflow-style:none;
+  }
+  .nav__links::-webkit-scrollbar{display:none;}
+  .nav__links a{
+    position:relative;
+    font-size:.86rem;letter-spacing:.14em;text-transform:uppercase;
+    color:var(--encre-doux);padding:.5rem .8rem;border-radius:2px;
+    white-space:nowrap;transition:color .25s;
+  }
+  .nav__links a::after{
+    content:"";position:absolute;left:.8rem;right:.8rem;bottom:.18rem;height:1px;
+    background:var(--or);transform:scaleX(0);transform-origin:left;transition:transform .3s;
+  }
+  .nav__links a:hover{color:var(--or-clair);}
+  .nav__links a:hover::after{transform:scaleX(1);}
+
+  /* ---- Hero / page-titre ---- */
+  .hero{
+    position:relative;min-height:100svh;
+    display:flex;flex-direction:column;align-items:center;justify-content:center;
+    text-align:center;padding:6rem 1.4rem 4rem;
+  }
+  .hero__frame{
+    position:absolute;inset:clamp(.9rem,3.5vw,2.4rem);
+    border:1px solid var(--filet);pointer-events:none;
+    opacity:0;animation:frameIn 1.5s ease .15s forwards;
+  }
+  .hero__frame::before,.hero__frame::after{
+    content:"";position:absolute;width:16px;height:16px;
+  }
+  .hero__frame::before{top:-1px;left:-1px;border-top:2px solid var(--or);border-left:2px solid var(--or);}
+  .hero__frame::after{bottom:-1px;right:-1px;border-bottom:2px solid var(--or);border-right:2px solid var(--or);}
+
+  .hero__kicker{
+    font-size:clamp(.85rem,.65rem + .6vw,1rem);
+    letter-spacing:.42em;text-transform:uppercase;
+    color:var(--or);margin:0 0 .2em .42em;
+  }
+  .hero__title{
+    font-family:"Cormorant Garamond",serif;
+    font-weight:600;
+    font-size:clamp(3.8rem,8vw + 1rem,9rem);
+    line-height:1;letter-spacing:.04em;margin:0;
+    /* Espace bas/côtés pour que les jambages du J et du q ne soient pas rognés par background-clip:text */
+    padding:.06em .08em .2em;
+    background:linear-gradient(176deg,#f9e1bb 0%,var(--or-clair) 45%,var(--or) 100%);
+    -webkit-background-clip:text;background-clip:text;
+    color:transparent;-webkit-text-fill-color:transparent;
+    filter:drop-shadow(0 0 34px rgba(240,182,89,.30)) drop-shadow(0 2px 3px rgba(0,0,0,.5));
+  }
+  .ornament{
+    display:flex;align-items:center;justify-content:center;gap:1rem;
+    margin:1.7rem 0;color:var(--or);width:min(22rem,80%);
+  }
+  .ornament::before,.ornament::after{
+    content:"";height:1px;flex:1;
+    background:linear-gradient(90deg,transparent,var(--filet-fort),transparent);
+  }
+  .ornament span{font-size:.8rem;}
+
+  .hero__verse{
+    font-family:"Cormorant Garamond",serif;font-style:italic;
+    font-weight:500;
+    font-size:clamp(1.5rem,1.1rem + 1.5vw,2.25rem);
+    line-height:1.55;color:var(--encre);
+    max-width:max(46rem,72vw);margin:0 auto;
+    text-wrap:balance;
+  }
+  .hero__verse .q{color:var(--or);font-style:normal;}
+  .hero__ref{
+    margin-top:1.7rem;font-size:.95rem;letter-spacing:.28em;
+    text-transform:uppercase;color:var(--or);
+  }
+  .hero__series{
+    margin-top:2.6rem;font-size:.88rem;letter-spacing:.28em;
+    text-transform:uppercase;color:var(--encre-doux);
+  }
+  .hero__series b{color:var(--feuille);font-weight:600;}
+  .scrollcue{
+    position:absolute;bottom:1.7rem;left:50%;transform:translateX(-50%);
+    color:var(--or);font-size:1.3rem;opacity:.75;
+    animation:bob 2.4s ease-in-out infinite;
+  }
+  @keyframes bob{0%,100%{transform:translate(-50%,0);}50%{transform:translate(-50%,7px);}}
+
+  /* Entrée orchestrée du hero (douce) */
+  @keyframes riseIn{from{opacity:0;transform:translateY(18px);}to{opacity:1;transform:none;}}
+  @keyframes frameIn{from{opacity:0;}to{opacity:1;}}
+  .hero__kicker,.hero__title,.ornament,.hero__verse,.hero__ref,.hero__series,.hero__meta{
+    opacity:0;animation:riseIn .95s cubic-bezier(.2,.7,.2,1) forwards;
+  }
+  .hero__kicker{animation-delay:.15s;}
+  .hero__title{animation-delay:.3s;}
+  .ornament{animation-delay:.6s;}
+  .hero__verse{animation-delay:.75s;}
+  .hero__ref{animation-delay:1s;}
+  .hero__series{animation-delay:1.15s;}
+  .hero__meta{animation-delay:1.3s;}
+
+  /* ---- Sections ---- */
+  main{position:relative;z-index:2;}
+  .section{
+    max-width:var(--max);margin:0 auto;
+    padding:clamp(3.5rem,9vw,7rem) clamp(1.4rem,5vw,2rem);
+    scroll-margin-top:5rem;
+  }
+  .sec-head{text-align:center;margin-bottom:2.8rem;}
+  .sec-num{
+    display:flex;align-items:center;justify-content:center;gap:1rem;
+    font-family:"Cormorant Garamond",serif;font-weight:500;
+    font-size:clamp(2.8rem,2rem + 3vw,4.2rem);line-height:1;
+    color:var(--or);letter-spacing:.05em;margin-bottom:.4rem;
+    filter:drop-shadow(0 0 22px rgba(232,132,60,.28));
+  }
+  .sec-num::before,.sec-num::after{
+    content:"";width:clamp(1.6rem,6vw,3rem);height:1px;
+    background:linear-gradient(90deg,transparent,var(--filet-fort));
+  }
+  .sec-num::after{background:linear-gradient(90deg,var(--filet-fort),transparent);}
+  .kicker{
+    font-size:.95rem;letter-spacing:.3em;text-transform:uppercase;
+    color:var(--or);margin:0 0 .65rem;
+  }
+  .sec-title{
+    font-family:"Cormorant Garamond",serif;font-weight:600;
+    font-size:clamp(2.1rem,1.4rem + 2.6vw,3.2rem);line-height:1.12;
+    color:var(--encre);margin:0;text-wrap:balance;
+  }
+  .sec-head .sec-title::after{
+    content:"";display:block;width:2.6rem;height:1px;
+    background:var(--filet-fort);margin:1.2rem auto 0;
+  }
+  .ref{
+    margin:1rem 0 0;font-size:.92rem;letter-spacing:.2em;
+    text-transform:uppercase;color:var(--encre-doux);
+  }
+
+  .lead{
+    font-size:1.22em;line-height:1.72;color:#faf3ec;
+    font-weight:500;
+    border-left:3px solid var(--or);
+    padding-left:1.3rem;margin:0 0 2.2rem;
+    text-wrap:pretty;
+  }
+  .section p{margin:0 0 1.45rem;text-wrap:pretty;}
+  .section .body p:first-of-type::first-letter{
+    font-family:"Cormorant Garamond",serif;font-weight:600;
+    float:left;font-size:3.6em;line-height:.66;
+    padding:.06em .14em 0 0;margin-top:.04em;
+    color:var(--or-clair);
+    text-shadow:0 0 22px rgba(232,132,60,.32);
+  }
+
+  /* ---- Points de forme structurés (repérage rapide) ---- */
+  .points{list-style:none;margin:0 0 2.2rem;padding:0;}
+  .points li{
+    position:relative;margin:0 0 1.5rem;padding-left:2rem;
+    text-wrap:pretty;
+  }
+  .points li:last-child{margin-bottom:0;}
+  .points li::before{
+    content:"\25C6";position:absolute;left:.2rem;top:.55em;
+    font-size:.6em;color:var(--or);
+    filter:drop-shadow(0 0 8px rgba(232,132,60,.4));
+  }
+  .points b{color:var(--or-clair);font-weight:600;}
+
+  /* ---- Texte souligné (mise en évidence) ; ajouter .italique pour l'italique ---- */
+  .surligne{
+    text-decoration:underline;
+    text-decoration-color:var(--or);
+    text-decoration-thickness:.08em;
+    text-underline-offset:.18em;
+  }
+  .surligne.italique{font-style:italic;}
+
+  /* ---- Texte justifié (lecture confortable, gauche et droite) ----
+     `.section > p` et `.section .body p` visent le corps du texte sans
+     toucher aux titres : les <p> de .sec-head sont des petits-enfants
+     de .section et restent donc centrés. */
+  .lead,.points li,.section > p,.section .body p{
+    text-align:justify;-webkit-hyphens:auto;hyphens:auto;
+  }
+
+  /* ---- Versets ---- */
+  .verses{margin:2.4rem 0;}
+  .verse{
+    position:relative;margin:0 0 1.1rem;
+    padding:1.3rem 1.4rem 1.3rem 1.6rem;
+    background:linear-gradient(180deg,rgba(232,132,60,.07),rgba(232,132,60,.03));
+    border:1px solid var(--filet);border-left:3px solid var(--or);
+    border-radius:0 5px 5px 0;
+    transition:border-left-color .3s,transform .3s,background .3s;
+  }
+  .verse:hover{border-left-color:var(--or-clair);transform:translateX(3px);}
+  .verse__text{
+    font-family:"Cormorant Garamond",serif;font-style:italic;
+    font-size:1.25em;line-height:1.55;color:var(--encre);margin:0;
+  }
+  .verse__text::before{content:"\201C";color:var(--or);font-size:1.1em;}
+  .verse__text::after{content:"\201D";color:var(--or);font-size:1.1em;}
+  .verse__ref{
+    display:block;margin-top:.8rem;
+    font-family:"EB Garamond",serif;font-style:normal;
+    font-size:.82rem;letter-spacing:.2em;text-transform:uppercase;
+    color:var(--or);
+  }
+
+  /* ---- Séparateur ---- */
+  .divider{
+    display:flex;align-items:center;justify-content:center;gap:1.4rem;
+    max-width:var(--max);margin:0 auto;
+    padding:0 2rem;color:var(--or);
+  }
+  .divider::before,.divider::after{
+    content:"";height:1px;width:min(7rem,22%);
+    background:linear-gradient(90deg,transparent,var(--filet-fort),transparent);
+  }
+  .divider span{font-size:.8rem;}
+
+  /* Variantes intro / conclusion */
+  .section--intro .sec-title,.section--conclusion .sec-title{color:var(--or-clair);}
+
+  /* ---- Pied de page ---- */
+  .footer{
+    position:relative;z-index:2;text-align:center;
+    border-top:1px solid var(--filet);
+    margin-top:2rem;padding:3.6rem 1.4rem 3.2rem;
+    background:linear-gradient(180deg,transparent,rgba(16,16,16,.7));
+  }
+  .footer__logo{
+    display:block;width:auto;
+    height:clamp(5rem,12vw,7rem);
+    margin:0 auto 1.6rem;
+  }
+  .footer__church{
+    font-family:"Cormorant Garamond",serif;font-size:1.7rem;font-weight:600;
+    letter-spacing:.04em;color:var(--encre);margin:0 0 .3rem;
+  }
+  .footer__line{font-size:1rem;color:var(--encre-doux);margin:.2rem 0;}
+  .footer__sdg{
+    margin-top:1.8rem;font-size:.86rem;letter-spacing:.36em;
+    text-transform:uppercase;color:var(--or);
+  }
+
+  /* ---- Révélation au défilement (groupes de contenu en cascade douce) ---- */
+  .reveal > *{
+    opacity:0;transform:translateY(16px);
+    transition:opacity .75s ease,transform .75s cubic-bezier(.2,.7,.2,1);
+  }
+  .reveal.in > *{opacity:1;transform:none;}
+  .reveal.in > *:nth-child(1){transition-delay:.04s;}
+  .reveal.in > *:nth-child(2){transition-delay:.13s;}
+  .reveal.in > *:nth-child(3){transition-delay:.22s;}
+  .reveal.in > *:nth-child(4){transition-delay:.31s;}
+  .reveal.in > *:nth-child(5){transition-delay:.40s;}
+  .reveal.in > *:nth-child(6){transition-delay:.49s;}
+
+  @media (max-width:560px){
+    .nav__brand{font-size:1.3rem;}
+    .lead{padding-left:1rem;}
+  }
+  @media (prefers-reduced-motion:reduce){
+    html{scroll-behavior:auto;}
+    .reveal > *{opacity:1;transform:none;transition:none;}
+    .scrollcue{animation:none;}
+    .hero__kicker,.hero__title,.ornament,.hero__verse,.hero__ref,.hero__series,.hero__meta,.hero__frame{
+      opacity:1;animation:none;
+    }
+  }
+
+  /* ============================================================
+     COMPOSANTS PROPRES À LA PAGE DE RECHERCHE
+     (s'ajoutent au gabarit, dans le même langage visuel)
+     ============================================================ */
+
+  /* Titre-héros thématique (plus long) + marque de nav (référence) */
+  .hero__title{font-size:clamp(3rem,5vw + 1.4rem,6rem);text-wrap:balance;}
+  .nav__brand{font-size:clamp(1.05rem,.9rem + .55vw,1.4rem);letter-spacing:.08em;}
+  .hero__meta{
+    margin-top:1.4rem;font-size:.8rem;letter-spacing:.26em;
+    text-transform:uppercase;color:var(--encre-doux);
+  }
+
+  /* ---- Tableau des mots-clés ---- */
+  .table-wrap{
+    margin:2.4rem 0 0;overflow-x:auto;-webkit-overflow-scrolling:touch;
+    border:1px solid var(--filet);border-radius:6px;
+  }
+  .mots{border-collapse:collapse;width:100%;min-width:52rem;}
+  .mots th,.mots td{
+    padding:1rem 1.15rem;text-align:left;vertical-align:top;
+    border-bottom:1px solid var(--filet);
+  }
+  .mots thead th{
+    background:var(--nuit-2);
+    font-family:"Cormorant Garamond",serif;font-weight:600;
+    font-size:.82rem;letter-spacing:.14em;text-transform:uppercase;
+    color:var(--or);border-bottom:1px solid var(--filet-fort);
+    white-space:nowrap;
+  }
+  .mots tbody tr:last-child td{border-bottom:none;}
+  .mots tbody tr:hover{background:rgba(232,132,60,.045);}
+  .mots td{font-size:.98rem;line-height:1.6;color:var(--encre-doux);}
+  .mot-fr{display:block;font-weight:600;color:var(--encre);}
+  .mot-gr{
+    display:block;margin-top:.25rem;
+    font-family:"Cormorant Garamond",serif;font-style:italic;
+    font-size:1.12em;color:var(--or-clair);
+  }
+  .col-sens{min-width:12rem;color:var(--encre);}
+  .trad{display:flex;flex-direction:column;gap:.3rem;font-size:.84rem;white-space:nowrap;}
+  .trad b{color:var(--or-clair);font-weight:600;letter-spacing:.03em;}
+
+  /* ---- Renvois / passages parallèles ---- */
+  .renvois{display:grid;gap:1.1rem;margin:2.4rem 0 0;grid-template-columns:1fr;}
+  @media (min-width:48rem){.renvois{grid-template-columns:1fr 1fr;}}
+  .renvoi{
+    border:1px solid var(--filet);border-left:3px solid var(--or);
+    border-radius:0 6px 6px 0;padding:1.1rem 1.3rem;
+    background:linear-gradient(180deg,rgba(232,132,60,.06),rgba(232,132,60,.015));
+  }
+  .renvoi__head{
+    display:flex;align-items:baseline;justify-content:space-between;
+    gap:.7rem;flex-wrap:wrap;margin-bottom:.55rem;
+  }
+  .renvoi__ref{
+    font-family:"Cormorant Garamond",serif;font-weight:600;
+    font-size:1.2rem;color:var(--or-clair);letter-spacing:.02em;
+  }
+  .renvoi__tag{
+    font-size:.66rem;letter-spacing:.16em;text-transform:uppercase;
+    color:var(--or);border:1px solid var(--filet-fort);
+    border-radius:999px;padding:.22rem .65rem;white-space:nowrap;
+  }
+  .renvoi__desc{margin:0;font-size:.95rem;line-height:1.6;color:var(--encre-doux);text-align:justify;hyphens:auto;}
+
+  /* ---- Thèmes théologiques (deux volets : texte / assemblée) ---- */
+  .theme{
+    margin:0;padding:1.6rem 1.7rem 1.5rem;
+    border:1px solid var(--filet);border-radius:9px;
+    background:linear-gradient(180deg,rgba(27,27,27,.55),rgba(18,18,18,.35));
+  }
+  .theme + .theme{margin-top:1.6rem;}
+  .theme__title{
+    display:flex;align-items:center;gap:.75rem;margin:0 0 1.2rem;
+    font-family:"Cormorant Garamond",serif;font-weight:600;
+    font-size:clamp(1.4rem,1.1rem + .9vw,1.8rem);color:var(--or-clair);
+  }
+  .theme__title::before{
+    content:"\25C6";font-size:.52em;color:var(--or);
+    filter:drop-shadow(0 0 8px rgba(232,132,60,.4));
+  }
+  .theme__grid{display:grid;gap:1.2rem;}
+  @media (min-width:47rem){.theme__grid{grid-template-columns:1fr 1fr;align-items:start;}}
+  .theme__label{
+    display:flex;align-items:center;gap:.6rem;margin:0 0 .55rem;
+    font-size:.74rem;letter-spacing:.2em;text-transform:uppercase;color:var(--or);
+  }
+  .theme__label::after{content:"";flex:1;height:1px;background:var(--filet);}
+  .theme__part p{margin:0;font-size:.95rem;line-height:1.64;color:var(--encre-doux);text-align:justify;hyphens:auto;}
+  .theme__part--app{
+    padding:1.05rem 1.15rem;border:1px solid var(--filet);border-radius:6px;
+    background:linear-gradient(180deg,rgba(232,132,60,.07),transparent);
+  }
+
+  /* ---- Pistes de réflexion (questions numérotées) ---- */
+  .questions{list-style:none;counter-reset:q;margin:2.4rem 0 0;padding:0;display:grid;gap:1.5rem;}
+  .questions li{
+    position:relative;counter-increment:q;padding-left:3.6rem;
+    text-align:justify;-webkit-hyphens:auto;hyphens:auto;
+  }
+  .questions li::before{
+    content:counter(q);position:absolute;left:0;top:-.15rem;
+    width:2.5rem;height:2.5rem;display:flex;align-items:center;justify-content:center;
+    font-family:"Cormorant Garamond",serif;font-weight:600;font-size:1.35rem;
+    color:var(--or);border:1px solid var(--filet-fort);border-radius:50%;
+    background:rgba(232,132,60,.06);
+    filter:drop-shadow(0 0 10px rgba(232,132,60,.18));
+  }
+
+  /* ============================================================
+     PAGE DE RECHERCHE : ERGONOMIE DE LECTURE (body.recherche)
+     Mêmes grands caractères, mais une colonne de texte d'environ
+     70 caractères; cartes, grilles et tableaux gardent plus de
+     largeur. Sans effet sur les autres pages du gabarit.
+     ============================================================ */
+  .recherche{--max:66rem;--colonne:44rem;}
+  .recherche .section > .lead,.recherche .section > .body,.recherche .section > p,
+  .recherche .verses,.recherche .points,.recherche .questions,
+  .recherche .sommaire,.recherche .sources,.recherche .mots-index,.recherche .mots-legende{
+    max-width:var(--colonne);margin-left:auto;margin-right:auto;
+  }
+  .recherche .lead{font-size:1.12em;}
+  .recherche .verse__text::before{content:"\00AB\00A0";}
+  .recherche .verse__text::after{content:"\00A0\00BB";}
+  .recherche .renvoi__desc,.recherche .theme__part p{font-size:1.04rem;line-height:1.7;}
+  .recherche .nav__links a.actif{color:var(--or-clair);}
+  .recherche .nav__links a.actif::after{transform:scaleX(1);}
+
+  /* Intertitres du corps (un par texte étudié) */
+  .intertitre{
+    font-family:"Cormorant Garamond",serif;font-weight:600;
+    font-size:clamp(1.55rem,1.2rem + 1vw,2rem);line-height:1.15;color:var(--or-clair);
+    margin:3.4rem 0 1.2rem;padding-top:1.6rem;border-top:1px solid var(--filet);
+    scroll-margin-top:5.5rem;text-wrap:balance;
+  }
+  .intertitre__ref{
+    display:block;margin-bottom:.45rem;
+    font-family:"EB Garamond",serif;font-weight:500;font-size:.46em;
+    letter-spacing:.24em;text-transform:uppercase;color:var(--or);
+  }
+  .recherche .body p.p-cle{margin-top:2.2rem;}
+  .recherche .body p.p-cle > b:first-child{color:var(--or-clair);}
+
+  /* Sommaire local d'une section */
+  .sommaire{margin-bottom:2.2rem;padding:1.15rem 1.3rem 1.3rem;border:1px solid var(--filet);border-radius:8px;
+    background:linear-gradient(180deg,rgba(27,27,27,.6),rgba(18,18,18,.3));}
+  .sommaire__titre{margin:0 0 .8rem !important;font-size:.74rem;letter-spacing:.24em;text-transform:uppercase;color:var(--or);text-align:left !important;}
+  .sommaire ol{list-style:none;margin:0;padding:0;counter-reset:s;
+    display:grid;gap:.55rem;grid-template-columns:repeat(auto-fill,minmax(12.5rem,1fr));}
+  .sommaire li{counter-increment:s;}
+  .sommaire a{position:relative;display:flex;flex-direction:column;height:100%;
+    padding:.55rem .8rem .6rem 2.3rem;border:1px solid var(--filet);border-radius:6px;
+    color:var(--encre);line-height:1.3;transition:border-color .25s,background .25s;}
+  .sommaire a::before{content:counter(s);position:absolute;left:.8rem;top:.5rem;
+    font-family:"Cormorant Garamond",serif;font-weight:600;font-size:1.15rem;color:var(--or);}
+  .sommaire a:hover{border-color:var(--or);background:rgba(232,132,60,.07);}
+  .sommaire__ref{font-size:.68rem;letter-spacing:.16em;text-transform:uppercase;color:var(--or);}
+  .sommaire__lib{font-size:1.02rem;}
+
+  /* Sources repliables : le niveau reste visible */
+  .sources{margin-bottom:2.6rem;border:1px solid var(--filet);border-radius:8px;background:rgba(18,18,18,.35);}
+  .sources > summary{
+    cursor:pointer;list-style:none;display:flex;align-items:center;gap:.8rem;
+    padding:.85rem 1.2rem;font-size:1rem;color:var(--encre-doux);
+  }
+  .sources > summary::-webkit-details-marker{display:none;}
+  .sources > summary::after{content:"+";margin-left:auto;font-size:1.4rem;line-height:1;color:var(--or);}
+  .sources[open] > summary::after{content:"\2212";}
+  .sources > summary:hover{color:var(--encre);}
+  .sources__niveau{
+    flex:none;padding:.18rem .7rem;border-radius:999px;background:var(--or);color:var(--nuit);
+    font-size:.72rem;font-weight:600;letter-spacing:.16em;text-transform:uppercase;
+  }
+  .sources__corps{padding:0 1.2rem 1.2rem;}
+  .sources__corps p{font-size:1rem;line-height:1.65;color:var(--encre-doux);text-align:justify;hyphens:auto;}
+  .sources .table-wrap{margin-top:1rem;}
+  .sources .mots{min-width:0;}
+
+  /* Mots-clés : une carte par mot (fiche de dictionnaire) */
+  .mots-index{display:flex;flex-wrap:wrap;justify-content:center;gap:.5rem;margin-bottom:1rem;}
+  .mots-index a{padding:.3rem .9rem;border:1px solid var(--filet-fort);border-radius:999px;
+    font-size:.95rem;color:var(--encre);transition:border-color .25s,color .25s;}
+  .mots-index a:hover{border-color:var(--or);color:var(--or-clair);}
+  .mots-legende{margin-bottom:2rem !important;font-size:.92rem;font-style:italic;color:var(--encre-doux);text-align:center !important;}
+  .mots-cartes{display:grid;gap:1.4rem;}
+  .mot{
+    display:grid;gap:1rem 2.2rem;align-content:start;padding:1.5rem 1.6rem;
+    border:1px solid var(--filet);border-left:3px solid var(--or);border-radius:0 8px 8px 0;
+    background:linear-gradient(180deg,rgba(27,27,27,.6),rgba(18,18,18,.35));scroll-margin-top:5.5rem;
+  }
+  @media (min-width:56rem){
+    .mot{grid-template-columns:15rem 1fr;grid-template-rows:auto auto 1fr;}
+    .mot__champ{grid-column:2;grid-row:1 / span 3;}
+  }
+  .mot__fr{margin:0;font-family:"Cormorant Garamond",serif;font-weight:600;font-size:1.75rem;line-height:1.15;color:var(--or-clair);}
+  .mot__translit{margin:.25rem 0 0 !important;font-family:"Cormorant Garamond",serif;font-style:italic;font-size:1.3rem;color:var(--feuille);}
+  .mot__sens{margin:0 !important;font-size:1rem;line-height:1.5;color:var(--encre);}
+  .mot__label{display:block;margin-bottom:.2rem;font-size:.7rem;letter-spacing:.2em;text-transform:uppercase;color:var(--or);}
+  .mot__champ{margin:0 !important;font-size:1.04rem;line-height:1.72;color:var(--encre-doux);text-align:justify;hyphens:auto;}
+  .mot__trad{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:.4rem;align-self:start;}
+  .mot__trad li{padding:.15rem .55rem;border:1px solid var(--filet);border-radius:4px;font-size:.86rem;color:var(--encre-doux);}
+  .mot__trad b{margin-right:.3rem;font-size:.86em;font-weight:600;letter-spacing:.04em;color:var(--or);}
+  .mot__trad li.ecart{border-color:var(--or);background:rgba(232,132,60,.12);color:var(--encre);}
+  @media (max-width:560px){.mot{padding:1.2rem 1.1rem;}}
+
+  /* Texte et marge : une colonne sur petit écran (ordre de lecture du balisage);
+     sur grand écran, texte à gauche (~75 caractères), marge à droite
+     (versets, détails, sommaire), collante quand elle accompagne un long texte. */
+  .recherche .grille{max-width:var(--colonne);margin:0 auto;}
+  .sommaire a.actif{border-color:var(--or);background:rgba(232,132,60,.13);}
+  .marge__titre{
+    margin:0 0 1.2rem !important;font-size:.8rem;letter-spacing:.2em;
+    text-transform:uppercase;color:var(--or);
+  }
+
+  /* État du texte, Structure et grammaire : variantes en fiches (comme .mot), témoins
+     et observations entre filets, plan à gouttière de références. Ces blocs, chargés
+     de translittérations, sont alignés à gauche : pas de rivières. */
+  h3.marge__titre{font-family:inherit;font-weight:500;line-height:1.4;}
+  h3.marge__titre:not(:first-child){margin-top:2.6rem !important;}
+  .critique{max-width:var(--colonne,46rem);margin:0 auto;}  /* sermon-series : section sans grille */
+  .grille--apparat > .grille__texte + .grille__marge{margin-top:2.6rem;}  /* une colonne : la marge suit le texte */
+  .grille--apparat > .grille__texte{padding-top:1.2rem;}
+  .grille--apparat .lead,.critique .lead{text-align:left;}
+  .rangs dd,.temoins li,.encadre p,.section .plan p,.observations dd{
+    margin:0;text-align:left;-webkit-hyphens:auto;hyphens:auto;overflow-wrap:break-word;text-wrap:pretty;
+  }
+  .variante{padding:1.2rem 1.5rem .5rem;border:1px solid var(--filet);border-left:3px solid var(--or);
+    border-radius:0 8px 8px 0;background:linear-gradient(180deg,rgba(27,27,27,.6),rgba(18,18,18,.35));}
+  .variante + .variante{margin-top:1.3rem;}
+  .variante__ref,.observations dt{font-family:"Cormorant Garamond",serif;font-weight:600;line-height:1.2;color:var(--or-clair);}
+  .variante__ref{margin:0 0 .6rem;font-size:1.45rem;}
+  .rangs{margin:0;}
+  .rangs > div{display:grid;grid-template-columns:5.6rem minmax(0,1fr);column-gap:1.2rem;padding:.75rem 0;border-top:1px solid var(--filet);}
+  .rangs dt{padding-top:.3rem;}
+  .rangs dd{font-size:.9em;line-height:1.7;color:var(--encre-doux);}
+  .rangs .rangs__portee{color:var(--encre);}
+  .temoins{list-style:none;margin:0 0 2.2rem;padding:0;border-bottom:1px solid var(--filet);}
+  .temoins li{padding:.75rem 0;border-top:1px solid var(--filet);font-size:.9em;line-height:1.62;color:var(--encre-doux);}
+  .encadre{padding:1.15rem 1.3rem 1.3rem;border:1px solid var(--filet);border-radius:8px;
+    background:linear-gradient(180deg,rgba(27,27,27,.6),rgba(18,18,18,.3));}
+  .encadre .marge__titre{margin-bottom:.7rem !important;}
+  .encadre p{font-size:.9em;line-height:1.65;color:var(--encre-doux);}
+  /* Plan : références en gouttière, un filet et un losange par mouvement, le marqueur sous son titre */
+  .plan{--gouttiere:9.6rem;--ecart:1.3rem;list-style:none;margin:0;padding:0;}
+  .plan li{position:relative;display:grid;grid-template-columns:var(--gouttiere) minmax(0,1fr);column-gap:var(--ecart);}
+  .plan li::before{content:"";position:absolute;left:calc(var(--gouttiere) + var(--ecart) - .22rem);top:.62rem;
+    width:.45rem;height:.45rem;background:var(--or);transform:rotate(45deg);}
+  .section .plan .plan__ref{padding-top:.05rem;text-align:right;font-family:"Cormorant Garamond",serif;font-weight:600;
+    font-size:1.25rem;line-height:1.2;color:var(--or-clair);}
+  .plan__ref span{white-space:nowrap;}
+  .plan__corps{padding:0 0 1.6rem 1.5rem;border-left:1px solid var(--filet-fort);}
+  .plan li:last-child .plan__corps{padding-bottom:.2rem;}
+  .plan li:first-child,.plan li:first-child .plan__corps{border-image:linear-gradient(transparent .7rem,var(--filet-fort) 0) 1;}
+  .section .plan .plan__titre{margin-bottom:.55rem;font-family:"Cormorant Garamond",serif;font-weight:600;
+    font-size:1.3rem;line-height:1.3;color:var(--encre);text-wrap:balance;}
+  .section .plan .plan__marqueur{font-size:.9em;line-height:1.62;color:var(--encre-doux);}
+  .rangs dt,.plan__marqueur .mot__label{font-size:.8rem;}
+  .observations{margin:0;}
+  .observations > div + div{margin-top:1.4rem;padding-top:1.3rem;border-top:1px solid var(--filet);}
+  .observations dt{margin-bottom:.4rem;font-size:1.25rem;}
+  .observations dd{font-size:.9em;line-height:1.72;color:var(--encre-doux);}
+  @media (max-width:35rem){
+    .rangs > div{grid-template-columns:1fr;}
+    .rangs dt{padding-top:0;}
+    .variante{padding:1rem 1.1rem .4rem;}
+    .plan li{display:block;padding:0 0 1.4rem 1.3rem;border-left:1px solid var(--filet-fort);}
+    .plan li:last-child{padding-bottom:.2rem;}
+    .plan li::before{left:-.25rem;top:.45rem;}
+    .section .plan .plan__ref{margin-bottom:.25rem;text-align:left;}
+    .plan__corps,.plan li:last-child .plan__corps{padding:0;border:0;}
+  }
+  @media (min-width:72rem){
+    .recherche{--max:min(96vw,100rem);--large:96rem;}
+    /* Sections à grille : l'exergue, l'index et la légende s'alignent sur la grille */
+    .recherche .section > .lead,.recherche .mots-index,.recherche .mots-legende{max-width:var(--large);}
+    .recherche .mots-index{justify-content:flex-start;}
+    .recherche .mots-legende{text-align:left !important;}
+    .recherche .grille{
+      max-width:var(--large);display:grid;align-items:start;
+      grid-template-columns:minmax(0,48rem) minmax(18rem,1fr);
+      grid-template-rows:auto 1fr;grid-template-areas:"tete marge" "texte marge";
+      column-gap:clamp(2.5rem,4vw,4.5rem);
+    }
+    .recherche .grille--apparat{grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);}
+    .grille--apparat > .grille__texte + .grille__marge{margin-top:0;}
+    .grille__tete{grid-area:tete;}
+    .grille__texte{grid-area:texte;}
+    .grille__marge{grid-area:marge;}
+    .grille__marge > :first-child{margin-top:0;}
+    .grille__marge--collante{
+      position:sticky;top:5.5rem;max-height:calc(100vh - 7rem);
+      overflow-y:auto;scrollbar-width:thin;
+    }
+    .grille__marge .sommaire ol{grid-template-columns:1fr;}
+    .recherche .mots-cartes{max-width:var(--large);margin:0 auto;grid-template-columns:1fr 1fr;}
+    .recherche .mot{grid-template-columns:1fr;grid-template-rows:none;}
+    .recherche .mot__champ{grid-column:auto;grid-row:auto;}
+    .recherche .renvois{max-width:var(--large);margin-left:auto;margin-right:auto;grid-template-columns:repeat(3,1fr);}
+    /* Thèmes : trois fiches par rangée, volets empilés (lignes d'environ 60 caractères) */
+    .recherche .themes{max-width:var(--large);margin:0 auto;display:grid;gap:1.6rem;grid-template-columns:repeat(3,1fr);}
+    .recherche .themes .theme + .theme{margin-top:0;}
+    .recherche .themes .theme__grid{grid-template-columns:1fr;}
+    .recherche .themes .theme__title{align-items:baseline;line-height:1.25;}
+    .recherche .questions{max-width:var(--large);grid-template-columns:1fr 1fr;column-gap:3.5rem;}
+  }
+</style>
+</head>
+<body class="recherche">
+<div class="grain" aria-hidden="true"></div>
+<div class="vignette" aria-hidden="true"></div>
+<div class="progress" id="progress" aria-hidden="true"></div>
+
+<header class="nav" id="nav">
+  <div class="nav__progress" id="navProgress" aria-hidden="true"></div>
+  <a class="nav__brand" href="#hero">Luc 6</a>
+  <nav class="nav__links" aria-label="Sections"><a href="#contexte">Contexte</a><a href="#arriere-plan">Arrière-plan</a><a href="#texte">Texte</a><a href="#structure">Structure</a><a href="#mots-cles">Mots-clés</a><a href="#commentateurs">Commentateurs</a><a href="#renvois">Parallèles</a><a href="#themes">Thèmes</a><a href="#reflexion">Réflexion</a></nav>
+</header>
+
+<main>
+  <section class="hero" id="hero">
+    <div class="hero__frame" aria-hidden="true"></div>
+    <p class="hero__kicker">Recherche · <span style="white-space:nowrap">Luc 6</span></p>
+    <h1 class="hero__title">Le Maître du sabbat, les Douze et le vrai disciple</h1>
+    <div class="ornament" aria-hidden="true"><span>◆</span></div>
+    <p class="hero__verse"><span class="q">«</span>&nbsp;Pourquoi m’appelez-vous Seigneur, Seigneur! et ne faites-vous pas ce que je dis?&nbsp;<span class="q">»</span></p>
+    <p class="hero__ref">Luc 6.46 · NEG</p>
+    <p class="hero__series">Série : <b>L'Évangile selon Luc</b></p>
+    <p class="hero__meta">Recherche exégétique · 4 décembre 2026 · André-Guy Bruneau</p>
+    <div class="scrollcue" aria-hidden="true">↓</div>
+  </section>
+
+<article class="section section--intro reveal" id="contexte">
+<header class="sec-head"><p class="kicker">Le passage</p><h2 class="sec-title">Contexte du passage</h2><p class="ref">Luc 6</p></header>
+<div class="grille"><div class="grille__tete"><p class="lead">Luc 6 marque un tournant décisif dans le ministère galiléen : après deux affrontements frontaux sur le sabbat qui poussent les pharisiens à une fureur meurtrière (6.1-⁠11), Jésus passe toute la nuit en prière pour constituer le collège des douze apôtres, remplaçant ainsi la direction religieuse apostate d'Israël (6.12-⁠16), puis prononce devant une immense foule le discours programmatique qui trace une ligne infranchissable entre les vrais disciples et les religieux perdus (6.17-⁠49).</p></div><aside class="grille__marge"><div class="verses"><figure class="verse"><p class="verse__text">Il arriva, un jour de sabbat [appelé second-premier], que Jésus traversait des champs de blé. Ses disciples arrachaient des épis et les mangeaient, après les avoir froissés dans leurs mains.</p><cite class="verse__ref">Luc 6.1 · NEG</cite></figure><figure class="verse"><p class="verse__text">Quelques pharisiens leur dirent: Pourquoi faites-vous ce qu’il n’est pas permis de faire pendant le sabbat?</p><cite class="verse__ref">Luc 6.2 · NEG</cite></figure><figure class="verse"><p class="verse__text">Jésus leur répondit: N’avez-vous pas lu ce que fit David, lorsqu’il eut faim, lui et ceux qui étaient avec lui;</p><cite class="verse__ref">Luc 6.3 · NEG</cite></figure><figure class="verse"><p class="verse__text">comment il entra dans la maison de Dieu, prit les pains de proposition, en mangea, et en donna à ceux qui étaient avec lui, bien qu’il ne soit permis qu’aux sacrificateurs de les manger?</p><cite class="verse__ref">Luc 6.4 · NEG</cite></figure><figure class="verse"><p class="verse__text">Et il leur dit: Le Fils de l’homme est maître même du sabbat.</p><cite class="verse__ref">Luc 6.5 · NEG</cite></figure><figure class="verse"><p class="verse__text">Il arriva, un autre jour de sabbat, que Jésus entra dans la synagogue, et qu’il enseignait. Il s’y trouvait un homme dont la main droite était sèche.</p><cite class="verse__ref">Luc 6.6 · NEG</cite></figure><figure class="verse"><p class="verse__text">Les scribes et les pharisiens observaient Jésus, pour voir s’il ferait une guérison le jour du sabbat: c’était afin d’avoir sujet de l’accuser.</p><cite class="verse__ref">Luc 6.7 · NEG</cite></figure><figure class="verse"><p class="verse__text">Mais il connaissait leurs pensées, et il dit à l’homme qui avait la main sèche: Lève-toi, et tiens-toi là au milieu. Il se leva, et se tint debout.</p><cite class="verse__ref">Luc 6.8 · NEG</cite></figure><figure class="verse"><p class="verse__text">Et Jésus leur dit: Je vous demande s’il est permis, le jour du sabbat, de faire du bien ou de faire du mal, de sauver une personne ou de la tuer.</p><cite class="verse__ref">Luc 6.9 · NEG</cite></figure><figure class="verse"><p class="verse__text">Alors, promenant ses regards sur eux tous, il dit à l’homme: Etends ta main. Il le fit, et sa main fut guérie.</p><cite class="verse__ref">Luc 6.10 · NEG</cite></figure><figure class="verse"><p class="verse__text">Ils furent remplis de fureur, et ils se consultèrent pour savoir ce qu’ils feraient à Jésus.</p><cite class="verse__ref">Luc 6.11 · NEG</cite></figure><figure class="verse"><p class="verse__text">En ce temps-là, Jésus se rendit sur la montagne pour prier, et il passa toute la nuit à prier Dieu.</p><cite class="verse__ref">Luc 6.12 · NEG</cite></figure><figure class="verse"><p class="verse__text">Quand le jour parut, il appela ses disciples, et il en choisit douze, auxquels il donna le nom d’apôtres:</p><cite class="verse__ref">Luc 6.13 · NEG</cite></figure><figure class="verse"><p class="verse__text">Simon, qu’il nomma Pierre; André, son frère; Jacques; Jean; Philippe; Barthélemy;</p><cite class="verse__ref">Luc 6.14 · NEG</cite></figure><figure class="verse"><p class="verse__text">Matthieu; Thomas; Jacques, fils d’Alphée; Simon, appelé le Zélote;</p><cite class="verse__ref">Luc 6.15 · NEG</cite></figure><figure class="verse"><p class="verse__text">Jude, fils de Jacques; et Judas Iscariot, qui devint traître.</p><cite class="verse__ref">Luc 6.16 · NEG</cite></figure><figure class="verse"><p class="verse__text">Il descendit avec eux, et s’arrêta sur un plateau, où se trouvaient une foule de ses disciples, et une multitude de personnes de toute la Judée, de Jérusalem, et de la contrée maritime de Tyr et de Sidon. Ils étaient venus pour l’entendre, et pour être guéris de leurs maladies.</p><cite class="verse__ref">Luc 6.17 · NEG</cite></figure><figure class="verse"><p class="verse__text">Ceux qui étaient tourmentés par des esprits impurs étaient guéris.</p><cite class="verse__ref">Luc 6.18 · NEG</cite></figure><figure class="verse"><p class="verse__text">Et toute la foule cherchait à le toucher, parce qu’une force sortait de lui et les guérissait tous.</p><cite class="verse__ref">Luc 6.19 · NEG</cite></figure><figure class="verse"><p class="verse__text">Alors Jésus, levant les yeux sur ses disciples, dit: Heureux vous qui êtes pauvres, car le royaume de Dieu est à vous!</p><cite class="verse__ref">Luc 6.20 · NEG</cite></figure><figure class="verse"><p class="verse__text">Heureux vous qui avez faim maintenant, car vous serez rassasiés! Heureux vous qui pleurez maintenant, car vous serez dans la joie!</p><cite class="verse__ref">Luc 6.21 · NEG</cite></figure><figure class="verse"><p class="verse__text">Heureux serez-vous, lorsque les hommes vous haïront, lorsqu’on vous chassera, vous outragera, et qu’on rejettera votre nom comme infâme, à cause du Fils de l’homme!</p><cite class="verse__ref">Luc 6.22 · NEG</cite></figure><figure class="verse"><p class="verse__text">Réjouissez-vous en ce jour-là et tressaillez d’allégresse, parce que votre récompense sera grande dans le ciel; car c’est ainsi que leurs pères traitaient les prophètes.</p><cite class="verse__ref">Luc 6.23 · NEG</cite></figure><figure class="verse"><p class="verse__text">Mais, malheur à vous, riches, car vous avez votre consolation!</p><cite class="verse__ref">Luc 6.24 · NEG</cite></figure><figure class="verse"><p class="verse__text">Malheur à vous qui êtes rassasiés, car vous aurez faim! Malheur à vous qui riez maintenant, car vous serez dans le deuil et dans les larmes!</p><cite class="verse__ref">Luc 6.25 · NEG</cite></figure><figure class="verse"><p class="verse__text">Malheur, lorsque tous les hommes diront du bien de vous, car c’est ainsi qu’agissaient leurs pères à l’égard des faux prophètes!</p><cite class="verse__ref">Luc 6.26 · NEG</cite></figure><figure class="verse"><p class="verse__text">Mais je vous dis, à vous qui m’écoutez: Aimez vos ennemis, faites du bien à ceux qui vous haïssent,</p><cite class="verse__ref">Luc 6.27 · NEG</cite></figure><figure class="verse"><p class="verse__text">bénissez ceux qui vous maudissent, priez pour ceux qui vous maltraitent.</p><cite class="verse__ref">Luc 6.28 · NEG</cite></figure><figure class="verse"><p class="verse__text">Si quelqu’un te frappe sur une joue, présente-lui aussi l’autre. Si quelqu’un prend ton manteau, ne l’empêche pas de prendre encore ta tunique.</p><cite class="verse__ref">Luc 6.29 · NEG</cite></figure><figure class="verse"><p class="verse__text">Donne à quiconque te demande, et ne réclame pas ton bien à celui qui s’en empare.</p><cite class="verse__ref">Luc 6.30 · NEG</cite></figure><figure class="verse"><p class="verse__text">Ce que vous voulez que les hommes fassent pour vous, faites-le de même pour eux.</p><cite class="verse__ref">Luc 6.31 · NEG</cite></figure><figure class="verse"><p class="verse__text">Si vous aimez ceux qui vous aiment, quel gré vous en saura-t-on? Les pécheurs aussi aiment ceux qui les aiment.</p><cite class="verse__ref">Luc 6.32 · NEG</cite></figure><figure class="verse"><p class="verse__text">Si vous faites du bien à ceux qui vous font du bien, quel gré vous en saura-t-on? Les pécheurs aussi agissent de même.</p><cite class="verse__ref">Luc 6.33 · NEG</cite></figure><figure class="verse"><p class="verse__text">Et si vous prêtez à ceux de qui vous espérez recevoir, quel gré vous en saura-t-on? Les pécheurs aussi prêtent aux pécheurs, afin de recevoir la pareille.</p><cite class="verse__ref">Luc 6.34 · NEG</cite></figure><figure class="verse"><p class="verse__text">Mais aimez vos ennemis, faites du bien, et prêtez sans rien espérer. Et votre récompense sera grande, et vous serez fils du Très-Haut, car il est bon pour les ingrats et pour les méchants.</p><cite class="verse__ref">Luc 6.35 · NEG</cite></figure><figure class="verse"><p class="verse__text">Soyez donc miséricordieux, comme votre Père est miséricordieux.</p><cite class="verse__ref">Luc 6.36 · NEG</cite></figure><figure class="verse"><p class="verse__text">Ne jugez point, et vous ne serez point jugés; ne condamnez point, et vous ne serez point condamnés; absolvez, et vous serez absous.</p><cite class="verse__ref">Luc 6.37 · NEG</cite></figure><figure class="verse"><p class="verse__text">Donnez, et il vous sera donné: on versera dans votre sein une bonne mesure, serrée, secouée et qui déborde; car on vous mesurera avec la mesure dont vous vous serez servis.</p><cite class="verse__ref">Luc 6.38 · NEG</cite></figure><figure class="verse"><p class="verse__text">Il leur dit aussi cette parabole: Un aveugle peut-il conduire un aveugle? Ne tomberont-ils pas tous deux dans une fosse?</p><cite class="verse__ref">Luc 6.39 · NEG</cite></figure><figure class="verse"><p class="verse__text">Le disciple n’est pas plus que le maître; mais tout disciple accompli sera comme son maître.</p><cite class="verse__ref">Luc 6.40 · NEG</cite></figure><figure class="verse"><p class="verse__text">Pourquoi vois-tu la paille qui est dans l’œil de ton frère, et n’aperçois-tu pas la poutre qui est dans ton œil?</p><cite class="verse__ref">Luc 6.41 · NEG</cite></figure><figure class="verse"><p class="verse__text">Ou comment peux-tu dire à ton frère: Frère, laisse-moi ôter la paille qui est dans ton œil, toi qui ne vois pas la poutre qui est dans le tien? Hypocrite, ôte premièrement la poutre de ton œil, et alors tu verras comment ôter la paille qui est dans l’œil de ton frère.</p><cite class="verse__ref">Luc 6.42 · NEG</cite></figure><figure class="verse"><p class="verse__text">Ce n’est pas un bon arbre qui porte du mauvais fruit, ni un mauvais arbre qui porte du bon fruit.</p><cite class="verse__ref">Luc 6.43 · NEG</cite></figure><figure class="verse"><p class="verse__text">Car chaque arbre se reconnaît à son fruit. On ne cueille pas des figues sur des épines, et l’on ne vendange pas des raisins sur des ronces.</p><cite class="verse__ref">Luc 6.44 · NEG</cite></figure><figure class="verse"><p class="verse__text">L’homme bon tire de bonnes choses du bon trésor de son cœur, et le méchant tire de mauvaises choses de son mauvais trésor; car c’est de l’abondance du cœur que la bouche parle.</p><cite class="verse__ref">Luc 6.45 · NEG</cite></figure><figure class="verse"><p class="verse__text">Pourquoi m’appelez-vous Seigneur, Seigneur! et ne faites-vous pas ce que je dis?</p><cite class="verse__ref">Luc 6.46 · NEG</cite></figure><figure class="verse"><p class="verse__text">Je vous montrerai à qui est semblable tout homme qui vient à moi, entend mes paroles, et les met en pratique.</p><cite class="verse__ref">Luc 6.47 · NEG</cite></figure><figure class="verse"><p class="verse__text">Il est semblable à un homme qui, bâtissant une maison, a creusé, creusé profondément, et a posé le fondement sur le roc. Une inondation est venue, et le torrent s’est jeté contre cette maison, sans pouvoir l’ébranler, parce qu’elle était bien bâtie.</p><cite class="verse__ref">Luc 6.48 · NEG</cite></figure><figure class="verse"><p class="verse__text">Mais celui qui entend, et ne met pas en pratique, est semblable à un homme qui a bâti une maison sur la terre, sans fondement. Le torrent s’est jeté contre elle: aussitôt elle est tombée, et la ruine de cette maison a été grande.</p><cite class="verse__ref">Luc 6.49 · NEG</cite></figure></div></aside><div class="grille__texte"><div class="body"><p>Selon le plan de la MacArthur Study Bible et les sermons 42-⁠69 à 42-⁠90, Luc 6 relie deux grandes étapes du ministère en Galilée. D'abord, les versets 1 à 16 achèvent le bloc « L'appel de ses disciples » (5.1-⁠6.16) : l'escalade des cinq conflits commencés en Luc 5.17 (pardon, repas avec les pécheurs, jeûne, épis du sabbat, main sèche guérie le sabbat) culmine dans la rage insensée des scribes et pharisiens (6.11), en réponse à laquelle Jésus choisit douze hommes ordinaires sans aucune attache à l'établissement sacerdotal ou pharisien pour former les fondements de la nouvelle communauté (42-⁠71). Ensuite, les versets 17 à 49 ouvrent le bloc « La continuation de son œuvre » (6.17-⁠9.50) par le grand sermon qui fait pendant au Sermon sur la montagne de Matthieu 5-⁠7.</p><p>Le genre associe récits de controverse halakhique (6.1-⁠11), liste apostolique officielle encadrée par la prière (6.12-⁠16), sommaire d'affluence et de guérisons (6.17-⁠19), puis un grand discours didactique et prophétique structuré en béatitudes et malédictions symétriques (6.20-⁠26), impératifs éthiques radicaux (6.27-⁠38), maximes paraboliques (6.39-⁠45) et conclusion d'avertissement ultime (6.46-⁠49). MacArthur relève que ce discours n'est pas un simple traité de morale civique, mais un sermon sur le salut traçant la frontière entre les sauvés et les perdus (42-⁠84, 42-⁠86).</p><p>Les bornes s'enchaînent étroitement de part et d'autre : 6.1-⁠11 prolonge directement la rupture avec le « vieil habit » de Luc 5.33-⁠39, et 6.49 débouche immédiatement sur la formule de transition de Luc 7.1 (« Après avoir achevé tous ces discours devant le peuple qui l'écoutait, Jésus entra dans Capernaüm »).</p></div></div></div>
+</article>
+<div class="divider" aria-hidden="true"><span>◆</span></div>
+<article class="section reveal" id="arriere-plan">
+<header class="sec-head"><p class="kicker">Monde du texte</p><h2 class="sec-title">Arrière-plan historique et culturel</h2><p class="ref">Luc 6</p></header>
+<div class="grille"><div class="grille__texte"><p class="lead">Les deux controverses d'ouverture (6.1-⁠11) portent sur la tradition orale rabbinique qui entourait le quatrième commandement d'une multitude d'interdictions minutieuses (trente-neuf catégories d'ouvrages prohibés plus tard codifiées dans la Mishna). La loi de Moïse autorisait explicitement le voyageur affamé à cueillir des épis à la main dans le champ de son prochain (Deutéronome 23.25), mais les pharisiens assimilaient le fait d'arracher les épis à la moisson, de les froisser dans les mains au battage et de souffler la balle au vannage (42-⁠69, 42-⁠70). De même, la casuistique rabbinique n'autorisait les soins médicaux le sabbat qu'en cas de danger de mort imminent : une main atrophiée ne menaçant pas la vie dans l'heure, les scribes guettaient Jésus pour l'accuser (6.7; 42-⁠70).</p><div class="body"><p>Les douze apôtres choisis à l'aube après une nuit de prière (6.12-⁠16) reflètent la diversité sociale et politique de la Galilée (onze Galiléens et un Judéen, Judas de Kérioth, 42-⁠75, 42-⁠81) : des pêcheurs de Bethsaïda et Capernaüm (Pierre, André, Jacques, Jean), un ancien collecteur d'impôts au service de Rome (Matthieu) placé dans le même cercle qu'un zélote nationaliste anti-romain (Simon le Zélote, 42-⁠80), aucun scribe ni prêtre de Jérusalem (42-⁠71).</p><p>La scène du discours (6.17-⁠19) réunit sur un plateau montagneux près de Capernaüm une foule cosmopolite venue de toute la Judée, de Jérusalem et même du littoral païen de Tyr et de Sidon (Phénicie). L'éthique exposée en 6.27-⁠38 heurtait frontalement les traditions rabbiniques et sectaires (tels les Esséniens de Qumrân qui enseignaient la haine des ennemis, 42-⁠86), tandis que l'image de la « bonne mesure, serrée, secouée et qui déborde » versée dans le pan replié du manteau (<i>kolpos</i>, 6.38) renvoie au geste quotidien des marchands de grain sur les marchés de Palestine (42-⁠88).</p></div></div><aside class="grille__marge"><p class="marge__titre">Trois détails échappent au lecteur moderne.</p><ul class="points"><li><b>Le précédent de David et des pains de proposition (6.3-⁠4).</b> Dans le tabernacle à Nob (1 Samuel 21.1-⁠6), douze pains consacrés étaient renouvelés chaque sabbat sur la table d'or et réservés aux seuls prêtres (Lévitique 24.5-⁠9). Le sacrificateur Achimélec les remit pourtant à David, roi oint poursuivi et affamé, et à ses compagnons : Jésus démontre ainsi que la nécessité humaine et l'autorité de l'Oint priment sur un règlement cérémoniel (42-⁠69).</li><li><b>La structure en trois groupes de quatre des Douze (6.14-⁠16).</b> MacArthur relève que les quatre listes des apôtres dans le Nouveau Testament (Matthieu 10, Marc 3, Luc 6, Actes 1) répartissent toujours les douze noms en trois quatuors fixes par degré décroissant d'intimité avec Christ : Pierre ouvre invariablement le premier groupe (et la liste entière), Philippe le deuxième, Jacques fils d'Alphée le troisième, et Judas Iscariot ferme toujours la liste avec la mention de sa trahison (42-⁠72, 42-⁠81).</li><li><b>Sermon sur la montagne et Sermon dans la plaine (6.17, 20-⁠49).</b> Matthieu 5.1 situe le discours sur « la montagne », tandis que Luc 6.17 mentionne un « plateau » (<i>topou pedinou</i>, un replat à flanc de montagne après la descente du sommet de prière). MacArthur considère qu'il s'agit très vraisemblablement du même sermon résumé différemment sous l'inspiration de l'Esprit (Luc en donnant un condensé plus bref), tout en admettant que Jésus a pu reprendre des enseignements analogues en d'autres occasions (42-⁠84, 42-⁠86, 42-⁠90).</li></ul></aside></div>
+</article>
+<div class="divider" aria-hidden="true"><span>◆</span></div>
+<article class="section reveal" id="texte">
+<header class="sec-head"><p class="kicker">Établir le texte</p><h2 class="sec-title">État du texte</h2><p class="ref">Luc 6</p></header>
+<div class="grille grille--apparat"><div class="grille__tete"><p class="lead">Les variantes qui touchent le sens, la leçon que suit la NEG79 et leur portée, puis les témoins consultés et la numérotation.</p></div><div class="grille__texte"><h3 class="marge__titre">Variantes</h3><section class="variante"><h4 class="variante__ref">Luc 6.1</h4><dl class="rangs"><div><dt class="mot__label">Leçons</dt><dd><i>en sabbatō</i>, « un jour de sabbat » (SBLGNT, Nestle 1904, Westcott-Hort, Tischendorf) ou addition de l'adjectif rare <i>deuteroprōtō</i>, « un sabbat second-premier » (texte byzantin RP 2005, Église orthodoxe 1904, Textus Receptus), terme hapax d'interprétation incertaine (peut-être une glose marginale passée dans le texte).</dd></div><div><dt class="mot__label">NEG79</dt><dd>« un jour de sabbat [appelé second-premier] » : la NEG79 et la S21 placent la précision entre crochets; la LSG et la Darby l'incluent sans crochets; la NBS suit la leçon courte sans la mention.</dd></div><div><dt class="mot__label">Portée</dt><dd class="rangs__portee">Sans incidence théologique : l'épisode se déroule dans tous les cas un jour de sabbat au temps de la moisson des blés.</dd></div></dl></section><section class="variante"><h4 class="variante__ref">Luc 6.5</h4><dl class="rangs"><div><dt class="mot__label">Leçons</dt><dd><i>Kyrios estin tou sabbatou ho huios tou anthrōpou</i> (SBLGNT, Nestle 1904, Westcott-Hort, Tischendorf) ou addition de <i>kai</i>, « maître même / aussi du sabbat » (texte byzantin RP 2005, Église orthodoxe 1904, Textus Receptus, probable harmonisation avec Matthieu 12.8 et Marc 2.28).</dd></div><div><dt class="mot__label">NEG79</dt><dd>« Le Fils de l’homme est maître même du sabbat. » La NEG79, la LSG et la Darby rendent le <i>kai</i>; la S21 le met entre crochets (« [même] »); la NBS suit la leçon courte (« maître du sabbat »).</dd></div><div><dt class="mot__label">Portée</dt><dd class="rangs__portee">Dans les deux leçons, la position emphatique de <i>Kyrios</i> en tête de proposition proclame la souveraineté absolue du Fils de l'homme sur l'institution du sabbat (42-⁠69).</dd></div></dl></section><section class="variante"><h4 class="variante__ref">Luc 6.10</h4><dl class="rangs"><div><dt class="mot__label">Leçons</dt><dd><i>apokatestathē hē cheir autou</i>, « sa main fut rétablie » (SBLGNT, Nestle 1904, Westcott-Hort, Tischendorf) ou addition de <i>hygiēs hōs hē allē</i>, « saine comme l'autre » (texte byzantin RP 2005, Textus Receptus, harmonisation avec Matthieu 12.13).</dd></div><div><dt class="mot__label">NEG79</dt><dd>« et sa main fut guérie » : NEG79, LSG et NBS suivent la leçon courte; S21 place l'ajout entre crochets (« [elle fut saine comme l'autre] »); Darby suit la leçon longue.</dd></div><div><dt class="mot__label">Portée</dt><dd class="rangs__portee">Aucun effet sur le sens : le verbe <i>apokathistēmi</i> exprime déjà par lui-même une restauration complète à l'état antérieur.</dd></div></dl></section><section class="variante"><h4 class="variante__ref">Luc 6.45</h4><dl class="rangs"><div><dt class="mot__label">Leçons</dt><dd><i>ek tou ponērou propherei to ponēron</i>, « du mauvais tire ce qui est mauvais » (SBLGNT, Nestle 1904, Westcott-Hort, Tischendorf) ou addition répétée de <i>thēsaurou tēs kardias autou</i>, « du mauvais trésor de son cœur » (texte byzantin RP 2005, Église orthodoxe 1904, Textus Receptus).</dd></div><div><dt class="mot__label">NEG79</dt><dd>« et le méchant tire de mauvaises choses de son mauvais trésor » : NEG79, LSG et NBS ajoutent « trésor » pour la clarté en français, S21 met « [trésor de son cœur] » entre crochets, Darby reflète la concision du texte critique (« du mauvais produit ce qui est mauvais »).</dd></div><div><dt class="mot__label">Portée</dt><dd class="rangs__portee">Simple explicitation stylistique du parallélisme déjà évident dans la première moitié du verset.</dd></div></dl></section><section class="variante"><h4 class="variante__ref">Luc 6.48</h4><dl class="rangs"><div><dt class="mot__label">Leçons</dt><dd><i>dia to kalōs oikodomēsthai autēn</i>, « parce qu'elle avait été bien bâtie » (SBLGNT, Nestle 1904, Westcott-Hort, Tischendorf) ou <i>tethemeliōto gar epi tēn petran</i>, « car elle avait été fondée sur le roc » (texte byzantin RP 2005, Église orthodoxe 1904, Textus Receptus, harmonisation manifeste avec Matthieu 7.25).</dd></div><div><dt class="mot__label">NEG79</dt><dd>« parce qu’elle était bien bâtie » : NEG79, LSG et NBS suivent la leçon critique; S21 et Darby suivent la leçon byzantine harmonisée avec Matthieu (« parce qu'elle était fondée sur le rocher / roc »).</dd></div><div><dt class="mot__label">Portée</dt><dd class="rangs__portee">La leçon critique préserve l'accent propre de Luc sur le soin profond de la construction (« a creusé, creusé profondément, et a posé le fondement sur le roc »), déjà mentionné quelques mots plus haut.</dd></div></dl></section></div><div class="grille__marge"><h3 class="marge__titre">Témoins consultés</h3><ul class="temoins" role="list"><li>grec : SBLGNT et son apparat (sblgntapp_Luke.txt), vérifiés sur l'ensemble des versets 1 à 49</li><li>éditions grecques comparées dans verses_data.json (Nestle 1904, Westcott-Hort 1881, texte byzantin RP 2005, Église orthodoxe grecque 1904, Tischendorf 8e éd., Textus Receptus de Scrivener 1894 et Stephanus 1550)</li><li>versions françaises NEG79, LSG, S21, Darby et NBS vérifiées verset par verset</li></ul><div class="encadre"><h3 class="marge__titre">Numérotation</h3><p>Aucun écart de numérotation entre la NEG79, le SBLGNT et les sermons de MacArthur : le chapitre compte 49 versets dans tous les témoins.</p></div></div></div>
+</article>
+<div class="divider" aria-hidden="true"><span>◆</span></div>
+<article class="section reveal" id="structure">
+<header class="sec-head"><p class="kicker">Lire le texte</p><h2 class="sec-title">Structure et grammaire</h2><p class="ref">Luc 6</p></header>
+<div class="grille grille--apparat"><div class="grille__tete"><p class="lead">Le plan de la péricope, appuyé sur les marqueurs du texte, puis les observations grammaticales qui portent le sens.</p></div><div class="grille__texte"><h3 class="marge__titre">Plan de la péricope</h3><ol class="plan" role="list"><li><p class="plan__ref"><span>Luc</span> <span>6.1-⁠11</span></p><div class="plan__corps"><p class="plan__titre">Deux controverses du sabbat (épis arrachés, main sèche guérie) et fureur complotiste des pharisiens</p><p class="plan__marqueur"><span class="mot__label">Marqueur</span> parallèle temporel <i>en sabbatō</i> (6.1) et <i>en heterō sabbatō</i> (6.6), culminant dans la déclaration « maître du sabbat » (6.5) et la rage insensée (<i>anoias</i>, 6.11).</p></div></li><li><p class="plan__ref"><span>Luc</span> <span>6.12-⁠16</span></p><div class="plan__corps"><p class="plan__titre">Nuit entière de prière sur la montagne et choix souverain des douze apôtres</p><p class="plan__marqueur"><span class="mot__label">Marqueur</span> charnière narrative <i>egeneto de en tais hēmerais tautais</i> (6.12), nuit de prière et liste solennelle des Douze allant de Simon Pierre à Judas Iscariot le traître.</p></div></li><li><p class="plan__ref"><span>Luc</span> <span>6.17-⁠19</span></p><div class="plan__corps"><p class="plan__titre">Descente sur le plateau : trois cercles d'auditeurs et guérison universelle par la puissance de Christ</p><p class="plan__marqueur"><span class="mot__label">Marqueur</span> descente géographique (<i>katabas met' autōn estē epi topou pedinou</i>, 6.17) et sommaire de la puissance qui sortait de lui pour les guérir tous (6.19).</p></div></li><li><p class="plan__ref"><span>Luc</span> <span>6.20-⁠26</span></p><div class="plan__corps"><p class="plan__titre">Premier test du vrai disciple : quatre béatitudes et quatre malheurs symétriques sur la pauvreté spirituelle</p><p class="plan__marqueur"><span class="mot__label">Marqueur</span> regard fixé sur ses disciples (6.20), quatre <i>makarioi</i> (6.20-⁠22) directement mis en miroir avec quatre <i>ouai</i> (6.24-⁠26).</p></div></li><li><p class="plan__ref"><span>Luc</span> <span>6.27-⁠38</span></p><div class="plan__corps"><p class="plan__titre">Deuxième test du vrai disciple : l'amour surnaturel envers les ennemis, à l'image du Père miséricordieux</p><p class="plan__marqueur"><span class="mot__label">Marqueur</span> apostrophe sélective <i>Alla hymin legō tois akouousin</i> (« Mais je vous dis, à vous qui m'écoutez », 6.27), reprise en 6.35-⁠36 (« fils du Très-Haut... Soyez miséricordieux ») et promesse de générosité (6.37-⁠38).</p></div></li><li><p class="plan__ref"><span>Luc</span> <span>6.39-⁠45</span></p><div class="plan__corps"><p class="plan__titre">Troisième test : discernement face aux faux docteurs aveugles et hypocrites, connus par leurs fruits</p><p class="plan__marqueur"><span class="mot__label">Marqueur</span> nouvelle formule d'introduction <i>Eipen de kai parabolēn autois</i> (« Il leur dit aussi une parabole », 6.39) enchaînant quatre maximes (aveugle, disciple/maître, paille/poutre, arbre/trésor du cœur).</p></div></li><li><p class="plan__ref"><span>Luc</span> <span>6.46-⁠49</span></p><div class="plan__corps"><p class="plan__titre">Conclusion décisive : l'obéissance à la seigneurie de Christ et la parabole des deux fondations</p><p class="plan__marqueur"><span class="mot__label">Marqueur</span> question frontale « Pourquoi m'appelez-vous Seigneur, Seigneur! et ne faites-vous pas ce que je dis? » (6.46) et contraste final entre la maison inébranlable sur le roc et la grande ruine sans fondement (6.47-⁠49).</p></div></li></ol></div><div class="grille__marge"><h3 class="marge__titre">Observations grammaticales</h3><dl class="observations"><div><dt>Luc 6.5</dt><dd>Dans l'ordre des mots grecs, l'attribut <i>Kyrios</i> (« Maître / Seigneur ») est placé en toute première position avant le verbe et le sujet : <i>Kyrios estin tou sabbatou ho huios tou anthrōpou</i>. Cette antéposition emphatique affirme d'emblée la souveraineté absolue du Fils de l'homme sur la loi du sabbat.</dd></div><div><dt>Luc 6.12-⁠13</dt><dd>L'imparfait périphrastique <i>ēn dianyktereuōn</i> (6.12, hapax du NT signifiant « passer toute la nuit éveillé à veiller ») souligne l'effort soutenu de prière toute la nuit. Au verset 13, le participe aoriste moyen <i>eklexamenos</i> (« ayant choisi pour lui-même parmi eux ») souligne l'initiative personnelle et souveraine de Jésus dans la sélection des Douze.</dd></div><div><dt>Luc 6.20-⁠26</dt><dd>Les quatre béatitudes (6.20-⁠22) opposent le présent de la détresse (<i>peinōntes nyn</i>, <i>klaiontes nyn</i>, participes présents avec « maintenant ») au présent assuré du royaume (<i>estin</i>, 6.20) et aux futurs de consolation (<i>chortasthēsesthe</i>, <i>gelasete</i>). En 6.24, le présent indicatif <i>apechete</i> (« vous recevez déjà en totalité », terme commercial de quittance) signifie que les riches satisfaits ont déjà touché toute leur récompense ici-bas.</dd></div><div><dt>Luc 6.27-⁠38</dt><dd>L'auditoire spirituellement réceptif est désigné par le participe présent <i>tois akouousin</i> (« à vous qui écoutez vraiment », 6.27). Tous les commandements qui suivent sont au présent impératif (<i>agapate</i>, <i>poieite</i>, <i>eulogeite</i>, <i>proseuchesthe</i>, <i>ginesthe</i>, <i>mē krinete</i>, <i>apolyete</i>, <i>didote</i>), prescrivant un mode de vie continu et habituel. En 6.37, la double négation forte <i>ou mē</i> + subjonctif aoriste passif (<i>ou mē krithēte</i>, <i>ou mē katadikasthēte</i>) renforce la promesse (« vous ne serez certainement pas jugés »).</dd></div><div><dt>Luc 6.46-⁠49</dt><dd>La répétition du vocatif <i>Kyrie, kyrie</i> (« Seigneur, Seigneur! », 6.46) traduit une déférence verbale intense immédiatement démentie par le présent indicatif <i>ou poieite</i> (« vous ne pratiquez pas »). Au verset 47, les trois participes présents coordonnés sous un seul article (<i>ho erchomenos... kai akouōn... kai poiōn</i>) décrivent le vrai disciple comme une seule démarche continue : venir, écouter et mettre en pratique. Par contraste, au verset 49, les participes aoristes <i>akousas kai mē poiēsas</i> résument l'auditeur stérile dont la maison s'effondre aussitôt (<i>euthys synepesen</i>).</dd></div></dl></div></div>
+</article>
+<div class="divider" aria-hidden="true"><span>◆</span></div>
+<article class="section reveal" id="mots-cles">
+<header class="sec-head"><p class="kicker">Vocabulaire</p><h2 class="sec-title">Étude des mots-clés</h2><p class="ref">Cinq mots-clés</p></header>
+<p class="lead">Cinq mots portent le poids théologique du passage. Le sens vient du lexique; les versions montrent des rendus, non le sens.</p><nav class="mots-index" aria-label="Mots étudiés"><a href="#mot-1">apôtres</a><a href="#mot-2">Heureux</a><a href="#mot-3">Aimez</a><a href="#mot-4">miséricordieux</a><a href="#mot-5">accompli</a></nav><p class="mots-legende">Traductions comparées : en relief, les versions qui s'écartent de la NEG79.</p><div class="mots-cartes"><article class="mot" id="mot-1"><header class="mot__tete"><h3 class="mot__fr">apôtres</h3><p class="mot__translit">apostolous (apostolos)</p></header><p class="mot__sens"><span class="mot__label">Sens littéral</span>délégué, messager, envoyé muni d'un mandat officiel</p><p class="mot__champ"><span class="mot__label">Lexique · Thayer</span>Thayer distingue trois emplois : (1) délégué, messager envoyé avec un mandat officiel (correspondant à l'hébreu rabbinique <i>shaliach</i>; Jean 13.16; 2 Corinthiens 8.23; Hébreux 3.1 pour Christ); (2) par excellence, les douze disciples que Christ choisit hors de la multitude pour être ses compagnons constants et les hérauts du royaume de Dieu, citant expressément Luc 6.13, Matthieu 10.1-⁠4, Actes 1.26 et Apocalypse 21.14 (et Paul appelé directement par le Christ ressuscité); (3) dans un sens plus large, d'autres messagers des Églises (Actes 14.14).<span class="mot__label" style="margin-top:.9rem">Lecture retenue</span>MacArthur oppose <i>mathētēs</i> (« élève, apprenant », la foule des disciples) à <i>apostolos</i> (« envoyé, messager officiel », le <i>shaliach</i> investi de l'autorité du Maître) : Jésus choisit douze hommes ordinaires non parmi les élites religieuses d'Israël mais parmi des gens communs pour en faire les prédicateurs fondateurs de l'Église et les garants de la révélation néotestamentaire (42-⁠71, 42-⁠75, 42-⁠83). Le lexique et l'exégèse concordent exactement.</p><ul class="mot__trad" aria-label="Traductions comparées"><li><b>S21</b> apôtres</li><li><b>NEG79</b> apôtres</li><li><b>Darby</b> apôtres</li><li><b>LSG</b> apôtres</li><li><b>NBS</b> apôtres</li></ul></article><article class="mot" id="mot-2"><header class="mot__tete"><h3 class="mot__fr">Heureux</h3><p class="mot__translit">makarioi (makarios)</p></header><p class="mot__sens"><span class="mot__label">Sens littéral</span>bienheureux, hautement favorisé</p><p class="mot__champ"><span class="mot__label">Lexique · Thayer</span>Thayer définit <i>makarios</i> comme « béni, heureux » (appliqué à Dieu en 1 Timothée 1.11 et 6.15), et souligne que dans les formules de félicitation correspondant à l'hébreu <i>ashrê</i> (Psaume 1.1), le mot proclame l'état objectif de faveur de celui qui est décrit par le nom ou le participe suivant, citant expressément Luc 6.20-⁠22 et Matthieu 5.3-⁠11.<span class="mot__label" style="margin-top:.9rem">Lecture retenue</span>MacArthur précise que <i>makarioi</i> ne désigne pas une émotion passagère mais la condition la plus favorisée qui soit, celle de l'homme qui appartient au royaume de Dieu par grâce, en contraste paradoxal avec les quatre malédictions (<i>ouai</i>) qui frappent ceux qui se croient spirituellement riches et satisfaits (42-⁠84, 42-⁠86). Le lexique et la lecture de MacArthur concordent.</p><ul class="mot__trad" aria-label="Traductions comparées"><li><b>S21</b> Heureux</li><li><b>NEG79</b> Heureux</li><li class="ecart"><b>Darby</b> Bienheureux</li><li><b>LSG</b> Heureux</li><li><b>NBS</b> Heureux</li></ul></article><article class="mot" id="mot-3"><header class="mot__tete"><h3 class="mot__fr">Aimez</h3><p class="mot__translit">agapate (agapaō)</p></header><p class="mot__sens"><span class="mot__label">Sens littéral</span>aimer, être rempli de bienveillance active envers quelqu'un</p><p class="mot__champ"><span class="mot__label">Lexique · Thayer</span>Thayer définit <i>agapaō</i> comme « aimer, être plein de bienveillance et la manifester », rechercher le bien de la personne aimée (Matthieu 5.43-⁠44; Romains 13.8; Éphésiens 5.25), employé suprêmement pour la bienveillance rédemptrice de Dieu qui a donné son Fils (Jean 3.16; 1 Jean 4.10) et de Christ qui s'est livré lui-même (Galates 2.20), ainsi que pour l'amour d'obéissance envers Dieu (Matthieu 22.37).<span class="mot__label" style="margin-top:.9rem">Lecture retenue</span>MacArthur insiste sur le caractère surnaturel et évangélique de cet amour commandé en Luc 6.27 et 6.35 : les pécheurs savent pratiquer un amour réciproque envers ceux qui les aiment (6.32-⁠34), mais aimer ses ennemis en leur faisant du bien, en les bénissant et en priant pour leur salut n'est possible qu'à ceux dont le cœur a été transformé par Dieu, rendant ainsi l'Évangile crédible (42-⁠86 à 42-⁠88). Le lexique et l'exégèse se renforcent mutuellement.</p><ul class="mot__trad" aria-label="Traductions comparées"><li><b>S21</b> Aimez</li><li><b>NEG79</b> Aimez</li><li><b>Darby</b> Aimez</li><li><b>LSG</b> Aimez</li><li><b>NBS</b> aimez</li></ul></article><article class="mot" id="mot-4"><header class="mot__tete"><h3 class="mot__fr">miséricordieux</h3><p class="mot__translit">oiktirmones (oiktirmōn)</p></header><p class="mot__sens"><span class="mot__label">Sens littéral</span>miséricordieux, compatissant</p><p class="mot__champ"><span class="mot__label">Lexique · Thayer</span>Thayer relève que cet adjectif n'apparaît que deux fois dans le Nouveau Testament (Luc 6.36 et Jacques 5.11), où il traduit l'hébreu <i>rachum</i> (« compatissant, miséricordieux ») de la Septante (Exode 34.6; Psaume 103.8), et note qu'en grec classique c'était un terme poétique correspondant au plus courant <i>eleēmōn</i>.<span class="mot__label" style="margin-top:.9rem">Lecture retenue</span>MacArthur distingue finement la bonté du verset 35 (<i>chrēstos</i> : donner positivement aux ingrats ce qu'ils ne méritent pas) de la miséricorde du verset 36 (<i>oiktirmōn</i> : retenir le jugement et la condamnation mérités, ne pas juger ni condamner avec vengeance mais pardonner comme le Père, 6.37; 42-⁠88). La variété des traductions françaises (« miséricordieux » en NEG79/Darby/LSG, « pleins de compassion » en S21, « magnanimes » en NBS) reflète cette richesse.</p><ul class="mot__trad" aria-label="Traductions comparées"><li class="ecart"><b>S21</b> pleins de compassion</li><li><b>NEG79</b> miséricordieux</li><li><b>Darby</b> miséricordieux</li><li><b>LSG</b> miséricordieux</li><li class="ecart"><b>NBS</b> magnanimes</li></ul></article><article class="mot" id="mot-5"><header class="mot__tete"><h3 class="mot__fr">accompli</h3><p class="mot__translit">katērtismenos (katartizō)</p></header><p class="mot__sens"><span class="mot__label">Sens littéral</span>rendu apte, ajusté, complètement formé</p><p class="mot__champ"><span class="mot__label">Lexique · Thayer</span>Thayer définit le verbe comme « rendre <i>artios</i>, c'est-à-dire apte, sain, complet », d'où trois emplois : (a) réparer, raccommoder des filets (Matthieu 4.21; Marc 1.19); (b) équiper, agencer, former l'esprit, citant expressément Luc 6.40 (« une fois pleinement instruit et équipé, tout disciple sera comme son maître »); (c) au sens moral, affermir, restaurer, perfectionner (Galates 6.1; 1 Pierre 5.10; Hébreux 13.21).<span class="mot__label" style="margin-top:.9rem">Lecture retenue</span>MacArthur place Luc 6.40 dans son exposé sur les quatre dangers des faux docteurs (6.39-⁠45) : un élève ne dépassera jamais le plafond spirituel de son maître; lorsqu'il aura été pleinement formé (<i>katartizō</i>) par un guide aveugle et hypocrite comme les pharisiens, il lui ressemblera exactement et tombera avec lui dans la fosse (42-⁠89). Le sens « bien formé » (S21, NBS) traduit directement l'acception (b) relevée par Thayer pour ce verset.</p><ul class="mot__trad" aria-label="Traductions comparées"><li class="ecart"><b>S21</b> bien formé</li><li><b>NEG79</b> accompli</li><li><b>Darby</b> accompli</li><li><b>LSG</b> accompli</li><li class="ecart"><b>NBS</b> bien formé</li></ul></article></div>
+</article>
+<div class="divider" aria-hidden="true"><span>◆</span></div>
+<article class="section reveal" id="commentateurs">
+<header class="sec-head"><p class="kicker">Perspective MacArthur</p><h2 class="sec-title">Apports des commentateurs</h2><p class="ref">Luc 6</p></header>
+<div class="grille"><div class="grille__tete"><p class="lead">Luc 6 consomme la rupture entre Jésus et l'établissement religieux apostat d'Israël, fonde la nouvelle direction apostolique dans la prière, puis déploie dans le Sermon dans la plaine la ligne de partage radicale entre le vrai disciple sauvé par grâce et l'auditeur religieux voué à la ruine (42-⁠69 à 42-⁠90).</p></div><aside class="grille__marge grille__marge--collante"><nav class="sommaire" aria-label="Dans cette section"><p class="sommaire__titre">Dans cette section</p><ol><li><a href="#t1-luc-6-1-11-la-verite-divine-contre-la-tradition-humaine-du-sabbat"><span class="sommaire__ref">Luc 6.1-⁠11</span><span class="sommaire__lib">La vérité divine contre la tradition humaine du sabbat</span></a></li><li><a href="#t2-luc-6-12-16-une-nuit-de-priere-et-douze-hommes-ordinaires"><span class="sommaire__ref">Luc 6.12-⁠16</span><span class="sommaire__lib">Une nuit de prière et douze hommes ordinaires</span></a></li><li><a href="#t3-luc-6-17-26-la-foule-sur-le-plateau-et-le-paradoxe-des-beatitudes"><span class="sommaire__ref">Luc 6.17-⁠26</span><span class="sommaire__lib">La foule sur le plateau et le paradoxe des béatitudes</span></a></li><li><a href="#t4-luc-6-27-38-l-amour-surnaturel-du-royaume-envers-les-ennemis"><span class="sommaire__ref">Luc 6.27-⁠38</span><span class="sommaire__lib">L'amour surnaturel du royaume envers les ennemis</span></a></li><li><a href="#t5-luc-6-39-49-discernement-face-aux-faux-docteurs-et-soumission-a-la-seigneurie-de-christ"><span class="sommaire__ref">Luc 6.39-⁠49</span><span class="sommaire__lib">Discernement face aux faux docteurs et soumission à la seigneurie de Christ</span></a></li></ol></nav><details class="sources"><summary><span class="sources__niveau">Niveau 1</span>Sources de l'exposition : 22 sermons Grace to You</summary><div class="sources__corps"><p>Niveau 1 : sermons Grace to You sur Luc 6 (42-⁠69 à 42-⁠90) et introduction de la MacArthur Study Bible</p><div class="table-wrap"><table class="mots"><thead><tr><th scope="col">Code</th><th scope="col">Sermon</th><th scope="col">Passage</th></tr></thead><tbody><tr><th scope="row"><span class="mot-fr">42-69</span></th><td><a href="https://www.gty.org/sermons/42-69" target="_blank" rel="noopener">Jesus: The Divine Truth-Teller</a></td><td>Lc 6.1-⁠5</td></tr><tr><th scope="row"><span class="mot-fr">42-70</span></th><td><a href="https://www.gty.org/sermons/42-70" target="_blank" rel="noopener">Divine Truth Confronts Human Tradition</a></td><td>Lc 6.6-⁠11</td></tr><tr><th scope="row"><span class="mot-fr">42-71</span></th><td><a href="https://www.gty.org/sermons/42-71" target="_blank" rel="noopener">Common Men, Uncommon Calling</a></td><td>Lc 6.12-⁠13</td></tr><tr><th scope="row"><span class="mot-fr">42-72</span></th><td><a href="https://www.gty.org/sermons/42-72" target="_blank" rel="noopener">Common Men, Uncommon Calling: Peter, Part 1</a></td><td>Lc 6.14</td></tr><tr><th scope="row"><span class="mot-fr">42-73</span></th><td><a href="https://www.gty.org/sermons/42-73" target="_blank" rel="noopener">Common Men, Uncommon Calling: Peter, Part 2</a></td><td>Lc 6.14</td></tr><tr><th scope="row"><span class="mot-fr">42-74</span></th><td><a href="https://www.gty.org/sermons/42-74" target="_blank" rel="noopener">Common Men, Uncommon Calling: Peter, Part 3</a></td><td>Lc 6.14</td></tr><tr><th scope="row"><span class="mot-fr">42-75</span></th><td><a href="https://www.gty.org/sermons/42-75" target="_blank" rel="noopener">Common Men, Uncommon Calling: Andrew and James</a></td><td>Lc 6.14</td></tr><tr><th scope="row"><span class="mot-fr">42-76</span></th><td><a href="https://www.gty.org/sermons/42-76" target="_blank" rel="noopener">Common Men, Uncommon Calling: John</a></td><td>Lc 6.14</td></tr><tr><th scope="row"><span class="mot-fr">42-77</span></th><td><a href="https://www.gty.org/sermons/42-77" target="_blank" rel="noopener">Common Men, Uncommon Calling: Phillip</a></td><td>Lc 6.14</td></tr><tr><th scope="row"><span class="mot-fr">42-78</span></th><td><a href="https://www.gty.org/sermons/42-78" target="_blank" rel="noopener">Common Men, Uncommon Calling: Nathanael</a></td><td>Lc 6.14</td></tr><tr><th scope="row"><span class="mot-fr">42-79</span></th><td><a href="https://www.gty.org/sermons/42-79" target="_blank" rel="noopener">Common Men, Uncommon Calling: Matthew and Thomas</a></td><td>Lc 6.15</td></tr><tr><th scope="row"><span class="mot-fr">42-80</span></th><td><a href="https://www.gty.org/sermons/42-80" target="_blank" rel="noopener">Common Men, Uncommon Calling: James, Simon and Judas</a></td><td>Lc 6.15-⁠16</td></tr><tr><th scope="row"><span class="mot-fr">42-81</span></th><td><a href="https://www.gty.org/sermons/42-81" target="_blank" rel="noopener">Common Men, Uncommon Calling: Judas Iscariot, Part 1</a></td><td>Lc 6.16</td></tr><tr><th scope="row"><span class="mot-fr">42-82</span></th><td><a href="https://www.gty.org/sermons/42-82" target="_blank" rel="noopener">Common Men, Uncommon Calling: Judas Iscariot, Part 2</a></td><td>Lc 6.16</td></tr><tr><th scope="row"><span class="mot-fr">42-83</span></th><td><a href="https://www.gty.org/sermons/42-83" target="_blank" rel="noopener">The Popularity and Power of Jesus</a></td><td>Lc 6.17-⁠19</td></tr><tr><th scope="row"><span class="mot-fr">42-84</span></th><td><a href="https://www.gty.org/sermons/42-84" target="_blank" rel="noopener">The Character of a True Christian, Part 1</a></td><td>Lc 6.20-⁠23</td></tr><tr><th scope="row"><span class="mot-fr">42-85</span></th><td><a href="https://www.gty.org/sermons/42-85" target="_blank" rel="noopener">The Character of a True Christian, Part 2</a></td><td>Lc 6.23-⁠26</td></tr><tr><th scope="row"><span class="mot-fr">42-86</span></th><td><a href="https://www.gty.org/sermons/42-86" target="_blank" rel="noopener">The Commands of Kingdom Love</a></td><td>Lc 6.27-⁠28</td></tr><tr><th scope="row"><span class="mot-fr">42-87</span></th><td><a href="https://www.gty.org/sermons/42-87" target="_blank" rel="noopener">The Actions of Kingdom Love</a></td><td>Lc 6.29-⁠30</td></tr><tr><th scope="row"><span class="mot-fr">42-88</span></th><td><a href="https://www.gty.org/sermons/42-88" target="_blank" rel="noopener">The Content of Kingdom Love</a></td><td>Lc 6.31-⁠38</td></tr><tr><th scope="row"><span class="mot-fr">42-89</span></th><td><a href="https://www.gty.org/sermons/42-89" target="_blank" rel="noopener">The Danger of Following the Wrong Spiritual Teacher</a></td><td>Lc 6.39-⁠45</td></tr><tr><th scope="row"><span class="mot-fr">42-90</span></th><td><a href="https://www.gty.org/sermons/42-90" target="_blank" rel="noopener">The Ultimate Religious Decision</a></td><td>Lc 6.46-⁠49</td></tr></tbody></table></div></div></details></aside><div class="grille__texte"><div class="body"><h3 class="intertitre" id="t1-luc-6-1-11-la-verite-divine-contre-la-tradition-humaine-du-sabbat"><span class="intertitre__ref">Luc 6.1-⁠11</span>La vérité divine contre la tradition humaine du sabbat</h3><p>Dans les sermons 42-⁠69 et 42-⁠70, MacArthur explique que Jésus provoque délibérément la confrontation sur le terrain le plus sacré du légalisme pharisien : le sabbat transformé en fardeau d'interdictions humaines. Quand les pharisiens reprochent aux disciples d'arracher et de froisser quelques épis, Jésus rappelle l'épisode de David et des pains de proposition (1 Samuel 21) pour montrer que la loi cérémonielle cède devant le besoin humain, puis proclame avec emphase en grec : « Seigneur du sabbat est le Fils de l'homme » (6.5; 42-⁠69). Un autre sabbat, devant un homme à la main droite atrophiée, Jésus dévoile l'hypocrisie de ses accusateurs qui guettent un motif de condamnation (« Est-il permis... de sauver une personne ou de la tuer? », 6.9) et guérit l'homme par une simple parole. La réaction finale dévoile l'état de leur cœur : ils sont remplis d'une fureur insensée (<i>anoia</i>, privation de raison) et commencent à comploter contre lui (6.11; 42-⁠70).</p><h3 class="intertitre" id="t2-luc-6-12-16-une-nuit-de-priere-et-douze-hommes-ordinaires"><span class="intertitre__ref">Luc 6.12-⁠16</span>Une nuit de prière et douze hommes ordinaires</h3><p>Le sermon 42-⁠71 souligne l'enjeu de cette étape : à moins de deux ans de la croix (42-⁠74), Jésus rejette tout l'appareil des scribes, prêtres et pharisiens et passe une nuit entière en prière (<i>dianyktereuōn</i>) avant de choisir douze hommes ordinaires pour en faire ses « apôtres » (envoyés officiels, <i>shaliach</i>, 42-⁠83). Dans les onze messages biographiques suivants (42-⁠72 à 42-⁠82), MacArthur analyse la structure en trois groupes de quatre et montre comment le Seigneur façonne des tempéraments opposés : Pierre, chef impétueux brisé et restauré pour devenir le grand prédicateur de la Pentecôte (42-⁠72 à 42-⁠74); André, l'homme de l'ombre qui amène son frère à Christ (42-⁠75); Matthieu le publicain réuni dans la même fraternité que Simon le Zélote anti-romain (42-⁠79, 42-⁠80); et enfin la tragédie de Judas Iscariot, avertissement terrible sur l'endurcissement au plus près de Christ et preuve que la pire trahison humaine accomplit le plan prophétique de Dieu (Psaume 41.9) sans jamais excuser la culpabilité du traître (42-⁠81, 42-⁠82).</p><h3 class="intertitre" id="t3-luc-6-17-26-la-foule-sur-le-plateau-et-le-paradoxe-des-beatitudes"><span class="intertitre__ref">Luc 6.17-⁠26</span>La foule sur le plateau et le paradoxe des béatitudes</h3><p>Le sermon 42-⁠83 distingue les trois cercles réunis autour de Jésus sur le plateau (les douze apôtres, la foule mixte des disciples/apprenants et la multitude curieuse du peuple <i>laos</i>) ainsi que la triple puissance (mentale, physique et spirituelle) qui manifeste sa divinité et préfigure le ciel. Dans 42-⁠84 et 42-⁠85, MacArthur montre que le sermon de 6.20-⁠49 (version lucanienne du Sermon sur la montagne) n'est pas un code d'éthique sociale mais un sermon sur le salut qui sépare les bénis des maudits. Le premier test du vrai disciple porte sur sa vision de lui-même : contrairement à la religion pharisienne fière de ses mérites, le vrai disciple se reconnaît spirituellement pauvre comme un mendiant (<i>ptōchos</i>, 6.20), affamé d'une justice qu'il ne possède pas (6.21), pleurant sur son péché dans la repentance (6.21) et prêt à être haï et chassé à cause du Fils de l'homme (6.22-⁠23). À l'inverse, les quatre malheurs (6.24-⁠26) frappent les autosatisfaits qui se croient spirituellement riches, rassasiés, insouciants et acclamés comme les faux prophètes.</p><h3 class="intertitre" id="t4-luc-6-27-38-l-amour-surnaturel-du-royaume-envers-les-ennemis"><span class="intertitre__ref">Luc 6.27-⁠38</span>L'amour surnaturel du royaume envers les ennemis</h3><p>Les sermons 42-⁠86 à 42-⁠88 exposent le deuxième test du vrai disciple, adressé « à vous qui écoutez » (6.27, ceux dont Dieu a ouvert les oreilles) : sa conduite envers les autres, et spécialement envers ses ennemis. MacArthur en développe les quatre commandements (aimer, faire du bien, bénir, prier pour les persécuteurs, 6.27-⁠28), les quatre réactions vulnérables de non-vengeance qui laissent la vengeance à Dieu (6.29-⁠30; 42-⁠87), la règle d'or positive qui surpasse les maximes négatives des philosophes païens (6.31), le contraste avec l'amour purement réciproque des pécheurs (6.32-⁠34), et l'objectif missionnaire (6.35-⁠38) : en manifestant la bonté et la miséricorde du Père qui s'abstient de juger de façon vindicative, pardonne et donne sans compter, le croyant prouve qu'il est fils du Très-Haut et rend l'Évangile crédible (42-⁠88).</p><h3 class="intertitre" id="t5-luc-6-39-49-discernement-face-aux-faux-docteurs-et-soumission-a-la-seigneurie-de-christ"><span class="intertitre__ref">Luc 6.39-⁠49</span>Discernement face aux faux docteurs et soumission à la seigneurie de Christ</h3><p>Dans 42-⁠89, MacArthur applique les versets 39-⁠45 au troisième test : rompre avec les faux guides spirituels (les pharisiens et scribes), qui cumulent quatre dangers mortels : ils sont aveugles sans vérité (6.39), purement terrestres et limitant leurs élèves pleinement formés (<i>katartizō</i>) à leur propre niveau (6.40), hypocrites incapables d'aider autrui à cause de la poutre dans leur œil (6.41-⁠42) et mauvais par nature, comme un arbre mauvais qui ne produit que des fruits mauvais et une bouche qui déborde du trésor corrompu du cœur (6.43-⁠45). Enfin, dans 42-⁠90, la question finale « Pourquoi m'appelez-vous Seigneur, Seigneur! et ne faites-vous pas ce que je dis? » (6.46) tranche la décision religieuse ultime : admirer Jésus et lui donner un titre de révérence ne sauve personne. Seul celui qui vient à lui, entend sa parole et la met en pratique bâtit sur le roc inébranlable de l'Évangile; l'auditeur passif bâtit sur le sol sans fondement et court vers une ruine soudaine et définitive au jour du torrent du jugement (6.47-⁠49; 42-⁠90).</p></div><p class="marge__titre">Indices du texte</p><ul class="points"><li><b>Luc 6.5 et 6.9-⁠11.</b> La revendication directe « Le Fils de l'homme est maître même du sabbat » (6.5) suivie de l'alternative morale « faire du bien ou faire du mal, sauver une personne ou la tuer » (6.9) dévoile le cœur meurtrier des pharisiens, qui répondent à une guérison par la fureur et le complot (6.11).</li><li><b>Luc 6.12-⁠13.</b> Luc lie explicitement la nuit entière de prière à Dieu (6.12) à l'appel matinal et au choix des douze apôtres (6.13), soulignant que la fondation du collège apostolique procède directement de la communion entre le Fils et le Père.</li><li><b>Luc 6.20-⁠26.</b> La symétrie exacte entre les quatre béatitudes (pauvres, affamés, pleurant, haïs) et les quatre malheurs (riches, rassasiés, riant, loués de tous) montre que Jésus oppose deux catégories spirituelles irréconciliables, non de simples nuances socio-économiques.</li><li><b>Luc 6.32-⁠36.</b> La triple répétition « Les pécheurs aussi... » (6.32, 33, 34) fonde l'argument du texte : ce qui distingue les « fils du Très-Haut » est un amour non réciproque qui imite la bonté et la miséricorde du Père envers les ingrats et les méchants.</li><li><b>Luc 6.43-⁠45.</b> Le principe « chaque arbre se connaît à son fruit » (6.44) est appliqué directement au cœur humain et à la parole (6.45) : le fruit extérieur ne crée pas la bonté de l'arbre, il révèle la nature du trésor intérieur.</li><li><b>Luc 6.46-⁠49.</b> Les deux bâtisseurs entendent exactement les mêmes paroles de Jésus; la seule différence qui décide de la survie ou de la grande ruine face au torrent est « mettre en pratique » (6.47) contre « ne pas mettre en pratique » (6.49).</li></ul></div></div>
+</article>
+<div class="divider" aria-hidden="true"><span>◆</span></div>
+<article class="section reveal" id="renvois">
+<header class="sec-head"><p class="kicker">Échos bibliques</p><h2 class="sec-title">Renvois et passages parallèles</h2><p class="ref">Sept passages</p></header>
+<p class="lead">Sept passages éclairent le texte.</p><div class="renvois"><article class="renvoi"><div class="renvoi__head"><span class="renvoi__ref">1 Samuel 21.1-⁠6</span><span class="renvoi__tag">Citation ou allusion</span></div><p class="renvoi__desc">Luc 6.3-⁠4 renvoie à l'épisode de 1 Samuel 21.1-⁠6 selon le texte hébreu massorétique et la Septante (David affamé entrant dans la maison de Dieu à Nob et mangeant les pains de proposition réservés aux prêtres en Lévitique 24.5-⁠9) pour réfuter le légalisme sabbatique des pharisiens.</p></article><article class="renvoi"><div class="renvoi__head"><span class="renvoi__ref">Deutéronome 23.25</span><span class="renvoi__tag">Arrière-plan AT</span></div><p class="renvoi__desc">La loi de Moïse autorisait explicitement à cueillir des épis à la main dans les blés du prochain, démontrant que les disciples n'enfreignaient en Luc 6.1 aucune loi divine mais seulement la tradition orale pharisienne.</p></article><article class="renvoi"><div class="renvoi__head"><span class="renvoi__ref">Matthieu 5.1-⁠7.29</span><span class="renvoi__tag">Parallèle direct</span></div><p class="renvoi__desc">Version étendue du Sermon sur la montagne correspondant au discours de Luc 6.20-⁠49 : Matthieu explicite la portée spirituelle des béatitudes (« pauvres en esprit », « faim et soif de la justice », Matthieu 5.3, 6) et conclut par la même parabole des deux maisons sur le roc et sur le sable (Matthieu 7.21-⁠27).</p></article><article class="renvoi"><div class="renvoi__head"><span class="renvoi__ref">Marc 2.23-⁠3.19</span><span class="renvoi__tag">Parallèle direct</span></div><p class="renvoi__desc">Parallèle synoptique qui présente exactement la même séquence que Luc 6.1-⁠16 : épis arrachés le sabbat, main sèche guérie, complot meurtrier (avec les hérodiens en Marc 3.6) et choix des douze apôtres sur la montagne.</p></article><article class="renvoi"><div class="renvoi__head"><span class="renvoi__ref">Psaume 41.9</span><span class="renvoi__tag">Arrière-plan AT</span></div><p class="renvoi__desc">« Celui-là même avec qui j'étais en paix... celui qui mangeait mon pain, lève le talon contre moi » : prophétie de la trahison de Judas Iscariot, déjà annoncé comme « celui qui devint traître » en Luc 6.16 (Jean 13.18; 42-⁠81, 42-⁠82).</p></article><article class="renvoi"><div class="renvoi__head"><span class="renvoi__ref">Romains 12.17-⁠21</span><span class="renvoi__tag">Lien thématique</span></div><p class="renvoi__desc">Paul développe l'éthique de Luc 6.27-⁠36 pour l'Église : bénir les persécuteurs, ne pas se venger soi-même en laissant agir la colère de Dieu et vaincre le mal par le bien (42-⁠86).</p></article><article class="renvoi"><div class="renvoi__head"><span class="renvoi__ref">Jacques 1.22-⁠25</span><span class="renvoi__tag">Lien thématique</span></div><p class="renvoi__desc">« Mettez en pratique la parole, et ne vous bornez pas à l'écouter, en vous trompant vous-mêmes par de faux raisonnements » : Jacques reprend directement l'avertissement final de Jésus en Luc 6.46-⁠49 (42-⁠90).</p></article></div>
+</article>
+<div class="divider" aria-hidden="true"><span>◆</span></div>
+<article class="section reveal" id="themes">
+<header class="sec-head"><p class="kicker">Doctrine</p><h2 class="sec-title">Thèmes théologiques</h2><p class="ref">Quatre axes</p></header>
+<p class="lead">Pour chaque thème, ce que le texte affirme, puis ce qu'il demande à l'assemblée.</p><div class="themes"><section class="theme"><h3 class="theme__title">La seigneurie de Christ sur la loi et contre la tradition humaine</h3><div class="theme__grid"><div class="theme__part"><p class="theme__label">Dans le texte</p><p>Jésus déclare que « le Fils de l'homme est maître même du sabbat » (6.5) et oppose la miséricorde qui guérit et sauve la vie (6.9-⁠10) aux traditions pharisiennes qui remplissent ses adversaires de fureur (6.11).</p></div><div class="theme__part"><p class="theme__label">Ancrage doctrinal</p><p>Christologie (autorité souveraine du Fils de l'homme sur les institutions de l'ancienne alliance) et bibliologie (autorité suprême de l'Écriture sur les traditions religieuses humaines) dans <i>Biblical Doctrine</i> (42-⁠69, 42-⁠70).</p></div><div class="theme__part"><p class="theme__label">Révélation progressive</p><p>En affirmant sa maîtrise sur le sabbat, Jésus prépare l'accomplissement du repos sabbatique dans sa propre œuvre rédemptrice (Matthieu 11.28; Colossiens 2.16-⁠17; Hébreux 4.9-⁠10).</p></div><div class="theme__part theme__part--app"><p class="theme__label">Pour votre assemblée</p><p>Toute tradition religieuse qui étouffe la miséricorde et se substitue à la Parole de Dieu devient un obstacle à Christ : le chrétien soumet ses pratiques à l'Écriture seule.</p></div></div></section><section class="theme"><h3 class="theme__title">Le choix souverain de témoins ordinaires pour fonder l'Église</h3><div class="theme__grid"><div class="theme__part"><p class="theme__label">Dans le texte</p><p>Après avoir passé « toute la nuit à prier Dieu » (6.12), Jésus appelle ses disciples et « en choisit douze, auxquels il donna le nom d'apôtres » (6.13), hommes communs aux origines contrastées incluant même Judas « qui devint traître » (6.14-⁠16).</p></div><div class="theme__part"><p class="theme__label">Ancrage doctrinal</p><p>Ecclésiologie (fondation unique et non reproductible de l'apostolat) et théologie propre (souveraineté de Dieu s'exerçant sans abolir la responsabilité morale humaine, y compris dans le cas de Judas) dans <i>Biblical Doctrine</i> (42-⁠71, 42-⁠81, 42-⁠82).</p></div><div class="theme__part"><p class="theme__label">Révélation progressive</p><p>Les douze apôtres correspondent symboliquement aux douze tribus d'Israël (Luc 22.30; Apocalypse 21.14) et posent, avec les prophètes, le fondement doctrinal unique de l'Église (Éphésiens 2.20).</p></div><div class="theme__part theme__part--app"><p class="theme__label">Pour votre assemblée</p><p>Dieu ne dépend ni des titres académiques ni du prestige social pour bâtir son Église : il façonne des croyants ordinaires par sa Parole et son Esprit, tandis que le sort tragique de Judas avertit qu'une grande proximité extérieure avec Christ ne remplace jamais une conversion véritable.</p></div></div></section><section class="theme"><h3 class="theme__title">L'amour surnaturel envers les ennemis, marque des fils du Très-Haut</h3><div class="theme__grid"><div class="theme__part"><p class="theme__label">Dans le texte</p><p>« Aimez vos ennemis, faites du bien à ceux qui vous haïssent, bénissez ceux qui vous maudissent, priez pour ceux qui vous maltraitent » (6.27-⁠28); « vous serez fils du Très-Haut, car il est bon pour les ingrats et pour les méchants. Soyez donc miséricordieux, comme votre Père est miséricordieux » (6.35-⁠36).</p></div><div class="theme__part"><p class="theme__label">Ancrage doctrinal</p><p>Sotériologie et éthique chrétienne : la vie nouvelle produite par la grâce manifeste le caractère même de Dieu et authentifie la filiation spirituelle (<i>Biblical Doctrine</i>; 42-⁠86 à 42-⁠88).</p></div><div class="theme__part"><p class="theme__label">Révélation progressive</p><p>En dépassant la réciprocité naturelle des pécheurs (6.32-⁠34), Jésus résume l'esprit véritable de la loi (Exode 23.4-⁠5; Proverbes 25.21) et anticipe son propre pardon envers ses bourreaux à la croix (Luc 23.34).</p></div><div class="theme__part theme__part--app"><p class="theme__label">Pour votre assemblée</p><p>L'amour sacrificiel envers ceux qui nous sont hostiles n'est pas le moyen de gagner la filiation divine, mais la preuve visible et évangélique que Dieu a réellement transformé notre cœur.</p></div></div></section><section class="theme"><h3 class="theme__title">La foi véritable vérifiée par le fruit et l'obéissance au Seigneur</h3><div class="theme__grid"><div class="theme__part"><p class="theme__label">Dans le texte</p><p>« Chaque arbre se connaît à son fruit... c'est de l'abondance du cœur que la bouche parle » (6.44-⁠45); « Pourquoi m'appelez-vous Seigneur, Seigneur! et ne faites-vous pas ce que je dis? » (6.46); seul celui qui vient, entend et met en pratique bâtit sur le roc (6.47-⁠48), tandis que l'auditeur désobéissant court à une grande ruine (6.49).</p></div><div class="theme__part"><p class="theme__label">Ancrage doctrinal</p><p>Sotériologie : nature de la foi salvatrice et soumission réelle à la seigneurie de Christ (<i>The Gospel According to Jesus</i>; <i>Biblical Doctrine</i>; 42-⁠89, 42-⁠90).</p></div><div class="theme__part"><p class="theme__label">Révélation progressive</p><p>Ce critère du fruit et de l'obéissance reprend l'appel de Jean en Luc 3.8-⁠9 et traverse tout le Nouveau Testament (Matthieu 7.21-⁠27; Jacques 1.22; 1 Jean 2.3-⁠4).</p></div><div class="theme__part theme__part--app"><p class="theme__label">Pour votre assemblée</p><p>La prédication doit dissiper toute illusion d'une foi purement verbale : confesser Jésus des lèvres sans obéir à sa parole laisse la maison sans fondation devant le jugement de Dieu.</p></div></div></section></div>
+</article>
+<div class="divider" aria-hidden="true"><span>◆</span></div>
+<article class="section section--conclusion reveal" id="reflexion">
+<header class="sec-head"><p class="kicker">Vers la chaire</p><h2 class="sec-title">Pistes de réflexion</h2><p class="ref">Six questions</p></header>
+<p class="lead">Non des réponses toutes faites, mais les tensions que la prédication devra tenir.</p><ol class="questions"><li>Devant l'homme à la main sèche (6.6-⁠11), Jésus démasque un zèle religieux qui se soucie plus des règles que de la vie humaine : quelles traditions ou habitudes d'Église risquent aujourd'hui d'étouffer la compassion véritable?</li><li>Jésus passe toute la nuit en prière avant de nommer les Douze (6.12-⁠13) : quelle place la prière persévérante occupe-t-elle avant les décisions majeures de nomination ou de direction dans votre assemblée?</li><li>Comment prêcher les quatre béatitudes et les quatre malheurs de Luc 6.20-⁠26 sans tomber ni dans une lecture purement matérialiste (qui glorifierait la pauvreté économique en soi) ni dans une spiritualisation qui gommerait le tranchant contre l'autosatisfaction?</li><li>Luc 6.27-⁠38 ordonne d'aimer ses ennemis sans rien attendre en retour : quelle différence concrète cela crée-t-il dans la manière dont l'Église répond aux critiques, à l'hostilité culturelle ou aux offenses personnelles?</li><li>« Ne jugez point » (6.37) est l'un des versets les plus cités hors contexte, alors que les versets 39-⁠45 commandent aussitôt de discerner les faux docteurs à leurs fruits : comment articulez-vous le refus du jugement vindicatif et le devoir de discernement doctrinal?</li><li>Au verset 46, Jésus s'adresse à des gens qui l'appellent respectueusement « Seigneur, Seigneur! » : comment appellerez-vous les auditeurs familiers de l'Évangile à vérifier sur quel fondement (6.47-⁠49) leur vie est réellement bâtie?</li></ol>
+</article>
+
+</main>
+
+<footer class="footer">
+  <p class="footer__church">André-Guy Bruneau</p>
+  <p class="footer__line">Recherche exégétique · Luc 6 · 4 décembre 2026</p>
+  <p class="footer__line">Série «&nbsp;L'Évangile selon Luc&nbsp;»</p>
+  <p class="footer__line">Citations bibliques : Nouvelle Édition de Genève 1979 (NEG)</p>
+  <p class="footer__line"><a href="Recherche-MacArthur-Luc-6.pdf" target="_blank" rel="noopener">Version PDF&nbsp;↗</a></p>
+  <p class="footer__sdg">Soli Deo Gloria</p>
+</footer>
+
+<script>
+  // Barre de progression de lecture
+  var progress = document.getElementById('progress');
+  var navProgress = document.getElementById('navProgress');
+  var nav = document.getElementById('nav');
+  var hero = document.getElementById('hero');
+
+  function onScroll(){
+    var h = document.documentElement;
+    var max = h.scrollHeight - h.clientHeight;
+    var pct = max > 0 ? (h.scrollTop || document.body.scrollTop) / max * 100 : 0;
+    progress.style.width = pct + '%';
+    if (navProgress) navProgress.style.width = pct + '%';
+  }
+  window.addEventListener('scroll', onScroll, {passive:true});
+  onScroll();
+
+  // Apparition de la navigation après le hero
+  if ('IntersectionObserver' in window){
+    var navObs = new IntersectionObserver(function(entries){
+      entries.forEach(function(e){
+        if (e.isIntersecting) nav.classList.remove('show');
+        else nav.classList.add('show');
+      });
+    }, {rootMargin:'-70px 0px 0px 0px'});
+    navObs.observe(hero);
+
+    // Révélation au défilement
+    var revObs = new IntersectionObserver(function(entries){
+      entries.forEach(function(e){
+        if (e.isIntersecting){ e.target.classList.add('in'); revObs.unobserve(e.target); }
+      });
+    }, {rootMargin:'0px 0px -12% 0px'}); // pas de threshold : une section plus haute que 8 écrans n'atteindrait jamais 12 %
+    document.querySelectorAll('.reveal').forEach(function(el){ revObs.observe(el); });
+
+    // Section en cours : lien de navigation marqué (classe « actif », mise en forme par la page)
+    var liens = {};
+    document.querySelectorAll('.nav__links a').forEach(function(a){ liens[a.getAttribute('href').slice(1)] = a; });
+    var secObs = new IntersectionObserver(function(entries){
+      entries.forEach(function(e){
+        var a = liens[e.target.id];
+        if (!e.isIntersecting || !a) return;
+        Object.keys(liens).forEach(function(k){ liens[k].classList.remove('actif'); liens[k].removeAttribute('aria-current'); });
+        a.classList.add('actif'); a.setAttribute('aria-current', 'location');
+        var barre = a.parentNode;
+        barre.scrollLeft = a.offsetLeft - (barre.clientWidth - a.offsetWidth) / 2;
+      });
+    }, {rootMargin:'-40% 0px -55% 0px'});
+    document.querySelectorAll('main > article[id]').forEach(function(s){ secObs.observe(s); });
+
+    // Intertitre en cours : entrée du sommaire local marquée (classe « actif »)
+    var entrees = {};
+    document.querySelectorAll('.sommaire a').forEach(function(a){ entrees[a.getAttribute('href').slice(1)] = a; });
+    var titObs = new IntersectionObserver(function(entries){
+      entries.forEach(function(e){
+        if (!e.isIntersecting) return;
+        Object.keys(entrees).forEach(function(k){ entrees[k].classList.remove('actif'); });
+        entrees[e.target.id].classList.add('actif');
+      });
+    }, {rootMargin:'0px 0px -70% 0px'});
+    document.querySelectorAll('.intertitre[id]').forEach(function(t){ if (entrees[t.id]) titObs.observe(t); });
+  } else {
+    document.querySelectorAll('.reveal').forEach(function(el){ el.classList.add('in'); });
+  }
+</script>
+</body>
+</html>

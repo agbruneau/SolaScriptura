@@ -7,7 +7,7 @@ un cadre baptiste réformé conforme à la théologie de John MacArthur, sur le 
 | Projet | Contenu | Point d'entrée |
 |---|---|---|
 | [`CoramDeo/`](CoramDeo) | Ressource de l'Église Baptiste de Charlesbourg (Québec) en trois volets : **Vision** (4 traités de doctrine), **Mission** (4 pages sur la vie de l'homme racheté) et **Pérégrination** (886 péricopes en exposition suivie : le Nouveau Testament au complet, 27 livres et 848 péricopes, et 38 péricopes de l'Ancien Testament en trois séries : Genèse 1-11, Psaume 19, Psaume 119). | [`CoramDeo/index.html`](CoramDeo/index.html) |
-| [`EgliseApostolique/`](EgliseApostolique) | Étude fondée sur l'**Église Apostolique**, réunissant **Luc** (`00 - Luc/` et `01 - Actes/`, en préparation), **Paul** (les treize épîtres dans l'ordre chronologique de rédaction selon MacArthur, prolongées par **Hébreux**) et **Jacques** (17 livres au total, dont 15 étudiés de Galates à Jacques) : pour chaque livre étudié, une recherche globale, une recherche par chapitre (105 au total), un plan de série à raison d'un sermon par chapitre et un portail HTML. S'y ajoute une page d'accueil qui présente le corpus apostolique, une synthèse historique sur la vie de Paul et mène aux études. | [`EgliseApostolique/index.html`](EgliseApostolique/index.html) |
+| [`EgliseApostolique/`](EgliseApostolique) | Étude fondée sur l'**Église Apostolique**, réunissant **Luc** (`00 - Luc/` et `01 - Actes/`), **Paul** (les treize épîtres dans l'ordre chronologique de rédaction selon MacArthur, prolongées par **Hébreux**) et **Jacques** (17 livres étudiés au complet, de Luc à Jacques) : pour chaque livre, une recherche globale, une recherche par chapitre (157 au total), un plan de série à raison d'un sermon par chapitre et un portail HTML. S'y ajoute une page d'accueil qui présente le corpus apostolique, une synthèse historique sur la vie de Paul et mène aux études. | [`EgliseApostolique/index.html`](EgliseApostolique/index.html) |
 
 Le détail de chaque projet (méthode, sources, conventions, couverture, audits) se trouve dans son
 propre README : [`CoramDeo/README.md`](CoramDeo/README.md) et [`EgliseApostolique/README.md`](EgliseApostolique/README.md).
@@ -31,9 +31,7 @@ SolaScriptura/
 │   └── LICENSE
 └── EgliseApostolique/
     ├── index.html            accueil : Église Apostolique (Luc, Paul, Jacques), vie de Paul, accès aux 17 livres
-    ├── 00 - Luc/             Évangile selon Luc (en préparation)
-    ├── 01 - Actes/           Actes des Apôtres (en préparation)
-    ├── 02 - Galates/ … 16 - Jacques/
+    ├── 00 - Luc/ … 16 - Jacques/   17 livres étudiés au complet (157 chapitres / sermons)
     │   ├── index.html        portail de l'étude
     │   ├── Plan-Serie-*.md   plan de série (et PDF)
     │   ├── Sommaire/         recherche sur le livre entier

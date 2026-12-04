@@ -1,0 +1,833 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Luc 8 · L&#x27;écoute de la Parole et la souveraineté absolue du Roi · Recherche exégétique</title>
+<meta name="description" content="Recherche exégétique de Luc 8 dans la perspective de John MacArthur : L&#x27;écoute de la Parole et la souveraineté absolue du Roi.">
+<meta name="author" content="André-Guy Bruneau">
+<style>
+  :root{
+    /* ---- Palette Noir + orange ---- */
+    --nuit:#0a0a0a;        /* fond noir profond */
+    --nuit-1:#121212;
+    --nuit-2:#1b1b1b;      /* panneaux */
+    --encre:#f3f0ec;       /* texte principal, contraste élevé */
+    --encre-doux:#c9c2ba;  /* texte secondaire, demeure lisible */
+    --or:#e8843c;          /* orange chaud (accent principal) */
+    --or-clair:#f6a85c;
+    --feuille:#f0b659;     /* ambre lumineux (accent secondaire) */
+    --feuille-vif:#f7c97a;
+    --filet:rgba(232,132,60,.28);
+    --filet-fort:rgba(232,132,60,.52);
+    /* Largeur de contenu proportionnelle : ~80% de l'écran sur grand écran,
+       plancher 58rem pour que mobile/tablette gardent une lecture confortable */
+    --max:max(58rem,80vw);
+  }
+
+  *{box-sizing:border-box;}
+  html{
+    scroll-behavior:smooth;-webkit-text-size-adjust:100%;
+    scrollbar-color:var(--or) var(--nuit);scrollbar-width:thin;
+  }
+
+  body{
+    margin:0;
+    font-family:"EB Garamond",Georgia,"Times New Roman",serif;
+    /* Lecture confortable pour personnes aînées : grands caractères, interligne aéré */
+    font-size:clamp(1.2rem,.95rem + .85vw,1.45rem);
+    line-height:1.85;
+    color:var(--encre);
+    background:var(--nuit);
+    background-image:
+      radial-gradient(120% 80% at 50% -10%, rgba(240,182,89,.10), transparent 55%),
+      radial-gradient(90% 60% at 85% 8%, rgba(232,132,60,.06), transparent 60%),
+      radial-gradient(100% 70% at 12% 35%, rgba(232,132,60,.05), transparent 58%);
+    background-attachment:fixed;
+    overflow-x:hidden;
+  }
+
+  /* Grain de parchemin, très discret pour ne pas gêner la lecture */
+  .grain{
+    position:fixed;inset:0;z-index:3;pointer-events:none;
+    opacity:.03;mix-blend-mode:overlay;
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+  /* Voile sombre sur les bords, pour la profondeur */
+  .vignette{
+    position:fixed;inset:0;z-index:1;pointer-events:none;
+    background:radial-gradient(135% 105% at 50% 35%, transparent 56%, rgba(0,0,0,.42) 100%);
+  }
+
+  a{color:var(--feuille);text-decoration:none;}
+  a:focus-visible,.nav__links a:focus-visible{outline:2px solid var(--or);outline-offset:3px;border-radius:3px;}
+
+  ::selection{background:rgba(232,132,60,.34);color:#fff;}
+  ::-webkit-scrollbar{width:12px;}
+  ::-webkit-scrollbar-track{background:var(--nuit);}
+  ::-webkit-scrollbar-thumb{background:linear-gradient(var(--or),#7a4218);border:3px solid var(--nuit);border-radius:10px;}
+  ::-webkit-scrollbar-thumb:hover{background:var(--or-clair);}
+
+  /* ---- Barre de progression ---- */
+  .progress{
+    position:fixed;top:0;left:0;height:3px;width:0;z-index:60;
+    background:linear-gradient(90deg,var(--or),var(--or-clair),var(--feuille));
+    box-shadow:0 0 12px rgba(232,132,60,.6);
+    transition:width .1s linear;
+  }
+
+  /* ---- Navigation ---- */
+  .nav{
+    position:fixed;top:0;left:0;right:0;z-index:50;
+    display:flex;align-items:center;gap:1.5rem;
+    padding:.85rem clamp(1rem,4vw,2.5rem);
+    background:rgba(10,10,10,.82);
+    backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);
+    border-bottom:1px solid var(--filet);
+    transform:translateY(-110%);
+    transition:transform .45s cubic-bezier(.2,.7,.2,1);
+  }
+  .nav.show{transform:translateY(0);}
+  /* Barre de progression de lecture, intégrée au bas de la navigation */
+  .nav__progress{
+    position:absolute;left:0;bottom:-1px;height:2px;width:0;
+    background:linear-gradient(90deg,var(--or),var(--or-clair),var(--feuille));
+    box-shadow:0 0 10px rgba(232,132,60,.55);
+    transition:width .1s linear;
+  }
+  .nav__logo{
+    flex:none;display:block;
+  }
+  .nav__logo img{height:clamp(2.2rem,2rem + 1vw,2.9rem);width:auto;display:block;}
+  .nav__brand{
+    font-family:"Cormorant Garamond",serif;font-size:1.55rem;font-weight:600;
+    letter-spacing:.16em;text-transform:uppercase;color:var(--or-clair);
+    white-space:nowrap;
+  }
+  .nav__links{
+    display:flex;gap:.15rem;margin-left:auto;
+    overflow-x:auto;scrollbar-width:none;-ms-overflow-style:none;
+  }
+  .nav__links::-webkit-scrollbar{display:none;}
+  .nav__links a{
+    position:relative;
+    font-size:.86rem;letter-spacing:.14em;text-transform:uppercase;
+    color:var(--encre-doux);padding:.5rem .8rem;border-radius:2px;
+    white-space:nowrap;transition:color .25s;
+  }
+  .nav__links a::after{
+    content:"";position:absolute;left:.8rem;right:.8rem;bottom:.18rem;height:1px;
+    background:var(--or);transform:scaleX(0);transform-origin:left;transition:transform .3s;
+  }
+  .nav__links a:hover{color:var(--or-clair);}
+  .nav__links a:hover::after{transform:scaleX(1);}
+
+  /* ---- Hero / page-titre ---- */
+  .hero{
+    position:relative;min-height:100svh;
+    display:flex;flex-direction:column;align-items:center;justify-content:center;
+    text-align:center;padding:6rem 1.4rem 4rem;
+  }
+  .hero__frame{
+    position:absolute;inset:clamp(.9rem,3.5vw,2.4rem);
+    border:1px solid var(--filet);pointer-events:none;
+    opacity:0;animation:frameIn 1.5s ease .15s forwards;
+  }
+  .hero__frame::before,.hero__frame::after{
+    content:"";position:absolute;width:16px;height:16px;
+  }
+  .hero__frame::before{top:-1px;left:-1px;border-top:2px solid var(--or);border-left:2px solid var(--or);}
+  .hero__frame::after{bottom:-1px;right:-1px;border-bottom:2px solid var(--or);border-right:2px solid var(--or);}
+
+  .hero__kicker{
+    font-size:clamp(.85rem,.65rem + .6vw,1rem);
+    letter-spacing:.42em;text-transform:uppercase;
+    color:var(--or);margin:0 0 .2em .42em;
+  }
+  .hero__title{
+    font-family:"Cormorant Garamond",serif;
+    font-weight:600;
+    font-size:clamp(3.8rem,8vw + 1rem,9rem);
+    line-height:1;letter-spacing:.04em;margin:0;
+    /* Espace bas/côtés pour que les jambages du J et du q ne soient pas rognés par background-clip:text */
+    padding:.06em .08em .2em;
+    background:linear-gradient(176deg,#f9e1bb 0%,var(--or-clair) 45%,var(--or) 100%);
+    -webkit-background-clip:text;background-clip:text;
+    color:transparent;-webkit-text-fill-color:transparent;
+    filter:drop-shadow(0 0 34px rgba(240,182,89,.30)) drop-shadow(0 2px 3px rgba(0,0,0,.5));
+  }
+  .ornament{
+    display:flex;align-items:center;justify-content:center;gap:1rem;
+    margin:1.7rem 0;color:var(--or);width:min(22rem,80%);
+  }
+  .ornament::before,.ornament::after{
+    content:"";height:1px;flex:1;
+    background:linear-gradient(90deg,transparent,var(--filet-fort),transparent);
+  }
+  .ornament span{font-size:.8rem;}
+
+  .hero__verse{
+    font-family:"Cormorant Garamond",serif;font-style:italic;
+    font-weight:500;
+    font-size:clamp(1.5rem,1.1rem + 1.5vw,2.25rem);
+    line-height:1.55;color:var(--encre);
+    max-width:max(46rem,72vw);margin:0 auto;
+    text-wrap:balance;
+  }
+  .hero__verse .q{color:var(--or);font-style:normal;}
+  .hero__ref{
+    margin-top:1.7rem;font-size:.95rem;letter-spacing:.28em;
+    text-transform:uppercase;color:var(--or);
+  }
+  .hero__series{
+    margin-top:2.6rem;font-size:.88rem;letter-spacing:.28em;
+    text-transform:uppercase;color:var(--encre-doux);
+  }
+  .hero__series b{color:var(--feuille);font-weight:600;}
+  .scrollcue{
+    position:absolute;bottom:1.7rem;left:50%;transform:translateX(-50%);
+    color:var(--or);font-size:1.3rem;opacity:.75;
+    animation:bob 2.4s ease-in-out infinite;
+  }
+  @keyframes bob{0%,100%{transform:translate(-50%,0);}50%{transform:translate(-50%,7px);}}
+
+  /* Entrée orchestrée du hero (douce) */
+  @keyframes riseIn{from{opacity:0;transform:translateY(18px);}to{opacity:1;transform:none;}}
+  @keyframes frameIn{from{opacity:0;}to{opacity:1;}}
+  .hero__kicker,.hero__title,.ornament,.hero__verse,.hero__ref,.hero__series,.hero__meta{
+    opacity:0;animation:riseIn .95s cubic-bezier(.2,.7,.2,1) forwards;
+  }
+  .hero__kicker{animation-delay:.15s;}
+  .hero__title{animation-delay:.3s;}
+  .ornament{animation-delay:.6s;}
+  .hero__verse{animation-delay:.75s;}
+  .hero__ref{animation-delay:1s;}
+  .hero__series{animation-delay:1.15s;}
+  .hero__meta{animation-delay:1.3s;}
+
+  /* ---- Sections ---- */
+  main{position:relative;z-index:2;}
+  .section{
+    max-width:var(--max);margin:0 auto;
+    padding:clamp(3.5rem,9vw,7rem) clamp(1.4rem,5vw,2rem);
+    scroll-margin-top:5rem;
+  }
+  .sec-head{text-align:center;margin-bottom:2.8rem;}
+  .sec-num{
+    display:flex;align-items:center;justify-content:center;gap:1rem;
+    font-family:"Cormorant Garamond",serif;font-weight:500;
+    font-size:clamp(2.8rem,2rem + 3vw,4.2rem);line-height:1;
+    color:var(--or);letter-spacing:.05em;margin-bottom:.4rem;
+    filter:drop-shadow(0 0 22px rgba(232,132,60,.28));
+  }
+  .sec-num::before,.sec-num::after{
+    content:"";width:clamp(1.6rem,6vw,3rem);height:1px;
+    background:linear-gradient(90deg,transparent,var(--filet-fort));
+  }
+  .sec-num::after{background:linear-gradient(90deg,var(--filet-fort),transparent);}
+  .kicker{
+    font-size:.95rem;letter-spacing:.3em;text-transform:uppercase;
+    color:var(--or);margin:0 0 .65rem;
+  }
+  .sec-title{
+    font-family:"Cormorant Garamond",serif;font-weight:600;
+    font-size:clamp(2.1rem,1.4rem + 2.6vw,3.2rem);line-height:1.12;
+    color:var(--encre);margin:0;text-wrap:balance;
+  }
+  .sec-head .sec-title::after{
+    content:"";display:block;width:2.6rem;height:1px;
+    background:var(--filet-fort);margin:1.2rem auto 0;
+  }
+  .ref{
+    margin:1rem 0 0;font-size:.92rem;letter-spacing:.2em;
+    text-transform:uppercase;color:var(--encre-doux);
+  }
+
+  .lead{
+    font-size:1.22em;line-height:1.72;color:#faf3ec;
+    font-weight:500;
+    border-left:3px solid var(--or);
+    padding-left:1.3rem;margin:0 0 2.2rem;
+    text-wrap:pretty;
+  }
+  .section p{margin:0 0 1.45rem;text-wrap:pretty;}
+  .section .body p:first-of-type::first-letter{
+    font-family:"Cormorant Garamond",serif;font-weight:600;
+    float:left;font-size:3.6em;line-height:.66;
+    padding:.06em .14em 0 0;margin-top:.04em;
+    color:var(--or-clair);
+    text-shadow:0 0 22px rgba(232,132,60,.32);
+  }
+
+  /* ---- Points de forme structurés (repérage rapide) ---- */
+  .points{list-style:none;margin:0 0 2.2rem;padding:0;}
+  .points li{
+    position:relative;margin:0 0 1.5rem;padding-left:2rem;
+    text-wrap:pretty;
+  }
+  .points li:last-child{margin-bottom:0;}
+  .points li::before{
+    content:"\25C6";position:absolute;left:.2rem;top:.55em;
+    font-size:.6em;color:var(--or);
+    filter:drop-shadow(0 0 8px rgba(232,132,60,.4));
+  }
+  .points b{color:var(--or-clair);font-weight:600;}
+
+  /* ---- Texte souligné (mise en évidence) ; ajouter .italique pour l'italique ---- */
+  .surligne{
+    text-decoration:underline;
+    text-decoration-color:var(--or);
+    text-decoration-thickness:.08em;
+    text-underline-offset:.18em;
+  }
+  .surligne.italique{font-style:italic;}
+
+  /* ---- Texte justifié (lecture confortable, gauche et droite) ----
+     `.section > p` et `.section .body p` visent le corps du texte sans
+     toucher aux titres : les <p> de .sec-head sont des petits-enfants
+     de .section et restent donc centrés. */
+  .lead,.points li,.section > p,.section .body p{
+    text-align:justify;-webkit-hyphens:auto;hyphens:auto;
+  }
+
+  /* ---- Versets ---- */
+  .verses{margin:2.4rem 0;}
+  .verse{
+    position:relative;margin:0 0 1.1rem;
+    padding:1.3rem 1.4rem 1.3rem 1.6rem;
+    background:linear-gradient(180deg,rgba(232,132,60,.07),rgba(232,132,60,.03));
+    border:1px solid var(--filet);border-left:3px solid var(--or);
+    border-radius:0 5px 5px 0;
+    transition:border-left-color .3s,transform .3s,background .3s;
+  }
+  .verse:hover{border-left-color:var(--or-clair);transform:translateX(3px);}
+  .verse__text{
+    font-family:"Cormorant Garamond",serif;font-style:italic;
+    font-size:1.25em;line-height:1.55;color:var(--encre);margin:0;
+  }
+  .verse__text::before{content:"\201C";color:var(--or);font-size:1.1em;}
+  .verse__text::after{content:"\201D";color:var(--or);font-size:1.1em;}
+  .verse__ref{
+    display:block;margin-top:.8rem;
+    font-family:"EB Garamond",serif;font-style:normal;
+    font-size:.82rem;letter-spacing:.2em;text-transform:uppercase;
+    color:var(--or);
+  }
+
+  /* ---- Séparateur ---- */
+  .divider{
+    display:flex;align-items:center;justify-content:center;gap:1.4rem;
+    max-width:var(--max);margin:0 auto;
+    padding:0 2rem;color:var(--or);
+  }
+  .divider::before,.divider::after{
+    content:"";height:1px;width:min(7rem,22%);
+    background:linear-gradient(90deg,transparent,var(--filet-fort),transparent);
+  }
+  .divider span{font-size:.8rem;}
+
+  /* Variantes intro / conclusion */
+  .section--intro .sec-title,.section--conclusion .sec-title{color:var(--or-clair);}
+
+  /* ---- Pied de page ---- */
+  .footer{
+    position:relative;z-index:2;text-align:center;
+    border-top:1px solid var(--filet);
+    margin-top:2rem;padding:3.6rem 1.4rem 3.2rem;
+    background:linear-gradient(180deg,transparent,rgba(16,16,16,.7));
+  }
+  .footer__logo{
+    display:block;width:auto;
+    height:clamp(5rem,12vw,7rem);
+    margin:0 auto 1.6rem;
+  }
+  .footer__church{
+    font-family:"Cormorant Garamond",serif;font-size:1.7rem;font-weight:600;
+    letter-spacing:.04em;color:var(--encre);margin:0 0 .3rem;
+  }
+  .footer__line{font-size:1rem;color:var(--encre-doux);margin:.2rem 0;}
+  .footer__sdg{
+    margin-top:1.8rem;font-size:.86rem;letter-spacing:.36em;
+    text-transform:uppercase;color:var(--or);
+  }
+
+  /* ---- Révélation au défilement (groupes de contenu en cascade douce) ---- */
+  .reveal > *{
+    opacity:0;transform:translateY(16px);
+    transition:opacity .75s ease,transform .75s cubic-bezier(.2,.7,.2,1);
+  }
+  .reveal.in > *{opacity:1;transform:none;}
+  .reveal.in > *:nth-child(1){transition-delay:.04s;}
+  .reveal.in > *:nth-child(2){transition-delay:.13s;}
+  .reveal.in > *:nth-child(3){transition-delay:.22s;}
+  .reveal.in > *:nth-child(4){transition-delay:.31s;}
+  .reveal.in > *:nth-child(5){transition-delay:.40s;}
+  .reveal.in > *:nth-child(6){transition-delay:.49s;}
+
+  @media (max-width:560px){
+    .nav__brand{font-size:1.3rem;}
+    .lead{padding-left:1rem;}
+  }
+  @media (prefers-reduced-motion:reduce){
+    html{scroll-behavior:auto;}
+    .reveal > *{opacity:1;transform:none;transition:none;}
+    .scrollcue{animation:none;}
+    .hero__kicker,.hero__title,.ornament,.hero__verse,.hero__ref,.hero__series,.hero__meta,.hero__frame{
+      opacity:1;animation:none;
+    }
+  }
+
+  /* ============================================================
+     COMPOSANTS PROPRES À LA PAGE DE RECHERCHE
+     (s'ajoutent au gabarit, dans le même langage visuel)
+     ============================================================ */
+
+  /* Titre-héros thématique (plus long) + marque de nav (référence) */
+  .hero__title{font-size:clamp(3rem,5vw + 1.4rem,6rem);text-wrap:balance;}
+  .nav__brand{font-size:clamp(1.05rem,.9rem + .55vw,1.4rem);letter-spacing:.08em;}
+  .hero__meta{
+    margin-top:1.4rem;font-size:.8rem;letter-spacing:.26em;
+    text-transform:uppercase;color:var(--encre-doux);
+  }
+
+  /* ---- Tableau des mots-clés ---- */
+  .table-wrap{
+    margin:2.4rem 0 0;overflow-x:auto;-webkit-overflow-scrolling:touch;
+    border:1px solid var(--filet);border-radius:6px;
+  }
+  .mots{border-collapse:collapse;width:100%;min-width:52rem;}
+  .mots th,.mots td{
+    padding:1rem 1.15rem;text-align:left;vertical-align:top;
+    border-bottom:1px solid var(--filet);
+  }
+  .mots thead th{
+    background:var(--nuit-2);
+    font-family:"Cormorant Garamond",serif;font-weight:600;
+    font-size:.82rem;letter-spacing:.14em;text-transform:uppercase;
+    color:var(--or);border-bottom:1px solid var(--filet-fort);
+    white-space:nowrap;
+  }
+  .mots tbody tr:last-child td{border-bottom:none;}
+  .mots tbody tr:hover{background:rgba(232,132,60,.045);}
+  .mots td{font-size:.98rem;line-height:1.6;color:var(--encre-doux);}
+  .mot-fr{display:block;font-weight:600;color:var(--encre);}
+  .mot-gr{
+    display:block;margin-top:.25rem;
+    font-family:"Cormorant Garamond",serif;font-style:italic;
+    font-size:1.12em;color:var(--or-clair);
+  }
+  .col-sens{min-width:12rem;color:var(--encre);}
+  .trad{display:flex;flex-direction:column;gap:.3rem;font-size:.84rem;white-space:nowrap;}
+  .trad b{color:var(--or-clair);font-weight:600;letter-spacing:.03em;}
+
+  /* ---- Renvois / passages parallèles ---- */
+  .renvois{display:grid;gap:1.1rem;margin:2.4rem 0 0;grid-template-columns:1fr;}
+  @media (min-width:48rem){.renvois{grid-template-columns:1fr 1fr;}}
+  .renvoi{
+    border:1px solid var(--filet);border-left:3px solid var(--or);
+    border-radius:0 6px 6px 0;padding:1.1rem 1.3rem;
+    background:linear-gradient(180deg,rgba(232,132,60,.06),rgba(232,132,60,.015));
+  }
+  .renvoi__head{
+    display:flex;align-items:baseline;justify-content:space-between;
+    gap:.7rem;flex-wrap:wrap;margin-bottom:.55rem;
+  }
+  .renvoi__ref{
+    font-family:"Cormorant Garamond",serif;font-weight:600;
+    font-size:1.2rem;color:var(--or-clair);letter-spacing:.02em;
+  }
+  .renvoi__tag{
+    font-size:.66rem;letter-spacing:.16em;text-transform:uppercase;
+    color:var(--or);border:1px solid var(--filet-fort);
+    border-radius:999px;padding:.22rem .65rem;white-space:nowrap;
+  }
+  .renvoi__desc{margin:0;font-size:.95rem;line-height:1.6;color:var(--encre-doux);text-align:justify;hyphens:auto;}
+
+  /* ---- Thèmes théologiques (deux volets : texte / assemblée) ---- */
+  .theme{
+    margin:0;padding:1.6rem 1.7rem 1.5rem;
+    border:1px solid var(--filet);border-radius:9px;
+    background:linear-gradient(180deg,rgba(27,27,27,.55),rgba(18,18,18,.35));
+  }
+  .theme + .theme{margin-top:1.6rem;}
+  .theme__title{
+    display:flex;align-items:center;gap:.75rem;margin:0 0 1.2rem;
+    font-family:"Cormorant Garamond",serif;font-weight:600;
+    font-size:clamp(1.4rem,1.1rem + .9vw,1.8rem);color:var(--or-clair);
+  }
+  .theme__title::before{
+    content:"\25C6";font-size:.52em;color:var(--or);
+    filter:drop-shadow(0 0 8px rgba(232,132,60,.4));
+  }
+  .theme__grid{display:grid;gap:1.2rem;}
+  @media (min-width:47rem){.theme__grid{grid-template-columns:1fr 1fr;align-items:start;}}
+  .theme__label{
+    display:flex;align-items:center;gap:.6rem;margin:0 0 .55rem;
+    font-size:.74rem;letter-spacing:.2em;text-transform:uppercase;color:var(--or);
+  }
+  .theme__label::after{content:"";flex:1;height:1px;background:var(--filet);}
+  .theme__part p{margin:0;font-size:.95rem;line-height:1.64;color:var(--encre-doux);text-align:justify;hyphens:auto;}
+  .theme__part--app{
+    padding:1.05rem 1.15rem;border:1px solid var(--filet);border-radius:6px;
+    background:linear-gradient(180deg,rgba(232,132,60,.07),transparent);
+  }
+
+  /* ---- Pistes de réflexion (questions numérotées) ---- */
+  .questions{list-style:none;counter-reset:q;margin:2.4rem 0 0;padding:0;display:grid;gap:1.5rem;}
+  .questions li{
+    position:relative;counter-increment:q;padding-left:3.6rem;
+    text-align:justify;-webkit-hyphens:auto;hyphens:auto;
+  }
+  .questions li::before{
+    content:counter(q);position:absolute;left:0;top:-.15rem;
+    width:2.5rem;height:2.5rem;display:flex;align-items:center;justify-content:center;
+    font-family:"Cormorant Garamond",serif;font-weight:600;font-size:1.35rem;
+    color:var(--or);border:1px solid var(--filet-fort);border-radius:50%;
+    background:rgba(232,132,60,.06);
+    filter:drop-shadow(0 0 10px rgba(232,132,60,.18));
+  }
+
+  /* ============================================================
+     PAGE DE RECHERCHE : ERGONOMIE DE LECTURE (body.recherche)
+     Mêmes grands caractères, mais une colonne de texte d'environ
+     70 caractères; cartes, grilles et tableaux gardent plus de
+     largeur. Sans effet sur les autres pages du gabarit.
+     ============================================================ */
+  .recherche{--max:66rem;--colonne:44rem;}
+  .recherche .section > .lead,.recherche .section > .body,.recherche .section > p,
+  .recherche .verses,.recherche .points,.recherche .questions,
+  .recherche .sommaire,.recherche .sources,.recherche .mots-index,.recherche .mots-legende{
+    max-width:var(--colonne);margin-left:auto;margin-right:auto;
+  }
+  .recherche .lead{font-size:1.12em;}
+  .recherche .verse__text::before{content:"\00AB\00A0";}
+  .recherche .verse__text::after{content:"\00A0\00BB";}
+  .recherche .renvoi__desc,.recherche .theme__part p{font-size:1.04rem;line-height:1.7;}
+  .recherche .nav__links a.actif{color:var(--or-clair);}
+  .recherche .nav__links a.actif::after{transform:scaleX(1);}
+
+  /* Intertitres du corps (un par texte étudié) */
+  .intertitre{
+    font-family:"Cormorant Garamond",serif;font-weight:600;
+    font-size:clamp(1.55rem,1.2rem + 1vw,2rem);line-height:1.15;color:var(--or-clair);
+    margin:3.4rem 0 1.2rem;padding-top:1.6rem;border-top:1px solid var(--filet);
+    scroll-margin-top:5.5rem;text-wrap:balance;
+  }
+  .intertitre__ref{
+    display:block;margin-bottom:.45rem;
+    font-family:"EB Garamond",serif;font-weight:500;font-size:.46em;
+    letter-spacing:.24em;text-transform:uppercase;color:var(--or);
+  }
+  .recherche .body p.p-cle{margin-top:2.2rem;}
+  .recherche .body p.p-cle > b:first-child{color:var(--or-clair);}
+
+  /* Sommaire local d'une section */
+  .sommaire{margin-bottom:2.2rem;padding:1.15rem 1.3rem 1.3rem;border:1px solid var(--filet);border-radius:8px;
+    background:linear-gradient(180deg,rgba(27,27,27,.6),rgba(18,18,18,.3));}
+  .sommaire__titre{margin:0 0 .8rem !important;font-size:.74rem;letter-spacing:.24em;text-transform:uppercase;color:var(--or);text-align:left !important;}
+  .sommaire ol{list-style:none;margin:0;padding:0;counter-reset:s;
+    display:grid;gap:.55rem;grid-template-columns:repeat(auto-fill,minmax(12.5rem,1fr));}
+  .sommaire li{counter-increment:s;}
+  .sommaire a{position:relative;display:flex;flex-direction:column;height:100%;
+    padding:.55rem .8rem .6rem 2.3rem;border:1px solid var(--filet);border-radius:6px;
+    color:var(--encre);line-height:1.3;transition:border-color .25s,background .25s;}
+  .sommaire a::before{content:counter(s);position:absolute;left:.8rem;top:.5rem;
+    font-family:"Cormorant Garamond",serif;font-weight:600;font-size:1.15rem;color:var(--or);}
+  .sommaire a:hover{border-color:var(--or);background:rgba(232,132,60,.07);}
+  .sommaire__ref{font-size:.68rem;letter-spacing:.16em;text-transform:uppercase;color:var(--or);}
+  .sommaire__lib{font-size:1.02rem;}
+
+  /* Sources repliables : le niveau reste visible */
+  .sources{margin-bottom:2.6rem;border:1px solid var(--filet);border-radius:8px;background:rgba(18,18,18,.35);}
+  .sources > summary{
+    cursor:pointer;list-style:none;display:flex;align-items:center;gap:.8rem;
+    padding:.85rem 1.2rem;font-size:1rem;color:var(--encre-doux);
+  }
+  .sources > summary::-webkit-details-marker{display:none;}
+  .sources > summary::after{content:"+";margin-left:auto;font-size:1.4rem;line-height:1;color:var(--or);}
+  .sources[open] > summary::after{content:"\2212";}
+  .sources > summary:hover{color:var(--encre);}
+  .sources__niveau{
+    flex:none;padding:.18rem .7rem;border-radius:999px;background:var(--or);color:var(--nuit);
+    font-size:.72rem;font-weight:600;letter-spacing:.16em;text-transform:uppercase;
+  }
+  .sources__corps{padding:0 1.2rem 1.2rem;}
+  .sources__corps p{font-size:1rem;line-height:1.65;color:var(--encre-doux);text-align:justify;hyphens:auto;}
+  .sources .table-wrap{margin-top:1rem;}
+  .sources .mots{min-width:0;}
+
+  /* Mots-clés : une carte par mot (fiche de dictionnaire) */
+  .mots-index{display:flex;flex-wrap:wrap;justify-content:center;gap:.5rem;margin-bottom:1rem;}
+  .mots-index a{padding:.3rem .9rem;border:1px solid var(--filet-fort);border-radius:999px;
+    font-size:.95rem;color:var(--encre);transition:border-color .25s,color .25s;}
+  .mots-index a:hover{border-color:var(--or);color:var(--or-clair);}
+  .mots-legende{margin-bottom:2rem !important;font-size:.92rem;font-style:italic;color:var(--encre-doux);text-align:center !important;}
+  .mots-cartes{display:grid;gap:1.4rem;}
+  .mot{
+    display:grid;gap:1rem 2.2rem;align-content:start;padding:1.5rem 1.6rem;
+    border:1px solid var(--filet);border-left:3px solid var(--or);border-radius:0 8px 8px 0;
+    background:linear-gradient(180deg,rgba(27,27,27,.6),rgba(18,18,18,.35));scroll-margin-top:5.5rem;
+  }
+  @media (min-width:56rem){
+    .mot{grid-template-columns:15rem 1fr;grid-template-rows:auto auto 1fr;}
+    .mot__champ{grid-column:2;grid-row:1 / span 3;}
+  }
+  .mot__fr{margin:0;font-family:"Cormorant Garamond",serif;font-weight:600;font-size:1.75rem;line-height:1.15;color:var(--or-clair);}
+  .mot__translit{margin:.25rem 0 0 !important;font-family:"Cormorant Garamond",serif;font-style:italic;font-size:1.3rem;color:var(--feuille);}
+  .mot__sens{margin:0 !important;font-size:1rem;line-height:1.5;color:var(--encre);}
+  .mot__label{display:block;margin-bottom:.2rem;font-size:.7rem;letter-spacing:.2em;text-transform:uppercase;color:var(--or);}
+  .mot__champ{margin:0 !important;font-size:1.04rem;line-height:1.72;color:var(--encre-doux);text-align:justify;hyphens:auto;}
+  .mot__trad{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:.4rem;align-self:start;}
+  .mot__trad li{padding:.15rem .55rem;border:1px solid var(--filet);border-radius:4px;font-size:.86rem;color:var(--encre-doux);}
+  .mot__trad b{margin-right:.3rem;font-size:.86em;font-weight:600;letter-spacing:.04em;color:var(--or);}
+  .mot__trad li.ecart{border-color:var(--or);background:rgba(232,132,60,.12);color:var(--encre);}
+  @media (max-width:560px){.mot{padding:1.2rem 1.1rem;}}
+
+  /* Texte et marge : une colonne sur petit écran (ordre de lecture du balisage);
+     sur grand écran, texte à gauche (~75 caractères), marge à droite
+     (versets, détails, sommaire), collante quand elle accompagne un long texte. */
+  .recherche .grille{max-width:var(--colonne);margin:0 auto;}
+  .sommaire a.actif{border-color:var(--or);background:rgba(232,132,60,.13);}
+  .marge__titre{
+    margin:0 0 1.2rem !important;font-size:.8rem;letter-spacing:.2em;
+    text-transform:uppercase;color:var(--or);
+  }
+
+  /* État du texte, Structure et grammaire : variantes en fiches (comme .mot), témoins
+     et observations entre filets, plan à gouttière de références. Ces blocs, chargés
+     de translittérations, sont alignés à gauche : pas de rivières. */
+  h3.marge__titre{font-family:inherit;font-weight:500;line-height:1.4;}
+  h3.marge__titre:not(:first-child){margin-top:2.6rem !important;}
+  .critique{max-width:var(--colonne,46rem);margin:0 auto;}  /* sermon-series : section sans grille */
+  .grille--apparat > .grille__texte + .grille__marge{margin-top:2.6rem;}  /* une colonne : la marge suit le texte */
+  .grille--apparat > .grille__texte{padding-top:1.2rem;}
+  .grille--apparat .lead,.critique .lead{text-align:left;}
+  .rangs dd,.temoins li,.encadre p,.section .plan p,.observations dd{
+    margin:0;text-align:left;-webkit-hyphens:auto;hyphens:auto;overflow-wrap:break-word;text-wrap:pretty;
+  }
+  .variante{padding:1.2rem 1.5rem .5rem;border:1px solid var(--filet);border-left:3px solid var(--or);
+    border-radius:0 8px 8px 0;background:linear-gradient(180deg,rgba(27,27,27,.6),rgba(18,18,18,.35));}
+  .variante + .variante{margin-top:1.3rem;}
+  .variante__ref,.observations dt{font-family:"Cormorant Garamond",serif;font-weight:600;line-height:1.2;color:var(--or-clair);}
+  .variante__ref{margin:0 0 .6rem;font-size:1.45rem;}
+  .rangs{margin:0;}
+  .rangs > div{display:grid;grid-template-columns:5.6rem minmax(0,1fr);column-gap:1.2rem;padding:.75rem 0;border-top:1px solid var(--filet);}
+  .rangs dt{padding-top:.3rem;}
+  .rangs dd{font-size:.9em;line-height:1.7;color:var(--encre-doux);}
+  .rangs .rangs__portee{color:var(--encre);}
+  .temoins{list-style:none;margin:0 0 2.2rem;padding:0;border-bottom:1px solid var(--filet);}
+  .temoins li{padding:.75rem 0;border-top:1px solid var(--filet);font-size:.9em;line-height:1.62;color:var(--encre-doux);}
+  .encadre{padding:1.15rem 1.3rem 1.3rem;border:1px solid var(--filet);border-radius:8px;
+    background:linear-gradient(180deg,rgba(27,27,27,.6),rgba(18,18,18,.3));}
+  .encadre .marge__titre{margin-bottom:.7rem !important;}
+  .encadre p{font-size:.9em;line-height:1.65;color:var(--encre-doux);}
+  /* Plan : références en gouttière, un filet et un losange par mouvement, le marqueur sous son titre */
+  .plan{--gouttiere:9.6rem;--ecart:1.3rem;list-style:none;margin:0;padding:0;}
+  .plan li{position:relative;display:grid;grid-template-columns:var(--gouttiere) minmax(0,1fr);column-gap:var(--ecart);}
+  .plan li::before{content:"";position:absolute;left:calc(var(--gouttiere) + var(--ecart) - .22rem);top:.62rem;
+    width:.45rem;height:.45rem;background:var(--or);transform:rotate(45deg);}
+  .section .plan .plan__ref{padding-top:.05rem;text-align:right;font-family:"Cormorant Garamond",serif;font-weight:600;
+    font-size:1.25rem;line-height:1.2;color:var(--or-clair);}
+  .plan__ref span{white-space:nowrap;}
+  .plan__corps{padding:0 0 1.6rem 1.5rem;border-left:1px solid var(--filet-fort);}
+  .plan li:last-child .plan__corps{padding-bottom:.2rem;}
+  .plan li:first-child,.plan li:first-child .plan__corps{border-image:linear-gradient(transparent .7rem,var(--filet-fort) 0) 1;}
+  .section .plan .plan__titre{margin-bottom:.55rem;font-family:"Cormorant Garamond",serif;font-weight:600;
+    font-size:1.3rem;line-height:1.3;color:var(--encre);text-wrap:balance;}
+  .section .plan .plan__marqueur{font-size:.9em;line-height:1.62;color:var(--encre-doux);}
+  .rangs dt,.plan__marqueur .mot__label{font-size:.8rem;}
+  .observations{margin:0;}
+  .observations > div + div{margin-top:1.4rem;padding-top:1.3rem;border-top:1px solid var(--filet);}
+  .observations dt{margin-bottom:.4rem;font-size:1.25rem;}
+  .observations dd{font-size:.9em;line-height:1.72;color:var(--encre-doux);}
+  @media (max-width:35rem){
+    .rangs > div{grid-template-columns:1fr;}
+    .rangs dt{padding-top:0;}
+    .variante{padding:1rem 1.1rem .4rem;}
+    .plan li{display:block;padding:0 0 1.4rem 1.3rem;border-left:1px solid var(--filet-fort);}
+    .plan li:last-child{padding-bottom:.2rem;}
+    .plan li::before{left:-.25rem;top:.45rem;}
+    .section .plan .plan__ref{margin-bottom:.25rem;text-align:left;}
+    .plan__corps,.plan li:last-child .plan__corps{padding:0;border:0;}
+  }
+  @media (min-width:72rem){
+    .recherche{--max:min(96vw,100rem);--large:96rem;}
+    /* Sections à grille : l'exergue, l'index et la légende s'alignent sur la grille */
+    .recherche .section > .lead,.recherche .mots-index,.recherche .mots-legende{max-width:var(--large);}
+    .recherche .mots-index{justify-content:flex-start;}
+    .recherche .mots-legende{text-align:left !important;}
+    .recherche .grille{
+      max-width:var(--large);display:grid;align-items:start;
+      grid-template-columns:minmax(0,48rem) minmax(18rem,1fr);
+      grid-template-rows:auto 1fr;grid-template-areas:"tete marge" "texte marge";
+      column-gap:clamp(2.5rem,4vw,4.5rem);
+    }
+    .recherche .grille--apparat{grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);}
+    .grille--apparat > .grille__texte + .grille__marge{margin-top:0;}
+    .grille__tete{grid-area:tete;}
+    .grille__texte{grid-area:texte;}
+    .grille__marge{grid-area:marge;}
+    .grille__marge > :first-child{margin-top:0;}
+    .grille__marge--collante{
+      position:sticky;top:5.5rem;max-height:calc(100vh - 7rem);
+      overflow-y:auto;scrollbar-width:thin;
+    }
+    .grille__marge .sommaire ol{grid-template-columns:1fr;}
+    .recherche .mots-cartes{max-width:var(--large);margin:0 auto;grid-template-columns:1fr 1fr;}
+    .recherche .mot{grid-template-columns:1fr;grid-template-rows:none;}
+    .recherche .mot__champ{grid-column:auto;grid-row:auto;}
+    .recherche .renvois{max-width:var(--large);margin-left:auto;margin-right:auto;grid-template-columns:repeat(3,1fr);}
+    /* Thèmes : trois fiches par rangée, volets empilés (lignes d'environ 60 caractères) */
+    .recherche .themes{max-width:var(--large);margin:0 auto;display:grid;gap:1.6rem;grid-template-columns:repeat(3,1fr);}
+    .recherche .themes .theme + .theme{margin-top:0;}
+    .recherche .themes .theme__grid{grid-template-columns:1fr;}
+    .recherche .themes .theme__title{align-items:baseline;line-height:1.25;}
+    .recherche .questions{max-width:var(--large);grid-template-columns:1fr 1fr;column-gap:3.5rem;}
+  }
+</style>
+</head>
+<body class="recherche">
+<div class="grain" aria-hidden="true"></div>
+<div class="vignette" aria-hidden="true"></div>
+<div class="progress" id="progress" aria-hidden="true"></div>
+
+<header class="nav" id="nav">
+  <div class="nav__progress" id="navProgress" aria-hidden="true"></div>
+  <a class="nav__brand" href="#hero">Luc 8</a>
+  <nav class="nav__links" aria-label="Sections"><a href="#contexte">Contexte</a><a href="#arriere-plan">Arrière-plan</a><a href="#texte">Texte</a><a href="#structure">Structure</a><a href="#mots-cles">Mots-clés</a><a href="#commentateurs">Commentateurs</a><a href="#renvois">Parallèles</a><a href="#themes">Thèmes</a><a href="#reflexion">Réflexion</a></nav>
+</header>
+
+<main>
+  <section class="hero" id="hero">
+    <div class="hero__frame" aria-hidden="true"></div>
+    <p class="hero__kicker">Recherche · <span style="white-space:nowrap">Luc 8</span></p>
+    <h1 class="hero__title">L'écoute de la Parole et la souveraineté absolue du Roi</h1>
+    <div class="ornament" aria-hidden="true"><span>◆</span></div>
+    <p class="hero__verse"><span class="q">«</span>&nbsp;Ce qui est tombé dans la bonne terre, ce sont ceux qui, ayant entendu la parole avec un cœur honnête et bon, la retiennent, et portent du fruit avec persévérance.&nbsp;<span class="q">»</span></p>
+    <p class="hero__ref">Luc 8.15 · NEG</p>
+    <p class="hero__meta">Recherche exégétique · 4 décembre 2026 · André-Guy Bruneau</p>
+    <div class="scrollcue" aria-hidden="true">↓</div>
+  </section>
+
+<article class="section section--intro reveal" id="contexte">
+<header class="sec-head"><p class="kicker">Le passage</p><h2 class="sec-title">Contexte du passage</h2><p class="ref">Luc 8</p></header>
+<div class="grille"><div class="grille__tete"><p class="lead">Luc 8 articule deux grands volets complémentaires : d'abord l'enseignement de Jésus sur la réception véritable de la Parole de Dieu (8.1-⁠21), puis une tétralogie de miracles majeurs qui démontrent sa souveraineté absolue sur la nature, sur les puissances démoniaques, sur la maladie incurable et sur la mort elle-même (8.22-⁠56), suscitant chaque fois une crainte révérencieuse devant sa personne.</p></div><aside class="grille__marge"><div class="verses"><figure class="verse"><p class="verse__text">Ensuite, Jésus allait de ville en ville et de village en village, prêchant et annonçant la bonne nouvelle du royaume de Dieu.</p><cite class="verse__ref">Luc 8.1 · NEG</cite></figure><figure class="verse"><p class="verse__text">Les douze étaient auprès de lui avec quelques femmes qui avaient été guéries d’esprits malins et de maladies: Marie, dite de Magdala, de laquelle étaient sortis sept démons,</p><cite class="verse__ref">Luc 8.2 · NEG</cite></figure><figure class="verse"><p class="verse__text">Jeanne, femme de Chuza, intendant d’Hérode, Susanne, et plusieurs autres, qui l’assistaient de leurs biens.</p><cite class="verse__ref">Luc 8.3 · NEG</cite></figure><figure class="verse"><p class="verse__text">Une grande foule s’étant assemblée, et des gens étant venus de diverses villes auprès de lui, il dit cette parabole:</p><cite class="verse__ref">Luc 8.4 · NEG</cite></figure><figure class="verse"><p class="verse__text">Un semeur sortit pour semer sa semence. Comme il semait, une partie de la semence tomba le long du chemin: elle fut foulée aux pieds, et les oiseaux du ciel la mangèrent.</p><cite class="verse__ref">Luc 8.5 · NEG</cite></figure><figure class="verse"><p class="verse__text">Une autre partie tomba sur le roc: quand elle fut levée, elle sécha, parce qu’elle n’avait point d’humidité.</p><cite class="verse__ref">Luc 8.6 · NEG</cite></figure><figure class="verse"><p class="verse__text">Une autre partie tomba au milieu des épines: les épines crûrent avec elle, et l’étouffèrent.</p><cite class="verse__ref">Luc 8.7 · NEG</cite></figure><figure class="verse"><p class="verse__text">Une autre partie tomba dans la bonne terre: quand elle fut levée, elle donna du fruit au centuple. Après avoir ainsi parlé, Jésus dit à haute voix: Que celui qui a des oreilles pour entendre entende.</p><cite class="verse__ref">Luc 8.8 · NEG</cite></figure><figure class="verse"><p class="verse__text">Ses disciples lui demandèrent ce que signifiait cette parabole.</p><cite class="verse__ref">Luc 8.9 · NEG</cite></figure><figure class="verse"><p class="verse__text">Il répondit: Il vous a été donné de connaître les mystères du royaume de Dieu; mais pour les autres, cela leur est dit en paraboles, afin qu’en voyant ils ne voient point, et qu’en entendant ils ne comprennent point.</p><cite class="verse__ref">Luc 8.10 · NEG</cite></figure><figure class="verse"><p class="verse__text">Voici ce que signifie cette parabole: La semence, c’est la parole de Dieu.</p><cite class="verse__ref">Luc 8.11 · NEG</cite></figure><figure class="verse"><p class="verse__text">Ceux qui sont le long du chemin, ce sont ceux qui entendent; puis le diable vient, et enlève de leur cœur la parole, de peur qu’ils ne croient et soient sauvés.</p><cite class="verse__ref">Luc 8.12 · NEG</cite></figure><figure class="verse"><p class="verse__text">Ceux qui sont sur le roc, ce sont ceux qui, lorsqu’ils entendent la parole, la reçoivent avec joie; mais ils n’ont point de racine, ils croient pour un temps, et ils succombent au moment de la tentation.</p><cite class="verse__ref">Luc 8.13 · NEG</cite></figure><figure class="verse"><p class="verse__text">Ce qui est tombé parmi les épines, ce sont ceux qui, ayant entendu la parole, s’en vont, et la laissent étouffer par les soucis, les richesses et les plaisirs de la vie, et ils ne portent point de fruit qui vienne à maturité.</p><cite class="verse__ref">Luc 8.14 · NEG</cite></figure><figure class="verse"><p class="verse__text">Ce qui est tombé dans la bonne terre, ce sont ceux qui, ayant entendu la parole avec un cœur honnête et bon, la retiennent, et portent du fruit avec persévérance.</p><cite class="verse__ref">Luc 8.15 · NEG</cite></figure><figure class="verse"><p class="verse__text">Personne, après avoir allumé une lampe, ne la couvre d’un vase, ou ne la met sous un lit; mais il la met sur un chandelier, afin que ceux qui entrent voient la lumière.</p><cite class="verse__ref">Luc 8.16 · NEG</cite></figure><figure class="verse"><p class="verse__text">Car il n’est rien de caché qui ne doive être découvert, rien de secret qui ne doive être connu et mis au jour.</p><cite class="verse__ref">Luc 8.17 · NEG</cite></figure><figure class="verse"><p class="verse__text">Prenez donc garde à la manière dont vous écoutez; car on donnera à celui qui a, mais à celui qui n’a pas on ôtera même ce qu’il croit avoir.</p><cite class="verse__ref">Luc 8.18 · NEG</cite></figure><figure class="verse"><p class="verse__text">La mère et les frères de Jésus vinrent le trouver; mais ils ne purent l’aborder, à cause de la foule.</p><cite class="verse__ref">Luc 8.19 · NEG</cite></figure><figure class="verse"><p class="verse__text">On lui dit: Ta mère et tes frères sont dehors, et ils désirent te voir.</p><cite class="verse__ref">Luc 8.20 · NEG</cite></figure><figure class="verse"><p class="verse__text">Mais il répondit: Ma mère et mes frères, ce sont ceux qui écoutent la parole de Dieu, et qui la mettent en pratique.</p><cite class="verse__ref">Luc 8.21 · NEG</cite></figure><figure class="verse"><p class="verse__text">Un jour, Jésus monta dans une barque avec ses disciples. Il leur dit: Passons de l’autre côté du lac. Et ils partirent.</p><cite class="verse__ref">Luc 8.22 · NEG</cite></figure><figure class="verse"><p class="verse__text">Pendant qu’ils naviguaient, Jésus s’endormit. Un tourbillon fondit sur le lac, la barque se remplissait d’eau, et ils étaient en péril.</p><cite class="verse__ref">Luc 8.23 · NEG</cite></figure><figure class="verse"><p class="verse__text">Ils s’approchèrent et le réveillèrent, en disant: Maître, maître, nous périssons! S’étant réveillé, il menaça le vent et les flots, qui s’apaisèrent, et le calme revint.</p><cite class="verse__ref">Luc 8.24 · NEG</cite></figure><figure class="verse"><p class="verse__text">Puis il leur dit: Où est votre foi? Saisis de frayeur et d’étonnement, ils se dirent les uns aux autres: Quel est donc celui-ci, qui commande même au vent et à l’eau, et à qui ils obéissent?</p><cite class="verse__ref">Luc 8.25 · NEG</cite></figure><figure class="verse"><p class="verse__text">Ils abordèrent dans le pays des Géraséniens, qui est vis-à-vis de la Galilée.</p><cite class="verse__ref">Luc 8.26 · NEG</cite></figure><figure class="verse"><p class="verse__text">Lorsque Jésus fut descendu à terre, il vint au-devant de lui un homme de la ville, qui était possédé de plusieurs démons. Depuis longtemps il ne portait point de vêtement, et avait sa demeure non dans une maison, mais dans les sépulcres.</p><cite class="verse__ref">Luc 8.27 · NEG</cite></figure><figure class="verse"><p class="verse__text">Ayant vu Jésus, il poussa un cri, se jeta à ses pieds, et dit d’une voix forte: Qu’y a-t-il entre moi et toi, Jésus, Fils du Dieu Très-Haut? Je t’en supplie, ne me tourmente pas.</p><cite class="verse__ref">Luc 8.28 · NEG</cite></figure><figure class="verse"><p class="verse__text">Car Jésus commandait à l’esprit impur de sortir de cet homme, dont il s’était emparé depuis longtemps; on le gardait lié de chaînes et les fers aux pieds, mais il rompait les liens, et il était entraîné par le démon dans les déserts.</p><cite class="verse__ref">Luc 8.29 · NEG</cite></figure><figure class="verse"><p class="verse__text">Jésus lui demanda: Quel est ton nom? Légion, répondit-il. Car plusieurs démons étaient entrés en lui.</p><cite class="verse__ref">Luc 8.30 · NEG</cite></figure><figure class="verse"><p class="verse__text">Et ils priaient instamment Jésus de ne pas leur ordonner d’aller dans l’abîme.</p><cite class="verse__ref">Luc 8.31 · NEG</cite></figure><figure class="verse"><p class="verse__text">Il y avait là, dans la montagne, un grand troupeau de pourceaux qui paissaient. Et les démons supplièrent Jésus de leur permettre d’entrer dans ces pourceaux. Il le leur permit.</p><cite class="verse__ref">Luc 8.32 · NEG</cite></figure><figure class="verse"><p class="verse__text">Les démons sortirent de cet homme, entrèrent dans les pourceaux, et le troupeau se précipita des pentes escarpées dans le lac, et se noya.</p><cite class="verse__ref">Luc 8.33 · NEG</cite></figure><figure class="verse"><p class="verse__text">Ceux qui les faisaient paître, voyant ce qui était arrivé, s’enfuirent, et répandirent la nouvelle dans la ville et dans les campagnes.</p><cite class="verse__ref">Luc 8.34 · NEG</cite></figure><figure class="verse"><p class="verse__text">Les gens allèrent voir ce qui était arrivé. Ils vinrent auprès de Jésus, et ils trouvèrent l’homme de qui étaient sortis les démons, assis à ses pieds, vêtu, et dans son bon sens; et ils furent saisis de frayeur.</p><cite class="verse__ref">Luc 8.35 · NEG</cite></figure><figure class="verse"><p class="verse__text">Ceux qui avaient vu ce qui s’était passé leur racontèrent comment le démoniaque avait été guéri.</p><cite class="verse__ref">Luc 8.36 · NEG</cite></figure><figure class="verse"><p class="verse__text">Tous les habitants du pays des Géraséniens prièrent Jésus de s’éloigner d’eux, car ils étaient saisis d’une grande crainte. Jésus monta dans la barque, et s’en retourna.</p><cite class="verse__ref">Luc 8.37 · NEG</cite></figure><figure class="verse"><p class="verse__text">L’homme de qui étaient sortis les démons lui demandait la permission de rester avec lui. Mais Jésus le renvoya, en disant:</p><cite class="verse__ref">Luc 8.38 · NEG</cite></figure><figure class="verse"><p class="verse__text">Retourne dans ta maison, et raconte tout ce que Dieu t’a fait. Il s’en alla, et publia par toute la ville tout ce que Jésus avait fait pour lui.</p><cite class="verse__ref">Luc 8.39 · NEG</cite></figure><figure class="verse"><p class="verse__text">A son retour, Jésus fut reçu par la foule, car tous l’attendaient.</p><cite class="verse__ref">Luc 8.40 · NEG</cite></figure><figure class="verse"><p class="verse__text">Et voici, il vint un homme, nommé Jaïrus, qui était chef de la synagogue. Il se jeta à ses pieds, et le supplia d’entrer dans sa maison,</p><cite class="verse__ref">Luc 8.41 · NEG</cite></figure><figure class="verse"><p class="verse__text">parce qu’il avait une fille unique d’environ douze ans qui se mourait. Pendant que Jésus y allait, il était pressé par la foule.</p><cite class="verse__ref">Luc 8.42 · NEG</cite></figure><figure class="verse"><p class="verse__text">Or, il y avait une femme atteinte d’une perte de sang depuis douze ans, et qui avait dépensé tout son bien pour les médecins, sans qu’aucun ait pu la guérir.</p><cite class="verse__ref">Luc 8.43 · NEG</cite></figure><figure class="verse"><p class="verse__text">Elle s’approcha par derrière, et toucha le bord du vêtement de Jésus. Au même instant la perte de sang s’arrêta.</p><cite class="verse__ref">Luc 8.44 · NEG</cite></figure><figure class="verse"><p class="verse__text">Et Jésus dit: Qui m’a touché? Comme tous s’en défendaient, Pierre et ceux qui étaient avec lui dirent: Maître, la foule t’entoure et te presse, et tu dis: Qui m’a touché?</p><cite class="verse__ref">Luc 8.45 · NEG</cite></figure><figure class="verse"><p class="verse__text">Mais Jésus répondit: Quelqu’un m’a touché, car j’ai connu qu’une force était sortie de moi.</p><cite class="verse__ref">Luc 8.46 · NEG</cite></figure><figure class="verse"><p class="verse__text">La femme, se voyant découverte, vint toute tremblante se jeter à ses pieds, et déclara devant tout le peuple pourquoi elle l’avait touché, et comment elle avait été guérie à l’instant.</p><cite class="verse__ref">Luc 8.47 · NEG</cite></figure><figure class="verse"><p class="verse__text">Jésus lui dit: Ma fille, ta foi t’a sauvée; va en paix.</p><cite class="verse__ref">Luc 8.48 · NEG</cite></figure><figure class="verse"><p class="verse__text">Comme il parlait encore, survint de chez le chef de la synagogue quelqu’un disant: Ta fille est morte; n’importune pas le maître.</p><cite class="verse__ref">Luc 8.49 · NEG</cite></figure><figure class="verse"><p class="verse__text">Mais Jésus, ayant entendu cela, dit au chef de la synagogue: Ne crains pas, crois seulement, et elle sera sauvée.</p><cite class="verse__ref">Luc 8.50 · NEG</cite></figure><figure class="verse"><p class="verse__text">Lorsqu’il fut arrivé à la maison, il ne permit à personne d’entrer avec lui, si ce n’est à Pierre, à Jean et à Jacques, et au père et à la mère de l’enfant.</p><cite class="verse__ref">Luc 8.51 · NEG</cite></figure><figure class="verse"><p class="verse__text">Tous pleuraient et se lamentaient sur elle. Alors Jésus dit: Ne pleurez pas; elle n’est pas morte, mais elle dort.</p><cite class="verse__ref">Luc 8.52 · NEG</cite></figure><figure class="verse"><p class="verse__text">Et ils se moquaient de lui, sachant qu’elle était morte.</p><cite class="verse__ref">Luc 8.53 · NEG</cite></figure><figure class="verse"><p class="verse__text">Mais il la saisit par la main, et dit d’une voix forte: Enfant, lève-toi.</p><cite class="verse__ref">Luc 8.54 · NEG</cite></figure><figure class="verse"><p class="verse__text">Et son esprit revint en elle, et à l’instant elle se leva; et Jésus ordonna qu’on lui donne à manger.</p><cite class="verse__ref">Luc 8.55 · NEG</cite></figure><figure class="verse"><p class="verse__text">Les parents de la jeune fille furent dans l’étonnement, et il leur recommanda de ne dire à personne ce qui était arrivé.</p><cite class="verse__ref">Luc 8.56 · NEG</cite></figure></div></aside><div class="grille__texte"><div class="body"><p>Dans le plan de la MacArthur Study Bible, Luc 8 marque une charnière interne au ministère galiléen (4.14-⁠9.50) : les versets 8.1-⁠25 achèvent la section du ministère dans les villes de Galilée (7.1-⁠8.25), tandis que 8.26 ouvre la section des déplacements autour de la Galilée jusqu'au départ vers Jérusalem (8.26-⁠9.50). Comme dans l'ensemble de son Évangile, Luc écrit vers 60-⁠61 apr. J.-C. en historien soigneux afin de confirmer à Théophile la certitude des enseignements reçus (Luc 1.1-⁠4).</p><p>Le genre littéraire unit un sommaire biographique (8.1-⁠3), une parabole suivie de son interprétation autorisée par Jésus (8.4-⁠15), un ensemble de sentences sapientielles et d'apophtegme (8.16-⁠21) et quatre récits de miracles imbriqués (les deux derniers formant une construction en sandwich autour de Jaïrus et de la femme hémorragique, 8.40-⁠56). Ce genre invite à ne pas séparer la parole et les actes : les miracles de la seconde moitié valident l'autorité de la Parole semée dans la première, et MacArthur souligne que Luc regroupe parfois des épisodes par logique thématique (ainsi 8.19-⁠21 placé juste après 8.16-⁠18 pour illustrer l'obéissance à la Parole, 42-⁠106).</p><p>Les charnières inter-chapitres sont organiques. En amont, le salut accordé à la femme pécheresse de 7.50 débouche sur le sommaire de 8.1-⁠3 qui met en lumière des femmes guéries et libérées (dont Marie de Magdala) assistant Jésus de leurs biens. En aval, les quatre démonstrations de puissance de 8.22-⁠56 préparent directement l'envoi en mission des Douze en 9.1, où Jésus leur délègue force et pouvoir sur tous les démons et les maladies (MacArthur remarque que Luc omet entre 8.56 et 9.1 le second rejet à Nazareth rapporté en Marc 6.1-⁠6, 42-⁠113).</p></div></div></div>
+</article>
+<div class="divider" aria-hidden="true"><span>◆</span></div>
+<article class="section reveal" id="arriere-plan">
+<header class="sec-head"><p class="kicker">Monde du texte</p><h2 class="sec-title">Arrière-plan historique et culturel</h2><p class="ref">Luc 8</p></header>
+<div class="grille"><div class="grille__texte"><p class="lead">Le chapitre se situe au cœur de la dernière année du ministère galiléen, autour du lac de Tibériade (mer de Galilée), à la fois sur sa rive occidentale juive (Capernaüm et ses environs) et sur sa rive orientale païenne de la Décapole (le pays des Géraséniens, 8.26). MacArthur souligne dans 42-⁠102 le caractère contre-culturel de l'entourage de Jésus en 8.1-⁠3 : alors que les rabbins du Ier siècle n'admettaient pas de femmes parmi leurs disciples itinérants, Jésus accueille leur service et leur soutien financier, y compris celui de Jeanne, épouse de Chuza, intendant d'Hérode Antipas.</p><div class="body"><p>L'agriculture galiléenne et la géographie du lac éclairent deux grandes scènes. Dans la parabole du semeur (8.5-⁠8), la semence était jetée à la volée sur des parcelles traversées de sentiers battus, sur un substrat calcaire affleurant sous une mince couche de terre, et parmi des racines d'épines non extirpées (42-⁠103). Sur le lac de Tibériade, situé à environ 200 mètres sous le niveau de la Méditerranée et entouré de collines et de gorges, l'air frais descendant du mont Hermon et des hauteurs provoque des rafales soudaines et violentes (<i>lailaps anemou</i>, 8.23) qui mettent en péril même des pêcheurs aguerris (42-⁠107).</p><p>Les épisodes de la rive orientale et de Capernaüm font aussi ressortir les frontières rituelles de la loi mosaïque. La présence d'un grand troupeau de pourceaux (environ deux mille selon Marc 5.13; 42-⁠109) confirme le milieu majoritairement païen de la Décapole, les porcs étant impurs selon Lévitique 11.7. De retour en territoire juif, la femme atteinte d'une perte de sang depuis douze ans vivait dans un état d'impureté cérémonielle permanente (Lévitique 15.25-⁠30), exclue du temple et de la vie sociale ordinaire; la frange (<i>kraspedon</i>, 8.44) qu'elle saisit correspond aux glands prescrits aux coins du manteau en Nombres 15.38-⁠39 (42-⁠111). Enfin, chez Jaïrus, chef de la synagogue responsable de l'ordre du culte, des pleureurs professionnels accompagnaient déjà le deuil (8.52-⁠53; 42-⁠112).</p></div></div><aside class="grille__marge"><p class="marge__titre">Trois détails échappent au lecteur moderne.</p><ul class="points"><li><b>Le pays des Géraséniens et la Décapole.</b> Située « vis-à-vis de la Galilée » (8.26), la rive orientale du lac relevait de la région hellénisée de la Décapole (Gadara, Gérasa, et la localité côtière de Khersa/Gergésa face aux falaises plongeant dans l'eau). Les grottes sépulcrales creusées dans la roche servaient d'abri au démoniaque, et l'élevage de pourceaux (8.32) atteste une population majoritairement gentille (42-⁠109).</li><li><b>L'impureté cérémonielle et le bord du manteau.</b> Selon Lévitique 15.25-⁠27, une femme souffrant d'un flux de sang chronique était rituellement impure et transmettait cette impureté à quiconque la touchait ou touchait son siège. En s'approchant par derrière pour saisir la frange (<i>kraspedon</i>, 8.44) du manteau de Jésus, elle espérait être guérie sans s'exposer publiquement; Jésus l'appelle pourtant à témoigner devant tous pour lui accorder une restauration publique, spirituelle et physique (42-⁠111).</li><li><b>Le chef de synagogue et les rites de deuil.</b> Un <i>archisynagōgos</i> (8.41, 49) veillait à l'entretien de la synagogue, au déroulement du culte sabbatique et au choix des lecteurs et prédicateurs. L'humiliation publique de Jaïrus se jetant aux pieds de Jésus mesure son désespoir pour sa fille unique de douze ans (8.42). Selon la coutume juive (cf. Matthieu 9.23), même les plus pauvres louaient des joueurs de flûte et des pleureuses dès le décès, ce qui explique la promptitude des lamentations puis des railleries en 8.52-⁠53 (42-⁠112).</li></ul></aside></div>
+</article>
+<div class="divider" aria-hidden="true"><span>◆</span></div>
+<article class="section reveal" id="texte">
+<header class="sec-head"><p class="kicker">Établir le texte</p><h2 class="sec-title">État du texte</h2><p class="ref">Luc 8</p></header>
+<div class="grille grille--apparat"><div class="grille__tete"><p class="lead">Les variantes qui touchent le sens, la leçon que suit la NEG79 et leur portée, puis les témoins consultés et la numérotation.</p></div><div class="grille__texte"><h3 class="marge__titre">Variantes</h3><section class="variante"><h4 class="variante__ref">Luc 8.26 et 8.37</h4><dl class="rangs"><div><dt class="mot__label">Leçons</dt><dd><i>Gerasēnōn</i>, « Géraséniens » (SBLGNT, Nestle 1904, Westcott-Hort) contre <i>Gadarēnōn</i>, « Gadaréniens » (texte byzantin RP, Église orthodoxe 1904, Textus Receptus) et <i>Gergesēnōn</i>, « Gergéséniens » (Tischendorf 8e éd.).</dd></div><div><dt class="mot__label">NEG79</dt><dd>« Géraséniens » : la NEG79 suit la leçon critique/alexandrine, avec LSG et NBS; S21 et Darby portent « Gadaréniens ».</dd></div><div><dt class="mot__label">Portée</dt><dd class="rangs__portee">Ces trois désignations renvoient toutes à la rive orientale du lac en Décapole (Gadara étant la métropole régionale, Gérasa une cité de la Décapole et Gergésa/Khersa le bourg côtier); aucune incidence sur le récit ni la théologie.</dd></div></dl></section><section class="variante"><h4 class="variante__ref">Luc 8.43</h4><dl class="rangs"><div><dt class="mot__label">Leçons</dt><dd><i>iatrois prosanalōsasa holon ton bion</i>, « ayant dépensé tout son bien pour les médecins » (SBLGNT, Tischendorf, texte byzantin RP, Église orthodoxe, Textus Receptus [avec <i>eis iatrous</i>]; entre crochets dans NA27) contre omission complète de la clause (Nestle 1904, Westcott-Hort).</dd></div><div><dt class="mot__label">NEG79</dt><dd>« et qui avait dépensé tout son bien pour les médecins » : toutes les cinq versions françaises (NEG79, LSG, S21, Darby, NBS) conservent cette précision.</dd></div><div><dt class="mot__label">Portée</dt><dd class="rangs__portee">La clause précise la ruine financière de la malade (parallèle à Marc 5.26, mais sans la sévérité de Marc envers les médecins, ce que MacArthur note au sujet de Luc le médecin, 42-⁠111); son absence dans quelques témoins anciens ne modifie pas le sens du miracle.</dd></div></dl></section><section class="variante"><h4 class="variante__ref">Luc 8.45</h4><dl class="rangs"><div><dt class="mot__label">Leçons</dt><dd>Leçon courte : <i>eipen ho Petros : Epistata, hoi ochloi synechousin se kai apothlibousin</i> (SBLGNT, Nestle 1904, Westcott-Hort) contre leçon longue ajoutant <i>kai hoi met' autou</i> (« et ceux qui étaient avec lui ») et <i>kai legeis : Tis ho hapsamenos mou?</i> (texte byzantin RP, Église orthodoxe 1904, Textus Receptus; Tischendorf retient <i>kai hoi syn autō</i> sans la question finale).</dd></div><div><dt class="mot__label">NEG79</dt><dd>La NEG79 suit la leçon longue avec LSG et Darby; S21 met entre crochets « [et tu dis : Qui m'a touché?] », tandis que la NBS suit la leçon courte.</dd></div><div><dt class="mot__label">Portée</dt><dd class="rangs__portee">L'objection de Pierre reste identique dans les deux leçons : la foule presse Jésus de toutes parts, ce qui souligne la nature intentionnelle du toucher de foi.</dd></div></dl></section><section class="variante"><h4 class="variante__ref">Luc 8.48 et 8.54</h4><dl class="rangs"><div><dt class="mot__label">Leçons</dt><dd>En 8.48, <i>Thygatēr</i> seul (SBLGNT, Nestle, Westcott-Hort, Tischendorf) contre <i>Tharsei, thygater</i>, « Prends courage, ma fille » (texte byzantin RP, Église orthodoxe, TR; probable harmonisation avec Matthieu 9.22). En 8.54, <i>autos de kratēsas</i> seul (SBLGNT, Nestle, Westcott-Hort, Tischendorf) contre l'ajout <i>ekbalōn exō pantas kai</i>, « les ayant tous fait sortir » (RP, Église orthodoxe, TR; probable harmonisation avec Marc 5.40).</dd></div><div><dt class="mot__label">NEG79</dt><dd>La NEG79 suit la leçon courte dans les deux versets, avec LSG et NBS; Darby suit la leçon longue, et S21 place les deux ajouts entre crochets (« [prends courage] », « [les fit tous sortir] »).</dd></div><div><dt class="mot__label">Portée</dt><dd class="rangs__portee">Aucune incidence doctrinale : le réconfort de Jésus envers la femme et la confidentialité de la chambre de la jeune fille sont déjà établis par le contexte (8.48, 51).</dd></div></dl></section></div><div class="grille__marge"><h3 class="marge__titre">Témoins consultés</h3><ul class="temoins" role="list"><li>grec : SBLGNT 2010 et son apparat (sblgntapp_Luke.txt), lus sur tout Luc 8</li><li>Nestle 1904, Westcott-Hort 1881, texte majoritaire byzantin 2005 (RP), Église orthodoxe grecque 1904, Tischendorf 8e éd., Textus Receptus de Scrivener 1894 et de Stephanus 1550 (verses_data.json)</li><li>versions françaises : NEG79, LSG, S21, Darby et NBS</li></ul><div class="encadre"><h3 class="marge__titre">Numérotation</h3><p>Aucun écart de numérotation : la NEG79, les éditions grecques et les sermons de MacArthur comptent exactement 56 versets en Luc 8.</p></div></div></div>
+</article>
+<div class="divider" aria-hidden="true"><span>◆</span></div>
+<article class="section reveal" id="structure">
+<header class="sec-head"><p class="kicker">Lire le texte</p><h2 class="sec-title">Structure et grammaire</h2><p class="ref">Luc 8</p></header>
+<div class="grille grille--apparat"><div class="grille__tete"><p class="lead">Le plan de la péricope, appuyé sur les marqueurs du texte, puis les observations grammaticales qui portent le sens.</p></div><div class="grille__texte"><h3 class="marge__titre">Plan de la péricope</h3><ol class="plan" role="list"><li><p class="plan__ref"><span>Luc</span> <span>8.1-⁠3</span></p><div class="plan__corps"><p class="plan__titre">L'étendue du ministère itinérant de Jésus : les Douze et les femmes disciples</p><p class="plan__marqueur"><span class="mot__label">Marqueur</span> Formule lucanienne d'ouverture : <i>Kai egeneto en tō kathexēs</i> (« Ensuite », 8.1) et imparfait itératif <i>diōdeuen</i> (« il parcourait ville après ville »).</p></div></li><li><p class="plan__ref"><span>Luc</span> <span>8.4-⁠15</span></p><div class="plan__corps"><p class="plan__titre">La parabole du semeur, le rôle des paraboles et les quatre cœurs</p><p class="plan__marqueur"><span class="mot__label">Marqueur</span> Rassemblement d'une grande foule (8.4), formule d'appel à l'écoute (8.8b), question des disciples (8.9) et clé d'interprétation (<i>Estin de hautē hē parabolē</i>, 8.11).</p></div></li><li><p class="plan__ref"><span>Luc</span> <span>8.16-⁠21</span></p><div class="plan__corps"><p class="plan__titre">La responsabilité d'écouter la Parole et la vraie parenté spirituelle</p><p class="plan__marqueur"><span class="mot__label">Marqueur</span> Métaphore de la lampe (8.16), impératif conclusif <i>Blepete oun pōs akouete</i> (« Prenez donc garde à la manière dont vous écoutez », 8.18) et visite de la mère et des frères de Jésus (8.19-⁠21).</p></div></li><li><p class="plan__ref"><span>Luc</span> <span>8.22-⁠25</span></p><div class="plan__corps"><p class="plan__titre">Souveraineté sur la création : la tempête apaisée sur le lac</p><p class="plan__marqueur"><span class="mot__label">Marqueur</span> Transition narrative <i>Egeneto de en mia tōn hēmerōn</i> (« Un jour », 8.22); clôture sur la crainte des disciples et la question christologique <i>Tis ara houtos estin</i> (8.25).</p></div></li><li><p class="plan__ref"><span>Luc</span> <span>8.26-⁠39</span></p><div class="plan__corps"><p class="plan__titre">Souveraineté sur les puissances démoniaques : le démoniaque gérasénien délivré et envoyé</p><p class="plan__marqueur"><span class="mot__label">Marqueur</span> Débarquement sur l'autre rive (8.26); renversement entre le rejet craintif de la population (8.37) et la mission confiée à l'homme restauré (8.38-⁠39).</p></div></li><li><p class="plan__ref"><span>Luc</span> <span>8.40-⁠56</span></p><div class="plan__corps"><p class="plan__titre">Souveraineté sur la maladie incurable et la mort : la femme hémorragique et la fille de Jaïrus</p><p class="plan__marqueur"><span class="mot__label">Marqueur</span> Retour sur la rive galiléenne (8.40); récit enchâssé reliant deux figures marquées par le chiffre douze (fille de douze ans, 8.42; perte de sang depuis douze ans, 8.43) et l'appel à croire (8.48, 50).</p></div></li></ol></div><div class="grille__marge"><h3 class="marge__titre">Observations grammaticales</h3><dl class="observations"><div><dt>Luc 8.1</dt><dd>Le verbe principal <i>diōdeuen</i> (imparfait indicatif actif, « il allait de lieu en lieu ») est précisé par deux participes présents d'action simultanée : <i>kēryssōn</i> (« proclamant comme un héraut ») et <i>euangelizomenos</i> (« annonçant la bonne nouvelle »), qui définissent l'activité centrale et continue de cette tournée galiléenne.</dd></div><div><dt>Luc 8.10</dt><dd><i>Hymin dedotai gnōnai</i> place le pronom « à vous » en position emphatique devant le parfait passif <i>dedotai</i> (« il a été donné », passif divin désignant le don souverain de Dieu). La subordonnée de but <i>hina blepontes mē blepōsin kai akouontes mē syniōsin</i> (subjonctifs présents, reprenant Ésaïe 6.9) montre que les paraboles révèlent les mystères aux disciples tout en voilant le sens à ceux qui s'endurcissent.</dd></div><div><dt>Luc 8.13 et 8.15</dt><dd>Luc oppose la durée verbale des faux croyants et des vrais croyants : sur le roc, ils « croient pour un temps » (<i>pros kairon pisteuousin</i>, présent) et « s'écartent / apostasient » (<i>aphistantai</i>, 8.13); dans la bonne terre, après avoir entendu (<i>akousantes</i>, aoriste), deux présents durables caractérisent leur vie : ils « retiennent fermement » la parole (<i>katechousin</i>) et « portent du fruit » (<i>karpophorousin</i>) avec persévérance (<i>en hypomonē</i>, 8.15).</dd></div><div><dt>Luc 8.18</dt><dd>L'impératif présent <i>blepete oun pōs akouete</i> (« prenez donc garde à la manière dont vous écoutez ») exige une vigilance constante. La finale <i>kai ho dokei echein arthēsetai ap' autou</i> (« même ce qu'il croit/semble avoir lui sera ôté », futur passif) souligne que l'auditeur superficiel ne perd pas un salut possédé, mais l'illusion de possession qu'il entretenait.</dd></div><div><dt>Luc 8.24-⁠25 et 8.35-⁠37</dt><dd>Dans les quatre miracles, Luc souligne la réaction de crainte devant la majesté divine : les disciples sont <i>phobēthentes</i> (8.25, participe aoriste passif), les Géraséniens <i>ephobēthēsan</i> (8.35) puis sont « saisis / étreints d'une grande crainte » (<i>phobō megalō syneichonto</i>, imparfait passif, 8.37). En 8.24, Jésus « menace » (<i>epetimēsen</i>) le vent et les flots avec le même verbe qu'il utilise pour réprimander les démons (4.35; 9.42), et les éléments lui obéissent instantanément.</dd></div><div><dt>Luc 8.48 et 8.50</dt><dd>En 8.48, Jésus adresse à la femme le parfait actif <i>hē pistis sou sesōken se</i> (« ta foi t'a sauvée », salut accompli à effet durable, avec le vocatif tendre <i>Thygatēr</i>, « Ma fille »), suivi de l'impératif présent <i>poreuou eis eirēnēn</i>. En 8.50, il commande à Jaïrus <i>Mē phobou</i> (impératif présent négatif : « cesse de craindre »), <i>monon pisteuson</i> (impératif aoriste : « crois seulement ») et promet au futur passif <i>sōthēsetai</i> (« elle sera sauvée / rendue à la vie »).</dd></div></dl></div></div>
+</article>
+<div class="divider" aria-hidden="true"><span>◆</span></div>
+<article class="section reveal" id="mots-cles">
+<header class="sec-head"><p class="kicker">Vocabulaire</p><h2 class="sec-title">Étude des mots-clés</h2><p class="ref">Cinq mots-clés</p></header>
+<p class="lead">Cinq mots portent le poids théologique du passage. Le sens vient du lexique; les versions montrent des rendus, non le sens.</p><nav class="mots-index" aria-label="Mots étudiés"><a href="#mot-1">mystères</a><a href="#mot-2">retiennent</a><a href="#mot-3">abîme</a><a href="#mot-4">dans son bon sens</a><a href="#mot-5">sauvée / guéri</a></nav><p class="mots-legende">Traductions comparées : en relief, les versions qui s'écartent de la NEG79.</p><div class="mots-cartes"><article class="mot" id="mot-1"><header class="mot__tete"><h3 class="mot__fr">mystères</h3><p class="mot__translit">mystēria (mystērion)</p></header><p class="mot__sens"><span class="mot__label">Sens littéral</span>secret caché, dessein divin jadis voilé et désormais révélé</p><p class="mot__champ"><span class="mot__label">Lexique · Thayer</span>Thayer indique que dans les Écritures <i>mystērion</i> désigne un dessein caché ou conseil secret de Dieu, et particulièrement dans le Nouveau Testament « le plan de Dieu pour procurer le salut aux hommes par Christ, autrefois caché mais maintenant révélé » (trad.), cité pour les « mystères du royaume de Dieu » en Matthieu 13.11, Marc 4.11 et Luc 8.10. Il ne s'agit pas d'une énigme irrationnelle, mais d'une vérité inaccessible à la seule raison humaine tant que Dieu ne la révèle pas.<span class="mot__label" style="margin-top:.9rem">Lecture retenue</span>MacArthur rappelle que le mystère néotestamentaire est une vérité auparavant cachée dans l'Ancien Testament et désormais dévoilée par Dieu aux disciples (42-⁠103) : ici, la nature spirituelle et présente du royaume, qui s'implante non par la conquête militaire attendue, mais par la semence de la Parole de Dieu dans les cœurs. Lexique et exégèse concordent exactement.</p><ul class="mot__trad" aria-label="Traductions comparées"><li><b>S21</b> mystères</li><li><b>NEG79</b> mystères</li><li><b>Darby</b> mystères</li><li><b>LSG</b> mystères</li><li><b>NBS</b> mystères</li></ul></article><article class="mot" id="mot-2"><header class="mot__tete"><h3 class="mot__fr">retiennent</h3><p class="mot__translit">katechousin (katechō)</p></header><p class="mot__sens"><span class="mot__label">Sens littéral</span>tenir fermement, garder en sa possession, retenir</p><p class="mot__champ"><span class="mot__label">Lexique · Thayer</span>Thayer classe Luc 8.15 sous le sens (1c) de <i>katechō</i> : « tenir fermement, garder en sûreté, conserver en sa possession » (trad., avec l'accusatif <i>ton logon</i>, comme en 1 Corinthiens 15.2). Ailleurs, le verbe signifie retenir quelqu'un pour l'empêcher de partir (Luc 4.42) ou réprimer/retenir la vérité (Romains 1.18).<span class="mot__label" style="margin-top:.9rem">Lecture retenue</span>Dans 42-⁠105, MacArthur montre que le verbe <i>katechousin</i>, joint à « un cœur honnête et bon » (<i>kardia kalē kai agathē</i>, un cœur préparé par Dieu) et à « portent du fruit avec persévérance », distingue la foi véritable des trois fausses réponses : le vrai croyant ne se contente pas d'un enthousiasme passager (8.13), il s'attache durablement à la Parole jusqu'à la maturité du fruit.</p><ul class="mot__trad" aria-label="Traductions comparées"><li><b>S21</b> retiennent</li><li><b>NEG79</b> retiennent</li><li><b>Darby</b> retiennent</li><li><b>LSG</b> retiennent</li><li><b>NBS</b> retiennent</li></ul></article><article class="mot" id="mot-3"><header class="mot__tete"><h3 class="mot__fr">abîme</h3><p class="mot__translit">abysson (abyssos)</p></header><p class="mot__sens"><span class="mot__label">Sens littéral</span>gouffre sans fond, profondeur insondable, prison des esprits mauvais</p><p class="mot__champ"><span class="mot__label">Lexique · Thayer</span>Adjectif classique (« sans fond ») devenu substantif féminin dans les Écritures (<i>hē abyssos</i>, rendant l'hébreu <i>tehōm</i> dans la Septante), <i>abyssos</i> désigne selon Thayer les profondeurs de la mer (Genèse 1.2), le séjour des morts (Romains 10.7), et « spécialement la demeure [prison] des démons » (trad.), en citant expressément Luc 8.31 et Apocalypse 9.1, 11; 11.7; 17.8; 20.1, 3.<span class="mot__label" style="margin-top:.9rem">Lecture retenue</span>MacArthur identifie l'<i>abyssos</i> de 8.31 au lieu d'incarcération des démons avant le jugement final (cf. Jude 6; 2 Pierre 2.4; Apocalypse 9.1-⁠11; 20.1-⁠3), ce qui explique la terreur de Légion suppliant Jésus de ne pas les y envoyer avant le temps (42-⁠109, 42-⁠110). Le lexique et la lecture concordent.</p><ul class="mot__trad" aria-label="Traductions comparées"><li><b>S21</b> l'abîme</li><li><b>NEG79</b> l'abîme</li><li><b>Darby</b> l'abîme</li><li><b>LSG</b> l'abîme</li><li><b>NBS</b> l'abîme</li></ul></article><article class="mot" id="mot-4"><header class="mot__tete"><h3 class="mot__fr">dans son bon sens</h3><p class="mot__translit">sōphronounta (sōphroneō)</p></header><p class="mot__sens"><span class="mot__label">Sens littéral</span>être sain d'esprit, lucide, maîtrisé</p><p class="mot__champ"><span class="mot__label">Lexique · Thayer</span>Thayer donne deux sens principaux : (a) « être dans son bon sens, sain d'esprit », employé précisément de celui qui a cessé d'être démoniaque en Marc 5.15 et Luc 8.35 (opposé à la folie chez Platon et Apollodore); (b) exercer la maîtrise de soi, porter sur soi-même un jugement sobre (Romains 12.3; Tite 2.6; 1 Pierre 4.7).<span class="mot__label" style="margin-top:.9rem">Lecture retenue</span>MacArthur relève le triple contraste saisissant de 8.35 : l'homme naguère nu, errant dans les sépulcres et incontrôlable est retrouvé « assis aux pieds de Jésus » (posture du disciple), « vêtu » et « dans son bon sens » (<i>sōphronounta</i>), signe d'une transformation complète et instantanée qui suscite paradoxalement la terreur des habitants (42-⁠110). Lexique et exégèse concordent.</p><ul class="mot__trad" aria-label="Traductions comparées"><li><b>S21</b> dans son bon sens</li><li><b>NEG79</b> dans son bon sens</li><li><b>Darby</b> dans son bon sens</li><li><b>LSG</b> dans son bon sens</li><li class="ecart"><b>NBS</b> avec toute sa raison</li></ul></article><article class="mot" id="mot-5"><header class="mot__tete"><h3 class="mot__fr">sauvée / guéri</h3><p class="mot__translit">sōthōsin / esōthē / sesōken / sōthēsetai (sōzō)</p></header><p class="mot__sens"><span class="mot__label">Sens littéral</span>sauver, délivrer d'un péril, guérir, garder sain et sauf</p><p class="mot__champ"><span class="mot__label">Lexique · Thayer</span>Thayer établit le double registre de <i>sōzō</i> (qui traduit fréquemment l'hébreu <i>hōshia'</i> dans la Septante) : (a) au sens général, arracher à un péril ou guérir d'une maladie (il cite Luc 8.36, 48, 50); (b) au sens biblique technique, délivrer du jugement messianique et accorder le salut éternel (comme en Luc 8.12 : « de peur qu'ils ne croient et soient sauvés »). Le verbe apparaît quatre fois en Luc 8 (8.12, 36, 48, 50), passant d'un registre à l'autre.<span class="mot__label" style="margin-top:.9rem">Lecture retenue</span>MacArthur trace soigneusement la nuance entre ces occurrences : en 8.12 il s'agit du salut éternel; en 8.36 de la délivrance du démoniaque; en 8.48, parce que Jésus appelle la femme « Ma fille » et lui dit « va en paix », <i>sesōken</i> embrasse selon lui à la fois sa guérison physique et son salut spirituel (42-⁠111); en 8.50, <i>sōthēsetai</i> vise d'abord le relèvement physique de la fille morte de Jaïrus (42-⁠112). Cette distinction de registre est une décision d'interprétation solidement appuyée par le contexte.</p><ul class="mot__trad" aria-label="Traductions comparées"><li><b>S21</b> soient sauvés (8.12) / guéri (8.36) / sauvée (8.48, 50)</li><li><b>NEG79</b> soient sauvés (8.12) / guéri (8.36) / sauvée (8.48, 50)</li><li class="ecart"><b>Darby</b> soient sauvés (8.12) / délivré (8.36) / guérie (8.48) / sauvée (8.50)</li><li><b>LSG</b> soient sauvés (8.12) / guéri (8.36) / sauvée (8.48, 50)</li><li class="ecart"><b>NBS</b> être sauvés (8.12) / sauvé (8.36) / sauvée (8.48, 50)</li></ul></article></div>
+</article>
+<div class="divider" aria-hidden="true"><span>◆</span></div>
+<article class="section reveal" id="commentateurs">
+<header class="sec-head"><p class="kicker">Perspective MacArthur</p><h2 class="sec-title">Apports des commentateurs</h2><p class="ref">Luc 8</p></header>
+<div class="grille"><div class="grille__tete"><p class="lead">Dans Luc 8, la prédication de la Parole et la démonstration de la puissance souveraine de Jésus marchent de pair : le royaume avance par la semence de l'Évangile qui révèle l'état véritable des cœurs (8.1-⁠21), tandis que quatre miracles majeurs prouvent que Jésus possède une autorité absolue sur la création, les démons, la maladie et la mort (8.22-⁠56). MacArthur note que chaque miracle provoque d'abord une crainte saisissante devant la sainteté et la divinité manifestées dans le Fils (42-⁠102 à 42-⁠112).</p></div><aside class="grille__marge grille__marge--collante"><nav class="sommaire" aria-label="Dans cette section"><p class="sommaire__titre">Dans cette section</p><ol><li><a href="#t1-luc-8-1-3-l-ampleur-du-ministere-de-jesus"><span class="sommaire__ref">Luc 8.1-⁠3</span><span class="sommaire__lib">L'ampleur du ministère de Jésus</span></a></li><li><a href="#t2-luc-8-4-15-la-parabole-des-quatre-terrains"><span class="sommaire__ref">Luc 8.4-⁠15</span><span class="sommaire__lib">La parabole des quatre terrains</span></a></li><li><a href="#t3-luc-8-16-21-prendre-garde-a-la-maniere-d-ecouter"><span class="sommaire__ref">Luc 8.16-⁠21</span><span class="sommaire__lib">Prendre garde à la manière d'écouter</span></a></li><li><a href="#t4-luc-8-22-25-autorite-sur-la-creation-et-frayeur-des-disciples"><span class="sommaire__ref">Luc 8.22-⁠25</span><span class="sommaire__lib">Autorité sur la création et frayeur des disciples</span></a></li><li><a href="#t5-luc-8-26-39-autorite-sur-les-demons-et-premier-missionnaire-paien"><span class="sommaire__ref">Luc 8.26-⁠39</span><span class="sommaire__lib">Autorité sur les démons et premier missionnaire païen</span></a></li><li><a href="#t6-luc-8-40-56-autorite-sur-la-maladie-incurable-et-sur-la-mort"><span class="sommaire__ref">Luc 8.40-⁠56</span><span class="sommaire__lib">Autorité sur la maladie incurable et sur la mort</span></a></li></ol></nav><details class="sources"><summary><span class="sources__niveau">Niveau 1</span>Sources de l'exposition : 11 sermons Grace to You</summary><div class="sources__corps"><p>Niveau 1 : sermons Grace to You sur Luc 8.1-⁠56 (42-⁠102 à 42-⁠112) et introduction de la MacArthur Study Bible sur Luc</p><div class="table-wrap"><table class="mots"><thead><tr><th scope="col">Code</th><th scope="col">Sermon</th><th scope="col">Passage</th></tr></thead><tbody><tr><th scope="row"><span class="mot-fr">42-102</span></th><td><a href="https://www.gty.org/sermons/42-102" target="_blank" rel="noopener">The Scope of Jesus' Ministry</a></td><td>Lc 8.1-⁠3</td></tr><tr><th scope="row"><span class="mot-fr">42-103</span></th><td><a href="https://www.gty.org/sermons/42-103" target="_blank" rel="noopener">Receptivity to the Gospel, Part 1</a></td><td>Lc 8.4-⁠15</td></tr><tr><th scope="row"><span class="mot-fr">42-104</span></th><td><a href="https://www.gty.org/sermons/42-104" target="_blank" rel="noopener">Receptivity to the Gospel, Part 2</a></td><td>Lc 8.13</td></tr><tr><th scope="row"><span class="mot-fr">42-105</span></th><td><a href="https://www.gty.org/sermons/42-105" target="_blank" rel="noopener">Receptivity to the Gospel, Part 3</a></td><td>Lc 8.14-⁠15</td></tr><tr><th scope="row"><span class="mot-fr">42-106</span></th><td><a href="https://www.gty.org/sermons/42-106" target="_blank" rel="noopener">Be Careful How You Listen</a></td><td>Lc 8.16-⁠21</td></tr><tr><th scope="row"><span class="mot-fr">42-107</span></th><td><a href="https://www.gty.org/sermons/42-107" target="_blank" rel="noopener">The Story of the Calm, Part 1</a></td><td>Lc 8.22-⁠25</td></tr><tr><th scope="row"><span class="mot-fr">42-108</span></th><td><a href="https://www.gty.org/sermons/42-108" target="_blank" rel="noopener">The Story of the Calm, Part 2</a></td><td>Lc 8.22-⁠25</td></tr><tr><th scope="row"><span class="mot-fr">42-109</span></th><td><a href="https://www.gty.org/sermons/42-109" target="_blank" rel="noopener">The Maniac Who Became a Missionary, Part 1</a></td><td>Lc 8.26-⁠29</td></tr><tr><th scope="row"><span class="mot-fr">42-110</span></th><td><a href="https://www.gty.org/sermons/42-110" target="_blank" rel="noopener">The Maniac Who Became a Missionary, Part 2</a></td><td>Lc 8.30-⁠39</td></tr><tr><th scope="row"><span class="mot-fr">42-111</span></th><td><a href="https://www.gty.org/sermons/42-111" target="_blank" rel="noopener">Jesus' Compassionate Power, Part 1</a></td><td>Lc 8.40-⁠48</td></tr><tr><th scope="row"><span class="mot-fr">42-112</span></th><td><a href="https://www.gty.org/sermons/42-112" target="_blank" rel="noopener">Jesus' Compassionate Power, Part 2</a></td><td>Lc 8.49-⁠56</td></tr></tbody></table></div></div></details></aside><div class="grille__texte"><div class="body"><h3 class="intertitre" id="t1-luc-8-1-3-l-ampleur-du-ministere-de-jesus"><span class="intertitre__ref">Luc 8.1-⁠3</span>L'ampleur du ministère de Jésus</h3><p>Dans 42-⁠102, MacArthur dégage six dimensions de ce bref sommaire : la mission itinérante de Jésus (ville par ville et village par village), son message centré sur la bonne nouvelle du royaume de Dieu (8.1), son équipe formée des Douze en apprentissage (8.1b), ses délivrances transformant des vies brisées (Marie de Magdala délivrée de sept démons, 8.2), la dignité remarquable accordée aux femmes disciples dans une culture qui les marginalisait, et la générosité volontaire par laquelle Jeanne, Susanne et plusieurs autres soutenaient le ministère de leurs biens (8.3).</p><h3 class="intertitre" id="t2-luc-8-4-15-la-parabole-des-quatre-terrains"><span class="intertitre__ref">Luc 8.4-⁠15</span>La parabole des quatre terrains</h3><p>MacArthur appelle ce texte la parabole des terrains plutôt que du semeur, car la semence (la Parole de Dieu, 8.11) est identique et parfaite partout : seule varie la réceptivité des cœurs (42-⁠103). Il explique que le passage à l'enseignement par paraboles intervient à un moment charnière de rejet croissant en Galilée : selon Ésaïe 6.9 cité en 8.10, les paraboles instruisent ceux à qui Dieu ouvre l'intelligence tout en jugeant ceux qui ferment volontairement les yeux. Les trois premiers terrains représentent trois catégories d'incroyants : le chemin durci où Satan enlève la Parole avant qu'elle ne pénètre (8.12; 42-⁠103); le roc superficiel d'une foi émotionnelle et temporaire (« ils croient pour un temps », 8.13) qui cède à l'épreuve, car elle n'a jamais connu de repentance en profondeur (42-⁠104); les épines d'un cœur partagé que les soucis, les richesses et les plaisirs étouffent sans jamais produire de fruit mûr (8.14; 42-⁠105). Seul le quatrième terrain, « un cœur honnête et bon » préparé par la grâce de Dieu, retient la Parole et porte un fruit durable avec persévérance (8.15; 42-⁠105).</p><h3 class="intertitre" id="t3-luc-8-16-21-prendre-garde-a-la-maniere-d-ecouter"><span class="intertitre__ref">Luc 8.16-⁠21</span>Prendre garde à la manière d'écouter</h3><p>Dans 42-⁠106, MacArthur expose quatre marques de la véritable écoute de la Parole : elle est évangélique (la lumière reçue ne se cache pas sous un vase mais brille pour éclairer ceux qui entrent, 8.16), authentique (rien de caché ne restera secret devant le jugement de Dieu, 8.17), fructueuse (celui qui possède véritablement la vérité reçoit davantage, tandis que celui qui n'en a que l'apparence perdra même ce qu'il croyait avoir, 8.18) et obéissante (8.19-⁠21). MacArthur relève que Luc place thématiquement la visite de la mère et des frères de Jésus juste ici pour clore l'enseignement sur l'écoute : les liens biologiques ne confèrent aucun privilège spirituel; la vraie famille de Jésus se compose de ceux qui écoutent la Parole de Dieu et la mettent en pratique (8.21).</p><h3 class="intertitre" id="t4-luc-8-22-25-autorite-sur-la-creation-et-frayeur-des-disciples"><span class="intertitre__ref">Luc 8.22-⁠25</span>Autorité sur la création et frayeur des disciples</h3><p>Dans 42-⁠107 et 42-⁠108, MacArthur souligne le contraste entre la pleine humanité de Jésus (qui dort d'épuisement à l'arrière de la barque pendant la tempête, 8.23) et sa pleine divinité (qui se lève et réduit instantanément au silence le vent et les vagues d'un seul ordre, 8.24). La terreur des disciples après le calme (<i>phobēthentes</i>, 8.25) est plus profonde encore que leur peur de la tempête : ils réalisent brusquement qu'ils partagent la barque avec le Créateur souverain de la mer (cf. Psaume 107.28-⁠29), d'où leur question stupéfaite : « Quel est donc celui-ci, qui commande même au vent et à l'eau, et à qui ils obéissent? » (8.25).</p><h3 class="intertitre" id="t5-luc-8-26-39-autorite-sur-les-demons-et-premier-missionnaire-paien"><span class="intertitre__ref">Luc 8.26-⁠39</span>Autorité sur les démons et premier missionnaire païen</h3><p>Dans 42-⁠109 et 42-⁠110, MacArthur décrit la déchéance extrême causée par la possession démoniaque (nudité, isolement dans les tombeaux, violence incontrôlable, 8.27-⁠29) face à la soumission instantanée de « Légion » devant le « Fils du Dieu Très-Haut » (8.28-⁠31). Les démons connaissent l'identité de Jésus et redoutent l'abîme (8.31). La destruction du troupeau de pourceaux (environ deux mille bêtes selon Marc 5.13) rend visible à tous la réalité et l'ampleur de la délivrance, en même temps qu'elle prouve la valeur infinie d'une âme humaine au regard de Jésus. Lorsque les habitants accourent et voient l'ancien forcené assis aux pieds de Jésus, vêtu et sain d'esprit (8.35), ils supplient Jésus de partir, saisis d'une « grande crainte » (8.37) : selon MacArthur, leur rejet tient moins à la perte économique des porcs qu'à la terreur de pécheurs confrontés à la sainteté toute-puissante de Dieu (42-⁠110). Jésus exauce alors les prières des démons et des habitants, mais refuse celle de l'homme délivré afin d'en faire le premier missionnaire en terre païenne : Jésus lui commande de raconter « tout ce que Dieu t'a fait », et l'homme proclame par toute la ville « tout ce que Jésus avait fait pour lui » (8.39), identifiant implicitement Jésus à Dieu.</p><h3 class="intertitre" id="t6-luc-8-40-56-autorite-sur-la-maladie-incurable-et-sur-la-mort"><span class="intertitre__ref">Luc 8.40-⁠56</span>Autorité sur la maladie incurable et sur la mort</h3><p>Les deux derniers miracles s'entrelacent pour éprouver la foi de Jaïrus tout en manifestant la tendresse souveraine de Jésus (42-⁠111, 42-⁠112). Dans 42-⁠111, MacArthur souligne le contraste entre la foule qui presse Jésus par simple curiosité et le toucher de foi de la femme ruinée après douze ans d'hémorragie (8.43-⁠46) : le verbe <i>haptomai</i> au moyen suggère une saisie ferme du bord du vêtement. Jésus ne laisse pas cette guérison anonyme ni superstitieuse : il fait venir la femme « toute tremblante » (8.47) pour la confesser publiquement, la restaurer socialement et l'appeler affectueusement « Ma fille » (« ta foi t'a sauvée; va en paix », 8.48). Aussitôt arrive la nouvelle de la mort de la fille unique de Jaïrus (8.49); dans 42-⁠112, Jésus encourage le père (« Ne crains pas, crois seulement », 8.50), écarte les pleureurs moqueurs en présentant la mort comme un sommeil temporaire devant sa puissance (8.52-⁠53), puis saisit la main de l'enfant et rappelle son esprit d'une parole souveraine (8.54-⁠55), avant de veiller avec simplicité à ce qu'on lui donne à manger.</p></div><p class="marge__titre">Indices du texte</p><ul class="points"><li><b>Luc 8.12-⁠15.</b> Le texte énonce lui-même le critère qui distingue la bonne terre des trois autres : « entendre la parole » revient dans les quatre cas, mais seul le quatrième groupe « la retient » (<i>katechousin</i>) et « porte du fruit avec persévérance » (8.15).</li><li><b>Luc 8.18 et 8.21.</b> Deux paroles explicites verrouillent le thème de la première moitié du chapitre : « Prenez donc garde à la manière dont vous écoutez » (8.18) et « ceux qui écoutent la parole de Dieu, et qui la mettent en pratique » (8.21).</li><li><b>Luc 8.25, 35, 37, 47, 56.</b> Un motif récurrent de crainte et de stupeur relie les quatre miracles : frayeur et étonnement des disciples (8.25), frayeur et grande crainte des Géraséniens (8.35, 37), tremblement de la femme découverte (8.47), étonnement des parents (8.56).</li><li><b>Luc 8.39.</b> Parallélisme christologique remarquable dans le même verset : Jésus ordonne de raconter « tout ce que Dieu t'a fait », et l'homme s'en va publier « tout ce que Jésus avait fait pour lui ».</li><li><b>Luc 8.42-⁠43.</b> Luc entrelace délibérément les deux derniers récits en mettant en miroir le chiffre douze : la fille unique de Jaïrus a environ douze ans et se meurt, tandis que la femme souffre d'une perte de sang depuis douze ans.</li></ul></div></div>
+</article>
+<div class="divider" aria-hidden="true"><span>◆</span></div>
+<article class="section reveal" id="renvois">
+<header class="sec-head"><p class="kicker">Échos bibliques</p><h2 class="sec-title">Renvois et passages parallèles</h2><p class="ref">Sept passages</p></header>
+<p class="lead">Sept passages éclairent le texte.</p><div class="renvois"><article class="renvoi"><div class="renvoi__head"><span class="renvoi__ref">Matthieu 13.1-⁠23; Marc 4.1-⁠20</span><span class="renvoi__tag">Parallèle direct</span></div><p class="renvoi__desc">Parallèles synoptiques de la parabole du semeur et de son explication : Luc 8.15 apporte la précision propre « avec un cœur honnête et bon » et « avec persévérance » (<i>en hypomonē</i>), et 8.12 ajoute « de peur qu'ils ne croient et soient sauvés ».</p></article><article class="renvoi"><div class="renvoi__head"><span class="renvoi__ref">Marc 4.35-⁠5.43</span><span class="renvoi__tag">Parallèle direct</span></div><p class="renvoi__desc">Même séquence exacte des quatre miracles de puissance (tempête apaisée, démoniaque de la rive orientale, femme hémorragique enchâssée dans la résurrection de la fille de Jaïrus), confirmant l'unité historique et théologique de ce bloc narratif.</p></article><article class="renvoi"><div class="renvoi__head"><span class="renvoi__ref">Ésaïe 6.9-⁠10</span><span class="renvoi__tag">Citation ou allusion</span></div><p class="renvoi__desc">Luc 8.10 reprend de manière abrégée le texte hébreu massorétique et la Septante d'Ésaïe 6.9 (« afin qu'en voyant ils ne voient point, et qu'en entendant ils ne comprennent point »), en remplaçant les impératifs hébreux et les futurs grecs de la LXX par une proposition de but introduite par <i>hina</i> + subjonctif (<i>mē blepōsin ... mē syniōsin</i>), soulignant la dimension judiciaire des paraboles envers les cœurs endurcis.</p></article><article class="renvoi"><div class="renvoi__head"><span class="renvoi__ref">Psaume 107.23-⁠30</span><span class="renvoi__tag">Arrière-plan AT</span></div><p class="renvoi__desc">Dans l'Ancien Testament, c'est l'Éternel seul qui commande à la tempête de se taire et ramène le calme sur les flots (cf. Psaume 89.10) : l'apaisement du lac par Jésus (8.24) explique la frayeur sacrée des disciples en 8.25 (42-⁠108).</p></article><article class="renvoi"><div class="renvoi__head"><span class="renvoi__ref">Lévitique 15.25-⁠30</span><span class="renvoi__tag">Arrière-plan AT</span></div><p class="renvoi__desc">Loi sur l'impureté cérémonielle liée aux pertes de sang prolongées : éclaire la détresse religieuse et sociale de la femme pendant douze ans, son approche cachée par derrière (8.44) et la grâce de Jésus qui la réhabilite devant tout le peuple (8.47-⁠48; 42-⁠111).</p></article><article class="renvoi"><div class="renvoi__head"><span class="renvoi__ref">Apocalypse 20.1-⁠3</span><span class="renvoi__tag">Lien thématique</span></div><p class="renvoi__desc">Même terme <i>abyssos</i> qu'en Luc 8.31 pour désigner le lieu d'incarcération où Satan et les puissances démoniaques sont enfermés par décret divin (cf. Apocalypse 9.1-⁠11; 42-⁠110).</p></article><article class="renvoi"><div class="renvoi__head"><span class="renvoi__ref">Luc 9.1-⁠6</span><span class="renvoi__tag">Lien thématique</span></div><p class="renvoi__desc">Charnière immédiate après 8.56 : après avoir démontré devant les Douze son autorité absolue sur les démons et la maladie au chapitre 8, Jésus les assemble et leur délègue cette même autorité pour annoncer le royaume (42-⁠113).</p></article></div>
+</article>
+<div class="divider" aria-hidden="true"><span>◆</span></div>
+<article class="section reveal" id="themes">
+<header class="sec-head"><p class="kicker">Doctrine</p><h2 class="sec-title">Thèmes théologiques</h2><p class="ref">Quatre axes</p></header>
+<p class="lead">Pour chaque thème, ce que le texte affirme, puis ce qu'il demande à l'assemblée.</p><div class="themes"><section class="theme"><h3 class="theme__title">La Parole de Dieu et la vérité des cœurs éprouvée par le fruit</h3><div class="theme__grid"><div class="theme__part"><p class="theme__label">Dans le texte</p><p>La semence est la Parole de Dieu (8.11); certains l'entendent sans croire (8.12), d'autres la reçoivent avec joie et croient pour un temps avant de succomber (8.13), d'autres la laissent étouffer par les soucis, les richesses et les plaisirs (8.14), mais ceux de la bonne terre la retiennent dans un cœur honnête et bon et portent du fruit avec persévérance (8.15), mettant la Parole en pratique (8.21).</p></div><div class="theme__part"><p class="theme__label">Ancrage doctrinal</p><p>Sotériologie : nature de la foi authentique face à la foi superficielle ou temporaire, et persévérance des saints manifestée par le fruit durable (<i>Biblical Doctrine</i>; <i>The Gospel According to Jesus</i>; 42-⁠103 à 42-⁠106).</p></div><div class="theme__part"><p class="theme__label">Révélation progressive</p><p>Le thème prophétique de l'endurcissement face à la Parole (Ésaïe 6.9-⁠10) se vérifie dans le ministère de Jésus et préfigure l'exhortation des épîtres à retenir fermement l'Évangile (1 Corinthiens 15.2) et à mettre la Parole en pratique (Jacques 1.22).</p></div><div class="theme__part theme__part--app"><p class="theme__label">Pour votre assemblée</p><p>Une réaction enthousiaste immédiate ne suffit pas à prouver une conversion authentique : seule l'endurance fidèle qui retient la Parole à travers les épreuves et les séductions du monde manifeste un cœur véritablement transformé.</p></div></div></section><section class="theme"><h3 class="theme__title">La souveraineté universelle de Jésus-Christ sur toute réalité</h3><div class="theme__grid"><div class="theme__part"><p class="theme__label">Dans le texte</p><p>Jésus commande au vent et aux flots qui lui obéissent aussitôt (8.24-⁠25), maîtrise une légion de démons qui redoutent son ordre (8.28-⁠33), guérit à l'instant une maladie de douze ans jugée incurable (8.43-⁠46) et rappelle l'esprit d'une enfant morte par sa parole (8.54-⁠55).</p></div><div class="theme__part"><p class="theme__label">Ancrage doctrinal</p><p>Christologie : pleine divinité, omnipotence créatrice et seigneurie cosmique de Jésus-Christ (<i>Biblical Doctrine</i>; 42-⁠107 à 42-⁠112).</p></div><div class="theme__part"><p class="theme__label">Révélation progressive</p><p>Ces quatre signes accomplissent dans la personne du Fils les prérogatives exclusives de l'Éternel dans l'Ancien Testament (Psaume 107.29; Deutéronome 32.39) et anticipent son triomphe définitif sur Satan, la malédiction et la mort (1 Corinthiens 15.25-⁠26).</p></div><div class="theme__part theme__part--app"><p class="theme__label">Pour votre assemblée</p><p>Aucun chaos naturel, aucune oppression spirituelle, aucune détresse physique ni même la mort n'échappe à l'autorité de Christ; la foi véritable s'appuie sur qui il est, non sur la visibilité immédiate des circonstances.</p></div></div></section><section class="theme"><h3 class="theme__title">La crainte devant la sainteté de Christ : foi ou rejet</h3><div class="theme__grid"><div class="theme__part"><p class="theme__label">Dans le texte</p><p>Face à la puissance de Jésus, les disciples sont saisis de frayeur et d'étonnement (8.25), la femme vient toute tremblante se jeter à ses pieds et confesse la vérité (8.47), tandis que les Géraséniens, étreints d'une grande crainte, prient Jésus de s'éloigner d'eux (8.37).</p></div><div class="theme__part"><p class="theme__label">Ancrage doctrinal</p><p>Théologie propre et anthropologie : réaction de l'homme pécheur devant la présence sainte de Dieu (<i>Biblical Doctrine</i>; 42-⁠108, 42-⁠110).</p></div><div class="theme__part"><p class="theme__label">Révélation progressive</p><p>Déjà en Luc 5.8 Pierre tombait aux genoux de Jésus devant sa sainteté; ici, la même crainte révérencieuse conduit les uns à l'adoration et à l'obéissance missionnaire (8.38-⁠39), et les autres à repousser le Sauveur pour préserver leur confort pécheur (8.37).</p></div><div class="theme__part theme__part--app"><p class="theme__label">Pour votre assemblée</p><p>La rencontre réelle avec le Christ des Écritures ne laisse personne indifférent : loin d'être un ami apprivoisé, le Fils de Dieu inspire une sainte crainte qui pousse soit à la repentance confiante, soit au rejet.</p></div></div></section><section class="theme"><h3 class="theme__title">La grâce qui transforme des exclus en témoins du royaume</h3><div class="theme__grid"><div class="theme__part"><p class="theme__label">Dans le texte</p><p>Des femmes autrefois affligées d'esprits malins et de maladies soutiennent le ministère de Jésus (8.2-⁠3); le démoniaque païen restauré est envoyé proclamer dans sa ville tout ce que Jésus a fait pour lui (8.38-⁠39); la femme impure depuis douze ans est nommée « Ma fille » et renvoyée en paix (8.48).</p></div><div class="theme__part"><p class="theme__label">Ancrage doctrinal</p><p>Sotériologie et ecclésiologie : portée universelle de l'Évangile, adoption filiale et vocation au témoignage (<i>Biblical Doctrine</i>; 42-⁠102, 42-⁠110, 42-⁠111).</p></div><div class="theme__part"><p class="theme__label">Révélation progressive</p><p>Cet accueil des femmes, des païens de la Décapole et des personnes impures préfigure l'ouverture missionnaire aux nations accomplie dans les Actes (Actes 1.8) et l'unité nouvelle de la famille de Dieu définie par l'obéissance à la Parole (8.21).</p></div><div class="theme__part theme__part--app"><p class="theme__label">Pour votre assemblée</p><p>Nul passé spirituel ou social n'est hors de portée de la grâce de Christ, et toute délivrance authentique engendre un service reconnaissant et un témoignage fidèle au sein de son propre foyer et de sa ville.</p></div></div></section></div>
+</article>
+<div class="divider" aria-hidden="true"><span>◆</span></div>
+<article class="section section--conclusion reveal" id="reflexion">
+<header class="sec-head"><p class="kicker">Vers la chaire</p><h2 class="sec-title">Pistes de réflexion</h2><p class="ref">Six questions</p></header>
+<p class="lead">Non des réponses toutes faites, mais les tensions que la prédication devra tenir.</p><ol class="questions"><li>En exposant les quatre terrains (8.4-⁠15), comment distinguer clairement la foi temporaire du terrain rocailleux (8.13) de la foi qui sauve et persévère (8.15), sans pousser les croyants fragiles au désespoir ni rassurer faussement une profession sans fruit?</li><li>Luc 8.18 avertit : « Prenez donc garde à la manière dont vous écoutez. » Comment faire sentir à une assemblée familière de l'Écriture que l'écoute répétée sans obéissance (8.21) expose à perdre même ce qu'on croit posséder?</li><li>Dans les quatre miracles (8.22-⁠56), comment éviter de réduire ces récits à des leçons moralisantes (« Jésus calme nos petites tempêtes ») pour garder le cap christologique du texte : « Quel est donc celui-ci? » (8.25)?</li><li>Les Géraséniens demandent à Jésus de s'éloigner alors même qu'ils voient l'ancien démoniaque vêtu et sain d'esprit (8.35-⁠37) : qu'est-ce que ce rejet révèle de la résistance du cœur humain face à la présence sainte de Dieu?</li><li>Pourquoi Jésus refuse-t-il que l'homme délivré monte dans la barque avec lui (8.38-⁠39), et comment appliquer ce mandat domestique et local (« Retourne dans ta maison, et raconte... ») au témoignage ordinaire des croyants?</li><li>En 8.43-⁠50, comment maintenir la distinction entre la foi qui touche Jésus pour le salut (8.48) et l'encouragement à continuer de croire face à la mort apparente de toute espérance (8.50)?</li></ol>
+</article>
+
+</main>
+
+<footer class="footer">
+  <p class="footer__church">André-Guy Bruneau</p>
+  <p class="footer__line">Recherche exégétique · Luc 8 · 4 décembre 2026</p>
+  <p class="footer__line">Citations bibliques : Nouvelle Édition de Genève 1979 (NEG)</p>
+  <p class="footer__line"><a href="Recherche-MacArthur-Luc-8.pdf" target="_blank" rel="noopener">Version PDF&nbsp;↗</a></p>
+  <p class="footer__sdg">Soli Deo Gloria</p>
+</footer>
+
+<script>
+  // Barre de progression de lecture
+  var progress = document.getElementById('progress');
+  var navProgress = document.getElementById('navProgress');
+  var nav = document.getElementById('nav');
+  var hero = document.getElementById('hero');
+
+  function onScroll(){
+    var h = document.documentElement;
+    var max = h.scrollHeight - h.clientHeight;
+    var pct = max > 0 ? (h.scrollTop || document.body.scrollTop) / max * 100 : 0;
+    progress.style.width = pct + '%';
+    if (navProgress) navProgress.style.width = pct + '%';
+  }
+  window.addEventListener('scroll', onScroll, {passive:true});
+  onScroll();
+
+  // Apparition de la navigation après le hero
+  if ('IntersectionObserver' in window){
+    var navObs = new IntersectionObserver(function(entries){
+      entries.forEach(function(e){
+        if (e.isIntersecting) nav.classList.remove('show');
+        else nav.classList.add('show');
+      });
+    }, {rootMargin:'-70px 0px 0px 0px'});
+    navObs.observe(hero);
+
+    // Révélation au défilement
+    var revObs = new IntersectionObserver(function(entries){
+      entries.forEach(function(e){
+        if (e.isIntersecting){ e.target.classList.add('in'); revObs.unobserve(e.target); }
+      });
+    }, {rootMargin:'0px 0px -12% 0px'}); // pas de threshold : une section plus haute que 8 écrans n'atteindrait jamais 12 %
+    document.querySelectorAll('.reveal').forEach(function(el){ revObs.observe(el); });
+
+    // Section en cours : lien de navigation marqué (classe « actif », mise en forme par la page)
+    var liens = {};
+    document.querySelectorAll('.nav__links a').forEach(function(a){ liens[a.getAttribute('href').slice(1)] = a; });
+    var secObs = new IntersectionObserver(function(entries){
+      entries.forEach(function(e){
+        var a = liens[e.target.id];
+        if (!e.isIntersecting || !a) return;
+        Object.keys(liens).forEach(function(k){ liens[k].classList.remove('actif'); liens[k].removeAttribute('aria-current'); });
+        a.classList.add('actif'); a.setAttribute('aria-current', 'location');
+        var barre = a.parentNode;
+        barre.scrollLeft = a.offsetLeft - (barre.clientWidth - a.offsetWidth) / 2;
+      });
+    }, {rootMargin:'-40% 0px -55% 0px'});
+    document.querySelectorAll('main > article[id]').forEach(function(s){ secObs.observe(s); });
+
+    // Intertitre en cours : entrée du sommaire local marquée (classe « actif »)
+    var entrees = {};
+    document.querySelectorAll('.sommaire a').forEach(function(a){ entrees[a.getAttribute('href').slice(1)] = a; });
+    var titObs = new IntersectionObserver(function(entries){
+      entries.forEach(function(e){
+        if (!e.isIntersecting) return;
+        Object.keys(entrees).forEach(function(k){ entrees[k].classList.remove('actif'); });
+        entrees[e.target.id].classList.add('actif');
+      });
+    }, {rootMargin:'0px 0px -70% 0px'});
+    document.querySelectorAll('.intertitre[id]').forEach(function(t){ if (entrees[t.id]) titObs.observe(t); });
+  } else {
+    document.querySelectorAll('.reveal').forEach(function(el){ el.classList.add('in'); });
+  }
+</script>
+</body>
+</html>
