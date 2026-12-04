@@ -105,8 +105,13 @@ BOOKS_TABLE: list[dict[str, Any]] = [
 ]
 
 
+PLURIEL_DE = {"Nombres", "Juges", "Psaumes", "Proverbes", "Lamentations", "Actes"}
+
+
 def preposition_de(nom: str) -> str:
-    """« de » élidé devant une voyelle ou un h muet : « d'Éphésiens », « d'Hébreux », mais « de Tite »."""
+    """« de », « d' » ou « des » selon le nom français du livre : « des Actes », « d'Éphésiens », « de Tite »."""
+    if nom in PLURIEL_DE:
+        return "des "
     initiale = unicodedata.normalize("NFD", nom)[:1].lower()
     return "d'" if initiale in "aeiouyh" else "de "
 

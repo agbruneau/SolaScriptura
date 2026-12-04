@@ -83,7 +83,7 @@ Pour un livre de l'Ancien Testament où Grace to You ne compte aucun sermon séq
 
 La sous-commande `portal` lit une spécification JSON (`--spec`) et écrit `<Livre>/index.html` : un portail autonome sombre et orange (`#0a0a0a` / `#e8843c`), avec CSS et JS en ligne. Le gabarit règle seul la mise en page qui dépend du livre :
 
-- **Barre collante.** Une pastille de 44 px par sermon, sur une seule rangée. Quand les pastilles ne tiennent pas (13 ou 16 chapitres sur téléphone), la rangée défile horizontalement. Le bord qui cache des pastilles s'estompe, la molette fait défiler la rangée, et la pastille du sermon en cours reste visible.
+- **Barre collante.** Une pastille de 44 px par sermon, sur une seule rangée. Quand les pastilles ne tiennent pas (13, 16, 24 ou 28 chapitres sur téléphone), la rangée défile horizontalement. Le bord qui cache des pastilles s'estompe, la molette fait défiler la rangée, et la pastille du sermon en cours reste visible.
 - **Sommaire de la série.** Au plus trois colonnes, en rangées équilibrées (6 blocs : 3 + 3; 5 : 3 + 2; 4 : 2 + 2). Trois colonnes à partir de 69 rem, une ou deux à partir de 60 rem.
 - **Lien de retour.** Lien vers l'accueil de la collection, en tête et en pied : `--accueil` (défaut `../index.html`; chaîne vide pour l'omettre) et `--accueil-libelle` (défaut `Église Apostolique`).
 

@@ -31,7 +31,7 @@ SolaScriptura/
 │   └── LICENSE
 └── EgliseApostolique/
     ├── index.html            accueil : Église Apostolique (Luc, Paul, Jacques), vie de Paul, accès aux 17 livres
-    ├── 00 - Luc/ … 16 - Jacques/   17 livres étudiés au complet (157 chapitres / sermons)
+    ├── 00 - Luc/ … 16 - Jacques/   17 livres étudiés au complet (157 chapitres / sermons, 747 fichiers)
     │   ├── index.html        portail de l'étude
     │   ├── Plan-Serie-*.md   plan de série (et PDF)
     │   ├── Sommaire/         recherche sur le livre entier
@@ -47,7 +47,7 @@ GitHub, et en PDF pour l'impression.
 
 ## Production et contrôle
 
-Les recherches et les pages ont été produites avec Claude Code (Anthropic) à partir de skills
+Les recherches et les pages ont été produites avec Claude Code (Anthropic) et, pour l'ajout de Luc et des Actes dans `EgliseApostolique/`, avec Antigravity (Google), à partir de skills
 versionnés (`CoramDeo/.claude/skills/`, `EgliseApostolique/.agents/skills/etude-livre/`), sous la direction
 de l'auteur, qui en a fixé le cadre théologique, les sources autorisées et les règles de
 vérification. La portée des relectures et des audits est documentée dans chaque projet.
@@ -65,7 +65,7 @@ Ceux d'EgliseApostolique se lancent depuis `EgliseApostolique/`, un dossier de l
 plan de série.
 
 ```bash
-python .agents/skills/etude-livre/scripts/etude_livre.py verify --book "Galates" --book-dir "02 - Galates" --output "$TEMP/verify-galates.json"
+python .agents/skills/etude-livre/scripts/etude_livre.py verify --book "Luc" --book-dir "00 - Luc" --output "$TEMP/verify-luc.json"
 ```
 
 Les dérivés `.md`, `.html` et `.pdf` des recherches d'EgliseApostolique sont produits depuis leur `.json` par
