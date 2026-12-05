@@ -1,0 +1,835 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Jean 5 · La guérison de Béthesda, l&#x27;égalité du Fils avec Dieu et le témoignage du Père · Recherche exégétique</title>
+<meta name="description" content="Recherche exégétique de Jean 5 dans la perspective de John MacArthur : La guérison de Béthesda, l&#x27;égalité du Fils avec Dieu et le témoignage du Père.">
+<meta name="author" content="André-Guy Bruneau">
+<style>
+  :root{
+    /* ---- Palette Noir + orange ---- */
+    --nuit:#0a0a0a;        /* fond noir profond */
+    --nuit-1:#121212;
+    --nuit-2:#1b1b1b;      /* panneaux */
+    --encre:#f3f0ec;       /* texte principal, contraste élevé */
+    --encre-doux:#c9c2ba;  /* texte secondaire, demeure lisible */
+    --or:#e8843c;          /* orange chaud (accent principal) */
+    --or-clair:#f6a85c;
+    --feuille:#f0b659;     /* ambre lumineux (accent secondaire) */
+    --feuille-vif:#f7c97a;
+    --filet:rgba(232,132,60,.28);
+    --filet-fort:rgba(232,132,60,.52);
+    /* Largeur de contenu proportionnelle : ~80% de l'écran sur grand écran,
+       plancher 58rem pour que mobile/tablette gardent une lecture confortable */
+    --max:max(58rem,80vw);
+  }
+
+  *{box-sizing:border-box;}
+  html{
+    scroll-behavior:smooth;-webkit-text-size-adjust:100%;
+    scrollbar-color:var(--or) var(--nuit);scrollbar-width:thin;
+  }
+
+  body{
+    margin:0;
+    font-family:"EB Garamond",Georgia,"Times New Roman",serif;
+    /* Lecture confortable pour personnes aînées : grands caractères, interligne aéré */
+    font-size:clamp(1.2rem,.95rem + .85vw,1.45rem);
+    line-height:1.85;
+    color:var(--encre);
+    background:var(--nuit);
+    background-image:
+      radial-gradient(120% 80% at 50% -10%, rgba(240,182,89,.10), transparent 55%),
+      radial-gradient(90% 60% at 85% 8%, rgba(232,132,60,.06), transparent 60%),
+      radial-gradient(100% 70% at 12% 35%, rgba(232,132,60,.05), transparent 58%);
+    background-attachment:fixed;
+    overflow-x:hidden;
+  }
+
+  /* Grain de parchemin, très discret pour ne pas gêner la lecture */
+  .grain{
+    position:fixed;inset:0;z-index:3;pointer-events:none;
+    opacity:.03;mix-blend-mode:overlay;
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+  /* Voile sombre sur les bords, pour la profondeur */
+  .vignette{
+    position:fixed;inset:0;z-index:1;pointer-events:none;
+    background:radial-gradient(135% 105% at 50% 35%, transparent 56%, rgba(0,0,0,.42) 100%);
+  }
+
+  a{color:var(--feuille);text-decoration:none;}
+  a:focus-visible,.nav__links a:focus-visible{outline:2px solid var(--or);outline-offset:3px;border-radius:3px;}
+
+  ::selection{background:rgba(232,132,60,.34);color:#fff;}
+  ::-webkit-scrollbar{width:12px;}
+  ::-webkit-scrollbar-track{background:var(--nuit);}
+  ::-webkit-scrollbar-thumb{background:linear-gradient(var(--or),#7a4218);border:3px solid var(--nuit);border-radius:10px;}
+  ::-webkit-scrollbar-thumb:hover{background:var(--or-clair);}
+
+  /* ---- Barre de progression ---- */
+  .progress{
+    position:fixed;top:0;left:0;height:3px;width:0;z-index:60;
+    background:linear-gradient(90deg,var(--or),var(--or-clair),var(--feuille));
+    box-shadow:0 0 12px rgba(232,132,60,.6);
+    transition:width .1s linear;
+  }
+
+  /* ---- Navigation ---- */
+  .nav{
+    position:fixed;top:0;left:0;right:0;z-index:50;
+    display:flex;align-items:center;gap:1.5rem;
+    padding:.85rem clamp(1rem,4vw,2.5rem);
+    background:rgba(10,10,10,.82);
+    backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);
+    border-bottom:1px solid var(--filet);
+    transform:translateY(-110%);
+    transition:transform .45s cubic-bezier(.2,.7,.2,1);
+  }
+  .nav.show{transform:translateY(0);}
+  /* Barre de progression de lecture, intégrée au bas de la navigation */
+  .nav__progress{
+    position:absolute;left:0;bottom:-1px;height:2px;width:0;
+    background:linear-gradient(90deg,var(--or),var(--or-clair),var(--feuille));
+    box-shadow:0 0 10px rgba(232,132,60,.55);
+    transition:width .1s linear;
+  }
+  .nav__logo{
+    flex:none;display:block;
+  }
+  .nav__logo img{height:clamp(2.2rem,2rem + 1vw,2.9rem);width:auto;display:block;}
+  .nav__brand{
+    font-family:"Cormorant Garamond",serif;font-size:1.55rem;font-weight:600;
+    letter-spacing:.16em;text-transform:uppercase;color:var(--or-clair);
+    white-space:nowrap;
+  }
+  .nav__links{
+    display:flex;gap:.15rem;margin-left:auto;
+    overflow-x:auto;scrollbar-width:none;-ms-overflow-style:none;
+  }
+  .nav__links::-webkit-scrollbar{display:none;}
+  .nav__links a{
+    position:relative;
+    font-size:.86rem;letter-spacing:.14em;text-transform:uppercase;
+    color:var(--encre-doux);padding:.5rem .8rem;border-radius:2px;
+    white-space:nowrap;transition:color .25s;
+  }
+  .nav__links a::after{
+    content:"";position:absolute;left:.8rem;right:.8rem;bottom:.18rem;height:1px;
+    background:var(--or);transform:scaleX(0);transform-origin:left;transition:transform .3s;
+  }
+  .nav__links a:hover{color:var(--or-clair);}
+  .nav__links a:hover::after{transform:scaleX(1);}
+
+  /* ---- Hero / page-titre ---- */
+  .hero{
+    position:relative;min-height:100svh;
+    display:flex;flex-direction:column;align-items:center;justify-content:center;
+    text-align:center;padding:6rem 1.4rem 4rem;
+  }
+  .hero__frame{
+    position:absolute;inset:clamp(.9rem,3.5vw,2.4rem);
+    border:1px solid var(--filet);pointer-events:none;
+    opacity:0;animation:frameIn 1.5s ease .15s forwards;
+  }
+  .hero__frame::before,.hero__frame::after{
+    content:"";position:absolute;width:16px;height:16px;
+  }
+  .hero__frame::before{top:-1px;left:-1px;border-top:2px solid var(--or);border-left:2px solid var(--or);}
+  .hero__frame::after{bottom:-1px;right:-1px;border-bottom:2px solid var(--or);border-right:2px solid var(--or);}
+
+  .hero__kicker{
+    font-size:clamp(.85rem,.65rem + .6vw,1rem);
+    letter-spacing:.42em;text-transform:uppercase;
+    color:var(--or);margin:0 0 .2em .42em;
+  }
+  .hero__title{
+    font-family:"Cormorant Garamond",serif;
+    font-weight:600;
+    font-size:clamp(3.8rem,8vw + 1rem,9rem);
+    line-height:1;letter-spacing:.04em;margin:0;
+    /* Espace bas/côtés pour que les jambages du J et du q ne soient pas rognés par background-clip:text */
+    padding:.06em .08em .2em;
+    background:linear-gradient(176deg,#f9e1bb 0%,var(--or-clair) 45%,var(--or) 100%);
+    -webkit-background-clip:text;background-clip:text;
+    color:transparent;-webkit-text-fill-color:transparent;
+    filter:drop-shadow(0 0 34px rgba(240,182,89,.30)) drop-shadow(0 2px 3px rgba(0,0,0,.5));
+  }
+  .ornament{
+    display:flex;align-items:center;justify-content:center;gap:1rem;
+    margin:1.7rem 0;color:var(--or);width:min(22rem,80%);
+  }
+  .ornament::before,.ornament::after{
+    content:"";height:1px;flex:1;
+    background:linear-gradient(90deg,transparent,var(--filet-fort),transparent);
+  }
+  .ornament span{font-size:.8rem;}
+
+  .hero__verse{
+    font-family:"Cormorant Garamond",serif;font-style:italic;
+    font-weight:500;
+    font-size:clamp(1.5rem,1.1rem + 1.5vw,2.25rem);
+    line-height:1.55;color:var(--encre);
+    max-width:max(46rem,72vw);margin:0 auto;
+    text-wrap:balance;
+  }
+  .hero__verse .q{color:var(--or);font-style:normal;}
+  .hero__ref{
+    margin-top:1.7rem;font-size:.95rem;letter-spacing:.28em;
+    text-transform:uppercase;color:var(--or);
+  }
+  .hero__series{
+    margin-top:2.6rem;font-size:.88rem;letter-spacing:.28em;
+    text-transform:uppercase;color:var(--encre-doux);
+  }
+  .hero__series b{color:var(--feuille);font-weight:600;}
+  .scrollcue{
+    position:absolute;bottom:1.7rem;left:50%;transform:translateX(-50%);
+    color:var(--or);font-size:1.3rem;opacity:.75;
+    animation:bob 2.4s ease-in-out infinite;
+  }
+  @keyframes bob{0%,100%{transform:translate(-50%,0);}50%{transform:translate(-50%,7px);}}
+
+  /* Entrée orchestrée du hero (douce) */
+  @keyframes riseIn{from{opacity:0;transform:translateY(18px);}to{opacity:1;transform:none;}}
+  @keyframes frameIn{from{opacity:0;}to{opacity:1;}}
+  .hero__kicker,.hero__title,.ornament,.hero__verse,.hero__ref,.hero__series,.hero__meta{
+    opacity:0;animation:riseIn .95s cubic-bezier(.2,.7,.2,1) forwards;
+  }
+  .hero__kicker{animation-delay:.15s;}
+  .hero__title{animation-delay:.3s;}
+  .ornament{animation-delay:.6s;}
+  .hero__verse{animation-delay:.75s;}
+  .hero__ref{animation-delay:1s;}
+  .hero__series{animation-delay:1.15s;}
+  .hero__meta{animation-delay:1.3s;}
+
+  /* ---- Sections ---- */
+  main{position:relative;z-index:2;}
+  .section{
+    max-width:var(--max);margin:0 auto;
+    padding:clamp(3.5rem,9vw,7rem) clamp(1.4rem,5vw,2rem);
+    scroll-margin-top:5rem;
+  }
+  .sec-head{text-align:center;margin-bottom:2.8rem;}
+  .sec-num{
+    display:flex;align-items:center;justify-content:center;gap:1rem;
+    font-family:"Cormorant Garamond",serif;font-weight:500;
+    font-size:clamp(2.8rem,2rem + 3vw,4.2rem);line-height:1;
+    color:var(--or);letter-spacing:.05em;margin-bottom:.4rem;
+    filter:drop-shadow(0 0 22px rgba(232,132,60,.28));
+  }
+  .sec-num::before,.sec-num::after{
+    content:"";width:clamp(1.6rem,6vw,3rem);height:1px;
+    background:linear-gradient(90deg,transparent,var(--filet-fort));
+  }
+  .sec-num::after{background:linear-gradient(90deg,var(--filet-fort),transparent);}
+  .kicker{
+    font-size:.95rem;letter-spacing:.3em;text-transform:uppercase;
+    color:var(--or);margin:0 0 .65rem;
+  }
+  .sec-title{
+    font-family:"Cormorant Garamond",serif;font-weight:600;
+    font-size:clamp(2.1rem,1.4rem + 2.6vw,3.2rem);line-height:1.12;
+    color:var(--encre);margin:0;text-wrap:balance;
+  }
+  .sec-head .sec-title::after{
+    content:"";display:block;width:2.6rem;height:1px;
+    background:var(--filet-fort);margin:1.2rem auto 0;
+  }
+  .ref{
+    margin:1rem 0 0;font-size:.92rem;letter-spacing:.2em;
+    text-transform:uppercase;color:var(--encre-doux);
+  }
+
+  .lead{
+    font-size:1.22em;line-height:1.72;color:#faf3ec;
+    font-weight:500;
+    border-left:3px solid var(--or);
+    padding-left:1.3rem;margin:0 0 2.2rem;
+    text-wrap:pretty;
+  }
+  .section p{margin:0 0 1.45rem;text-wrap:pretty;}
+  .section .body p:first-of-type::first-letter{
+    font-family:"Cormorant Garamond",serif;font-weight:600;
+    float:left;font-size:3.6em;line-height:.66;
+    padding:.06em .14em 0 0;margin-top:.04em;
+    color:var(--or-clair);
+    text-shadow:0 0 22px rgba(232,132,60,.32);
+  }
+
+  /* ---- Points de forme structurés (repérage rapide) ---- */
+  .points{list-style:none;margin:0 0 2.2rem;padding:0;}
+  .points li{
+    position:relative;margin:0 0 1.5rem;padding-left:2rem;
+    text-wrap:pretty;
+  }
+  .points li:last-child{margin-bottom:0;}
+  .points li::before{
+    content:"\25C6";position:absolute;left:.2rem;top:.55em;
+    font-size:.6em;color:var(--or);
+    filter:drop-shadow(0 0 8px rgba(232,132,60,.4));
+  }
+  .points b{color:var(--or-clair);font-weight:600;}
+
+  /* ---- Texte souligné (mise en évidence) ; ajouter .italique pour l'italique ---- */
+  .surligne{
+    text-decoration:underline;
+    text-decoration-color:var(--or);
+    text-decoration-thickness:.08em;
+    text-underline-offset:.18em;
+  }
+  .surligne.italique{font-style:italic;}
+
+  /* ---- Texte justifié (lecture confortable, gauche et droite) ----
+     `.section > p` et `.section .body p` visent le corps du texte sans
+     toucher aux titres : les <p> de .sec-head sont des petits-enfants
+     de .section et restent donc centrés. */
+  .lead,.points li,.section > p,.section .body p{
+    text-align:justify;-webkit-hyphens:auto;hyphens:auto;
+  }
+
+  /* ---- Versets ---- */
+  .verses{margin:2.4rem 0;}
+  .verse{
+    position:relative;margin:0 0 1.1rem;
+    padding:1.3rem 1.4rem 1.3rem 1.6rem;
+    background:linear-gradient(180deg,rgba(232,132,60,.07),rgba(232,132,60,.03));
+    border:1px solid var(--filet);border-left:3px solid var(--or);
+    border-radius:0 5px 5px 0;
+    transition:border-left-color .3s,transform .3s,background .3s;
+  }
+  .verse:hover{border-left-color:var(--or-clair);transform:translateX(3px);}
+  .verse__text{
+    font-family:"Cormorant Garamond",serif;font-style:italic;
+    font-size:1.25em;line-height:1.55;color:var(--encre);margin:0;
+  }
+  .verse__text::before{content:"\201C";color:var(--or);font-size:1.1em;}
+  .verse__text::after{content:"\201D";color:var(--or);font-size:1.1em;}
+  .verse__ref{
+    display:block;margin-top:.8rem;
+    font-family:"EB Garamond",serif;font-style:normal;
+    font-size:.82rem;letter-spacing:.2em;text-transform:uppercase;
+    color:var(--or);
+  }
+
+  /* ---- Séparateur ---- */
+  .divider{
+    display:flex;align-items:center;justify-content:center;gap:1.4rem;
+    max-width:var(--max);margin:0 auto;
+    padding:0 2rem;color:var(--or);
+  }
+  .divider::before,.divider::after{
+    content:"";height:1px;width:min(7rem,22%);
+    background:linear-gradient(90deg,transparent,var(--filet-fort),transparent);
+  }
+  .divider span{font-size:.8rem;}
+
+  /* Variantes intro / conclusion */
+  .section--intro .sec-title,.section--conclusion .sec-title{color:var(--or-clair);}
+
+  /* ---- Pied de page ---- */
+  .footer{
+    position:relative;z-index:2;text-align:center;
+    border-top:1px solid var(--filet);
+    margin-top:2rem;padding:3.6rem 1.4rem 3.2rem;
+    background:linear-gradient(180deg,transparent,rgba(16,16,16,.7));
+  }
+  .footer__logo{
+    display:block;width:auto;
+    height:clamp(5rem,12vw,7rem);
+    margin:0 auto 1.6rem;
+  }
+  .footer__church{
+    font-family:"Cormorant Garamond",serif;font-size:1.7rem;font-weight:600;
+    letter-spacing:.04em;color:var(--encre);margin:0 0 .3rem;
+  }
+  .footer__line{font-size:1rem;color:var(--encre-doux);margin:.2rem 0;}
+  .footer__sdg{
+    margin-top:1.8rem;font-size:.86rem;letter-spacing:.36em;
+    text-transform:uppercase;color:var(--or);
+  }
+
+  /* ---- Révélation au défilement (groupes de contenu en cascade douce) ---- */
+  .reveal > *{
+    opacity:0;transform:translateY(16px);
+    transition:opacity .75s ease,transform .75s cubic-bezier(.2,.7,.2,1);
+  }
+  .reveal.in > *{opacity:1;transform:none;}
+  .reveal.in > *:nth-child(1){transition-delay:.04s;}
+  .reveal.in > *:nth-child(2){transition-delay:.13s;}
+  .reveal.in > *:nth-child(3){transition-delay:.22s;}
+  .reveal.in > *:nth-child(4){transition-delay:.31s;}
+  .reveal.in > *:nth-child(5){transition-delay:.40s;}
+  .reveal.in > *:nth-child(6){transition-delay:.49s;}
+
+  @media (max-width:560px){
+    .nav__brand{font-size:1.3rem;}
+    .lead{padding-left:1rem;}
+  }
+  @media (prefers-reduced-motion:reduce){
+    html{scroll-behavior:auto;}
+    .reveal > *{opacity:1;transform:none;transition:none;}
+    .scrollcue{animation:none;}
+    .hero__kicker,.hero__title,.ornament,.hero__verse,.hero__ref,.hero__series,.hero__meta,.hero__frame{
+      opacity:1;animation:none;
+    }
+  }
+
+  /* ============================================================
+     COMPOSANTS PROPRES À LA PAGE DE RECHERCHE
+     (s'ajoutent au gabarit, dans le même langage visuel)
+     ============================================================ */
+
+  /* Titre-héros thématique (plus long) + marque de nav (référence) */
+  .hero__title{font-size:clamp(3rem,5vw + 1.4rem,6rem);text-wrap:balance;}
+  .nav__brand{font-size:clamp(1.05rem,.9rem + .55vw,1.4rem);letter-spacing:.08em;}
+  .hero__meta{
+    margin-top:1.4rem;font-size:.8rem;letter-spacing:.26em;
+    text-transform:uppercase;color:var(--encre-doux);
+  }
+
+  /* ---- Tableau des mots-clés ---- */
+  .table-wrap{
+    margin:2.4rem 0 0;overflow-x:auto;-webkit-overflow-scrolling:touch;
+    border:1px solid var(--filet);border-radius:6px;
+  }
+  .mots{border-collapse:collapse;width:100%;min-width:52rem;}
+  .mots th,.mots td{
+    padding:1rem 1.15rem;text-align:left;vertical-align:top;
+    border-bottom:1px solid var(--filet);
+  }
+  .mots thead th{
+    background:var(--nuit-2);
+    font-family:"Cormorant Garamond",serif;font-weight:600;
+    font-size:.82rem;letter-spacing:.14em;text-transform:uppercase;
+    color:var(--or);border-bottom:1px solid var(--filet-fort);
+    white-space:nowrap;
+  }
+  .mots tbody tr:last-child td{border-bottom:none;}
+  .mots tbody tr:hover{background:rgba(232,132,60,.045);}
+  .mots td{font-size:.98rem;line-height:1.6;color:var(--encre-doux);}
+  .mot-fr{display:block;font-weight:600;color:var(--encre);}
+  .mot-gr{
+    display:block;margin-top:.25rem;
+    font-family:"Cormorant Garamond",serif;font-style:italic;
+    font-size:1.12em;color:var(--or-clair);
+  }
+  .col-sens{min-width:12rem;color:var(--encre);}
+  .trad{display:flex;flex-direction:column;gap:.3rem;font-size:.84rem;white-space:nowrap;}
+  .trad b{color:var(--or-clair);font-weight:600;letter-spacing:.03em;}
+
+  /* ---- Renvois / passages parallèles ---- */
+  .renvois{display:grid;gap:1.1rem;margin:2.4rem 0 0;grid-template-columns:1fr;}
+  @media (min-width:48rem){.renvois{grid-template-columns:1fr 1fr;}}
+  .renvoi{
+    border:1px solid var(--filet);border-left:3px solid var(--or);
+    border-radius:0 6px 6px 0;padding:1.1rem 1.3rem;
+    background:linear-gradient(180deg,rgba(232,132,60,.06),rgba(232,132,60,.015));
+  }
+  .renvoi__head{
+    display:flex;align-items:baseline;justify-content:space-between;
+    gap:.7rem;flex-wrap:wrap;margin-bottom:.55rem;
+  }
+  .renvoi__ref{
+    font-family:"Cormorant Garamond",serif;font-weight:600;
+    font-size:1.2rem;color:var(--or-clair);letter-spacing:.02em;
+  }
+  .renvoi__tag{
+    font-size:.66rem;letter-spacing:.16em;text-transform:uppercase;
+    color:var(--or);border:1px solid var(--filet-fort);
+    border-radius:999px;padding:.22rem .65rem;white-space:nowrap;
+  }
+  .renvoi__desc{margin:0;font-size:.95rem;line-height:1.6;color:var(--encre-doux);text-align:justify;hyphens:auto;}
+
+  /* ---- Thèmes théologiques (deux volets : texte / assemblée) ---- */
+  .theme{
+    margin:0;padding:1.6rem 1.7rem 1.5rem;
+    border:1px solid var(--filet);border-radius:9px;
+    background:linear-gradient(180deg,rgba(27,27,27,.55),rgba(18,18,18,.35));
+  }
+  .theme + .theme{margin-top:1.6rem;}
+  .theme__title{
+    display:flex;align-items:center;gap:.75rem;margin:0 0 1.2rem;
+    font-family:"Cormorant Garamond",serif;font-weight:600;
+    font-size:clamp(1.4rem,1.1rem + .9vw,1.8rem);color:var(--or-clair);
+  }
+  .theme__title::before{
+    content:"\25C6";font-size:.52em;color:var(--or);
+    filter:drop-shadow(0 0 8px rgba(232,132,60,.4));
+  }
+  .theme__grid{display:grid;gap:1.2rem;}
+  @media (min-width:47rem){.theme__grid{grid-template-columns:1fr 1fr;align-items:start;}}
+  .theme__label{
+    display:flex;align-items:center;gap:.6rem;margin:0 0 .55rem;
+    font-size:.74rem;letter-spacing:.2em;text-transform:uppercase;color:var(--or);
+  }
+  .theme__label::after{content:"";flex:1;height:1px;background:var(--filet);}
+  .theme__part p{margin:0;font-size:.95rem;line-height:1.64;color:var(--encre-doux);text-align:justify;hyphens:auto;}
+  .theme__part--app{
+    padding:1.05rem 1.15rem;border:1px solid var(--filet);border-radius:6px;
+    background:linear-gradient(180deg,rgba(232,132,60,.07),transparent);
+  }
+
+  /* ---- Pistes de réflexion (questions numérotées) ---- */
+  .questions{list-style:none;counter-reset:q;margin:2.4rem 0 0;padding:0;display:grid;gap:1.5rem;}
+  .questions li{
+    position:relative;counter-increment:q;padding-left:3.6rem;
+    text-align:justify;-webkit-hyphens:auto;hyphens:auto;
+  }
+  .questions li::before{
+    content:counter(q);position:absolute;left:0;top:-.15rem;
+    width:2.5rem;height:2.5rem;display:flex;align-items:center;justify-content:center;
+    font-family:"Cormorant Garamond",serif;font-weight:600;font-size:1.35rem;
+    color:var(--or);border:1px solid var(--filet-fort);border-radius:50%;
+    background:rgba(232,132,60,.06);
+    filter:drop-shadow(0 0 10px rgba(232,132,60,.18));
+  }
+
+  /* ============================================================
+     PAGE DE RECHERCHE : ERGONOMIE DE LECTURE (body.recherche)
+     Mêmes grands caractères, mais une colonne de texte d'environ
+     70 caractères; cartes, grilles et tableaux gardent plus de
+     largeur. Sans effet sur les autres pages du gabarit.
+     ============================================================ */
+  .recherche{--max:66rem;--colonne:44rem;}
+  .recherche .section > .lead,.recherche .section > .body,.recherche .section > p,
+  .recherche .verses,.recherche .points,.recherche .questions,
+  .recherche .sommaire,.recherche .sources,.recherche .mots-index,.recherche .mots-legende{
+    max-width:var(--colonne);margin-left:auto;margin-right:auto;
+  }
+  .recherche .lead{font-size:1.12em;}
+  .recherche .verse__text::before{content:"\00AB\00A0";}
+  .recherche .verse__text::after{content:"\00A0\00BB";}
+  .recherche .renvoi__desc,.recherche .theme__part p{font-size:1.04rem;line-height:1.7;}
+  .recherche .nav__links a.actif{color:var(--or-clair);}
+  .recherche .nav__links a.actif::after{transform:scaleX(1);}
+
+  /* Intertitres du corps (un par texte étudié) */
+  .intertitre{
+    font-family:"Cormorant Garamond",serif;font-weight:600;
+    font-size:clamp(1.55rem,1.2rem + 1vw,2rem);line-height:1.15;color:var(--or-clair);
+    margin:3.4rem 0 1.2rem;padding-top:1.6rem;border-top:1px solid var(--filet);
+    scroll-margin-top:5.5rem;text-wrap:balance;
+  }
+  .intertitre__ref{
+    display:block;margin-bottom:.45rem;
+    font-family:"EB Garamond",serif;font-weight:500;font-size:.46em;
+    letter-spacing:.24em;text-transform:uppercase;color:var(--or);
+  }
+  .recherche .body p.p-cle{margin-top:2.2rem;}
+  .recherche .body p.p-cle > b:first-child{color:var(--or-clair);}
+
+  /* Sommaire local d'une section */
+  .sommaire{margin-bottom:2.2rem;padding:1.15rem 1.3rem 1.3rem;border:1px solid var(--filet);border-radius:8px;
+    background:linear-gradient(180deg,rgba(27,27,27,.6),rgba(18,18,18,.3));}
+  .sommaire__titre{margin:0 0 .8rem !important;font-size:.74rem;letter-spacing:.24em;text-transform:uppercase;color:var(--or);text-align:left !important;}
+  .sommaire ol{list-style:none;margin:0;padding:0;counter-reset:s;
+    display:grid;gap:.55rem;grid-template-columns:repeat(auto-fill,minmax(12.5rem,1fr));}
+  .sommaire li{counter-increment:s;}
+  .sommaire a{position:relative;display:flex;flex-direction:column;height:100%;
+    padding:.55rem .8rem .6rem 2.3rem;border:1px solid var(--filet);border-radius:6px;
+    color:var(--encre);line-height:1.3;transition:border-color .25s,background .25s;}
+  .sommaire a::before{content:counter(s);position:absolute;left:.8rem;top:.5rem;
+    font-family:"Cormorant Garamond",serif;font-weight:600;font-size:1.15rem;color:var(--or);}
+  .sommaire a:hover{border-color:var(--or);background:rgba(232,132,60,.07);}
+  .sommaire__ref{font-size:.68rem;letter-spacing:.16em;text-transform:uppercase;color:var(--or);}
+  .sommaire__lib{font-size:1.02rem;}
+
+  /* Sources repliables : le niveau reste visible */
+  .sources{margin-bottom:2.6rem;border:1px solid var(--filet);border-radius:8px;background:rgba(18,18,18,.35);}
+  .sources > summary{
+    cursor:pointer;list-style:none;display:flex;align-items:center;gap:.8rem;
+    padding:.85rem 1.2rem;font-size:1rem;color:var(--encre-doux);
+  }
+  .sources > summary::-webkit-details-marker{display:none;}
+  .sources > summary::after{content:"+";margin-left:auto;font-size:1.4rem;line-height:1;color:var(--or);}
+  .sources[open] > summary::after{content:"\2212";}
+  .sources > summary:hover{color:var(--encre);}
+  .sources__niveau{
+    flex:none;padding:.18rem .7rem;border-radius:999px;background:var(--or);color:var(--nuit);
+    font-size:.72rem;font-weight:600;letter-spacing:.16em;text-transform:uppercase;
+  }
+  .sources__corps{padding:0 1.2rem 1.2rem;}
+  .sources__corps p{font-size:1rem;line-height:1.65;color:var(--encre-doux);text-align:justify;hyphens:auto;}
+  .sources .table-wrap{margin-top:1rem;}
+  .sources .mots{min-width:0;}
+
+  /* Mots-clés : une carte par mot (fiche de dictionnaire) */
+  .mots-index{display:flex;flex-wrap:wrap;justify-content:center;gap:.5rem;margin-bottom:1rem;}
+  .mots-index a{padding:.3rem .9rem;border:1px solid var(--filet-fort);border-radius:999px;
+    font-size:.95rem;color:var(--encre);transition:border-color .25s,color .25s;}
+  .mots-index a:hover{border-color:var(--or);color:var(--or-clair);}
+  .mots-legende{margin-bottom:2rem !important;font-size:.92rem;font-style:italic;color:var(--encre-doux);text-align:center !important;}
+  .mots-cartes{display:grid;gap:1.4rem;}
+  .mot{
+    display:grid;gap:1rem 2.2rem;align-content:start;padding:1.5rem 1.6rem;
+    border:1px solid var(--filet);border-left:3px solid var(--or);border-radius:0 8px 8px 0;
+    background:linear-gradient(180deg,rgba(27,27,27,.6),rgba(18,18,18,.35));scroll-margin-top:5.5rem;
+  }
+  @media (min-width:56rem){
+    .mot{grid-template-columns:15rem 1fr;grid-template-rows:auto auto 1fr;}
+    .mot__champ{grid-column:2;grid-row:1 / span 3;}
+  }
+  .mot__fr{margin:0;font-family:"Cormorant Garamond",serif;font-weight:600;font-size:1.75rem;line-height:1.15;color:var(--or-clair);}
+  .mot__translit{margin:.25rem 0 0 !important;font-family:"Cormorant Garamond",serif;font-style:italic;font-size:1.3rem;color:var(--feuille);}
+  .mot__sens{margin:0 !important;font-size:1rem;line-height:1.5;color:var(--encre);}
+  .mot__label{display:block;margin-bottom:.2rem;font-size:.7rem;letter-spacing:.2em;text-transform:uppercase;color:var(--or);}
+  .mot__champ{margin:0 !important;font-size:1.04rem;line-height:1.72;color:var(--encre-doux);text-align:justify;hyphens:auto;}
+  .mot__trad{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:.4rem;align-self:start;}
+  .mot__trad li{padding:.15rem .55rem;border:1px solid var(--filet);border-radius:4px;font-size:.86rem;color:var(--encre-doux);}
+  .mot__trad b{margin-right:.3rem;font-size:.86em;font-weight:600;letter-spacing:.04em;color:var(--or);}
+  .mot__trad li.ecart{border-color:var(--or);background:rgba(232,132,60,.12);color:var(--encre);}
+  @media (max-width:560px){.mot{padding:1.2rem 1.1rem;}}
+
+  /* Texte et marge : une colonne sur petit écran (ordre de lecture du balisage);
+     sur grand écran, texte à gauche (~75 caractères), marge à droite
+     (versets, détails, sommaire), collante quand elle accompagne un long texte. */
+  .recherche .grille{max-width:var(--colonne);margin:0 auto;}
+  .sommaire a.actif{border-color:var(--or);background:rgba(232,132,60,.13);}
+  .marge__titre{
+    margin:0 0 1.2rem !important;font-size:.8rem;letter-spacing:.2em;
+    text-transform:uppercase;color:var(--or);
+  }
+
+  /* État du texte, Structure et grammaire : variantes en fiches (comme .mot), témoins
+     et observations entre filets, plan à gouttière de références. Ces blocs, chargés
+     de translittérations, sont alignés à gauche : pas de rivières. */
+  h3.marge__titre{font-family:inherit;font-weight:500;line-height:1.4;}
+  h3.marge__titre:not(:first-child){margin-top:2.6rem !important;}
+  .critique{max-width:var(--colonne,46rem);margin:0 auto;}  /* sermon-series : section sans grille */
+  .grille--apparat > .grille__texte + .grille__marge{margin-top:2.6rem;}  /* une colonne : la marge suit le texte */
+  .grille--apparat > .grille__texte{padding-top:1.2rem;}
+  .grille--apparat .lead,.critique .lead{text-align:left;}
+  .rangs dd,.temoins li,.encadre p,.section .plan p,.observations dd{
+    margin:0;text-align:left;-webkit-hyphens:auto;hyphens:auto;overflow-wrap:break-word;text-wrap:pretty;
+  }
+  .variante{padding:1.2rem 1.5rem .5rem;border:1px solid var(--filet);border-left:3px solid var(--or);
+    border-radius:0 8px 8px 0;background:linear-gradient(180deg,rgba(27,27,27,.6),rgba(18,18,18,.35));}
+  .variante + .variante{margin-top:1.3rem;}
+  .variante__ref,.observations dt{font-family:"Cormorant Garamond",serif;font-weight:600;line-height:1.2;color:var(--or-clair);}
+  .variante__ref{margin:0 0 .6rem;font-size:1.45rem;}
+  .rangs{margin:0;}
+  .rangs > div{display:grid;grid-template-columns:5.6rem minmax(0,1fr);column-gap:1.2rem;padding:.75rem 0;border-top:1px solid var(--filet);}
+  .rangs dt{padding-top:.3rem;}
+  .rangs dd{font-size:.9em;line-height:1.7;color:var(--encre-doux);}
+  .rangs .rangs__portee{color:var(--encre);}
+  .temoins{list-style:none;margin:0 0 2.2rem;padding:0;border-bottom:1px solid var(--filet);}
+  .temoins li{padding:.75rem 0;border-top:1px solid var(--filet);font-size:.9em;line-height:1.62;color:var(--encre-doux);}
+  .encadre{padding:1.15rem 1.3rem 1.3rem;border:1px solid var(--filet);border-radius:8px;
+    background:linear-gradient(180deg,rgba(27,27,27,.6),rgba(18,18,18,.3));}
+  .encadre .marge__titre{margin-bottom:.7rem !important;}
+  .encadre p{font-size:.9em;line-height:1.65;color:var(--encre-doux);}
+  /* Plan : références en gouttière, un filet et un losange par mouvement, le marqueur sous son titre */
+  .plan{--gouttiere:9.6rem;--ecart:1.3rem;list-style:none;margin:0;padding:0;}
+  .plan li{position:relative;display:grid;grid-template-columns:var(--gouttiere) minmax(0,1fr);column-gap:var(--ecart);}
+  .plan li::before{content:"";position:absolute;left:calc(var(--gouttiere) + var(--ecart) - .22rem);top:.62rem;
+    width:.45rem;height:.45rem;background:var(--or);transform:rotate(45deg);}
+  .section .plan .plan__ref{padding-top:.05rem;text-align:right;font-family:"Cormorant Garamond",serif;font-weight:600;
+    font-size:1.25rem;line-height:1.2;color:var(--or-clair);}
+  .plan__ref span{white-space:nowrap;}
+  .plan__corps{padding:0 0 1.6rem 1.5rem;border-left:1px solid var(--filet-fort);}
+  .plan li:last-child .plan__corps{padding-bottom:.2rem;}
+  .plan li:first-child,.plan li:first-child .plan__corps{border-image:linear-gradient(transparent .7rem,var(--filet-fort) 0) 1;}
+  .section .plan .plan__titre{margin-bottom:.55rem;font-family:"Cormorant Garamond",serif;font-weight:600;
+    font-size:1.3rem;line-height:1.3;color:var(--encre);text-wrap:balance;}
+  .section .plan .plan__marqueur{font-size:.9em;line-height:1.62;color:var(--encre-doux);}
+  .rangs dt,.plan__marqueur .mot__label{font-size:.8rem;}
+  .observations{margin:0;}
+  .observations > div + div{margin-top:1.4rem;padding-top:1.3rem;border-top:1px solid var(--filet);}
+  .observations dt{margin-bottom:.4rem;font-size:1.25rem;}
+  .observations dd{font-size:.9em;line-height:1.72;color:var(--encre-doux);}
+  @media (max-width:35rem){
+    .rangs > div{grid-template-columns:1fr;}
+    .rangs dt{padding-top:0;}
+    .variante{padding:1rem 1.1rem .4rem;}
+    .plan li{display:block;padding:0 0 1.4rem 1.3rem;border-left:1px solid var(--filet-fort);}
+    .plan li:last-child{padding-bottom:.2rem;}
+    .plan li::before{left:-.25rem;top:.45rem;}
+    .section .plan .plan__ref{margin-bottom:.25rem;text-align:left;}
+    .plan__corps,.plan li:last-child .plan__corps{padding:0;border:0;}
+  }
+  @media (min-width:72rem){
+    .recherche{--max:min(96vw,100rem);--large:96rem;}
+    /* Sections à grille : l'exergue, l'index et la légende s'alignent sur la grille */
+    .recherche .section > .lead,.recherche .mots-index,.recherche .mots-legende{max-width:var(--large);}
+    .recherche .mots-index{justify-content:flex-start;}
+    .recherche .mots-legende{text-align:left !important;}
+    .recherche .grille{
+      max-width:var(--large);display:grid;align-items:start;
+      grid-template-columns:minmax(0,48rem) minmax(18rem,1fr);
+      grid-template-rows:auto 1fr;grid-template-areas:"tete marge" "texte marge";
+      column-gap:clamp(2.5rem,4vw,4.5rem);
+    }
+    .recherche .grille--apparat{grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);}
+    .grille--apparat > .grille__texte + .grille__marge{margin-top:0;}
+    .grille__tete{grid-area:tete;}
+    .grille__texte{grid-area:texte;}
+    .grille__marge{grid-area:marge;}
+    .grille__marge > :first-child{margin-top:0;}
+    .grille__marge--collante{
+      position:sticky;top:5.5rem;max-height:calc(100vh - 7rem);
+      overflow-y:auto;scrollbar-width:thin;
+    }
+    .grille__marge .sommaire ol{grid-template-columns:1fr;}
+    .recherche .mots-cartes{max-width:var(--large);margin:0 auto;grid-template-columns:1fr 1fr;}
+    .recherche .mot{grid-template-columns:1fr;grid-template-rows:none;}
+    .recherche .mot__champ{grid-column:auto;grid-row:auto;}
+    .recherche .renvois{max-width:var(--large);margin-left:auto;margin-right:auto;grid-template-columns:repeat(3,1fr);}
+    /* Thèmes : trois fiches par rangée, volets empilés (lignes d'environ 60 caractères) */
+    .recherche .themes{max-width:var(--large);margin:0 auto;display:grid;gap:1.6rem;grid-template-columns:repeat(3,1fr);}
+    .recherche .themes .theme + .theme{margin-top:0;}
+    .recherche .themes .theme__grid{grid-template-columns:1fr;}
+    .recherche .themes .theme__title{align-items:baseline;line-height:1.25;}
+    .recherche .questions{max-width:var(--large);grid-template-columns:1fr 1fr;column-gap:3.5rem;}
+  }
+</style>
+</head>
+<body class="recherche">
+<div class="grain" aria-hidden="true"></div>
+<div class="vignette" aria-hidden="true"></div>
+<div class="progress" id="progress" aria-hidden="true"></div>
+
+<header class="nav" id="nav">
+  <div class="nav__progress" id="navProgress" aria-hidden="true"></div>
+  <a class="nav__brand" href="#hero">Jean 5</a>
+  <nav class="nav__links" aria-label="Sections"><a href="#contexte">Contexte</a><a href="#arriere-plan">Arrière-plan</a><a href="#texte">Texte</a><a href="#structure">Structure</a><a href="#mots-cles">Mots-clés</a><a href="#commentateurs">Commentateurs</a><a href="#renvois">Parallèles</a><a href="#themes">Thèmes</a><a href="#reflexion">Réflexion</a></nav>
+</header>
+
+<main>
+  <section class="hero" id="hero">
+    <div class="hero__frame" aria-hidden="true"></div>
+    <p class="hero__kicker">Recherche · <span style="white-space:nowrap">Jean 5</span></p>
+    <h1 class="hero__title">La guérison de Béthesda, l'égalité du Fils avec Dieu et le témoignage du Père</h1>
+    <div class="ornament" aria-hidden="true"><span>◆</span></div>
+    <p class="hero__verse"><span class="q">«</span>&nbsp;En vérité, en vérité, je vous le dis, celui qui écoute ma parole, et qui croit à celui qui m’a envoyé, a la vie éternelle et ne vient point en jugement, mais il est passé de la mort à la vie.&nbsp;<span class="q">»</span></p>
+    <p class="hero__ref">Jean 5.24 · NEG</p>
+    <p class="hero__series">Série : <b>L'Évangile selon Jean</b></p>
+    <p class="hero__meta">Recherche exégétique · 5 décembre 2026 · André-Guy Bruneau</p>
+    <div class="scrollcue" aria-hidden="true">↓</div>
+  </section>
+
+<article class="section section--intro reveal" id="contexte">
+<header class="sec-head"><p class="kicker">Le passage</p><h2 class="sec-title">Contexte du passage</h2><p class="ref">Jean 5</p></header>
+<div class="grille"><div class="grille__tete"><p class="lead">Jean 5 ouvre la grande section de l'opposition croissante envers le Fils de Dieu (5.1 à 12.50) : la guérison d'un infirme à la piscine de Béthesda un jour de sabbat (5.1-⁠16) provoque la persécution ouverte des chefs religieux et donne à Jésus l'occasion de prononcer son discours christologique le plus direct sur son égalité avec le Père et sur le témoignage irréfutable qui l'accrédite (5.17-⁠47).</p></div><aside class="grille__marge"><div class="verses"><figure class="verse"><p class="verse__text">Après cela, il y eut une fête des Juifs, et Jésus monta à Jérusalem.</p><cite class="verse__ref">Jean 5.1 · NEG</cite></figure><figure class="verse"><p class="verse__text">Or, à Jérusalem, près de la porte des brebis, il y a une piscine qui s’appelle en hébreu Béthesda, et qui a cinq portiques.</p><cite class="verse__ref">Jean 5.2 · NEG</cite></figure><figure class="verse"><p class="verse__text">Sous ces portiques étaient couchés en grand nombre des malades, des aveugles, des boiteux, des paralytiques, [qui attendaient le mouvement de l’eau;</p><cite class="verse__ref">Jean 5.3 · NEG</cite></figure><figure class="verse"><p class="verse__text">car un ange descendait de temps en temps dans la piscine, et agitait l’eau; et celui qui y descendait le premier après que l’eau avait été agitée était guéri, quelle que soit sa maladie].</p><cite class="verse__ref">Jean 5.4 · NEG</cite></figure><figure class="verse"><p class="verse__text">Là se trouvait un homme malade depuis trente-huit ans.</p><cite class="verse__ref">Jean 5.5 · NEG</cite></figure><figure class="verse"><p class="verse__text">Jésus, l’ayant vu couché, et sachant qu’il était malade depuis longtemps, lui dit: Veux-tu être guéri?</p><cite class="verse__ref">Jean 5.6 · NEG</cite></figure><figure class="verse"><p class="verse__text">Le malade lui répondit: Seigneur, je n’ai personne pour me jeter dans la piscine quand l’eau est agitée, et, pendant que j’y vais, un autre descend avant moi.</p><cite class="verse__ref">Jean 5.7 · NEG</cite></figure><figure class="verse"><p class="verse__text">Lève-toi, lui dit Jésus, prends ton lit, et marche.</p><cite class="verse__ref">Jean 5.8 · NEG</cite></figure><figure class="verse"><p class="verse__text">Aussitôt cet homme fut guéri; il prit son lit, et marcha.</p><cite class="verse__ref">Jean 5.9 · NEG</cite></figure><figure class="verse"><p class="verse__text">C’était un jour de sabbat. Les Juifs dirent donc à celui qui avait été guéri: C’est le sabbat; il ne t’est pas permis d’emporter ton lit.</p><cite class="verse__ref">Jean 5.10 · NEG</cite></figure><figure class="verse"><p class="verse__text">Il leur répondit: Celui qui m’a guéri m’a dit: Prends ton lit, et marche.</p><cite class="verse__ref">Jean 5.11 · NEG</cite></figure><figure class="verse"><p class="verse__text">Ils lui demandèrent: Qui est l’homme qui t’a dit: Prends ton lit, et marche?</p><cite class="verse__ref">Jean 5.12 · NEG</cite></figure><figure class="verse"><p class="verse__text">Mais celui qui avait été guéri ne savait pas qui c’était; car Jésus avait disparu de la foule qui était en ce lieu.</p><cite class="verse__ref">Jean 5.13 · NEG</cite></figure><figure class="verse"><p class="verse__text">Depuis, Jésus le trouva dans le temple, et lui dit: Voici, tu as été guéri; ne pèche plus, de peur qu’il ne t’arrive quelque chose de pire.</p><cite class="verse__ref">Jean 5.14 · NEG</cite></figure><figure class="verse"><p class="verse__text">Cet homme s’en alla, et annonça aux Juifs que c’était Jésus qui l’avait guéri.</p><cite class="verse__ref">Jean 5.15 · NEG</cite></figure><figure class="verse"><p class="verse__text">C’est pourquoi les Juifs poursuivaient Jésus, parce qu’il faisait ces choses le jour du sabbat.</p><cite class="verse__ref">Jean 5.16 · NEG</cite></figure><figure class="verse"><p class="verse__text">Mais Jésus leur répondit: Mon Père agit jusqu’à présent; moi aussi, j’agis.</p><cite class="verse__ref">Jean 5.17 · NEG</cite></figure><figure class="verse"><p class="verse__text">A cause de cela, les Juifs cherchaient encore plus à le faire mourir, non seulement parce qu’il violait le sabbat, mais parce qu’il appelait Dieu son propre Père, se faisant lui-même égal à Dieu.</p><cite class="verse__ref">Jean 5.18 · NEG</cite></figure><figure class="verse"><p class="verse__text">Jésus reprit donc la parole, et leur dit: En vérité, en vérité, je vous le dis, le Fils ne peut rien faire de lui-même, il ne fait que ce qu’il voit faire au Père; et tout ce que le Père fait, le Fils aussi le fait pareillement.</p><cite class="verse__ref">Jean 5.19 · NEG</cite></figure><figure class="verse"><p class="verse__text">Car le Père aime le Fils, et lui montre tout ce qu’il fait; et il lui montrera des œuvres plus grandes que celles-ci, afin que vous soyez dans l’étonnement.</p><cite class="verse__ref">Jean 5.20 · NEG</cite></figure><figure class="verse"><p class="verse__text">Car, comme le Père ressuscite les morts et donne la vie, ainsi le Fils donne la vie à qui il veut.</p><cite class="verse__ref">Jean 5.21 · NEG</cite></figure><figure class="verse"><p class="verse__text">Le Père ne juge personne, mais il a remis tout jugement au Fils,</p><cite class="verse__ref">Jean 5.22 · NEG</cite></figure><figure class="verse"><p class="verse__text">afin que tous honorent le Fils comme ils honorent le Père. Celui qui n’honore pas le Fils n’honore pas le Père qui l’a envoyé.</p><cite class="verse__ref">Jean 5.23 · NEG</cite></figure><figure class="verse"><p class="verse__text">En vérité, en vérité, je vous le dis, celui qui écoute ma parole, et qui croit à celui qui m’a envoyé, a la vie éternelle et ne vient point en jugement, mais il est passé de la mort à la vie.</p><cite class="verse__ref">Jean 5.24 · NEG</cite></figure><figure class="verse"><p class="verse__text">En vérité, en vérité, je vous le dis, l’heure vient, et elle est déjà venue, où les morts entendront la voix du Fils de Dieu; et ceux qui l’auront entendue vivront.</p><cite class="verse__ref">Jean 5.25 · NEG</cite></figure><figure class="verse"><p class="verse__text">Car, comme le Père a la vie en lui-même, ainsi il a donné au Fils d’avoir la vie en lui-même.</p><cite class="verse__ref">Jean 5.26 · NEG</cite></figure><figure class="verse"><p class="verse__text">Et il lui a donné le pouvoir de juger, parce qu’il est Fils de l’homme.</p><cite class="verse__ref">Jean 5.27 · NEG</cite></figure><figure class="verse"><p class="verse__text">Ne vous étonnez pas de cela; car l’heure vient où tous ceux qui sont dans les sépulcres entendront sa voix, et en sortiront.</p><cite class="verse__ref">Jean 5.28 · NEG</cite></figure><figure class="verse"><p class="verse__text">Ceux qui auront fait le bien ressusciteront pour la vie, mais ceux qui auront fait le mal ressusciteront pour le jugement.</p><cite class="verse__ref">Jean 5.29 · NEG</cite></figure><figure class="verse"><p class="verse__text">Je ne puis rien faire de moi-même: d’après ce que j’entends, je juge; et mon jugement est juste, parce que je ne cherche pas ma volonté, mais la volonté de celui qui m’a envoyé.</p><cite class="verse__ref">Jean 5.30 · NEG</cite></figure><figure class="verse"><p class="verse__text">Si c’est moi qui rends témoignage de moi-même, mon témoignage n’est pas vrai.</p><cite class="verse__ref">Jean 5.31 · NEG</cite></figure><figure class="verse"><p class="verse__text">Il y en a un autre qui rend témoignage de moi, et je sais que le témoignage qu’il rend de moi est vrai.</p><cite class="verse__ref">Jean 5.32 · NEG</cite></figure><figure class="verse"><p class="verse__text">Vous avez envoyé une délégation vers Jean, et il a rendu témoignage à la vérité.</p><cite class="verse__ref">Jean 5.33 · NEG</cite></figure><figure class="verse"><p class="verse__text">Pour moi ce n’est pas d’un homme que je reçois le témoignage; mais je dis ceci, afin que vous soyez sauvés.</p><cite class="verse__ref">Jean 5.34 · NEG</cite></figure><figure class="verse"><p class="verse__text">Jean était la lampe qui brûle et qui luit, et vous avez voulu vous réjouir une heure à sa lumière.</p><cite class="verse__ref">Jean 5.35 · NEG</cite></figure><figure class="verse"><p class="verse__text">Moi, j’ai un témoignage plus grand que celui de Jean; car les œuvres que le Père m’a donné d’accomplir, ces œuvres mêmes que je fais, témoignent de moi que c’est le Père qui m’a envoyé.</p><cite class="verse__ref">Jean 5.36 · NEG</cite></figure><figure class="verse"><p class="verse__text">Et le Père qui m’a envoyé a rendu lui-même témoignage de moi. Vous n’avez jamais entendu sa voix, vous n’avez point vu sa face,</p><cite class="verse__ref">Jean 5.37 · NEG</cite></figure><figure class="verse"><p class="verse__text">et sa parole ne demeure point en vous, parce que vous ne croyez pas à celui qu’il a envoyé.</p><cite class="verse__ref">Jean 5.38 · NEG</cite></figure><figure class="verse"><p class="verse__text">Vous sondez les Ecritures, parce que vous pensez avoir en elles la vie éternelle: ce sont elles qui rendent témoignage de moi.</p><cite class="verse__ref">Jean 5.39 · NEG</cite></figure><figure class="verse"><p class="verse__text">Et vous ne voulez pas venir à moi pour avoir la vie!</p><cite class="verse__ref">Jean 5.40 · NEG</cite></figure><figure class="verse"><p class="verse__text">Je ne tire pas ma gloire des hommes.</p><cite class="verse__ref">Jean 5.41 · NEG</cite></figure><figure class="verse"><p class="verse__text">Mais je sais que vous n’avez point en vous l’amour de Dieu.</p><cite class="verse__ref">Jean 5.42 · NEG</cite></figure><figure class="verse"><p class="verse__text">Je suis venu au nom de mon Père, et vous ne me recevez pas; si un autre vient en son propre nom, vous le recevrez.</p><cite class="verse__ref">Jean 5.43 · NEG</cite></figure><figure class="verse"><p class="verse__text">Comment pouvez-vous croire, vous qui tirez votre gloire les uns des autres, et qui ne cherchez point la gloire qui vient de Dieu seul?</p><cite class="verse__ref">Jean 5.44 · NEG</cite></figure><figure class="verse"><p class="verse__text">Ne pensez pas que moi je vous accuserai devant le Père; celui qui vous accuse, c’est Moïse, en qui vous avez mis votre espérance.</p><cite class="verse__ref">Jean 5.45 · NEG</cite></figure><figure class="verse"><p class="verse__text">Car si vous croyiez Moïse, vous me croiriez aussi, parce qu’il a écrit à mon sujet.</p><cite class="verse__ref">Jean 5.46 · NEG</cite></figure><figure class="verse"><p class="verse__text">Mais si vous ne croyez pas à ses écrits, comment croirez-vous à mes paroles?</p><cite class="verse__ref">Jean 5.47 · NEG</cite></figure></div></aside><div class="grille__texte"><div class="body"><p>Selon l'introduction de la <i>MacArthur Study Bible</i>, le quatrième Évangile a été rédigé à Éphèse vers 80-⁠90 apr. J.-C. par l'apôtre Jean, fils de Zébédée, témoin oculaire qui se désigne humblement comme « celui que Jésus aimait » (13.23; cf. 21.20, 24). Écrivant après les Synoptiques et en complément de ceux-ci, Jean énonce explicitement son double dessein évangélique et apologétique en 20.31 : « afin que vous croyiez que Jésus est le Christ, le Fils de Dieu, et qu’en croyant vous ayez la vie en son nom. » Ses premiers destinataires, juifs et non-juifs de la fin du premier siècle, faisaient déjà face aux attaques persistantes contre la déité de Jésus (43-⁠26).</p><p>Le genre littéraire est celui de l'Évangile narratif et discursif, où un signe miraculeux brièvement relaté (5.1-⁠16) introduit un long discours apologétique et judiciaire de Jésus (5.17-⁠47). Conformément aux règles de ce genre, l'épisode se lit selon le dessein propre de Jean : le récit décrit sans l'idéaliser la réaction d'un homme guéri qui dénonce ensuite son bienfaiteur, et l'opposition sabbatique fait écho aux conflits parallèles des Synoptiques (Marc 2.27-⁠28; Luc 6.6-⁠11) tout en élevant immédiatement le débat à l'identité divine du Fils (43-⁠25, 43-⁠26).</p><p>Dans le plan macro-structurel de MacArthur, le chapitre 5 forme la première unité de la division III (« L’opposition au Fils de Dieu », 5.1 à 12.50), intitulée « Opposition lors de la fête à Jérusalem » (5.1-⁠47). Après les quatre premiers chapitres consacrés à l'incarnation et à la présentation du Fils de Dieu (Judée, Samarie, puis début du ministère en Galilée jusqu'à la guérison du fils de l'officier royal en 4.46-⁠54), Jésus remonte à Jérusalem pour une fête juive non nommée, interrompant son ministère galiléen avant d'y revenir en Jean 6 (43-⁠25). La borne d'ouverture est marquée par « Après cela » (<i>Meta tauta</i>, 5.1), et la clôture de 5.47 achève le réquisitoire sur les écrits de Moïse avant le nouveau départ géographique de 6.1 (« Après cela, Jésus s’en alla de l’autre côté de la mer de Galilée, ou mer de Tibériade. »).</p></div></div></div>
+</article>
+<div class="divider" aria-hidden="true"><span>◆</span></div>
+<article class="section reveal" id="arriere-plan">
+<header class="sec-head"><p class="kicker">Monde du texte</p><h2 class="sec-title">Arrière-plan historique et culturel</h2><p class="ref">Jean 5</p></header>
+<div class="grille"><div class="grille__texte"><p class="lead">Lors d'une des fêtes juives exigeant le pèlerinage à Jérusalem (selon Deutéronome 16.16, tous les hommes devaient monter trois fois par an pour la Pâque, la Pentecôte et les Tabernacles; 43-⁠25), Jésus se rend près de la porte des brebis, au nord du temple, par où entraient les animaux destinés aux sacrifices (Néhémie 3.1; 43-⁠25). À côté se trouvait la piscine de Béthesda (nom hébreu ou araméen signifiant « maison de miséricorde »), un vaste bassin public bordé de cinq portiques couverts offrant de l'ombre à une foule d'infirmes (5.2-⁠3; 43-⁠25). Bien que Jérusalem ait été détruite en 70 apr. J.-C., l'emploi du présent « il y a » (<i>estin</i>, 5.2) s'explique soit comme un présent historique, soit par la persistance des ruines du bassin encore observables bien après 70 (43-⁠25).</p><div class="body"><p>Le conflit qui éclate aux versets 10 à 18 reflète l'emprise du système rabbinique sur le sabbat. Alors que la loi de Dieu instituait le sabbat comme un jour de repos bienfaisant (Exode 20.8-⁠11) en interdisant le commerce ordinaire (Jérémie 17.21), les scribes et les pharisiens y avaient superposé trente-neuf catégories d'interdictions minutieuses qui avaient transformé ce don en fardeau oppressif (43-⁠25, 43-⁠26). Porter sa natte roulée d'un lieu à un autre tombait sous le coup de ces prescriptions humaines; quant à la question rabbinique de savoir si Dieu lui-même observait le sabbat tout en soutenant la création, les docteurs avaient inventé des accommodements casuistiques (ne rien porter au-dessus des épaules, ne rien déplacer hors de sa propre maison, l'univers entier formant l'unique maison de Dieu; 43-⁠26).</p><p>Enfin, tout le discours des versets 17 à 47 s'enracine dans deux réalités culturelles et religieuses du judaïsme du premier siècle. D'une part, dans la pensée sémitique, appeler Dieu « son propre Père » (<i>Patera idion</i>, 5.18) dépassait radicalement la paternité nationale d'alliance et revenait à revendiquer une même nature avec Dieu, crime de blasphème passible de mort (43-⁠26, 43-⁠27). D'autre part, le droit biblique exigeait la déposition concordante de deux ou trois témoins (Deutéronome 17.6; 19.15) pour établir une cause, tandis que les chefs religieux affichaient leur dévotion extérieure par des phylactères contenant le <i>Shema</i> (Deutéronome 6.4-⁠8) et se distribuaient mutuellement les honneurs dans les synagogues et sur les places publiques (5.42, 44; Matthieu 23.4-⁠7; 43-⁠30, 43-⁠31).</p></div></div><aside class="grille__marge"><p class="marge__titre">Trois détails échappent au lecteur moderne.</p><ul class="points"><li><b>Le terme « les Juifs » dans Jean (5.10, 15, 16, 18).</b> Un lecteur contemporain risque d'entendre « les Juifs » au sens ethnique global. MacArthur rappelle que Jean emploie l'expression de façon technique pour désigner les chefs religieux hostiles de Jérusalem (scribes, pharisiens et autorités du temple) qui tenaient le peuple sous la crainte de l'exclusion de la synagogue (43-⁠25, 43-⁠26, 43-⁠30).</li><li><b>La superstition des eaux agitées à Béthesda (5.3-⁠4, 7).</b> Dans le monde antique, les eaux jaillissantes d'une source intermittente étaient aisément investies de vertus magiques de guérison. La mention de l'ange (5.3b-4) ne figure pas dans les plus anciens manuscrits et reflète probablement une glose de copiste venue expliquer la croyance populaire à laquelle le paralytique fait allusion au verset 7 (43-⁠25).</li><li><b>Le phylactère du Shema et l'accusation « vous n’avez point en vous l’amour de Dieu » (5.42).</b> Les pharisiens portaient sur le front et le poignet des boîtiers contenant Deutéronome 6.4-⁠8 (l'ordre d'aimer l'Éternel de tout son cœur). En déclarant qu'ils n'ont pas l'amour de Dieu en eux-mêmes et qu'ils tirent leur gloire les uns des autres (5.42, 44), Jésus frappe directement le cœur de leur piété affichée (43-⁠31).</li></ul></aside></div>
+</article>
+<div class="divider" aria-hidden="true"><span>◆</span></div>
+<article class="section reveal" id="texte">
+<header class="sec-head"><p class="kicker">Établir le texte</p><h2 class="sec-title">État du texte</h2><p class="ref">Jean 5</p></header>
+<div class="grille grille--apparat"><div class="grille__tete"><p class="lead">Les variantes qui touchent le sens, la leçon que suit la NEG79 et leur portée, puis les témoins consultés et la numérotation.</p></div><div class="grille__texte"><h3 class="marge__titre">Variantes</h3><section class="variante"><h4 class="variante__ref">Jean 5.3b-4</h4><dl class="rangs"><div><dt class="mot__label">Leçons</dt><dd>Le texte court s'arrête à <i>xērōn</i> (« paralytiques / membres desséchés ») et passe directement au verset 5 (SBLGNT, Westcott-Hort 1881, Tregelles, NA28, Tischendorf 8e éd.). Le texte long ajoute la fin du verset 3 (<i>ekdechomenōn tēn tou hydatos kinēsin</i>) et tout le verset 4 (<i>angelos gar kata kairon katebainen en tē kolymbēthra, kai etarassen to hydōr...</i> : Nestle 1904, Église orthodoxe grecque 1904, texte byzantin Robinson-Pierpont 2005 et Textus Receptus 1550 et 1894; seuls Robinson-Pierpont 2005 et le Textus Receptus 1550 et 1894 ajoutent aussi <i>poly</i> après <i>plēthos</i> en 5.3).</dd></div><div><dt class="mot__label">NEG79</dt><dd>La NEG79 imprime 5.3b et 5.4 entre crochets (« [qui attendaient le mouvement de l’eau; » et « quelle que soit sa maladie]. »), tout comme la Segond 21 et la Darby; la LSG les imprime sans crochets, tandis que la NBS les omet entièrement du corps du texte.</dd></div><div><dt class="mot__label">Portée</dt><dd class="rangs__portee">Variante majeure : absente des témoins les plus anciens, cette phrase est une glose explicative ajoutée par un copiste pour éclairer la remarque du malade en 5.7. MacArthur l'écarte expressément comme absente de l'original et y voit le reflet d'une superstition locale sans réalité angélique (43-⁠25).</dd></div></dl></section><section class="variante"><h4 class="variante__ref">Jean 5.2</h4><dl class="rangs"><div><dt class="mot__label">Leçons</dt><dd>Le nom de la piscine est orthographié <i>Bēthesda</i> (SBLGNT, Tregelles, Robinson-Pierpont 2005, Église orthodoxe grecque 1904, Textus Receptus 1550 et 1894) ou <i>Bēthzatha</i> (Nestle 1904, Westcott-Hort 1881, NA28, Tischendorf 8e éd.).</dd></div><div><dt class="mot__label">NEG79</dt><dd>« Béthesda » (suivi par LSG, Segond 21 et Darby), tandis que la NBS retient « Bethzatha ».</dd></div><div><dt class="mot__label">Portée</dt><dd class="rangs__portee">Variante toponymique sans effet sur l'identification du lieu ni sur l'interprétation du récit.</dd></div></dl></section><section class="variante"><h4 class="variante__ref">Jean 5.16</h4><dl class="rangs"><div><dt class="mot__label">Leçons</dt><dd><i>ediōkon hoi Ioudaioi ton Iēsoun</i>, « les Juifs poursuivaient Jésus » (SBLGNT, Nestle 1904, Westcott-Hort 1881, Tregelles, NA28, Tischendorf 8e éd.), ou addition de <i>kai ezētoun auton apokteinai</i>, « et cherchaient à le faire mourir » (Robinson-Pierpont 2005, Église orthodoxe grecque 1904, Textus Receptus 1550 et 1894).</dd></div><div><dt class="mot__label">NEG79</dt><dd>La NEG79 suit la leçon courte (« C’est pourquoi les Juifs poursuivaient Jésus, parce qu’il faisait ces choses le jour du sabbat. »), comme LSG et NBS; la Segond 21 et la Darby insèrent « [et cherchaient à le faire mourir] » entre crochets.</dd></div><div><dt class="mot__label">Portée</dt><dd class="rangs__portee">La leçon courte préserve la gradation dramatique du texte : la persécution commence sur le sabbat (5.16), puis s'intensifie en projet de meurtre dès que Jésus appelle Dieu son propre Père (5.18). La leçon longue anticipe vraisemblablement 5.18.</dd></div></dl></section><section class="variante"><h4 class="variante__ref">Jean 5.1, 5.12, 5.27 et 5.30</h4><dl class="rangs"><div><dt class="mot__label">Leçons</dt><dd>En 5.1, <i>heortē</i> sans article (SBLGNT, Nestle 1904, Westcott-Hort, Tregelles, NA28, Textus Receptus) vs <i>hē heortē</i> (Robinson-Pierpont 2005, Église orthodoxe grecque 1904, Tischendorf). En 5.12, <i>Aron kai peripatei</i> (SBLGNT, Nestle 1904, Westcott-Hort, NA28, Tischendorf) vs addition de <i>ton krabatton sou</i> (Tregelles, Robinson-Pierpont 2005, Église orthodoxe grecque 1904, Textus Receptus). En 5.27, absence de <i>kai</i> devant <i>krisin</i> (SBLGNT, Westcott-Hort, Tregelles, NA28, Tischendorf) vs présence (Robinson-Pierpont 2005, Église orthodoxe grecque 1904, Textus Receptus). En 5.30, <i>tou pempsantos me</i> sans <i>patros</i> (SBLGNT, Nestle 1904, Westcott-Hort, Tregelles, NA28, Tischendorf) vs addition de <i>patros</i> (Robinson-Pierpont 2005, Église orthodoxe grecque 1904, Textus Receptus).</dd></div><div><dt class="mot__label">NEG79</dt><dd>La NEG79 porte « une fête » (5.1), « Prends ton lit, et marche » (5.12), « le pouvoir de juger » sans « aussi » (5.27) et « celui qui m’a envoyé » sans « Père » (5.30); la Segond 21 insère « [ton brancard] » en 5.12 et « [aussi] » en 5.27, et rend 5.30 par « du Père qui m’a envoyé ».</dd></div><div><dt class="mot__label">Portée</dt><dd class="rangs__portee">L'absence d'article en 5.1 confirme que la fête demeure indéterminée (43-⁠25); les autres variantes mineures (avec les alternances de futur moyen ou actif en 5.25 et 5.28 et d'ordre des mots en 5.14, 26, 37-⁠38) ne modifient pas la substance de l'argumentation.</dd></div></dl></section></div><div class="grille__marge"><h3 class="marge__titre">Témoins consultés</h3><ul class="temoins" role="list"><li>grec : SBLGNT (bible.audio et LogosBible/SBLGNT) et son apparat critique, lus sur les 47 versets du chapitre 5</li><li>Nestle 1904, Westcott-Hort 1881, NA27/NA28, Tischendorf 8e éd., Tregelles, texte byzantin Robinson-Pierpont 2005, Église orthodoxe grecque 1904 et Textus Receptus de Scrivener 1894 et Stephanus 1550 (Bible Hub)</li><li>français : NEG79, LSG, Segond 21, Darby et NBS vérifiées verset par verset</li></ul><div class="encadre"><h3 class="marge__titre">Numérotation</h3><p>Aucun écart sur le total du chapitre (47 versets partout, la NBS laissant le verset 4 vide par omission textuelle), mais une frontière interne décalée entre 5.9 et 5.10 : la phrase « C’était un jour de sabbat. » (<i>Ēn de sabbaton en ekeinē tē hēmera</i>) ouvre le verset 10 dans NEG79, LSG et Segond 21, alors qu'elle clôt le verset 9 dans Darby, NBS, le SBLGNT et les éditions grecques comparées ainsi que dans les sermons de MacArthur (43-⁠25).</p></div></div></div>
+</article>
+<div class="divider" aria-hidden="true"><span>◆</span></div>
+<article class="section reveal" id="structure">
+<header class="sec-head"><p class="kicker">Lire le texte</p><h2 class="sec-title">Structure et grammaire</h2><p class="ref">Jean 5</p></header>
+<div class="grille grille--apparat"><div class="grille__tete"><p class="lead">Le plan de la péricope, appuyé sur les marqueurs du texte, puis les observations grammaticales qui portent le sens.</p></div><div class="grille__texte"><h3 class="marge__titre">Plan de la péricope</h3><ol class="plan" role="list"><li><p class="plan__ref"><span>Jean</span> <span>5.1-⁠9a</span></p><div class="plan__corps"><p class="plan__titre">Troisième signe : la guérison instantanée et souveraine du paralytique de Béthesda</p><p class="plan__marqueur"><span class="mot__label">Marqueur</span> formule de transition <i>Meta tauta</i> (« Après cela », 5.1), cadre topographique à la piscine de Béthesda (5.2-⁠3), triple impératif de Jésus (<i>Egeire, aron</i> et <i>peripatei</i>, 5.8) et exécution immédiate (<i>eutheōs</i>, 5.9).</p></div></li><li><p class="plan__ref"><span>Jean</span> <span>5.9b-16</span></p><div class="plan__corps"><p class="plan__titre">L'affrontement du sabbat, l'avertissement de Jésus dans le temple et la dénonciation qui déclenche la persécution</p><p class="plan__marqueur"><span class="mot__label">Marqueur</span> incise narrative décisive « C’était un jour de sabbat. » (5.9b/5.10a), réprimande des Juifs (<i>elegon oun hoi Ioudaioi</i>, 5.10), rencontre dans le temple (<i>Meta tauta</i>, 5.14) et conclusion causale (<i>kai dia touto ediōkon</i>, 5.16).</p></div></li><li><p class="plan__ref"><span>Jean</span> <span>5.17-⁠18</span></p><div class="plan__corps"><p class="plan__titre">La revendication d'activité divine commune et la réaction meurtrière des chefs juifs</p><p class="plan__marqueur"><span class="mot__label">Marqueur</span> réponse solennelle de Jésus (<i>Ho Patēr mou heōs arti ergazetai, kagō ergazomai</i>, 5.17) suivie de l'intensification causale <i>dia touto oun mallon ezētoun auton apokteinai</i> (5.18).</p></div></li><li><p class="plan__ref"><span>Jean</span> <span>5.19-⁠24</span></p><div class="plan__corps"><p class="plan__titre">Déploiement de l'égalité du Fils avec le Père en œuvre, en amour, en vie, en jugement, en honneur et en parole</p><p class="plan__marqueur"><span class="mot__label">Marqueur</span> double <i>Amēn, amēn legō hymin</i> encadrant l'unité (5.19 et 5.24) et chaîne de quatre propositions explicatives en <i>gar</i> (5.19b, 20, 21, 22) aboutissant à la finale <i>hina pantes timōsi ton Huion</i> (5.23).</p></div></li><li><p class="plan__ref"><span>Jean</span> <span>5.25-⁠29</span></p><div class="plan__corps"><p class="plan__titre">Les deux résurrections : la vivification spirituelle déjà à l'œuvre et la résurrection corporelle universelle pour le jugement</p><p class="plan__marqueur"><span class="mot__label">Marqueur</span> nouvelle formule solennelle <i>Amēn, amēn legō hymin</i> (5.25) opposant <i>erchetai hōra kai nyn estin</i> (5.25, voix du Fils de Dieu) à <i>erchetai hōra</i> purement future (5.28, voix du Fils de l'homme).</p></div></li><li><p class="plan__ref"><span>Jean</span> <span>5.30-⁠40</span></p><div class="plan__corps"><p class="plan__titre">Passage à la première personne et triple témoignage du Père : Jean-Baptiste, les œuvres et les Écritures</p><p class="plan__marqueur"><span class="mot__label">Marqueur</span> passage du « Fils » à la première personne <i>egō</i> (5.30), invocation d'un autre témoin (<i>allos estin ho martyrōn</i>, 5.32) et gradation <i>Iōannou</i> (5.33-⁠35), <i>meizō tou Iōannou</i> (5.36), <i>ho pempsas me Patēr</i> et <i>tas graphas</i> (5.37-⁠39), conclue par <i>ou thelete elthein pros me</i> (5.40).</p></div></li><li><p class="plan__ref"><span>Jean</span> <span>5.41-⁠47</span></p><div class="plan__corps"><p class="plan__titre">Diagnostic de l'incrédulité volontaire et mise en accusation par Moïse</p><p class="plan__marqueur"><span class="mot__label">Marqueur</span> rupture accusatrice « Mais je sais que vous n’avez point en vous l’amour de Dieu. » (5.42), interrogation rhétorique <i>pōs dynasthe hymeis pisteusai</i> (5.44) et conclusion juridique sur Moïse (<i>Mōusei</i>, <i>grammasin</i> et <i>rhēmasin</i>, 5.45-⁠47).</p></div></li></ol></div><div class="grille__marge"><h3 class="marge__titre">Observations grammaticales</h3><dl class="observations"><div><dt>Jean 5.8-⁠9 et 5.14</dt><dd>En 5.8, Jésus juxtapose deux impératifs présents (<i>Egeire</i>, « Lève-toi », et <i>peripatei</i>, « marche ») autour d'un impératif aoriste (<i>aron</i>, « prends »), aussitôt suivis des aoristes <i>egeneto hygiēs</i> et <i>ēren</i> puis de l'imparfait inchoatif ou descriptif <i>periepatei</i> (5.9). En 5.14, le parfait <i>gegonas</i> (« tu as été guéri », état acquis) fonde l'impératif présent négatif <i>mēketi hamartane</i> (« ne pèche plus ») suivi de la finale de mise en garde <i>hina mē cheiron soi ti genētai</i> (subjonctif aoriste).</dd></div><div><dt>Jean 5.16-⁠18</dt><dd>Quatre imparfaits décrivent une situation installée : les Juifs « poursuivaient » (<i>ediōkon</i>) Jésus parce qu'il « faisait » (<i>epoiei</i>) ces choses le sabbat (5.16), et ils « cherchaient » encore plus (<i>ezētoun</i>) à le tuer parce qu'il « appelait » (<i>elegen</i>) Dieu son propre Père (5.18). En 5.17, les deux présents moyens <i>ergazetai</i> et <i>ergazomai</i>, appuyés par l'adverbe <i>heōs arti</i> (« jusqu’à présent ») et la crase emphatique <i>kagō</i> (« moi aussi »), expriment dans ce contexte l'activité ininterrompue du Père et du Fils. En 5.18, le participe présent <i>poiōn</i> (« se faisant ») a une valeur probablement explicative ou résultative aux yeux de ses adversaires.</dd></div><div><dt>Jean 5.19-⁠23</dt><dd>La chaîne de quatre conjonctions <i>gar</i> (5.19b, 20, 21, 22) articule une preuve serrée : le Fils ne peut (<i>ou dynatai</i>) rien faire de lui-même (<i>aph’ heautou</i>), car il agit <i>homoiōs</i> (« pareillement ») à ce que le Père fait; le parfait <i>dedōken</i> (5.22, « il a remis ») présente la délégation complète du jugement (<i>tēn krisin pasan</i>) comme un fait établi, orienté par la proposition finale <i>hina pantes timōsi</i> (subjonctif présent, 5.23) vers un honneur identique (<i>kathōs</i>) à celui du Père.</dd></div><div><dt>Jean 5.24</dt><dd>Un seul article défini <i>ho</i> gouverne les deux participes présents coordonnés <i>akouōn kai pisteuōn</i> (« celui qui écoute [...] et qui croit »), unissant étroitement l'écoute de la parole de Jésus et la foi en Celui qui l'a envoyé. Le contraste des temps est saisissant : le présent <i>echei</i> (« a la vie éternelle ») et le présent négatif <i>ouk erchetai</i> (« ne vient point en jugement ») reposent sur le parfait indicatif actif <i>metabebēken</i> (« il est passé »), qui présente le passage de la mort à la vie comme déjà accompli avec des effets durables.</dd></div><div><dt>Jean 5.25-⁠29</dt><dd>En 5.25, la coordination <i>erchetai hōra kai nyn estin</i> (« l’heure vient, et elle est déjà venue ») contraste nettement avec 5.28, où seul <i>erchetai hōra</i> subsiste pour la sortie universelle des sépulcres (<i>pantes hoi en tois mnēmeiois</i>). En 5.27, l'absence d'article dans <i>Huios anthrōpou</i> (« Fils de l’homme ») est qualitativement conforme à Daniel 7.13. En 5.29, les deux participes aoristes substantivés (<i>hoi ta agatha poiēsantes</i> et <i>hoi de ta phaula praxantes</i>) qualifient l'orientation globale des vies avant les génitifs de destination probable <i>anastasin zōēs</i> et <i>anastasin kriseōs</i>.</dd></div><div><dt>Jean 5.37-⁠40 et 5.46</dt><dd>En 5.37, le parfait <i>memartyrēken</i> (« a rendu témoignage ») exprime un témoignage permanent du Père, en contraste avec les parfaits négatifs <i>akēkoate</i> et <i>heōrakate</i>. En 5.39, la forme <i>eraunate</i> est morphologiquement ambiguë (présent indicatif ou impératif, 2e pers. pl.); la proposition causale qui suit (<i>hoti hymeis dokeite</i>, indicatif) et le ton accusatoire du contexte appuient nettement l'indicatif (« Vous sondez »). En 5.46, la conditionnelle irréelle du présent (<i>ei episteuete</i> suivi de <i>episteuete an</i>, imparfaits avec <i>an</i>) constate que leur incrédulité envers Jésus prouve qu'ils ne croient pas réellement Moïse.</dd></div></dl></div></div>
+</article>
+<div class="divider" aria-hidden="true"><span>◆</span></div>
+<article class="section reveal" id="mots-cles">
+<header class="sec-head"><p class="kicker">Vocabulaire</p><h2 class="sec-title">Étude des mots-clés</h2><p class="ref">Cinq mots-clés</p></header>
+<p class="lead">Cinq mots portent le poids théologique du passage. Le sens vient du lexique; les versions montrent des rendus, non le sens.</p><nav class="mots-index" aria-label="Mots étudiés"><a href="#mot-1">égal</a><a href="#mot-2">donne la vie</a><a href="#mot-3">honorent</a><a href="#mot-4">jugement</a><a href="#mot-5">sondez</a></nav><p class="mots-legende">Traductions comparées : en relief, les versions qui s'écartent de la NEG79.</p><div class="mots-cartes"><article class="mot" id="mot-1"><header class="mot__tete"><h3 class="mot__fr">égal</h3><p class="mot__translit">ison (isos)</p></header><p class="mot__sens"><span class="mot__label">Sens littéral</span>égal, de même rang, de même valeur ou nature</p><p class="mot__champ"><span class="mot__label">Lexique · HELPS Word-studies (citant J. Thayer) et Strong</span>Faute d'article Thayer séparé sur Bible Hub pour ce numéro Strong, la définition provient de HELPS Word-studies (citant J. Thayer) et de Strong : <i>isos</i> signifie « égal, de même niveau ou de même valeur, équivalent en substance ou en qualité, semblable en quantité et en espèce ». En Jean 5.18, joint au datif <i>tō Theō</i> et au verbe « se faisant » (<i>heauton poiōn</i>), l'adjectif qualifie la portée que les chefs juifs perçoivent dans les paroles de Jésus en 5.17.<span class="mot__label" style="margin-top:.9rem">Lecture retenue</span>MacArthur montre que les adversaires de Jésus ont parfaitement saisi la portée de sa parole : en appelant Dieu « Mon Père » et en revendiquant une activité ininterrompue identique à celle de Dieu le jour du sabbat, Jésus ne prétend pas être un autre dieu concurrent, mais être de même nature et de même essence que Dieu le Père (43-⁠26, 43-⁠27). Le sens lexical d'égalité de nature ou de qualité et l'exposition de MacArthur concordent pleinement, toutes les versions françaises s'accordant sur « égal ».</p><ul class="mot__trad" aria-label="Traductions comparées"><li><b>S21</b> égal</li><li><b>NEG79</b> égal</li><li><b>Darby</b> égal</li><li><b>LSG</b> égal</li><li><b>NBS</b> égal</li></ul></article><article class="mot" id="mot-2"><header class="mot__tete"><h3 class="mot__fr">donne la vie</h3><p class="mot__translit">zōopoiei (zōopoieō)</p></header><p class="mot__sens"><span class="mot__label">Sens littéral</span>faire vivre, vivifier, communiquer la vie</p><p class="mot__champ"><span class="mot__label">Lexique · Thayer</span>Thayer distingue deux sens principaux : (1) engendrer ou mettre au monde un être vivant; (2) faire vivre, communiquer la vie, qu'il s'agisse de Dieu qui donne vie à toutes choses (1 Timothée 6.13), de l'action spirituelle qui vivifie (2 Corinthiens 3.6; Jean 6.63 pour la <i>zōē aiōnios</i>), ou de la résurrection des morts (Romains 4.17; 8.11; 1 Corinthiens 15.22, 45), en citant explicitement Jean 5.21 sous la restauration à la vie.<span class="mot__label" style="margin-top:.9rem">Lecture retenue</span>MacArthur rattache ce verbe à la prérogative ultime de Dieu seul : l'aséité divine, la possession incréée et souveraine de la vie (5.21, 26), qui s'exerce autant dans la vivification spirituelle des morts dans leurs péchés (5.25) que dans la résurrection corporelle future (5.28-⁠29; 43-⁠27, 43-⁠28). L'insistance de 5.21 sur « à qui il veut » (<i>hous thelei</i>) souligne la liberté souveraine du Fils, égale à celle du Père.</p><ul class="mot__trad" aria-label="Traductions comparées"><li><b>S21</b> donne la vie</li><li><b>NEG79</b> donne la vie</li><li class="ecart"><b>Darby</b> vivifie</li><li><b>LSG</b> donne la vie</li><li class="ecart"><b>NBS</b> fait vivre</li></ul></article><article class="mot" id="mot-3"><header class="mot__tete"><h3 class="mot__fr">honorent</h3><p class="mot__translit">timōsi (timaō)</p></header><p class="mot__sens"><span class="mot__label">Sens littéral</span>estimer la valeur, honorer, révérer, vénérer</p><p class="mot__champ"><span class="mot__label">Lexique · Thayer</span>Thayer donne deux sens : (1) estimer, fixer le prix ou la valeur (Matthieu 27.9); (2) honorer, tenir en honneur, révérer, vénérer (correspondant dans la Septante à l'hébreu <i>kibbed</i>), appliqué aux parents (Matthieu 15.4), aux hommes (1 Pierre 2.17) et directement à Dieu et à Christ, en citant expressément Jean 5.23 pour les deux occurrences (Dieu et Christ) ainsi que Jean 8.49.<span class="mot__label" style="margin-top:.9rem">Lecture retenue</span>MacArthur lit la quadruple reprise de <i>timaō</i> en 5.23, articulée par « comme » (<i>kathōs</i>), comme une exigence sans équivoque d'adoration, de révérence et d'obéissance égales envers le Fils et envers le Père (43-⁠27). Toute religion qui prétend honorer Dieu tout en refusant d'honorer le Fils s'exclut elle-même de la communion avec le Père (43-⁠27, 43-⁠31). Le lexique (révérence due à Dieu dans la Septante) fonde directement cette lecture.</p><ul class="mot__trad" aria-label="Traductions comparées"><li><b>S21</b> honorent</li><li><b>NEG79</b> honorent</li><li><b>Darby</b> honorent</li><li><b>LSG</b> honorent</li><li><b>NBS</b> honorent</li></ul></article><article class="mot" id="mot-4"><header class="mot__tete"><h3 class="mot__fr">jugement</h3><p class="mot__translit">krisis (krisin / kriseōs)</p></header><p class="mot__sens"><span class="mot__label">Sens littéral</span>séparation, décision judiciaire, sentence, condamnation</p><p class="mot__champ"><span class="mot__label">Lexique · Thayer</span>Thayer relève que <i>krisis</i> traduit principalement l'hébreu <i>mishpat</i> dans la Septante et signifie décision judiciaire, jugement de Dieu ou du Messie, et spécifiquement sentence de condamnation. Pour l'usage johannique, Thayer distingue trois nuances illustrées précisément en Jean 5 : (a) le jugement déjà occasionné par le rejet de Christ, <i>erchesthai eis krisin</i> (« entrer dans l’état de condamné », 5.24) et <i>krisin poiein</i> (« exécuter le jugement », 5.27); (b) le jugement dernier et la condamnation des méchants (<i>anastasis kriseōs</i>, 5.29); (c) l'ensemble de la fonction judiciaire remise au Fils (<i>hē krisis pasa</i>, 5.22).<span class="mot__label" style="margin-top:.9rem">Lecture retenue</span>MacArthur souligne que le Père a remis au Fils toute l'autorité judiciaire (5.22, 27) et que, pour celui qui rejette le Fils, le verdict de condamnation est déjà prononcé (cf. 3.18), le jugement dernier n'en étant que l'exécution corporelle (43-⁠27, 43-⁠28); à l'inverse, celui qui croit ne vient pas en jugement condamnatoire parce qu'il est déjà passé de la mort à la vie (5.24; 43-⁠27). Les cinq versions françaises convergent toutes sur « jugement ».</p><ul class="mot__trad" aria-label="Traductions comparées"><li><b>S21</b> jugement</li><li><b>NEG79</b> jugement</li><li><b>Darby</b> jugement</li><li><b>LSG</b> jugement</li><li><b>NBS</b> jugement</li></ul></article><article class="mot" id="mot-5"><header class="mot__tete"><h3 class="mot__fr">sondez</h3><p class="mot__translit">eraunate (eraunaō / ereunaō)</p></header><p class="mot__sens"><span class="mot__label">Sens littéral</span>chercher attentivement, scruter, examiner en profondeur</p><p class="mot__champ"><span class="mot__label">Lexique · Thayer</span>Thayer définit <i>ereunaō</i> (orthographié <i>eraunaō</i> dans les éditions critiques anciennes) par « chercher, examiner en profondeur, scruter » : employé absolument en Jean 7.52, avec un objet direct en Jean 5.39 (les Écritures), Romains 8.27 (les cœurs), 1 Corinthiens 2.10 (les profondeurs de Dieu) et Apocalypse 2.23, ainsi qu'en 1 Pierre 1.11 pour la recherche diligente des prophètes.<span class="mot__label" style="margin-top:.9rem">Lecture retenue</span>MacArthur note l'ambiguïté morphologique entre indicatif et impératif (que reflète la divergence entre Darby, « Sondez », et les autres versions françaises) et retient l'indicatif (« Vous sondez ») pour deux raisons : le contexte est un réquisitoire sur leur pratique infructueuse, et la proposition causale qui suit (« parce que vous pensez », <i>dokeite</i>) est clairement à l'indicatif (43-⁠30). Il rappelle aussi l'usage profane du verbe pour pister ou enquêter minutieusement : les scribes scrutaient les rouleaux de l'Ancien Testament avec minutie tout en manquant Christ, leur sujet même (43-⁠30, 43-⁠31).</p><ul class="mot__trad" aria-label="Traductions comparées"><li class="ecart"><b>S21</b> Vous étudiez</li><li><b>NEG79</b> Vous sondez</li><li class="ecart"><b>Darby</b> Sondez</li><li><b>LSG</b> Vous sondez</li><li><b>NBS</b> Vous sondez</li></ul></article></div>
+</article>
+<div class="divider" aria-hidden="true"><span>◆</span></div>
+<article class="section reveal" id="commentateurs">
+<header class="sec-head"><p class="kicker">Perspective MacArthur</p><h2 class="sec-title">Apports des commentateurs</h2><p class="ref">Jean 5</p></header>
+<div class="grille"><div class="grille__tete"><p class="lead">MacArthur appelle le discours de Jean 5.17-⁠47 « le Saint des Saints de l’Évangile selon Jean » (43-⁠26) : déclenché par une guérison accomplie délibérément le jour du sabbat, le chapitre répond à la question décisive de tout l'Évangile en posant la revendication explicite de la déité de Jésus, confirmée par le triple témoignage du Père, et en exposant la racine morale de l'incrédulité : non le manque de preuves, mais le refus volontaire du cœur pécheur (43-⁠25 à 43-⁠31).</p></div><aside class="grille__marge grille__marge--collante"><nav class="sommaire" aria-label="Dans cette section"><p class="sommaire__titre">Dans cette section</p><ol><li><a href="#t1-jean-5-1-16-la-puissance-meurtriere-de-la-fausse-religion"><span class="sommaire__ref">Jean 5.1-⁠16</span><span class="sommaire__lib">La puissance meurtrière de la fausse religion</span></a></li><li><a href="#t2-jean-5-17-24-la-revendication-d-egalite-absolue-avec-le-pere"><span class="sommaire__ref">Jean 5.17-⁠24</span><span class="sommaire__lib">La revendication d'égalité absolue avec le Père</span></a></li><li><a href="#t3-jean-5-25-29-la-double-resurrection-et-le-jugement-final"><span class="sommaire__ref">Jean 5.25-⁠29</span><span class="sommaire__lib">La double résurrection et le jugement final</span></a></li><li><a href="#t4-jean-5-30-40-le-triple-temoignage-du-pere-et-le-refus-de-venir"><span class="sommaire__ref">Jean 5.30-⁠40</span><span class="sommaire__lib">Le triple témoignage du Père et le refus de venir</span></a></li><li><a href="#t5-jean-5-41-47-les-trois-racines-de-l-incredulite-et-moise-accusateur"><span class="sommaire__ref">Jean 5.41-⁠47</span><span class="sommaire__lib">Les trois racines de l'incrédulité et Moïse accusateur</span></a></li></ol></nav><details class="sources"><summary><span class="sources__niveau">Niveau 1</span>Sources de l'exposition : sept sermons Grace to You</summary><div class="sources__corps"><p>Niveau 1 : sermons Grace to You sur Jean 5 (43-⁠25 à 43-⁠31) et introduction de la MacArthur Study Bible</p><div class="table-wrap"><table class="mots"><thead><tr><th scope="col">Code</th><th scope="col">Sermon</th><th scope="col">Passage</th></tr></thead><tbody><tr><th scope="row"><span class="mot-fr">43-25</span></th><td><a href="https://www.gty.org/sermons/43-25" target="_blank" rel="noopener">The Damning Power of False Religion</a></td><td>Jn 5.1-⁠16</td></tr><tr><th scope="row"><span class="mot-fr">43-26</span></th><td><a href="https://www.gty.org/sermons/43-26" target="_blank" rel="noopener">The Most Startling Claim Ever Made, Part 1</a></td><td>Jn 5.17-⁠20</td></tr><tr><th scope="row"><span class="mot-fr">43-27</span></th><td><a href="https://www.gty.org/sermons/43-27" target="_blank" rel="noopener">The Most Startling Claim Ever Made, Part 2</a></td><td>Jn 5.21-⁠24</td></tr><tr><th scope="row"><span class="mot-fr">43-28</span></th><td><a href="https://www.gty.org/sermons/43-28" target="_blank" rel="noopener">The Dead Will Hear Christ</a></td><td>Jn 5.25-⁠29</td></tr><tr><th scope="row"><span class="mot-fr">43-29</span></th><td><a href="https://www.gty.org/sermons/43-29" target="_blank" rel="noopener">Testimony to the Deity of Christ, Part 1</a></td><td>Jn 5.30-⁠37</td></tr><tr><th scope="row"><span class="mot-fr">43-30</span></th><td><a href="https://www.gty.org/sermons/43-30" target="_blank" rel="noopener">Testimony to the Deity of Christ, Part 2</a></td><td>Jn 5.37-⁠40</td></tr><tr><th scope="row"><span class="mot-fr">43-31</span></th><td><a href="https://www.gty.org/sermons/43-31" target="_blank" rel="noopener">Testimony to the Deity of Christ, Part 3</a></td><td>Jn 5.41-⁠47</td></tr></tbody></table></div></div></details></aside><div class="grille__texte"><div class="body"><h3 class="intertitre" id="t1-jean-5-1-16-la-puissance-meurtriere-de-la-fausse-religion"><span class="intertitre__ref">Jean 5.1-⁠16</span>La puissance meurtrière de la fausse religion</h3><p>Dans le sermon 43-⁠25, MacArthur montre que le récit de Béthesda ne porte pas d'abord sur la foi du malade (qui ne connaît même pas Jésus au moment de sa guérison), mais sur la puissance d'asservissement de la fausse religion qui déclenche la persécution conduisant jusqu'à la croix (5.16). Il organise l'épisode autour de trois attitudes contrastées : la compassion saisissante de Jésus envers un infirme abandonné depuis trente-huit ans et enfermé dans une superstition populaire (5.1-⁠9; MacArthur écarte 5.3b-4 comme glose de copiste absente des plus anciens manuscrits); le mépris glacial des chefs juifs, totalement indifférents au miracle et obsédés par leurs traditions sabbatiques (5.10-⁠13); enfin, la complaisance tragique de l'homme guéri qui, après avoir été retrouvé par Jésus dans le temple et averti que sa maladie avait un lien avec son péché et qu'un jugement pire encore le menace s'il ne se repent pas (5.14), choisit néanmoins de dénoncer Jésus aux autorités pour rentrer dans les bonnes grâces du système religieux (5.15-⁠16; 43-⁠25).</p><p>Jésus a choisi le sabbat à dessein pour provoquer cette confrontation : cet infirme chronique ne risquait pas de mourir le lendemain, et l'ordre de porter son lit heurtait frontalement les traditions rabbiniques qui avaient fait du sabbat un joug (43-⁠25). Plutôt que de négocier ou d'apaiser ses adversaires par un débat sur la casuistique du sabbat, Jésus élève d'emblée la discussion sur le terrain christologique (43-⁠26, 43-⁠27).</p><h3 class="intertitre" id="t2-jean-5-17-24-la-revendication-d-egalite-absolue-avec-le-pere"><span class="intertitre__ref">Jean 5.17-⁠24</span>La revendication d'égalité absolue avec le Père</h3><p>À travers les sermons 43-⁠26 et 43-⁠27, MacArthur montre que la réponse de Jésus en 5.17 (« Mon Père agit jusqu’à présent; moi aussi, j’agis. ») balaie la casuistique rabbinique et revendique l'égalité avec Dieu sous six aspects successifs : (1) égalité de nature ou d'essence (5.17-⁠18), que les Juifs comprennent aussitôt comme le blasphème suprême, ce qui exclut tout compromis du « bon enseignant » et ne laisse que trois options : soit Jésus est Dieu, soit il est un imposteur conscient, soit il est un insensé (43-⁠26, 43-⁠27); (2) égalité d'œuvres (5.19-⁠20), le Fils ne pouvant rien faire indépendamment du Père (ce qui fonde selon MacArthur l'impeccabilité du Christ, 43-⁠26; cf. 43-⁠29), dans une communion d'amour intratrinitaire où le Père ne cache rien au Fils et lui donne les rachetés comme don d'amour (43-⁠26); (3) égalité de puissance vivifiante (5.21), prérogative divine d'aséité souveraine; (4) égalité d'autorité judiciaire (5.22), tout le jugement étant remis au Fils; (5) égalité d'honneur et d'adoration (5.23), qui rend impossible toute relation avec le Père en dehors de la foi au Fils, y compris pour un Juif fidèle à l'Ancien Testament (43-⁠27); et (6) égalité de vérité (5.24), écouter la parole du Fils et croire Celui qui l'a envoyé ne faisant qu'un pour recevoir dès maintenant la vie éternelle et échapper à la condamnation (43-⁠27).</p><h3 class="intertitre" id="t3-jean-5-25-29-la-double-resurrection-et-le-jugement-final"><span class="intertitre__ref">Jean 5.25-⁠29</span>La double résurrection et le jugement final</h3><p>Dans le sermon 43-⁠28, MacArthur distingue deux résurrections annoncées par Jésus. La première (5.25-⁠26) est une résurrection spirituelle : « l’heure vient, et elle est déjà venue » désigne l'ère du salut déjà inaugurée durant le ministère terrestre de Jésus (disciples, Samaritains, officier royal) et déployée en plénitude à partir de la Pentecôte, lorsque les morts spirituels (cf. Éphésiens 2.1-⁠5) entendent d'une écoute efficace la voix du Fils de Dieu (43-⁠28). Sur 5.26, MacArthur relève (à la suite d'Athanase) que le don fait par le Père au Fils réfute le modalisme sabellien en attestant la distinction des Personnes, tout en reflétant la génération éternelle du Fils et la restriction volontaire de l'exercice indépendant de ses attributs divins durant l'incarnation (43-⁠28).</p><p>La seconde résurrection (5.27-⁠29) est universelle, littérale et corporelle (« l’heure vient », sans « et elle est déjà venue »), exercée par le « Fils de l’homme » (titre messianique de Daniel 7 unissant omniscience divine et expérience humaine; 43-⁠28). Fidèle à sa lecture prémillénariste dispensationaliste, MacArthur explique que cette « heure » recouvre une période déployée en étapes : la résurrection des justes (enlèvement de l'Église, saints de la tribulation et du millénium), puis la résurrection des injustes après le règne de mille ans devant le grand trône blanc d'Apocalypse 20 (43-⁠28). Quant à la formule de 5.29 (« Ceux qui auront fait le bien [...] ceux qui auront fait le mal »), MacArthur écarte toute idée de salut par les œuvres : les incroyants n'ayant ni foi ni vie spirituelle, les œuvres constituent la seule réalité commune observable qui manifeste extérieurement la présence ou l'absence de la foi salvatrice (43-⁠28).</p><h3 class="intertitre" id="t4-jean-5-30-40-le-triple-temoignage-du-pere-et-le-refus-de-venir"><span class="intertitre__ref">Jean 5.30-⁠40</span>Le triple témoignage du Père et le refus de venir</h3><p>En 5.30, Jésus passe de la troisième à la première personne et réaffirme son impossibilité de pécher (<i>non posse peccare</i>, 43-⁠29). Reconnaissant la règle juridique de Deutéronome 17 et 19 sur la pluralité des témoins (5.31), il invoque « un autre » témoin irrécusable : le Père lui-même (5.32), dont le témoignage public s'exprime selon une gradation rabbinique en trois degrés (43-⁠29, 43-⁠30). Premier degré (grand) : le prophète Jean-Baptiste (5.33-⁠35), « lampe » (<i>lychnos</i>) envoyée de Dieu et reconnue de toute la nation (Luc 20.4-⁠6), dont les chefs se réjouirent un moment tout en rejetant son message sur l'Agneau de Dieu. Deuxième degré (plus grand) : les œuvres miraculeuses remises par le Père au Fils (5.36), jamais niées par ses ennemis (cf. 3.2; 11.47). Troisième degré (le plus grand et permanent, au parfait <i>memartyrēken</i>) : le témoignage du Père dans les Écritures de l'Ancien Testament (5.37-⁠39), que les chefs scrutent minutieusement sans que la Parole demeure en eux parce que leur herméneutique légaliste et leur cœur incrédule leur cachent Christ (43-⁠30; cf. Luc 24.25-⁠27, 44). Tout culmine au verset 40 : l'incrédulité ne provient jamais d'un manque de preuves ni d'un décret divin qui repousserait un pécheur désireux de croire, mais de l'incapacité doublée d'une hostilité volontaire (« Et vous ne voulez pas venir à moi pour avoir la vie! », 43-⁠29, 43-⁠31).</p><h3 class="intertitre" id="t5-jean-5-41-47-les-trois-racines-de-l-incredulite-et-moise-accusateur"><span class="intertitre__ref">Jean 5.41-⁠47</span>Les trois racines de l'incrédulité et Moïse accusateur</h3><p>Dans le sermon 43-⁠31, MacArthur démontre que Jésus démolit les trois piliers de l'orgueil pharisien en mettant à nu trois refus : (1) le refus de glorifier Christ (5.41, 44), étouffé par la recherche mutuelle d'approbation humaine (MacArthur suggère même que « la gloire qui vient de Dieu seul » en 5.44 pourrait désigner Christ lui-même comme manifestation de la gloire de Dieu selon 1.14 et 2 Corinthiens 4.4-⁠6, lecture interprétative allant au-delà du sens grammatical immédiat); (2) le refus d'aimer Dieu (5.42-⁠43), révélé par le rejet de Celui qui vient au nom du Père alors qu'Israël accueille facilement de faux messies (jusqu'à l'Antéchrist futur, 43-⁠31); et (3) le refus de croire réellement Moïse et les Écritures (5.45-⁠47), si bien que Moïse lui-même sera leur accusateur devant le Père, puisque tout l'Ancien Testament parle du Christ (43-⁠30, 43-⁠31). Sur le plan pastoral, MacArthur retourne finalement ces trois diagnostics en critères d'assurance pour le croyant : désirer glorifier Christ, aimer Dieu et croire l'Écriture sont les fruits surnaturels d'un cœur rendu volontaire par grâce (43-⁠31).</p></div><p class="marge__titre">Indices du texte</p><ul class="points"><li><b>Jean 5.10-⁠16.</b> La réaction immédiate des chefs juifs ne porte pas sur le miracle après trente-huit ans de maladie, mais sur la natte portée le sabbat (5.10, 12), et le récit s'achève sur la dénonciation par l'homme guéri et la persécution ouverte (5.15-⁠16).</li><li><b>Jean 5.17-⁠18.</b> La formule « Mon Père agit jusqu’à présent; moi aussi, j’agis. » est explicitement glosée par l'évangéliste : les Juifs comprennent que Jésus « appelait Dieu son propre Père, se faisant lui-même égal à Dieu », ce qui motive leur désir de le tuer.</li><li><b>Jean 5.19-⁠23.</b> Quatre clauses en <i>gar</i> fondent l'unité d'action, d'amour, de vivification et de jugement entre le Père et le Fils, avec pour finalité explicite (<i>hina</i>) un honneur rigoureusement identique (<i>kathōs</i>) rendu au Fils et au Père.</li><li><b>Jean 5.24-⁠29.</b> Le parfait <i>metabebēken</i> (5.24) et l'incise « et elle est déjà venue » (5.25) prouvent la réalité présente de la vie spirituelle, tandis que son omission en 5.28 et la mention « tous ceux qui sont dans les sépulcres » caractérisent la résurrection corporelle future.</li><li><b>Jean 5.32-⁠39.</b> Jésus articule un témoignage extérieur croissant autour du verbe <i>martyreō</i> (Jean-Baptiste en 5.33, les œuvres « témoignage plus grand » en 5.36, le Père et les Écritures en 5.37-⁠39), confirmant que le manque de foi n'est pas un manque de preuves.</li><li><b>Jean 5.40-⁠47.</b> L'énoncé direct « vous ne voulez pas venir à moi pour avoir la vie » (5.40) est aussitôt diagnostiqué par trois constats du cœur : recherche de la gloire humaine (5.44), absence d'amour de Dieu (5.42) et incrédulité envers les écrits de Moïse (5.46-⁠47).</li></ul></div></div>
+</article>
+<div class="divider" aria-hidden="true"><span>◆</span></div>
+<article class="section reveal" id="renvois">
+<header class="sec-head"><p class="kicker">Échos bibliques</p><h2 class="sec-title">Renvois et passages parallèles</h2><p class="ref">Huit passages</p></header>
+<p class="lead">Huit passages éclairent le texte.</p><div class="renvois"><article class="renvoi"><div class="renvoi__head"><span class="renvoi__ref">Exode 20.8-⁠11 et Jérémie 17.21</span><span class="renvoi__tag">Arrière-plan AT</span></div><p class="renvoi__desc">La loi du sabbat et l'interdiction de porter des fardeaux commerciaux par les portes de Jérusalem constituent le cadre biblique que la tradition rabbinique avait alourdi de trente-neuf catégories d'interdits, provoquant le conflit des versets 10 à 16 (43-⁠25, 43-⁠26).</p></article><article class="renvoi"><div class="renvoi__head"><span class="renvoi__ref">Marc 2.27-⁠28 et Luc 6.6-⁠11</span><span class="renvoi__tag">Parallèle direct</span></div><p class="renvoi__desc">Les Synoptiques rapportent d'autres guérisons accomplies le jour du sabbat où Jésus déclare que le Fils de l'homme est maître du sabbat et provoque la fureur meurtrière des chefs religieux (43-⁠25).</p></article><article class="renvoi"><div class="renvoi__head"><span class="renvoi__ref">Daniel 7.13-⁠14 et Daniel 12.2</span><span class="renvoi__tag">Arrière-plan AT</span></div><p class="renvoi__desc">Daniel 7 présente le fils d'homme recevant la domination et l'autorité judiciaire éternelle (arrière-plan direct de Jean 5.27; 43-⁠28), et Daniel 12.2 annonce déjà la double destinée de la résurrection corporelle : les uns pour la vie éternelle, les autres pour l'opprobre et la honte éternelle (cf. Jean 5.28-⁠29).</p></article><article class="renvoi"><div class="renvoi__head"><span class="renvoi__ref">Deutéronome 17.6 et 19.15</span><span class="renvoi__tag">Arrière-plan AT</span></div><p class="renvoi__desc">L'exigence légale de deux ou trois témoins pour établir une affaire sous-tend l'argumentation judiciaire de Jean 5.31-⁠39 : Jésus concède ce principe à ses juges et produit le triple témoignage du Père (Jean-Baptiste, les œuvres et les Écritures; 43-⁠29, 43-⁠30).</p></article><article class="renvoi"><div class="renvoi__head"><span class="renvoi__ref">Deutéronome 6.4-⁠8</span><span class="renvoi__tag">Arrière-plan AT</span></div><p class="renvoi__desc">Le <i>Shema</i>, qui commande d'aimer l'Éternel de tout son cœur et que les pharisiens portaient littéralement dans leurs phylactères, éclaire le caractère foudroyant du diagnostic de Jésus en 5.42 : « Mais je sais que vous n’avez point en vous l’amour de Dieu. » (43-⁠31).</p></article><article class="renvoi"><div class="renvoi__head"><span class="renvoi__ref">Luc 24.25-⁠27 et 24.44</span><span class="renvoi__tag">Lien thématique</span></div><p class="renvoi__desc">Après sa résurrection, Jésus confirme exactement ce qu'il affirme en Jean 5.39 et 5.46 : depuis Moïse jusqu'aux prophètes et aux psaumes, toutes les Écritures de l'Ancien Testament rendent témoignage de lui (43-⁠30, 43-⁠31).</p></article><article class="renvoi"><div class="renvoi__head"><span class="renvoi__ref">Hébreux 1.1-⁠3 et Colossiens 1.19; 2.9</span><span class="renvoi__tag">Lien thématique</span></div><p class="renvoi__desc">MacArthur rapproche Jean 5.17-⁠24 de ces textes apostoliques qui proclament que toute la plénitude de la divinité habite en Christ, qu'il soutient toutes choses par sa parole puissante et qu'il est l'empreinte exacte de la personne de Dieu (43-⁠26, 43-⁠27).</p></article><article class="renvoi"><div class="renvoi__head"><span class="renvoi__ref">1 Jean 5.9-⁠12</span><span class="renvoi__tag">Lien thématique</span></div><p class="renvoi__desc">Le même apôtre Jean reprend dans sa première épître le vocabulaire exact de Jean 5 : le témoignage de Dieu au sujet de son Fils est plus grand que celui des hommes, et ne pas le croire revient à faire Dieu menteur et à demeurer privé de la vie (43-⁠30).</p></article></div>
+</article>
+<div class="divider" aria-hidden="true"><span>◆</span></div>
+<article class="section reveal" id="themes">
+<header class="sec-head"><p class="kicker">Doctrine</p><h2 class="sec-title">Thèmes théologiques</h2><p class="ref">Quatre axes</p></header>
+<p class="lead">Pour chaque thème, ce que le texte affirme, puis ce qu'il demande à l'assemblée.</p><div class="themes"><section class="theme"><h3 class="theme__title">La pleine égalité du Fils avec le Père</h3><div class="theme__grid"><div class="theme__part"><p class="theme__label">Dans le texte</p><p>Jésus déclare : « Mon Père agit jusqu’à présent; moi aussi, j’agis. » (5.17), si bien que ses adversaires comprennent qu'il se fait « égal à Dieu » (5.18); il affirme ensuite faire « pareillement » tout ce que fait le Père (5.19), donner la vie à qui il veut (5.21), détenir tout jugement (5.22) et devoir être honoré « comme ils honorent le Père » (5.23).</p></div><div class="theme__part"><p class="theme__label">Ancrage doctrinal</p><p>Christologie et théologie propre : pleine déité du Fils, distinction des Personnes dans la Trinité (contre le modalisme), aséité divine et impeccabilité du Christ (<i>Biblical Doctrine</i>; 43-⁠26, 43-⁠27, 43-⁠28, 43-⁠29).</p></div><div class="theme__part"><p class="theme__label">Révélation progressive</p><p>Après le prologue (1.1-⁠18) et les premiers signes qui manifestaient déjà sa gloire, Jésus prononce ici devant les autorités de Jérusalem la première grande exposition explicite de sa filiation divine; la révélation apostolique ultérieure (Hébreux 1.1-⁠3; Colossiens 2.9) développera cette même égalité ontologique et fonctionnelle.</p></div><div class="theme__part theme__part--app"><p class="theme__label">Pour votre assemblée</p><p>Votre assemblée ne peut réduire Jésus à un maître moral ou à un bienfaiteur compatissant : le texte impose l'adoration du Fils au même titre que le Père et rappelle qu'aucune spiritualité ne mène à Dieu si elle refuse d'honorer Christ.</p></div></div></section><section class="theme"><h3 class="theme__title">Vie présente, double résurrection et jugement eschatologique</h3><div class="theme__grid"><div class="theme__part"><p class="theme__label">Dans le texte</p><p>Celui qui écoute la parole de Jésus et croit à celui qui l'a envoyé « a la vie éternelle et ne vient point en jugement, mais il est passé de la mort à la vie » (5.24); l'heure « est déjà venue » où les morts entendent la voix du Fils de Dieu et vivent (5.25), mais une heure vient où tous ceux qui sont dans les sépulcres sortiront pour la résurrection de vie ou pour la résurrection de jugement (5.28-⁠29).</p></div><div class="theme__part"><p class="theme__label">Ancrage doctrinal</p><p>Sotériologie et eschatologie : vivification spirituelle du pécheur mort, assurance du passage hors de la condamnation, et résurrection corporelle en deux destinées éternelles distinctes, que MacArthur situe dans un cadre prémillénariste dispensationaliste (<i>Biblical Doctrine</i>; 43-⁠27, 43-⁠28).</p></div><div class="theme__part"><p class="theme__label">Révélation progressive</p><p>Daniel 12.2 annonçait déjà le réveil des morts pour la vie ou pour l'opprobre; Jésus révèle que cette puissance de vie opère déjà spirituellement par sa voix avant le jugement corporel final, vérité que développeront Éphésiens 2.1-⁠6, 1 Corinthiens 15 et Apocalypse 20.</p></div><div class="theme__part theme__part--app"><p class="theme__label">Pour votre assemblée</p><p>La prédication doit tenir ensemble l'assurance présente du croyant (déjà passé de la mort à la vie par la foi) et la gravité absolue du jugement corporel à venir, où les œuvres manifesteront sans appel l'authenticité ou l'absence de la foi.</p></div></div></section><section class="theme"><h3 class="theme__title">L'autorité et la centralité christologique de l'Écriture</h3><div class="theme__grid"><div class="theme__part"><p class="theme__label">Dans le texte</p><p>Après le témoignage de Jean-Baptiste (5.33-⁠35) et celui de ses œuvres (5.36), Jésus invoque le témoignage du Père dans les Écritures : « Vous sondez les Ecritures, parce que vous pensez avoir en elles la vie éternelle: ce sont elles qui rendent témoignage de moi. » (5.39), puis ajoute au sujet de Moïse qu'« il a écrit à mon sujet » (5.46).</p></div><div class="theme__part"><p class="theme__label">Ancrage doctrinal</p><p>Bibliologie : autorité divine, unité et témoignage christocentrique de l'Écriture inspirée (<i>Biblical Doctrine</i>; 43-⁠30, 43-⁠31).</p></div><div class="theme__part"><p class="theme__label">Révélation progressive</p><p>L'Ancien Testament, depuis la Loi de Moïse jusqu'aux prophètes, portait déjà la promesse du Messie souffrant et régnant (Genèse 3.15; 15.6; Ésaïe 53); Jésus en revendique ici l'accomplissement en sa personne avant de l'ouvrir aux disciples sur le chemin d'Emmaüs (Luc 24.27, 44).</p></div><div class="theme__part theme__part--app"><p class="theme__label">Pour votre assemblée</p><p>Connaître la lettre biblique, fréquenter les cultes et débattre de textes sacrés ne sauvent personne tant que la Parole ne demeure pas dans le cœur pour conduire à Christ; l'exposition de l'Ancien Testament doit toujours montrer comment il pointe vers le Fils.</p></div></div></section><section class="theme"><h3 class="theme__title">L'incrédulité volontaire et l'asservissement de la fausse religion</h3><div class="theme__grid"><div class="theme__part"><p class="theme__label">Dans le texte</p><p>Malgré un miracle public accompli après trente-huit ans d'infirmité (5.5-⁠9) et des preuves multipliées (5.33-⁠39), l'homme guéri dénonce Jésus aux chefs (5.15), ceux-ci cherchent à le faire mourir (5.18) et Jésus diagnostique leur cœur : « Et vous ne voulez pas venir à moi pour avoir la vie! » (5.40), « vous n’avez point en vous l’amour de Dieu » (5.42) et vous « tirez votre gloire les uns des autres » (5.44).</p></div><div class="theme__part"><p class="theme__label">Ancrage doctrinal</p><p>Anthropologie et sotériologie : dépravation totale et responsabilité morale entière du pécheur dans son refus de croire, ainsi que nécessité de l'œuvre souveraine de Dieu pour rendre volontaire un cœur captif de la fausse religion (<i>Biblical Doctrine</i>; 43-⁠25, 43-⁠29, 43-⁠31).</p></div><div class="theme__part"><p class="theme__label">Révélation progressive</p><p>Déjà annoncée dans le prologue (« les siens ne l’ont point reçue », 1.11) et expliquée par l'amour des ténèbres en 3.19, l'hostilité des chefs religieux entre ici dans sa phase ouverte et conduira au complot de 11.53 puis à la croix.</p></div><div class="theme__part theme__part--app"><p class="theme__label">Pour votre assemblée</p><p>L'incrédulité ne se résout pas par un supplément de spectacles ni par la seule rhétorique : l'appel de l'Évangile démasque l'amour de soi et la religion des mérites, et conduit l'auditeur à implorer Dieu pour qu'il brise sa résistance et lui accorde la foi.</p></div></div></section></div>
+</article>
+<div class="divider" aria-hidden="true"><span>◆</span></div>
+<article class="section section--conclusion reveal" id="reflexion">
+<header class="sec-head"><p class="kicker">Vers la chaire</p><h2 class="sec-title">Pistes de réflexion</h2><p class="ref">Six questions</p></header>
+<p class="lead">Non des réponses toutes faites, mais les tensions que la prédication devra tenir.</p><ol class="questions"><li>En abordant Jean 5.1-⁠16, risquez-vous de présenter l'épisode comme un simple récit de guérison encourageant, alors que l'homme guéri n'a pas foi en Jésus et le dénonce ensuite aux autorités (5.15-⁠16)? Comment ferez-vous entendre l'avertissement sur l'emprise d'une religion purement extérieure?</li><li>Si quelqu'un dans votre assemblée lit les crochets de 5.3b-4 ou y croit comme à un miracle angélique habituel, comment expliquerez-vous avec clarté et paix pastorale pourquoi les plus anciens manuscrits ne contiennent pas cette phrase sans ébranler sa confiance dans la fiabilité de l'Écriture?</li><li>Jean 5.23 affirme que « Celui qui n’honore pas le Fils n’honore pas le Père qui l’a envoyé. » Quelles idées contemporaines sur le pluralisme religieux ou sur un accès à Dieu sans Jésus-Christ ce verset vient-il contredire frontalement dans votre contexte?</li><li>Comment tiendrez-vous ensemble la certitude présente de Jean 5.24 (« a la vie éternelle et ne vient point en jugement ») et la solennité de Jean 5.29 (« Ceux qui auront fait le bien [...] ceux qui auront fait le mal ») sans glisser ni vers le salut par les œuvres ni vers une foi sans fruit?</li><li>Le verset 39 (« Vous sondez les Ecritures [...] ce sont elles qui rendent témoignage de moi. ») vise des gens qui connaissaient leur Bible mieux que la plupart des chrétiens actuels : comment votre prédication distinguera-t-elle l'étude intellectuelle des Écritures de la Parole qui « demeure » en soi par la foi au Fils (5.38)?</li><li>MacArthur résume Jean 5.40-⁠47 autour de la responsabilité entière du pécheur qui ne veut pas venir (5.40), tout en affirmant la souveraineté de Dieu dans la nouvelle vie (5.21, 25) : comment prêcherez-vous ces deux vérités sans émousser ni la grâce souveraine ni l'appel pressant à la repentance?</li></ol>
+</article>
+
+</main>
+
+<footer class="footer">
+  <p class="footer__church">André-Guy Bruneau</p>
+  <p class="footer__line">Recherche exégétique · Jean 5 · 5 décembre 2026</p>
+  <p class="footer__line">Série «&nbsp;L'Évangile selon Jean&nbsp;»</p>
+  <p class="footer__line">Citations bibliques : Nouvelle Édition de Genève 1979 (NEG)</p>
+  <p class="footer__line"><a href="Recherche-MacArthur-Jean-5.pdf" target="_blank" rel="noopener">Version PDF&nbsp;↗</a></p>
+  <p class="footer__sdg">Soli Deo Gloria</p>
+</footer>
+
+<script>
+  // Barre de progression de lecture
+  var progress = document.getElementById('progress');
+  var navProgress = document.getElementById('navProgress');
+  var nav = document.getElementById('nav');
+  var hero = document.getElementById('hero');
+
+  function onScroll(){
+    var h = document.documentElement;
+    var max = h.scrollHeight - h.clientHeight;
+    var pct = max > 0 ? (h.scrollTop || document.body.scrollTop) / max * 100 : 0;
+    progress.style.width = pct + '%';
+    if (navProgress) navProgress.style.width = pct + '%';
+  }
+  window.addEventListener('scroll', onScroll, {passive:true});
+  onScroll();
+
+  // Apparition de la navigation après le hero
+  if ('IntersectionObserver' in window){
+    var navObs = new IntersectionObserver(function(entries){
+      entries.forEach(function(e){
+        if (e.isIntersecting) nav.classList.remove('show');
+        else nav.classList.add('show');
+      });
+    }, {rootMargin:'-70px 0px 0px 0px'});
+    navObs.observe(hero);
+
+    // Révélation au défilement
+    var revObs = new IntersectionObserver(function(entries){
+      entries.forEach(function(e){
+        if (e.isIntersecting){ e.target.classList.add('in'); revObs.unobserve(e.target); }
+      });
+    }, {rootMargin:'0px 0px -12% 0px'}); // pas de threshold : une section plus haute que 8 écrans n'atteindrait jamais 12 %
+    document.querySelectorAll('.reveal').forEach(function(el){ revObs.observe(el); });
+
+    // Section en cours : lien de navigation marqué (classe « actif », mise en forme par la page)
+    var liens = {};
+    document.querySelectorAll('.nav__links a').forEach(function(a){ liens[a.getAttribute('href').slice(1)] = a; });
+    var secObs = new IntersectionObserver(function(entries){
+      entries.forEach(function(e){
+        var a = liens[e.target.id];
+        if (!e.isIntersecting || !a) return;
+        Object.keys(liens).forEach(function(k){ liens[k].classList.remove('actif'); liens[k].removeAttribute('aria-current'); });
+        a.classList.add('actif'); a.setAttribute('aria-current', 'location');
+        var barre = a.parentNode;
+        barre.scrollLeft = a.offsetLeft - (barre.clientWidth - a.offsetWidth) / 2;
+      });
+    }, {rootMargin:'-40% 0px -55% 0px'});
+    document.querySelectorAll('main > article[id]').forEach(function(s){ secObs.observe(s); });
+
+    // Intertitre en cours : entrée du sommaire local marquée (classe « actif »)
+    var entrees = {};
+    document.querySelectorAll('.sommaire a').forEach(function(a){ entrees[a.getAttribute('href').slice(1)] = a; });
+    var titObs = new IntersectionObserver(function(entries){
+      entries.forEach(function(e){
+        if (!e.isIntersecting) return;
+        Object.keys(entrees).forEach(function(k){ entrees[k].classList.remove('actif'); });
+        entrees[e.target.id].classList.add('actif');
+      });
+    }, {rootMargin:'0px 0px -70% 0px'});
+    document.querySelectorAll('.intertitre[id]').forEach(function(t){ if (entrees[t.id]) titObs.observe(t); });
+  } else {
+    document.querySelectorAll('.reveal').forEach(function(el){ el.classList.add('in'); });
+  }
+</script>
+</body>
+</html>

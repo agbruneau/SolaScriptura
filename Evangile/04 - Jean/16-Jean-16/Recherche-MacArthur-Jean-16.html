@@ -1,0 +1,835 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Jean 16 · Persécution, œuvre de l&#x27;Esprit, tristesse changée en joie et victoire sur le monde · Recherche exégétique</title>
+<meta name="description" content="Recherche exégétique de Jean 16 dans la perspective de John MacArthur : Persécution, œuvre de l&#x27;Esprit, tristesse changée en joie et victoire sur le monde.">
+<meta name="author" content="André-Guy Bruneau">
+<style>
+  :root{
+    /* ---- Palette Noir + orange ---- */
+    --nuit:#0a0a0a;        /* fond noir profond */
+    --nuit-1:#121212;
+    --nuit-2:#1b1b1b;      /* panneaux */
+    --encre:#f3f0ec;       /* texte principal, contraste élevé */
+    --encre-doux:#c9c2ba;  /* texte secondaire, demeure lisible */
+    --or:#e8843c;          /* orange chaud (accent principal) */
+    --or-clair:#f6a85c;
+    --feuille:#f0b659;     /* ambre lumineux (accent secondaire) */
+    --feuille-vif:#f7c97a;
+    --filet:rgba(232,132,60,.28);
+    --filet-fort:rgba(232,132,60,.52);
+    /* Largeur de contenu proportionnelle : ~80% de l'écran sur grand écran,
+       plancher 58rem pour que mobile/tablette gardent une lecture confortable */
+    --max:max(58rem,80vw);
+  }
+
+  *{box-sizing:border-box;}
+  html{
+    scroll-behavior:smooth;-webkit-text-size-adjust:100%;
+    scrollbar-color:var(--or) var(--nuit);scrollbar-width:thin;
+  }
+
+  body{
+    margin:0;
+    font-family:"EB Garamond",Georgia,"Times New Roman",serif;
+    /* Lecture confortable pour personnes aînées : grands caractères, interligne aéré */
+    font-size:clamp(1.2rem,.95rem + .85vw,1.45rem);
+    line-height:1.85;
+    color:var(--encre);
+    background:var(--nuit);
+    background-image:
+      radial-gradient(120% 80% at 50% -10%, rgba(240,182,89,.10), transparent 55%),
+      radial-gradient(90% 60% at 85% 8%, rgba(232,132,60,.06), transparent 60%),
+      radial-gradient(100% 70% at 12% 35%, rgba(232,132,60,.05), transparent 58%);
+    background-attachment:fixed;
+    overflow-x:hidden;
+  }
+
+  /* Grain de parchemin, très discret pour ne pas gêner la lecture */
+  .grain{
+    position:fixed;inset:0;z-index:3;pointer-events:none;
+    opacity:.03;mix-blend-mode:overlay;
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+  /* Voile sombre sur les bords, pour la profondeur */
+  .vignette{
+    position:fixed;inset:0;z-index:1;pointer-events:none;
+    background:radial-gradient(135% 105% at 50% 35%, transparent 56%, rgba(0,0,0,.42) 100%);
+  }
+
+  a{color:var(--feuille);text-decoration:none;}
+  a:focus-visible,.nav__links a:focus-visible{outline:2px solid var(--or);outline-offset:3px;border-radius:3px;}
+
+  ::selection{background:rgba(232,132,60,.34);color:#fff;}
+  ::-webkit-scrollbar{width:12px;}
+  ::-webkit-scrollbar-track{background:var(--nuit);}
+  ::-webkit-scrollbar-thumb{background:linear-gradient(var(--or),#7a4218);border:3px solid var(--nuit);border-radius:10px;}
+  ::-webkit-scrollbar-thumb:hover{background:var(--or-clair);}
+
+  /* ---- Barre de progression ---- */
+  .progress{
+    position:fixed;top:0;left:0;height:3px;width:0;z-index:60;
+    background:linear-gradient(90deg,var(--or),var(--or-clair),var(--feuille));
+    box-shadow:0 0 12px rgba(232,132,60,.6);
+    transition:width .1s linear;
+  }
+
+  /* ---- Navigation ---- */
+  .nav{
+    position:fixed;top:0;left:0;right:0;z-index:50;
+    display:flex;align-items:center;gap:1.5rem;
+    padding:.85rem clamp(1rem,4vw,2.5rem);
+    background:rgba(10,10,10,.82);
+    backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);
+    border-bottom:1px solid var(--filet);
+    transform:translateY(-110%);
+    transition:transform .45s cubic-bezier(.2,.7,.2,1);
+  }
+  .nav.show{transform:translateY(0);}
+  /* Barre de progression de lecture, intégrée au bas de la navigation */
+  .nav__progress{
+    position:absolute;left:0;bottom:-1px;height:2px;width:0;
+    background:linear-gradient(90deg,var(--or),var(--or-clair),var(--feuille));
+    box-shadow:0 0 10px rgba(232,132,60,.55);
+    transition:width .1s linear;
+  }
+  .nav__logo{
+    flex:none;display:block;
+  }
+  .nav__logo img{height:clamp(2.2rem,2rem + 1vw,2.9rem);width:auto;display:block;}
+  .nav__brand{
+    font-family:"Cormorant Garamond",serif;font-size:1.55rem;font-weight:600;
+    letter-spacing:.16em;text-transform:uppercase;color:var(--or-clair);
+    white-space:nowrap;
+  }
+  .nav__links{
+    display:flex;gap:.15rem;margin-left:auto;
+    overflow-x:auto;scrollbar-width:none;-ms-overflow-style:none;
+  }
+  .nav__links::-webkit-scrollbar{display:none;}
+  .nav__links a{
+    position:relative;
+    font-size:.86rem;letter-spacing:.14em;text-transform:uppercase;
+    color:var(--encre-doux);padding:.5rem .8rem;border-radius:2px;
+    white-space:nowrap;transition:color .25s;
+  }
+  .nav__links a::after{
+    content:"";position:absolute;left:.8rem;right:.8rem;bottom:.18rem;height:1px;
+    background:var(--or);transform:scaleX(0);transform-origin:left;transition:transform .3s;
+  }
+  .nav__links a:hover{color:var(--or-clair);}
+  .nav__links a:hover::after{transform:scaleX(1);}
+
+  /* ---- Hero / page-titre ---- */
+  .hero{
+    position:relative;min-height:100svh;
+    display:flex;flex-direction:column;align-items:center;justify-content:center;
+    text-align:center;padding:6rem 1.4rem 4rem;
+  }
+  .hero__frame{
+    position:absolute;inset:clamp(.9rem,3.5vw,2.4rem);
+    border:1px solid var(--filet);pointer-events:none;
+    opacity:0;animation:frameIn 1.5s ease .15s forwards;
+  }
+  .hero__frame::before,.hero__frame::after{
+    content:"";position:absolute;width:16px;height:16px;
+  }
+  .hero__frame::before{top:-1px;left:-1px;border-top:2px solid var(--or);border-left:2px solid var(--or);}
+  .hero__frame::after{bottom:-1px;right:-1px;border-bottom:2px solid var(--or);border-right:2px solid var(--or);}
+
+  .hero__kicker{
+    font-size:clamp(.85rem,.65rem + .6vw,1rem);
+    letter-spacing:.42em;text-transform:uppercase;
+    color:var(--or);margin:0 0 .2em .42em;
+  }
+  .hero__title{
+    font-family:"Cormorant Garamond",serif;
+    font-weight:600;
+    font-size:clamp(3.8rem,8vw + 1rem,9rem);
+    line-height:1;letter-spacing:.04em;margin:0;
+    /* Espace bas/côtés pour que les jambages du J et du q ne soient pas rognés par background-clip:text */
+    padding:.06em .08em .2em;
+    background:linear-gradient(176deg,#f9e1bb 0%,var(--or-clair) 45%,var(--or) 100%);
+    -webkit-background-clip:text;background-clip:text;
+    color:transparent;-webkit-text-fill-color:transparent;
+    filter:drop-shadow(0 0 34px rgba(240,182,89,.30)) drop-shadow(0 2px 3px rgba(0,0,0,.5));
+  }
+  .ornament{
+    display:flex;align-items:center;justify-content:center;gap:1rem;
+    margin:1.7rem 0;color:var(--or);width:min(22rem,80%);
+  }
+  .ornament::before,.ornament::after{
+    content:"";height:1px;flex:1;
+    background:linear-gradient(90deg,transparent,var(--filet-fort),transparent);
+  }
+  .ornament span{font-size:.8rem;}
+
+  .hero__verse{
+    font-family:"Cormorant Garamond",serif;font-style:italic;
+    font-weight:500;
+    font-size:clamp(1.5rem,1.1rem + 1.5vw,2.25rem);
+    line-height:1.55;color:var(--encre);
+    max-width:max(46rem,72vw);margin:0 auto;
+    text-wrap:balance;
+  }
+  .hero__verse .q{color:var(--or);font-style:normal;}
+  .hero__ref{
+    margin-top:1.7rem;font-size:.95rem;letter-spacing:.28em;
+    text-transform:uppercase;color:var(--or);
+  }
+  .hero__series{
+    margin-top:2.6rem;font-size:.88rem;letter-spacing:.28em;
+    text-transform:uppercase;color:var(--encre-doux);
+  }
+  .hero__series b{color:var(--feuille);font-weight:600;}
+  .scrollcue{
+    position:absolute;bottom:1.7rem;left:50%;transform:translateX(-50%);
+    color:var(--or);font-size:1.3rem;opacity:.75;
+    animation:bob 2.4s ease-in-out infinite;
+  }
+  @keyframes bob{0%,100%{transform:translate(-50%,0);}50%{transform:translate(-50%,7px);}}
+
+  /* Entrée orchestrée du hero (douce) */
+  @keyframes riseIn{from{opacity:0;transform:translateY(18px);}to{opacity:1;transform:none;}}
+  @keyframes frameIn{from{opacity:0;}to{opacity:1;}}
+  .hero__kicker,.hero__title,.ornament,.hero__verse,.hero__ref,.hero__series,.hero__meta{
+    opacity:0;animation:riseIn .95s cubic-bezier(.2,.7,.2,1) forwards;
+  }
+  .hero__kicker{animation-delay:.15s;}
+  .hero__title{animation-delay:.3s;}
+  .ornament{animation-delay:.6s;}
+  .hero__verse{animation-delay:.75s;}
+  .hero__ref{animation-delay:1s;}
+  .hero__series{animation-delay:1.15s;}
+  .hero__meta{animation-delay:1.3s;}
+
+  /* ---- Sections ---- */
+  main{position:relative;z-index:2;}
+  .section{
+    max-width:var(--max);margin:0 auto;
+    padding:clamp(3.5rem,9vw,7rem) clamp(1.4rem,5vw,2rem);
+    scroll-margin-top:5rem;
+  }
+  .sec-head{text-align:center;margin-bottom:2.8rem;}
+  .sec-num{
+    display:flex;align-items:center;justify-content:center;gap:1rem;
+    font-family:"Cormorant Garamond",serif;font-weight:500;
+    font-size:clamp(2.8rem,2rem + 3vw,4.2rem);line-height:1;
+    color:var(--or);letter-spacing:.05em;margin-bottom:.4rem;
+    filter:drop-shadow(0 0 22px rgba(232,132,60,.28));
+  }
+  .sec-num::before,.sec-num::after{
+    content:"";width:clamp(1.6rem,6vw,3rem);height:1px;
+    background:linear-gradient(90deg,transparent,var(--filet-fort));
+  }
+  .sec-num::after{background:linear-gradient(90deg,var(--filet-fort),transparent);}
+  .kicker{
+    font-size:.95rem;letter-spacing:.3em;text-transform:uppercase;
+    color:var(--or);margin:0 0 .65rem;
+  }
+  .sec-title{
+    font-family:"Cormorant Garamond",serif;font-weight:600;
+    font-size:clamp(2.1rem,1.4rem + 2.6vw,3.2rem);line-height:1.12;
+    color:var(--encre);margin:0;text-wrap:balance;
+  }
+  .sec-head .sec-title::after{
+    content:"";display:block;width:2.6rem;height:1px;
+    background:var(--filet-fort);margin:1.2rem auto 0;
+  }
+  .ref{
+    margin:1rem 0 0;font-size:.92rem;letter-spacing:.2em;
+    text-transform:uppercase;color:var(--encre-doux);
+  }
+
+  .lead{
+    font-size:1.22em;line-height:1.72;color:#faf3ec;
+    font-weight:500;
+    border-left:3px solid var(--or);
+    padding-left:1.3rem;margin:0 0 2.2rem;
+    text-wrap:pretty;
+  }
+  .section p{margin:0 0 1.45rem;text-wrap:pretty;}
+  .section .body p:first-of-type::first-letter{
+    font-family:"Cormorant Garamond",serif;font-weight:600;
+    float:left;font-size:3.6em;line-height:.66;
+    padding:.06em .14em 0 0;margin-top:.04em;
+    color:var(--or-clair);
+    text-shadow:0 0 22px rgba(232,132,60,.32);
+  }
+
+  /* ---- Points de forme structurés (repérage rapide) ---- */
+  .points{list-style:none;margin:0 0 2.2rem;padding:0;}
+  .points li{
+    position:relative;margin:0 0 1.5rem;padding-left:2rem;
+    text-wrap:pretty;
+  }
+  .points li:last-child{margin-bottom:0;}
+  .points li::before{
+    content:"\25C6";position:absolute;left:.2rem;top:.55em;
+    font-size:.6em;color:var(--or);
+    filter:drop-shadow(0 0 8px rgba(232,132,60,.4));
+  }
+  .points b{color:var(--or-clair);font-weight:600;}
+
+  /* ---- Texte souligné (mise en évidence) ; ajouter .italique pour l'italique ---- */
+  .surligne{
+    text-decoration:underline;
+    text-decoration-color:var(--or);
+    text-decoration-thickness:.08em;
+    text-underline-offset:.18em;
+  }
+  .surligne.italique{font-style:italic;}
+
+  /* ---- Texte justifié (lecture confortable, gauche et droite) ----
+     `.section > p` et `.section .body p` visent le corps du texte sans
+     toucher aux titres : les <p> de .sec-head sont des petits-enfants
+     de .section et restent donc centrés. */
+  .lead,.points li,.section > p,.section .body p{
+    text-align:justify;-webkit-hyphens:auto;hyphens:auto;
+  }
+
+  /* ---- Versets ---- */
+  .verses{margin:2.4rem 0;}
+  .verse{
+    position:relative;margin:0 0 1.1rem;
+    padding:1.3rem 1.4rem 1.3rem 1.6rem;
+    background:linear-gradient(180deg,rgba(232,132,60,.07),rgba(232,132,60,.03));
+    border:1px solid var(--filet);border-left:3px solid var(--or);
+    border-radius:0 5px 5px 0;
+    transition:border-left-color .3s,transform .3s,background .3s;
+  }
+  .verse:hover{border-left-color:var(--or-clair);transform:translateX(3px);}
+  .verse__text{
+    font-family:"Cormorant Garamond",serif;font-style:italic;
+    font-size:1.25em;line-height:1.55;color:var(--encre);margin:0;
+  }
+  .verse__text::before{content:"\201C";color:var(--or);font-size:1.1em;}
+  .verse__text::after{content:"\201D";color:var(--or);font-size:1.1em;}
+  .verse__ref{
+    display:block;margin-top:.8rem;
+    font-family:"EB Garamond",serif;font-style:normal;
+    font-size:.82rem;letter-spacing:.2em;text-transform:uppercase;
+    color:var(--or);
+  }
+
+  /* ---- Séparateur ---- */
+  .divider{
+    display:flex;align-items:center;justify-content:center;gap:1.4rem;
+    max-width:var(--max);margin:0 auto;
+    padding:0 2rem;color:var(--or);
+  }
+  .divider::before,.divider::after{
+    content:"";height:1px;width:min(7rem,22%);
+    background:linear-gradient(90deg,transparent,var(--filet-fort),transparent);
+  }
+  .divider span{font-size:.8rem;}
+
+  /* Variantes intro / conclusion */
+  .section--intro .sec-title,.section--conclusion .sec-title{color:var(--or-clair);}
+
+  /* ---- Pied de page ---- */
+  .footer{
+    position:relative;z-index:2;text-align:center;
+    border-top:1px solid var(--filet);
+    margin-top:2rem;padding:3.6rem 1.4rem 3.2rem;
+    background:linear-gradient(180deg,transparent,rgba(16,16,16,.7));
+  }
+  .footer__logo{
+    display:block;width:auto;
+    height:clamp(5rem,12vw,7rem);
+    margin:0 auto 1.6rem;
+  }
+  .footer__church{
+    font-family:"Cormorant Garamond",serif;font-size:1.7rem;font-weight:600;
+    letter-spacing:.04em;color:var(--encre);margin:0 0 .3rem;
+  }
+  .footer__line{font-size:1rem;color:var(--encre-doux);margin:.2rem 0;}
+  .footer__sdg{
+    margin-top:1.8rem;font-size:.86rem;letter-spacing:.36em;
+    text-transform:uppercase;color:var(--or);
+  }
+
+  /* ---- Révélation au défilement (groupes de contenu en cascade douce) ---- */
+  .reveal > *{
+    opacity:0;transform:translateY(16px);
+    transition:opacity .75s ease,transform .75s cubic-bezier(.2,.7,.2,1);
+  }
+  .reveal.in > *{opacity:1;transform:none;}
+  .reveal.in > *:nth-child(1){transition-delay:.04s;}
+  .reveal.in > *:nth-child(2){transition-delay:.13s;}
+  .reveal.in > *:nth-child(3){transition-delay:.22s;}
+  .reveal.in > *:nth-child(4){transition-delay:.31s;}
+  .reveal.in > *:nth-child(5){transition-delay:.40s;}
+  .reveal.in > *:nth-child(6){transition-delay:.49s;}
+
+  @media (max-width:560px){
+    .nav__brand{font-size:1.3rem;}
+    .lead{padding-left:1rem;}
+  }
+  @media (prefers-reduced-motion:reduce){
+    html{scroll-behavior:auto;}
+    .reveal > *{opacity:1;transform:none;transition:none;}
+    .scrollcue{animation:none;}
+    .hero__kicker,.hero__title,.ornament,.hero__verse,.hero__ref,.hero__series,.hero__meta,.hero__frame{
+      opacity:1;animation:none;
+    }
+  }
+
+  /* ============================================================
+     COMPOSANTS PROPRES À LA PAGE DE RECHERCHE
+     (s'ajoutent au gabarit, dans le même langage visuel)
+     ============================================================ */
+
+  /* Titre-héros thématique (plus long) + marque de nav (référence) */
+  .hero__title{font-size:clamp(3rem,5vw + 1.4rem,6rem);text-wrap:balance;}
+  .nav__brand{font-size:clamp(1.05rem,.9rem + .55vw,1.4rem);letter-spacing:.08em;}
+  .hero__meta{
+    margin-top:1.4rem;font-size:.8rem;letter-spacing:.26em;
+    text-transform:uppercase;color:var(--encre-doux);
+  }
+
+  /* ---- Tableau des mots-clés ---- */
+  .table-wrap{
+    margin:2.4rem 0 0;overflow-x:auto;-webkit-overflow-scrolling:touch;
+    border:1px solid var(--filet);border-radius:6px;
+  }
+  .mots{border-collapse:collapse;width:100%;min-width:52rem;}
+  .mots th,.mots td{
+    padding:1rem 1.15rem;text-align:left;vertical-align:top;
+    border-bottom:1px solid var(--filet);
+  }
+  .mots thead th{
+    background:var(--nuit-2);
+    font-family:"Cormorant Garamond",serif;font-weight:600;
+    font-size:.82rem;letter-spacing:.14em;text-transform:uppercase;
+    color:var(--or);border-bottom:1px solid var(--filet-fort);
+    white-space:nowrap;
+  }
+  .mots tbody tr:last-child td{border-bottom:none;}
+  .mots tbody tr:hover{background:rgba(232,132,60,.045);}
+  .mots td{font-size:.98rem;line-height:1.6;color:var(--encre-doux);}
+  .mot-fr{display:block;font-weight:600;color:var(--encre);}
+  .mot-gr{
+    display:block;margin-top:.25rem;
+    font-family:"Cormorant Garamond",serif;font-style:italic;
+    font-size:1.12em;color:var(--or-clair);
+  }
+  .col-sens{min-width:12rem;color:var(--encre);}
+  .trad{display:flex;flex-direction:column;gap:.3rem;font-size:.84rem;white-space:nowrap;}
+  .trad b{color:var(--or-clair);font-weight:600;letter-spacing:.03em;}
+
+  /* ---- Renvois / passages parallèles ---- */
+  .renvois{display:grid;gap:1.1rem;margin:2.4rem 0 0;grid-template-columns:1fr;}
+  @media (min-width:48rem){.renvois{grid-template-columns:1fr 1fr;}}
+  .renvoi{
+    border:1px solid var(--filet);border-left:3px solid var(--or);
+    border-radius:0 6px 6px 0;padding:1.1rem 1.3rem;
+    background:linear-gradient(180deg,rgba(232,132,60,.06),rgba(232,132,60,.015));
+  }
+  .renvoi__head{
+    display:flex;align-items:baseline;justify-content:space-between;
+    gap:.7rem;flex-wrap:wrap;margin-bottom:.55rem;
+  }
+  .renvoi__ref{
+    font-family:"Cormorant Garamond",serif;font-weight:600;
+    font-size:1.2rem;color:var(--or-clair);letter-spacing:.02em;
+  }
+  .renvoi__tag{
+    font-size:.66rem;letter-spacing:.16em;text-transform:uppercase;
+    color:var(--or);border:1px solid var(--filet-fort);
+    border-radius:999px;padding:.22rem .65rem;white-space:nowrap;
+  }
+  .renvoi__desc{margin:0;font-size:.95rem;line-height:1.6;color:var(--encre-doux);text-align:justify;hyphens:auto;}
+
+  /* ---- Thèmes théologiques (deux volets : texte / assemblée) ---- */
+  .theme{
+    margin:0;padding:1.6rem 1.7rem 1.5rem;
+    border:1px solid var(--filet);border-radius:9px;
+    background:linear-gradient(180deg,rgba(27,27,27,.55),rgba(18,18,18,.35));
+  }
+  .theme + .theme{margin-top:1.6rem;}
+  .theme__title{
+    display:flex;align-items:center;gap:.75rem;margin:0 0 1.2rem;
+    font-family:"Cormorant Garamond",serif;font-weight:600;
+    font-size:clamp(1.4rem,1.1rem + .9vw,1.8rem);color:var(--or-clair);
+  }
+  .theme__title::before{
+    content:"\25C6";font-size:.52em;color:var(--or);
+    filter:drop-shadow(0 0 8px rgba(232,132,60,.4));
+  }
+  .theme__grid{display:grid;gap:1.2rem;}
+  @media (min-width:47rem){.theme__grid{grid-template-columns:1fr 1fr;align-items:start;}}
+  .theme__label{
+    display:flex;align-items:center;gap:.6rem;margin:0 0 .55rem;
+    font-size:.74rem;letter-spacing:.2em;text-transform:uppercase;color:var(--or);
+  }
+  .theme__label::after{content:"";flex:1;height:1px;background:var(--filet);}
+  .theme__part p{margin:0;font-size:.95rem;line-height:1.64;color:var(--encre-doux);text-align:justify;hyphens:auto;}
+  .theme__part--app{
+    padding:1.05rem 1.15rem;border:1px solid var(--filet);border-radius:6px;
+    background:linear-gradient(180deg,rgba(232,132,60,.07),transparent);
+  }
+
+  /* ---- Pistes de réflexion (questions numérotées) ---- */
+  .questions{list-style:none;counter-reset:q;margin:2.4rem 0 0;padding:0;display:grid;gap:1.5rem;}
+  .questions li{
+    position:relative;counter-increment:q;padding-left:3.6rem;
+    text-align:justify;-webkit-hyphens:auto;hyphens:auto;
+  }
+  .questions li::before{
+    content:counter(q);position:absolute;left:0;top:-.15rem;
+    width:2.5rem;height:2.5rem;display:flex;align-items:center;justify-content:center;
+    font-family:"Cormorant Garamond",serif;font-weight:600;font-size:1.35rem;
+    color:var(--or);border:1px solid var(--filet-fort);border-radius:50%;
+    background:rgba(232,132,60,.06);
+    filter:drop-shadow(0 0 10px rgba(232,132,60,.18));
+  }
+
+  /* ============================================================
+     PAGE DE RECHERCHE : ERGONOMIE DE LECTURE (body.recherche)
+     Mêmes grands caractères, mais une colonne de texte d'environ
+     70 caractères; cartes, grilles et tableaux gardent plus de
+     largeur. Sans effet sur les autres pages du gabarit.
+     ============================================================ */
+  .recherche{--max:66rem;--colonne:44rem;}
+  .recherche .section > .lead,.recherche .section > .body,.recherche .section > p,
+  .recherche .verses,.recherche .points,.recherche .questions,
+  .recherche .sommaire,.recherche .sources,.recherche .mots-index,.recherche .mots-legende{
+    max-width:var(--colonne);margin-left:auto;margin-right:auto;
+  }
+  .recherche .lead{font-size:1.12em;}
+  .recherche .verse__text::before{content:"\00AB\00A0";}
+  .recherche .verse__text::after{content:"\00A0\00BB";}
+  .recherche .renvoi__desc,.recherche .theme__part p{font-size:1.04rem;line-height:1.7;}
+  .recherche .nav__links a.actif{color:var(--or-clair);}
+  .recherche .nav__links a.actif::after{transform:scaleX(1);}
+
+  /* Intertitres du corps (un par texte étudié) */
+  .intertitre{
+    font-family:"Cormorant Garamond",serif;font-weight:600;
+    font-size:clamp(1.55rem,1.2rem + 1vw,2rem);line-height:1.15;color:var(--or-clair);
+    margin:3.4rem 0 1.2rem;padding-top:1.6rem;border-top:1px solid var(--filet);
+    scroll-margin-top:5.5rem;text-wrap:balance;
+  }
+  .intertitre__ref{
+    display:block;margin-bottom:.45rem;
+    font-family:"EB Garamond",serif;font-weight:500;font-size:.46em;
+    letter-spacing:.24em;text-transform:uppercase;color:var(--or);
+  }
+  .recherche .body p.p-cle{margin-top:2.2rem;}
+  .recherche .body p.p-cle > b:first-child{color:var(--or-clair);}
+
+  /* Sommaire local d'une section */
+  .sommaire{margin-bottom:2.2rem;padding:1.15rem 1.3rem 1.3rem;border:1px solid var(--filet);border-radius:8px;
+    background:linear-gradient(180deg,rgba(27,27,27,.6),rgba(18,18,18,.3));}
+  .sommaire__titre{margin:0 0 .8rem !important;font-size:.74rem;letter-spacing:.24em;text-transform:uppercase;color:var(--or);text-align:left !important;}
+  .sommaire ol{list-style:none;margin:0;padding:0;counter-reset:s;
+    display:grid;gap:.55rem;grid-template-columns:repeat(auto-fill,minmax(12.5rem,1fr));}
+  .sommaire li{counter-increment:s;}
+  .sommaire a{position:relative;display:flex;flex-direction:column;height:100%;
+    padding:.55rem .8rem .6rem 2.3rem;border:1px solid var(--filet);border-radius:6px;
+    color:var(--encre);line-height:1.3;transition:border-color .25s,background .25s;}
+  .sommaire a::before{content:counter(s);position:absolute;left:.8rem;top:.5rem;
+    font-family:"Cormorant Garamond",serif;font-weight:600;font-size:1.15rem;color:var(--or);}
+  .sommaire a:hover{border-color:var(--or);background:rgba(232,132,60,.07);}
+  .sommaire__ref{font-size:.68rem;letter-spacing:.16em;text-transform:uppercase;color:var(--or);}
+  .sommaire__lib{font-size:1.02rem;}
+
+  /* Sources repliables : le niveau reste visible */
+  .sources{margin-bottom:2.6rem;border:1px solid var(--filet);border-radius:8px;background:rgba(18,18,18,.35);}
+  .sources > summary{
+    cursor:pointer;list-style:none;display:flex;align-items:center;gap:.8rem;
+    padding:.85rem 1.2rem;font-size:1rem;color:var(--encre-doux);
+  }
+  .sources > summary::-webkit-details-marker{display:none;}
+  .sources > summary::after{content:"+";margin-left:auto;font-size:1.4rem;line-height:1;color:var(--or);}
+  .sources[open] > summary::after{content:"\2212";}
+  .sources > summary:hover{color:var(--encre);}
+  .sources__niveau{
+    flex:none;padding:.18rem .7rem;border-radius:999px;background:var(--or);color:var(--nuit);
+    font-size:.72rem;font-weight:600;letter-spacing:.16em;text-transform:uppercase;
+  }
+  .sources__corps{padding:0 1.2rem 1.2rem;}
+  .sources__corps p{font-size:1rem;line-height:1.65;color:var(--encre-doux);text-align:justify;hyphens:auto;}
+  .sources .table-wrap{margin-top:1rem;}
+  .sources .mots{min-width:0;}
+
+  /* Mots-clés : une carte par mot (fiche de dictionnaire) */
+  .mots-index{display:flex;flex-wrap:wrap;justify-content:center;gap:.5rem;margin-bottom:1rem;}
+  .mots-index a{padding:.3rem .9rem;border:1px solid var(--filet-fort);border-radius:999px;
+    font-size:.95rem;color:var(--encre);transition:border-color .25s,color .25s;}
+  .mots-index a:hover{border-color:var(--or);color:var(--or-clair);}
+  .mots-legende{margin-bottom:2rem !important;font-size:.92rem;font-style:italic;color:var(--encre-doux);text-align:center !important;}
+  .mots-cartes{display:grid;gap:1.4rem;}
+  .mot{
+    display:grid;gap:1rem 2.2rem;align-content:start;padding:1.5rem 1.6rem;
+    border:1px solid var(--filet);border-left:3px solid var(--or);border-radius:0 8px 8px 0;
+    background:linear-gradient(180deg,rgba(27,27,27,.6),rgba(18,18,18,.35));scroll-margin-top:5.5rem;
+  }
+  @media (min-width:56rem){
+    .mot{grid-template-columns:15rem 1fr;grid-template-rows:auto auto 1fr;}
+    .mot__champ{grid-column:2;grid-row:1 / span 3;}
+  }
+  .mot__fr{margin:0;font-family:"Cormorant Garamond",serif;font-weight:600;font-size:1.75rem;line-height:1.15;color:var(--or-clair);}
+  .mot__translit{margin:.25rem 0 0 !important;font-family:"Cormorant Garamond",serif;font-style:italic;font-size:1.3rem;color:var(--feuille);}
+  .mot__sens{margin:0 !important;font-size:1rem;line-height:1.5;color:var(--encre);}
+  .mot__label{display:block;margin-bottom:.2rem;font-size:.7rem;letter-spacing:.2em;text-transform:uppercase;color:var(--or);}
+  .mot__champ{margin:0 !important;font-size:1.04rem;line-height:1.72;color:var(--encre-doux);text-align:justify;hyphens:auto;}
+  .mot__trad{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:.4rem;align-self:start;}
+  .mot__trad li{padding:.15rem .55rem;border:1px solid var(--filet);border-radius:4px;font-size:.86rem;color:var(--encre-doux);}
+  .mot__trad b{margin-right:.3rem;font-size:.86em;font-weight:600;letter-spacing:.04em;color:var(--or);}
+  .mot__trad li.ecart{border-color:var(--or);background:rgba(232,132,60,.12);color:var(--encre);}
+  @media (max-width:560px){.mot{padding:1.2rem 1.1rem;}}
+
+  /* Texte et marge : une colonne sur petit écran (ordre de lecture du balisage);
+     sur grand écran, texte à gauche (~75 caractères), marge à droite
+     (versets, détails, sommaire), collante quand elle accompagne un long texte. */
+  .recherche .grille{max-width:var(--colonne);margin:0 auto;}
+  .sommaire a.actif{border-color:var(--or);background:rgba(232,132,60,.13);}
+  .marge__titre{
+    margin:0 0 1.2rem !important;font-size:.8rem;letter-spacing:.2em;
+    text-transform:uppercase;color:var(--or);
+  }
+
+  /* État du texte, Structure et grammaire : variantes en fiches (comme .mot), témoins
+     et observations entre filets, plan à gouttière de références. Ces blocs, chargés
+     de translittérations, sont alignés à gauche : pas de rivières. */
+  h3.marge__titre{font-family:inherit;font-weight:500;line-height:1.4;}
+  h3.marge__titre:not(:first-child){margin-top:2.6rem !important;}
+  .critique{max-width:var(--colonne,46rem);margin:0 auto;}  /* sermon-series : section sans grille */
+  .grille--apparat > .grille__texte + .grille__marge{margin-top:2.6rem;}  /* une colonne : la marge suit le texte */
+  .grille--apparat > .grille__texte{padding-top:1.2rem;}
+  .grille--apparat .lead,.critique .lead{text-align:left;}
+  .rangs dd,.temoins li,.encadre p,.section .plan p,.observations dd{
+    margin:0;text-align:left;-webkit-hyphens:auto;hyphens:auto;overflow-wrap:break-word;text-wrap:pretty;
+  }
+  .variante{padding:1.2rem 1.5rem .5rem;border:1px solid var(--filet);border-left:3px solid var(--or);
+    border-radius:0 8px 8px 0;background:linear-gradient(180deg,rgba(27,27,27,.6),rgba(18,18,18,.35));}
+  .variante + .variante{margin-top:1.3rem;}
+  .variante__ref,.observations dt{font-family:"Cormorant Garamond",serif;font-weight:600;line-height:1.2;color:var(--or-clair);}
+  .variante__ref{margin:0 0 .6rem;font-size:1.45rem;}
+  .rangs{margin:0;}
+  .rangs > div{display:grid;grid-template-columns:5.6rem minmax(0,1fr);column-gap:1.2rem;padding:.75rem 0;border-top:1px solid var(--filet);}
+  .rangs dt{padding-top:.3rem;}
+  .rangs dd{font-size:.9em;line-height:1.7;color:var(--encre-doux);}
+  .rangs .rangs__portee{color:var(--encre);}
+  .temoins{list-style:none;margin:0 0 2.2rem;padding:0;border-bottom:1px solid var(--filet);}
+  .temoins li{padding:.75rem 0;border-top:1px solid var(--filet);font-size:.9em;line-height:1.62;color:var(--encre-doux);}
+  .encadre{padding:1.15rem 1.3rem 1.3rem;border:1px solid var(--filet);border-radius:8px;
+    background:linear-gradient(180deg,rgba(27,27,27,.6),rgba(18,18,18,.3));}
+  .encadre .marge__titre{margin-bottom:.7rem !important;}
+  .encadre p{font-size:.9em;line-height:1.65;color:var(--encre-doux);}
+  /* Plan : références en gouttière, un filet et un losange par mouvement, le marqueur sous son titre */
+  .plan{--gouttiere:9.6rem;--ecart:1.3rem;list-style:none;margin:0;padding:0;}
+  .plan li{position:relative;display:grid;grid-template-columns:var(--gouttiere) minmax(0,1fr);column-gap:var(--ecart);}
+  .plan li::before{content:"";position:absolute;left:calc(var(--gouttiere) + var(--ecart) - .22rem);top:.62rem;
+    width:.45rem;height:.45rem;background:var(--or);transform:rotate(45deg);}
+  .section .plan .plan__ref{padding-top:.05rem;text-align:right;font-family:"Cormorant Garamond",serif;font-weight:600;
+    font-size:1.25rem;line-height:1.2;color:var(--or-clair);}
+  .plan__ref span{white-space:nowrap;}
+  .plan__corps{padding:0 0 1.6rem 1.5rem;border-left:1px solid var(--filet-fort);}
+  .plan li:last-child .plan__corps{padding-bottom:.2rem;}
+  .plan li:first-child,.plan li:first-child .plan__corps{border-image:linear-gradient(transparent .7rem,var(--filet-fort) 0) 1;}
+  .section .plan .plan__titre{margin-bottom:.55rem;font-family:"Cormorant Garamond",serif;font-weight:600;
+    font-size:1.3rem;line-height:1.3;color:var(--encre);text-wrap:balance;}
+  .section .plan .plan__marqueur{font-size:.9em;line-height:1.62;color:var(--encre-doux);}
+  .rangs dt,.plan__marqueur .mot__label{font-size:.8rem;}
+  .observations{margin:0;}
+  .observations > div + div{margin-top:1.4rem;padding-top:1.3rem;border-top:1px solid var(--filet);}
+  .observations dt{margin-bottom:.4rem;font-size:1.25rem;}
+  .observations dd{font-size:.9em;line-height:1.72;color:var(--encre-doux);}
+  @media (max-width:35rem){
+    .rangs > div{grid-template-columns:1fr;}
+    .rangs dt{padding-top:0;}
+    .variante{padding:1rem 1.1rem .4rem;}
+    .plan li{display:block;padding:0 0 1.4rem 1.3rem;border-left:1px solid var(--filet-fort);}
+    .plan li:last-child{padding-bottom:.2rem;}
+    .plan li::before{left:-.25rem;top:.45rem;}
+    .section .plan .plan__ref{margin-bottom:.25rem;text-align:left;}
+    .plan__corps,.plan li:last-child .plan__corps{padding:0;border:0;}
+  }
+  @media (min-width:72rem){
+    .recherche{--max:min(96vw,100rem);--large:96rem;}
+    /* Sections à grille : l'exergue, l'index et la légende s'alignent sur la grille */
+    .recherche .section > .lead,.recherche .mots-index,.recherche .mots-legende{max-width:var(--large);}
+    .recherche .mots-index{justify-content:flex-start;}
+    .recherche .mots-legende{text-align:left !important;}
+    .recherche .grille{
+      max-width:var(--large);display:grid;align-items:start;
+      grid-template-columns:minmax(0,48rem) minmax(18rem,1fr);
+      grid-template-rows:auto 1fr;grid-template-areas:"tete marge" "texte marge";
+      column-gap:clamp(2.5rem,4vw,4.5rem);
+    }
+    .recherche .grille--apparat{grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);}
+    .grille--apparat > .grille__texte + .grille__marge{margin-top:0;}
+    .grille__tete{grid-area:tete;}
+    .grille__texte{grid-area:texte;}
+    .grille__marge{grid-area:marge;}
+    .grille__marge > :first-child{margin-top:0;}
+    .grille__marge--collante{
+      position:sticky;top:5.5rem;max-height:calc(100vh - 7rem);
+      overflow-y:auto;scrollbar-width:thin;
+    }
+    .grille__marge .sommaire ol{grid-template-columns:1fr;}
+    .recherche .mots-cartes{max-width:var(--large);margin:0 auto;grid-template-columns:1fr 1fr;}
+    .recherche .mot{grid-template-columns:1fr;grid-template-rows:none;}
+    .recherche .mot__champ{grid-column:auto;grid-row:auto;}
+    .recherche .renvois{max-width:var(--large);margin-left:auto;margin-right:auto;grid-template-columns:repeat(3,1fr);}
+    /* Thèmes : trois fiches par rangée, volets empilés (lignes d'environ 60 caractères) */
+    .recherche .themes{max-width:var(--large);margin:0 auto;display:grid;gap:1.6rem;grid-template-columns:repeat(3,1fr);}
+    .recherche .themes .theme + .theme{margin-top:0;}
+    .recherche .themes .theme__grid{grid-template-columns:1fr;}
+    .recherche .themes .theme__title{align-items:baseline;line-height:1.25;}
+    .recherche .questions{max-width:var(--large);grid-template-columns:1fr 1fr;column-gap:3.5rem;}
+  }
+</style>
+</head>
+<body class="recherche">
+<div class="grain" aria-hidden="true"></div>
+<div class="vignette" aria-hidden="true"></div>
+<div class="progress" id="progress" aria-hidden="true"></div>
+
+<header class="nav" id="nav">
+  <div class="nav__progress" id="navProgress" aria-hidden="true"></div>
+  <a class="nav__brand" href="#hero">Jean 16</a>
+  <nav class="nav__links" aria-label="Sections"><a href="#contexte">Contexte</a><a href="#arriere-plan">Arrière-plan</a><a href="#texte">Texte</a><a href="#structure">Structure</a><a href="#mots-cles">Mots-clés</a><a href="#commentateurs">Commentateurs</a><a href="#renvois">Parallèles</a><a href="#themes">Thèmes</a><a href="#reflexion">Réflexion</a></nav>
+</header>
+
+<main>
+  <section class="hero" id="hero">
+    <div class="hero__frame" aria-hidden="true"></div>
+    <p class="hero__kicker">Recherche · <span style="white-space:nowrap">Jean 16</span></p>
+    <h1 class="hero__title">Persécution, œuvre de l'Esprit, tristesse changée en joie et victoire sur le monde</h1>
+    <div class="ornament" aria-hidden="true"><span>◆</span></div>
+    <p class="hero__verse"><span class="q">«</span>&nbsp;Je vous ai dit ces choses, afin que vous ayez la paix en moi. Vous aurez des tribulations dans le monde; mais prenez courage, j’ai vaincu le monde.&nbsp;<span class="q">»</span></p>
+    <p class="hero__ref">Jean 16.33 · NEG</p>
+    <p class="hero__series">Série : <b>L'Évangile selon Jean</b></p>
+    <p class="hero__meta">Recherche exégétique · 5 décembre 2026 · André-Guy Bruneau</p>
+    <div class="scrollcue" aria-hidden="true">↓</div>
+  </section>
+
+<article class="section section--intro reveal" id="contexte">
+<header class="sec-head"><p class="kicker">Le passage</p><h2 class="sec-title">Contexte du passage</h2><p class="ref">Jean 16</p></header>
+<div class="grille"><div class="grille__tete"><p class="lead">Poursuivant sa marche nocturne vers Gethsémané avec les onze apôtres fidèles, Jésus achève ici son discours d'adieu en répondant à l'angoisse qui remplit leur cœur (16.6) : il les prémunit contre la persécution religieuse à venir (16.1-⁠4), explique pourquoi son départ est nécessaire à l'envoi du Saint-Esprit qui convaincra le monde et conduira les apôtres dans toute la vérité (16.5-⁠15), annonce que leur tristesse se changera en une joie inaltérable accompagnée d'un accès direct au Père (16.16-⁠27), et clôt son enseignement par la promesse de sa paix fondée sur sa victoire déjà acquise sur le monde (16.28-⁠33).</p></div><aside class="grille__marge"><div class="verses"><figure class="verse"><p class="verse__text">Je vous ai dit ces choses, afin qu’elles ne soient pas pour vous une occasion de chute.</p><cite class="verse__ref">Jean 16.1 · NEG</cite></figure><figure class="verse"><p class="verse__text">Ils vous excluront des synagogues; et même l’heure vient où quiconque vous fera mourir croira rendre un culte à Dieu.</p><cite class="verse__ref">Jean 16.2 · NEG</cite></figure><figure class="verse"><p class="verse__text">Et ils agiront ainsi, parce qu’ils n’ont connu ni le Père ni moi.</p><cite class="verse__ref">Jean 16.3 · NEG</cite></figure><figure class="verse"><p class="verse__text">Je vous ai dit ces choses, afin que, lorsque l’heure sera venue, vous vous souveniez que je vous les ai dites. Je ne vous en ai pas parlé dès le commencement, parce que j’étais avec vous.</p><cite class="verse__ref">Jean 16.4 · NEG</cite></figure><figure class="verse"><p class="verse__text">Maintenant je m’en vais vers celui qui m’a envoyé, et aucun de vous ne me demande: Où vas-tu?</p><cite class="verse__ref">Jean 16.5 · NEG</cite></figure><figure class="verse"><p class="verse__text">Mais, parce que je vous ai dit ces choses, la tristesse a rempli votre cœur.</p><cite class="verse__ref">Jean 16.6 · NEG</cite></figure><figure class="verse"><p class="verse__text">Cependant je vous dis la vérité: il vous est avantageux que je m’en aille, car si je ne m’en vais pas, le consolateur ne viendra pas vers vous; mais, si je m’en vais, je vous l’enverrai.</p><cite class="verse__ref">Jean 16.7 · NEG</cite></figure><figure class="verse"><p class="verse__text">Et quand il sera venu, il convaincra le monde en ce qui concerne le péché, la justice, et le jugement:</p><cite class="verse__ref">Jean 16.8 · NEG</cite></figure><figure class="verse"><p class="verse__text">en ce qui concerne le péché, parce qu’ils ne croient pas en moi;</p><cite class="verse__ref">Jean 16.9 · NEG</cite></figure><figure class="verse"><p class="verse__text">la justice, parce que je vais au Père, et que vous ne me verrez plus;</p><cite class="verse__ref">Jean 16.10 · NEG</cite></figure><figure class="verse"><p class="verse__text">le jugement, parce que le prince de ce monde est jugé.</p><cite class="verse__ref">Jean 16.11 · NEG</cite></figure><figure class="verse"><p class="verse__text">J’ai encore beaucoup de choses à vous dire, mais vous ne pouvez pas les porter maintenant.</p><cite class="verse__ref">Jean 16.12 · NEG</cite></figure><figure class="verse"><p class="verse__text">Quand le consolateur sera venu, l’Esprit de vérité, il vous conduira dans toute la vérité; car il ne parlera pas de lui-même, mais il dira tout ce qu’il aura entendu, et il vous annoncera les choses à venir.</p><cite class="verse__ref">Jean 16.13 · NEG</cite></figure><figure class="verse"><p class="verse__text">Il me glorifiera, parce qu’il prendra de ce qui est à moi, et vous l’annoncera.</p><cite class="verse__ref">Jean 16.14 · NEG</cite></figure><figure class="verse"><p class="verse__text">Tout ce que le Père a est à moi; c’est pourquoi j’ai dit qu’il prend de ce qui est à moi, et qu’il vous l’annoncera.</p><cite class="verse__ref">Jean 16.15 · NEG</cite></figure><figure class="verse"><p class="verse__text">Encore un peu de temps, et vous ne me verrez plus; et puis encore un peu de temps, et vous me verrez, parce que je vais au Père.</p><cite class="verse__ref">Jean 16.16 · NEG</cite></figure><figure class="verse"><p class="verse__text">Là-dessus, quelques-uns de ses disciples dirent entre eux: Que signifie ce qu’il nous dit: Encore un peu de temps, et vous ne me verrez plus; et puis encore un peu de temps, et vous me verrez? et: Parce que je vais au Père?</p><cite class="verse__ref">Jean 16.17 · NEG</cite></figure><figure class="verse"><p class="verse__text">Ils disaient donc: Que signifie ce qu’il dit: Encore un peu de temps? Nous ne savons de quoi il parle.</p><cite class="verse__ref">Jean 16.18 · NEG</cite></figure><figure class="verse"><p class="verse__text">Jésus, sachant qu’ils voulaient l’interroger, leur dit: Vous vous questionnez les uns les autres sur ce que j’ai dit: Encore un peu de temps, et vous ne me verrez plus; et puis encore un peu de temps, et vous me verrez.</p><cite class="verse__ref">Jean 16.19 · NEG</cite></figure><figure class="verse"><p class="verse__text">En vérité, en vérité, je vous le dis, vous pleurerez et vous vous lamenterez, et le monde se réjouira: vous serez dans la tristesse, mais votre tristesse se changera en joie.</p><cite class="verse__ref">Jean 16.20 · NEG</cite></figure><figure class="verse"><p class="verse__text">La femme, lorsqu’elle enfante, éprouve de la tristesse, parce que son heure est venue; mais, lorsqu’elle a donné le jour à l’enfant, elle ne se souvient plus de la souffrance, à cause de la joie qu’elle a de ce qu’un homme est né dans le monde.</p><cite class="verse__ref">Jean 16.21 · NEG</cite></figure><figure class="verse"><p class="verse__text">Vous donc aussi, vous êtes maintenant dans la tristesse; mais je vous reverrai, et votre cœur se réjouira, et nul ne vous ravira votre joie.</p><cite class="verse__ref">Jean 16.22 · NEG</cite></figure><figure class="verse"><p class="verse__text">En ce jour-là, vous ne m’interrogerez plus sur rien. En vérité, en vérité, je vous le dis, ce que vous demanderez au Père, il vous le donnera en mon nom.</p><cite class="verse__ref">Jean 16.23 · NEG</cite></figure><figure class="verse"><p class="verse__text">Jusqu’à présent vous n’avez rien demandé en mon nom. Demandez, et vous recevrez, afin que votre joie soit parfaite.</p><cite class="verse__ref">Jean 16.24 · NEG</cite></figure><figure class="verse"><p class="verse__text">Je vous ai dit ces choses en paraboles. L’heure vient où je ne vous parlerai plus en paraboles, mais où je vous parlerai ouvertement du Père.</p><cite class="verse__ref">Jean 16.25 · NEG</cite></figure><figure class="verse"><p class="verse__text">En ce jour, vous demanderez en mon nom, et je ne vous dis pas que je prierai le Père pour vous;</p><cite class="verse__ref">Jean 16.26 · NEG</cite></figure><figure class="verse"><p class="verse__text">car le Père lui-même vous aime, parce que vous m’avez aimé, et que vous avez cru que je suis sorti de Dieu.</p><cite class="verse__ref">Jean 16.27 · NEG</cite></figure><figure class="verse"><p class="verse__text">Je suis sorti du Père, et je suis venu dans le monde; maintenant je quitte le monde, et je vais au Père.</p><cite class="verse__ref">Jean 16.28 · NEG</cite></figure><figure class="verse"><p class="verse__text">Ses disciples lui dirent: Voici, maintenant tu parles ouvertement, et tu n’emploies aucune parabole.</p><cite class="verse__ref">Jean 16.29 · NEG</cite></figure><figure class="verse"><p class="verse__text">Maintenant nous savons que tu sais toutes choses, et que tu n’as pas besoin que quelqu’un t’interroge; c’est pourquoi nous croyons que tu es sorti de Dieu.</p><cite class="verse__ref">Jean 16.30 · NEG</cite></figure><figure class="verse"><p class="verse__text">Jésus leur répondit: Vous croyez maintenant.</p><cite class="verse__ref">Jean 16.31 · NEG</cite></figure><figure class="verse"><p class="verse__text">Voici, l’heure vient, et elle est déjà venue, où vous serez dispersés chacun de son côté, et où vous me laisserez seul; mais je ne suis pas seul, car le Père est avec moi.</p><cite class="verse__ref">Jean 16.32 · NEG</cite></figure><figure class="verse"><p class="verse__text">Je vous ai dit ces choses, afin que vous ayez la paix en moi. Vous aurez des tribulations dans le monde; mais prenez courage, j’ai vaincu le monde.</p><cite class="verse__ref">Jean 16.33 · NEG</cite></figure></div></aside><div class="grille__texte"><div class="body"><p>Rédigé à Éphèse vers 80-⁠90 apr. J.-C. par l'apôtre Jean, fils de Zébédée et témoin oculaire, le quatrième Évangile vise un but évangélique et apologétique explicite : conduire ses lecteurs à croire que Jésus est le Christ, le Fils de Dieu, et à recevoir la vie en son nom (20.30-⁠31; <i>MacArthur Study Bible</i>). Dans la scène de Jean 16, Jésus s'adresse immédiatement aux onze apôtres qu'il prépare à traverser la crise de la croix puis à devenir les fondateurs et témoins inspirés de l'Église. Certaines promesses concernent donc au premier chef leur vocation apostolique unique, notamment la conduite dans « toute la vérité » qui pré-authentifie le Nouveau Testament (16.12-⁠15, 25; 43-⁠90, 43-⁠92), tandis que la mise en garde contre la persécution, l'action de l'Esprit par la Parole, la joie, l'amour du Père et la victoire sur le monde appartiennent à tous les croyants de tous les temps (17.20; 43-⁠88 à 43-⁠92).</p><p>Le genre littéraire du chapitre est celui de l'Évangile narratif à forte densité discursive concluant le discours d'adieu : après le long monologue de Jean 15, le récit réintroduit brièvement les voix des disciples, d'abord dans leur perplexité chuchotée sur le « peu de temps » (16.17-⁠18), puis dans leur confession enthousiaste mais encore fragile (16.29-⁠30), l'ensemble étant encadré par deux déclarations solennelles d'intention en 16.1 et 16.33 (« Je vous ai dit ces choses, afin que [...] »). Conformément à ce genre et à l'histoire de la rédemption, il convient de distinguer ce qui appartient à la révélation apostolique une fois pour toutes (inspiration en 16.13) de ce qui demeure permanent dans la vie de l'Église (illumination, prière et paix; 43-⁠90, 43-⁠92).</p><p>Dans le plan macro-structurel de la <i>MacArthur Study Bible</i>, Jean 16 termine la sous-section IV.B.1 (« Enseignement aux disciples », 15.1-⁠16.33) au cœur de la division IV.B (« En chemin vers le jardin », 15.1-⁠17.26). Le chapitre prolonge directement la prophétie de la haine du monde et du témoignage de l'Esprit en 15.18-⁠27, et s'achève sur le triomphe de 16.33 avant que Jésus ne lève les yeux vers le ciel pour prononcer la prière sacerdotale de Jean 17 (IV.B.2, « Intercession auprès du Père », 17.1-⁠26).</p></div></div></div>
+</article>
+<div class="divider" aria-hidden="true"><span>◆</span></div>
+<article class="section reveal" id="arriere-plan">
+<header class="sec-head"><p class="kicker">Monde du texte</p><h2 class="sec-title">Arrière-plan historique et culturel</h2><p class="ref">Jean 16</p></header>
+<div class="grille"><div class="grille__texte"><p class="lead">Dans la nuit du jeudi de la Passion (14 Nisan selon le décompte galiléen; <i>MacArthur Study Bible</i>), Jésus et les onze apôtres approchent du jardin de Gethsémané. À peine quelques heures séparent ce discours de l'arrivée de Judas et de la troupe armée, de la dispersion nocturne des disciples (16.32; Matthieu 26.56), des procès devant les autorités juives et Pilate, et de la crucifixion du vendredi. Jusqu'ici, la présence physique de Jésus avait absorbé l'essentiel de la haine des chefs religieux (16.4; 43-⁠88); son départ imminent laisse les Onze stupéfaits, écrasés de chagrin et encore prisonniers d'une attente messianique triomphaliste qui les empêche de saisir la nécessité de sa mort (16.6, 12, 17-⁠18; 43-⁠90, 43-⁠91).</p><div class="body"><p>Le premier avertissement du chapitre renvoie à une réalité sociale redoutable dans la Judée et la diaspora du premier siècle : l'exclusion de la synagogue (<i>aposynagōgos</i>, 16.2; cf. 9.22; 12.42). Pour un Juif de l'époque, la synagogue n'était pas un simple lieu de réunion, mais le centre de la vie religieuse, familiale, juridique et commerciale; en être banni équivalait à devenir un paria spirituel et économique privé de tout réseau communautaire (43-⁠88). Pire encore, l'hostilité religieuse irait jusqu'à la mise à mort accomplie comme une offrande liturgique agréable à Dieu (<i>latreia</i>, terme du service sacerdotal au temple), réalité historiquement incarnée par la lapidation d'Étienne et la campagne meurtrière de Saul de Tarse avant sa conversion (Actes 7.58-⁠8.3; 26.9-⁠11; Galates 1.13-⁠14; 43-⁠88).</p><p>En regard de ce tribunal religieux hostile, Jésus mobilise en 16.8-⁠11 le vocabulaire du prétoire (<i>elenchō</i>, prouver coupable et confondre) et la tradition biblique des messagers envoyés par Dieu pour instruire son procès contre un monde rebelle (43-⁠89). Enfin, l'opposition entre les discours figurés (<i>paroimia</i>, écho du <i>mashal</i> hébraïque) et la parole ouverte (<i>parrēsia</i>, 16.25, 29) situe le tournant historique de la Pentecôte : le passage de la révélation encore partielle de l'ancienne économie à la pleine clarté doctrinale du Nouveau Testament (43-⁠90, 43-⁠92).</p></div></div><aside class="grille__marge"><p class="marge__titre">Trois détails échappent au lecteur moderne.</p><ul class="points"><li><b>Exclusion synagogale et zèle meurtrier comme culte (16.2).</b> Au premier siècle, être déclaré <i>aposynagōgos</i> (« exclu des synagogues ») coupait un Juif de sa famille, de son métier et de la communauté d'alliance, faisant de lui un proscrit. Jésus ajoute que des persécuteurs croiront même offrir une <i>latreia</i> (service sacrificiel et liturgique rendu à Dieu) en tuant ses disciples, comme le confessera plus tard Paul au sujet de son zèle pharisien passé (Actes 26.9-⁠11; 43-⁠88).</li><li><b>Le prétoire d'elenchō et le renversement du procès (16.8-⁠11).</b> Dans le grec judiciaire, <i>elenchō</i> désigne l'action d'un procureur qui produit des preuves décisives, réfute la défense et établit la culpabilité sans appel (Thayer). Alors que les tribunaux du monde poursuivent les disciples (16.2), l'Esprit renverse les rôles et fait de la prédication scripturaire des apôtres l'acte d'accusation de Dieu contre le monde (Actes 2.22-⁠36; 43-⁠89).</li><li><b>De la paroimia voilée à la parrēsia post-Pentecôte (16.25, 29).</b> Le terme <i>paroimia</i> correspond à l'hébreu <i>mashal</i> (proverbe, comparaison ou parole voilée qui ne livre pas encore toute sa clarté). Avant la croix et l'effusion de l'Esprit, les disciples ne pouvaient pas encore porter la pleine révélation (16.12); « en ce jour-là » (16.23, 26), la <i>parrēsia</i> ouvrira l'ère de la proclamation limpide du Père et de l'Évangile dans les écrits apostoliques (43-⁠90, 43-⁠92).</li></ul></aside></div>
+</article>
+<div class="divider" aria-hidden="true"><span>◆</span></div>
+<article class="section reveal" id="texte">
+<header class="sec-head"><p class="kicker">Établir le texte</p><h2 class="sec-title">État du texte</h2><p class="ref">Jean 16</p></header>
+<div class="grille grille--apparat"><div class="grille__tete"><p class="lead">Les variantes qui touchent le sens, la leçon que suit la NEG79 et leur portée, puis les témoins consultés et la numérotation.</p></div><div class="grille__texte"><h3 class="marge__titre">Variantes</h3><section class="variante"><h4 class="variante__ref">Jean 16.16</h4><dl class="rangs"><div><dt class="mot__label">Leçons</dt><dd>SBLGNT, Westcott-Hort, Tregelles, Tischendorf et NA28 terminent le verset sur <i>opsesthe me</i> (avec <i>ouketi</i>, « ne plus »), tandis que Robinson-Pierpont 2005 et le Textus Receptus ajoutent <i>hoti [egō] hypagō pros ton patera</i> (« parce que [moi] je vais au Père », avec <i>ou</i> au lieu d'<i>ouketi</i>).</dd></div><div><dt class="mot__label">NEG79</dt><dd>« et vous me verrez, parce que je vais au Père. » : la NEG79 suit le texte majoritaire et le Textus Receptus (comme LSG); Segond 21 (« [parce que je vais auprès du Père] ») et Darby (« [parce que je m’en vais au Père] ») placent la clause entre crochets, tandis que la NBS l'omet.</dd></div><div><dt class="mot__label">Portée</dt><dd class="rangs__portee">L'expression <i>hoti hypagō pros ton patera</i> est attestée sans contestation dès le verset suivant dans la reprise des disciples (16.17, en écho à 16.10) : l'addition en 16.16 relève probablement d'une harmonisation scribale, et le sens demeure intact puisque MacArthur appuie son interprétation du lien entre départ et venue de l'Esprit sur 16.17 et 16.7 (43-⁠91).</dd></div></dl></section><section class="variante"><h4 class="variante__ref">Jean 16.13</h4><dl class="rangs"><div><dt class="mot__label">Leçons</dt><dd>L'expression « dans toute la vérité » se lit <i>en tē alētheia pasē</i> (SBLGNT, Tischendorf, NA28), <i>eis tēn alētheian pasan</i> (Westcott-Hort, Tregelles) ou <i>eis pasan tēn alētheian</i> (Robinson-Pierpont 2005, Textus Receptus). Dans la proposition suivante, le verbe « entendre » se présente au futur <i>akousei</i> (SBLGNT, Tregelles, NA28), au présent <i>akouei</i> (Westcott-Hort, Tischendorf) ou au subjonctif aoriste <i>an akousē</i> (Robinson-Pierpont 2005, Textus Receptus).</dd></div><div><dt class="mot__label">NEG79</dt><dd>« il vous conduira dans toute la vérité [...] tout ce qu’il aura entendu » : les cinq versions françaises traduisent unanimement « dans toute la vérité »; pour le verbe, la NEG79 suit le subjonctif aoriste (comme LSG, Segond 21 et Darby), tandis que la NBS reflète le futur (« tout ce qu’il entendra »).</dd></div><div><dt class="mot__label">Portée</dt><dd class="rangs__portee">La préposition <i>en</i> souligne la sphère de la vérité où guide l'Esprit, alors que <i>eis</i> souligne le mouvement d'entrée; dans toutes les éditions, la présence de l'article défini (« toute la vérité ») préserve la référence au corpus complet de la révélation apostolique (43-⁠90).</dd></div></dl></section><section class="variante"><h4 class="variante__ref">Jean 16.23</h4><dl class="rangs"><div><dt class="mot__label">Leçons</dt><dd>SBLGNT, Westcott-Hort, Tregelles et Tischendorf lisent <i>an ti aitēsēte ton patera dōsei hymin en tō onomati mou</i> (rattachant « en mon nom » au don du Père), tandis que NA28, Robinson-Pierpont 2005 et le Textus Receptus placent <i>en tō onomati mou</i> avant <i>dōsei hymin</i> (rattachant « en mon nom » à la demande), Robinson-Pierpont 2005 et le Textus Receptus lisant aussi <i>hoti hosa an</i> (« tout ce que ») au lieu d'<i>an ti</i>.</dd></div><div><dt class="mot__label">NEG79</dt><dd>« ce que vous demanderez au Père, il vous le donnera en mon nom » : la NEG79 suit l'ordre de SBLGNT, Westcott-Hort, Tregelles et Tischendorf (comme LSG et NBS), tandis que la Segond 21 (« [tout] ce que vous demanderez au Père en mon nom, il vous le donnera ») et Darby suivent l'ordre de NA28 et du texte majoritaire.</dd></div><div><dt class="mot__label">Portée</dt><dd class="rangs__portee">L'ordre des mots n'altère pas l'enseignement sur la prière : dès les versets 24 et 26, il est explicite que les disciples demandent au nom de Christ et que le Père accorde sa réponse sur le fondement des mérites du Fils (43-⁠91).</dd></div></dl></section><section class="variante"><h4 class="variante__ref">Jean 16.27 et 16.32</h4><dl class="rangs"><div><dt class="mot__label">Leçons</dt><dd>En 16.27, la plupart des éditions lisent <i>para tou theou</i> (« de Dieu », SBLGNT, Tischendorf, NA28, Robinson-Pierpont 2005, Textus Receptus), contre <i>para tou patros</i> (« du Père », Westcott-Hort, Tregelles). En 16.32, SBLGNT, Westcott-Hort, Tregelles, Tischendorf et NA28 lisent <i>erchetai hōra kai elēlythen</i> (« l’heure vient et elle est venue »), tandis que Robinson-Pierpont 2005 et le Textus Receptus insèrent l'adverbe <i>nyn</i> (« maintenant / déjà »).</dd></div><div><dt class="mot__label">NEG79</dt><dd>En 16.27, « sorti de Dieu » concorde avec les quatre autres versions françaises; en 16.32, « et elle est déjà venue » reflète l'adverbe <i>nyn</i> (comme LSG, alors que Segond 21 met « [déjà] » entre crochets, que Darby traduit « et elle est venue » et que la NBS rend par « elle est venue »).</dd></div><div><dt class="mot__label">Portée</dt><dd class="rangs__portee">En 16.27, la provenance du Père est aussitôt énoncée en 16.28 (« Je suis sorti du Père »); en 16.32, le parfait <i>elēlythen</i> signifie déjà que l'heure de la dispersion est arrivée. Aucune des deux variantes ne change la portée théologique.</dd></div></dl></section><section class="variante"><h4 class="variante__ref">Jean 16.4, 16.7, 16.10, 16.22, 16.25, 16.28 et 16.33 (variantes mineures)</h4><dl class="rangs"><div><dt class="mot__label">Leçons</dt><dd>En 16.4, <i>autōn</i> après <i>hōra</i> (« leur heure », SBLGNT, WH, Treg, NA28) est omis par Tischendorf, RP et TR. En 16.7, <i>ou mē elthē</i> (SBLGNT, WH, Treg) contre <i>ouk eleusetai</i> (Tisch, NA28, RP, TR; RP ajoute <i>egō</i>). En 16.10, <i>patera</i> (SBLGNT, WH, Treg, Tisch, NA28) contre <i>patera mou</i> (RP, TR; suivi par S21 et Darby). En 16.22, présent <i>airei</i> (SBLGNT, Tisch, NA28, RP, TR; Darby « ôte ») contre futur <i>arei</i> (WH, Treg; NEG79/LSG « ravira », S21/NBS « enlèvera »). En 16.25, <i>apangelō</i> (SBLGNT, WH, Treg, Tisch, NA28) contre <i>anangelō</i> (RP, TR); en 16.28, préposition <i>ek</i> (SBLGNT, WH, Treg, Tisch) contre <i>para</i> (NA28, RP, TR; Darby « d’auprès du Père »); en 16.33, présent <i>echete</i> (SBLGNT, WH, Treg, Tisch, NA28, RP, Stephanus 1550; Darby « Vous avez », NBS « vous connaissez ») contre futur <i>hexete</i> (Scrivener 1894; NEG79, LSG, S21 « Vous aurez »). Écarts mineurs d'ordre ou de particules en 16.12, 17-⁠20, 29 et 31.</dd></div><div><dt class="mot__label">NEG79</dt><dd>En 16.33, la NEG79 retient le futur « Vous aurez des tribulations » (comme LSG et S21), tandis que Darby et NBS reflètent le présent <i>echete</i>; pour les autres variantes, les rendus restent équivalents.</dd></div><div><dt class="mot__label">Portée</dt><dd class="rangs__portee">Qu'elle soit formulée au présent d'expérience constante ou au futur, la tribulation dans le monde demeure une certitude pour le disciple, et aucune de ces variations stylistiques n'infléchit l'interprétation.</dd></div></dl></section></div><div class="grille__marge"><h3 class="marge__titre">Témoins consultés</h3><ul class="temoins" role="list"><li>grec : SBLGNT et son apparat critique (bible.audio et LogosBible/SBLGNT), vérifiés sur les 33 versets du chapitre 16</li><li>Westcott-Hort, Tischendorf, Tregelles, NA28, Robinson-Pierpont 2005 et Textus Receptus (Bible Hub)</li><li>français : NEG79, LSG, Segond 21, Darby et NBS vérifiées verset par verset</li></ul><div class="encadre"><h3 class="marge__titre">Numérotation</h3><p>Aucun écart de numérotation sur Jean 16 entre la NEG79, le SBLGNT et les sermons de MacArthur : tous les témoins comptent 33 versets. (Les références vétérotestamentaires mentionnées en appui, telles que Genèse 3.15, Deutéronome 4.2 et 12.32, Psaume 110.1 et Zacharie 13.7, ne présentent aucun décalage entre la NEG79 et la numérotation anglaise.)</p></div></div></div>
+</article>
+<div class="divider" aria-hidden="true"><span>◆</span></div>
+<article class="section reveal" id="structure">
+<header class="sec-head"><p class="kicker">Lire le texte</p><h2 class="sec-title">Structure et grammaire</h2><p class="ref">Jean 16</p></header>
+<div class="grille grille--apparat"><div class="grille__tete"><p class="lead">Le plan de la péricope, appuyé sur les marqueurs du texte, puis les observations grammaticales qui portent le sens.</p></div><div class="grille__texte"><h3 class="marge__titre">Plan de la péricope</h3><ol class="plan" role="list"><li><p class="plan__ref"><span>Jean</span> <span>16.1-⁠7</span></p><div class="plan__corps"><p class="plan__titre">Mise en garde contre le scandale et la persécution religieuse, puis nécessité bienfaisante du départ de Christ pour envoyer le Consolateur</p><p class="plan__marqueur"><span class="mot__label">Marqueur</span> formule d'ouverture <i>Tauta lelalēka hymin hina mē skandalisthēte</i> (16.1), reprise en 16.4, puis tournant emphatique <i>All’ egō tēn alētheian legō hymin: sympherei hymin</i> (16.7).</p></div></li><li><p class="plan__ref"><span>Jean</span> <span>16.8-⁠11</span></p><div class="plan__corps"><p class="plan__titre">Le ministère de conviction judiciaire du Saint-Esprit envers le monde sur le péché, la justice et le jugement</p><p class="plan__marqueur"><span class="mot__label">Marqueur</span> entrée solennelle <i>kai elthōn ekeinos elenxei ton kosmon</i> (16.8) suivie d'une triade symétrique introduite par <i>peri ... hoti</i> et rythmée par <i>men ... de ... de</i> (16.9-⁠11).</p></div></li><li><p class="plan__ref"><span>Jean</span> <span>16.12-⁠15</span></p><div class="plan__corps"><p class="plan__titre">La conduite des apôtres dans toute la vérité par l'Esprit et la glorification trinitaire du Christ</p><p class="plan__marqueur"><span class="mot__label">Marqueur</span> transition <i>Eti polla echō hymin legein</i> (16.12), subordonnée temporelle <i>hotan de elthē ekeinos, to Pneuma tēs alētheias</i> (16.13) et enchaînement Père-Fils-Esprit (16.14-⁠15).</p></div></li><li><p class="plan__ref"><span>Jean</span> <span>16.16-⁠24</span></p><div class="plan__corps"><p class="plan__titre">L'énigme du « peu de temps », la tristesse changée en joie durable à l'image de l'enfantement et l'accès direct au Père en prière</p><p class="plan__marqueur"><span class="mot__label">Marqueur</span> sept occurrences de <i>mikron</i> (16.16-⁠19), double serment <i>amēn amēn legō hymin</i> (16.20, 23) encadrant l'image de l'accouchement (16.21) et point culminant <i>hina hē chara hymōn ē peplērōmenē</i> (16.24).</p></div></li><li><p class="plan__ref"><span>Jean</span> <span>16.25-⁠33</span></p><div class="plan__corps"><p class="plan__titre">Du langage voilé à la parole ouverte sur le Père, confession et dispersion imminente des disciples, et paix dans la victoire de Christ</p><p class="plan__marqueur"><span class="mot__label">Marqueur</span> antithèse <i>en paroimiais</i> / <i>parrēsia</i> (16.25, 29), résumé christologique en quatre verbes (16.28) et inclusion finale <i>tauta lelalēka hymin hina</i> (16.33) répondant à 16.1.</p></div></li></ol></div><div class="grille__marge"><h3 class="marge__titre">Observations grammaticales</h3><dl class="observations"><div><dt>Jean 16.1-⁠2 et 16.7</dt><dd>En 16.1, le parfait actif <i>lelalēka</i> (« je vous ai dit ») ouvre l'inclusion qui se refermera en 16.33, suivi du subjonctif aoriste passif <i>mē skandalisthēte</i> (« afin que vous ne trébuchiez pas »). En 16.2, l'adjectif attribut <i>aposynagōgous</i> est antéposé par emphase devant <i>poiēsousin hymas</i>. En 16.7, la répétition du pronom <i>egō</i> souligne l'autorité personnelle de Christ, et la double négation avec subjonctif aoriste <i>ou mē elthē</i> (SBLGNT) écarte catégoriquement la venue du Consolateur tant que le départ rédempteur du Fils n'a pas eu lieu.</dd></div><div><dt>Jean 16.8-⁠11</dt><dd>En 16.8, le pronom démonstratif masculin <i>ekeinos</i> (reprenant <i>Paraklētos</i>) est sujet du futur actif <i>elenxei</i> (« convaincra / confondra »), construit avec trois compléments parallèles introduits par <i>peri</i> et le génitif sans article (<i>hamartias</i>, <i>dikaiosynēs</i>, <i>kriseōs</i>). En 16.9-⁠11, les trois causales en <i>hoti</i> expliquent le motif de chaque verdict : le présent <i>ou pisteuousin eis eme</i> (16.9) énonce le fait de l'incrédulité du monde (sans qu'il faille tirer du temps présent seul une idée mécanique de continuité), tandis que le parfait passif <i>kekritai</i> (16.11) présente la condamnation du prince de ce monde comme une sentence déjà rendue dont l'effet demeure.</dd></div><div><dt>Jean 16.12-⁠15</dt><dd>En 16.13, le démonstratif masculin <i>ekeinos</i> précède en apposition le nom neutre <i>to Pneuma tēs alētheias</i> (accord selon le sens attestant la personnalité de l'Esprit), et le complément <i>en tē alētheia pasē</i> porte l'article défini, désignant l'ensemble précis de la vérité révélée. En 16.14, le pronom emphatique <i>eme</i> placé avant <i>doxasei</i> (« c’est moi qu’il glorifiera ») centre tout le ministère de l'Esprit sur le Fils; la chaîne des futurs en 16.13-⁠14 projette cette œuvre sur la période post-Pentecôte, tandis que le présent <i>lambanei</i> (16.15) formule la communion permanente entre le Père, le Fils et l'Esprit.</dd></div><div><dt>Jean 16.20-⁠24</dt><dd>En 16.20, les deux futurs de deuil <i>klausete kai thrēnēsete</i> sont renforcés par le pronom postposé <i>hymeis</i>, aussitôt mis en contraste par <i>de</i> avec <i>ho kosmos charēsetai</i>, avant le renversement <i>all’ hē lypē hymōn eis charan genēsetai</i>. En 16.22, le présent indicatif <i>airei</i> (SBLGNT) revêt une valeur proleptique ou gnomique (« personne ne vous l’enlève ») garantissant la permanence de cette joie. En 16.23, Jésus passe d'<i>erōtaō</i> (ici « poser des questions ») à <i>aiteō</i> (« demander en prière »), puis associe en 16.24 l'impératif <i>aiteite</i> au participe parfait passif <i>peplērōmenē</i> (« afin que votre joie soit portée à sa plénitude »).</dd></div><div><dt>Jean 16.25-⁠28</dt><dd>En 16.25, le parfait <i>lelalēka</i> (« j’ai parlé en figures ») s'oppose au futur <i>apangelō</i> accompagné du datif adverbial <i>parrēsia</i> (« ouvertement »). En 16.27, le présent <i>philei</i> (« le Père lui-même vous aime ») est relié par <i>hoti</i> à deux parfaits indicatifs actifs (<i>pephilēkate</i> et <i>pepisteukate</i>) qui caractérisent la relation d'amour et de foi déjà établie des disciples envers le Fils. En 16.28, quatre verbes résument toute l'œuvre de Christ : deux temps d'accomplissement (aoriste <i>exēlthon</i>, parfait <i>elēlytha</i>) suivis de deux présents proleptiques d'imminence (<i>aphiēmi</i>, <i>poreuomai</i>).</dd></div><div><dt>Jean 16.31-⁠33</dt><dd>En 16.31, le grec <i>Arti pisteuete</i> ne comporte ni particule interrogative ni ponctuation dans les manuscrits primitifs : la NEG79 et la LSG le ponctuent comme une affirmation (« Vous croyez maintenant. », lecture suivie par MacArthur en 43-⁠92), tandis que Segond 21, Darby et NBS le ponctuent en question. En 16.32, le parfait <i>elēlythen</i> souligne l'imminence immédiate de la dispersion. En 16.33, le contraste entre <i>thlipsin echete</i> (présent d'expérience dans le monde), l'impératif <i>tharseite</i> (« prenez courage ») et l'emphatique <i>egō nenikēka ton kosmon</i> (parfait actif proleptique) présente la victoire imminente de la croix comme déjà définitivement acquise (43-⁠92).</dd></div></dl></div></div>
+</article>
+<div class="divider" aria-hidden="true"><span>◆</span></div>
+<article class="section reveal" id="mots-cles">
+<header class="sec-head"><p class="kicker">Vocabulaire</p><h2 class="sec-title">Étude des mots-clés</h2><p class="ref">Cinq mots-clés</p></header>
+<p class="lead">Cinq mots portent le poids théologique du passage. Le sens vient du lexique; les versions montrent des rendus, non le sens.</p><nav class="mots-index" aria-label="Mots étudiés"><a href="#mot-1">convaincra</a><a href="#mot-2">conduira</a><a href="#mot-3">paraboles</a><a href="#mot-4">aime</a><a href="#mot-5">ai vaincu</a></nav><p class="mots-legende">Traductions comparées : en relief, les versions qui s'écartent de la NEG79.</p><div class="mots-cartes"><article class="mot" id="mot-1"><header class="mot__tete"><h3 class="mot__fr">convaincra</h3><p class="mot__translit">elenxei (elenchō)</p></header><p class="mot__sens"><span class="mot__label">Sens littéral</span>convaincre de faute, réfuter, confondre, établir la culpabilité</p><p class="mot__champ"><span class="mot__label">Lexique · Thayer</span>Thayer (notant que le verbe rend l'hébreu <i>hokiah</i> dans la Septante) distingue deux grands emplois : (1) « convaincre, réfuter, confondre », généralement avec un sentiment de honte chez la personne confondue (citant Schmidt : le sens propre n'est pas de blâmer ou d'insulter, mais de prouver la culpabilité, <i>überführen</i>), suivi de <i>peri</i> avec le génitif de la chose en Jean 8.46 et explicitement en Jean 16.8; par extension contextuelle, mettre au grand jour et exposer (Jean 3.20; Éphésiens 5.11, 13; Tite 1.9, 13; 2.15); (2) trouver en faute et corriger, soit par la parole en reprenant sévèrement (Luc 3.19; Matthieu 18.15; 1 Timothée 5.20; 2 Timothée 4.2), soit par l'action en châtiant ou disciplinant (Hébreux 12.5; Apocalypse 3.19).<span class="mot__label" style="margin-top:.9rem">Lecture retenue</span>MacArthur suit strictement le sens premier judiciaire établi par Thayer : en 16.8, <i>elenchō</i> ne désigne pas d'abord un vague malaise subjectif, mais l'acte d'un procureur qui instruit l'accusation, produit les preuves décisives et rend un verdict de culpabilité irréfutable contre le monde au moyen de l'Écriture proclamée par les apôtres et l'Église (43-⁠89). La NBS (« confondra ») met particulièrement en lumière cette force forensique, tandis que NEG79, LSG, Segond 21 et Darby emploient « convaincra ». Le lexique et l'exposition concordent pleinement.</p><ul class="mot__trad" aria-label="Traductions comparées"><li><b>S21</b> convaincra</li><li><b>NEG79</b> convaincra</li><li><b>Darby</b> convaincra</li><li><b>LSG</b> convaincra</li><li class="ecart"><b>NBS</b> confondra</li></ul></article><article class="mot" id="mot-2"><header class="mot__tete"><h3 class="mot__fr">conduira</h3><p class="mot__translit">hodēgēsei (hodēgeō)</p></header><p class="mot__sens"><span class="mot__label">Sens littéral</span>guider sur un chemin, montrer la route, conduire comme un guide</p><p class="mot__champ"><span class="mot__label">Lexique · Thayer</span>Thayer (reliant le verbe à <i>hodēgos</i>, « guide », et aux verbes hébreux <i>nahah</i>, <i>hidrik</i> et <i>holik</i> dans la Septante) distingue deux sens : (a) au sens propre, servir de guide, conduire quelqu'un sur son chemin (Matthieu 15.14; Luc 6.39; Apocalypse 7.17); (b) au figuré, être un guide ou un enseignant, donner direction et instruction à quelqu'un (Actes 8.31), en citant expressément Jean 16.13 avec <i>eis tēn alētheian</i> et <i>en tē alētheia</i>, ainsi que les prières de la Septante en Psaume 24.5 et 85.11 LXX.<span class="mot__label" style="margin-top:.9rem">Lecture retenue</span>MacArthur souligne cette image de guide divin conduisant les apôtres à travers l'intégralité de la vérité révélée (<i>en tē alētheia pasē</i>) afin d'inspirer et de pré-authentifier le Nouveau Testament sans erreur, puis illuminant les croyants pour comprendre cette Parole achevée (16.13; 43-⁠90). Les cinq versions françaises convergent unanimement sur « conduira », en plein accord avec Thayer.</p><ul class="mot__trad" aria-label="Traductions comparées"><li><b>S21</b> conduira</li><li><b>NEG79</b> conduira</li><li><b>Darby</b> conduira</li><li><b>LSG</b> conduira</li><li><b>NBS</b> conduira</li></ul></article><article class="mot" id="mot-3"><header class="mot__tete"><h3 class="mot__fr">paraboles</h3><p class="mot__translit">paroimiais / paroimian (paroimia)</p></header><p class="mot__sens"><span class="mot__label">Sens littéral</span>proverbe, discours figuré ou voilé (opposé au langage ouvert parrēsia)</p><p class="mot__champ"><span class="mot__label">Lexique · Thayer</span>Thayer distingue : (1) une sentence frappante ou un proverbe (traduisant l'hébreu <i>mashal</i> en Proverbes 1.1; 25.1 LXX et utilisé en 2 Pierre 2.22); (2) toute parole obscure qui esquisse ou voile une vérité didactique, spécialement un propos symbolique ou figuré, citant expressément <i>en paroimiais lalein</i> en Jean 16.25, <i>paroimian legein</i> en Jean 16.29 et la métaphore prolongée de Jean 10.6. Son antonyme dans le verset, <i>parrēsia</i> (G3954), signifie selon Thayer (sens 1) « parler librement, ouvertement, sans ambiguïté ni figure », en opposition expresse à <i>en paroimiais</i> en Jean 16.25 et 16.29.<span class="mot__label" style="margin-top:.9rem">Lecture retenue</span>MacArthur rapproche <i>paroimia</i> du <i>mashal</i> hébraïque (propos figuré ou énigmatique) pour marquer le contraste entre l'enseignement antérieur à la croix, encore partiellement voilé pour les Onze, et la clarté doctrinale directe (<i>parrēsia</i>) qu'apporteront les épîtres du Nouveau Testament après la Pentecôte (43-⁠92). Alors que NEG79, LSG et Segond 21 traduisent par « paraboles », Darby (« similitudes ») et NBS (« discours figurés ») distinguent plus nettement <i>paroimia</i> de la <i>parabolē</i> des Synoptiques. Le lexique confirme pleinement cette lecture.</p><ul class="mot__trad" aria-label="Traductions comparées"><li><b>S21</b> paraboles</li><li><b>NEG79</b> paraboles</li><li class="ecart"><b>Darby</b> similitudes</li><li><b>LSG</b> paraboles</li><li class="ecart"><b>NBS</b> discours figurés</li></ul></article><article class="mot" id="mot-4"><header class="mot__tete"><h3 class="mot__fr">aime</h3><p class="mot__translit">philei / pephilēkate (phileō)</p></header><p class="mot__sens"><span class="mot__label">Sens littéral</span>aimer d'affection tendre, chérir, traiter en ami</p><p class="mot__champ"><span class="mot__label">Lexique · Thayer</span>Thayer définit <i>phileō</i> (apparenté à <i>philos</i>, « ami ») par : (1) aimer, témoigner de l'amitié et de l'affection envers quelqu'un (Matthieu 10.37; Jean 5.20; 1 Corinthiens 16.22; Apocalypse 3.19); (2) embrasser (Matthieu 26.48); (3) dans son examen comparé de <i>agapaō</i> et <i>phileō</i>, Thayer note que <i>agapaō</i> exprime proprement un amour d'estime et de choix volontaire (latin <i>diligere</i>), tandis que <i>phileō</i> traduit une inclination affective et chaleureuse (latin <i>amare</i>), citant expressément Jean 16.27 où le Père est dit <i>philein</i> les disciples de Christ (par contraste avec <i>agapēsai ton kosmon</i> en Jean 3.16), et ajoutant que même dans les cas où les deux verbes pourraient paraître employés de manière interchangeable (comme en Jean 14.28 et 16.27), la différence reste perceptible.<span class="mot__label" style="margin-top:.9rem">Lecture retenue</span>MacArthur met en relief ce choix de <i>phileō</i> en 16.27 : envers ceux qui aiment le Fils et croient en son origine divine, le Père ne manifeste pas seulement un amour souverain de choix, mais une tendre affection familiale qui fonde l'accès direct du croyant en prière sans médiateur humain (43-⁠92). La NBS (« est votre ami / avez été mes amis ») rend sensible le lien avec <i>philos</i>, tandis que les quatre autres versions rendent par « aime / avez aimé ». Le lexique confirme pleinement cette nuance affective relevée par MacArthur.</p><ul class="mot__trad" aria-label="Traductions comparées"><li><b>S21</b> aime / avez aimé</li><li><b>NEG79</b> aime / avez aimé</li><li><b>Darby</b> aime / avez aimé</li><li><b>LSG</b> aime / avez aimé</li><li class="ecart"><b>NBS</b> est votre ami / avez été mes amis</li></ul></article><article class="mot" id="mot-5"><header class="mot__tete"><h3 class="mot__fr">ai vaincu</h3><p class="mot__translit">nenikēka (nikaō)</p></header><p class="mot__sens"><span class="mot__label">Sens littéral</span>vaincre, conquérir, priver de sa puissance de nuire</p><p class="mot__champ"><span class="mot__label">Lexique · Thayer</span>Thayer définit <i>nikaō</i> par « conquérir, vaincre » : (a) employé absolument, remporter la victoire, sortir victorieux, dit de Christ triomphant de tous ses ennemis (Apocalypse 3.21; 5.5; 6.2), des chrétiens persévérant dans la foi face aux persécutions (Apocalypse 2.7, 11, 17, 26; 3.5, 12, 21; 21.7), ou d'une cause gagnée en justice (Romains 3.4); (b) avec un complément à l'accusatif, subjuguer par la force (Luc 11.22; Apocalypse 17.14), et spécifiquement avec <i>ton kosmon</i> en Jean 16.33 : « priver le monde de sa puissance de nuire, renverser son influence », usage repris pour la foi victorieuse des croyants en 1 Jean 5.4-⁠5.<span class="mot__label" style="margin-top:.9rem">Lecture retenue</span>MacArthur insiste sur le parfait indicatif actif <i>nenikēka</i> précédé du pronom emphatique <i>egō</i> : à la veille de Gethsémané et du Calvaire, Jésus déclare sa victoire sur le système du monde gouverné par Satan comme déjà remportée et définitive, assurant aux disciples paix et courage au cœur des tribulations (16.33; 1 Jean 5.4-⁠5; 43-⁠92). Les cinq versions françaises convergent sur « ai vaincu », en exact accord avec le lexique.</p><ul class="mot__trad" aria-label="Traductions comparées"><li><b>S21</b> ai vaincu</li><li><b>NEG79</b> ai vaincu</li><li><b>Darby</b> ai vaincu</li><li><b>LSG</b> ai vaincu</li><li><b>NBS</b> ai vaincu</li></ul></article></div>
+</article>
+<div class="divider" aria-hidden="true"><span>◆</span></div>
+<article class="section reveal" id="commentateurs">
+<header class="sec-head"><p class="kicker">Perspective MacArthur</p><h2 class="sec-title">Apports des commentateurs</h2><p class="ref">Jean 16</p></header>
+<div class="grille"><div class="grille__tete"><p class="lead">La question interprétative centrale de Jean 16 est de comprendre comment les disciples, accablés par l'annonce de la persécution et du départ de leur Maître, peuvent traverser la crise de la croix puis le ministère dans un monde hostile sans sombrer dans la chute ni le désespoir. MacArthur montre que la réponse de Jésus repose entièrement sur l'œuvre trinitaire : son départ ouvre l'ère du Saint-Esprit qui met le monde en accusation et authentifie le Nouveau Testament, change la douleur même de la croix en une joie inaltérable, assure aux croyants l'affection directe du Père et scelle leur paix sur la victoire déjà acquise par Christ (43-⁠88 à 43-⁠92).</p></div><aside class="grille__marge grille__marge--collante"><nav class="sommaire" aria-label="Dans cette section"><p class="sommaire__titre">Dans cette section</p><ol><li><a href="#t1-jean-16-1-7-persecution-annoncee-et-avantage-du-depart-de-christ"><span class="sommaire__ref">Jean 16.1-⁠7</span><span class="sommaire__lib">Persécution annoncée et avantage du départ de Christ</span></a></li><li><a href="#t2-jean-16-8-11-le-saint-esprit-procureur-de-dieu-face-au-monde"><span class="sommaire__ref">Jean 16.8-⁠11</span><span class="sommaire__lib">Le Saint-Esprit, procureur de Dieu face au monde</span></a></li><li><a href="#t3-jean-16-12-15-la-pre-authentification-du-nouveau-testament-par-l-esprit"><span class="sommaire__ref">Jean 16.12-⁠15</span><span class="sommaire__lib">La pré-authentification du Nouveau Testament par l'Esprit</span></a></li><li><a href="#t4-jean-16-16-24-de-la-tristesse-de-la-croix-a-la-joie-inalterable"><span class="sommaire__ref">Jean 16.16-⁠24</span><span class="sommaire__lib">De la tristesse de la croix à la joie inaltérable</span></a></li><li><a href="#t5-jean-16-25-33-amour-du-pere-foi-fragile-et-victoire-assuree-sur-le-monde"><span class="sommaire__ref">Jean 16.25-⁠33</span><span class="sommaire__lib">Amour du Père, foi fragile et victoire assurée sur le monde</span></a></li></ol></nav><details class="sources"><summary><span class="sources__niveau">Niveau 1</span>Sources de l'exposition : cinq sermons Grace to You</summary><div class="sources__corps"><p>Niveau 1 : sermons Grace to You sur Jean 16 (43-⁠88 à 43-⁠92) et introduction de la MacArthur Study Bible</p><div class="table-wrap"><table class="mots"><thead><tr><th scope="col">Code</th><th scope="col">Sermon</th><th scope="col">Passage</th></tr></thead><tbody><tr><th scope="row"><span class="mot-fr">43-88</span></th><td><a href="https://www.gty.org/sermons/43-88" target="_blank" rel="noopener">The Benefit of Christ’s Departure</a></td><td>Jn 16.1-⁠11</td></tr><tr><th scope="row"><span class="mot-fr">43-89</span></th><td><a href="https://www.gty.org/sermons/43-89" target="_blank" rel="noopener">The Holy Spirit: God’s Prosecutor</a></td><td>Jn 16.8-⁠11</td></tr><tr><th scope="row"><span class="mot-fr">43-90</span></th><td><a href="https://www.gty.org/sermons/43-90" target="_blank" rel="noopener">The Authenticator of Scripture</a></td><td>Jn 16.12-⁠15</td></tr><tr><th scope="row"><span class="mot-fr">43-91</span></th><td><a href="https://www.gty.org/sermons/43-91" target="_blank" rel="noopener">From Sorrow to Joy</a></td><td>Jn 16.16-⁠22</td></tr><tr><th scope="row"><span class="mot-fr">43-92</span></th><td><a href="https://www.gty.org/sermons/43-92" target="_blank" rel="noopener">The Hope That Overcomes the World</a></td><td>Jn 16.23-⁠33</td></tr></tbody></table></div></div></details></aside><div class="grille__texte"><div class="body"><h3 class="intertitre" id="t1-jean-16-1-7-persecution-annoncee-et-avantage-du-depart-de-christ"><span class="intertitre__ref">Jean 16.1-⁠7</span>Persécution annoncée et avantage du départ de Christ</h3><p>Dans le sermon 43-⁠88, MacArthur montre d'abord la sollicitude pastorale de Jésus en 16.1-⁠4 : s'il les avertit à l'avance de la haine et de la persécution, c'est « afin qu’elles ne soient pas pour vous une occasion de chute » (<i>skandalizō</i>, l'image du bâton déclencheur d'un piège qui fait tomber dans la déception ou l'apostasie). L'hostilité prendra deux formes aiguës (16.2) : l'exclusion des synagogues (<i>aposynagōgos</i>), qui réduisait un Juif au rang de paria coupé de sa famille et de son gagne-pain, et la mise à mort perpétrée par des fanatiques religieux convaincus de rendre à Dieu un culte sacerdotal (<i>latreia</i>), à l'image de Saul de Tarse persécutant l'Église avant sa conversion (Actes 26.9-⁠11; Galates 1.13-⁠14; 43-⁠88). La cause profonde est spirituelle : ces persécuteurs « n’ont connu ni le Père ni moi » (16.3). Si Jésus n'en avait pas tant parlé au début de son ministère, c'est parce qu'il était physiquement avec eux et attirait sur sa propre personne toute la fureur des ennemis (16.4; 43-⁠88). Mais en 16.5-⁠7, Jésus corrige leur chagrin égocentrique : absorbés par leur propre perte, ils ne lui demandent même plus « Où vas-tu? » ni ce que signifie sa glorification. Il leur déclare alors une vérité paradoxale : « il vous est avantageux que je m’en aille » (16.7). Car l'envoi du Consolateur est la récompense que le Fils reçoit du Père après l'accomplissement de son sacrifice expiatoire et de son ascension (Actes 2.33); sans la croix et l'exaltation, l'Esprit ne pouvait venir habiter en eux. MacArthur conclut en appelant les croyants à honorer, aimer et adorer pleinement le Saint-Esprit comme Dieu véritable, au lieu de le négliger ou de le réduire à une force impersonnelle (43-⁠88).</p><h3 class="intertitre" id="t2-jean-16-8-11-le-saint-esprit-procureur-de-dieu-face-au-monde"><span class="intertitre__ref">Jean 16.8-⁠11</span>Le Saint-Esprit, procureur de Dieu face au monde</h3><p>Dans le sermon 43-⁠89, MacArthur examine le sens précis d'<i>elenchō</i> en 16.8 : loin d'évoquer seulement une émotion subjective, le verbe appartient au langage du tribunal et signifie instruire l'accusation, exposer les preuves, réfuter toute défense et prononcer un verdict de culpabilité (Luc 3.19; 1 Timothée 5.20; Jacques 2.9; 1 Corinthiens 14.24; Éphésiens 5.11; 2 Timothée 4.2; Tite 1.9, 13; 2.15; 43-⁠89). Dieu renverse ainsi les rôles : le monde qui traîne les disciples devant ses tribunaux est lui-même mis en accusation par le Saint-Esprit, agissant non par des impressions mystiques sans médiation mais à travers l'Écriture proclamée par les apôtres et l'Église, dans la lignée des « procureurs » divins depuis Hénoc, les prophètes (Ézéchiel 11), Jean-Baptiste et Jésus lui-même (43-⁠89). L'acte d'accusation comporte trois chefs rigoureusement articulés. Premièrement, <i>le péché</i> (16.9) : l'Esprit prouve que le péché capital qui condamne définitivement le monde est l'incrédulité envers Jésus-Christ (« parce qu’ils ne croient pas en moi »). Deuxièmement, <i>la justice</i> (16.10) : parce que Christ retourne auprès du Père et que le monde ne le voit plus, son ascension et son accueil dans la gloire prouvent que seule sa justice parfaite est agréée par Dieu, réduisant à néant toute justice propre humaine et démontrant la nécessité d'une justice imputée (43-⁠89). Troisièmement, <i>le jugement</i> (16.11) : c'est un argument du plus grand au plus petit (<i>a fortiori</i>) : puisque « le prince de ce monde », Satan lui-même, est déjà jugé et vaincu à la croix (Genèse 3.15; Colossiens 2; Hébreux 2; Apocalypse 20), nul pécheur rebelle ne saurait échapper au jugement divin. MacArthur vérifie aussitôt ce modèle dans la toute première prédication apostolique à la Pentecôte (Actes 2.22-⁠41) : Pierre accuse son auditoire du péché d'avoir rejeté Jésus (2.22-⁠23), démontre la justice de Christ exalté à la droite de Dieu (2.32-⁠33) et proclame le jugement des ennemis soumis sous ses pieds (2.34-⁠35; Psaume 110.1); c'est alors que l'Esprit perce les cœurs et ajoute trois mille âmes à l'Église (43-⁠89).</p><h3 class="intertitre" id="t3-jean-16-12-15-la-pre-authentification-du-nouveau-testament-par-l-esprit"><span class="intertitre__ref">Jean 16.12-⁠15</span>La pré-authentification du Nouveau Testament par l'Esprit</h3><p>Dans le sermon 43-⁠90, MacArthur lit 16.12-⁠15 comme le texte capital de la pré-authentification du Nouveau Testament : tout comme Jésus avait garanti le rappel fidèle de ses paroles en 14.26 (les Évangiles), il promet ici aux apôtres que l'Esprit complétera la révélation (les Actes, les Épîtres et l'Apocalypse). Quatre axes structurent l'exposition. Premièrement, <i>le besoin</i> (16.12) : les disciples ne pouvaient pas encore « porter » (<i>bastazō</i>, soulever un lourd fardeau comme une pierre) les mystères de la croix, de l'Église et de la nouvelle alliance, tant leur tristesse et leurs préjugés messianiques triomphalistes les aveuglaient encore (Jean 2.22; 12.16; 20.8; Luc 18.31-⁠34; 43-⁠90). Deuxièmement, <i>l'étendue</i> (16.13) : l'article défini dans « toute la vérité » désigne le corps complet, suffisant et clos de la révélation chrétienne, incluant « les choses à venir » (l'eschatologie néotestamentaire), sans qu'il soit permis d'y ajouter ni d'en retrancher quoi que ce soit (Deutéronome 4.2; 12.32; Apocalypse 22; 1 Corinthiens 2.6-⁠16; 43-⁠90). Troisièmement, <i>la source</i> (16.13-⁠15) : l'Esprit ne parle pas de sa propre initiative, mais transmet fidèlement ce qui appartient au Père et au Fils dans une parfaite unité trinitaire; rejeter l'autorité ou l'inerrance du Nouveau Testament revient donc à attaquer la Trinité entière (43-⁠90). Quatrièmement, <i>le but</i> (16.14) : « Il me glorifiera » montre que toute la révélation néotestamentaire est résolument christocentrique (Actes 18.28), ce qui n'autorise pas pour autant à forcer artificiellement des allégories christologiques dans chaque verset de l'Ancien Testament au mépris du sens littéral; quant aux croyants post-apostoliques, l'Esprit n'exerce plus envers eux un ministère d'inspiration de nouvelles révélations, mais d'illumination fidèle de l'Écriture achevée (1 Jean 2.20, 27; 43-⁠90).</p><h3 class="intertitre" id="t4-jean-16-16-24-de-la-tristesse-de-la-croix-a-la-joie-inalterable"><span class="intertitre__ref">Jean 16.16-⁠24</span>De la tristesse de la croix à la joie inaltérable</h3><p>Dans le sermon 43-⁠91, MacArthur souligne la tendresse du Souverain Sacrificateur qui, à la veille de sa propre agonie, se préoccupe de restaurer la joie de ses disciples pour les quelques heures d'obscurité qui les séparent du dimanche soir. Sur la parole énigmatique « Encore un peu de temps, et vous ne me verrez plus; et puis encore un peu de temps, et vous me verrez » (16.16-⁠19), MacArthur observe que les disciples associent directement cette promesse à « parce que je vais au Père » (16.17) : si la résurrection les ramène déjà à la joie, Jésus ne reste que quarante jours avant l'ascension; la vue durable et permanente promise en 16.16 et 16.22 pointe donc au-delà du tombeau vide vers le retour du Fils auprès du Père et la venue du Saint-Esprit à la Pentecôte, par qui Christ habite à jamais dans les siens (16.7; 14.18-⁠23; 43-⁠91). Pour expliquer la promesse « votre tristesse se changera en joie » (16.20), Jésus recourt à la comparaison frappante de la femme qui enfante (16.21) : MacArthur insiste sur le fait que la joie ne provient pas d'un événement nouveau venant effacer le premier, mais du <i>même</i> événement. C'est la croix elle-même qui plonge d'abord les disciples dans les pleurs tandis que le monde exulte, et c'est cette même croix qui, comprise à la lumière de la résurrection et de l'Esprit, enfante la rédemption et une joie que nul ne peut ravir (16.22; 43-⁠91). Enfin, « en ce jour-là » (16.23-⁠24), l'ère nouvelle inaugurée par la résurrection et la Pentecôte met fin aux questions perplexes des Onze et leur ouvre un accès direct au Père en prière au nom de Jésus, afin que leur joie atteigne sa plénitude (43-⁠91).</p><h3 class="intertitre" id="t5-jean-16-25-33-amour-du-pere-foi-fragile-et-victoire-assuree-sur-le-monde"><span class="intertitre__ref">Jean 16.25-⁠33</span>Amour du Père, foi fragile et victoire assurée sur le monde</h3><p>Dans le sermon 43-⁠92, MacArthur rassemble la conclusion du discours autour des trois réalités qui ancrent la paix et la joie au milieu des tribulations (<i>thlipsis</i>) : l'amour, la foi et l'espérance (1 Corinthiens 13.13). Il relève d'abord que l'impératif <i>tharseite</i> (« prenez courage », 16.33) n'apparaît dans tout le Nouveau Testament que sur les lèvres de Jésus seul. Premièrement, <i>l'amour</i> (16.25-⁠27) : après les figures voilées (<i>paroimia</i>), l'heure vient où Jésus parlera ouvertement (<i>parrēsia</i>) du Père à travers la révélation claire du Nouveau Testament. Surtout, Jésus écarte l'idée qu'il devrait fléchir un Père distant ou réticent (« je ne vous dis pas que je prierai le Père pour vous », 16.26), ce qui ruine toute notion de médiation humaine ou mariale (MacArthur citant par contraste le théologien catholique Ludwig Ott) : « car le Père lui-même vous aime » (<i>phileō</i>, affection familiale chaleureuse) parce qu'ils ont aimé le Fils et cru qu'il est sorti de Dieu (16.27; 43-⁠92). Deuxièmement, <i>la foi</i> (16.27-⁠32) : après le condensé magistral de l'incarnation, de la venue dans le monde et du retour vers le Père (16.28), les disciples confessent l'omniscience et l'origine divine de Jésus (16.29-⁠30; MacArthur cite Jean Calvin sur la portée sincère mais incomplète de leur élan). En 16.31, MacArthur lit <i>Arti pisteuete</i> comme une affirmation bienveillante (« Vous croyez maintenant ») plutôt que comme un doute ironique : leur foi est authentique, quoique encore faible et immature. Aussi Jésus leur annonce-t-il sans ménagement que l'heure de leur dispersion selon Zacharie 13.7 (Matthieu 26.56) est déjà là : ils le laisseront seul, mais le Père demeure avec lui (16.32), et leur foi fragile sera souverainement préservée (43-⁠92). Troisièmement, <i>l'espérance</i> (16.33) : le discours d'adieu s'achève sur le parfait victorieux « j’ai vaincu le monde » (<i>egō nenikēka ton kosmon</i>), triomphe déjà scellé sur le péché, Satan et la mort, dans lequel tout croyant puise la paix et la victoire par la foi (1 Jean 5.4-⁠5; 43-⁠92).</p></div><p class="marge__titre">Indices du texte</p><ul class="points"><li><b>Jean 16.1-⁠2 et 16.7.</b> L'avertissement d'ouverture (« afin qu’elles ne soient pas pour vous une occasion de chute », 16.1) et l'annonce de l'exclusion synagogale et du meurtre religieux (16.2) trouvent aussitôt leur remède dans la nécessité du départ de Christ pour l'envoi du Consolateur (« il vous est avantageux que je m’en aille », 16.7).</li><li><b>Jean 16.8-⁠11.</b> La structure tripartite introduite par <i>elenxei ton kosmon</i> (<i>peri hamartias</i>, <i>peri dikaiosynēs</i>, <i>peri kriseōs</i>) et ses trois causales en <i>hoti</i> fondent le réquisitoire judiciaire de l'Esprit sur l'incrédulité envers Christ, son retour auprès du Père et la sentence déjà prononcée contre Satan (<i>kekritai</i>).</li><li><b>Jean 16.12-⁠15.</b> L'incapacité provisoire des disciples à « porter » davantage (16.12), la promesse que l'Esprit de vérité les conduira dans « toute la vérité » (16.13) et la circulation Père-Fils-Esprit culminant sur « Il me glorifiera » (16.14-⁠15) fondent l'autorité trinitaire et christocentrique du Nouveau Testament.</li><li><b>Jean 16.20-⁠22.</b> L'image de la femme qui enfante montre que la tristesse des disciples n'est pas simplement remplacée par autre chose, mais transformée en une joie issue du même événement (« votre tristesse se changera en joie ») et qu'aucun adversaire ne peut ravir.</li><li><b>Jean 16.25-⁠28.</b> Le contraste entre <i>en paroimiais</i> et <i>parrēsia</i> (16.25), l'affection directe du Père (<i>autos gar ho Patēr philei hymas</i>, 16.27) et la synthèse christologique en quatre verbes (16.28) relient la clarté de la révélation nouvelle à l'intimité filiale du croyant.</li><li><b>Jean 16.31-⁠33.</b> La juxtaposition entre la faiblesse imminente des disciples dispersés (16.32), la présence constante du Père auprès du Fils et le parfait emphatique <i>egō nenikēka ton kosmon</i> (16.33) montre que la paix et le courage du croyant reposent sur la victoire de Christ, non sur sa propre force.</li></ul></div></div>
+</article>
+<div class="divider" aria-hidden="true"><span>◆</span></div>
+<article class="section reveal" id="renvois">
+<header class="sec-head"><p class="kicker">Échos bibliques</p><h2 class="sec-title">Renvois et passages parallèles</h2><p class="ref">Sept passages</p></header>
+<p class="lead">Sept passages éclairent le texte.</p><div class="renvois"><article class="renvoi"><div class="renvoi__head"><span class="renvoi__ref">Actes 2.22-⁠41</span><span class="renvoi__tag">Parallèle direct</span></div><p class="renvoi__desc">Accomplissement inaugural de Jean 16.7-⁠11 à la Pentecôte : Christ exalté à la droite de Dieu répand le Saint-Esprit promis (2.33), et la prédication de Pierre exerce le ministère de conviction sur le péché d'avoir rejeté Christ (2.22-⁠23), la justice du Seigneur exalté (2.32-⁠33) et le jugement de ses ennemis (2.34-⁠35, citant Psaume 110.1), amenant trois mille auditeurs percés au cœur à la conversion (43-⁠88, 43-⁠89).</p></article><article class="renvoi"><div class="renvoi__head"><span class="renvoi__ref">1 Corinthiens 2.6-⁠16 et 2 Pierre 1.20-⁠21</span><span class="renvoi__tag">Lien thématique</span></div><p class="renvoi__desc">Développent la promesse de 16.12-⁠15 en expliquant comment l'Esprit qui sonde les profondeurs de Dieu a révélé et inspiré les paroles apostoliques formant « toute la vérité » du Nouveau Testament, puis éclaire les croyants pour la recevoir (cf. aussi 1 Jean 2.20, 27; Deutéronome 4.2 et 12.32; 43-⁠90).</p></article><article class="renvoi"><div class="renvoi__head"><span class="renvoi__ref">Genèse 3.15 et Colossiens 2.15</span><span class="renvoi__tag">Arrière-plan AT</span></div><p class="renvoi__desc">Éclairent le verdict de 16.11 (« le prince de ce monde est jugé ») : la promesse originelle d'écrasement de la tête du serpent s'accomplit de manière décisive à la croix où Christ dépouille les dominations et les autorités, prélude au jugement final de Satan (cf. Hébreux 2.14; Apocalypse 20.10; 43-⁠89).</p></article><article class="renvoi"><div class="renvoi__head"><span class="renvoi__ref">Actes 26.9-⁠11 et Galates 1.13-⁠14</span><span class="renvoi__tag">Lien thématique</span></div><p class="renvoi__desc">Illustrent historiquement la prophétie de 16.2-⁠3 : avant de connaître Christ sur le chemin de Damas, Saul de Tarse persécutait les chrétiens jusque dans les synagogues avec la conviction religieuse de servir Dieu (<i>latreia</i>), démontrant la violence d'un zèle qui ignore le Père et le Fils (43-⁠88).</p></article><article class="renvoi"><div class="renvoi__head"><span class="renvoi__ref">Ésaïe 26.17-⁠18 et 66.7-⁠14</span><span class="renvoi__tag">Arrière-plan AT</span></div><p class="renvoi__desc">Parallèle canonique prophétique où les douleurs de l'enfantement débouchant soudain sur une joie qui console Jérusalem figurent l'intervention rédemptrice de Dieu; en Jean 16.21-⁠22, Jésus recourt à cette image de l'accouchement (rattachée par MacArthur à la douleur issue de Genèse 3 en 43-⁠91) pour enseigner que la douleur même de la croix enfante une joie inaltérable (43-⁠91).</p></article><article class="renvoi"><div class="renvoi__head"><span class="renvoi__ref">Zacharie 13.7 et Matthieu 26.31, 56</span><span class="renvoi__tag">Arrière-plan AT</span></div><p class="renvoi__desc">L'oracle du berger frappé et des brebis dispersées (cité explicitement en Matthieu 26.31) éclaire l'annonce de 16.32 (« vous serez dispersés chacun de son côté, et où vous me laisserez seul ») : même la fuite des disciples faibles accomplit le dessein souverain de Dieu lors de la Passion (43-⁠92).</p></article><article class="renvoi"><div class="renvoi__head"><span class="renvoi__ref">1 Jean 5.4-⁠5 et Romains 8.37</span><span class="renvoi__tag">Lien thématique</span></div><p class="renvoi__desc">Déploient la portée permanente du triomphe final de 16.33 (« j’ai vaincu le monde ») : Jean lui-même enseigne en 1 Jean 5.4-⁠5 que la victoire déjà remportée par le Fils de Dieu est communiquée par la foi à tous ceux qui sont nés de Dieu (cité par MacArthur en 43-⁠92), en harmonie avec le parallèle paulinien de Romains 8.37.</p></article></div>
+</article>
+<div class="divider" aria-hidden="true"><span>◆</span></div>
+<article class="section reveal" id="themes">
+<header class="sec-head"><p class="kicker">Doctrine</p><h2 class="sec-title">Thèmes théologiques</h2><p class="ref">Quatre axes</p></header>
+<p class="lead">Pour chaque thème, ce que le texte affirme, puis ce qu'il demande à l'assemblée.</p><div class="themes"><section class="theme"><h3 class="theme__title">Le ministère judiciaire du Saint-Esprit convainquant le monde</h3><div class="theme__grid"><div class="theme__part"><p class="theme__label">Dans le texte</p><p>Jésus déclare qu'il est avantageux pour ses disciples qu'il s'en aille afin de leur envoyer le consolateur (16.7), qui convaincra le monde en ce qui concerne le péché (« parce qu’ils ne croient pas en moi »), la justice (« parce que je vais au Père ») et le jugement (« parce que le prince de ce monde est jugé », 16.8-⁠11).</p></div><div class="theme__part"><p class="theme__label">Ancrage doctrinal</p><p>Pneumatologie et évangélisation : pleine divinité et personnalité du Saint-Esprit, ministère de conviction judiciaire agissant par la Parole proclamée, nécessité de la justice imputée de Christ et certitude du jugement divin (<i>Biblical Doctrine</i>; 43-⁠88, 43-⁠89).</p></div><div class="theme__part"><p class="theme__label">Révélation progressive</p><p>Dans la continuité des prophètes de l'Ancien Testament qui intentaient le procès de l'alliance à Israël (Ézéchiel 11) et du ministère de Jésus lui-même, l'Esprit répandu à la Pentecôte poursuit cette mise en accusation par la prédication de l'Église (Actes 2.22-⁠41) jusqu'au jugement dernier (Apocalypse 20; 43-⁠89).</p></div><div class="theme__part theme__part--app"><p class="theme__label">Pour votre assemblée</p><p>Votre évangélisation ne doit jamais émousser le message biblique sur l'incrédulité, l'insuffisance de toute justice humaine et la réalité du jugement : l'Esprit produit ses résultats souverains lorsque l'Église proclame fidèlement son propre message (43-⁠89).</p></div></div></section><section class="theme"><h3 class="theme__title">La pré-authentification trinitaire et la suffisance du Nouveau Testament</h3><div class="theme__grid"><div class="theme__part"><p class="theme__label">Dans le texte</p><p>Alors que les disciples ne peuvent encore porter tout ce que Jésus a à leur dire (16.12), il promet que l'Esprit de vérité les conduira « dans toute la vérité », ne parlant pas de lui-même mais prenant de ce qui appartient au Fils et au Père pour glorifier Christ et annoncer les choses à venir (16.13-⁠15), remplaçant bientôt les paraboles par une parole ouverte du Père (16.25).</p></div><div class="theme__part"><p class="theme__label">Ancrage doctrinal</p><p>Bibliologie et Trinité : inspiration plénière, inerrance, suffisance et clôture du canon apostolique, unité trinitaire dans la révélation, christocentrisme du Nouveau Testament et distinction rigoureuse entre l'inspiration apostolique unique et l'illumination permanente des croyants (<i>Biblical Doctrine</i>; 43-⁠90, 43-⁠92).</p></div><div class="theme__part"><p class="theme__label">Révélation progressive</p><p>Prolongeant l'interdiction vétérotestamentaire d'ajouter ou de retrancher à la Parole de Dieu (Deutéronome 4.2; 12.32) et la promesse de rappel des paroles de Jésus (Jean 14.26), cette promesse s'accomplit dans la rédaction inspirée des écrits apostoliques (1 Corinthiens 2.6-⁠16; 2 Pierre 1.20-⁠21) et se clôt sur l'avertissement d'Apocalypse 22.18-⁠19 (43-⁠90).</p></div><div class="theme__part theme__part--app"><p class="theme__label">Pour votre assemblée</p><p>Dans un climat religieux avide de nouvelles révélations privées ou prompt à douter de l'autorité scripturaire, ce texte ancre la confiance de votre assemblée dans la suffisance totale de la Bible et rappelle que tout véritable ministère de l'Esprit glorifie toujours Jésus-Christ (43-⁠90).</p></div></div></section><section class="theme"><h3 class="theme__title">La joie issue de la croix et l'accès direct au Père</h3><div class="theme__grid"><div class="theme__part"><p class="theme__label">Dans le texte</p><p>Jésus assure que les pleurs des disciples se changeront en une joie que nul ne leur ravira, comme la femme qui oublie sa souffrance lorsqu'elle donne le jour à l'enfant (16.20-⁠22), et qu'en ce jour-là ils demanderont directement au Père en son nom « afin que votre joie soit parfaite », car « le Père lui-même vous aime » parce qu'ils ont aimé le Fils et cru en lui (16.23-⁠27).</p></div><div class="theme__part"><p class="theme__label">Ancrage doctrinal</p><p>Sotériologie et vie de prière : expiation pénale substitutive de la croix comme source de la joie rédemptrice, médiation unique de Jésus-Christ (excluant tout intermédiaire humain ou marial), affection paternelle de Dieu pour ses enfants et prière confiante au nom du Fils (<i>Biblical Doctrine</i>; 43-⁠91, 43-⁠92).</p></div><div class="theme__part"><p class="theme__label">Révélation progressive</p><p>La douleur de l'enfantement, héritée de la malédiction de Genèse 3 (43-⁠91) et reprise en parallèle canonique dans les promesses prophétiques de joie messianique (Ésaïe 26.17-⁠18; 66.7-⁠14), devient à la croix la source même de la joie rédemptrice (43-⁠91), tandis que le voile déchiré ouvre l'accès direct auprès du Père (43-⁠92; cf. le parallèle d'Hébreux 4.16 et 10.19-⁠22).</p></div><div class="theme__part theme__part--app"><p class="theme__label">Pour votre assemblée</p><p>Les croyants éprouvés peuvent cesser de craindre un Père lointain qu'il faudrait apaiser : parce que la croix a réglé le péché et que le Père lui-même les chérit en son Fils, ils peuvent lui présenter leurs requêtes avec assurance et puiser en Christ une joie qu'aucune adversité n'enlève (43-⁠91, 43-⁠92).</p></div></div></section><section class="theme"><h3 class="theme__title">Foi fragile gardée et victoire assurée de Christ sur le monde</h3><div class="theme__grid"><div class="theme__part"><p class="theme__label">Dans le texte</p><p>Jésus prévient les disciples contre la chute devant la persécution religieuse (16.1-⁠4), résume sa venue du Père dans le monde et son retour au Père (16.28), accueille leur confession de foi tout en annonçant leur dispersion imminente qui le laissera seul avec le Père (16.29-⁠32), et conclut : « Vous aurez des tribulations dans le monde; mais prenez courage, j’ai vaincu le monde » (16.33).</p></div><div class="theme__part"><p class="theme__label">Ancrage doctrinal</p><p>Christologie et sotériologie : préexistence éternelle et mission rédemptrice du Fils, persévérance des saints malgré la faiblesse réelle des croyants, et victoire décisive de Christ sur le système mondial gouverné par Satan fondant la paix présente de l'Église (<i>Biblical Doctrine</i>; 43-⁠88, 43-⁠92).</p></div><div class="theme__part"><p class="theme__label">Révélation progressive</p><p>De la promesse initiale de victoire sur le serpent (Genèse 3.15) et de la dispersion prophétisée du troupeau (Zacharie 13.7; 43-⁠92), le triomphe de Christ à la croix se prolonge dans la victoire de la foi des croyants (1 Jean 5.4-⁠5; 43-⁠92), en écho au parallèle paulinien de Romains 8.37 et jusqu'à son règne final en Apocalypse 19-⁠22.</p></div><div class="theme__part theme__part--app"><p class="theme__label">Pour votre assemblée</p><p>Face aux pressions du monde et au constat lucide de leur propre faiblesse, vos auditeurs n'ont pas à s'appuyer sur la force de leurs résolutions : leur paix et leur courage reposent sur un Sauveur qui connaît leurs défaillances, les garde et a déjà vaincu le monde (43-⁠88, 43-⁠92).</p></div></div></section></div>
+</article>
+<div class="divider" aria-hidden="true"><span>◆</span></div>
+<article class="section section--conclusion reveal" id="reflexion">
+<header class="sec-head"><p class="kicker">Vers la chaire</p><h2 class="sec-title">Pistes de réflexion</h2><p class="ref">Six questions</p></header>
+<p class="lead">Non des réponses toutes faites, mais les tensions que la prédication devra tenir.</p><ol class="questions"><li>Préparez-vous votre assemblée avec assez de lucidité à l'exclusion sociale ou religieuse que peut entraîner la fidélité à Christ, afin que l'hostilité ne devienne jamais pour elle « une occasion de chute » (16.1-⁠4)?</li><li>Votre prédication de l'Évangile laisse-t-elle au Saint-Esprit son propre acte d'accusation (le péché d'incrédulité envers Christ, l'exigence de sa seule justice et la certitude du jugement), ou tend-elle à édulcorer ces trois réalités pour éviter d'offenser l'auditoire (16.8-⁠11)?</li><li>Comment aiderez-vous vos auditeurs à distinguer clairement la promesse unique d'inspiration donnée aux apôtres en 16.12-⁠15 (qui fonde la suffisance absolue du Nouveau Testament) du ministère permanent d'illumination par lequel l'Esprit glorifie toujours Christ à travers la Parole écrite?</li><li>Lorsque vous accompagnez des membres de votre assemblée qui traversent le deuil ou l'épreuve, comment utiliserez-vous l'image de l'enfantement (16.20-⁠22) pour orienter leur espérance vers la croix elle-même comme source d'une joie que nul ne peut ravir?</li><li>Quelles images erronées d'un Père distant ou difficile à fléchir faut-il corriger dans la vie de prière de votre Église à la lumière de l'assurance de Jésus : « le Père lui-même vous aime » (16.23-⁠27)?</li><li>Comment tiendrez-vous ensemble, dans votre exhortation finale sur 16.31-⁠33, l'humilité devant une foi encore fragile (prête à se disperser sous la pression) et le courage paisible qu'autorise la victoire déjà accomplie de Christ (« j’ai vaincu le monde »)?</li></ol>
+</article>
+
+</main>
+
+<footer class="footer">
+  <p class="footer__church">André-Guy Bruneau</p>
+  <p class="footer__line">Recherche exégétique · Jean 16 · 5 décembre 2026</p>
+  <p class="footer__line">Série «&nbsp;L'Évangile selon Jean&nbsp;»</p>
+  <p class="footer__line">Citations bibliques : Nouvelle Édition de Genève 1979 (NEG)</p>
+  <p class="footer__line"><a href="Recherche-MacArthur-Jean-16.pdf" target="_blank" rel="noopener">Version PDF&nbsp;↗</a></p>
+  <p class="footer__sdg">Soli Deo Gloria</p>
+</footer>
+
+<script>
+  // Barre de progression de lecture
+  var progress = document.getElementById('progress');
+  var navProgress = document.getElementById('navProgress');
+  var nav = document.getElementById('nav');
+  var hero = document.getElementById('hero');
+
+  function onScroll(){
+    var h = document.documentElement;
+    var max = h.scrollHeight - h.clientHeight;
+    var pct = max > 0 ? (h.scrollTop || document.body.scrollTop) / max * 100 : 0;
+    progress.style.width = pct + '%';
+    if (navProgress) navProgress.style.width = pct + '%';
+  }
+  window.addEventListener('scroll', onScroll, {passive:true});
+  onScroll();
+
+  // Apparition de la navigation après le hero
+  if ('IntersectionObserver' in window){
+    var navObs = new IntersectionObserver(function(entries){
+      entries.forEach(function(e){
+        if (e.isIntersecting) nav.classList.remove('show');
+        else nav.classList.add('show');
+      });
+    }, {rootMargin:'-70px 0px 0px 0px'});
+    navObs.observe(hero);
+
+    // Révélation au défilement
+    var revObs = new IntersectionObserver(function(entries){
+      entries.forEach(function(e){
+        if (e.isIntersecting){ e.target.classList.add('in'); revObs.unobserve(e.target); }
+      });
+    }, {rootMargin:'0px 0px -12% 0px'}); // pas de threshold : une section plus haute que 8 écrans n'atteindrait jamais 12 %
+    document.querySelectorAll('.reveal').forEach(function(el){ revObs.observe(el); });
+
+    // Section en cours : lien de navigation marqué (classe « actif », mise en forme par la page)
+    var liens = {};
+    document.querySelectorAll('.nav__links a').forEach(function(a){ liens[a.getAttribute('href').slice(1)] = a; });
+    var secObs = new IntersectionObserver(function(entries){
+      entries.forEach(function(e){
+        var a = liens[e.target.id];
+        if (!e.isIntersecting || !a) return;
+        Object.keys(liens).forEach(function(k){ liens[k].classList.remove('actif'); liens[k].removeAttribute('aria-current'); });
+        a.classList.add('actif'); a.setAttribute('aria-current', 'location');
+        var barre = a.parentNode;
+        barre.scrollLeft = a.offsetLeft - (barre.clientWidth - a.offsetWidth) / 2;
+      });
+    }, {rootMargin:'-40% 0px -55% 0px'});
+    document.querySelectorAll('main > article[id]').forEach(function(s){ secObs.observe(s); });
+
+    // Intertitre en cours : entrée du sommaire local marquée (classe « actif »)
+    var entrees = {};
+    document.querySelectorAll('.sommaire a').forEach(function(a){ entrees[a.getAttribute('href').slice(1)] = a; });
+    var titObs = new IntersectionObserver(function(entries){
+      entries.forEach(function(e){
+        if (!e.isIntersecting) return;
+        Object.keys(entrees).forEach(function(k){ entrees[k].classList.remove('actif'); });
+        entrees[e.target.id].classList.add('actif');
+      });
+    }, {rootMargin:'0px 0px -70% 0px'});
+    document.querySelectorAll('.intertitre[id]').forEach(function(t){ if (entrees[t.id]) titObs.observe(t); });
+  } else {
+    document.querySelectorAll('.reveal').forEach(function(el){ el.classList.add('in'); });
+  }
+</script>
+</body>
+</html>

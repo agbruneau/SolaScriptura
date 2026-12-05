@@ -1,0 +1,835 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Jean 6 · Le Pain de vie, la souveraineté du Père et le tri entre vrais et faux disciples · Recherche exégétique</title>
+<meta name="description" content="Recherche exégétique de Jean 6 dans la perspective de John MacArthur : Le Pain de vie, la souveraineté du Père et le tri entre vrais et faux disciples.">
+<meta name="author" content="André-Guy Bruneau">
+<style>
+  :root{
+    /* ---- Palette Noir + orange ---- */
+    --nuit:#0a0a0a;        /* fond noir profond */
+    --nuit-1:#121212;
+    --nuit-2:#1b1b1b;      /* panneaux */
+    --encre:#f3f0ec;       /* texte principal, contraste élevé */
+    --encre-doux:#c9c2ba;  /* texte secondaire, demeure lisible */
+    --or:#e8843c;          /* orange chaud (accent principal) */
+    --or-clair:#f6a85c;
+    --feuille:#f0b659;     /* ambre lumineux (accent secondaire) */
+    --feuille-vif:#f7c97a;
+    --filet:rgba(232,132,60,.28);
+    --filet-fort:rgba(232,132,60,.52);
+    /* Largeur de contenu proportionnelle : ~80% de l'écran sur grand écran,
+       plancher 58rem pour que mobile/tablette gardent une lecture confortable */
+    --max:max(58rem,80vw);
+  }
+
+  *{box-sizing:border-box;}
+  html{
+    scroll-behavior:smooth;-webkit-text-size-adjust:100%;
+    scrollbar-color:var(--or) var(--nuit);scrollbar-width:thin;
+  }
+
+  body{
+    margin:0;
+    font-family:"EB Garamond",Georgia,"Times New Roman",serif;
+    /* Lecture confortable pour personnes aînées : grands caractères, interligne aéré */
+    font-size:clamp(1.2rem,.95rem + .85vw,1.45rem);
+    line-height:1.85;
+    color:var(--encre);
+    background:var(--nuit);
+    background-image:
+      radial-gradient(120% 80% at 50% -10%, rgba(240,182,89,.10), transparent 55%),
+      radial-gradient(90% 60% at 85% 8%, rgba(232,132,60,.06), transparent 60%),
+      radial-gradient(100% 70% at 12% 35%, rgba(232,132,60,.05), transparent 58%);
+    background-attachment:fixed;
+    overflow-x:hidden;
+  }
+
+  /* Grain de parchemin, très discret pour ne pas gêner la lecture */
+  .grain{
+    position:fixed;inset:0;z-index:3;pointer-events:none;
+    opacity:.03;mix-blend-mode:overlay;
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+  /* Voile sombre sur les bords, pour la profondeur */
+  .vignette{
+    position:fixed;inset:0;z-index:1;pointer-events:none;
+    background:radial-gradient(135% 105% at 50% 35%, transparent 56%, rgba(0,0,0,.42) 100%);
+  }
+
+  a{color:var(--feuille);text-decoration:none;}
+  a:focus-visible,.nav__links a:focus-visible{outline:2px solid var(--or);outline-offset:3px;border-radius:3px;}
+
+  ::selection{background:rgba(232,132,60,.34);color:#fff;}
+  ::-webkit-scrollbar{width:12px;}
+  ::-webkit-scrollbar-track{background:var(--nuit);}
+  ::-webkit-scrollbar-thumb{background:linear-gradient(var(--or),#7a4218);border:3px solid var(--nuit);border-radius:10px;}
+  ::-webkit-scrollbar-thumb:hover{background:var(--or-clair);}
+
+  /* ---- Barre de progression ---- */
+  .progress{
+    position:fixed;top:0;left:0;height:3px;width:0;z-index:60;
+    background:linear-gradient(90deg,var(--or),var(--or-clair),var(--feuille));
+    box-shadow:0 0 12px rgba(232,132,60,.6);
+    transition:width .1s linear;
+  }
+
+  /* ---- Navigation ---- */
+  .nav{
+    position:fixed;top:0;left:0;right:0;z-index:50;
+    display:flex;align-items:center;gap:1.5rem;
+    padding:.85rem clamp(1rem,4vw,2.5rem);
+    background:rgba(10,10,10,.82);
+    backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);
+    border-bottom:1px solid var(--filet);
+    transform:translateY(-110%);
+    transition:transform .45s cubic-bezier(.2,.7,.2,1);
+  }
+  .nav.show{transform:translateY(0);}
+  /* Barre de progression de lecture, intégrée au bas de la navigation */
+  .nav__progress{
+    position:absolute;left:0;bottom:-1px;height:2px;width:0;
+    background:linear-gradient(90deg,var(--or),var(--or-clair),var(--feuille));
+    box-shadow:0 0 10px rgba(232,132,60,.55);
+    transition:width .1s linear;
+  }
+  .nav__logo{
+    flex:none;display:block;
+  }
+  .nav__logo img{height:clamp(2.2rem,2rem + 1vw,2.9rem);width:auto;display:block;}
+  .nav__brand{
+    font-family:"Cormorant Garamond",serif;font-size:1.55rem;font-weight:600;
+    letter-spacing:.16em;text-transform:uppercase;color:var(--or-clair);
+    white-space:nowrap;
+  }
+  .nav__links{
+    display:flex;gap:.15rem;margin-left:auto;
+    overflow-x:auto;scrollbar-width:none;-ms-overflow-style:none;
+  }
+  .nav__links::-webkit-scrollbar{display:none;}
+  .nav__links a{
+    position:relative;
+    font-size:.86rem;letter-spacing:.14em;text-transform:uppercase;
+    color:var(--encre-doux);padding:.5rem .8rem;border-radius:2px;
+    white-space:nowrap;transition:color .25s;
+  }
+  .nav__links a::after{
+    content:"";position:absolute;left:.8rem;right:.8rem;bottom:.18rem;height:1px;
+    background:var(--or);transform:scaleX(0);transform-origin:left;transition:transform .3s;
+  }
+  .nav__links a:hover{color:var(--or-clair);}
+  .nav__links a:hover::after{transform:scaleX(1);}
+
+  /* ---- Hero / page-titre ---- */
+  .hero{
+    position:relative;min-height:100svh;
+    display:flex;flex-direction:column;align-items:center;justify-content:center;
+    text-align:center;padding:6rem 1.4rem 4rem;
+  }
+  .hero__frame{
+    position:absolute;inset:clamp(.9rem,3.5vw,2.4rem);
+    border:1px solid var(--filet);pointer-events:none;
+    opacity:0;animation:frameIn 1.5s ease .15s forwards;
+  }
+  .hero__frame::before,.hero__frame::after{
+    content:"";position:absolute;width:16px;height:16px;
+  }
+  .hero__frame::before{top:-1px;left:-1px;border-top:2px solid var(--or);border-left:2px solid var(--or);}
+  .hero__frame::after{bottom:-1px;right:-1px;border-bottom:2px solid var(--or);border-right:2px solid var(--or);}
+
+  .hero__kicker{
+    font-size:clamp(.85rem,.65rem + .6vw,1rem);
+    letter-spacing:.42em;text-transform:uppercase;
+    color:var(--or);margin:0 0 .2em .42em;
+  }
+  .hero__title{
+    font-family:"Cormorant Garamond",serif;
+    font-weight:600;
+    font-size:clamp(3.8rem,8vw + 1rem,9rem);
+    line-height:1;letter-spacing:.04em;margin:0;
+    /* Espace bas/côtés pour que les jambages du J et du q ne soient pas rognés par background-clip:text */
+    padding:.06em .08em .2em;
+    background:linear-gradient(176deg,#f9e1bb 0%,var(--or-clair) 45%,var(--or) 100%);
+    -webkit-background-clip:text;background-clip:text;
+    color:transparent;-webkit-text-fill-color:transparent;
+    filter:drop-shadow(0 0 34px rgba(240,182,89,.30)) drop-shadow(0 2px 3px rgba(0,0,0,.5));
+  }
+  .ornament{
+    display:flex;align-items:center;justify-content:center;gap:1rem;
+    margin:1.7rem 0;color:var(--or);width:min(22rem,80%);
+  }
+  .ornament::before,.ornament::after{
+    content:"";height:1px;flex:1;
+    background:linear-gradient(90deg,transparent,var(--filet-fort),transparent);
+  }
+  .ornament span{font-size:.8rem;}
+
+  .hero__verse{
+    font-family:"Cormorant Garamond",serif;font-style:italic;
+    font-weight:500;
+    font-size:clamp(1.5rem,1.1rem + 1.5vw,2.25rem);
+    line-height:1.55;color:var(--encre);
+    max-width:max(46rem,72vw);margin:0 auto;
+    text-wrap:balance;
+  }
+  .hero__verse .q{color:var(--or);font-style:normal;}
+  .hero__ref{
+    margin-top:1.7rem;font-size:.95rem;letter-spacing:.28em;
+    text-transform:uppercase;color:var(--or);
+  }
+  .hero__series{
+    margin-top:2.6rem;font-size:.88rem;letter-spacing:.28em;
+    text-transform:uppercase;color:var(--encre-doux);
+  }
+  .hero__series b{color:var(--feuille);font-weight:600;}
+  .scrollcue{
+    position:absolute;bottom:1.7rem;left:50%;transform:translateX(-50%);
+    color:var(--or);font-size:1.3rem;opacity:.75;
+    animation:bob 2.4s ease-in-out infinite;
+  }
+  @keyframes bob{0%,100%{transform:translate(-50%,0);}50%{transform:translate(-50%,7px);}}
+
+  /* Entrée orchestrée du hero (douce) */
+  @keyframes riseIn{from{opacity:0;transform:translateY(18px);}to{opacity:1;transform:none;}}
+  @keyframes frameIn{from{opacity:0;}to{opacity:1;}}
+  .hero__kicker,.hero__title,.ornament,.hero__verse,.hero__ref,.hero__series,.hero__meta{
+    opacity:0;animation:riseIn .95s cubic-bezier(.2,.7,.2,1) forwards;
+  }
+  .hero__kicker{animation-delay:.15s;}
+  .hero__title{animation-delay:.3s;}
+  .ornament{animation-delay:.6s;}
+  .hero__verse{animation-delay:.75s;}
+  .hero__ref{animation-delay:1s;}
+  .hero__series{animation-delay:1.15s;}
+  .hero__meta{animation-delay:1.3s;}
+
+  /* ---- Sections ---- */
+  main{position:relative;z-index:2;}
+  .section{
+    max-width:var(--max);margin:0 auto;
+    padding:clamp(3.5rem,9vw,7rem) clamp(1.4rem,5vw,2rem);
+    scroll-margin-top:5rem;
+  }
+  .sec-head{text-align:center;margin-bottom:2.8rem;}
+  .sec-num{
+    display:flex;align-items:center;justify-content:center;gap:1rem;
+    font-family:"Cormorant Garamond",serif;font-weight:500;
+    font-size:clamp(2.8rem,2rem + 3vw,4.2rem);line-height:1;
+    color:var(--or);letter-spacing:.05em;margin-bottom:.4rem;
+    filter:drop-shadow(0 0 22px rgba(232,132,60,.28));
+  }
+  .sec-num::before,.sec-num::after{
+    content:"";width:clamp(1.6rem,6vw,3rem);height:1px;
+    background:linear-gradient(90deg,transparent,var(--filet-fort));
+  }
+  .sec-num::after{background:linear-gradient(90deg,var(--filet-fort),transparent);}
+  .kicker{
+    font-size:.95rem;letter-spacing:.3em;text-transform:uppercase;
+    color:var(--or);margin:0 0 .65rem;
+  }
+  .sec-title{
+    font-family:"Cormorant Garamond",serif;font-weight:600;
+    font-size:clamp(2.1rem,1.4rem + 2.6vw,3.2rem);line-height:1.12;
+    color:var(--encre);margin:0;text-wrap:balance;
+  }
+  .sec-head .sec-title::after{
+    content:"";display:block;width:2.6rem;height:1px;
+    background:var(--filet-fort);margin:1.2rem auto 0;
+  }
+  .ref{
+    margin:1rem 0 0;font-size:.92rem;letter-spacing:.2em;
+    text-transform:uppercase;color:var(--encre-doux);
+  }
+
+  .lead{
+    font-size:1.22em;line-height:1.72;color:#faf3ec;
+    font-weight:500;
+    border-left:3px solid var(--or);
+    padding-left:1.3rem;margin:0 0 2.2rem;
+    text-wrap:pretty;
+  }
+  .section p{margin:0 0 1.45rem;text-wrap:pretty;}
+  .section .body p:first-of-type::first-letter{
+    font-family:"Cormorant Garamond",serif;font-weight:600;
+    float:left;font-size:3.6em;line-height:.66;
+    padding:.06em .14em 0 0;margin-top:.04em;
+    color:var(--or-clair);
+    text-shadow:0 0 22px rgba(232,132,60,.32);
+  }
+
+  /* ---- Points de forme structurés (repérage rapide) ---- */
+  .points{list-style:none;margin:0 0 2.2rem;padding:0;}
+  .points li{
+    position:relative;margin:0 0 1.5rem;padding-left:2rem;
+    text-wrap:pretty;
+  }
+  .points li:last-child{margin-bottom:0;}
+  .points li::before{
+    content:"\25C6";position:absolute;left:.2rem;top:.55em;
+    font-size:.6em;color:var(--or);
+    filter:drop-shadow(0 0 8px rgba(232,132,60,.4));
+  }
+  .points b{color:var(--or-clair);font-weight:600;}
+
+  /* ---- Texte souligné (mise en évidence) ; ajouter .italique pour l'italique ---- */
+  .surligne{
+    text-decoration:underline;
+    text-decoration-color:var(--or);
+    text-decoration-thickness:.08em;
+    text-underline-offset:.18em;
+  }
+  .surligne.italique{font-style:italic;}
+
+  /* ---- Texte justifié (lecture confortable, gauche et droite) ----
+     `.section > p` et `.section .body p` visent le corps du texte sans
+     toucher aux titres : les <p> de .sec-head sont des petits-enfants
+     de .section et restent donc centrés. */
+  .lead,.points li,.section > p,.section .body p{
+    text-align:justify;-webkit-hyphens:auto;hyphens:auto;
+  }
+
+  /* ---- Versets ---- */
+  .verses{margin:2.4rem 0;}
+  .verse{
+    position:relative;margin:0 0 1.1rem;
+    padding:1.3rem 1.4rem 1.3rem 1.6rem;
+    background:linear-gradient(180deg,rgba(232,132,60,.07),rgba(232,132,60,.03));
+    border:1px solid var(--filet);border-left:3px solid var(--or);
+    border-radius:0 5px 5px 0;
+    transition:border-left-color .3s,transform .3s,background .3s;
+  }
+  .verse:hover{border-left-color:var(--or-clair);transform:translateX(3px);}
+  .verse__text{
+    font-family:"Cormorant Garamond",serif;font-style:italic;
+    font-size:1.25em;line-height:1.55;color:var(--encre);margin:0;
+  }
+  .verse__text::before{content:"\201C";color:var(--or);font-size:1.1em;}
+  .verse__text::after{content:"\201D";color:var(--or);font-size:1.1em;}
+  .verse__ref{
+    display:block;margin-top:.8rem;
+    font-family:"EB Garamond",serif;font-style:normal;
+    font-size:.82rem;letter-spacing:.2em;text-transform:uppercase;
+    color:var(--or);
+  }
+
+  /* ---- Séparateur ---- */
+  .divider{
+    display:flex;align-items:center;justify-content:center;gap:1.4rem;
+    max-width:var(--max);margin:0 auto;
+    padding:0 2rem;color:var(--or);
+  }
+  .divider::before,.divider::after{
+    content:"";height:1px;width:min(7rem,22%);
+    background:linear-gradient(90deg,transparent,var(--filet-fort),transparent);
+  }
+  .divider span{font-size:.8rem;}
+
+  /* Variantes intro / conclusion */
+  .section--intro .sec-title,.section--conclusion .sec-title{color:var(--or-clair);}
+
+  /* ---- Pied de page ---- */
+  .footer{
+    position:relative;z-index:2;text-align:center;
+    border-top:1px solid var(--filet);
+    margin-top:2rem;padding:3.6rem 1.4rem 3.2rem;
+    background:linear-gradient(180deg,transparent,rgba(16,16,16,.7));
+  }
+  .footer__logo{
+    display:block;width:auto;
+    height:clamp(5rem,12vw,7rem);
+    margin:0 auto 1.6rem;
+  }
+  .footer__church{
+    font-family:"Cormorant Garamond",serif;font-size:1.7rem;font-weight:600;
+    letter-spacing:.04em;color:var(--encre);margin:0 0 .3rem;
+  }
+  .footer__line{font-size:1rem;color:var(--encre-doux);margin:.2rem 0;}
+  .footer__sdg{
+    margin-top:1.8rem;font-size:.86rem;letter-spacing:.36em;
+    text-transform:uppercase;color:var(--or);
+  }
+
+  /* ---- Révélation au défilement (groupes de contenu en cascade douce) ---- */
+  .reveal > *{
+    opacity:0;transform:translateY(16px);
+    transition:opacity .75s ease,transform .75s cubic-bezier(.2,.7,.2,1);
+  }
+  .reveal.in > *{opacity:1;transform:none;}
+  .reveal.in > *:nth-child(1){transition-delay:.04s;}
+  .reveal.in > *:nth-child(2){transition-delay:.13s;}
+  .reveal.in > *:nth-child(3){transition-delay:.22s;}
+  .reveal.in > *:nth-child(4){transition-delay:.31s;}
+  .reveal.in > *:nth-child(5){transition-delay:.40s;}
+  .reveal.in > *:nth-child(6){transition-delay:.49s;}
+
+  @media (max-width:560px){
+    .nav__brand{font-size:1.3rem;}
+    .lead{padding-left:1rem;}
+  }
+  @media (prefers-reduced-motion:reduce){
+    html{scroll-behavior:auto;}
+    .reveal > *{opacity:1;transform:none;transition:none;}
+    .scrollcue{animation:none;}
+    .hero__kicker,.hero__title,.ornament,.hero__verse,.hero__ref,.hero__series,.hero__meta,.hero__frame{
+      opacity:1;animation:none;
+    }
+  }
+
+  /* ============================================================
+     COMPOSANTS PROPRES À LA PAGE DE RECHERCHE
+     (s'ajoutent au gabarit, dans le même langage visuel)
+     ============================================================ */
+
+  /* Titre-héros thématique (plus long) + marque de nav (référence) */
+  .hero__title{font-size:clamp(3rem,5vw + 1.4rem,6rem);text-wrap:balance;}
+  .nav__brand{font-size:clamp(1.05rem,.9rem + .55vw,1.4rem);letter-spacing:.08em;}
+  .hero__meta{
+    margin-top:1.4rem;font-size:.8rem;letter-spacing:.26em;
+    text-transform:uppercase;color:var(--encre-doux);
+  }
+
+  /* ---- Tableau des mots-clés ---- */
+  .table-wrap{
+    margin:2.4rem 0 0;overflow-x:auto;-webkit-overflow-scrolling:touch;
+    border:1px solid var(--filet);border-radius:6px;
+  }
+  .mots{border-collapse:collapse;width:100%;min-width:52rem;}
+  .mots th,.mots td{
+    padding:1rem 1.15rem;text-align:left;vertical-align:top;
+    border-bottom:1px solid var(--filet);
+  }
+  .mots thead th{
+    background:var(--nuit-2);
+    font-family:"Cormorant Garamond",serif;font-weight:600;
+    font-size:.82rem;letter-spacing:.14em;text-transform:uppercase;
+    color:var(--or);border-bottom:1px solid var(--filet-fort);
+    white-space:nowrap;
+  }
+  .mots tbody tr:last-child td{border-bottom:none;}
+  .mots tbody tr:hover{background:rgba(232,132,60,.045);}
+  .mots td{font-size:.98rem;line-height:1.6;color:var(--encre-doux);}
+  .mot-fr{display:block;font-weight:600;color:var(--encre);}
+  .mot-gr{
+    display:block;margin-top:.25rem;
+    font-family:"Cormorant Garamond",serif;font-style:italic;
+    font-size:1.12em;color:var(--or-clair);
+  }
+  .col-sens{min-width:12rem;color:var(--encre);}
+  .trad{display:flex;flex-direction:column;gap:.3rem;font-size:.84rem;white-space:nowrap;}
+  .trad b{color:var(--or-clair);font-weight:600;letter-spacing:.03em;}
+
+  /* ---- Renvois / passages parallèles ---- */
+  .renvois{display:grid;gap:1.1rem;margin:2.4rem 0 0;grid-template-columns:1fr;}
+  @media (min-width:48rem){.renvois{grid-template-columns:1fr 1fr;}}
+  .renvoi{
+    border:1px solid var(--filet);border-left:3px solid var(--or);
+    border-radius:0 6px 6px 0;padding:1.1rem 1.3rem;
+    background:linear-gradient(180deg,rgba(232,132,60,.06),rgba(232,132,60,.015));
+  }
+  .renvoi__head{
+    display:flex;align-items:baseline;justify-content:space-between;
+    gap:.7rem;flex-wrap:wrap;margin-bottom:.55rem;
+  }
+  .renvoi__ref{
+    font-family:"Cormorant Garamond",serif;font-weight:600;
+    font-size:1.2rem;color:var(--or-clair);letter-spacing:.02em;
+  }
+  .renvoi__tag{
+    font-size:.66rem;letter-spacing:.16em;text-transform:uppercase;
+    color:var(--or);border:1px solid var(--filet-fort);
+    border-radius:999px;padding:.22rem .65rem;white-space:nowrap;
+  }
+  .renvoi__desc{margin:0;font-size:.95rem;line-height:1.6;color:var(--encre-doux);text-align:justify;hyphens:auto;}
+
+  /* ---- Thèmes théologiques (deux volets : texte / assemblée) ---- */
+  .theme{
+    margin:0;padding:1.6rem 1.7rem 1.5rem;
+    border:1px solid var(--filet);border-radius:9px;
+    background:linear-gradient(180deg,rgba(27,27,27,.55),rgba(18,18,18,.35));
+  }
+  .theme + .theme{margin-top:1.6rem;}
+  .theme__title{
+    display:flex;align-items:center;gap:.75rem;margin:0 0 1.2rem;
+    font-family:"Cormorant Garamond",serif;font-weight:600;
+    font-size:clamp(1.4rem,1.1rem + .9vw,1.8rem);color:var(--or-clair);
+  }
+  .theme__title::before{
+    content:"\25C6";font-size:.52em;color:var(--or);
+    filter:drop-shadow(0 0 8px rgba(232,132,60,.4));
+  }
+  .theme__grid{display:grid;gap:1.2rem;}
+  @media (min-width:47rem){.theme__grid{grid-template-columns:1fr 1fr;align-items:start;}}
+  .theme__label{
+    display:flex;align-items:center;gap:.6rem;margin:0 0 .55rem;
+    font-size:.74rem;letter-spacing:.2em;text-transform:uppercase;color:var(--or);
+  }
+  .theme__label::after{content:"";flex:1;height:1px;background:var(--filet);}
+  .theme__part p{margin:0;font-size:.95rem;line-height:1.64;color:var(--encre-doux);text-align:justify;hyphens:auto;}
+  .theme__part--app{
+    padding:1.05rem 1.15rem;border:1px solid var(--filet);border-radius:6px;
+    background:linear-gradient(180deg,rgba(232,132,60,.07),transparent);
+  }
+
+  /* ---- Pistes de réflexion (questions numérotées) ---- */
+  .questions{list-style:none;counter-reset:q;margin:2.4rem 0 0;padding:0;display:grid;gap:1.5rem;}
+  .questions li{
+    position:relative;counter-increment:q;padding-left:3.6rem;
+    text-align:justify;-webkit-hyphens:auto;hyphens:auto;
+  }
+  .questions li::before{
+    content:counter(q);position:absolute;left:0;top:-.15rem;
+    width:2.5rem;height:2.5rem;display:flex;align-items:center;justify-content:center;
+    font-family:"Cormorant Garamond",serif;font-weight:600;font-size:1.35rem;
+    color:var(--or);border:1px solid var(--filet-fort);border-radius:50%;
+    background:rgba(232,132,60,.06);
+    filter:drop-shadow(0 0 10px rgba(232,132,60,.18));
+  }
+
+  /* ============================================================
+     PAGE DE RECHERCHE : ERGONOMIE DE LECTURE (body.recherche)
+     Mêmes grands caractères, mais une colonne de texte d'environ
+     70 caractères; cartes, grilles et tableaux gardent plus de
+     largeur. Sans effet sur les autres pages du gabarit.
+     ============================================================ */
+  .recherche{--max:66rem;--colonne:44rem;}
+  .recherche .section > .lead,.recherche .section > .body,.recherche .section > p,
+  .recherche .verses,.recherche .points,.recherche .questions,
+  .recherche .sommaire,.recherche .sources,.recherche .mots-index,.recherche .mots-legende{
+    max-width:var(--colonne);margin-left:auto;margin-right:auto;
+  }
+  .recherche .lead{font-size:1.12em;}
+  .recherche .verse__text::before{content:"\00AB\00A0";}
+  .recherche .verse__text::after{content:"\00A0\00BB";}
+  .recherche .renvoi__desc,.recherche .theme__part p{font-size:1.04rem;line-height:1.7;}
+  .recherche .nav__links a.actif{color:var(--or-clair);}
+  .recherche .nav__links a.actif::after{transform:scaleX(1);}
+
+  /* Intertitres du corps (un par texte étudié) */
+  .intertitre{
+    font-family:"Cormorant Garamond",serif;font-weight:600;
+    font-size:clamp(1.55rem,1.2rem + 1vw,2rem);line-height:1.15;color:var(--or-clair);
+    margin:3.4rem 0 1.2rem;padding-top:1.6rem;border-top:1px solid var(--filet);
+    scroll-margin-top:5.5rem;text-wrap:balance;
+  }
+  .intertitre__ref{
+    display:block;margin-bottom:.45rem;
+    font-family:"EB Garamond",serif;font-weight:500;font-size:.46em;
+    letter-spacing:.24em;text-transform:uppercase;color:var(--or);
+  }
+  .recherche .body p.p-cle{margin-top:2.2rem;}
+  .recherche .body p.p-cle > b:first-child{color:var(--or-clair);}
+
+  /* Sommaire local d'une section */
+  .sommaire{margin-bottom:2.2rem;padding:1.15rem 1.3rem 1.3rem;border:1px solid var(--filet);border-radius:8px;
+    background:linear-gradient(180deg,rgba(27,27,27,.6),rgba(18,18,18,.3));}
+  .sommaire__titre{margin:0 0 .8rem !important;font-size:.74rem;letter-spacing:.24em;text-transform:uppercase;color:var(--or);text-align:left !important;}
+  .sommaire ol{list-style:none;margin:0;padding:0;counter-reset:s;
+    display:grid;gap:.55rem;grid-template-columns:repeat(auto-fill,minmax(12.5rem,1fr));}
+  .sommaire li{counter-increment:s;}
+  .sommaire a{position:relative;display:flex;flex-direction:column;height:100%;
+    padding:.55rem .8rem .6rem 2.3rem;border:1px solid var(--filet);border-radius:6px;
+    color:var(--encre);line-height:1.3;transition:border-color .25s,background .25s;}
+  .sommaire a::before{content:counter(s);position:absolute;left:.8rem;top:.5rem;
+    font-family:"Cormorant Garamond",serif;font-weight:600;font-size:1.15rem;color:var(--or);}
+  .sommaire a:hover{border-color:var(--or);background:rgba(232,132,60,.07);}
+  .sommaire__ref{font-size:.68rem;letter-spacing:.16em;text-transform:uppercase;color:var(--or);}
+  .sommaire__lib{font-size:1.02rem;}
+
+  /* Sources repliables : le niveau reste visible */
+  .sources{margin-bottom:2.6rem;border:1px solid var(--filet);border-radius:8px;background:rgba(18,18,18,.35);}
+  .sources > summary{
+    cursor:pointer;list-style:none;display:flex;align-items:center;gap:.8rem;
+    padding:.85rem 1.2rem;font-size:1rem;color:var(--encre-doux);
+  }
+  .sources > summary::-webkit-details-marker{display:none;}
+  .sources > summary::after{content:"+";margin-left:auto;font-size:1.4rem;line-height:1;color:var(--or);}
+  .sources[open] > summary::after{content:"\2212";}
+  .sources > summary:hover{color:var(--encre);}
+  .sources__niveau{
+    flex:none;padding:.18rem .7rem;border-radius:999px;background:var(--or);color:var(--nuit);
+    font-size:.72rem;font-weight:600;letter-spacing:.16em;text-transform:uppercase;
+  }
+  .sources__corps{padding:0 1.2rem 1.2rem;}
+  .sources__corps p{font-size:1rem;line-height:1.65;color:var(--encre-doux);text-align:justify;hyphens:auto;}
+  .sources .table-wrap{margin-top:1rem;}
+  .sources .mots{min-width:0;}
+
+  /* Mots-clés : une carte par mot (fiche de dictionnaire) */
+  .mots-index{display:flex;flex-wrap:wrap;justify-content:center;gap:.5rem;margin-bottom:1rem;}
+  .mots-index a{padding:.3rem .9rem;border:1px solid var(--filet-fort);border-radius:999px;
+    font-size:.95rem;color:var(--encre);transition:border-color .25s,color .25s;}
+  .mots-index a:hover{border-color:var(--or);color:var(--or-clair);}
+  .mots-legende{margin-bottom:2rem !important;font-size:.92rem;font-style:italic;color:var(--encre-doux);text-align:center !important;}
+  .mots-cartes{display:grid;gap:1.4rem;}
+  .mot{
+    display:grid;gap:1rem 2.2rem;align-content:start;padding:1.5rem 1.6rem;
+    border:1px solid var(--filet);border-left:3px solid var(--or);border-radius:0 8px 8px 0;
+    background:linear-gradient(180deg,rgba(27,27,27,.6),rgba(18,18,18,.35));scroll-margin-top:5.5rem;
+  }
+  @media (min-width:56rem){
+    .mot{grid-template-columns:15rem 1fr;grid-template-rows:auto auto 1fr;}
+    .mot__champ{grid-column:2;grid-row:1 / span 3;}
+  }
+  .mot__fr{margin:0;font-family:"Cormorant Garamond",serif;font-weight:600;font-size:1.75rem;line-height:1.15;color:var(--or-clair);}
+  .mot__translit{margin:.25rem 0 0 !important;font-family:"Cormorant Garamond",serif;font-style:italic;font-size:1.3rem;color:var(--feuille);}
+  .mot__sens{margin:0 !important;font-size:1rem;line-height:1.5;color:var(--encre);}
+  .mot__label{display:block;margin-bottom:.2rem;font-size:.7rem;letter-spacing:.2em;text-transform:uppercase;color:var(--or);}
+  .mot__champ{margin:0 !important;font-size:1.04rem;line-height:1.72;color:var(--encre-doux);text-align:justify;hyphens:auto;}
+  .mot__trad{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:.4rem;align-self:start;}
+  .mot__trad li{padding:.15rem .55rem;border:1px solid var(--filet);border-radius:4px;font-size:.86rem;color:var(--encre-doux);}
+  .mot__trad b{margin-right:.3rem;font-size:.86em;font-weight:600;letter-spacing:.04em;color:var(--or);}
+  .mot__trad li.ecart{border-color:var(--or);background:rgba(232,132,60,.12);color:var(--encre);}
+  @media (max-width:560px){.mot{padding:1.2rem 1.1rem;}}
+
+  /* Texte et marge : une colonne sur petit écran (ordre de lecture du balisage);
+     sur grand écran, texte à gauche (~75 caractères), marge à droite
+     (versets, détails, sommaire), collante quand elle accompagne un long texte. */
+  .recherche .grille{max-width:var(--colonne);margin:0 auto;}
+  .sommaire a.actif{border-color:var(--or);background:rgba(232,132,60,.13);}
+  .marge__titre{
+    margin:0 0 1.2rem !important;font-size:.8rem;letter-spacing:.2em;
+    text-transform:uppercase;color:var(--or);
+  }
+
+  /* État du texte, Structure et grammaire : variantes en fiches (comme .mot), témoins
+     et observations entre filets, plan à gouttière de références. Ces blocs, chargés
+     de translittérations, sont alignés à gauche : pas de rivières. */
+  h3.marge__titre{font-family:inherit;font-weight:500;line-height:1.4;}
+  h3.marge__titre:not(:first-child){margin-top:2.6rem !important;}
+  .critique{max-width:var(--colonne,46rem);margin:0 auto;}  /* sermon-series : section sans grille */
+  .grille--apparat > .grille__texte + .grille__marge{margin-top:2.6rem;}  /* une colonne : la marge suit le texte */
+  .grille--apparat > .grille__texte{padding-top:1.2rem;}
+  .grille--apparat .lead,.critique .lead{text-align:left;}
+  .rangs dd,.temoins li,.encadre p,.section .plan p,.observations dd{
+    margin:0;text-align:left;-webkit-hyphens:auto;hyphens:auto;overflow-wrap:break-word;text-wrap:pretty;
+  }
+  .variante{padding:1.2rem 1.5rem .5rem;border:1px solid var(--filet);border-left:3px solid var(--or);
+    border-radius:0 8px 8px 0;background:linear-gradient(180deg,rgba(27,27,27,.6),rgba(18,18,18,.35));}
+  .variante + .variante{margin-top:1.3rem;}
+  .variante__ref,.observations dt{font-family:"Cormorant Garamond",serif;font-weight:600;line-height:1.2;color:var(--or-clair);}
+  .variante__ref{margin:0 0 .6rem;font-size:1.45rem;}
+  .rangs{margin:0;}
+  .rangs > div{display:grid;grid-template-columns:5.6rem minmax(0,1fr);column-gap:1.2rem;padding:.75rem 0;border-top:1px solid var(--filet);}
+  .rangs dt{padding-top:.3rem;}
+  .rangs dd{font-size:.9em;line-height:1.7;color:var(--encre-doux);}
+  .rangs .rangs__portee{color:var(--encre);}
+  .temoins{list-style:none;margin:0 0 2.2rem;padding:0;border-bottom:1px solid var(--filet);}
+  .temoins li{padding:.75rem 0;border-top:1px solid var(--filet);font-size:.9em;line-height:1.62;color:var(--encre-doux);}
+  .encadre{padding:1.15rem 1.3rem 1.3rem;border:1px solid var(--filet);border-radius:8px;
+    background:linear-gradient(180deg,rgba(27,27,27,.6),rgba(18,18,18,.3));}
+  .encadre .marge__titre{margin-bottom:.7rem !important;}
+  .encadre p{font-size:.9em;line-height:1.65;color:var(--encre-doux);}
+  /* Plan : références en gouttière, un filet et un losange par mouvement, le marqueur sous son titre */
+  .plan{--gouttiere:9.6rem;--ecart:1.3rem;list-style:none;margin:0;padding:0;}
+  .plan li{position:relative;display:grid;grid-template-columns:var(--gouttiere) minmax(0,1fr);column-gap:var(--ecart);}
+  .plan li::before{content:"";position:absolute;left:calc(var(--gouttiere) + var(--ecart) - .22rem);top:.62rem;
+    width:.45rem;height:.45rem;background:var(--or);transform:rotate(45deg);}
+  .section .plan .plan__ref{padding-top:.05rem;text-align:right;font-family:"Cormorant Garamond",serif;font-weight:600;
+    font-size:1.25rem;line-height:1.2;color:var(--or-clair);}
+  .plan__ref span{white-space:nowrap;}
+  .plan__corps{padding:0 0 1.6rem 1.5rem;border-left:1px solid var(--filet-fort);}
+  .plan li:last-child .plan__corps{padding-bottom:.2rem;}
+  .plan li:first-child,.plan li:first-child .plan__corps{border-image:linear-gradient(transparent .7rem,var(--filet-fort) 0) 1;}
+  .section .plan .plan__titre{margin-bottom:.55rem;font-family:"Cormorant Garamond",serif;font-weight:600;
+    font-size:1.3rem;line-height:1.3;color:var(--encre);text-wrap:balance;}
+  .section .plan .plan__marqueur{font-size:.9em;line-height:1.62;color:var(--encre-doux);}
+  .rangs dt,.plan__marqueur .mot__label{font-size:.8rem;}
+  .observations{margin:0;}
+  .observations > div + div{margin-top:1.4rem;padding-top:1.3rem;border-top:1px solid var(--filet);}
+  .observations dt{margin-bottom:.4rem;font-size:1.25rem;}
+  .observations dd{font-size:.9em;line-height:1.72;color:var(--encre-doux);}
+  @media (max-width:35rem){
+    .rangs > div{grid-template-columns:1fr;}
+    .rangs dt{padding-top:0;}
+    .variante{padding:1rem 1.1rem .4rem;}
+    .plan li{display:block;padding:0 0 1.4rem 1.3rem;border-left:1px solid var(--filet-fort);}
+    .plan li:last-child{padding-bottom:.2rem;}
+    .plan li::before{left:-.25rem;top:.45rem;}
+    .section .plan .plan__ref{margin-bottom:.25rem;text-align:left;}
+    .plan__corps,.plan li:last-child .plan__corps{padding:0;border:0;}
+  }
+  @media (min-width:72rem){
+    .recherche{--max:min(96vw,100rem);--large:96rem;}
+    /* Sections à grille : l'exergue, l'index et la légende s'alignent sur la grille */
+    .recherche .section > .lead,.recherche .mots-index,.recherche .mots-legende{max-width:var(--large);}
+    .recherche .mots-index{justify-content:flex-start;}
+    .recherche .mots-legende{text-align:left !important;}
+    .recherche .grille{
+      max-width:var(--large);display:grid;align-items:start;
+      grid-template-columns:minmax(0,48rem) minmax(18rem,1fr);
+      grid-template-rows:auto 1fr;grid-template-areas:"tete marge" "texte marge";
+      column-gap:clamp(2.5rem,4vw,4.5rem);
+    }
+    .recherche .grille--apparat{grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);}
+    .grille--apparat > .grille__texte + .grille__marge{margin-top:0;}
+    .grille__tete{grid-area:tete;}
+    .grille__texte{grid-area:texte;}
+    .grille__marge{grid-area:marge;}
+    .grille__marge > :first-child{margin-top:0;}
+    .grille__marge--collante{
+      position:sticky;top:5.5rem;max-height:calc(100vh - 7rem);
+      overflow-y:auto;scrollbar-width:thin;
+    }
+    .grille__marge .sommaire ol{grid-template-columns:1fr;}
+    .recherche .mots-cartes{max-width:var(--large);margin:0 auto;grid-template-columns:1fr 1fr;}
+    .recherche .mot{grid-template-columns:1fr;grid-template-rows:none;}
+    .recherche .mot__champ{grid-column:auto;grid-row:auto;}
+    .recherche .renvois{max-width:var(--large);margin-left:auto;margin-right:auto;grid-template-columns:repeat(3,1fr);}
+    /* Thèmes : trois fiches par rangée, volets empilés (lignes d'environ 60 caractères) */
+    .recherche .themes{max-width:var(--large);margin:0 auto;display:grid;gap:1.6rem;grid-template-columns:repeat(3,1fr);}
+    .recherche .themes .theme + .theme{margin-top:0;}
+    .recherche .themes .theme__grid{grid-template-columns:1fr;}
+    .recherche .themes .theme__title{align-items:baseline;line-height:1.25;}
+    .recherche .questions{max-width:var(--large);grid-template-columns:1fr 1fr;column-gap:3.5rem;}
+  }
+</style>
+</head>
+<body class="recherche">
+<div class="grain" aria-hidden="true"></div>
+<div class="vignette" aria-hidden="true"></div>
+<div class="progress" id="progress" aria-hidden="true"></div>
+
+<header class="nav" id="nav">
+  <div class="nav__progress" id="navProgress" aria-hidden="true"></div>
+  <a class="nav__brand" href="#hero">Jean 6</a>
+  <nav class="nav__links" aria-label="Sections"><a href="#contexte">Contexte</a><a href="#arriere-plan">Arrière-plan</a><a href="#texte">Texte</a><a href="#structure">Structure</a><a href="#mots-cles">Mots-clés</a><a href="#commentateurs">Commentateurs</a><a href="#renvois">Parallèles</a><a href="#themes">Thèmes</a><a href="#reflexion">Réflexion</a></nav>
+</header>
+
+<main>
+  <section class="hero" id="hero">
+    <div class="hero__frame" aria-hidden="true"></div>
+    <p class="hero__kicker">Recherche · <span style="white-space:nowrap">Jean 6</span></p>
+    <h1 class="hero__title">Le Pain de vie, la souveraineté du Père et le tri entre vrais et faux disciples</h1>
+    <div class="ornament" aria-hidden="true"><span>◆</span></div>
+    <p class="hero__verse"><span class="q">«</span>&nbsp;Jésus leur dit: Je suis le pain de vie. Celui qui vient à moi n’aura jamais faim, et celui qui croit en moi n’aura jamais soif.&nbsp;<span class="q">»</span></p>
+    <p class="hero__ref">Jean 6.35 · NEG</p>
+    <p class="hero__series">Série : <b>L'Évangile selon Jean</b></p>
+    <p class="hero__meta">Recherche exégétique · 5 décembre 2026 · André-Guy Bruneau</p>
+    <div class="scrollcue" aria-hidden="true">↓</div>
+  </section>
+
+<article class="section section--intro reveal" id="contexte">
+<header class="sec-head"><p class="kicker">Le passage</p><h2 class="sec-title">Contexte du passage</h2><p class="ref">Jean 6</p></header>
+<div class="grille"><div class="grille__tete"><p class="lead">Jean 6 marque le tournant dramatique du ministère galiléen de Jésus : en deux jours à peine, l'apogée de sa popularité autour de la multiplication des pains (6.1-⁠15) se renverse en une défection massive dans la synagogue de Capernaüm (6.60-⁠66), ne laissant auprès de lui que les Douze, parmi lesquels se cache déjà Judas le traître (6.67-⁠71).</p></div><aside class="grille__marge"><div class="verses"><figure class="verse"><p class="verse__text">Après cela, Jésus s’en alla de l’autre côté de la mer de Galilée, ou mer de Tibériade.</p><cite class="verse__ref">Jean 6.1 · NEG</cite></figure><figure class="verse"><p class="verse__text">Une grande foule le suivait, parce qu’elle voyait les miracles qu’il opérait sur les malades.</p><cite class="verse__ref">Jean 6.2 · NEG</cite></figure><figure class="verse"><p class="verse__text">Jésus monta sur la montagne, et là il s’assit avec ses disciples.</p><cite class="verse__ref">Jean 6.3 · NEG</cite></figure><figure class="verse"><p class="verse__text">Or, la Pâque, la fête des Juifs était proche.</p><cite class="verse__ref">Jean 6.4 · NEG</cite></figure><figure class="verse"><p class="verse__text">Ayant levé les yeux, et voyant qu’une grande foule venait à lui, Jésus dit à Philippe: Où achèterons-nous des pains, pour que ces gens aient à manger?</p><cite class="verse__ref">Jean 6.5 · NEG</cite></figure><figure class="verse"><p class="verse__text">Il disait cela pour l’éprouver, car il savait ce qu’il allait faire.</p><cite class="verse__ref">Jean 6.6 · NEG</cite></figure><figure class="verse"><p class="verse__text">Philippe lui répondit: Les pains qu’on aurait pour deux cents deniers ne suffiraient pas pour que chacun en reçoive un peu.</p><cite class="verse__ref">Jean 6.7 · NEG</cite></figure><figure class="verse"><p class="verse__text">Un de ses disciples, André, frère de Simon Pierre, lui dit:</p><cite class="verse__ref">Jean 6.8 · NEG</cite></figure><figure class="verse"><p class="verse__text">Il y a ici un jeune garçon qui a cinq pains d’orge et deux poissons; mais qu’est-ce que cela pour tant de gens?</p><cite class="verse__ref">Jean 6.9 · NEG</cite></figure><figure class="verse"><p class="verse__text">Jésus dit: Faites-les asseoir. Il y avait dans ce lieu beaucoup d’herbe. Ils s’assirent donc, au nombre d’environ cinq mille hommes.</p><cite class="verse__ref">Jean 6.10 · NEG</cite></figure><figure class="verse"><p class="verse__text">Jésus prit les pains, rendit grâces, et les distribua à ceux qui étaient assis; il leur donna de même des poissons, autant qu’ils en voulurent.</p><cite class="verse__ref">Jean 6.11 · NEG</cite></figure><figure class="verse"><p class="verse__text">Lorsqu’ils furent rassasiés, il dit à ses disciples: Ramassez les morceaux qui restent, afin que rien ne se perde.</p><cite class="verse__ref">Jean 6.12 · NEG</cite></figure><figure class="verse"><p class="verse__text">Ils les ramassèrent donc, et ils remplirent douze paniers avec les morceaux qui restèrent des cinq pains d’orge, après que tous eurent mangé.</p><cite class="verse__ref">Jean 6.13 · NEG</cite></figure><figure class="verse"><p class="verse__text">Ces gens, ayant vu le miracle que Jésus avait fait, disaient: Celui-ci est vraiment le prophète qui doit venir dans le monde.</p><cite class="verse__ref">Jean 6.14 · NEG</cite></figure><figure class="verse"><p class="verse__text">Et Jésus, sachant qu’ils allaient venir l’enlever pour le faire roi, se retira de nouveau sur la montagne, lui seul.</p><cite class="verse__ref">Jean 6.15 · NEG</cite></figure><figure class="verse"><p class="verse__text">Quand le soir fut venu, ses disciples descendirent au bord de la mer.</p><cite class="verse__ref">Jean 6.16 · NEG</cite></figure><figure class="verse"><p class="verse__text">Etant montés dans une barque, ils traversaient la mer pour se rendre à Capernaüm. Il faisait déjà nuit, et Jésus ne les avait pas encore rejoints.</p><cite class="verse__ref">Jean 6.17 · NEG</cite></figure><figure class="verse"><p class="verse__text">Il soufflait un grand vent, et la mer était agitée.</p><cite class="verse__ref">Jean 6.18 · NEG</cite></figure><figure class="verse"><p class="verse__text">Après avoir ramé environ vingt-cinq ou trente stades, ils virent Jésus marchant sur la mer et s’approchant de la barque. Et ils eurent peur.</p><cite class="verse__ref">Jean 6.19 · NEG</cite></figure><figure class="verse"><p class="verse__text">Mais Jésus leur dit: C’est moi; n’ayez pas peur!</p><cite class="verse__ref">Jean 6.20 · NEG</cite></figure><figure class="verse"><p class="verse__text">Ils voulaient donc le prendre dans la barque, et aussitôt la barque aborda au lieu où ils allaient.</p><cite class="verse__ref">Jean 6.21 · NEG</cite></figure><figure class="verse"><p class="verse__text">La foule qui était restée de l’autre côté de la mer avait remarqué qu’il ne se trouvait là qu’une seule barque, et que Jésus n’était pas monté dans cette barque avec ses disciples, mais qu’ils étaient partis seuls.</p><cite class="verse__ref">Jean 6.22 · NEG</cite></figure><figure class="verse"><p class="verse__text">Le lendemain, comme d’autres barques étaient arrivées de Tibériade près du lieu où ils avaient mangé le pain après que le Seigneur eut rendu grâces,</p><cite class="verse__ref">Jean 6.23 · NEG</cite></figure><figure class="verse"><p class="verse__text">les gens de la foule, ayant vu que ni Jésus ni ses disciples n’étaient là, montèrent eux-mêmes dans ces barques et allèrent à Capernaüm à la recherche de Jésus.</p><cite class="verse__ref">Jean 6.24 · NEG</cite></figure><figure class="verse"><p class="verse__text">Et l’ayant trouvé au-delà de la mer, ils lui dirent: Rabbi, quand es-tu venu ici?</p><cite class="verse__ref">Jean 6.25 · NEG</cite></figure><figure class="verse"><p class="verse__text">Jésus leur répondit: En vérité, en vérité, je vous le dis, vous me cherchez, non parce que vous avez vu des miracles, mais parce que vous avez mangé des pains et que vous avez été rassasiés.</p><cite class="verse__ref">Jean 6.26 · NEG</cite></figure><figure class="verse"><p class="verse__text">Travaillez, non pour la nourriture qui périt, mais pour celle qui subsiste pour la vie éternelle, et que le Fils de l’homme vous donnera; car c’est lui que le Père, que Dieu lui-même a marqué de son sceau.</p><cite class="verse__ref">Jean 6.27 · NEG</cite></figure><figure class="verse"><p class="verse__text">Ils lui dirent: Que devons-nous faire, pour accomplir les œuvres de Dieu?</p><cite class="verse__ref">Jean 6.28 · NEG</cite></figure><figure class="verse"><p class="verse__text">Jésus leur répondit: L’œuvre de Dieu, c’est que vous croyiez en celui qu’il a envoyé.</p><cite class="verse__ref">Jean 6.29 · NEG</cite></figure><figure class="verse"><p class="verse__text">Quel miracle fais-tu donc, lui dirent-ils, afin que nous le voyions, et que nous croyions en toi? Que fais-tu?</p><cite class="verse__ref">Jean 6.30 · NEG</cite></figure><figure class="verse"><p class="verse__text">Nos pères ont mangé la manne dans le désert, selon ce qui est écrit: Il leur donna le pain du ciel à manger.</p><cite class="verse__ref">Jean 6.31 · NEG</cite></figure><figure class="verse"><p class="verse__text">Jésus leur dit: En vérité, en vérité, je vous le dis, Moïse ne vous a pas donné le pain du ciel, mais mon Père vous donne le vrai pain du ciel;</p><cite class="verse__ref">Jean 6.32 · NEG</cite></figure><figure class="verse"><p class="verse__text">car le pain de Dieu, c’est celui qui descend du ciel et qui donne la vie au monde.</p><cite class="verse__ref">Jean 6.33 · NEG</cite></figure><figure class="verse"><p class="verse__text">Ils lui dirent: Seigneur, donne-nous toujours ce pain.</p><cite class="verse__ref">Jean 6.34 · NEG</cite></figure><figure class="verse"><p class="verse__text">Jésus leur dit: Je suis le pain de vie. Celui qui vient à moi n’aura jamais faim, et celui qui croit en moi n’aura jamais soif.</p><cite class="verse__ref">Jean 6.35 · NEG</cite></figure><figure class="verse"><p class="verse__text">Mais, je vous l’ai dit, vous m’avez vu, et vous ne croyez point.</p><cite class="verse__ref">Jean 6.36 · NEG</cite></figure><figure class="verse"><p class="verse__text">Tous ceux que le Père me donne viendront à moi, et je ne mettrai pas dehors celui qui vient à moi;</p><cite class="verse__ref">Jean 6.37 · NEG</cite></figure><figure class="verse"><p class="verse__text">car je suis descendu du ciel pour faire, non ma volonté, mais la volonté de celui qui m’a envoyé.</p><cite class="verse__ref">Jean 6.38 · NEG</cite></figure><figure class="verse"><p class="verse__text">Or, la volonté de celui qui m’a envoyé, c’est que je ne perde aucun de tous ceux qu’il m’a donnés, mais que je les ressuscite au dernier jour.</p><cite class="verse__ref">Jean 6.39 · NEG</cite></figure><figure class="verse"><p class="verse__text">La volonté de mon Père, c’est que quiconque voit le Fils et croit en lui ait la vie éternelle; et je le ressusciterai au dernier jour.</p><cite class="verse__ref">Jean 6.40 · NEG</cite></figure><figure class="verse"><p class="verse__text">Les Juifs murmuraient à son sujet, parce qu’il avait dit: Je suis le pain qui est descendu du ciel.</p><cite class="verse__ref">Jean 6.41 · NEG</cite></figure><figure class="verse"><p class="verse__text">Et ils disaient: N’est-ce pas là Jésus, le fils de Joseph, celui dont nous connaissons le père et la mère? Comment donc dit-il: Je suis descendu du ciel?</p><cite class="verse__ref">Jean 6.42 · NEG</cite></figure><figure class="verse"><p class="verse__text">Jésus leur répondit: Ne murmurez pas entre vous.</p><cite class="verse__ref">Jean 6.43 · NEG</cite></figure><figure class="verse"><p class="verse__text">Nul ne peut venir à moi, si le Père qui m’a envoyé ne l’attire; et je le ressusciterai au dernier jour.</p><cite class="verse__ref">Jean 6.44 · NEG</cite></figure><figure class="verse"><p class="verse__text">Il est écrit dans les prophètes: Ils seront tous enseignés de Dieu. Ainsi quiconque a entendu le Père et a reçu son enseignement vient à moi.</p><cite class="verse__ref">Jean 6.45 · NEG</cite></figure><figure class="verse"><p class="verse__text">C’est que nul n’a vu le Père, sinon celui qui vient de Dieu; celui-là a vu le Père.</p><cite class="verse__ref">Jean 6.46 · NEG</cite></figure><figure class="verse"><p class="verse__text">En vérité, en vérité, je vous le dis, celui qui croit en moi a la vie éternelle.</p><cite class="verse__ref">Jean 6.47 · NEG</cite></figure><figure class="verse"><p class="verse__text">Je suis le pain de vie.</p><cite class="verse__ref">Jean 6.48 · NEG</cite></figure><figure class="verse"><p class="verse__text">Vos pères ont mangé la manne dans le désert, et ils sont morts.</p><cite class="verse__ref">Jean 6.49 · NEG</cite></figure><figure class="verse"><p class="verse__text">C’est ici le pain qui descend du ciel, afin que celui qui en mange ne meure point.</p><cite class="verse__ref">Jean 6.50 · NEG</cite></figure><figure class="verse"><p class="verse__text">Je suis le pain vivant qui est descendu du ciel. Si quelqu’un mange de ce pain, il vivra éternellement; et le pain que je donnerai, c’est ma chair, que je donnerai pour la vie du monde.</p><cite class="verse__ref">Jean 6.51 · NEG</cite></figure><figure class="verse"><p class="verse__text">Là-dessus, les Juifs discutaient entre eux, disant: Comment peut-il nous donner sa chair à manger?</p><cite class="verse__ref">Jean 6.52 · NEG</cite></figure><figure class="verse"><p class="verse__text">Jésus leur dit: En vérité, en vérité, je vous le dis, si vous ne mangez la chair du Fils de l’homme, et si vous ne buvez son sang, vous n’avez point la vie en vous-mêmes.</p><cite class="verse__ref">Jean 6.53 · NEG</cite></figure><figure class="verse"><p class="verse__text">Celui qui mange ma chair et qui boit mon sang a la vie éternelle; et je le ressusciterai au dernier jour.</p><cite class="verse__ref">Jean 6.54 · NEG</cite></figure><figure class="verse"><p class="verse__text">Car ma chair est vraiment une nourriture, et mon sang est vraiment un breuvage.</p><cite class="verse__ref">Jean 6.55 · NEG</cite></figure><figure class="verse"><p class="verse__text">Celui qui mange ma chair et qui boit mon sang demeure en moi, et je demeure en lui.</p><cite class="verse__ref">Jean 6.56 · NEG</cite></figure><figure class="verse"><p class="verse__text">Comme le Père qui est vivant m’a envoyé, et que je vis par le Père, ainsi celui qui me mange vivra par moi.</p><cite class="verse__ref">Jean 6.57 · NEG</cite></figure><figure class="verse"><p class="verse__text">C’est ici le pain qui est descendu du ciel. Il n’en est pas comme de vos pères qui ont mangé la manne et qui sont morts: celui qui mange ce pain vivra éternellement.</p><cite class="verse__ref">Jean 6.58 · NEG</cite></figure><figure class="verse"><p class="verse__text">Jésus dit ces choses dans la synagogue, enseignant à Capernaüm.</p><cite class="verse__ref">Jean 6.59 · NEG</cite></figure><figure class="verse"><p class="verse__text">Plusieurs de ses disciples, après l’avoir entendu, dirent: Cette parole est dure; qui peut l’écouter?</p><cite class="verse__ref">Jean 6.60 · NEG</cite></figure><figure class="verse"><p class="verse__text">Jésus, sachant en lui-même que ses disciples murmuraient à ce sujet, leur dit: Cela vous scandalise-t-il?</p><cite class="verse__ref">Jean 6.61 · NEG</cite></figure><figure class="verse"><p class="verse__text">Et si vous voyez le Fils de l’homme monter où il était auparavant...?</p><cite class="verse__ref">Jean 6.62 · NEG</cite></figure><figure class="verse"><p class="verse__text">C’est l’Esprit qui vivifie; la chair ne sert à rien. Les paroles que je vous ai dites sont Esprit et vie.</p><cite class="verse__ref">Jean 6.63 · NEG</cite></figure><figure class="verse"><p class="verse__text">Mais il en est parmi vous quelques-uns qui ne croient point. Car Jésus savait dès le commencement qui étaient ceux qui ne croyaient point, et qui était celui qui le livrerait.</p><cite class="verse__ref">Jean 6.64 · NEG</cite></figure><figure class="verse"><p class="verse__text">Et il ajouta: C’est pourquoi je vous ai dit que nul ne peut venir à moi, si cela ne lui a été donné par le Père.</p><cite class="verse__ref">Jean 6.65 · NEG</cite></figure><figure class="verse"><p class="verse__text">Dès ce moment, plusieurs de ses disciples se retirèrent, et ils n’allèrent plus avec lui.</p><cite class="verse__ref">Jean 6.66 · NEG</cite></figure><figure class="verse"><p class="verse__text">Jésus donc dit aux douze: Et vous, ne voulez-vous pas aussi vous en aller?</p><cite class="verse__ref">Jean 6.67 · NEG</cite></figure><figure class="verse"><p class="verse__text">Simon Pierre lui répondit: Seigneur, à qui irions-nous? Tu as les paroles de la vie éternelle.</p><cite class="verse__ref">Jean 6.68 · NEG</cite></figure><figure class="verse"><p class="verse__text">Et nous avons cru et nous avons connu que tu es [le Christ,] le Saint de Dieu.</p><cite class="verse__ref">Jean 6.69 · NEG</cite></figure><figure class="verse"><p class="verse__text">Jésus leur répondit: N’est-ce pas moi qui vous ai choisis, vous les douze? Et l’un de vous est un démon!</p><cite class="verse__ref">Jean 6.70 · NEG</cite></figure><figure class="verse"><p class="verse__text">Il parlait de Judas Iscariot, fils de Simon; car c’était lui qui devait le livrer, lui, l’un des douze.</p><cite class="verse__ref">Jean 6.71 · NEG</cite></figure></div></aside><div class="grille__texte"><div class="body"><p>Rédigé par l'apôtre Jean à Éphèse vers 80-⁠90 apr. J.-C. (<i>MacArthur Study Bible</i>), le chapitre illustre de façon saisissante la complémentarité du quatrième Évangile avec les Synoptiques. Alors que Matthieu 14, Marc 6 et Luc 9 rapportent la multiplication des pains (seul miracle terrestre de Jésus présent dans les quatre Évangiles; 43-⁠32) et que Matthieu et Marc relatent la marche sur les eaux, Jean est le seul à expliquer pourquoi Jésus renvoie brusquement la foule et s'isole sur la montagne : la multitude veut l'enlever pour le faire roi (6.15; <i>MacArthur Study Bible</i>). Il est aussi le seul à consigner le grand discours du Pain de vie prononcé le lendemain à Capernaüm (6.22-⁠59), qui accomplit le double but apologétique et évangélique du livre (20.30-⁠31) en exposant que croire aux œuvres sans recevoir les paroles de Christ ne sauve pas (43-⁠35, 43-⁠39).</p><p>Le genre littéraire est celui de l'Évangile narratif et discursif, structuré selon le même schéma que Jean 5 : deux signes éclatants (le quatrième et le cinquième des sept signes publics relevés par MacArthur : 6.1-⁠15 et 6.16-⁠21) débouchent sur un long discours dialogué où Jésus se révèle par la première des sept déclarations emphatiques « Je suis » avec métaphore (6.35, 48, 51), puis sur une crise de foi et de rejet (43-⁠32, 43-⁠36). Conformément aux règles de ce genre, les récits se lisent en harmonie avec les parallèles synoptiques (Matthieu 14.13-⁠33; Marc 6.30-⁠52) tout en respectant l'angle propre de Jean : le tri décisif entre l'attachement superficiel aux miracles et la foi salvatrice en la personne et la mort sacrificielle du Fils.</p><p>Dans le plan macro-structurel de MacArthur, le chapitre 6 constitue la division III.B (« Opposition durant la Pâque », 6.1-⁠71) au sein de la grande section sur l'opposition au Fils de Dieu (5.1 à 12.50). Il forme une unité close, encadrée par la double formule de transition « Après cela » (<i>Meta tauta</i> en 6.1 et 7.1; 43-⁠34, 43-⁠35, 43-⁠37). Entre Jean 5 (Jérusalem) et Jean 6 (Galilée), six mois à un an se sont écoulés, marqués par l'exécution de Jean-Baptiste et plus d'une année de ministère galiléen intense dont Jean 6 marque la clôture (43-⁠32, 43-⁠37, 43-⁠39).</p></div></div></div>
+</article>
+<div class="divider" aria-hidden="true"><span>◆</span></div>
+<article class="section reveal" id="arriere-plan">
+<header class="sec-head"><p class="kicker">Monde du texte</p><h2 class="sec-title">Arrière-plan historique et culturel</h2><p class="ref">Jean 6</p></header>
+<div class="grille"><div class="grille__texte"><p class="lead">Les événements se déroulent au printemps, à l'approche de la Pâque (6.4), sur les rives de la mer de Galilée, que Jean désigne aussi par son nom récent de « mer de Tibériade » d'après la cité fondée en l'honneur de l'empereur Tibère (6.1; 43-⁠32). La rive orientale, moins peuplée et adossée aux contreforts du Golan, servait de refuge à Jésus et aux Douze de retour de leur mission de prédication (Marc 6.30-⁠32; 43-⁠32). Cependant, la proximité de la Pâque ravivait l'attente messianique et faisait affluer vers Jérusalem des foules de pèlerins imprégnés du souvenir de l'Exode et de la manne au désert (43-⁠32). Comme le souligne MacArthur, dans un monde préindustriel sans médecine ni réserves alimentaires faciles, la quête quotidienne du pain et le désir de guérison expliquent l'enthousiasme brûlant d'une foule de vingt à vingt-cinq mille personnes (cinq mille hommes sans compter femmes et enfants, Matthieu 14.21; 43-⁠32) prête à imposer à Jésus une royauté politique et providentielle.</p><div class="body"><p>La géographie du lac explique également l'épisode nocturne des versets 16 à 21 : situé à plus de deux cents mètres au-dessous du niveau de la mer et entouré de hauteurs entaillées de gorges, le lac de Galilée est sujet à des coups de vent soudains et violents qui soulèvent des vagues dangereuses même pour des pêcheurs aguerris (43-⁠33). Le lendemain matin, la synagogue de Capernaüm (6.59), quartier général galiléen de Jésus (Matthieu 4.13; 43-⁠34, 43-⁠38), devient le théâtre d'une confrontation théologique typique du judaïsme du premier siècle : les auditeurs y réclament un signe perpétuel comparable à la manne de Moïse, qu'une tradition juive associait au retour du Messie et du prophète annoncé en Deutéronome 18.15-⁠19 (43-⁠32, 43-⁠35).</p><p>L'indignation suscitée par les paroles des versets 51 à 58 tient directement à la loi mosaïque et aux attentes messianiques juives. D'une part, Lévitique 17.10-⁠14 et Deutéronome 12.16, 23 interdisaient formellement de consommer du sang, de sorte que l'image de boire le sang du Fils de l'homme choquait vivement un auditoire de synagogue (43-⁠36, 43-⁠38). D'autre part, le judaïsme populaire attendait un Messie conquérant qui chasserait Rome et ramènerait l'abondance, non un Messie qui livrerait sa chair et verserait son sang comme sacrifice expiatoire pour le monde (43-⁠34, 43-⁠36, 43-⁠38).</p></div></div><aside class="grille__marge"><p class="marge__titre">Trois détails échappent au lecteur moderne.</p><ul class="points"><li><b>Les cinq pains d'orge, les deux poissons et les deux cents deniers (6.7, 9).</b> Un denier correspondait à une journée de salaire d'un ouvrier agricole ou d'un soldat romain : deux cents deniers représentaient environ huit mois de rémunération (43-⁠32). Quant aux « cinq pains d’orge » et aux « deux poissons » (<i>opsaria</i>, petits poissons probablement salés ou marinés, servant d'accompagnement), ils composaient le repas modeste des pauvres, soulignant l'impossibilité humaine totale de nourrir vingt mille personnes ou plus (43-⁠32).</li><li><b>« Vous avez été rassasiés » : le verbe chortazō (6.12, 26).</b> MacArthur relève que le verbe <i>chortazō</i> (employé en 6.26 et apparenté au fourrage des bêtes) évoque un rassasiement complet jusqu'à satiété, comme un animal repu qui se détourne de l'auge (43-⁠32, 43-⁠34). L'expression met en relief le caractère purement matériel de la recherche de la foule, qui n'a retenu du signe que le ventre plein.</li><li><b>« Marqué de son sceau » (esphragisen, 6.27).</b> Dans le monde antique, apposer un sceau authentifiait officiellement l'origine, la propriété et l'autorité d'un document ou d'un envoyé. En affirmant que « le Père, que Dieu lui-même a marqué de son sceau » le Fils de l'homme (6.27), Jésus rappelle que les miracles et les signes authentifiaient publiquement son mandat divin (cf. Actes 2.22; 43-⁠34).</li></ul></aside></div>
+</article>
+<div class="divider" aria-hidden="true"><span>◆</span></div>
+<article class="section reveal" id="texte">
+<header class="sec-head"><p class="kicker">Établir le texte</p><h2 class="sec-title">État du texte</h2><p class="ref">Jean 6</p></header>
+<div class="grille grille--apparat"><div class="grille__tete"><p class="lead">Les variantes qui touchent le sens, la leçon que suit la NEG79 et leur portée, puis les témoins consultés et la numérotation.</p></div><div class="grille__texte"><h3 class="marge__titre">Variantes</h3><section class="variante"><h4 class="variante__ref">Jean 6.69</h4><dl class="rangs"><div><dt class="mot__label">Leçons</dt><dd><i>ho Hagios tou Theou</i>, « le Saint de Dieu » (SBLGNT, Nestle 1904, Westcott-Hort 1881, Tregelles, NA28, Tischendorf 8e éd.), ou <i>ho Christos ho Huios tou Theou tou zōntos</i>, « le Christ, le Fils du Dieu vivant » (texte byzantin Robinson-Pierpont 2005, Église orthodoxe grecque 1904, Textus Receptus 1550 et 1894).</dd></div><div><dt class="mot__label">NEG79</dt><dd>La NEG79 combine les deux leçons en plaçant la première expression entre crochets : « Et nous avons cru et nous avons connu que tu es [le Christ,] le Saint de Dieu. » La Darby et la NBS suivent strictement la leçon courte (« le Saint de Dieu »), la LSG imprime « le Christ, le Saint de Dieu » sans crochets, et la Segond 21 suit la leçon byzantine (« le Messie, le Fils du Dieu vivant »).</dd></div><div><dt class="mot__label">Portée</dt><dd class="rangs__portee">Variante importante : la leçon longue est vraisemblablement une harmonisation avec la confession de Pierre en Matthieu 16.16. La leçon courte <i>ho Hagios tou Theou</i>, suivie par MacArthur (43-⁠39), porte une portée christologique tout aussi élevée en reprenant le titre divin « le Saint d’Israël » cher au prophète Ésaïe.</dd></div></dl></section><section class="variante"><h4 class="variante__ref">Jean 6.51 et 6.58</h4><dl class="rangs"><div><dt class="mot__label">Leçons</dt><dd>En 6.51, le texte court omet le second <i>hēn egō dōsō</i> : <i>hē sarx mou estin hyper tēs tou kosmou zōēs</i> dans SBLGNT, Nestle 1904, Westcott-Hort 1881, Tregelles et NA28 (et, avec l'ordre inversé <i>hyper tēs tou kosmou zōēs, hē sarx mou estin</i>, dans Tischendorf 8e éd.), tandis que Robinson-Pierpont 2005 et le Textus Receptus répètent <i>hēn egō dōsō</i> (« que je donnerai »). En 6.58, le texte court lit <i>hoi pateres</i> sans complément (SBLGNT, WH, Tregelles, NA28, Tischendorf) alors que Robinson-Pierpont 2005 et le Textus Receptus ajoutent <i>hymōn to manna</i> (« vos pères [...] la manne »).</dd></div><div><dt class="mot__label">NEG79</dt><dd>En 6.51 (« c’est ma chair, que je donnerai pour la vie du monde ») et en 6.58 (« vos pères qui ont mangé la manne »), la NEG79 suit la leçon longue (comme la LSG); la Darby suit la leçon longue en 6.51 mais la leçon courte en 6.58 (« non pas comme les pères mangèrent et moururent »), la Segond 21 met « [que je donnerai] » (6.51) et « [la manne que vos] » (6.58) entre crochets, tandis que la NBS suit la leçon courte dans les deux versets.</dd></div><div><dt class="mot__label">Portée</dt><dd class="rangs__portee">Les deux additions explicatives clarifient ce que le contexte immédiat implique déjà (le don sacrificiel de sa chair en 6.51a et la manne déjà nommée en 6.49) sans altérer le sens du discours.</dd></div></dl></section><section class="variante"><h4 class="variante__ref">Jean 6.29 et 6.47</h4><dl class="rangs"><div><dt class="mot__label">Leçons</dt><dd>En 6.29, subjonctif présent <i>pisteuēte</i> (SBLGNT, Nestle 1904, Westcott-Hort 1881, Tregelles, NA28, Tischendorf) ou subjonctif aoriste <i>pisteusēte</i> (Robinson-Pierpont 2005, Textus Receptus). En 6.47, participe absolu <i>ho pisteuōn</i> (SBLGNT, Nestle 1904, WH, NA28, Tischendorf) ou addition de <i>eis eme</i>, « en moi » (Tregelles, RP 2005, Textus Receptus).</dd></div><div><dt class="mot__label">NEG79</dt><dd>En 6.29, « que vous croyiez » (comme les autres versions françaises); en 6.47, « celui qui croit en moi » suit la leçon longue (comme LSG), tandis que la Segond 21 et la Darby mettent « [en moi] » entre crochets et la NBS porte simplement « celui qui croit ».</dd></div><div><dt class="mot__label">Portée</dt><dd class="rangs__portee">En 6.29, l'écart entre le subjonctif présent (aspect imperfectif, présentant l'action en déroulement) et l'aoriste (vision globale) n'a aucune incidence doctrinale sur la nature de la foi demandée; en 6.47, l'objet de la foi reste incontestablement Jésus, qui déclare dès le verset 48 « Je suis le pain de vie. »</dd></div></dl></section><section class="variante"><h4 class="variante__ref">Jean 6.11, 6.39, 6.55 et 6.63</h4><dl class="rangs"><div><dt class="mot__label">Leçons</dt><dd>En 6.11, omission de la mention des disciples : <i>diedōken tois anakeimenois</i> (SBLGNT, Nestle 1904, WH, Tregelles, NA28) et verbe simple <i>edōken tois anakeimenois</i> (Tischendorf 8e éd.), contre l'insertion de <i>tois mathētais, hoi de mathētai</i> (RP 2005, Église orthodoxe grecque 1904, Textus Receptus, probablement harmonisée sur les Synoptiques). En 6.39, absence de <i>patros</i> après <i>tou pempsantos me</i> (SBLGNT, Nestle 1904, WH, Tregelles, NA28, Tischendorf) vs présence (RP 2005, Textus Receptus). En 6.55, adjectif <i>alēthēs</i> deux fois (« vraie nourriture » et « vrai breuvage » : SBLGNT, WH, Tregelles, NA28, Tischendorf) vs adverbe <i>alēthōs</i> (« vraiment » : RP 2005, Textus Receptus). En 6.63, parfait <i>lelalēka</i> (« que je vous ai dites » : SBLGNT, Nestle 1904, WH, Tregelles, NA28, Tischendorf) vs présent <i>lalō</i> (RP 2005, Textus Receptus).</dd></div><div><dt class="mot__label">NEG79</dt><dd>La NEG79 suit la leçon courte en 6.11, 6.39 et le parfait en 6.63 (« que je vous ai dites »), mais suit l'adverbe « vraiment » en 6.55 (comme LSG et Segond 21; la NBS rend l'adjectif : « vraie nourriture » et « vraie boisson »); la Segond 21 met entre crochets les ajouts de 6.11 et 6.39.</dd></div><div><dt class="mot__label">Portée</dt><dd class="rangs__portee">En 6.55, l'adjectif <i>alēthēs</i> renforce le parallélisme avec « le vrai pain » (6.32) : Christ est la nourriture véritable par excellence. Les autres variantes mineures (dont 6.14, 6.22, 6.40, 6.65) ne changent pas l'interprétation.</dd></div></dl></section></div><div class="grille__marge"><h3 class="marge__titre">Témoins consultés</h3><ul class="temoins" role="list"><li>grec : SBLGNT (bible.audio et LogosBible/SBLGNT) et son apparat critique, lus sur les 71 versets du chapitre 6</li><li>Nestle 1904, Westcott-Hort 1881, NA27/NA28, Tischendorf 8e éd., Tregelles, texte byzantin Robinson-Pierpont 2005, Église orthodoxe grecque 1904 et Textus Receptus de Scrivener 1894 et Stephanus 1550 (Bible Hub)</li><li>français : NEG79, LSG, Segond 21, Darby et NBS vérifiées verset par verset</li></ul><div class="encadre"><h3 class="marge__titre">Numérotation</h3><p>Aucun écart de numérotation entre la NEG79, les autres versions françaises, les éditions grecques et les sermons de MacArthur : le chapitre compte 71 versets dans tous les témoins.</p></div></div></div>
+</article>
+<div class="divider" aria-hidden="true"><span>◆</span></div>
+<article class="section reveal" id="structure">
+<header class="sec-head"><p class="kicker">Lire le texte</p><h2 class="sec-title">Structure et grammaire</h2><p class="ref">Jean 6</p></header>
+<div class="grille grille--apparat"><div class="grille__tete"><p class="lead">Le plan de la péricope, appuyé sur les marqueurs du texte, puis les observations grammaticales qui portent le sens.</p></div><div class="grille__texte"><h3 class="marge__titre">Plan de la péricope</h3><ol class="plan" role="list"><li><p class="plan__ref"><span>Jean</span> <span>6.1-⁠15</span></p><div class="plan__corps"><p class="plan__titre">Quatrième signe : la multiplication des pains pour cinq mille hommes et le refus d'une couronne politique</p><p class="plan__marqueur"><span class="mot__label">Marqueur</span> formule de rupture <i>Meta tauta</i> (6.1), indication temporelle de la Pâque proche (6.4), épreuve posée à Philippe (6.5-⁠6) et retrait solitaire de Jésus devant la tentative de l'enlever pour le faire roi (6.14-⁠15).</p></div></li><li><p class="plan__ref"><span>Jean</span> <span>6.16-⁠21</span></p><div class="plan__corps"><p class="plan__titre">Cinquième signe : Jésus marche sur la mer agitée, rassure les Douze par « C’est moi » et les mène aussitôt au rivage</p><p class="plan__marqueur"><span class="mot__label">Marqueur</span> transition temporelle <i>Hōs de opsia egeneto</i> (« Quand le soir fut venu », 6.16), formule de révélation <i>Egō eimi, mē phobeisthe</i> (6.20) et arrivée immédiate (<i>eutheōs</i>, 6.21).</p></div></li><li><p class="plan__ref"><span>Jean</span> <span>6.22-⁠34</span></p><div class="plan__corps"><p class="plan__titre">Reprise du dialogue à Capernaüm : réfutation de la recherche matérielle et contraste entre la manne et le vrai pain du ciel</p><p class="plan__marqueur"><span class="mot__label">Marqueur</span> repère temporel <i>Tē epaurion</i> (« Le lendemain », 6.22), formule solennelle <i>Amēn, amēn legō hymin</i> (6.26 et 6.32) et quatre interventions successives de la foule (6.25, 28, 30-⁠31, 34).</p></div></li><li><p class="plan__ref"><span>Jean</span> <span>6.35-⁠40</span></p><div class="plan__corps"><p class="plan__titre">Première déclaration « Je suis le pain de vie » : souveraineté du Père qui donne les élus, accueil et résurrection assurés</p><p class="plan__marqueur"><span class="mot__label">Marqueur</span> auto-révélation <i>Egō eimi ho artos tēs zōēs</i> (6.35) et refrain double sur la volonté du Père (<i>touto de estin to thelēma... touto gar estin to thelēma</i>) ponctué par <i>en tē eschatē hēmera</i> (6.39 et 6.40).</p></div></li><li><p class="plan__ref"><span>Jean</span> <span>6.41-⁠51</span></p><div class="plan__corps"><p class="plan__titre">Murmure des Juifs sur l'origine céleste de Jésus, attraction souveraine du Père et promesse de sa chair donnée pour le monde</p><p class="plan__marqueur"><span class="mot__label">Marqueur</span> réaction hostile <i>Egongyzon oun hoi Ioudaioi</i> (6.41), nouvelle affirmation de l'incapacité humaine sans l'attraction du Père (<i>oudeis dynatai... ean mē... helkysē</i>, 6.44), citation d'Ésaïe 54.13 (6.45) et reprise d'<i>Egō eimi ho artos</i> (6.48, 51).</p></div></li><li><p class="plan__ref"><span>Jean</span> <span>6.52-⁠59</span></p><div class="plan__corps"><p class="plan__titre">Contestation des Juifs et exigence radicale de manger la chair et de boire le sang du Fils de l'homme</p><p class="plan__marqueur"><span class="mot__label">Marqueur</span> dispute ouverte <i>Emachonto oun pros allēlous hoi Ioudaioi</i> (6.52), formule solennelle <i>Amēn, amēn legō hymin</i> (6.53), quadruple reprise du verbe <i>trōgō</i> (6.54, 56-⁠58) et note topographique conclusive « dans la synagogue, enseignant à Capernaüm » (6.59).</p></div></li><li><p class="plan__ref"><span>Jean</span> <span>6.60-⁠66</span></p><div class="plan__corps"><p class="plan__titre">Scandale devant la parole dure, primauté de l'Esprit qui vivifie et défection définitive de nombreux disciples</p><p class="plan__marqueur"><span class="mot__label">Marqueur</span> changement d'interlocuteurs vers <i>Polloi... ek tōn mathētōn autou</i> (6.60), reprise de 6.44 en 6.65 (<i>oudeis dynatai elthein pros me ean mē ē dedomenon</i>) et clôture tragique <i>Ek toutou polloi... apēlthon eis ta opisō</i> (6.66).</p></div></li><li><p class="plan__ref"><span>Jean</span> <span>6.67-⁠71</span></p><div class="plan__corps"><p class="plan__titre">Épreuve des Douze, confession de foi de Simon Pierre et dévoilement de Judas le traître</p><p class="plan__marqueur"><span class="mot__label">Marqueur</span> question adressée directement aux Douze (<i>Eipen oun ho Iēsous tois dōdeka</i>, 6.67), confession au parfait <i>pepisteukamen kai egnōkamen</i> (6.69) et révélation finale sur Judas (6.70-⁠71).</p></div></li></ol></div><div class="grille__marge"><h3 class="marge__titre">Observations grammaticales</h3><dl class="observations"><div><dt>Jean 6.20, 6.35, 6.48 et 6.51</dt><dd>En 6.20, Jésus rassure les disciples sur la mer par la formule absolue <i>Egō eimi</i> (« C’est moi »), qui prépare la première grande déclaration prédicative « Je suis » de l'Évangile en 6.35 (<i>Egō eimi ho artos tēs zōēs</i>), reprise en 6.48 et 6.51 (<i>ho artos ho zōn</i>). En 6.35, deux doubles négations emphatiques (<i>ou mē peinasē</i> au subjonctif aoriste et <i>ou mē dipsēsei pōpote</i> au futur avec <i>pōpote</i>) excluent catégoriquement toute faim ou soif spirituelle future pour celui qui vient et croit.</dd></div><div><dt>Jean 6.27-⁠29</dt><dd>En 6.27, l'impératif présent moyen <i>ergazesthe</i> (« Travaillez ») oppose deux participes présents : la nourriture qui périt (<i>tēn apollymenēn</i>) et celle qui demeure (<i>tēn menousan</i>), que le Fils de l'homme donnera (<i>dōsei</i>, futur), car le Père l'a authentifié (<i>esphragisen</i>, aoriste). La foule reprend le verbe au pluriel (<i>ta erga tou Theou</i>, « les œuvres », 6.28), mais Jésus le ramène au singulier (<i>to ergon tou Theou</i>, « L’œuvre de Dieu », 6.29) défini par la proposition complétive <i>hina pisteuēte</i> (subjonctif présent).</dd></div><div><dt>Jean 6.37-⁠40</dt><dd>En 6.37 et 6.39, le neutre collectif <i>Pan ho didōsin moi ho Patēr</i> (« Tout ce que le Père me donne » : présent en 6.37, parfait <i>dedōken</i> en 6.39) présente l'ensemble des élus comme une totalité unifiée remise au Fils, avant que le verset 37b ne passe au masculin singulier individuel <i>ton erchomenon pros me</i> (« celui qui vient à moi ») avec la double négation emphatique <i>ou mē ekbalō exō</i> (« je ne mettrai nullement dehors »). En 6.40, le participe présent <i>theōrōn</i> (« voit / contemple attentivement ») est coordonné à <i>pisteuōn</i> sous un même article.</dd></div><div><dt>Jean 6.44-⁠45 et 6.65</dt><dd>La double formulation <i>oudeis dynatai elthein pros me ean mē</i> (« nul ne peut venir à moi, à moins que [...] ») exprime littéralement une incapacité (<i>dynatai</i> = pouvoir, capacité) qui n'est levée que par l'initiative du Père : l'aoriste subjonctif <i>helkysē</i> (« attire », 6.44) et le parfait passif périphrastique <i>ē dedomenon</i> (« n’ait été donné », 6.65). En 6.45, les deux participes aoristes <i>akousas</i> et <i>mathōn</i> (« ayant entendu » et « ayant appris ») sont antérieurs au présent <i>erchetai</i> (« vient à moi »), montrant que l'enseignement efficace du Père conduit immanquablement au Fils.</dd></div><div><dt>Jean 6.51-⁠58</dt><dd>Aux versets 50-⁠53, Jésus emploie l'aoriste subjonctif du verbe usuel « manger » (<i>phagē</i>, <i>phagēte</i>, de <i>esthiō</i>) dans des conditions hypothétiques (<i>ean tis phagē</i>, <i>ean mē phagēte</i>). À partir du verset 54 (6.54, 56, 57, 58), il passe au participe présent <i>ho trōgōn</i> (de <i>trōgō</i>, verbe expressif et concret pour manger, coordonné au participe présent <i>pinōn</i>, « buvant »), qui souligne la réalité personnelle et vitale de l'appropriation de Christ et de sa mort, parallèlement à <i>ho pisteuōn</i> (6.47).</dd></div><div><dt>Jean 6.66-⁠69</dt><dd>En 6.66, l'aoriste <i>apēlthon eis ta opisō</i> (« se retirèrent en arrière ») suivi de l'imparfait négatif <i>ouketi met’ autou periepatoun</i> (« ne marchaient plus avec lui ») marque la rupture définitive des faux disciples. En 6.67, la particule interrogative <i>mē</i> (<i>mē kai hymeis thelete hypagein</i>) attend une réponse négative (« vous ne voulez pas aussi vous en aller, n’est-ce pas? »). En 6.69, les deux parfaits <i>pepisteukamen kai egnōkamen</i> (« nous avons cru et nous avons connu ») expriment la conviction établie et durable des Douze, en contraste avec le doute des déserteurs.</dd></div></dl></div></div>
+</article>
+<div class="divider" aria-hidden="true"><span>◆</span></div>
+<article class="section reveal" id="mots-cles">
+<header class="sec-head"><p class="kicker">Vocabulaire</p><h2 class="sec-title">Étude des mots-clés</h2><p class="ref">Cinq mots-clés</p></header>
+<p class="lead">Cinq mots portent le poids théologique du passage. Le sens vient du lexique; les versions montrent des rendus, non le sens.</p><nav class="mots-index" aria-label="Mots étudiés"><a href="#mot-1">pain</a><a href="#mot-2">attire</a><a href="#mot-3">chair</a><a href="#mot-4">scandalise</a><a href="#mot-5">disciples</a></nav><p class="mots-legende">Traductions comparées : en relief, les versions qui s'écartent de la NEG79.</p><div class="mots-cartes"><article class="mot" id="mot-1"><header class="mot__tete"><h3 class="mot__fr">pain</h3><p class="mot__translit">artos (arton / artou)</p></header><p class="mot__sens"><span class="mot__label">Sens littéral</span>pain, galette cuite au four; nourriture essentielle</p><p class="mot__champ"><span class="mot__label">Lexique · Thayer</span>Thayer relève que <i>artos</i> correspond à l'hébreu <i>lehem</i> et désigne : (1) le pain quotidien façonné en galettes plates destinées à être rompues (Jean 6.5-⁠13); (2) par extension, toute nourriture assurant la subsistance. Sur Jean 6.32-⁠35, Thayer note expressément que Jésus s'appelle <i>ton arton tou Theou</i>, <i>ton arton ek tou ouranou</i> et <i>ho artos tēs zōēs</i> en tant que Parole divine descendue du ciel qui contient en elle-même la source de la vie céleste et fournit la nourriture spirituelle menant à la vie éternelle. En 6.32, l'adjectif <i>alēthinos</i> (« vrai / véritable ») oppose selon Thayer la réalité authentique à ce qui est imparfait ou provisoire (la manne).<span class="mot__label" style="margin-top:.9rem">Lecture retenue</span>MacArthur explique que « pain » sert de métonymie pour la nourriture indispensable à la vie : Jésus est la nourriture véritable de l'âme, préexistant (« descendu du ciel »), envoyé par le Père et source de vie éternelle (<i>zōē</i> et non simple vie biologique, 43-⁠35, 43-⁠36). Alors que la manne ne nourrissait qu'Israël temporairement sans empêcher la mort au désert, le Pain de vie donne la vie éternelle au monde (43-⁠35, 43-⁠36). Le lexique et l'exposition convergent entièrement.</p><ul class="mot__trad" aria-label="Traductions comparées"><li><b>S21</b> pain</li><li><b>NEG79</b> pain</li><li><b>Darby</b> pain</li><li><b>LSG</b> pain</li><li><b>NBS</b> pain</li></ul></article><article class="mot" id="mot-2"><header class="mot__tete"><h3 class="mot__fr">attire</h3><p class="mot__translit">helkysē (helkyō / helkō)</p></header><p class="mot__sens"><span class="mot__label">Sens littéral</span>tirer, traîner, attirer par une force</p><p class="mot__champ"><span class="mot__label">Lexique · Thayer</span>Thayer définit <i>helkō</i> / <i>helkyō</i> (correspondant à l'hébreu <i>mashak</i> dans la Septante) en deux emplois : (1) au sens propre, tirer avec force un filet (Jean 21.6, 11), dégainer une épée (Jean 18.10), ou entraîner quelqu'un malgré sa résistance (Actes 16.19; 21.30; Jacques 2.6); (2) au sens métaphorique, attirer par une puissance intérieure, conduire, mouvoir efficacement, en citant explicitement Jean 6.44 et 12.32.<span class="mot__label" style="margin-top:.9rem">Lecture retenue</span>MacArthur lit 6.44 à la lumière immédiate de 6.37, 6.45 et 6.65 : puisque nul ne peut venir de lui-même, l'attraction du Père est une œuvre souveraine, intérieure et efficace (et non une simple invitation générale qui échouerait), car tous ceux que le Père attire et enseigne viennent à Christ et seront ressuscités au dernier jour (43-⁠36, 43-⁠37, 43-⁠38). La traduction Darby (« tire ») laisse percevoir la vigueur du verbe grec relevée par Thayer.</p><ul class="mot__trad" aria-label="Traductions comparées"><li><b>S21</b> attire</li><li><b>NEG79</b> attire</li><li class="ecart"><b>Darby</b> tire</li><li><b>LSG</b> attire</li><li><b>NBS</b> attire</li></ul></article><article class="mot" id="mot-3"><header class="mot__tete"><h3 class="mot__fr">chair</h3><p class="mot__translit">sarx (sarka)</p></header><p class="mot__sens"><span class="mot__label">Sens littéral</span>chair, substance corporelle vivante; nature humaine faible</p><p class="mot__champ"><span class="mot__label">Lexique · Thayer</span>Thayer distingue : (1) la chair au sens propre, substance vivante du corps distincte du sang et des os (Luc 24.39), précisant explicitement que l'expression <i>phagein</i> et <i>trōgein tēn sarka tou huiou tou anthrōpou</i> en Jean 6.52-⁠56 est un discours figuré signifiant « s’approprier les résultats salvateurs de la mort violente endurée par Christ »; (2) le corps ou la nature humaine en sa faiblesse, en citant expressément Jean 6.63 (« la chair ne sert à rien ») en opposition à l'Esprit qui vivifie.<span class="mot__label" style="margin-top:.9rem">Lecture retenue</span>MacArthur insiste sur cette portée clairement métaphorique et christologique : en 6.51-⁠56, donner sa chair et son sang désigne son sacrifice expiatoire sur la croix (sans aucun fondement pour la transsubstantiation catholique; 43-⁠36, 43-⁠38), tandis qu'en 6.63 la « chair » souligne l'impuissance radicale de l'effort ou de la compréhension purement humains face à l'œuvre vivifiante de l'Esprit (43-⁠39). La Segond 21 explicite ces deux nuances en traduisant par « corps » (6.51-⁠56) puis « l’homme » (6.63), là où NEG79, Darby, LSG et NBS conservent le mot « chair ».</p><ul class="mot__trad" aria-label="Traductions comparées"><li class="ecart"><b>S21</b> corps (6.51-⁠56) / l’homme (6.63)</li><li><b>NEG79</b> chair</li><li><b>Darby</b> chair</li><li><b>LSG</b> chair</li><li><b>NBS</b> chair</li></ul></article><article class="mot" id="mot-4"><header class="mot__tete"><h3 class="mot__fr">scandalise</h3><p class="mot__translit">skandalizei (skandalizō)</p></header><p class="mot__sens"><span class="mot__label">Sens littéral</span>placer un piège ou une pierre d'achoppement; faire trébucher</p><p class="mot__champ"><span class="mot__label">Lexique · Thayer</span>Thayer explique que <i>skandalizō</i> (toujours métaphorique dans le Nouveau Testament) signifie : (a) inciter au péché; (b) « amener une personne à commencer de se défier de celui auquel elle devrait faire confiance et obéir, et à l’abandonner; faire chuter ou apostasier », en citant expressément Jean 6.61 comme exemple principal (cf. Matthieu 13.21; 24.10); (c) provoquer le déplaisir ou l'indignation (Matthieu 15.12).<span class="mot__label" style="margin-top:.9rem">Lecture retenue</span>MacArthur suit la progression exacte du texte (6.60-⁠66) : devant l'exigence exclusive de la personne et de la croix de Christ, les faux disciples trouvent la parole « dure » (<i>sklēros</i>, rude et inacceptable, non obscure), murmurent, trébuchent comme sur la pierre d'achoppement de 1 Corinthiens 1.23, puis se retirent définitivement (43-⁠36, 43-⁠38, 43-⁠39). Le sens (b) de Thayer (« se défier et déserter ») et le rendu de la NBS (« cause de chute ») correspondent exactement à cette dynamique.</p><ul class="mot__trad" aria-label="Traductions comparées"><li><b>S21</b> scandalise</li><li><b>NEG79</b> scandalise</li><li><b>Darby</b> scandalise</li><li><b>LSG</b> scandalise</li><li class="ecart"><b>NBS</b> est-ce là pour vous une cause de chute</li></ul></article><article class="mot" id="mot-5"><header class="mot__tete"><h3 class="mot__fr">disciples</h3><p class="mot__translit">mathētai (mathētēs / mathētōn)</p></header><p class="mot__sens"><span class="mot__label">Sens littéral</span>élève, étudiant, apprenti, adepte d'un maître</p><p class="mot__champ"><span class="mot__label">Lexique · Thayer</span>Thayer définit <i>mathētēs</i> par « apprenant, élève, disciple » (opposé au maître, <i>didaskalos</i>). Appliqué à Jésus dans les Évangiles, il distingue : (1) un sens large désignant tous ceux qui, parmi les Juifs, lui étaient favorables, suivaient son enseignement ou se joignaient à son entourage, en citant en tête Jean 6.66 (ainsi que 7.3 et 19.38); (2) le sens restreint des douze apôtres (6.3, 12, 16, etc.).<span class="mot__label" style="margin-top:.9rem">Lecture retenue</span>MacArthur fait de cette distinction lexicale la clé de tout le chapitre 6 : le mot « disciple » ne garantit pas à lui seul une foi salvatrice authentique (43-⁠33, 43-⁠34, 43-⁠35). Des milliers d'auditeurs ont suivi Jésus comme des élèves curieux attirés par ses miracles, avant d'être démasqués par ses paroles (6.60-⁠66), Judas lui-même illustrant jusqu'au sein des Douze le prototype du faux disciple (43-⁠34, 43-⁠39).</p><ul class="mot__trad" aria-label="Traductions comparées"><li><b>S21</b> disciples</li><li><b>NEG79</b> disciples</li><li><b>Darby</b> disciples</li><li><b>LSG</b> disciples</li><li><b>NBS</b> disciples</li></ul></article></div>
+</article>
+<div class="divider" aria-hidden="true"><span>◆</span></div>
+<article class="section reveal" id="commentateurs">
+<header class="sec-head"><p class="kicker">Perspective MacArthur</p><h2 class="sec-title">Apports des commentateurs</h2><p class="ref">Jean 6</p></header>
+<div class="grille"><div class="grille__tete"><p class="lead">Pour MacArthur, les 71 versets de Jean 6 forment une unité cohérente gouvernée par un fil conducteur unique que révèle le dénouement des versets 66 à 71 : la séparation entre les faux disciples qui se retirent définitivement devant les paroles de Jésus et les vrais disciples qui s'attachent à lui seul, au cœur d'un chapitre empreint d'une profonde tristesse où Jésus lui-même s'appuie sur la souveraineté élective du Père (43-⁠33 à 43-⁠39).</p></div><aside class="grille__marge grille__marge--collante"><nav class="sommaire" aria-label="Dans cette section"><p class="sommaire__titre">Dans cette section</p><ol><li><a href="#t1-jean-6-1-21-les-deux-signes-et-les-premiers-traits-des-faux-disciples"><span class="sommaire__ref">Jean 6.1-⁠21</span><span class="sommaire__lib">Les deux signes et les premiers traits des faux disciples</span></a></li><li><a href="#t2-jean-6-22-34-prosperite-charnelle-et-exigences-adressees-a-dieu"><span class="sommaire__ref">Jean 6.22-⁠34</span><span class="sommaire__lib">Prospérité charnelle et exigences adressées à Dieu</span></a></li><li><a href="#t3-jean-6-35-59-le-pain-de-vie-la-souverainete-du-pere-et-la-croix"><span class="sommaire__ref">Jean 6.35-⁠59</span><span class="sommaire__lib">Le Pain de vie, la souveraineté du Père et la croix</span></a></li><li><a href="#t4-jean-6-60-71-le-scandale-des-paroles-la-defection-et-la-confession-des-douze"><span class="sommaire__ref">Jean 6.60-⁠71</span><span class="sommaire__lib">Le scandale des paroles, la défection et la confession des Douze</span></a></li></ol></nav><details class="sources"><summary><span class="sources__niveau">Niveau 1</span>Sources de l'exposition : huit sermons Grace to You</summary><div class="sources__corps"><p>Niveau 1 : sermons Grace to You sur Jean 6 (43-⁠32 à 43-⁠39) et introduction de la MacArthur Study Bible</p><div class="table-wrap"><table class="mots"><thead><tr><th scope="col">Code</th><th scope="col">Sermon</th><th scope="col">Passage</th></tr></thead><tbody><tr><th scope="row"><span class="mot-fr">43-32</span></th><td><a href="https://www.gty.org/sermons/43-32" target="_blank" rel="noopener">Jesus Feeds the Multitudes</a></td><td>Jn 6.1-⁠15</td></tr><tr><th scope="row"><span class="mot-fr">43-33</span></th><td><a href="https://www.gty.org/sermons/43-33" target="_blank" rel="noopener">True and False Disciples, Part 1</a></td><td>Jn 6.16-⁠21</td></tr><tr><th scope="row"><span class="mot-fr">43-34</span></th><td><a href="https://www.gty.org/sermons/43-34" target="_blank" rel="noopener">True and False Disciples, Part 2</a></td><td>Jn 6.22-⁠27</td></tr><tr><th scope="row"><span class="mot-fr">43-35</span></th><td><a href="https://www.gty.org/sermons/43-35" target="_blank" rel="noopener">True and False Disciples, Part 3</a></td><td>Jn 6.28-⁠34</td></tr><tr><th scope="row"><span class="mot-fr">43-36</span></th><td><a href="https://www.gty.org/sermons/43-36" target="_blank" rel="noopener">I Am the Bread of Life</a></td><td>Jn 6.32-⁠59</td></tr><tr><th scope="row"><span class="mot-fr">43-37</span></th><td><a href="https://www.gty.org/sermons/43-37" target="_blank" rel="noopener">The Pathology of False Disciples, Part 1</a></td><td>Jn 6 (6.36-⁠47)</td></tr><tr><th scope="row"><span class="mot-fr">43-38</span></th><td><a href="https://www.gty.org/sermons/43-38" target="_blank" rel="noopener">The Pathology of False Disciples, Part 2</a></td><td>Jn 6 (6.41-⁠59)</td></tr><tr><th scope="row"><span class="mot-fr">43-39</span></th><td><a href="https://www.gty.org/sermons/43-39" target="_blank" rel="noopener">The Pathology of False Disciples, Part 3</a></td><td>Jn 6.60-⁠71</td></tr></tbody></table></div></div></details></aside><div class="grille__texte"><div class="body"><h3 class="intertitre" id="t1-jean-6-1-21-les-deux-signes-et-les-premiers-traits-des-faux-disciples"><span class="intertitre__ref">Jean 6.1-⁠21</span>Les deux signes et les premiers traits des faux disciples</h3><p>Dans le sermon 43-⁠32, MacArthur souligne le caractère unique du quatrième signe : seul miracle de Jésus rapporté par les quatre Évangiles (avec sa résurrection), il s'agit d'un acte créateur pur, nourrissant vingt à vingt-cinq mille personnes à partir de cinq galettes d'orge et de deux petits poissons, avec une précision souveraine laissant exactement douze paniers pour les Douze (6.1-⁠13). Il écarte catégoriquement l'explication rationaliste d'un simple « partage » : la foule participe au miracle et reconnaît aussitôt le Prophète annoncé en Deutéronome 18.15-⁠19, mais veut aussitôt l'enlever pour faire de lui un roi pourvoyeur de bienfaits matériels (6.14-⁠15; 43-⁠32). Jésus s'y soustrait sur-le-champ, refusant de devenir un souverain selon les convoitises charnelles (43-⁠32).</p><p>À partir du sermon 43-⁠33, MacArthur dégage de tout le chapitre une véritable pathologie des faux disciples en neuf caractéristiques progressives : (1) ils sont attirés par l'effervescence de la foule (6.1-⁠2); (2) ils sont fascinés par le surnaturel (6.2-⁠13); (3) ils ne recherchent que des bienfaits terrestres (6.14-⁠15); et (4) ils demeurent indifférents à la véritable adoration, contrairement aux Douze qui, après la marche sur les eaux et l'apaisement de la tempête (6.16-⁠21; cf. Matthieu 14.33), adorent Jésus et le confessent Fils de Dieu (43-⁠33).</p><h3 class="intertitre" id="t2-jean-6-22-34-prosperite-charnelle-et-exigences-adressees-a-dieu"><span class="intertitre__ref">Jean 6.22-⁠34</span>Prospérité charnelle et exigences adressées à Dieu</h3><p>Dans les sermons 43-⁠34 et 43-⁠35, MacArthur poursuit le portrait avec deux traits supplémentaires : (5) les faux disciples poursuivent leur propre satisfaction matérielle, traversant le lac dès le lendemain dans l'espoir d'un nouveau repas, ce que Jésus démasque d'emblée (« non parce que vous avez vu des miracles, mais parce que vous avez mangé des pains et que vous avez été rassasiés », 6.26) en les appelant à rechercher la nourriture qui subsiste pour la vie éternelle, scellée par le Père (6.27; 43-⁠34); (6) ils adressent des exigences à Dieu (6.28-⁠34). Sur le verset 28 (« Que devons-nous faire, pour accomplir les œuvres de Dieu? »), MacArthur propose une lecture interprétative qui va au-delà du simple légalisme des œuvres : à l'image de Simon le Magicien en Actes 8, la foule voudrait s'approprier le pouvoir miraculeux de Jésus pour satisfaire ses propres fins (43-⁠35, 43-⁠37). Jésus leur répond que la seule œuvre de Dieu est de croire en Celui qu'il a envoyé (6.29), puis démonte leur appel réducteur à la manne de Moïse (6.30-⁠31) : c'est le Père, non Moïse, qui avait donné la manne, et c'est le Père qui donne désormais le vrai pain du ciel, donnant la vie éternelle (<i>zōē</i>) au monde (6.32-⁠33; 43-⁠35).</p><h3 class="intertitre" id="t3-jean-6-35-59-le-pain-de-vie-la-souverainete-du-pere-et-la-croix"><span class="intertitre__ref">Jean 6.35-⁠59</span>Le Pain de vie, la souveraineté du Père et la croix</h3><p>Les sermons 43-⁠36, 43-⁠37 et 43-⁠38 déploient le cœur doctrinal du discours dans la synagogue de Capernaüm autour de deux axes : la provision divine et l'appropriation humaine (43-⁠36), tout en complétant les trois derniers traits des faux disciples (43-⁠37, 43-⁠38). Du côté divin, Jésus affirme sept fois sa préexistence céleste (« descendu du ciel », 6.32-⁠58), puis expose le dessein souverain du Père (6.37-⁠40, 44-⁠45). MacArthur insiste sur le contexte pastoral de ces grandes déclarations d'élection : profondément attristé dans son humanité par l'incrédulité obstinée de ceux qui l'ont vu et entendu pendant plus d'un an (6.36), Jésus trouve son équilibre et sa consolation en s'appuyant sur la souveraineté du Père (43-⁠33, 43-⁠37, 43-⁠38). Tous ceux que le Père choisit, attire efficacement (6.44), enseigne intérieurement selon Ésaïe 54.13 (6.45) et donne au Fils viennent infailliblement à lui; le Fils les accueille, les garde sans en perdre aucun et les ressuscitera au dernier jour (6.37-⁠39; 43-⁠36, 43-⁠37). Sans chercher à bâtir un pont philosophique entre les deux pôles, Jésus juxtapose immédiatement l'invitation universelle et la responsabilité humaine : quiconque contemple le Fils (<i>theōreō</i>) et croit en lui a la vie éternelle (6.40, 47; 43-⁠36, 43-⁠37).</p><p>En regard, trois derniers traits achèvent la pathologie des faux disciples : (7) ils ne trouvent pas leur satisfaction dans la personne même de Christ (6.35-⁠40, par contraste avec le trésor et la perle de Matthieu 13.44-⁠46; 43-⁠37); (8) ils ne comprennent pas la révélation divine et se réfugient dans le murmure moqueur des chefs (<i>gongyzō</i>, 6.41-⁠47; cf. Jean 8.43-⁠47; 43-⁠38); (9) ils refusent d'embrasser la croix (6.48-⁠59; 43-⁠38). MacArthur établit fermement que donner sa chair « pour la vie du monde » (6.51) proclame l'unicité du Sauveur pour toute l'humanité sans enseigner l'universalisme (43-⁠38), et que manger sa chair et boire son sang (6.53-⁠58) constitue une métaphore puissante de l'appropriation personnelle par la foi de sa personne et de sa mort sacrificielle (le sang étant la métonymie de sa mort expiatoire), et non une anticipation littérale de la messe catholique romaine (43-⁠36, 43-⁠38).</p><h3 class="intertitre" id="t4-jean-6-60-71-le-scandale-des-paroles-la-defection-et-la-confession-des-douze"><span class="intertitre__ref">Jean 6.60-⁠71</span>Le scandale des paroles, la défection et la confession des Douze</h3><p>Dans le sermon 43-⁠39 (et déjà en ouverture de 43-⁠34), MacArthur rapproche la crise de Capernaüm des avertissements solennels d'Hébreux 3-⁠4 et 10.23-⁠39 sur le péché le plus grave : l'apostasie après avoir reçu la pleine lumière. Ce ne sont jamais les miracles compatissants de Jésus qui repoussent les foules, mais ses paroles : « Cette parole est dure » (<i>sklēros</i> : inflexible, offensive, non obscure, 6.60; 43-⁠39). Après avoir renvoyé à son ascension future (6.62), rappelé que seul l'Esprit donne la vie par ses paroles tandis que la chair ne sert à rien (6.63) et réaffirmé la nécessité du don souverain du Père (6.65), Jésus constate la rupture définitive de nombreux disciples (6.66; 43-⁠39).</p><p>Le chapitre s'achève alors sur un contraste saisissant : à la question douloureuse posée aux Douze (« Et vous, ne voulez-vous pas aussi vous en aller? », 6.67), Pierre répond au nom des vrais disciples en s'attachant précisément aux paroles de Christ (« Tu as les paroles de la vie éternelle. ») et en confessant qu'il est « le Saint de Dieu », titre divin réservé à l'Éternel chez Ésaïe (6.68-⁠69; 43-⁠39). Pourtant, même au sein des Douze choisis par Jésus demeure Judas Iscariot, « un démon » (6.70-⁠71), prototype tragique du faux disciple qui côtoie la vérité sans jamais croire (43-⁠34, 43-⁠39).</p></div><p class="marge__titre">Indices du texte</p><ul class="points"><li><b>Jean 6.14-⁠15 et 6.26-⁠27.</b> Le texte lui-même diagnostique les mobiles charnels de la foule : vouloir enlever Jésus pour le faire roi après le repas (6.15), puis le chercher le lendemain « non parce que vous avez vu des miracles, mais parce que vous avez mangé des pains et que vous avez été rassasiés » (6.26).</li><li><b>Jean 6.32-⁠35 et 6.48-⁠51.</b> La reprise insistante de « descendu du ciel » (sept fois entre 6.33 et 6.58) et la triple déclaration « Je suis le pain de vie / le pain vivant » unissent l'incarnation céleste du Fils et son don sacrificiel « pour la vie du monde ».</li><li><b>Jean 6.37-⁠40, 6.44-⁠45 et 6.65.</b> Trois déclarations parallèles fondent la venue à Christ sur le don, l'attraction et l'enseignement du Père (6.37, 44-⁠45, 65), assurant la persévérance et la résurrection au dernier jour (6.39, 40, 44, 54), tout en promettant la vie à « quiconque voit le Fils et croit en lui » (6.40, 47).</li><li><b>Jean 6.53-⁠56 et 6.63.</b> Les effets attribués à « manger ma chair et boire mon sang » (avoir la vie éternelle, être ressuscité au dernier jour, 6.54) sont rigoureusement identiques à ceux attribués à « croire en lui » (6.40, 47), et Jésus dissipe tout littéralisme en 6.63 : « C’est l’Esprit qui vivifie; la chair ne sert à rien. Les paroles que je vous ai dites sont Esprit et vie. »</li><li><b>Jean 6.60-⁠66.</b> La rupture est explicitement déclenchée par « Cette parole est dure » (6.60) et résumée par « Dès ce moment, plusieurs de ses disciples se retirèrent, et ils n’allèrent plus avec lui. » (6.66), confirmant que le terme <i>mathētēs</i> inclut des auditeurs non régénérés.</li><li><b>Jean 6.68-⁠71.</b> Pierre oppose directement son attachement aux « paroles de la vie éternelle » et sa confession « le Saint de Dieu » à la défection générale, tandis que l'évangéliste place Judas « l’un des douze » comme contre-exemple ultime.</li></ul></div></div>
+</article>
+<div class="divider" aria-hidden="true"><span>◆</span></div>
+<article class="section reveal" id="renvois">
+<header class="sec-head"><p class="kicker">Échos bibliques</p><h2 class="sec-title">Renvois et passages parallèles</h2><p class="ref">Huit passages</p></header>
+<p class="lead">Huit passages éclairent le texte.</p><div class="renvois"><article class="renvoi"><div class="renvoi__head"><span class="renvoi__ref">Psaume 78.24 et Exode 16.4, 15</span><span class="renvoi__tag">Citation ou allusion</span></div><p class="renvoi__desc">En Jean 6.31 (« Il leur donna le pain du ciel à manger »), la foule cite une forme composite qui s'appuie sur la Septante de Psaume 78.24 (77.24 LXX, où l'hébreu massorétique porte <i>dagan</i>, « blé », rendu par <i>artos</i>, « pain », en grec) combinée au vocabulaire d'Exode 16.4, 15 (ainsi que Néhémie 9.15). Dans le contexte source, c'est l'Éternel lui-même, et non Moïse, qui fit pleuvoir la manne; Jésus rectifie donc l'usage de la foule pour présenter son Père comme le donateur du vrai pain qui donne la vie éternelle (6.32-⁠33; 43-⁠35).</p></article><article class="renvoi"><div class="renvoi__head"><span class="renvoi__ref">Ésaïe 54.13</span><span class="renvoi__tag">Citation ou allusion</span></div><p class="renvoi__desc">Jean 6.45 (« Ils seront tous enseignés de Dieu ») reprend de près la Septante d'Ésaïe 54.13 (<i>didaktous theou</i>, traduisant l'hébreu massorétique « disciples de l’Éternel »), dans une forme abrégée propre à l'auteur qui généralise « tous tes fils » en « tous ». Dans le contexte d'Ésaïe 54, Dieu promet la restauration et l'instruction directe de son peuple racheté; Jésus l'applique à l'enseignement intérieur efficace par lequel le Père attire les élus jusqu'au Fils (43-⁠36, 43-⁠37, 43-⁠38).</p></article><article class="renvoi"><div class="renvoi__head"><span class="renvoi__ref">Deutéronome 18.15-⁠19</span><span class="renvoi__tag">Arrière-plan AT</span></div><p class="renvoi__desc">La promesse de Moïse annonçant un prophète semblable à lui fonde l'acclamation de la foule en Jean 6.14 (« Celui-ci est vraiment le prophète qui doit venir dans le monde »), bien que la multitude détourne cette attente messianique vers un projet de royauté politique (6.15; cf. Actes 3.22; 43-⁠32, 43-⁠33).</p></article><article class="renvoi"><div class="renvoi__head"><span class="renvoi__ref">Matthieu 14.13-⁠33 et Marc 6.30-⁠52</span><span class="renvoi__tag">Parallèle direct</span></div><p class="renvoi__desc">Ces récits synoptiques fournissent les détails complémentaires des deux signes de Jean 6 : la foule incluant femmes et enfants, l'ordre de s'asseoir par groupes, l'épisode de Pierre marchant sur l'eau et surtout la confession adoratrice des disciples dans la barque (« Tu es véritablement le Fils de Dieu », Matthieu 14.33) que MacArthur oppose à l'indifférence de la foule (43-⁠32, 43-⁠33).</p></article><article class="renvoi"><div class="renvoi__head"><span class="renvoi__ref">Lévitique 17.10-⁠14</span><span class="renvoi__tag">Arrière-plan AT</span></div><p class="renvoi__desc">L'interdiction formelle de consommer du sang sous l'alliance mosaïque explique la vive répulsion provoquée chez les Juifs de Capernaüm par les paroles de Jésus en 6.53-⁠56 et confirme que son langage est délibérément métaphorique, pointant vers son sacrifice expiatoire (43-⁠36, 43-⁠38).</p></article><article class="renvoi"><div class="renvoi__head"><span class="renvoi__ref">Jean 10.26-⁠29 et 17.2, 6, 9, 12</span><span class="renvoi__tag">Lien thématique</span></div><p class="renvoi__desc">Jésus reprend dans le discours du Bon Berger et la prière sacerdotale exactement les mêmes formules qu'en Jean 6.37-⁠39 et 6.70-⁠71 : ceux que le Père lui a donnés écoutent sa voix, nul ne les ravira de sa main, et aucun n'a péri sauf le fils de perdition (43-⁠36, 43-⁠37, 43-⁠39).</p></article><article class="renvoi"><div class="renvoi__head"><span class="renvoi__ref">Hébreux 3.6-⁠19 et 10.23-⁠39</span><span class="renvoi__tag">Lien thématique</span></div><p class="renvoi__desc">MacArthur rapproche directement la défection des disciples de Capernaüm des avertissements de l'épître aux Hébreux, qui rappellent l'incrédulité de la génération morte au désert malgré la manne et mettent en garde ceux qui ont goûté la lumière contre l'apostasie (43-⁠34, 43-⁠39).</p></article><article class="renvoi"><div class="renvoi__head"><span class="renvoi__ref">1 Jean 2.19 et 1 Corinthiens 1.23</span><span class="renvoi__tag">Lien thématique</span></div><p class="renvoi__desc">L'apôtre Jean formule dans sa première épître le principe même illustré en 6.66 (« Ils sont sortis du milieu de nous, mais ils n’étaient pas des nôtres »), tandis que Paul confirme que la prédication d'un Messie crucifié demeure un scandale (pierre d'achoppement) pour les Juifs (43-⁠33, 43-⁠34, 43-⁠38, 43-⁠39).</p></article></div>
+</article>
+<div class="divider" aria-hidden="true"><span>◆</span></div>
+<article class="section reveal" id="themes">
+<header class="sec-head"><p class="kicker">Doctrine</p><h2 class="sec-title">Thèmes théologiques</h2><p class="ref">Quatre axes</p></header>
+<p class="lead">Pour chaque thème, ce que le texte affirme, puis ce qu'il demande à l'assemblée.</p><div class="themes"><section class="theme"><h3 class="theme__title">Jésus-Christ, le Pain de vie descendu du ciel et livré pour le monde</h3><div class="theme__grid"><div class="theme__part"><p class="theme__label">Dans le texte</p><p>Jésus déclare : « Je suis le pain de vie. Celui qui vient à moi n’aura jamais faim, et celui qui croit en moi n’aura jamais soif. » (6.35), répète qu'il est « descendu du ciel » (6.38, 41, 51, 58) et précise : « le pain que je donnerai, c’est ma chair, que je donnerai pour la vie du monde. » (6.51), si bien que celui qui mange sa chair et boit son sang « demeure en moi, et je demeure en lui » (6.56).</p></div><div class="theme__part"><p class="theme__label">Ancrage doctrinal</p><p>Christologie et sotériologie : préexistence éternelle, incarnation, expiation pénale substitutive et union avec Christ comme unique source de vie éternelle (<i>Biblical Doctrine</i>; 43-⁠36, 43-⁠38).</p></div><div class="theme__part"><p class="theme__label">Révélation progressive</p><p>La manne miraculeuse d'Exode 16 ne faisait que soutenir temporairement Israël au désert; Jésus accomplit et surpasse ce type en offrant sa propre personne incarnée et sa mort à la croix, vérité que les épîtres expliqueront pleinement comme l'unique sacrifice parfait une fois pour toutes (Hébreux 10.10-⁠14).</p></div><div class="theme__part theme__part--app"><p class="theme__label">Pour votre assemblée</p><p>Votre assemblée doit se nourrir de Christ lui-même, de sa personne divine et de sa croix, et non des avantages terrestres qu'un évangile de prospérité promet : tout ce qui présente Jésus sans le sacrifice de sa chair et de son sang prive les âmes de la vie.</p></div></div></section><section class="theme"><h3 class="theme__title">Souveraineté du Père, sécurité éternelle et responsabilité de croire</h3><div class="theme__grid"><div class="theme__part"><p class="theme__label">Dans le texte</p><p>Jésus affirme : « Tous ceux que le Père me donne viendront à moi, et je ne mettrai pas dehors celui qui vient à moi » (6.37), « que je ne perde aucun de tous ceux qu’il m’a donnés, mais que je les ressuscite au dernier jour » (6.39), et « Nul ne peut venir à moi, si le Père qui m’a envoyé ne l’attire » (6.44; cf. 6.65), tout en proclamant : « quiconque voit le Fils et croit en lui ait la vie éternelle » (6.40; cf. 6.47).</p></div><div class="theme__part"><p class="theme__label">Ancrage doctrinal</p><p>Sotériologie : les doctrines de la grâce (dépravation totale / incapacité spirituelle, élection inconditionnelle, grâce efficace, persévérance des saints) tenues ensemble avec l'appel sincère et universel à la foi (<i>Biblical Doctrine</i>; 43-⁠36, 43-⁠37, 43-⁠38, 43-⁠39).</p></div><div class="theme__part"><p class="theme__label">Révélation progressive</p><p>Enracinée dans la promesse prophétique d'Ésaïe 54.13 (« Ils seront tous enseignés de Dieu », 6.45), cette révélation de l'initiative souveraine du Père dans le salut prépare les grands développements de Jean 10 et 17 puis de Romains 8-⁠9 et Éphésiens 1.</p></div><div class="theme__part theme__part--app"><p class="theme__label">Pour votre assemblée</p><p>Dans le ministère comme dans l'évangélisation, cette vérité protège le prédicateur contre le découragement comme contre la manipulation : nous appelons librement chacun à venir et à croire, tout en reposant entièrement sur le Père pour attirer les cœurs et sur le Fils pour garder les siens jusqu'au dernier jour.</p></div></div></section><section class="theme"><h3 class="theme__title">L'Esprit et la Parole qui vivifient, face à l'impuissance de la chair</h3><div class="theme__grid"><div class="theme__part"><p class="theme__label">Dans le texte</p><p>Devant le scandale de ses auditeurs, Jésus tranche : « C’est l’Esprit qui vivifie; la chair ne sert à rien. Les paroles que je vous ai dites sont Esprit et vie. » (6.63), vérité que Pierre confesse aussitôt : « Seigneur, à qui irions-nous? Tu as les paroles de la vie éternelle. » (6.68).</p></div><div class="theme__part"><p class="theme__label">Ancrage doctrinal</p><p>Pneumatologie et bibliologie : rôle vivifiant du Saint-Esprit dans la régénération, opérant par la Parole de Christ et non par les rites ni les efforts de la chair (<i>Biblical Doctrine</i>; 43-⁠38, 43-⁠39).</p></div><div class="theme__part"><p class="theme__label">Révélation progressive</p><p>En continuité directe avec la nouvelle naissance par l'Esprit en Jean 3.5-⁠8 et la vivification par la voix du Fils en Jean 5.25, ce verset prépare l'enseignement étendu sur le Saint-Esprit dans le discours de la chambre haute (Jean 14 à 16) et la doctrine apostolique de la naissance par la parole de vérité (Jacques 1.18; 1 Pierre 1.23).</p></div><div class="theme__part theme__part--app"><p class="theme__label">Pour votre assemblée</p><p>Aucun rite religieux, aucune émotion de foule et aucun effort moral ne peuvent donner la vie spirituelle : la fidélité de l'Église consiste à prêcher clairement les paroles de Christ en dépendant de l'Esprit pour ouvrir les cœurs.</p></div></div></section><section class="theme"><h3 class="theme__title">Le discernement entre vrais et faux disciples</h3><div class="theme__grid"><div class="theme__part"><p class="theme__label">Dans le texte</p><p>Après avoir vu les miracles et mangé le pain, « plusieurs de ses disciples se retirèrent, et ils n’allèrent plus avec lui » (6.66) à cause de sa parole jugée « dure » (6.60), et parmi les Douze eux-mêmes « l’un de vous est un démon » (6.70), tandis que Pierre et les autres confessent : « nous avons cru et nous avons connu que tu es [le Christ,] le Saint de Dieu. » (6.69).</p></div><div class="theme__part"><p class="theme__label">Ancrage doctrinal</p><p>Sotériologie et ecclésiologie : nature de la foi salvatrice véritable, persévérance comme marque du vrai disciple et réalité de l'apostasie des faux professeurs (<i>Biblical Doctrine</i>; <i>The Gospel According to Jesus</i>; 43-⁠33, 43-⁠34, 43-⁠39).</p></div><div class="theme__part"><p class="theme__label">Révélation progressive</p><p>Déjà esquissée par la foi superficielle des foules en Jean 2.23-⁠25 et les paraboles du semeur (Matthieu 13), la distinction entre disciples nominaux et vrais croyants culmine ici à la fin du ministère galiléen et éclaire les avertissements des épîtres (Hébreux 3-⁠4, 10; 1 Jean 2.19).</p></div><div class="theme__part theme__part--app"><p class="theme__label">Pour votre assemblée</p><p>La taille d'une assemblée ou l'enthousiasme pour le spectaculaire ne mesurent pas la fidélité spirituelle : chaque croyant est appelé à s'examiner pour vérifier s'il suit Christ pour ses paroles et sa personne, ou seulement pour ce qu'il espère obtenir de lui.</p></div></div></section></div>
+</article>
+<div class="divider" aria-hidden="true"><span>◆</span></div>
+<article class="section section--conclusion reveal" id="reflexion">
+<header class="sec-head"><p class="kicker">Vers la chaire</p><h2 class="sec-title">Pistes de réflexion</h2><p class="ref">Six questions</p></header>
+<p class="lead">Non des réponses toutes faites, mais les tensions que la prédication devra tenir.</p><ol class="questions"><li>Jean 6 montre que les mêmes foules enthousiasmées par les miracles (6.2, 14-⁠15) se retirent définitivement dès que Jésus prêche ses paroles sur sa personne et sa mort (6.60-⁠66) : dans votre ministère, qu'est-ce qui pourrait attirer des auditeurs pour les bienfaits de Christ tout en adoucissant les exigences de sa Parole?</li><li>Lorsque vous prêcherez Jean 6.37-⁠45 et 6.65, comment présenterez-vous franchement l'incapacité humaine (« Nul ne peut venir à moi, si le Père qui m’a envoyé ne l’attire ») et l'élection souveraine, sans jamais affaiblir la promesse ouverte de 6.37b et 6.40 (« je ne mettrai pas dehors celui qui vient à moi »)?</li><li>MacArthur souligne que Jésus lui-même s'appuie sur la souveraineté du Père au milieu du chagrin causé par le rejet des siens (6.36-⁠39, 65-⁠67) : cette doctrine nourrit-elle chez vous la compassion et la persévérance dans l'évangélisation, ou risque-t-elle de devenir un sujet de débat froid?</li><li>Comment expliquerez-vous avec clarté Jean 6.51-⁠58 (manger sa chair et boire son sang) afin que votre assemblée écarte toute lecture sacramentelle littéraliste (grâce à 6.40, 47 et 6.63) tout en ressentant le caractère vital, personnel et non négociable de l'appropriation de la croix par la foi?</li><li>Jean 6.28-⁠34 démasque un cœur qui traite Dieu comme un distributeur de bienfaits ou de puissance. Quelles formes subtiles cette mentalité prend-elle aujourd'hui chez des croyants sincères ou chez des visiteurs de votre Église?</li><li>La présence de Judas parmi les Douze (6.64, 70-⁠71) et la question de Jésus (« Et vous, ne voulez-vous pas aussi vous en aller? », 6.67) appellent à l'examen de soi : comment conduirez-vous votre assemblée à répondre avec l'humble dépendance de Pierre (« Seigneur, à qui irions-nous? Tu as les paroles de la vie éternelle. ») plutôt que par une confiance présomptueuse en soi?</li></ol>
+</article>
+
+</main>
+
+<footer class="footer">
+  <p class="footer__church">André-Guy Bruneau</p>
+  <p class="footer__line">Recherche exégétique · Jean 6 · 5 décembre 2026</p>
+  <p class="footer__line">Série «&nbsp;L'Évangile selon Jean&nbsp;»</p>
+  <p class="footer__line">Citations bibliques : Nouvelle Édition de Genève 1979 (NEG)</p>
+  <p class="footer__line"><a href="Recherche-MacArthur-Jean-6.pdf" target="_blank" rel="noopener">Version PDF&nbsp;↗</a></p>
+  <p class="footer__sdg">Soli Deo Gloria</p>
+</footer>
+
+<script>
+  // Barre de progression de lecture
+  var progress = document.getElementById('progress');
+  var navProgress = document.getElementById('navProgress');
+  var nav = document.getElementById('nav');
+  var hero = document.getElementById('hero');
+
+  function onScroll(){
+    var h = document.documentElement;
+    var max = h.scrollHeight - h.clientHeight;
+    var pct = max > 0 ? (h.scrollTop || document.body.scrollTop) / max * 100 : 0;
+    progress.style.width = pct + '%';
+    if (navProgress) navProgress.style.width = pct + '%';
+  }
+  window.addEventListener('scroll', onScroll, {passive:true});
+  onScroll();
+
+  // Apparition de la navigation après le hero
+  if ('IntersectionObserver' in window){
+    var navObs = new IntersectionObserver(function(entries){
+      entries.forEach(function(e){
+        if (e.isIntersecting) nav.classList.remove('show');
+        else nav.classList.add('show');
+      });
+    }, {rootMargin:'-70px 0px 0px 0px'});
+    navObs.observe(hero);
+
+    // Révélation au défilement
+    var revObs = new IntersectionObserver(function(entries){
+      entries.forEach(function(e){
+        if (e.isIntersecting){ e.target.classList.add('in'); revObs.unobserve(e.target); }
+      });
+    }, {rootMargin:'0px 0px -12% 0px'}); // pas de threshold : une section plus haute que 8 écrans n'atteindrait jamais 12 %
+    document.querySelectorAll('.reveal').forEach(function(el){ revObs.observe(el); });
+
+    // Section en cours : lien de navigation marqué (classe « actif », mise en forme par la page)
+    var liens = {};
+    document.querySelectorAll('.nav__links a').forEach(function(a){ liens[a.getAttribute('href').slice(1)] = a; });
+    var secObs = new IntersectionObserver(function(entries){
+      entries.forEach(function(e){
+        var a = liens[e.target.id];
+        if (!e.isIntersecting || !a) return;
+        Object.keys(liens).forEach(function(k){ liens[k].classList.remove('actif'); liens[k].removeAttribute('aria-current'); });
+        a.classList.add('actif'); a.setAttribute('aria-current', 'location');
+        var barre = a.parentNode;
+        barre.scrollLeft = a.offsetLeft - (barre.clientWidth - a.offsetWidth) / 2;
+      });
+    }, {rootMargin:'-40% 0px -55% 0px'});
+    document.querySelectorAll('main > article[id]').forEach(function(s){ secObs.observe(s); });
+
+    // Intertitre en cours : entrée du sommaire local marquée (classe « actif »)
+    var entrees = {};
+    document.querySelectorAll('.sommaire a').forEach(function(a){ entrees[a.getAttribute('href').slice(1)] = a; });
+    var titObs = new IntersectionObserver(function(entries){
+      entries.forEach(function(e){
+        if (!e.isIntersecting) return;
+        Object.keys(entrees).forEach(function(k){ entrees[k].classList.remove('actif'); });
+        entrees[e.target.id].classList.add('actif');
+      });
+    }, {rootMargin:'0px 0px -70% 0px'});
+    document.querySelectorAll('.intertitre[id]').forEach(function(t){ if (entrees[t.id]) titObs.observe(t); });
+  } else {
+    document.querySelectorAll('.reveal').forEach(function(el){ el.classList.add('in'); });
+  }
+</script>
+</body>
+</html>

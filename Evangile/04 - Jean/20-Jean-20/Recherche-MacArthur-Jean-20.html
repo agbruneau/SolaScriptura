@@ -1,0 +1,835 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Jean 20 · Le tombeau vide, les apparitions du Ressuscité et le but de l&#x27;Évangile · Recherche exégétique</title>
+<meta name="description" content="Recherche exégétique de Jean 20 dans la perspective de John MacArthur : Le tombeau vide, les apparitions du Ressuscité et le but de l&#x27;Évangile.">
+<meta name="author" content="André-Guy Bruneau">
+<style>
+  :root{
+    /* ---- Palette Noir + orange ---- */
+    --nuit:#0a0a0a;        /* fond noir profond */
+    --nuit-1:#121212;
+    --nuit-2:#1b1b1b;      /* panneaux */
+    --encre:#f3f0ec;       /* texte principal, contraste élevé */
+    --encre-doux:#c9c2ba;  /* texte secondaire, demeure lisible */
+    --or:#e8843c;          /* orange chaud (accent principal) */
+    --or-clair:#f6a85c;
+    --feuille:#f0b659;     /* ambre lumineux (accent secondaire) */
+    --feuille-vif:#f7c97a;
+    --filet:rgba(232,132,60,.28);
+    --filet-fort:rgba(232,132,60,.52);
+    /* Largeur de contenu proportionnelle : ~80% de l'écran sur grand écran,
+       plancher 58rem pour que mobile/tablette gardent une lecture confortable */
+    --max:max(58rem,80vw);
+  }
+
+  *{box-sizing:border-box;}
+  html{
+    scroll-behavior:smooth;-webkit-text-size-adjust:100%;
+    scrollbar-color:var(--or) var(--nuit);scrollbar-width:thin;
+  }
+
+  body{
+    margin:0;
+    font-family:"EB Garamond",Georgia,"Times New Roman",serif;
+    /* Lecture confortable pour personnes aînées : grands caractères, interligne aéré */
+    font-size:clamp(1.2rem,.95rem + .85vw,1.45rem);
+    line-height:1.85;
+    color:var(--encre);
+    background:var(--nuit);
+    background-image:
+      radial-gradient(120% 80% at 50% -10%, rgba(240,182,89,.10), transparent 55%),
+      radial-gradient(90% 60% at 85% 8%, rgba(232,132,60,.06), transparent 60%),
+      radial-gradient(100% 70% at 12% 35%, rgba(232,132,60,.05), transparent 58%);
+    background-attachment:fixed;
+    overflow-x:hidden;
+  }
+
+  /* Grain de parchemin, très discret pour ne pas gêner la lecture */
+  .grain{
+    position:fixed;inset:0;z-index:3;pointer-events:none;
+    opacity:.03;mix-blend-mode:overlay;
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+  /* Voile sombre sur les bords, pour la profondeur */
+  .vignette{
+    position:fixed;inset:0;z-index:1;pointer-events:none;
+    background:radial-gradient(135% 105% at 50% 35%, transparent 56%, rgba(0,0,0,.42) 100%);
+  }
+
+  a{color:var(--feuille);text-decoration:none;}
+  a:focus-visible,.nav__links a:focus-visible{outline:2px solid var(--or);outline-offset:3px;border-radius:3px;}
+
+  ::selection{background:rgba(232,132,60,.34);color:#fff;}
+  ::-webkit-scrollbar{width:12px;}
+  ::-webkit-scrollbar-track{background:var(--nuit);}
+  ::-webkit-scrollbar-thumb{background:linear-gradient(var(--or),#7a4218);border:3px solid var(--nuit);border-radius:10px;}
+  ::-webkit-scrollbar-thumb:hover{background:var(--or-clair);}
+
+  /* ---- Barre de progression ---- */
+  .progress{
+    position:fixed;top:0;left:0;height:3px;width:0;z-index:60;
+    background:linear-gradient(90deg,var(--or),var(--or-clair),var(--feuille));
+    box-shadow:0 0 12px rgba(232,132,60,.6);
+    transition:width .1s linear;
+  }
+
+  /* ---- Navigation ---- */
+  .nav{
+    position:fixed;top:0;left:0;right:0;z-index:50;
+    display:flex;align-items:center;gap:1.5rem;
+    padding:.85rem clamp(1rem,4vw,2.5rem);
+    background:rgba(10,10,10,.82);
+    backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);
+    border-bottom:1px solid var(--filet);
+    transform:translateY(-110%);
+    transition:transform .45s cubic-bezier(.2,.7,.2,1);
+  }
+  .nav.show{transform:translateY(0);}
+  /* Barre de progression de lecture, intégrée au bas de la navigation */
+  .nav__progress{
+    position:absolute;left:0;bottom:-1px;height:2px;width:0;
+    background:linear-gradient(90deg,var(--or),var(--or-clair),var(--feuille));
+    box-shadow:0 0 10px rgba(232,132,60,.55);
+    transition:width .1s linear;
+  }
+  .nav__logo{
+    flex:none;display:block;
+  }
+  .nav__logo img{height:clamp(2.2rem,2rem + 1vw,2.9rem);width:auto;display:block;}
+  .nav__brand{
+    font-family:"Cormorant Garamond",serif;font-size:1.55rem;font-weight:600;
+    letter-spacing:.16em;text-transform:uppercase;color:var(--or-clair);
+    white-space:nowrap;
+  }
+  .nav__links{
+    display:flex;gap:.15rem;margin-left:auto;
+    overflow-x:auto;scrollbar-width:none;-ms-overflow-style:none;
+  }
+  .nav__links::-webkit-scrollbar{display:none;}
+  .nav__links a{
+    position:relative;
+    font-size:.86rem;letter-spacing:.14em;text-transform:uppercase;
+    color:var(--encre-doux);padding:.5rem .8rem;border-radius:2px;
+    white-space:nowrap;transition:color .25s;
+  }
+  .nav__links a::after{
+    content:"";position:absolute;left:.8rem;right:.8rem;bottom:.18rem;height:1px;
+    background:var(--or);transform:scaleX(0);transform-origin:left;transition:transform .3s;
+  }
+  .nav__links a:hover{color:var(--or-clair);}
+  .nav__links a:hover::after{transform:scaleX(1);}
+
+  /* ---- Hero / page-titre ---- */
+  .hero{
+    position:relative;min-height:100svh;
+    display:flex;flex-direction:column;align-items:center;justify-content:center;
+    text-align:center;padding:6rem 1.4rem 4rem;
+  }
+  .hero__frame{
+    position:absolute;inset:clamp(.9rem,3.5vw,2.4rem);
+    border:1px solid var(--filet);pointer-events:none;
+    opacity:0;animation:frameIn 1.5s ease .15s forwards;
+  }
+  .hero__frame::before,.hero__frame::after{
+    content:"";position:absolute;width:16px;height:16px;
+  }
+  .hero__frame::before{top:-1px;left:-1px;border-top:2px solid var(--or);border-left:2px solid var(--or);}
+  .hero__frame::after{bottom:-1px;right:-1px;border-bottom:2px solid var(--or);border-right:2px solid var(--or);}
+
+  .hero__kicker{
+    font-size:clamp(.85rem,.65rem + .6vw,1rem);
+    letter-spacing:.42em;text-transform:uppercase;
+    color:var(--or);margin:0 0 .2em .42em;
+  }
+  .hero__title{
+    font-family:"Cormorant Garamond",serif;
+    font-weight:600;
+    font-size:clamp(3.8rem,8vw + 1rem,9rem);
+    line-height:1;letter-spacing:.04em;margin:0;
+    /* Espace bas/côtés pour que les jambages du J et du q ne soient pas rognés par background-clip:text */
+    padding:.06em .08em .2em;
+    background:linear-gradient(176deg,#f9e1bb 0%,var(--or-clair) 45%,var(--or) 100%);
+    -webkit-background-clip:text;background-clip:text;
+    color:transparent;-webkit-text-fill-color:transparent;
+    filter:drop-shadow(0 0 34px rgba(240,182,89,.30)) drop-shadow(0 2px 3px rgba(0,0,0,.5));
+  }
+  .ornament{
+    display:flex;align-items:center;justify-content:center;gap:1rem;
+    margin:1.7rem 0;color:var(--or);width:min(22rem,80%);
+  }
+  .ornament::before,.ornament::after{
+    content:"";height:1px;flex:1;
+    background:linear-gradient(90deg,transparent,var(--filet-fort),transparent);
+  }
+  .ornament span{font-size:.8rem;}
+
+  .hero__verse{
+    font-family:"Cormorant Garamond",serif;font-style:italic;
+    font-weight:500;
+    font-size:clamp(1.5rem,1.1rem + 1.5vw,2.25rem);
+    line-height:1.55;color:var(--encre);
+    max-width:max(46rem,72vw);margin:0 auto;
+    text-wrap:balance;
+  }
+  .hero__verse .q{color:var(--or);font-style:normal;}
+  .hero__ref{
+    margin-top:1.7rem;font-size:.95rem;letter-spacing:.28em;
+    text-transform:uppercase;color:var(--or);
+  }
+  .hero__series{
+    margin-top:2.6rem;font-size:.88rem;letter-spacing:.28em;
+    text-transform:uppercase;color:var(--encre-doux);
+  }
+  .hero__series b{color:var(--feuille);font-weight:600;}
+  .scrollcue{
+    position:absolute;bottom:1.7rem;left:50%;transform:translateX(-50%);
+    color:var(--or);font-size:1.3rem;opacity:.75;
+    animation:bob 2.4s ease-in-out infinite;
+  }
+  @keyframes bob{0%,100%{transform:translate(-50%,0);}50%{transform:translate(-50%,7px);}}
+
+  /* Entrée orchestrée du hero (douce) */
+  @keyframes riseIn{from{opacity:0;transform:translateY(18px);}to{opacity:1;transform:none;}}
+  @keyframes frameIn{from{opacity:0;}to{opacity:1;}}
+  .hero__kicker,.hero__title,.ornament,.hero__verse,.hero__ref,.hero__series,.hero__meta{
+    opacity:0;animation:riseIn .95s cubic-bezier(.2,.7,.2,1) forwards;
+  }
+  .hero__kicker{animation-delay:.15s;}
+  .hero__title{animation-delay:.3s;}
+  .ornament{animation-delay:.6s;}
+  .hero__verse{animation-delay:.75s;}
+  .hero__ref{animation-delay:1s;}
+  .hero__series{animation-delay:1.15s;}
+  .hero__meta{animation-delay:1.3s;}
+
+  /* ---- Sections ---- */
+  main{position:relative;z-index:2;}
+  .section{
+    max-width:var(--max);margin:0 auto;
+    padding:clamp(3.5rem,9vw,7rem) clamp(1.4rem,5vw,2rem);
+    scroll-margin-top:5rem;
+  }
+  .sec-head{text-align:center;margin-bottom:2.8rem;}
+  .sec-num{
+    display:flex;align-items:center;justify-content:center;gap:1rem;
+    font-family:"Cormorant Garamond",serif;font-weight:500;
+    font-size:clamp(2.8rem,2rem + 3vw,4.2rem);line-height:1;
+    color:var(--or);letter-spacing:.05em;margin-bottom:.4rem;
+    filter:drop-shadow(0 0 22px rgba(232,132,60,.28));
+  }
+  .sec-num::before,.sec-num::after{
+    content:"";width:clamp(1.6rem,6vw,3rem);height:1px;
+    background:linear-gradient(90deg,transparent,var(--filet-fort));
+  }
+  .sec-num::after{background:linear-gradient(90deg,var(--filet-fort),transparent);}
+  .kicker{
+    font-size:.95rem;letter-spacing:.3em;text-transform:uppercase;
+    color:var(--or);margin:0 0 .65rem;
+  }
+  .sec-title{
+    font-family:"Cormorant Garamond",serif;font-weight:600;
+    font-size:clamp(2.1rem,1.4rem + 2.6vw,3.2rem);line-height:1.12;
+    color:var(--encre);margin:0;text-wrap:balance;
+  }
+  .sec-head .sec-title::after{
+    content:"";display:block;width:2.6rem;height:1px;
+    background:var(--filet-fort);margin:1.2rem auto 0;
+  }
+  .ref{
+    margin:1rem 0 0;font-size:.92rem;letter-spacing:.2em;
+    text-transform:uppercase;color:var(--encre-doux);
+  }
+
+  .lead{
+    font-size:1.22em;line-height:1.72;color:#faf3ec;
+    font-weight:500;
+    border-left:3px solid var(--or);
+    padding-left:1.3rem;margin:0 0 2.2rem;
+    text-wrap:pretty;
+  }
+  .section p{margin:0 0 1.45rem;text-wrap:pretty;}
+  .section .body p:first-of-type::first-letter{
+    font-family:"Cormorant Garamond",serif;font-weight:600;
+    float:left;font-size:3.6em;line-height:.66;
+    padding:.06em .14em 0 0;margin-top:.04em;
+    color:var(--or-clair);
+    text-shadow:0 0 22px rgba(232,132,60,.32);
+  }
+
+  /* ---- Points de forme structurés (repérage rapide) ---- */
+  .points{list-style:none;margin:0 0 2.2rem;padding:0;}
+  .points li{
+    position:relative;margin:0 0 1.5rem;padding-left:2rem;
+    text-wrap:pretty;
+  }
+  .points li:last-child{margin-bottom:0;}
+  .points li::before{
+    content:"\25C6";position:absolute;left:.2rem;top:.55em;
+    font-size:.6em;color:var(--or);
+    filter:drop-shadow(0 0 8px rgba(232,132,60,.4));
+  }
+  .points b{color:var(--or-clair);font-weight:600;}
+
+  /* ---- Texte souligné (mise en évidence) ; ajouter .italique pour l'italique ---- */
+  .surligne{
+    text-decoration:underline;
+    text-decoration-color:var(--or);
+    text-decoration-thickness:.08em;
+    text-underline-offset:.18em;
+  }
+  .surligne.italique{font-style:italic;}
+
+  /* ---- Texte justifié (lecture confortable, gauche et droite) ----
+     `.section > p` et `.section .body p` visent le corps du texte sans
+     toucher aux titres : les <p> de .sec-head sont des petits-enfants
+     de .section et restent donc centrés. */
+  .lead,.points li,.section > p,.section .body p{
+    text-align:justify;-webkit-hyphens:auto;hyphens:auto;
+  }
+
+  /* ---- Versets ---- */
+  .verses{margin:2.4rem 0;}
+  .verse{
+    position:relative;margin:0 0 1.1rem;
+    padding:1.3rem 1.4rem 1.3rem 1.6rem;
+    background:linear-gradient(180deg,rgba(232,132,60,.07),rgba(232,132,60,.03));
+    border:1px solid var(--filet);border-left:3px solid var(--or);
+    border-radius:0 5px 5px 0;
+    transition:border-left-color .3s,transform .3s,background .3s;
+  }
+  .verse:hover{border-left-color:var(--or-clair);transform:translateX(3px);}
+  .verse__text{
+    font-family:"Cormorant Garamond",serif;font-style:italic;
+    font-size:1.25em;line-height:1.55;color:var(--encre);margin:0;
+  }
+  .verse__text::before{content:"\201C";color:var(--or);font-size:1.1em;}
+  .verse__text::after{content:"\201D";color:var(--or);font-size:1.1em;}
+  .verse__ref{
+    display:block;margin-top:.8rem;
+    font-family:"EB Garamond",serif;font-style:normal;
+    font-size:.82rem;letter-spacing:.2em;text-transform:uppercase;
+    color:var(--or);
+  }
+
+  /* ---- Séparateur ---- */
+  .divider{
+    display:flex;align-items:center;justify-content:center;gap:1.4rem;
+    max-width:var(--max);margin:0 auto;
+    padding:0 2rem;color:var(--or);
+  }
+  .divider::before,.divider::after{
+    content:"";height:1px;width:min(7rem,22%);
+    background:linear-gradient(90deg,transparent,var(--filet-fort),transparent);
+  }
+  .divider span{font-size:.8rem;}
+
+  /* Variantes intro / conclusion */
+  .section--intro .sec-title,.section--conclusion .sec-title{color:var(--or-clair);}
+
+  /* ---- Pied de page ---- */
+  .footer{
+    position:relative;z-index:2;text-align:center;
+    border-top:1px solid var(--filet);
+    margin-top:2rem;padding:3.6rem 1.4rem 3.2rem;
+    background:linear-gradient(180deg,transparent,rgba(16,16,16,.7));
+  }
+  .footer__logo{
+    display:block;width:auto;
+    height:clamp(5rem,12vw,7rem);
+    margin:0 auto 1.6rem;
+  }
+  .footer__church{
+    font-family:"Cormorant Garamond",serif;font-size:1.7rem;font-weight:600;
+    letter-spacing:.04em;color:var(--encre);margin:0 0 .3rem;
+  }
+  .footer__line{font-size:1rem;color:var(--encre-doux);margin:.2rem 0;}
+  .footer__sdg{
+    margin-top:1.8rem;font-size:.86rem;letter-spacing:.36em;
+    text-transform:uppercase;color:var(--or);
+  }
+
+  /* ---- Révélation au défilement (groupes de contenu en cascade douce) ---- */
+  .reveal > *{
+    opacity:0;transform:translateY(16px);
+    transition:opacity .75s ease,transform .75s cubic-bezier(.2,.7,.2,1);
+  }
+  .reveal.in > *{opacity:1;transform:none;}
+  .reveal.in > *:nth-child(1){transition-delay:.04s;}
+  .reveal.in > *:nth-child(2){transition-delay:.13s;}
+  .reveal.in > *:nth-child(3){transition-delay:.22s;}
+  .reveal.in > *:nth-child(4){transition-delay:.31s;}
+  .reveal.in > *:nth-child(5){transition-delay:.40s;}
+  .reveal.in > *:nth-child(6){transition-delay:.49s;}
+
+  @media (max-width:560px){
+    .nav__brand{font-size:1.3rem;}
+    .lead{padding-left:1rem;}
+  }
+  @media (prefers-reduced-motion:reduce){
+    html{scroll-behavior:auto;}
+    .reveal > *{opacity:1;transform:none;transition:none;}
+    .scrollcue{animation:none;}
+    .hero__kicker,.hero__title,.ornament,.hero__verse,.hero__ref,.hero__series,.hero__meta,.hero__frame{
+      opacity:1;animation:none;
+    }
+  }
+
+  /* ============================================================
+     COMPOSANTS PROPRES À LA PAGE DE RECHERCHE
+     (s'ajoutent au gabarit, dans le même langage visuel)
+     ============================================================ */
+
+  /* Titre-héros thématique (plus long) + marque de nav (référence) */
+  .hero__title{font-size:clamp(3rem,5vw + 1.4rem,6rem);text-wrap:balance;}
+  .nav__brand{font-size:clamp(1.05rem,.9rem + .55vw,1.4rem);letter-spacing:.08em;}
+  .hero__meta{
+    margin-top:1.4rem;font-size:.8rem;letter-spacing:.26em;
+    text-transform:uppercase;color:var(--encre-doux);
+  }
+
+  /* ---- Tableau des mots-clés ---- */
+  .table-wrap{
+    margin:2.4rem 0 0;overflow-x:auto;-webkit-overflow-scrolling:touch;
+    border:1px solid var(--filet);border-radius:6px;
+  }
+  .mots{border-collapse:collapse;width:100%;min-width:52rem;}
+  .mots th,.mots td{
+    padding:1rem 1.15rem;text-align:left;vertical-align:top;
+    border-bottom:1px solid var(--filet);
+  }
+  .mots thead th{
+    background:var(--nuit-2);
+    font-family:"Cormorant Garamond",serif;font-weight:600;
+    font-size:.82rem;letter-spacing:.14em;text-transform:uppercase;
+    color:var(--or);border-bottom:1px solid var(--filet-fort);
+    white-space:nowrap;
+  }
+  .mots tbody tr:last-child td{border-bottom:none;}
+  .mots tbody tr:hover{background:rgba(232,132,60,.045);}
+  .mots td{font-size:.98rem;line-height:1.6;color:var(--encre-doux);}
+  .mot-fr{display:block;font-weight:600;color:var(--encre);}
+  .mot-gr{
+    display:block;margin-top:.25rem;
+    font-family:"Cormorant Garamond",serif;font-style:italic;
+    font-size:1.12em;color:var(--or-clair);
+  }
+  .col-sens{min-width:12rem;color:var(--encre);}
+  .trad{display:flex;flex-direction:column;gap:.3rem;font-size:.84rem;white-space:nowrap;}
+  .trad b{color:var(--or-clair);font-weight:600;letter-spacing:.03em;}
+
+  /* ---- Renvois / passages parallèles ---- */
+  .renvois{display:grid;gap:1.1rem;margin:2.4rem 0 0;grid-template-columns:1fr;}
+  @media (min-width:48rem){.renvois{grid-template-columns:1fr 1fr;}}
+  .renvoi{
+    border:1px solid var(--filet);border-left:3px solid var(--or);
+    border-radius:0 6px 6px 0;padding:1.1rem 1.3rem;
+    background:linear-gradient(180deg,rgba(232,132,60,.06),rgba(232,132,60,.015));
+  }
+  .renvoi__head{
+    display:flex;align-items:baseline;justify-content:space-between;
+    gap:.7rem;flex-wrap:wrap;margin-bottom:.55rem;
+  }
+  .renvoi__ref{
+    font-family:"Cormorant Garamond",serif;font-weight:600;
+    font-size:1.2rem;color:var(--or-clair);letter-spacing:.02em;
+  }
+  .renvoi__tag{
+    font-size:.66rem;letter-spacing:.16em;text-transform:uppercase;
+    color:var(--or);border:1px solid var(--filet-fort);
+    border-radius:999px;padding:.22rem .65rem;white-space:nowrap;
+  }
+  .renvoi__desc{margin:0;font-size:.95rem;line-height:1.6;color:var(--encre-doux);text-align:justify;hyphens:auto;}
+
+  /* ---- Thèmes théologiques (deux volets : texte / assemblée) ---- */
+  .theme{
+    margin:0;padding:1.6rem 1.7rem 1.5rem;
+    border:1px solid var(--filet);border-radius:9px;
+    background:linear-gradient(180deg,rgba(27,27,27,.55),rgba(18,18,18,.35));
+  }
+  .theme + .theme{margin-top:1.6rem;}
+  .theme__title{
+    display:flex;align-items:center;gap:.75rem;margin:0 0 1.2rem;
+    font-family:"Cormorant Garamond",serif;font-weight:600;
+    font-size:clamp(1.4rem,1.1rem + .9vw,1.8rem);color:var(--or-clair);
+  }
+  .theme__title::before{
+    content:"\25C6";font-size:.52em;color:var(--or);
+    filter:drop-shadow(0 0 8px rgba(232,132,60,.4));
+  }
+  .theme__grid{display:grid;gap:1.2rem;}
+  @media (min-width:47rem){.theme__grid{grid-template-columns:1fr 1fr;align-items:start;}}
+  .theme__label{
+    display:flex;align-items:center;gap:.6rem;margin:0 0 .55rem;
+    font-size:.74rem;letter-spacing:.2em;text-transform:uppercase;color:var(--or);
+  }
+  .theme__label::after{content:"";flex:1;height:1px;background:var(--filet);}
+  .theme__part p{margin:0;font-size:.95rem;line-height:1.64;color:var(--encre-doux);text-align:justify;hyphens:auto;}
+  .theme__part--app{
+    padding:1.05rem 1.15rem;border:1px solid var(--filet);border-radius:6px;
+    background:linear-gradient(180deg,rgba(232,132,60,.07),transparent);
+  }
+
+  /* ---- Pistes de réflexion (questions numérotées) ---- */
+  .questions{list-style:none;counter-reset:q;margin:2.4rem 0 0;padding:0;display:grid;gap:1.5rem;}
+  .questions li{
+    position:relative;counter-increment:q;padding-left:3.6rem;
+    text-align:justify;-webkit-hyphens:auto;hyphens:auto;
+  }
+  .questions li::before{
+    content:counter(q);position:absolute;left:0;top:-.15rem;
+    width:2.5rem;height:2.5rem;display:flex;align-items:center;justify-content:center;
+    font-family:"Cormorant Garamond",serif;font-weight:600;font-size:1.35rem;
+    color:var(--or);border:1px solid var(--filet-fort);border-radius:50%;
+    background:rgba(232,132,60,.06);
+    filter:drop-shadow(0 0 10px rgba(232,132,60,.18));
+  }
+
+  /* ============================================================
+     PAGE DE RECHERCHE : ERGONOMIE DE LECTURE (body.recherche)
+     Mêmes grands caractères, mais une colonne de texte d'environ
+     70 caractères; cartes, grilles et tableaux gardent plus de
+     largeur. Sans effet sur les autres pages du gabarit.
+     ============================================================ */
+  .recherche{--max:66rem;--colonne:44rem;}
+  .recherche .section > .lead,.recherche .section > .body,.recherche .section > p,
+  .recherche .verses,.recherche .points,.recherche .questions,
+  .recherche .sommaire,.recherche .sources,.recherche .mots-index,.recherche .mots-legende{
+    max-width:var(--colonne);margin-left:auto;margin-right:auto;
+  }
+  .recherche .lead{font-size:1.12em;}
+  .recherche .verse__text::before{content:"\00AB\00A0";}
+  .recherche .verse__text::after{content:"\00A0\00BB";}
+  .recherche .renvoi__desc,.recherche .theme__part p{font-size:1.04rem;line-height:1.7;}
+  .recherche .nav__links a.actif{color:var(--or-clair);}
+  .recherche .nav__links a.actif::after{transform:scaleX(1);}
+
+  /* Intertitres du corps (un par texte étudié) */
+  .intertitre{
+    font-family:"Cormorant Garamond",serif;font-weight:600;
+    font-size:clamp(1.55rem,1.2rem + 1vw,2rem);line-height:1.15;color:var(--or-clair);
+    margin:3.4rem 0 1.2rem;padding-top:1.6rem;border-top:1px solid var(--filet);
+    scroll-margin-top:5.5rem;text-wrap:balance;
+  }
+  .intertitre__ref{
+    display:block;margin-bottom:.45rem;
+    font-family:"EB Garamond",serif;font-weight:500;font-size:.46em;
+    letter-spacing:.24em;text-transform:uppercase;color:var(--or);
+  }
+  .recherche .body p.p-cle{margin-top:2.2rem;}
+  .recherche .body p.p-cle > b:first-child{color:var(--or-clair);}
+
+  /* Sommaire local d'une section */
+  .sommaire{margin-bottom:2.2rem;padding:1.15rem 1.3rem 1.3rem;border:1px solid var(--filet);border-radius:8px;
+    background:linear-gradient(180deg,rgba(27,27,27,.6),rgba(18,18,18,.3));}
+  .sommaire__titre{margin:0 0 .8rem !important;font-size:.74rem;letter-spacing:.24em;text-transform:uppercase;color:var(--or);text-align:left !important;}
+  .sommaire ol{list-style:none;margin:0;padding:0;counter-reset:s;
+    display:grid;gap:.55rem;grid-template-columns:repeat(auto-fill,minmax(12.5rem,1fr));}
+  .sommaire li{counter-increment:s;}
+  .sommaire a{position:relative;display:flex;flex-direction:column;height:100%;
+    padding:.55rem .8rem .6rem 2.3rem;border:1px solid var(--filet);border-radius:6px;
+    color:var(--encre);line-height:1.3;transition:border-color .25s,background .25s;}
+  .sommaire a::before{content:counter(s);position:absolute;left:.8rem;top:.5rem;
+    font-family:"Cormorant Garamond",serif;font-weight:600;font-size:1.15rem;color:var(--or);}
+  .sommaire a:hover{border-color:var(--or);background:rgba(232,132,60,.07);}
+  .sommaire__ref{font-size:.68rem;letter-spacing:.16em;text-transform:uppercase;color:var(--or);}
+  .sommaire__lib{font-size:1.02rem;}
+
+  /* Sources repliables : le niveau reste visible */
+  .sources{margin-bottom:2.6rem;border:1px solid var(--filet);border-radius:8px;background:rgba(18,18,18,.35);}
+  .sources > summary{
+    cursor:pointer;list-style:none;display:flex;align-items:center;gap:.8rem;
+    padding:.85rem 1.2rem;font-size:1rem;color:var(--encre-doux);
+  }
+  .sources > summary::-webkit-details-marker{display:none;}
+  .sources > summary::after{content:"+";margin-left:auto;font-size:1.4rem;line-height:1;color:var(--or);}
+  .sources[open] > summary::after{content:"\2212";}
+  .sources > summary:hover{color:var(--encre);}
+  .sources__niveau{
+    flex:none;padding:.18rem .7rem;border-radius:999px;background:var(--or);color:var(--nuit);
+    font-size:.72rem;font-weight:600;letter-spacing:.16em;text-transform:uppercase;
+  }
+  .sources__corps{padding:0 1.2rem 1.2rem;}
+  .sources__corps p{font-size:1rem;line-height:1.65;color:var(--encre-doux);text-align:justify;hyphens:auto;}
+  .sources .table-wrap{margin-top:1rem;}
+  .sources .mots{min-width:0;}
+
+  /* Mots-clés : une carte par mot (fiche de dictionnaire) */
+  .mots-index{display:flex;flex-wrap:wrap;justify-content:center;gap:.5rem;margin-bottom:1rem;}
+  .mots-index a{padding:.3rem .9rem;border:1px solid var(--filet-fort);border-radius:999px;
+    font-size:.95rem;color:var(--encre);transition:border-color .25s,color .25s;}
+  .mots-index a:hover{border-color:var(--or);color:var(--or-clair);}
+  .mots-legende{margin-bottom:2rem !important;font-size:.92rem;font-style:italic;color:var(--encre-doux);text-align:center !important;}
+  .mots-cartes{display:grid;gap:1.4rem;}
+  .mot{
+    display:grid;gap:1rem 2.2rem;align-content:start;padding:1.5rem 1.6rem;
+    border:1px solid var(--filet);border-left:3px solid var(--or);border-radius:0 8px 8px 0;
+    background:linear-gradient(180deg,rgba(27,27,27,.6),rgba(18,18,18,.35));scroll-margin-top:5.5rem;
+  }
+  @media (min-width:56rem){
+    .mot{grid-template-columns:15rem 1fr;grid-template-rows:auto auto 1fr;}
+    .mot__champ{grid-column:2;grid-row:1 / span 3;}
+  }
+  .mot__fr{margin:0;font-family:"Cormorant Garamond",serif;font-weight:600;font-size:1.75rem;line-height:1.15;color:var(--or-clair);}
+  .mot__translit{margin:.25rem 0 0 !important;font-family:"Cormorant Garamond",serif;font-style:italic;font-size:1.3rem;color:var(--feuille);}
+  .mot__sens{margin:0 !important;font-size:1rem;line-height:1.5;color:var(--encre);}
+  .mot__label{display:block;margin-bottom:.2rem;font-size:.7rem;letter-spacing:.2em;text-transform:uppercase;color:var(--or);}
+  .mot__champ{margin:0 !important;font-size:1.04rem;line-height:1.72;color:var(--encre-doux);text-align:justify;hyphens:auto;}
+  .mot__trad{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:.4rem;align-self:start;}
+  .mot__trad li{padding:.15rem .55rem;border:1px solid var(--filet);border-radius:4px;font-size:.86rem;color:var(--encre-doux);}
+  .mot__trad b{margin-right:.3rem;font-size:.86em;font-weight:600;letter-spacing:.04em;color:var(--or);}
+  .mot__trad li.ecart{border-color:var(--or);background:rgba(232,132,60,.12);color:var(--encre);}
+  @media (max-width:560px){.mot{padding:1.2rem 1.1rem;}}
+
+  /* Texte et marge : une colonne sur petit écran (ordre de lecture du balisage);
+     sur grand écran, texte à gauche (~75 caractères), marge à droite
+     (versets, détails, sommaire), collante quand elle accompagne un long texte. */
+  .recherche .grille{max-width:var(--colonne);margin:0 auto;}
+  .sommaire a.actif{border-color:var(--or);background:rgba(232,132,60,.13);}
+  .marge__titre{
+    margin:0 0 1.2rem !important;font-size:.8rem;letter-spacing:.2em;
+    text-transform:uppercase;color:var(--or);
+  }
+
+  /* État du texte, Structure et grammaire : variantes en fiches (comme .mot), témoins
+     et observations entre filets, plan à gouttière de références. Ces blocs, chargés
+     de translittérations, sont alignés à gauche : pas de rivières. */
+  h3.marge__titre{font-family:inherit;font-weight:500;line-height:1.4;}
+  h3.marge__titre:not(:first-child){margin-top:2.6rem !important;}
+  .critique{max-width:var(--colonne,46rem);margin:0 auto;}  /* sermon-series : section sans grille */
+  .grille--apparat > .grille__texte + .grille__marge{margin-top:2.6rem;}  /* une colonne : la marge suit le texte */
+  .grille--apparat > .grille__texte{padding-top:1.2rem;}
+  .grille--apparat .lead,.critique .lead{text-align:left;}
+  .rangs dd,.temoins li,.encadre p,.section .plan p,.observations dd{
+    margin:0;text-align:left;-webkit-hyphens:auto;hyphens:auto;overflow-wrap:break-word;text-wrap:pretty;
+  }
+  .variante{padding:1.2rem 1.5rem .5rem;border:1px solid var(--filet);border-left:3px solid var(--or);
+    border-radius:0 8px 8px 0;background:linear-gradient(180deg,rgba(27,27,27,.6),rgba(18,18,18,.35));}
+  .variante + .variante{margin-top:1.3rem;}
+  .variante__ref,.observations dt{font-family:"Cormorant Garamond",serif;font-weight:600;line-height:1.2;color:var(--or-clair);}
+  .variante__ref{margin:0 0 .6rem;font-size:1.45rem;}
+  .rangs{margin:0;}
+  .rangs > div{display:grid;grid-template-columns:5.6rem minmax(0,1fr);column-gap:1.2rem;padding:.75rem 0;border-top:1px solid var(--filet);}
+  .rangs dt{padding-top:.3rem;}
+  .rangs dd{font-size:.9em;line-height:1.7;color:var(--encre-doux);}
+  .rangs .rangs__portee{color:var(--encre);}
+  .temoins{list-style:none;margin:0 0 2.2rem;padding:0;border-bottom:1px solid var(--filet);}
+  .temoins li{padding:.75rem 0;border-top:1px solid var(--filet);font-size:.9em;line-height:1.62;color:var(--encre-doux);}
+  .encadre{padding:1.15rem 1.3rem 1.3rem;border:1px solid var(--filet);border-radius:8px;
+    background:linear-gradient(180deg,rgba(27,27,27,.6),rgba(18,18,18,.3));}
+  .encadre .marge__titre{margin-bottom:.7rem !important;}
+  .encadre p{font-size:.9em;line-height:1.65;color:var(--encre-doux);}
+  /* Plan : références en gouttière, un filet et un losange par mouvement, le marqueur sous son titre */
+  .plan{--gouttiere:9.6rem;--ecart:1.3rem;list-style:none;margin:0;padding:0;}
+  .plan li{position:relative;display:grid;grid-template-columns:var(--gouttiere) minmax(0,1fr);column-gap:var(--ecart);}
+  .plan li::before{content:"";position:absolute;left:calc(var(--gouttiere) + var(--ecart) - .22rem);top:.62rem;
+    width:.45rem;height:.45rem;background:var(--or);transform:rotate(45deg);}
+  .section .plan .plan__ref{padding-top:.05rem;text-align:right;font-family:"Cormorant Garamond",serif;font-weight:600;
+    font-size:1.25rem;line-height:1.2;color:var(--or-clair);}
+  .plan__ref span{white-space:nowrap;}
+  .plan__corps{padding:0 0 1.6rem 1.5rem;border-left:1px solid var(--filet-fort);}
+  .plan li:last-child .plan__corps{padding-bottom:.2rem;}
+  .plan li:first-child,.plan li:first-child .plan__corps{border-image:linear-gradient(transparent .7rem,var(--filet-fort) 0) 1;}
+  .section .plan .plan__titre{margin-bottom:.55rem;font-family:"Cormorant Garamond",serif;font-weight:600;
+    font-size:1.3rem;line-height:1.3;color:var(--encre);text-wrap:balance;}
+  .section .plan .plan__marqueur{font-size:.9em;line-height:1.62;color:var(--encre-doux);}
+  .rangs dt,.plan__marqueur .mot__label{font-size:.8rem;}
+  .observations{margin:0;}
+  .observations > div + div{margin-top:1.4rem;padding-top:1.3rem;border-top:1px solid var(--filet);}
+  .observations dt{margin-bottom:.4rem;font-size:1.25rem;}
+  .observations dd{font-size:.9em;line-height:1.72;color:var(--encre-doux);}
+  @media (max-width:35rem){
+    .rangs > div{grid-template-columns:1fr;}
+    .rangs dt{padding-top:0;}
+    .variante{padding:1rem 1.1rem .4rem;}
+    .plan li{display:block;padding:0 0 1.4rem 1.3rem;border-left:1px solid var(--filet-fort);}
+    .plan li:last-child{padding-bottom:.2rem;}
+    .plan li::before{left:-.25rem;top:.45rem;}
+    .section .plan .plan__ref{margin-bottom:.25rem;text-align:left;}
+    .plan__corps,.plan li:last-child .plan__corps{padding:0;border:0;}
+  }
+  @media (min-width:72rem){
+    .recherche{--max:min(96vw,100rem);--large:96rem;}
+    /* Sections à grille : l'exergue, l'index et la légende s'alignent sur la grille */
+    .recherche .section > .lead,.recherche .mots-index,.recherche .mots-legende{max-width:var(--large);}
+    .recherche .mots-index{justify-content:flex-start;}
+    .recherche .mots-legende{text-align:left !important;}
+    .recherche .grille{
+      max-width:var(--large);display:grid;align-items:start;
+      grid-template-columns:minmax(0,48rem) minmax(18rem,1fr);
+      grid-template-rows:auto 1fr;grid-template-areas:"tete marge" "texte marge";
+      column-gap:clamp(2.5rem,4vw,4.5rem);
+    }
+    .recherche .grille--apparat{grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);}
+    .grille--apparat > .grille__texte + .grille__marge{margin-top:0;}
+    .grille__tete{grid-area:tete;}
+    .grille__texte{grid-area:texte;}
+    .grille__marge{grid-area:marge;}
+    .grille__marge > :first-child{margin-top:0;}
+    .grille__marge--collante{
+      position:sticky;top:5.5rem;max-height:calc(100vh - 7rem);
+      overflow-y:auto;scrollbar-width:thin;
+    }
+    .grille__marge .sommaire ol{grid-template-columns:1fr;}
+    .recherche .mots-cartes{max-width:var(--large);margin:0 auto;grid-template-columns:1fr 1fr;}
+    .recherche .mot{grid-template-columns:1fr;grid-template-rows:none;}
+    .recherche .mot__champ{grid-column:auto;grid-row:auto;}
+    .recherche .renvois{max-width:var(--large);margin-left:auto;margin-right:auto;grid-template-columns:repeat(3,1fr);}
+    /* Thèmes : trois fiches par rangée, volets empilés (lignes d'environ 60 caractères) */
+    .recherche .themes{max-width:var(--large);margin:0 auto;display:grid;gap:1.6rem;grid-template-columns:repeat(3,1fr);}
+    .recherche .themes .theme + .theme{margin-top:0;}
+    .recherche .themes .theme__grid{grid-template-columns:1fr;}
+    .recherche .themes .theme__title{align-items:baseline;line-height:1.25;}
+    .recherche .questions{max-width:var(--large);grid-template-columns:1fr 1fr;column-gap:3.5rem;}
+  }
+</style>
+</head>
+<body class="recherche">
+<div class="grain" aria-hidden="true"></div>
+<div class="vignette" aria-hidden="true"></div>
+<div class="progress" id="progress" aria-hidden="true"></div>
+
+<header class="nav" id="nav">
+  <div class="nav__progress" id="navProgress" aria-hidden="true"></div>
+  <a class="nav__brand" href="#hero">Jean 20</a>
+  <nav class="nav__links" aria-label="Sections"><a href="#contexte">Contexte</a><a href="#arriere-plan">Arrière-plan</a><a href="#texte">Texte</a><a href="#structure">Structure</a><a href="#mots-cles">Mots-clés</a><a href="#commentateurs">Commentateurs</a><a href="#renvois">Parallèles</a><a href="#themes">Thèmes</a><a href="#reflexion">Réflexion</a></nav>
+</header>
+
+<main>
+  <section class="hero" id="hero">
+    <div class="hero__frame" aria-hidden="true"></div>
+    <p class="hero__kicker">Recherche · <span style="white-space:nowrap">Jean 20</span></p>
+    <h1 class="hero__title">Le tombeau vide, les apparitions du Ressuscité et le but de l'Évangile</h1>
+    <div class="ornament" aria-hidden="true"><span>◆</span></div>
+    <p class="hero__verse"><span class="q">«</span>&nbsp;Mais ces choses ont été écrites afin que vous croyiez que Jésus est le Christ, le Fils de Dieu, et qu’en croyant vous ayez la vie en son nom.&nbsp;<span class="q">»</span></p>
+    <p class="hero__ref">Jean 20.31 · NEG</p>
+    <p class="hero__series">Série : <b>L'Évangile selon Jean</b></p>
+    <p class="hero__meta">Recherche exégétique · 5 décembre 2026 · André-Guy Bruneau</p>
+    <div class="scrollcue" aria-hidden="true">↓</div>
+  </section>
+
+<article class="section section--intro reveal" id="contexte">
+<header class="sec-head"><p class="kicker">Le passage</p><h2 class="sec-title">Contexte du passage</h2><p class="ref">Jean 20</p></header>
+<div class="grille"><div class="grille__tete"><p class="lead">Jean 20 présente le sommet apologétique et évangélique du quatrième Évangile : la résurrection corporelle de Jésus-Christ, validée tour à tour par le tombeau vide et les linges intacts (20.1-⁠10), par l'apparition personnelle à Marie de Magdala (20.11-⁠18), par la double rencontre avec les disciples puis avec Thomas incrédule culminant dans la confession « Mon Seigneur et mon Dieu! » (20.19-⁠29), et scellée par l'énoncé explicite du but du livre entier (20.30-⁠31).</p></div><aside class="grille__marge"><div class="verses"><figure class="verse"><p class="verse__text">Le premier jour de la semaine, Marie de Magdala se rendit au sépulcre dès le matin, comme il faisait encore obscur; et elle vit que la pierre était ôtée du sépulcre.</p><cite class="verse__ref">Jean 20.1 · NEG</cite></figure><figure class="verse"><p class="verse__text">Elle courut vers Simon Pierre et vers l’autre disciple que Jésus aimait, et leur dit: Ils ont enlevé du sépulcre le Seigneur, et nous ne savons où ils l’ont mis.</p><cite class="verse__ref">Jean 20.2 · NEG</cite></figure><figure class="verse"><p class="verse__text">Pierre et l’autre disciple sortirent, et allèrent au sépulcre.</p><cite class="verse__ref">Jean 20.3 · NEG</cite></figure><figure class="verse"><p class="verse__text">Ils couraient tous deux ensemble. Mais l’autre disciple courut plus vite que Pierre, et arriva le premier au sépulcre;</p><cite class="verse__ref">Jean 20.4 · NEG</cite></figure><figure class="verse"><p class="verse__text">s’étant baissé, il vit les bandes qui étaient à terre, cependant il n’entra pas.</p><cite class="verse__ref">Jean 20.5 · NEG</cite></figure><figure class="verse"><p class="verse__text">Simon Pierre, qui le suivait, arriva et entra dans le sépulcre; il vit les bandes qui étaient à terre,</p><cite class="verse__ref">Jean 20.6 · NEG</cite></figure><figure class="verse"><p class="verse__text">et le linge qu’on avait mis sur la tête de Jésus, non pas avec les bandes, mais plié dans un lieu à part.</p><cite class="verse__ref">Jean 20.7 · NEG</cite></figure><figure class="verse"><p class="verse__text">Alors l’autre disciple, qui était arrivé le premier au sépulcre, entra aussi; et il vit, et il crut.</p><cite class="verse__ref">Jean 20.8 · NEG</cite></figure><figure class="verse"><p class="verse__text">Car ils ne comprenaient pas encore que, selon l’Ecriture, Jésus devait ressusciter des morts.</p><cite class="verse__ref">Jean 20.9 · NEG</cite></figure><figure class="verse"><p class="verse__text">Et les disciples s’en retournèrent chez eux.</p><cite class="verse__ref">Jean 20.10 · NEG</cite></figure><figure class="verse"><p class="verse__text">Cependant Marie se tenait dehors près du sépulcre, et pleurait. Comme elle pleurait, elle se baissa pour regarder dans le sépulcre;</p><cite class="verse__ref">Jean 20.11 · NEG</cite></figure><figure class="verse"><p class="verse__text">et elle vit deux anges vêtus de blanc, assis à la place où avait été couché le corps de Jésus, l’un à la tête, l’autre aux pieds.</p><cite class="verse__ref">Jean 20.12 · NEG</cite></figure><figure class="verse"><p class="verse__text">Ils lui dirent: Femme, pourquoi pleures-tu? Elle leur répondit: Parce qu’ils ont enlevé mon Seigneur, et je ne sais où ils l’ont mis.</p><cite class="verse__ref">Jean 20.13 · NEG</cite></figure><figure class="verse"><p class="verse__text">En disant cela, elle se retourna, et elle vit Jésus debout; mais elle ne savait pas que c’était Jésus.</p><cite class="verse__ref">Jean 20.14 · NEG</cite></figure><figure class="verse"><p class="verse__text">Jésus lui dit: Femme, pourquoi pleures-tu? Qui cherches-tu? Elle, pensant que c’était le jardinier, lui dit: Seigneur, si c’est toi qui l’as emporté, dis-moi où tu l’as mis, et je le prendrai.</p><cite class="verse__ref">Jean 20.15 · NEG</cite></figure><figure class="verse"><p class="verse__text">Jésus lui dit: Marie! Elle se retourna, et lui dit en hébreu: Rabbouni! c’est-à-dire, Maître!</p><cite class="verse__ref">Jean 20.16 · NEG</cite></figure><figure class="verse"><p class="verse__text">Jésus lui dit: Ne me touche pas; car je ne suis pas encore monté vers mon Père. Mais va trouver mes frères, et dis-leur que je monte vers mon Père et votre Père, vers mon Dieu et votre Dieu.</p><cite class="verse__ref">Jean 20.17 · NEG</cite></figure><figure class="verse"><p class="verse__text">Marie de Magdala alla annoncer aux disciples qu’elle avait vu le Seigneur, et qu’il lui avait dit ces choses.</p><cite class="verse__ref">Jean 20.18 · NEG</cite></figure><figure class="verse"><p class="verse__text">Le soir de ce jour, qui était le premier de la semaine, les portes du lieu où se trouvaient les disciples étant fermées, à cause de la crainte qu’ils avaient des Juifs, Jésus vint, se présenta au milieu d’eux, et leur dit: La paix soit avec vous!</p><cite class="verse__ref">Jean 20.19 · NEG</cite></figure><figure class="verse"><p class="verse__text">Et quand il eut dit cela, il leur montra ses mains et son côté. Les disciples furent dans la joie en voyant le Seigneur.</p><cite class="verse__ref">Jean 20.20 · NEG</cite></figure><figure class="verse"><p class="verse__text">Jésus leur dit de nouveau: La paix soit avec vous! Comme le Père m’a envoyé, moi aussi je vous envoie.</p><cite class="verse__ref">Jean 20.21 · NEG</cite></figure><figure class="verse"><p class="verse__text">Après ces paroles, il souffla sur eux, et leur dit: Recevez le Saint-Esprit.</p><cite class="verse__ref">Jean 20.22 · NEG</cite></figure><figure class="verse"><p class="verse__text">Ceux à qui vous pardonnerez les péchés, ils leur seront pardonnés; et ceux à qui vous les retiendrez, ils leur seront retenus.</p><cite class="verse__ref">Jean 20.23 · NEG</cite></figure><figure class="verse"><p class="verse__text">Thomas, appelé Didyme, l’un des douze, n’était pas avec eux lorsque Jésus vint.</p><cite class="verse__ref">Jean 20.24 · NEG</cite></figure><figure class="verse"><p class="verse__text">Les autres disciples lui dirent donc: Nous avons vu le Seigneur. Mais il leur dit: Si je ne vois dans ses mains la marque des clous, et si je ne mets mon doigt dans la marque des clous, et si je ne mets ma main dans son côté, je ne croirai point.</p><cite class="verse__ref">Jean 20.25 · NEG</cite></figure><figure class="verse"><p class="verse__text">Huit jours après, les disciples de Jésus étaient de nouveau dans la maison, et Thomas se trouvait avec eux. Jésus vint, les portes étant fermées, se présenta au milieu d’eux, et dit: La paix soit avec vous!</p><cite class="verse__ref">Jean 20.26 · NEG</cite></figure><figure class="verse"><p class="verse__text">Puis il dit à Thomas: Avance ici ton doigt, et regarde mes mains; avance aussi ta main, et mets-la dans mon côté; et ne sois pas incrédule, mais crois.</p><cite class="verse__ref">Jean 20.27 · NEG</cite></figure><figure class="verse"><p class="verse__text">Thomas lui répondit: Mon Seigneur et mon Dieu! Jésus lui dit:</p><cite class="verse__ref">Jean 20.28 · NEG</cite></figure><figure class="verse"><p class="verse__text">Parce que tu m’as vu, tu as cru. Heureux ceux qui n’ont pas vu, et qui ont cru!</p><cite class="verse__ref">Jean 20.29 · NEG</cite></figure><figure class="verse"><p class="verse__text">Jésus a fait encore, en présence de ses disciples, beaucoup d’autres miracles, qui ne sont pas décrits dans ce livre.</p><cite class="verse__ref">Jean 20.30 · NEG</cite></figure><figure class="verse"><p class="verse__text">Mais ces choses ont été écrites afin que vous croyiez que Jésus est le Christ, le Fils de Dieu, et qu’en croyant vous ayez la vie en son nom.</p><cite class="verse__ref">Jean 20.31 · NEG</cite></figure></div></aside><div class="grille__texte"><div class="body"><p>Écrit par l'apôtre Jean à Éphèse vers 80-⁠90 apr. J.-C. (<i>MacArthur Study Bible</i>), témoin oculaire qui courut lui-même au sépulcre (20.2-⁠8) et se tint dans la chambre verrouillée (20.19-⁠29), le chapitre complète les Synoptiques par des scènes uniques qui convergent toutes vers un seul verdict : le Crucifié est réellement et corporellement ressuscité (43-⁠111, 43-⁠113). Adressé à des lecteurs qui n'ont jamais vu Jésus de leurs yeux (« Heureux ceux qui n’ont pas vu, et qui ont cru! », 20.29), le récit répond à la fois aux rumeurs juives de vol du corps encore répandues à la fin du premier siècle (Matthieu 28.15; 43-⁠111, 43-⁠112) et à toute tentation de spiritualiser la résurrection, afin d'amener les lecteurs à la foi salvatrice qui donne la vie en son nom (20.31; 43-⁠114).</p><p>Le genre littéraire est le récit historique de témoin oculaire, s'achevant sur une conclusion programmatique (20.30-⁠31). Conformément aux principes de ce genre, il faut lire les apparitions de Jean 20 comme des faits historiques réels (à harmoniser avec Matthieu 28, Marc 16 et Luc 24 pour l'ordre de la matinée pascale, 43-⁠111 à 43-⁠113), distinguer les actes uniques de l'histoire du salut (comme le souffle symbolique anticipant la Pentecôte en 20.22) de la mission permanente confiée à l'Église (20.21, 23), et interpréter les signes sélectionnés à la lumière explicite du verset 20.31.</p><p>Dans la macro-structure de la <i>MacArthur Study Bible</i>, Jean 20 constitue le cœur de la sixième grande division, VI (<i>The Resurrection of the Son of God</i>) : il enchaîne sur l'ensevelissement de VI.A (19.38-⁠42) par VI.B (<i>The Resurrection of Christ</i>, 20.1-⁠10) puis VI.C.1-⁠4 (<i>The Appearances of Christ</i> : à Marie de Magdala en 20.11-⁠18, aux dix disciples en 20.19-⁠25, aux onze avec Thomas en 20.26-⁠29, et le but de l'Évangile en 20.30-⁠31), avant l'épilogue galiléen de VI.C.5-⁠6 et VII au chapitre 21.</p></div></div></div>
+</article>
+<div class="divider" aria-hidden="true"><span>◆</span></div>
+<article class="section reveal" id="arriere-plan">
+<header class="sec-head"><p class="kicker">Monde du texte</p><h2 class="sec-title">Arrière-plan historique et culturel</h2><p class="ref">Jean 20</p></header>
+<div class="grille"><div class="grille__texte"><p class="lead">Les scènes de Jean 20 s'ouvrent « le premier jour de la semaine » (notre dimanche, au lendemain du sabbat pascal, vers 30 apr. J.-C.), tandis qu'il fait encore sombre avant que le soleil levant ne franchisse la crête du mont des Oliviers qui projette son ombre sur Jérusalem (20.1; 43-⁠111). Les Juifs comptaient leurs jours numériquement à partir du sabbat (septième jour commémorant le repos de la création); dès ce premier dimanche soir (20.19) puis « huit jours après » (le dimanche suivant en comput inclusif, 20.26), les rassemblements du Ressuscité avec les siens inaugurent l'assemblée chrétienne du jour du Seigneur, qui célèbre désormais la résurrection et la nouvelle création (43-⁠111, 43-⁠113).</p><div class="body"><p>Le tombeau taillé dans le roc dans le jardin voisin de Golgotha était fermé par une lourde pierre roulée dans une rainure (Marc 16.3-⁠4), scellée du sceau impérial et gardée par un détachement romain obtenu le samedi par le Sanhédrin (Matthieu 27.62-⁠66; 43-⁠111). Le corps de Jésus n'avait pas été embaumé à l'égyptienne mais serré dans des bandes de lin (<i>othonia</i>) garnies couche après couche d'environ cent livres de myrrhe et d'aloès (19.39-⁠40), tandis qu'un linge distinct (<i>soudarion</i>) entourait la tête (20.7; 43-⁠111). Le constat des bandelettes affaissées à leur place et du suaire encore enroulé à part exclut catégoriquement un pillage ou un vol de cadavre : des voleurs n'auraient jamais dépouillé un corps embaumé ni laissé les linges en ordre (43-⁠111, 43-⁠112). De même, la rumeur financée par le Sanhédrin (« Ses disciples sont venus de nuit le dérober, pendant que nous dormions », Matthieu 28.11-⁠15) s'effondre d'elle-même et confirme indirectement que personne à Jérusalem ne niait que le tombeau était vide (43-⁠111, 43-⁠112).</p><p>Dans le judaïsme du premier siècle, le témoignage d'une femme n'était pas recevable devant un tribunal (43-⁠112). Le choix souverain du Ressuscité d'apparaître en tout premier lieu à Marie de Magdala (une femme de Galilée que Jésus avait délivrée de sept démons selon Luc 8.2, sans que l'Écriture ne dise jamais qu'elle fut prostituée, 43-⁠112) constitue à la fois une preuve éclatante de la grâce qui élève les humbles et une marque d'authenticité historique qu'aucun faussaire antique n'aurait inventée. Quant aux disciples, enfermés derrière des portes verrouillées (<i>kekleismenōn</i>) par crainte de la police du temple qui venait d'arrêter leur Maître (20.19), leur incrédulité tenace (refusant de croire les femmes, Luc 24.11, puis Thomas exigeant un contrôle tactile, 20.25) démontre que seule la rencontre réelle avec le Ressuscité a pu les transformer en témoins prêts au martyre (43-⁠111, 43-⁠113).</p></div></div><aside class="grille__marge"><p class="marge__titre">Trois détails échappent au lecteur moderne.</p><ul class="points"><li><b>Le témoignage des bandelettes et du suaire roulé à part (20.5-⁠7).</b> Contrairement à Lazare qui sortit du sépulcre encore lié de bandes et dut être délié (11.44), Jésus laisse derrière lui les bandes de lin (<i>othonia</i>) gisant à l'endroit même où reposait le corps, et le suaire (<i>soudarion</i>) « roulé » (<i>entetyligmenon</i>) dans un endroit distinct à la place de la tête : son corps glorifié est passé directement à travers les linges comme il traversera le soir même les portes verrouillées, démontrant à Jean qu'aucune main humaine n'a déplacé le cadavre (43-⁠111, 43-⁠113).</li><li><b>Les deux anges et le propitiatoire de l'Exode (20.12).</b> Marie voit deux anges en blanc assis « l’un à la tête, l’autre aux pieds » de l'emplacement où le corps de Jésus avait reposé (20.12). MacArthur relève la saisissante analogie avec Exode 25.18-⁠22 : dans le lieu très saint, deux chérubins se tenaient aux deux extrémités du propitiatoire arrosé de sang, là où Dieu promettait « C’est là que je me rencontrerai avec toi ». Désormais, le lieu suprême de la rencontre miséricordieuse avec Dieu n'est plus un mobilier du temple, mais le tombeau vide du Christ sacrifié et ressuscité (43-⁠112).</li><li><b>Le souffle sur les disciples : geste prophétique anticipant la Pentecôte (20.22).</b> Le verbe <i>enephysēsen</i> (« souffla sur eux », unique occurrence dans le Nouveau Testament) reprend exactement le vocabulaire grec de la Septante en Genèse 2.7 (Dieu insufflant la vie à Adam) et Ézéchiel 37.9 (le souffle faisant revivre les ossements desséchés). MacArthur montre que ce geste constitue un gage prophétique et symbolique du don à venir à la Pentecôte (Actes 1.8; 2.1-⁠4) plutôt que la réception définitive immédiate : huit jours plus tard, les disciples restent craintifs derrière des portes fermées (20.26) et montrent encore de l'hésitation en Galilée (21.12), avant que l'effusion de l'Esprit en Actes 2 ne les transforme en témoins intrépides (43-⁠113).</li></ul></aside></div>
+</article>
+<div class="divider" aria-hidden="true"><span>◆</span></div>
+<article class="section reveal" id="texte">
+<header class="sec-head"><p class="kicker">Établir le texte</p><h2 class="sec-title">État du texte</h2><p class="ref">Jean 20</p></header>
+<div class="grille grille--apparat"><div class="grille__tete"><p class="lead">Les variantes qui touchent le sens, la leçon que suit la NEG79 et leur portée, puis les témoins consultés et la numérotation.</p></div><div class="grille__texte"><h3 class="marge__titre">Variantes</h3><section class="variante"><h4 class="variante__ref">Jean 20.31</h4><dl class="rangs"><div><dt class="mot__label">Leçons</dt><dd>Subjonctif présent <i>hina pisteuēte</i> (SBLGNT, Nestle 1904, Westcott-Hort 1881, Tischendorf 8e éd.) ou subjonctif aoriste <i>hina pisteusēte</i> (Tregelles, NA28, variantes NA27, texte byzantin Robinson-Pierpont 2005, Église orthodoxe grecque 1904, Textus Receptus 1550 et 1894). Le participe qui suit (<i>pisteuontes</i>) est unanimement au présent.</dd></div><div><dt class="mot__label">NEG79</dt><dd>« afin que vous croyiez » : le subjonctif français ne distingue pas les deux formes; NEG79, LSG, Segond 21, Darby et NBS traduisent toutes « croyiez ».</dd></div><div><dt class="mot__label">Portée</dt><dd class="rangs__portee">Variante célèbre qui appelle la rigueur aspectuelle : il ne faut pas déduire mécaniquement de la seule morphologie que le présent <i>pisteuēte</i> signifierait exclusivement « continuer à croire » (édification de croyants) ni que l'aoriste <i>pisteusēte</i> signifierait nécessairement « venir à la foi » (évangélisation d'incroyants), car l'aspect du subjonctif grec ne fixe pas à lui seul l'entrée dans l'action ou sa durée sans l'appui du contexte. Comme le montrent le contenu de l'Évangile et la conclusion « qu’en croyant vous ayez la vie en son nom » (confirmés par MacArthur en 43-⁠114), le but de Jean est d'abord apologétique et évangélique (amener les lecteurs à croire pour recevoir la vie éternelle), tout en affermissant ceux qui croient déjà.</dd></div></dl></section><section class="variante"><h4 class="variante__ref">Jean 20.23</h4><dl class="rangs"><div><dt class="mot__label">Leçons</dt><dd>Parfait passif <i>apheōntai</i> (« ont été pardonnés » : SBLGNT, Nestle 1904, Westcott-Hort 1881, Tregelles, NA28, Tischendorf 8e éd.) ou présent passif <i>aphientai</i> (« sont pardonnés » : texte byzantin Robinson-Pierpont 2005, Église orthodoxe grecque 1904, Textus Receptus 1550 et 1894). La seconde proposition emploie unanimement le parfait passif <i>kekratēntai</i> (« ont été retenus »).</dd></div><div><dt class="mot__label">NEG79</dt><dd>« ils leur seront pardonnés [...] ils leur seront retenus » : la NEG79 emploie le futur (comme LSG et Segond 21), alors que Darby (« ils sont remis [...] ils sont retenus ») et la NBS (« ceux-ci sont pardonnés [...] ils sont retenus ») rendent l'état acquis.</dd></div><div><dt class="mot__label">Portée</dt><dd class="rangs__portee">La leçon au parfait <i>apheōntai</i> (symétrique de <i>kekratēntai</i>) renforce clairement l'interprétation déclarative : les croyants ne pardonnent pas les péchés de leur propre autorité sacerdotale, mais annoncent sur la terre le verdict déjà arrêté par Dieu dans le ciel selon la foi ou le rejet de Christ (43-⁠113).</dd></div></dl></section><section class="variante"><h4 class="variante__ref">Jean 20.16-⁠19</h4><dl class="rangs"><div><dt class="mot__label">Leçons</dt><dd>En 20.16, <i>Hebraisti</i> (« en hébreu » : SBLGNT, Nestle 1904, WH, Tregelles, NA28, Tischendorf) est omis par RP 2005, GOC 1904 et TR. En 20.17, <i>pros ton patera</i> (SBLGNT, Nestle 1904, WH, Tregelles, NA28, Tischendorf) alterne avec <i>+ mou</i> (« mon Père », RP 2005, GOC 1904, TR). En 20.18, le discours direct <i>Heōraka ton kyrion</i> (« J’ai vu le Seigneur » : SBLGNT, Nestle 1904, WH, Tregelles, NA28, Tischendorf) alterne avec le discours indirect <i>heōraken</i> (RP 2005, GOC 1904, TR). En 20.19, <i>synēgmenoi</i> (« rassemblés » : RP 2005, GOC 1904, TR) manque dans SBLGNT, WH, Tregelles, NA28 et Tischendorf.</dd></div><div><dt class="mot__label">NEG79</dt><dd>La NEG79 porte « en hébreu » (20.16, comme les quatre autres versions), « vers mon Père » (20.17, comme LSG, S21 et Darby; NBS « vers le Père »), rend 20.18 au discours indirect (« qu’elle avait vu », comme les quatre autres versions) et omet « rassemblés » en 20.19 (comme LSG, Darby et NBS; S21 « [rassemblés] »).</dd></div><div><dt class="mot__label">Portée</dt><dd class="rangs__portee">Variantes stylistiques et harmonisantes mineures sans incidence sur les faits ni sur la portée théologique de l'apparition à Marie et de la rencontre du dimanche soir.</dd></div></dl></section><section class="variante"><h4 class="variante__ref">Jean 20.20, 20.29 et 20.30</h4><dl class="rangs"><div><dt class="mot__label">Leçons</dt><dd>En 20.20, <i>edeixen tas cheiras kai tēn pleuran autois</i> (SBLGNT, NA28, Tischendorf; <i>+ kai</i> dans WH, Tregelles) alterne avec <i>edeixen autois ... tēn pleuran autou</i> (RP 2005, GOC 1904, TR). En 20.29, le vocatif <i>Thōma</i> (TR 1550 et 1894) est absent de SBLGNT, WH, Tregelles, NA28, RP 2005, GOC 1904 et Tischendorf; par ailleurs, <i>Hoti heōrakas me pepisteukas</i> est ponctué en question dans SBLGNT, WH, RP et Tischendorf, mais en affirmation dans GOC et TR. En 20.30, <i>tōn mathētōn</i> (SBLGNT, WH, Tregelles, Tischendorf) alterne avec <i>+ autou</i> (« ses disciples » : NA28, RP 2005, GOC 1904, TR). D'autres variantes mineures (20.6, 10-⁠11, 14-⁠15, 21, 24-⁠25, 28) ne modifient pas le sens.</dd></div><div><dt class="mot__label">NEG79</dt><dd>La NEG79 omet le vocatif « Thomas » en 20.29 et choisit la forme affirmative (« Parce que tu m’as vu, tu as cru », comme LSG, S21, Darby et MacArthur en 43-⁠113; NBS opte pour la question), et rend « ses disciples » en 20.30 (comme les quatre autres versions).</dd></div><div><dt class="mot__label">Portée</dt><dd class="rangs__portee">Que 20.29a soit lu comme un constat ou comme une question douce, le contraste central porte sur la béatitude qui suit : l'entrée dans la foi par le témoignage apostolique sans avoir vu.</dd></div></dl></section></div><div class="grille__marge"><h3 class="marge__titre">Témoins consultés</h3><ul class="temoins" role="list"><li>grec : SBLGNT (bible.audio et LogosBible/SBLGNT) et son apparat critique sur les 31 versets de Jean 20</li><li>éditions grecques comparées sur Bible Hub (Nestle 1904, Westcott-Hort 1881, Westcott-Hort / variantes NA27, texte byzantin Robinson-Pierpont 2005, Église orthodoxe grecque 1904, Tischendorf 8e éd., Textus Receptus de Scrivener 1894 et de Stephanus 1550)</li><li>versions françaises NEG79, LSG, Segond 21, Darby et NBS vérifiées verset par verset</li></ul><div class="encadre"><h3 class="marge__titre">Numérotation</h3><p>Le chapitre compte 31 versets dans tous les témoins, avec un décalage de frontière interne notable entre 20.28 et 20.29 : la NEG79, LSG et la Segond 21 rattachent la formule introductive « Jésus lui dit: » à la fin de 20.28, tandis que le SBLGNT, toutes les éditions grecques comparées, Darby et la NBS placent <i>legei autō ho Iēsous</i> (« Jésus lui dit : ») au début de 20.29. Pour les renvois vétérotestamentaires des sermons de MacArthur, Psaume 16.10-⁠11 (cité en 43-⁠111) ne présente aucun décalage de numérotation en NEG79.</p></div></div></div>
+</article>
+<div class="divider" aria-hidden="true"><span>◆</span></div>
+<article class="section reveal" id="structure">
+<header class="sec-head"><p class="kicker">Lire le texte</p><h2 class="sec-title">Structure et grammaire</h2><p class="ref">Jean 20</p></header>
+<div class="grille grille--apparat"><div class="grille__tete"><p class="lead">Le plan de la péricope, appuyé sur les marqueurs du texte, puis les observations grammaticales qui portent le sens.</p></div><div class="grille__texte"><h3 class="marge__titre">Plan de la péricope</h3><ol class="plan" role="list"><li><p class="plan__ref"><span>Jean</span> <span>20.1-⁠10</span></p><div class="plan__corps"><p class="plan__titre">Le tombeau vide au matin du premier jour : la pierre ôtée, la course de Pierre et Jean, les linges en ordre et la foi naissante</p><p class="plan__marqueur"><span class="mot__label">Marqueur</span> repère calendaire <i>Tē de mia tōn sabbatōn</i> (20.1), progression des verbes de vision (<i>blepei</i>, 20.1, 5; <i>theōrei</i>, 20.6; <i>eiden kai episteusen</i>, 20.8) et explication éditoriale sur l'Écriture (20.9).</p></div></li><li><p class="plan__ref"><span>Jean</span> <span>20.11-⁠18</span></p><div class="plan__corps"><p class="plan__titre">Première apparition du Ressuscité : les deux anges, l'appel nominal de Marie de Magdala et le message aux « frères »</p><p class="plan__marqueur"><span class="mot__label">Marqueur</span> contraste <i>Maria de heistēkei pros tō mnēmeiō exō klaiousa</i> (20.11), double question identique des anges puis de Jésus (20.13, 15), appel <i>Mariam / Rabbouni</i> (20.16) et mandat <i>poreuou de pros tous adelphous mou</i> (20.17).</p></div></li><li><p class="plan__ref"><span>Jean</span> <span>20.19-⁠23</span></p><div class="plan__corps"><p class="plan__titre">Apparition aux disciples le dimanche soir : portes verrouillées, double salut de paix, marques corporelles et première remise du mandat missionnaire</p><p class="plan__marqueur"><span class="mot__label">Marqueur</span> cadre temporel et spatial (<i>tē hēmera ekeinē tē mia sabbatōn kai tōn thyrōn kekleismenōn</i>, 20.19), double <i>Eirēnē hymin</i> (20.19, 21), envoi <i>kathōs apestalken me ho Patēr kagō pempō hymas</i> (20.21), souffle prophétique (20.22) et autorité déclarative de l'Évangile (20.23).</p></div></li><li><p class="plan__ref"><span>Jean</span> <span>20.24-⁠29</span></p><div class="plan__corps"><p class="plan__titre">Incrédulité exigeante de Thomas, apparition huit jours après, confession « Mon Seigneur et mon Dieu! » et béatitude des croyants futurs</p><p class="plan__marqueur"><span class="mot__label">Marqueur</span> entrée contrastée <i>Thōmas de ... ouk ēn met’ autōn</i> (20.24), triple condition d'incrédulité <i>ou mē pisteusō</i> (20.25), reprise <i>Meth’ hēmeras oktō ... tōn thyrōn kekleismenōn ... Eirēnē hymin</i> (20.26), confession culminante (20.28) et béatitude <i>makarioi hoi mē idontes kai pisteusantes</i> (20.29).</p></div></li><li><p class="plan__ref"><span>Jean</span> <span>20.30-⁠31</span></p><div class="plan__corps"><p class="plan__titre">Déclaration d'intention de tout l'Évangile : sélection des signes écrits pour susciter la foi en Christ et donner la vie en son nom</p><p class="plan__marqueur"><span class="mot__label">Marqueur</span> formule récapitulative <i>Polla men oun kai alla sēmeia ... tauta de gegraptai</i> (20.30-⁠31) suivie de la double proposition finale <i>hina pisteuēte ... kai hina pisteuontes zōēn echēte</i> (20.31).</p></div></li></ol></div><div class="grille__marge"><h3 class="marge__titre">Observations grammaticales</h3><dl class="observations"><div><dt>Jean 20.1 et 20.5-⁠8</dt><dd>Jean enchaîne les présents historiques vifs (<i>erchetai</i>, <i>blepei</i>, <i>theōrei</i>) puis bascule à l'aoriste décisif en 20.8 (<i>eisēlthen ... kai eiden kai episteusen</i>). Sans imposer de hiérarchie rigide entre les trois verbes de vision (<i>blepō</i> en 20.1, 5; <i>theōreō</i> en 20.6; <i>horaō</i> en 20.8, que Jean varie volontiers par style), c'est la disposition des linges (le participe parfait passif <i>entetyligmenon</i>, « roulé » et demeuré ainsi à part, 20.7) qui fonde le constat de Jean, tandis que le plus-que-parfait <i>oudepō gar ēdeisan</i> (20.9) tempère aussitôt la portée de leur compréhension scripturaire.</dd></div><div><dt>Jean 20.17</dt><dd>La prohibition <i>Mē mou haptou</i> unit la négation <i>mē</i> à l'impératif présent moyen de <i>haptomai</i>. Selon une saine méthodologie aspectuelle, on ne saurait affirmer mécaniquement que <i>mē</i> + impératif présent signifie toujours « cesse de » (cette forme pouvant aussi interdire une action non entamée), mais ici le contexte immédiat (Marie venant de reconnaître son Maître et le retenant de peur de le perdre à nouveau, cf. Matthieu 28.9, suivi de la cause <i>oupō gar anabebēka pros ton Patera</i> au parfait actif et du présent à valeur proche <i>Anabainō</i>, « je monte ») justifie pleinement la lecture « Cesse de t’accrocher à moi / Ne me retiens pas » (S21, NBS, MacArthur 43-⁠112). Noter aussi la distinction délibérée dans les pronoms possessifs : Jésus ne dit jamais « notre Père » ni « notre Dieu », mais « mon Père et votre Père, vers mon Dieu et votre Dieu », préservant sa filiation éternelle unique tout en associant ses « frères » à la famille de Dieu.</dd></div><div><dt>Jean 20.19 et 20.26</dt><dd>La répétition du génitif absolu <i>tōn thyrōn kekleismenōn</i> (participe parfait passif de <i>kleiō</i>, « les portes étant et demeurant verrouillées ») souligne par deux fois la réalité miraculeuse de l'entrée corporelle de Jésus au milieu des disciples sans ouverture physique, prélude au salut <i>Eirēnē hymin</i>.</dd></div><div><dt>Jean 20.21-⁠23</dt><dd>En 20.21, la mission reçue par le Fils s'exprime au parfait actif (<i>apestalken</i> : mandat achevé aux effets durables) tandis que l'envoi des disciples est au présent (<i>pempō</i>), sans qu'il faille creuser une opposition lexicale artificielle entre les deux synonymes johanniques <i>apostellō</i> et <i>pempō</i>. En 20.22, l'impératif aoriste <i>Labete Pneuma Hagion</i> (sans article) accompagne l'aoriste symbolique <i>enephysēsen</i>. En 20.23, les deux propositions conditionnelles (subjonctif aoriste <i>aphēte</i>, subjonctif présent <i>kratēte</i>) débouchent sur deux parfaits passifs (<i>apheōntai</i> et <i>kekratēntai</i>) qui mettent l'accent sur la décision divine déjà établie et ratifiée.</dd></div><div><dt>Jean 20.25 et 20.27-⁠29</dt><dd>La résistance de Thomas en 20.25 s'exprime par la négation la plus catégorique du grec : <i>ou mē pisteusō</i> (double négation + subjonctif aoriste, « je ne croirai absolument pas »). Jésus lui répond terme pour terme en 20.27 jusqu'à l'injonction <i>mē ginou apistos alla pistos</i> (impératif présent + antithèse lexicale). La confession de 20.28 emploie deux nominatifs articulés à valeur vocative (<i>Ho Kyrios mou kai ho Theos mou</i>) explicitement adressés à Jésus (<i>eipen autō</i>), excluant toute simple exclamation de surprise; elle forme une inclusion christologique directe avec 1.1 (« la Parole était Dieu »). En 20.29, les deux parfaits <i>heōrakas ... pepisteukas</i> constatent la foi acquise de Thomas, tandis que les participes aoristes substantivés <i>hoi mē idontes kai pisteusantes</i> ouvrent une béatitude intemporelle pour toutes les générations suivantes.</dd></div><div><dt>Jean 20.30-⁠31</dt><dd>La particule corrélative <i>men oun ... de</i> oppose la surabondance des signes non écrits (20.30) à la sélection consignée de manière permanente (parfait passif <i>gegraptai</i>, 20.31). La double proposition finale coordonne la confession christologique objective (<i>hoti Iēsous estin ho Christos ho Huios tou Theou</i>, deux titres articulés précisant l'identité du sujet <i>Iēsous</i>) et le fruit vital de la foi (<i>hina pisteuontes zōēn echēte en tō onomati autou</i>, participe présent et subjonctif présent).</dd></div></dl></div></div>
+</article>
+<div class="divider" aria-hidden="true"><span>◆</span></div>
+<article class="section reveal" id="mots-cles">
+<header class="sec-head"><p class="kicker">Vocabulaire</p><h2 class="sec-title">Étude des mots-clés</h2><p class="ref">Cinq mots-clés</p></header>
+<p class="lead">Cinq mots portent le poids théologique du passage. Le sens vient du lexique; les versions montrent des rendus, non le sens.</p><nav class="mots-index" aria-label="Mots étudiés"><a href="#mot-1">paix</a><a href="#mot-2">souffla</a><a href="#mot-3">pardonnerez</a><a href="#mot-4">Seigneur</a><a href="#mot-5">miracles</a></nav><p class="mots-legende">Traductions comparées : en relief, les versions qui s'écartent de la NEG79.</p><div class="mots-cartes"><article class="mot" id="mot-1"><header class="mot__tete"><h3 class="mot__fr">paix</h3><p class="mot__translit">Eirēnē</p></header><p class="mot__sens"><span class="mot__label">Sens littéral</span>paix, concorde, plénitude de salut (shalom)</p><p class="mot__champ"><span class="mot__label">Lexique · Thayer</span>Thayer relève la correspondance habituelle d'<i>eirēnē</i> avec l'hébreu <i>shalom</i> et distingue notamment la sécurité et bénédiction de salutation (sens 3), la paix messianique (sens 4) et l'état proprement chrétien de l'âme réconciliée avec Dieu par Christ (sens 5). Il cite expressément les trois salutations post-résurrectionnelles de Jean 20.19, 21 et 26 (<i>Eirēnē hymin</i>) comme unissant toute bénédiction et particulièrement la paix avec Dieu.<span class="mot__label" style="margin-top:.9rem">Lecture retenue</span>Trois fois dans la chambre verrouillée (20.19, 21, 26), le Ressuscité adresse à des disciples terrifiés ou débordés d'émotion ce salut qui dépasse la simple politesse : il leur communique la réconciliation objective tout juste scellée à la croix et apaise leur trouble pour les disposer à entendre leur mandat missionnaire (43-⁠113). Les cinq versions françaises convergent toutes sur « paix ».</p><ul class="mot__trad" aria-label="Traductions comparées"><li><b>S21</b> paix</li><li><b>NEG79</b> paix</li><li><b>Darby</b> Paix</li><li><b>LSG</b> paix</li><li><b>NBS</b> paix</li></ul></article><article class="mot" id="mot-2"><header class="mot__tete"><h3 class="mot__fr">souffla</h3><p class="mot__translit">enephysēsen (emphysaō)</p></header><p class="mot__sens"><span class="mot__label">Sens littéral</span>souffler sur, insuffler</p><p class="mot__champ"><span class="mot__label">Lexique · Thayer</span>Thayer ne recense qu'une seule occurrence néotestamentaire pour <i>emphysaō</i> : Jean 20.22 (« souffler sur quelqu’un »), précisant que Jésus emploie, à la manière des prophètes hébreux, un acte symbolique signifiant la communication du Saint-Esprit en lien avec le sens premier de souffle / esprit dans Ézéchiel 37 (et la Septante de Genèse 2.7).<span class="mot__label" style="margin-top:.9rem">Lecture retenue</span>MacArthur suit exactement cette lecture prophétique et symbolique : en soufflant sur les disciples, Jésus évoque le souffle créateur d'Adam (Genèse 2.7) et la recréation spirituelle annoncée par Ézéchiel 36-⁠37, offrant ainsi un gage visuel et solennel de la puissance du Saint-Esprit qui descendra effectivement à la Pentecôte pour équiper leur témoignage (Actes 1.8; 2.1-⁠4; 43-⁠113). Quatre versions rendent par « souffla sur eux », tandis que Darby traduit littéralement le préverbe <i>en-</i> par « souffla en eux ».</p><ul class="mot__trad" aria-label="Traductions comparées"><li><b>S21</b> souffla sur eux</li><li><b>NEG79</b> souffla sur eux</li><li class="ecart"><b>Darby</b> souffla en eux</li><li><b>LSG</b> souffla sur eux</li><li><b>NBS</b> souffla sur eux</li></ul></article><article class="mot" id="mot-3"><header class="mot__tete"><h3 class="mot__fr">pardonnerez</h3><p class="mot__translit">aphēte / apheōntai (aphiēmi)</p></header><p class="mot__sens"><span class="mot__label">Sens littéral</span>renvoyer, relâcher, remettre une dette ou un péché</p><p class="mot__champ"><span class="mot__label">Lexique · Thayer</span>Thayer définit <i>aphiēmi</i> par « renvoyer, laisser aller » et, sous le sens 1.c.(d), « abandonner une créance sans l’exiger, remettre, pardonner » une dette ou des péchés, citant explicitement Jean 20.23 en opposition directe à <i>krateō</i> (dont l'article Thayer, sous 3.c, cite aussi Jean 20.23 : « continuer à retenir les péchés, ne pas les remettre »). Thayer note aussi la forme du parfait passif <i>apheōntai</i> en Jean 20.23.<span class="mot__label" style="margin-top:.9rem">Lecture retenue</span>MacArthur s'appuie sur l'ensemble du Nouveau Testament (Marc 2.7; Actes 10.42-⁠43; 13.38-⁠39; Luc 24.47) pour réfuter toute lecture sacerdotale catholique romaine de ce verset : seul Dieu pardonne les péchés. Prononcée devant l'ensemble des disciples réunis (pas uniquement les apôtres, cf. Luc 24.33) et construite avec les parfaits passifs « ont été pardonnés / ont été retenus », cette parole confie à l'Église l'autorité déclarative de proclamer, sur le fondement de l'Écriture, que les péchés sont pardonnés à quiconque se repent et croit en Christ, et retenus à quiconque le rejette (43-⁠113). Darby rend par « remettrez », tandis que NEG79, LSG, S21 et NBS traduisent par « pardonnerez ».</p><ul class="mot__trad" aria-label="Traductions comparées"><li><b>S21</b> pardonnerez</li><li><b>NEG79</b> pardonnerez</li><li class="ecart"><b>Darby</b> remettrez</li><li><b>LSG</b> pardonnerez</li><li><b>NBS</b> pardonnerez</li></ul></article><article class="mot" id="mot-4"><header class="mot__tete"><h3 class="mot__fr">Seigneur</h3><p class="mot__translit">Kyrios</p></header><p class="mot__sens"><span class="mot__label">Sens littéral</span>maître, propriétaire, souverain, Seigneur (titre divin de la Septante)</p><p class="mot__champ"><span class="mot__label">Lexique · Thayer</span>Thayer couvre tout l'éventail du terme <i>kyrios</i> dans ce seul chapitre : (b) simple titre de politesse ou de respect envers un homme (citant expressément Jean 20.15, lorsque Marie croit parler au jardinier); (c.a) titre absolu de Dieu maître de l'univers dans la Septante; (c.b) titre souverain du Messie ressuscité (citant Jean 20.2, 18, 20, 25) culminant dans la confession expresse de déité en Jean 20.28 : <i>ho Kyrios mou kai ho Theos mou</i>.<span class="mot__label" style="margin-top:.9rem">Lecture retenue</span>Jean orchestre une montée théologique remarquable autour de <i>kyrios</i> (sept fois dans le chapitre) : du « Seigneur » mort que Marie cherche en pleurant (20.2, 13) au « Seigneur » de politesse adressé au prétendu jardinier (20.15), puis au cri de victoire « J’ai vu / Nous avons vu le Seigneur » (20.18, 20, 25), jusqu'à l'adoration explicite de Thomas en 20.28 : « Mon Seigneur et mon Dieu! ». MacArthur y voit la preuve finale et irrécusable de la résurrection corporelle et de la pleine déité du Christ, que Jésus accepte sans réserve (43-⁠113). Les cinq versions françaises rendent 20.28 uniformément par « Seigneur ».</p><ul class="mot__trad" aria-label="Traductions comparées"><li><b>S21</b> Seigneur</li><li><b>NEG79</b> Seigneur</li><li><b>Darby</b> Seigneur</li><li><b>LSG</b> Seigneur</li><li><b>NBS</b> Seigneur</li></ul></article><article class="mot" id="mot-5"><header class="mot__tete"><h3 class="mot__fr">miracles</h3><p class="mot__translit">sēmeia (sēmeion)</p></header><p class="mot__sens"><span class="mot__label">Sens littéral</span>signe, marque distinctive, prodige authentifiant</p><p class="mot__champ"><span class="mot__label">Lexique · Thayer</span>Thayer définit <i>sēmeion</i> comme (1) le signe ou la marque qui distingue et fait reconnaître une personne ou une réalité, et (2.b) les miracles et prodiges par lesquels Dieu authentifie l'envoyé qu'il mandate et confirme sa cause, citant explicitement toute la chaîne johannique des signes jusqu'à Jean 20.30 (2.11, 18, 23; 4.54; 6.2, 14, 26, 30; 9.16; 11.47; 12.37; 20.30).<span class="mot__label" style="margin-top:.9rem">Lecture retenue</span>MacArthur insiste sur la valeur précise du mot « signe » (que mettent en évidence S21 et NBS, là où NEG79, LSG et Darby emploient « miracles ») : un signe n'est pas une fin en soi, mais un indicateur qui pointe vers une destination, à savoir la gloire divine de Jésus comme Messie et Fils de Dieu (43-⁠114). Il relève les sept grands signes retenus par Jean jusqu'en 20.30 (l'eau changée en vin au ch. 2, la guérison du fils de l'officier royal au ch. 4, le paralytique de Béthesda au ch. 5, la multiplication des pains et la marche sur les eaux au ch. 6, l'aveugle-né au ch. 9, la résurrection de Lazare au ch. 11 et le signe suprême annoncé dès 2.18-⁠22, sa propre résurrection au ch. 20) afin de conduire la raison à la conviction et le cœur à la foi qui sauve (43-⁠114).</p><ul class="mot__trad" aria-label="Traductions comparées"><li class="ecart"><b>S21</b> signes</li><li><b>NEG79</b> miracles</li><li><b>Darby</b> miracles</li><li><b>LSG</b> miracles</li><li class="ecart"><b>NBS</b> signes</li></ul></article></div>
+</article>
+<div class="divider" aria-hidden="true"><span>◆</span></div>
+<article class="section reveal" id="commentateurs">
+<header class="sec-head"><p class="kicker">Perspective MacArthur</p><h2 class="sec-title">Apports des commentateurs</h2><p class="ref">Jean 20</p></header>
+<div class="grille"><div class="grille__tete"><p class="lead">La question déterminante de Jean 20 est de savoir sur quels fondements repose la foi en la résurrection de Christ et ce que cette victoire produit pour l'Église. MacArthur répond que la résurrection n'est pas un ornement du christianisme mais son événement central : elle valide l'offrande expiatoire de la croix (« Je suis satisfait », déclare le Père en relevant son Fils), garantit la résurrection glorifiée des croyants et s'appuie sur trois lignes convergentes de preuves historiques (le tombeau vide, le témoignage angélique et les témoins oculaires) consignées pour engendrer la foi qui donne la vie éternelle (43-⁠111 à 43-⁠114).</p></div><aside class="grille__marge grille__marge--collante"><nav class="sommaire" aria-label="Dans cette section"><p class="sommaire__titre">Dans cette section</p><ol><li><a href="#t1-jean-20-1-10-le-tombeau-vide-les-linges-en-ordre-et-l-incredulite-des-disciples"><span class="sommaire__ref">Jean 20.1-⁠10</span><span class="sommaire__lib">Le tombeau vide, les linges en ordre et l'incrédulité des disciples</span></a></li><li><a href="#t2-jean-20-11-18-marie-de-magdala-premiere-temoin-et-la-famille-des-freres"><span class="sommaire__ref">Jean 20.11-⁠18</span><span class="sommaire__lib">Marie de Magdala, première témoin, et la famille des « frères »</span></a></li><li><a href="#t3-jean-20-19-29-le-premier-mandat-missionnaire-et-la-confession-supreme-de-thomas"><span class="sommaire__ref">Jean 20.19-⁠29</span><span class="sommaire__lib">Le premier mandat missionnaire et la confession suprême de Thomas</span></a></li><li><a href="#t4-jean-20-30-31-les-sept-signes-les-trois-reponses-et-l-exclusivite-de-christ"><span class="sommaire__ref">Jean 20.30-⁠31</span><span class="sommaire__lib">Les sept signes, les trois réponses et l'exclusivité de Christ</span></a></li></ol></nav><details class="sources"><summary><span class="sources__niveau">Niveau 1</span>Sources de l'exposition : cinq sermons Grace to You</summary><div class="sources__corps"><p>Niveau 1 : sermons Grace to You sur Jean 20 (43-⁠110 à 43-⁠114) et introduction de la MacArthur Study Bible</p><div class="table-wrap"><table class="mots"><thead><tr><th scope="col">Code</th><th scope="col">Sermon</th><th scope="col">Passage</th></tr></thead><tbody><tr><th scope="row"><span class="mot-fr">43-110</span></th><td><a href="https://www.gty.org/sermons/43-110" target="_blank" rel="noopener">Jesus, the Death Conqueror</a></td><td>Jn 19.31-⁠20.10 (19.31-⁠42)</td></tr><tr><th scope="row"><span class="mot-fr">43-111</span></th><td><a href="https://www.gty.org/sermons/43-111" target="_blank" rel="noopener">Christ Is Risen, Part 1</a></td><td>Jn 20.1-⁠10</td></tr><tr><th scope="row"><span class="mot-fr">43-112</span></th><td><a href="https://www.gty.org/sermons/43-112" target="_blank" rel="noopener">Christ Is Risen, Part 2</a></td><td>Jn 20.11-⁠29 (20.11-⁠18)</td></tr><tr><th scope="row"><span class="mot-fr">43-113</span></th><td><a href="https://www.gty.org/sermons/43-113" target="_blank" rel="noopener">Conclusive Evidence of Christ’s Resurrection</a></td><td>Jn 20.19-⁠29</td></tr><tr><th scope="row"><span class="mot-fr">43-114</span></th><td><a href="https://www.gty.org/sermons/43-114" target="_blank" rel="noopener">Signs That Lead to Salvation</a></td><td>Jn 20.30-⁠31</td></tr></tbody></table></div></div></details></aside><div class="grille__texte"><div class="body"><h3 class="intertitre" id="t1-jean-20-1-10-le-tombeau-vide-les-linges-en-ordre-et-l-incredulite-des-disciples"><span class="intertitre__ref">Jean 20.1-⁠10</span>Le tombeau vide, les linges en ordre et l'incrédulité des disciples</h3><p>MacArthur souligne d'emblée qu'aucun être humain n'a vu la résurrection s'opérer et qu'aucun auteur biblique n'en décrit le mécanisme physiologique : à l'image de la création en Genèse 1, il s'agit d'un miracle créateur souverain dont on constate les preuves irrécusables (43-⁠111). Il met en valeur l'honnêteté non concertée des quatre Évangiles sur l'heure matinale (l'ombre du mont des Oliviers maintenant Jérusalem dans la pénombre alors que l'aube se lève à l'est), précise que la pierre n'a pas été roulée pour laisser sortir Jésus mais pour laisser entrer les témoins, et harmonise l'absence des gardes romains endormis puis soudoyés par le Sanhédrin (Matthieu 28.1-⁠15) avec la course de Pierre et de Jean (43-⁠111). Cinq indices objectifs convergent au sépulcre : les gardes enfuis, la pierre ôtée, le corps absent, les bandelettes affaissées à leur place avec le suaire roulé à part (prouvant que Christ est passé à travers les linges et écartant tout vol de cadavre) et surtout l'absence totale d'attente de résurrection chez Marie, Pierre, Jean et les disciples d'Emmaüs (20.2, 9; Luc 24.11-⁠26). L'incrédulité initiale même de ceux qui mourront ensuite en martyrs pour prêcher le Ressuscité constitue l'une des preuves les plus puissantes qu'ils n'ont rien inventé (43-⁠111, 43-⁠113).</p><h3 class="intertitre" id="t2-jean-20-11-18-marie-de-magdala-premiere-temoin-et-la-famille-des-freres"><span class="intertitre__ref">Jean 20.11-⁠18</span>Marie de Magdala, première témoin, et la famille des « frères »</h3><p>Avant d'exposer la rencontre au jardin, MacArthur réfute méthodiquement les quatre explications naturalistes de la résurrection : théorie de l'évanouissement (réfutée par l'expertise des bourreaux romains, le coup de lance et l'état physique d'un supplicié incapable de vaincre des gardes), théorie de l'hallucination (impossible en groupe jusqu'à 500 personnes et contredite par la non-reconnaissance initiale et le poisson mangé), théorie du mauvais tombeau (que les autorités auraient aisément réfutée en montrant le vrai tombeau) et théorie du vol du corps (absurde dans la bouche de gardes prétendant avoir dormi). Il rappelle que le Ressuscité n'apparaît qu'à des croyants (à la seule exception ultérieure de Paul sur le chemin de Damas), sa méthode ordinaire de salut passant par la prédication de l'Évangile apostolique (Luc 16.31; 43-⁠112). Le fait que la toute première apparition soit réservée à Marie de Magdala (autrefois délivrée de sept démons selon Luc 8.2 et irrecevable comme témoin dans un tribunal juif) prolonge la grâce qui éleva Tamar, Rahab, Ruth, Bath-Schéba (Matthieu 1) et la Samaritaine (Jean 4; 43-⁠112). Citant J. C. Ryle sur les larmes inutiles que fait couler notre incrédulité, MacArthur montre Marie aveuglée par ses pleurs et par l'aspect glorifié du corps de Jésus (cf. Luc 24.16; 2 Corinthiens 5.16), puis soudainement éveillée par un seul mot, « Marie! », illustrant le Bon Berger qui appelle ses brebis par leur nom (10.3-⁠4; 43-⁠112). Quand elle saisit ses pieds pour ne plus le perdre (comme la Sulamite en Cantique 3.4), Jésus lui dit de cesser de le retenir : il doit monter vers le Père pour envoyer l'Esprit qui lui donnera une présence spirituelle plus intime encore (43-⁠112). Surtout, pour la toute première fois dans l'Évangile de Jean, Jésus appelle ses disciples « mes frères » (20.17) : l'œuvre de la croix les a fait passer de serviteurs et d'amis à enfants adoptifs et cohéritiers de Christ (Hébreux 2.11; Romains 8.16-⁠17; Galates 3.26), partageant désormais le même Père et le même Dieu (43-⁠112).</p><h3 class="intertitre" id="t3-jean-20-19-29-le-premier-mandat-missionnaire-et-la-confession-supreme-de-thomas"><span class="intertitre__ref">Jean 20.19-⁠29</span>Le premier mandat missionnaire et la confession suprême de Thomas</h3><p>Le soir même du premier jour de la semaine, Jésus traverse les murs de la salle verrouillée pour se tenir au milieu des disciples terrorisés, calme leur choc par « La paix soit avec vous! » et prouve la réalité corporelle de sa résurrection en montrant les cicatrices de ses mains et de son côté (marques qu'il portera jusque dans la gloire, Apocalypse 5.6; 43-⁠113). Une fois la joie apaisée par un second « La paix soit avec vous! », Jésus prononce son premier discours post-résurrectionnel, première formulation de la Grande Commission en trois volets indissociables (43-⁠113) : (1) la mission (« Comme le Père m’a envoyé, moi aussi je vous envoie », 20.21) : non une réforme sociale, économique ou politique, mais la recherche et le salut des pécheurs perdus par l'Évangile, appuyés par une vie transformée (17.17-⁠18; Luc 19.10); (2) la puissance (« il souffla sur eux, et leur dit: Recevez le Saint-Esprit », 20.22) : promesse symbolique et prophétique renvoyant à Genèse 2.7 et Ézéchiel 36-⁠37, accomplie à la Pentecôte en Actes 2; (3) le message (« Ceux à qui vous pardonnerez les péchés [...] », 20.23) : non un pouvoir sacerdotal réservé à un clergé, mais l'autorité biblique confiée à l'Église de déclarer le pardon à ceux qui se repentent et croient en Christ, et le maintien de la condamnation à ceux qui le rejettent (Actes 10.42-⁠43; 13.38-⁠39; Jean 8.24; 43-⁠113). Absent de cette première assemblée, Thomas oppose aux dix témoins un empirisme inflexible (20.24-⁠25). Huit jours plus tard, le dimanche suivant, la miséricorde patiente du Ressuscité lui offre exactement la preuve demandée et l'appelle à quitter l'incrédulité pour la foi (20.26-⁠27) : Thomas s'incline alors dans l'adoration la plus explicite de tout l'Évangile (« Mon Seigneur et mon Dieu! », 20.28), et Jésus prononce aussitôt la béatitude qui englobe chaque croyant des siècles suivants qui croit par l'Écriture et l'œuvre intérieure de l'Esprit sans avoir vu de ses yeux (20.29; 1 Pierre 1.8-⁠9; 2 Corinthiens 5.7; 43-⁠113).</p><h3 class="intertitre" id="t4-jean-20-30-31-les-sept-signes-les-trois-reponses-et-l-exclusivite-de-christ"><span class="intertitre__ref">Jean 20.30-⁠31</span>Les sept signes, les trois réponses et l'exclusivité de Christ</h3><p>MacArthur expose la conclusion du chapitre (20.30-⁠31) comme la clé de lecture de tout le quatrième Évangile, articulant un double objectif : probatoire (faire appel à la raison par des signes historiques pour établir que Jésus est le Christ, le Fils de Dieu) et évangélique (appeler à la foi personnelle qui confère la vie éternelle en son nom, 43-⁠114). Il met en lumière l'exclusivité absolue affirmée ici et reprise dans 1 et 2 Jean : un seul livre inspiré, un seul vrai Dieu, un seul Sauveur incarné, un seul Évangile hors duquel nul n'échappe au jugement (Jean 8.24; 14.6; 1 Jean 2.22; 5.11-⁠12, 20; 2 Jean 7-⁠9; 43-⁠114). Parmi les innombrables miracles qui remplirent trois ans de ministère (20.30; 21.25), Jean a sélectionné sept grands signes culminant dans la résurrection (ch. 2, 4, 5, 6, 9, 11 et 20, avant le miracle sur les poissons en ch. 21) pour manifester la gloire divine du Fils (1.14; 2.11; 9.3; 11.4; 43-⁠114). Or, tout au long de l'Évangile, ces mêmes signes provoquent trois réponses distinctes qui demeurent actuelles : la foi véritable et salvatrice (les premiers disciples, les Samaritains, l'officier royal, l'aveugle-né, Marthe, Joseph et Nicodème), la foi superficielle et instable qui refuse de persévérer dans sa Parole (2.23-⁠25; 6.66; 7.31; 8.31-⁠47), et le rejet endurci qui aboutit au jugement judiciaire annoncé par Ésaïe 6 et 53 (12.37-⁠40; 43-⁠114).</p></div><p class="marge__titre">Indices du texte</p><ul class="points"><li><b>Jean 20.5-⁠9.</b> L'agencement intact des bandelettes et du suaire roulé à part, joint à la remarque « ils ne comprenaient pas encore que, selon l’Ecriture, Jésus devait ressusciter des morts », démontre à la fois la réalité du tombeau vide et l'absence de tout complot des disciples.</li><li><b>Jean 20.16-⁠17.</b> La reconnaissance immédiate à l'appel « Marie! », l'ordre de ne pas le retenir en vue de l'ascension et l'appellation inédite « mes frères » (« mon Père et votre Père, vers mon Dieu et votre Dieu ») marquent la relation nouvelle inaugurée par la croix et la résurrection.</li><li><b>Jean 20.19-⁠20 et 20.26-⁠27.</b> Les entrées répétées « les portes étant fermées », combinées à la présentation physique des mains percées et du côté ouvert, établissent la nature à la fois corporelle et glorifiée du Ressuscité.</li><li><b>Jean 20.21-⁠23.</b> L'enchaînement immédiat entre l'envoi (« Comme le Père m’a envoyé, moi aussi je vous envoie »), le souffle prophétique (« Recevez le Saint-Esprit ») et les parfaits passifs de 20.23 définit la mission évangélique de l'Église, sa source de puissance et son autorité déclarative.</li><li><b>Jean 20.28-⁠29.</b> La confession directe de Thomas « Mon Seigneur et mon Dieu! », accueillie par Jésus, et la béatitude « Heureux ceux qui n’ont pas vu, et qui ont cru! » scellent la christologie de l'Évangile et la foi fondée sur le témoignage apostolique.</li><li><b>Jean 20.30-⁠31.</b> La sélection délibérée des signes écrits « afin que vous croyiez que Jésus est le Christ, le Fils de Dieu, et qu’en croyant vous ayez la vie en son nom » explicite le dessein apologétique et évangélique de tout le livre.</li></ul></div></div>
+</article>
+<div class="divider" aria-hidden="true"><span>◆</span></div>
+<article class="section reveal" id="renvois">
+<header class="sec-head"><p class="kicker">Échos bibliques</p><h2 class="sec-title">Renvois et passages parallèles</h2><p class="ref">Sept passages</p></header>
+<p class="lead">Sept passages éclairent le texte.</p><div class="renvois"><article class="renvoi"><div class="renvoi__head"><span class="renvoi__ref">Psaume 16.10-⁠11 et Ésaïe 53.10-⁠12</span><span class="renvoi__tag">Arrière-plan AT</span></div><p class="renvoi__desc">L'Écriture que les disciples ne comprenaient pas encore en 20.9 annonçait déjà que le Saint de Dieu ne verrait pas la corruption (Psaume 16.10-⁠11, sans décalage en NEG79) et que le Serviteur retranché prolongerait ses jours et partagerait son héritage (Ésaïe 53.10-⁠12; 43-⁠111, 43-⁠112).</p></article><article class="renvoi"><div class="renvoi__head"><span class="renvoi__ref">Exode 25.18-⁠22</span><span class="renvoi__tag">Arrière-plan AT</span></div><p class="renvoi__desc">Les deux chérubins placés aux deux extrémités du propitiatoire, où Dieu promettait de rencontrer son peuple, offrent selon MacArthur une analogie frappante avec les deux anges assis à la tête et aux pieds de la place vide du corps de Jésus en 20.12 (43-⁠112).</p></article><article class="renvoi"><div class="renvoi__head"><span class="renvoi__ref">Genèse 2.7 et Ézéchiel 36.26-⁠27; 37.5-⁠10</span><span class="renvoi__tag">Arrière-plan AT</span></div><p class="renvoi__desc">Le souffle créateur donnant la vie à Adam et le souffle faisant revivre Israël sous la nouvelle alliance éclairent directement le geste prophétique unique de Jésus soufflant sur les disciples en 20.22 avant l'effusion de la Pentecôte (43-⁠113).</p></article><article class="renvoi"><div class="renvoi__head"><span class="renvoi__ref">Matthieu 28.1-⁠20, Marc 16.1-⁠8 et Luc 24.1-⁠49</span><span class="renvoi__tag">Parallèle direct</span></div><p class="renvoi__desc">Les Synoptiques complètent Jean 20 en rapportant le tremblement de terre et le soudoyement des gardes romains (Matthieu 28.2-⁠4, 11-⁠15), l'apparition aux autres femmes, les disciples d'Emmaüs et le repas de poisson grillé prouvant la chair et les os du Ressuscité le dimanche soir (Luc 24.13-⁠43; 43-⁠111 à 43-⁠113).</p></article><article class="renvoi"><div class="renvoi__head"><span class="renvoi__ref">Jean 1.1, 2.18-⁠22 et 10.3-⁠4</span><span class="renvoi__tag">Lien thématique</span></div><p class="renvoi__desc">Jean 20 noue les fils majeurs de l'Évangile : le signe du temple relevé en trois jours (2.18-⁠22) s'accomplit ici (43-⁠114), l'appel « Marie! » illustre le Bon Berger appelant ses brebis par leur nom (10.3-⁠4; 43-⁠112), et la confession « Mon Seigneur et mon Dieu! » (20.28) répond en inclusion à « la Parole était Dieu » (1.1).</p></article><article class="renvoi"><div class="renvoi__head"><span class="renvoi__ref">Romains 1.4, 8.16-⁠17, 10.9-⁠10 et 1 Corinthiens 15.1-⁠20</span><span class="renvoi__tag">Lien thématique</span></div><p class="renvoi__desc">Paul expose la portée doctrinale de Jean 20 : la résurrection déclare Jésus Fils de Dieu avec puissance et valide l'expiation sans laquelle la foi serait vaine (Romains 1.4; 1 Corinthiens 15.14-⁠17), conditionne la confession salvatrice (Romains 10.9-⁠10) et fait des croyants des cohéritiers de Christ (« mes frères », 20.17; Romains 8.16-⁠17; Hébreux 2.11; 43-⁠111, 43-⁠112).</p></article><article class="renvoi"><div class="renvoi__head"><span class="renvoi__ref">Actes 2.1-⁠4, 10.42-⁠43, 13.38-⁠39 et 1 Pierre 1.8-⁠9</span><span class="renvoi__tag">Lien thématique</span></div><p class="renvoi__desc">La Pentecôte accomplit le gage symbolique de 20.22, la prédication apostolique du pardon par la foi en Christ illustre l'autorité déclarative de 20.23, et 1 Pierre 1.8-⁠9 (« vous l’aimez sans l’avoir vu ») fait écho à la béatitude de 20.29 (43-⁠113).</p></article></div>
+</article>
+<div class="divider" aria-hidden="true"><span>◆</span></div>
+<article class="section reveal" id="themes">
+<header class="sec-head"><p class="kicker">Doctrine</p><h2 class="sec-title">Thèmes théologiques</h2><p class="ref">Quatre axes</p></header>
+<p class="lead">Pour chaque thème, ce que le texte affirme, puis ce qu'il demande à l'assemblée.</p><div class="themes"><section class="theme"><h3 class="theme__title">La résurrection corporelle historique, validation de l'expiation et fondement du christianisme</h3><div class="theme__grid"><div class="theme__part"><p class="theme__label">Dans le texte</p><p>Le tombeau est trouvé vide avec les bandelettes à terre et le suaire plié à part (20.1-⁠8); le Ressuscité se manifeste vivant à Marie de Magdala (20.14-⁠17), puis entre portes fermées et montre à ses disciples et à Thomas ses mains percées et son côté ouvert (20.19-⁠20, 26-⁠27).</p></div><div class="theme__part"><p class="theme__label">Ancrage doctrinal</p><p>Christologie et sotériologie (réalité physique du corps glorifié de Christ, ratification par le Père de l'expiation achevée à la croix et garantie de la résurrection future des croyants; Romains 4.25; 1 Corinthiens 15; <i>Biblical Doctrine</i>; 43-⁠111, 43-⁠112, 43-⁠113).</p></div><div class="theme__part"><p class="theme__label">Révélation progressive</p><p>Promis dans l'Ancien Testament (Psaume 16.10; Ésaïe 53.10-⁠12) et annoncé par Jésus comme le signe ultime (2.19), le triomphe du troisième jour inaugure le rassemblement chrétien du premier jour de la semaine et forme le cœur de toute la prédication apostolique des Actes.</p></div><div class="theme__part theme__part--app"><p class="theme__label">Pour votre assemblée</p><p>Sans la résurrection littérale et corporelle de Christ, il n'existe ni pardon ni espérance; parce qu'il vit réellement, le croyant possède la certitude que son sacrifice a été agréé et que la mort n'a pas le dernier mot.</p></div></div></section><section class="theme"><h3 class="theme__title">L'adoption filiale des croyants en Christ ressuscité</h3><div class="theme__grid"><div class="theme__part"><p class="theme__label">Dans le texte</p><p>Jésus confie à Marie de Magdala ce message inédit : « va trouver mes frères, et dis-leur que je monte vers mon Père et votre Père, vers mon Dieu et votre Dieu » (20.17).</p></div><div class="theme__part"><p class="theme__label">Ancrage doctrinal</p><p>Sotériologie (adoption filiale et union avec Christ rendant les croyants cohéritiers de sa gloire tout en maintenant la distinction entre la filiation éternelle unique du Fils et notre filiation par grâce; Hébreux 2.11; Romains 8.15-⁠17; <i>Biblical Doctrine</i>; 43-⁠112).</p></div><div class="theme__part"><p class="theme__label">Révélation progressive</p><p>Après avoir appelé les siens serviteurs puis amis dans la chambre haute (15.14-⁠15), le Christ vainqueur de la mort leur confère pour la première fois dans l'Évangile le titre de « mes frères », fruit direct de son sacrifice achevé et prélude à l'envoi de l'Esprit d'adoption.</p></div><div class="theme__part theme__part--app"><p class="theme__label">Pour votre assemblée</p><p>L'identité chrétienne la plus haute repose sur la grâce qui nous introduit dans la famille même de Dieu : le croyant le plus humble, à l'image de Marie délivrée de sept démons, est aimé, connu par son nom et accueilli devant le Père en Christ.</p></div></div></section><section class="theme"><h3 class="theme__title">Le mandat missionnaire de l'Église, la puissance de l'Esprit et le message du pardon</h3><div class="theme__grid"><div class="theme__part"><p class="theme__label">Dans le texte</p><p>Jésus dit aux disciples : « La paix soit avec vous! Comme le Père m’a envoyé, moi aussi je vous envoie. » Il souffle sur eux en disant « Recevez le Saint-Esprit » et ajoute : « Ceux à qui vous pardonnerez les péchés, ils leur seront pardonnés; et ceux à qui vous les retiendrez, ils leur seront retenus » (20.21-⁠23).</p></div><div class="theme__part"><p class="theme__label">Ancrage doctrinal</p><p>Ecclésiologie et pneumatologie (mission évangélique centrée sur la proclamation de la repentance et du pardon des péchés, dépendance totale envers la puissance du Saint-Esprit répandu à la Pentecôte et autorité déclarative (jamais sacerdotale) de l'Église soumise à l'Écriture; <i>Biblical Doctrine</i>; 43-⁠113).</p></div><div class="theme__part"><p class="theme__label">Révélation progressive</p><p>Prolongeant la prière de Jean 17.18 et annonçant la Grande Commission (Matthieu 28.18-⁠20; Luc 24.47; Actes 1.8), cette triple parole trace la feuille de route que les apôtres déploient aussitôt dans tout le livre des Actes.</p></div><div class="theme__part theme__part--app"><p class="theme__label">Pour votre assemblée</p><p>L'Église ne doit jamais substituer un programme social ou moral à sa raison d'être : envoyée dans la puissance de l'Esprit, elle proclame avec clarté que les péchés sont pardonnés à ceux qui croient en Christ et retenus à ceux qui le refusent.</p></div></div></section><section class="theme"><h3 class="theme__title">La pleine déité du Christ et la foi exclusive qui donne la vie éternelle</h3><div class="theme__grid"><div class="theme__part"><p class="theme__label">Dans le texte</p><p>Thomas confesse devant Jésus : « Mon Seigneur et mon Dieu! » (20.28), Jésus déclare « Heureux ceux qui n’ont pas vu, et qui ont cru! » (20.29), et Jean conclut que ces signes « ont été écrites afin que vous croyiez que Jésus est le Christ, le Fils de Dieu, et qu’en croyant vous ayez la vie en son nom » (20.31).</p></div><div class="theme__part"><p class="theme__label">Ancrage doctrinal</p><p>Christologie (pleine déité et messianité exclusive de Jésus-Christ) et sotériologie (justification et vie éternelle reçues par la foi authentique seule, distincte de la foi superficielle et opposée à tout pluralisme religieux; <i>Biblical Doctrine</i>; 43-⁠113, 43-⁠114).</p></div><div class="theme__part"><p class="theme__label">Révélation progressive</p><p>L'inclusion entre Jean 1.1 et 20.28 culmine dans le but déclaré du livre en 20.31 et se prolonge dans les épîtres johanniques (1 Jean 5.11-⁠13, 20), où confesser Jésus comme le Christ venu en chair demeure la ligne de partage entre la vie et la mort.</p></div><div class="theme__part theme__part--app"><p class="theme__label">Pour votre assemblée</p><p>La foi chrétienne n'exige pas des apparitions nouvelles, mais la soumission confiante au témoignage suffisant de l'Écriture; devant les preuves consignées par Jean, chaque auditeur est sommé de passer du doute ou de la foi superficielle à la confession personnelle « Mon Seigneur et mon Dieu! ».</p></div></div></section></div>
+</article>
+<div class="divider" aria-hidden="true"><span>◆</span></div>
+<article class="section section--conclusion reveal" id="reflexion">
+<header class="sec-head"><p class="kicker">Vers la chaire</p><h2 class="sec-title">Pistes de réflexion</h2><p class="ref">Six questions</p></header>
+<p class="lead">Non des réponses toutes faites, mais les tensions que la prédication devra tenir.</p><ol class="questions"><li>Comment mettrez-vous l'incrédulité initiale de Marie, de Pierre, de Jean et de Thomas (20.2, 9, 25) au service de l'apologétique de la résurrection, afin de montrer à des auditeurs sceptiques que les témoins n'ont pas cédé à une illusion mais ont été vaincus par des faits?</li><li>En 20.17, Jésus appelle ses disciples « mes frères » et parle de « mon Père et votre Père, vers mon Dieu et votre Dieu » : comment ferez-vous goûter à votre assemblée la profondeur de l'adoption filiale sans jamais gommer la différence unique entre la filiation éternelle du Fils et la nôtre par grâce?</li><li>Comment exposerez-vous le mandat de 20.21-⁠23 (« Comme le Père m’a envoyé [...] Recevez le Saint-Esprit [...] Ceux à qui vous pardonnerez ») avec clarté, en écartant à la fois la lecture sacerdotale qui attribue au clergé le pouvoir de pardonner et les dérives qui réduisent la mission de l'Église à l'action sociale?</li><li>Thomas manquait à la première réunion du dimanche soir et a traversé huit jours de doute amer avant de confesser « Mon Seigneur et mon Dieu! » (20.24-⁠28) : quel encouragement pastoral tirerez-vous à la fois sur l'importance de l'assemblée du jour du Seigneur et sur la patience de Christ envers les croyants éprouvés par le doute?</li><li>En prêchant 20.29 (« Heureux ceux qui n’ont pas vu, et qui ont cru! »), comment fortifierez-vous la confiance de votre Église dans la suffisance du témoignage scripturaire face à la quête contemporaine de signes, de visions ou d'expériences extraordinaires?</li><li>Jean 20.30-⁠31 résume le but de tout l'Évangile et distingue dans le livre la foi salvatrice de la foi superficielle (2.23-⁠25; 8.31) : comment lancerez-vous un appel évangélique clair qui invite vos auditeurs à s'examiner et à placer leur foi entière en Jésus, le Christ, le Fils de Dieu?</li></ol>
+</article>
+
+</main>
+
+<footer class="footer">
+  <p class="footer__church">André-Guy Bruneau</p>
+  <p class="footer__line">Recherche exégétique · Jean 20 · 5 décembre 2026</p>
+  <p class="footer__line">Série «&nbsp;L'Évangile selon Jean&nbsp;»</p>
+  <p class="footer__line">Citations bibliques : Nouvelle Édition de Genève 1979 (NEG)</p>
+  <p class="footer__line"><a href="Recherche-MacArthur-Jean-20.pdf" target="_blank" rel="noopener">Version PDF&nbsp;↗</a></p>
+  <p class="footer__sdg">Soli Deo Gloria</p>
+</footer>
+
+<script>
+  // Barre de progression de lecture
+  var progress = document.getElementById('progress');
+  var navProgress = document.getElementById('navProgress');
+  var nav = document.getElementById('nav');
+  var hero = document.getElementById('hero');
+
+  function onScroll(){
+    var h = document.documentElement;
+    var max = h.scrollHeight - h.clientHeight;
+    var pct = max > 0 ? (h.scrollTop || document.body.scrollTop) / max * 100 : 0;
+    progress.style.width = pct + '%';
+    if (navProgress) navProgress.style.width = pct + '%';
+  }
+  window.addEventListener('scroll', onScroll, {passive:true});
+  onScroll();
+
+  // Apparition de la navigation après le hero
+  if ('IntersectionObserver' in window){
+    var navObs = new IntersectionObserver(function(entries){
+      entries.forEach(function(e){
+        if (e.isIntersecting) nav.classList.remove('show');
+        else nav.classList.add('show');
+      });
+    }, {rootMargin:'-70px 0px 0px 0px'});
+    navObs.observe(hero);
+
+    // Révélation au défilement
+    var revObs = new IntersectionObserver(function(entries){
+      entries.forEach(function(e){
+        if (e.isIntersecting){ e.target.classList.add('in'); revObs.unobserve(e.target); }
+      });
+    }, {rootMargin:'0px 0px -12% 0px'}); // pas de threshold : une section plus haute que 8 écrans n'atteindrait jamais 12 %
+    document.querySelectorAll('.reveal').forEach(function(el){ revObs.observe(el); });
+
+    // Section en cours : lien de navigation marqué (classe « actif », mise en forme par la page)
+    var liens = {};
+    document.querySelectorAll('.nav__links a').forEach(function(a){ liens[a.getAttribute('href').slice(1)] = a; });
+    var secObs = new IntersectionObserver(function(entries){
+      entries.forEach(function(e){
+        var a = liens[e.target.id];
+        if (!e.isIntersecting || !a) return;
+        Object.keys(liens).forEach(function(k){ liens[k].classList.remove('actif'); liens[k].removeAttribute('aria-current'); });
+        a.classList.add('actif'); a.setAttribute('aria-current', 'location');
+        var barre = a.parentNode;
+        barre.scrollLeft = a.offsetLeft - (barre.clientWidth - a.offsetWidth) / 2;
+      });
+    }, {rootMargin:'-40% 0px -55% 0px'});
+    document.querySelectorAll('main > article[id]').forEach(function(s){ secObs.observe(s); });
+
+    // Intertitre en cours : entrée du sommaire local marquée (classe « actif »)
+    var entrees = {};
+    document.querySelectorAll('.sommaire a').forEach(function(a){ entrees[a.getAttribute('href').slice(1)] = a; });
+    var titObs = new IntersectionObserver(function(entries){
+      entries.forEach(function(e){
+        if (!e.isIntersecting) return;
+        Object.keys(entrees).forEach(function(k){ entrees[k].classList.remove('actif'); });
+        entrees[e.target.id].classList.add('actif');
+      });
+    }, {rootMargin:'0px 0px -70% 0px'});
+    document.querySelectorAll('.intertitre[id]').forEach(function(t){ if (entrees[t.id]) titObs.observe(t); });
+  } else {
+    document.querySelectorAll('.reveal').forEach(function(el){ el.classList.add('in'); });
+  }
+</script>
+</body>
+</html>
