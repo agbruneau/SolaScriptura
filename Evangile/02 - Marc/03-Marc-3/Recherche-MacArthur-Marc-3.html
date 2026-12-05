@@ -1,0 +1,835 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Marc 3 · Complot mortel, institution des Douze et blasphème contre l&#x27;Esprit · Recherche exégétique</title>
+<meta name="description" content="Recherche exégétique de Marc 3 dans la perspective de John MacArthur : Complot mortel, institution des Douze et blasphème contre l&#x27;Esprit.">
+<meta name="author" content="André-Guy Bruneau">
+<style>
+  :root{
+    /* ---- Palette Noir + orange ---- */
+    --nuit:#0a0a0a;        /* fond noir profond */
+    --nuit-1:#121212;
+    --nuit-2:#1b1b1b;      /* panneaux */
+    --encre:#f3f0ec;       /* texte principal, contraste élevé */
+    --encre-doux:#c9c2ba;  /* texte secondaire, demeure lisible */
+    --or:#e8843c;          /* orange chaud (accent principal) */
+    --or-clair:#f6a85c;
+    --feuille:#f0b659;     /* ambre lumineux (accent secondaire) */
+    --feuille-vif:#f7c97a;
+    --filet:rgba(232,132,60,.28);
+    --filet-fort:rgba(232,132,60,.52);
+    /* Largeur de contenu proportionnelle : ~80% de l'écran sur grand écran,
+       plancher 58rem pour que mobile/tablette gardent une lecture confortable */
+    --max:max(58rem,80vw);
+  }
+
+  *{box-sizing:border-box;}
+  html{
+    scroll-behavior:smooth;-webkit-text-size-adjust:100%;
+    scrollbar-color:var(--or) var(--nuit);scrollbar-width:thin;
+  }
+
+  body{
+    margin:0;
+    font-family:"EB Garamond",Georgia,"Times New Roman",serif;
+    /* Lecture confortable pour personnes aînées : grands caractères, interligne aéré */
+    font-size:clamp(1.2rem,.95rem + .85vw,1.45rem);
+    line-height:1.85;
+    color:var(--encre);
+    background:var(--nuit);
+    background-image:
+      radial-gradient(120% 80% at 50% -10%, rgba(240,182,89,.10), transparent 55%),
+      radial-gradient(90% 60% at 85% 8%, rgba(232,132,60,.06), transparent 60%),
+      radial-gradient(100% 70% at 12% 35%, rgba(232,132,60,.05), transparent 58%);
+    background-attachment:fixed;
+    overflow-x:hidden;
+  }
+
+  /* Grain de parchemin, très discret pour ne pas gêner la lecture */
+  .grain{
+    position:fixed;inset:0;z-index:3;pointer-events:none;
+    opacity:.03;mix-blend-mode:overlay;
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+  /* Voile sombre sur les bords, pour la profondeur */
+  .vignette{
+    position:fixed;inset:0;z-index:1;pointer-events:none;
+    background:radial-gradient(135% 105% at 50% 35%, transparent 56%, rgba(0,0,0,.42) 100%);
+  }
+
+  a{color:var(--feuille);text-decoration:none;}
+  a:focus-visible,.nav__links a:focus-visible{outline:2px solid var(--or);outline-offset:3px;border-radius:3px;}
+
+  ::selection{background:rgba(232,132,60,.34);color:#fff;}
+  ::-webkit-scrollbar{width:12px;}
+  ::-webkit-scrollbar-track{background:var(--nuit);}
+  ::-webkit-scrollbar-thumb{background:linear-gradient(var(--or),#7a4218);border:3px solid var(--nuit);border-radius:10px;}
+  ::-webkit-scrollbar-thumb:hover{background:var(--or-clair);}
+
+  /* ---- Barre de progression ---- */
+  .progress{
+    position:fixed;top:0;left:0;height:3px;width:0;z-index:60;
+    background:linear-gradient(90deg,var(--or),var(--or-clair),var(--feuille));
+    box-shadow:0 0 12px rgba(232,132,60,.6);
+    transition:width .1s linear;
+  }
+
+  /* ---- Navigation ---- */
+  .nav{
+    position:fixed;top:0;left:0;right:0;z-index:50;
+    display:flex;align-items:center;gap:1.5rem;
+    padding:.85rem clamp(1rem,4vw,2.5rem);
+    background:rgba(10,10,10,.82);
+    backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);
+    border-bottom:1px solid var(--filet);
+    transform:translateY(-110%);
+    transition:transform .45s cubic-bezier(.2,.7,.2,1);
+  }
+  .nav.show{transform:translateY(0);}
+  /* Barre de progression de lecture, intégrée au bas de la navigation */
+  .nav__progress{
+    position:absolute;left:0;bottom:-1px;height:2px;width:0;
+    background:linear-gradient(90deg,var(--or),var(--or-clair),var(--feuille));
+    box-shadow:0 0 10px rgba(232,132,60,.55);
+    transition:width .1s linear;
+  }
+  .nav__logo{
+    flex:none;display:block;
+  }
+  .nav__logo img{height:clamp(2.2rem,2rem + 1vw,2.9rem);width:auto;display:block;}
+  .nav__brand{
+    font-family:"Cormorant Garamond",serif;font-size:1.55rem;font-weight:600;
+    letter-spacing:.16em;text-transform:uppercase;color:var(--or-clair);
+    white-space:nowrap;
+  }
+  .nav__links{
+    display:flex;gap:.15rem;margin-left:auto;
+    overflow-x:auto;scrollbar-width:none;-ms-overflow-style:none;
+  }
+  .nav__links::-webkit-scrollbar{display:none;}
+  .nav__links a{
+    position:relative;
+    font-size:.86rem;letter-spacing:.14em;text-transform:uppercase;
+    color:var(--encre-doux);padding:.5rem .8rem;border-radius:2px;
+    white-space:nowrap;transition:color .25s;
+  }
+  .nav__links a::after{
+    content:"";position:absolute;left:.8rem;right:.8rem;bottom:.18rem;height:1px;
+    background:var(--or);transform:scaleX(0);transform-origin:left;transition:transform .3s;
+  }
+  .nav__links a:hover{color:var(--or-clair);}
+  .nav__links a:hover::after{transform:scaleX(1);}
+
+  /* ---- Hero / page-titre ---- */
+  .hero{
+    position:relative;min-height:100svh;
+    display:flex;flex-direction:column;align-items:center;justify-content:center;
+    text-align:center;padding:6rem 1.4rem 4rem;
+  }
+  .hero__frame{
+    position:absolute;inset:clamp(.9rem,3.5vw,2.4rem);
+    border:1px solid var(--filet);pointer-events:none;
+    opacity:0;animation:frameIn 1.5s ease .15s forwards;
+  }
+  .hero__frame::before,.hero__frame::after{
+    content:"";position:absolute;width:16px;height:16px;
+  }
+  .hero__frame::before{top:-1px;left:-1px;border-top:2px solid var(--or);border-left:2px solid var(--or);}
+  .hero__frame::after{bottom:-1px;right:-1px;border-bottom:2px solid var(--or);border-right:2px solid var(--or);}
+
+  .hero__kicker{
+    font-size:clamp(.85rem,.65rem + .6vw,1rem);
+    letter-spacing:.42em;text-transform:uppercase;
+    color:var(--or);margin:0 0 .2em .42em;
+  }
+  .hero__title{
+    font-family:"Cormorant Garamond",serif;
+    font-weight:600;
+    font-size:clamp(3.8rem,8vw + 1rem,9rem);
+    line-height:1;letter-spacing:.04em;margin:0;
+    /* Espace bas/côtés pour que les jambages du J et du q ne soient pas rognés par background-clip:text */
+    padding:.06em .08em .2em;
+    background:linear-gradient(176deg,#f9e1bb 0%,var(--or-clair) 45%,var(--or) 100%);
+    -webkit-background-clip:text;background-clip:text;
+    color:transparent;-webkit-text-fill-color:transparent;
+    filter:drop-shadow(0 0 34px rgba(240,182,89,.30)) drop-shadow(0 2px 3px rgba(0,0,0,.5));
+  }
+  .ornament{
+    display:flex;align-items:center;justify-content:center;gap:1rem;
+    margin:1.7rem 0;color:var(--or);width:min(22rem,80%);
+  }
+  .ornament::before,.ornament::after{
+    content:"";height:1px;flex:1;
+    background:linear-gradient(90deg,transparent,var(--filet-fort),transparent);
+  }
+  .ornament span{font-size:.8rem;}
+
+  .hero__verse{
+    font-family:"Cormorant Garamond",serif;font-style:italic;
+    font-weight:500;
+    font-size:clamp(1.5rem,1.1rem + 1.5vw,2.25rem);
+    line-height:1.55;color:var(--encre);
+    max-width:max(46rem,72vw);margin:0 auto;
+    text-wrap:balance;
+  }
+  .hero__verse .q{color:var(--or);font-style:normal;}
+  .hero__ref{
+    margin-top:1.7rem;font-size:.95rem;letter-spacing:.28em;
+    text-transform:uppercase;color:var(--or);
+  }
+  .hero__series{
+    margin-top:2.6rem;font-size:.88rem;letter-spacing:.28em;
+    text-transform:uppercase;color:var(--encre-doux);
+  }
+  .hero__series b{color:var(--feuille);font-weight:600;}
+  .scrollcue{
+    position:absolute;bottom:1.7rem;left:50%;transform:translateX(-50%);
+    color:var(--or);font-size:1.3rem;opacity:.75;
+    animation:bob 2.4s ease-in-out infinite;
+  }
+  @keyframes bob{0%,100%{transform:translate(-50%,0);}50%{transform:translate(-50%,7px);}}
+
+  /* Entrée orchestrée du hero (douce) */
+  @keyframes riseIn{from{opacity:0;transform:translateY(18px);}to{opacity:1;transform:none;}}
+  @keyframes frameIn{from{opacity:0;}to{opacity:1;}}
+  .hero__kicker,.hero__title,.ornament,.hero__verse,.hero__ref,.hero__series,.hero__meta{
+    opacity:0;animation:riseIn .95s cubic-bezier(.2,.7,.2,1) forwards;
+  }
+  .hero__kicker{animation-delay:.15s;}
+  .hero__title{animation-delay:.3s;}
+  .ornament{animation-delay:.6s;}
+  .hero__verse{animation-delay:.75s;}
+  .hero__ref{animation-delay:1s;}
+  .hero__series{animation-delay:1.15s;}
+  .hero__meta{animation-delay:1.3s;}
+
+  /* ---- Sections ---- */
+  main{position:relative;z-index:2;}
+  .section{
+    max-width:var(--max);margin:0 auto;
+    padding:clamp(3.5rem,9vw,7rem) clamp(1.4rem,5vw,2rem);
+    scroll-margin-top:5rem;
+  }
+  .sec-head{text-align:center;margin-bottom:2.8rem;}
+  .sec-num{
+    display:flex;align-items:center;justify-content:center;gap:1rem;
+    font-family:"Cormorant Garamond",serif;font-weight:500;
+    font-size:clamp(2.8rem,2rem + 3vw,4.2rem);line-height:1;
+    color:var(--or);letter-spacing:.05em;margin-bottom:.4rem;
+    filter:drop-shadow(0 0 22px rgba(232,132,60,.28));
+  }
+  .sec-num::before,.sec-num::after{
+    content:"";width:clamp(1.6rem,6vw,3rem);height:1px;
+    background:linear-gradient(90deg,transparent,var(--filet-fort));
+  }
+  .sec-num::after{background:linear-gradient(90deg,var(--filet-fort),transparent);}
+  .kicker{
+    font-size:.95rem;letter-spacing:.3em;text-transform:uppercase;
+    color:var(--or);margin:0 0 .65rem;
+  }
+  .sec-title{
+    font-family:"Cormorant Garamond",serif;font-weight:600;
+    font-size:clamp(2.1rem,1.4rem + 2.6vw,3.2rem);line-height:1.12;
+    color:var(--encre);margin:0;text-wrap:balance;
+  }
+  .sec-head .sec-title::after{
+    content:"";display:block;width:2.6rem;height:1px;
+    background:var(--filet-fort);margin:1.2rem auto 0;
+  }
+  .ref{
+    margin:1rem 0 0;font-size:.92rem;letter-spacing:.2em;
+    text-transform:uppercase;color:var(--encre-doux);
+  }
+
+  .lead{
+    font-size:1.22em;line-height:1.72;color:#faf3ec;
+    font-weight:500;
+    border-left:3px solid var(--or);
+    padding-left:1.3rem;margin:0 0 2.2rem;
+    text-wrap:pretty;
+  }
+  .section p{margin:0 0 1.45rem;text-wrap:pretty;}
+  .section .body p:first-of-type::first-letter{
+    font-family:"Cormorant Garamond",serif;font-weight:600;
+    float:left;font-size:3.6em;line-height:.66;
+    padding:.06em .14em 0 0;margin-top:.04em;
+    color:var(--or-clair);
+    text-shadow:0 0 22px rgba(232,132,60,.32);
+  }
+
+  /* ---- Points de forme structurés (repérage rapide) ---- */
+  .points{list-style:none;margin:0 0 2.2rem;padding:0;}
+  .points li{
+    position:relative;margin:0 0 1.5rem;padding-left:2rem;
+    text-wrap:pretty;
+  }
+  .points li:last-child{margin-bottom:0;}
+  .points li::before{
+    content:"\25C6";position:absolute;left:.2rem;top:.55em;
+    font-size:.6em;color:var(--or);
+    filter:drop-shadow(0 0 8px rgba(232,132,60,.4));
+  }
+  .points b{color:var(--or-clair);font-weight:600;}
+
+  /* ---- Texte souligné (mise en évidence) ; ajouter .italique pour l'italique ---- */
+  .surligne{
+    text-decoration:underline;
+    text-decoration-color:var(--or);
+    text-decoration-thickness:.08em;
+    text-underline-offset:.18em;
+  }
+  .surligne.italique{font-style:italic;}
+
+  /* ---- Texte justifié (lecture confortable, gauche et droite) ----
+     `.section > p` et `.section .body p` visent le corps du texte sans
+     toucher aux titres : les <p> de .sec-head sont des petits-enfants
+     de .section et restent donc centrés. */
+  .lead,.points li,.section > p,.section .body p{
+    text-align:justify;-webkit-hyphens:auto;hyphens:auto;
+  }
+
+  /* ---- Versets ---- */
+  .verses{margin:2.4rem 0;}
+  .verse{
+    position:relative;margin:0 0 1.1rem;
+    padding:1.3rem 1.4rem 1.3rem 1.6rem;
+    background:linear-gradient(180deg,rgba(232,132,60,.07),rgba(232,132,60,.03));
+    border:1px solid var(--filet);border-left:3px solid var(--or);
+    border-radius:0 5px 5px 0;
+    transition:border-left-color .3s,transform .3s,background .3s;
+  }
+  .verse:hover{border-left-color:var(--or-clair);transform:translateX(3px);}
+  .verse__text{
+    font-family:"Cormorant Garamond",serif;font-style:italic;
+    font-size:1.25em;line-height:1.55;color:var(--encre);margin:0;
+  }
+  .verse__text::before{content:"\201C";color:var(--or);font-size:1.1em;}
+  .verse__text::after{content:"\201D";color:var(--or);font-size:1.1em;}
+  .verse__ref{
+    display:block;margin-top:.8rem;
+    font-family:"EB Garamond",serif;font-style:normal;
+    font-size:.82rem;letter-spacing:.2em;text-transform:uppercase;
+    color:var(--or);
+  }
+
+  /* ---- Séparateur ---- */
+  .divider{
+    display:flex;align-items:center;justify-content:center;gap:1.4rem;
+    max-width:var(--max);margin:0 auto;
+    padding:0 2rem;color:var(--or);
+  }
+  .divider::before,.divider::after{
+    content:"";height:1px;width:min(7rem,22%);
+    background:linear-gradient(90deg,transparent,var(--filet-fort),transparent);
+  }
+  .divider span{font-size:.8rem;}
+
+  /* Variantes intro / conclusion */
+  .section--intro .sec-title,.section--conclusion .sec-title{color:var(--or-clair);}
+
+  /* ---- Pied de page ---- */
+  .footer{
+    position:relative;z-index:2;text-align:center;
+    border-top:1px solid var(--filet);
+    margin-top:2rem;padding:3.6rem 1.4rem 3.2rem;
+    background:linear-gradient(180deg,transparent,rgba(16,16,16,.7));
+  }
+  .footer__logo{
+    display:block;width:auto;
+    height:clamp(5rem,12vw,7rem);
+    margin:0 auto 1.6rem;
+  }
+  .footer__church{
+    font-family:"Cormorant Garamond",serif;font-size:1.7rem;font-weight:600;
+    letter-spacing:.04em;color:var(--encre);margin:0 0 .3rem;
+  }
+  .footer__line{font-size:1rem;color:var(--encre-doux);margin:.2rem 0;}
+  .footer__sdg{
+    margin-top:1.8rem;font-size:.86rem;letter-spacing:.36em;
+    text-transform:uppercase;color:var(--or);
+  }
+
+  /* ---- Révélation au défilement (groupes de contenu en cascade douce) ---- */
+  .reveal > *{
+    opacity:0;transform:translateY(16px);
+    transition:opacity .75s ease,transform .75s cubic-bezier(.2,.7,.2,1);
+  }
+  .reveal.in > *{opacity:1;transform:none;}
+  .reveal.in > *:nth-child(1){transition-delay:.04s;}
+  .reveal.in > *:nth-child(2){transition-delay:.13s;}
+  .reveal.in > *:nth-child(3){transition-delay:.22s;}
+  .reveal.in > *:nth-child(4){transition-delay:.31s;}
+  .reveal.in > *:nth-child(5){transition-delay:.40s;}
+  .reveal.in > *:nth-child(6){transition-delay:.49s;}
+
+  @media (max-width:560px){
+    .nav__brand{font-size:1.3rem;}
+    .lead{padding-left:1rem;}
+  }
+  @media (prefers-reduced-motion:reduce){
+    html{scroll-behavior:auto;}
+    .reveal > *{opacity:1;transform:none;transition:none;}
+    .scrollcue{animation:none;}
+    .hero__kicker,.hero__title,.ornament,.hero__verse,.hero__ref,.hero__series,.hero__meta,.hero__frame{
+      opacity:1;animation:none;
+    }
+  }
+
+  /* ============================================================
+     COMPOSANTS PROPRES À LA PAGE DE RECHERCHE
+     (s'ajoutent au gabarit, dans le même langage visuel)
+     ============================================================ */
+
+  /* Titre-héros thématique (plus long) + marque de nav (référence) */
+  .hero__title{font-size:clamp(3rem,5vw + 1.4rem,6rem);text-wrap:balance;}
+  .nav__brand{font-size:clamp(1.05rem,.9rem + .55vw,1.4rem);letter-spacing:.08em;}
+  .hero__meta{
+    margin-top:1.4rem;font-size:.8rem;letter-spacing:.26em;
+    text-transform:uppercase;color:var(--encre-doux);
+  }
+
+  /* ---- Tableau des mots-clés ---- */
+  .table-wrap{
+    margin:2.4rem 0 0;overflow-x:auto;-webkit-overflow-scrolling:touch;
+    border:1px solid var(--filet);border-radius:6px;
+  }
+  .mots{border-collapse:collapse;width:100%;min-width:52rem;}
+  .mots th,.mots td{
+    padding:1rem 1.15rem;text-align:left;vertical-align:top;
+    border-bottom:1px solid var(--filet);
+  }
+  .mots thead th{
+    background:var(--nuit-2);
+    font-family:"Cormorant Garamond",serif;font-weight:600;
+    font-size:.82rem;letter-spacing:.14em;text-transform:uppercase;
+    color:var(--or);border-bottom:1px solid var(--filet-fort);
+    white-space:nowrap;
+  }
+  .mots tbody tr:last-child td{border-bottom:none;}
+  .mots tbody tr:hover{background:rgba(232,132,60,.045);}
+  .mots td{font-size:.98rem;line-height:1.6;color:var(--encre-doux);}
+  .mot-fr{display:block;font-weight:600;color:var(--encre);}
+  .mot-gr{
+    display:block;margin-top:.25rem;
+    font-family:"Cormorant Garamond",serif;font-style:italic;
+    font-size:1.12em;color:var(--or-clair);
+  }
+  .col-sens{min-width:12rem;color:var(--encre);}
+  .trad{display:flex;flex-direction:column;gap:.3rem;font-size:.84rem;white-space:nowrap;}
+  .trad b{color:var(--or-clair);font-weight:600;letter-spacing:.03em;}
+
+  /* ---- Renvois / passages parallèles ---- */
+  .renvois{display:grid;gap:1.1rem;margin:2.4rem 0 0;grid-template-columns:1fr;}
+  @media (min-width:48rem){.renvois{grid-template-columns:1fr 1fr;}}
+  .renvoi{
+    border:1px solid var(--filet);border-left:3px solid var(--or);
+    border-radius:0 6px 6px 0;padding:1.1rem 1.3rem;
+    background:linear-gradient(180deg,rgba(232,132,60,.06),rgba(232,132,60,.015));
+  }
+  .renvoi__head{
+    display:flex;align-items:baseline;justify-content:space-between;
+    gap:.7rem;flex-wrap:wrap;margin-bottom:.55rem;
+  }
+  .renvoi__ref{
+    font-family:"Cormorant Garamond",serif;font-weight:600;
+    font-size:1.2rem;color:var(--or-clair);letter-spacing:.02em;
+  }
+  .renvoi__tag{
+    font-size:.66rem;letter-spacing:.16em;text-transform:uppercase;
+    color:var(--or);border:1px solid var(--filet-fort);
+    border-radius:999px;padding:.22rem .65rem;white-space:nowrap;
+  }
+  .renvoi__desc{margin:0;font-size:.95rem;line-height:1.6;color:var(--encre-doux);text-align:justify;hyphens:auto;}
+
+  /* ---- Thèmes théologiques (deux volets : texte / assemblée) ---- */
+  .theme{
+    margin:0;padding:1.6rem 1.7rem 1.5rem;
+    border:1px solid var(--filet);border-radius:9px;
+    background:linear-gradient(180deg,rgba(27,27,27,.55),rgba(18,18,18,.35));
+  }
+  .theme + .theme{margin-top:1.6rem;}
+  .theme__title{
+    display:flex;align-items:center;gap:.75rem;margin:0 0 1.2rem;
+    font-family:"Cormorant Garamond",serif;font-weight:600;
+    font-size:clamp(1.4rem,1.1rem + .9vw,1.8rem);color:var(--or-clair);
+  }
+  .theme__title::before{
+    content:"\25C6";font-size:.52em;color:var(--or);
+    filter:drop-shadow(0 0 8px rgba(232,132,60,.4));
+  }
+  .theme__grid{display:grid;gap:1.2rem;}
+  @media (min-width:47rem){.theme__grid{grid-template-columns:1fr 1fr;align-items:start;}}
+  .theme__label{
+    display:flex;align-items:center;gap:.6rem;margin:0 0 .55rem;
+    font-size:.74rem;letter-spacing:.2em;text-transform:uppercase;color:var(--or);
+  }
+  .theme__label::after{content:"";flex:1;height:1px;background:var(--filet);}
+  .theme__part p{margin:0;font-size:.95rem;line-height:1.64;color:var(--encre-doux);text-align:justify;hyphens:auto;}
+  .theme__part--app{
+    padding:1.05rem 1.15rem;border:1px solid var(--filet);border-radius:6px;
+    background:linear-gradient(180deg,rgba(232,132,60,.07),transparent);
+  }
+
+  /* ---- Pistes de réflexion (questions numérotées) ---- */
+  .questions{list-style:none;counter-reset:q;margin:2.4rem 0 0;padding:0;display:grid;gap:1.5rem;}
+  .questions li{
+    position:relative;counter-increment:q;padding-left:3.6rem;
+    text-align:justify;-webkit-hyphens:auto;hyphens:auto;
+  }
+  .questions li::before{
+    content:counter(q);position:absolute;left:0;top:-.15rem;
+    width:2.5rem;height:2.5rem;display:flex;align-items:center;justify-content:center;
+    font-family:"Cormorant Garamond",serif;font-weight:600;font-size:1.35rem;
+    color:var(--or);border:1px solid var(--filet-fort);border-radius:50%;
+    background:rgba(232,132,60,.06);
+    filter:drop-shadow(0 0 10px rgba(232,132,60,.18));
+  }
+
+  /* ============================================================
+     PAGE DE RECHERCHE : ERGONOMIE DE LECTURE (body.recherche)
+     Mêmes grands caractères, mais une colonne de texte d'environ
+     70 caractères; cartes, grilles et tableaux gardent plus de
+     largeur. Sans effet sur les autres pages du gabarit.
+     ============================================================ */
+  .recherche{--max:66rem;--colonne:44rem;}
+  .recherche .section > .lead,.recherche .section > .body,.recherche .section > p,
+  .recherche .verses,.recherche .points,.recherche .questions,
+  .recherche .sommaire,.recherche .sources,.recherche .mots-index,.recherche .mots-legende{
+    max-width:var(--colonne);margin-left:auto;margin-right:auto;
+  }
+  .recherche .lead{font-size:1.12em;}
+  .recherche .verse__text::before{content:"\00AB\00A0";}
+  .recherche .verse__text::after{content:"\00A0\00BB";}
+  .recherche .renvoi__desc,.recherche .theme__part p{font-size:1.04rem;line-height:1.7;}
+  .recherche .nav__links a.actif{color:var(--or-clair);}
+  .recherche .nav__links a.actif::after{transform:scaleX(1);}
+
+  /* Intertitres du corps (un par texte étudié) */
+  .intertitre{
+    font-family:"Cormorant Garamond",serif;font-weight:600;
+    font-size:clamp(1.55rem,1.2rem + 1vw,2rem);line-height:1.15;color:var(--or-clair);
+    margin:3.4rem 0 1.2rem;padding-top:1.6rem;border-top:1px solid var(--filet);
+    scroll-margin-top:5.5rem;text-wrap:balance;
+  }
+  .intertitre__ref{
+    display:block;margin-bottom:.45rem;
+    font-family:"EB Garamond",serif;font-weight:500;font-size:.46em;
+    letter-spacing:.24em;text-transform:uppercase;color:var(--or);
+  }
+  .recherche .body p.p-cle{margin-top:2.2rem;}
+  .recherche .body p.p-cle > b:first-child{color:var(--or-clair);}
+
+  /* Sommaire local d'une section */
+  .sommaire{margin-bottom:2.2rem;padding:1.15rem 1.3rem 1.3rem;border:1px solid var(--filet);border-radius:8px;
+    background:linear-gradient(180deg,rgba(27,27,27,.6),rgba(18,18,18,.3));}
+  .sommaire__titre{margin:0 0 .8rem !important;font-size:.74rem;letter-spacing:.24em;text-transform:uppercase;color:var(--or);text-align:left !important;}
+  .sommaire ol{list-style:none;margin:0;padding:0;counter-reset:s;
+    display:grid;gap:.55rem;grid-template-columns:repeat(auto-fill,minmax(12.5rem,1fr));}
+  .sommaire li{counter-increment:s;}
+  .sommaire a{position:relative;display:flex;flex-direction:column;height:100%;
+    padding:.55rem .8rem .6rem 2.3rem;border:1px solid var(--filet);border-radius:6px;
+    color:var(--encre);line-height:1.3;transition:border-color .25s,background .25s;}
+  .sommaire a::before{content:counter(s);position:absolute;left:.8rem;top:.5rem;
+    font-family:"Cormorant Garamond",serif;font-weight:600;font-size:1.15rem;color:var(--or);}
+  .sommaire a:hover{border-color:var(--or);background:rgba(232,132,60,.07);}
+  .sommaire__ref{font-size:.68rem;letter-spacing:.16em;text-transform:uppercase;color:var(--or);}
+  .sommaire__lib{font-size:1.02rem;}
+
+  /* Sources repliables : le niveau reste visible */
+  .sources{margin-bottom:2.6rem;border:1px solid var(--filet);border-radius:8px;background:rgba(18,18,18,.35);}
+  .sources > summary{
+    cursor:pointer;list-style:none;display:flex;align-items:center;gap:.8rem;
+    padding:.85rem 1.2rem;font-size:1rem;color:var(--encre-doux);
+  }
+  .sources > summary::-webkit-details-marker{display:none;}
+  .sources > summary::after{content:"+";margin-left:auto;font-size:1.4rem;line-height:1;color:var(--or);}
+  .sources[open] > summary::after{content:"\2212";}
+  .sources > summary:hover{color:var(--encre);}
+  .sources__niveau{
+    flex:none;padding:.18rem .7rem;border-radius:999px;background:var(--or);color:var(--nuit);
+    font-size:.72rem;font-weight:600;letter-spacing:.16em;text-transform:uppercase;
+  }
+  .sources__corps{padding:0 1.2rem 1.2rem;}
+  .sources__corps p{font-size:1rem;line-height:1.65;color:var(--encre-doux);text-align:justify;hyphens:auto;}
+  .sources .table-wrap{margin-top:1rem;}
+  .sources .mots{min-width:0;}
+
+  /* Mots-clés : une carte par mot (fiche de dictionnaire) */
+  .mots-index{display:flex;flex-wrap:wrap;justify-content:center;gap:.5rem;margin-bottom:1rem;}
+  .mots-index a{padding:.3rem .9rem;border:1px solid var(--filet-fort);border-radius:999px;
+    font-size:.95rem;color:var(--encre);transition:border-color .25s,color .25s;}
+  .mots-index a:hover{border-color:var(--or);color:var(--or-clair);}
+  .mots-legende{margin-bottom:2rem !important;font-size:.92rem;font-style:italic;color:var(--encre-doux);text-align:center !important;}
+  .mots-cartes{display:grid;gap:1.4rem;}
+  .mot{
+    display:grid;gap:1rem 2.2rem;align-content:start;padding:1.5rem 1.6rem;
+    border:1px solid var(--filet);border-left:3px solid var(--or);border-radius:0 8px 8px 0;
+    background:linear-gradient(180deg,rgba(27,27,27,.6),rgba(18,18,18,.35));scroll-margin-top:5.5rem;
+  }
+  @media (min-width:56rem){
+    .mot{grid-template-columns:15rem 1fr;grid-template-rows:auto auto 1fr;}
+    .mot__champ{grid-column:2;grid-row:1 / span 3;}
+  }
+  .mot__fr{margin:0;font-family:"Cormorant Garamond",serif;font-weight:600;font-size:1.75rem;line-height:1.15;color:var(--or-clair);}
+  .mot__translit{margin:.25rem 0 0 !important;font-family:"Cormorant Garamond",serif;font-style:italic;font-size:1.3rem;color:var(--feuille);}
+  .mot__sens{margin:0 !important;font-size:1rem;line-height:1.5;color:var(--encre);}
+  .mot__label{display:block;margin-bottom:.2rem;font-size:.7rem;letter-spacing:.2em;text-transform:uppercase;color:var(--or);}
+  .mot__champ{margin:0 !important;font-size:1.04rem;line-height:1.72;color:var(--encre-doux);text-align:justify;hyphens:auto;}
+  .mot__trad{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:.4rem;align-self:start;}
+  .mot__trad li{padding:.15rem .55rem;border:1px solid var(--filet);border-radius:4px;font-size:.86rem;color:var(--encre-doux);}
+  .mot__trad b{margin-right:.3rem;font-size:.86em;font-weight:600;letter-spacing:.04em;color:var(--or);}
+  .mot__trad li.ecart{border-color:var(--or);background:rgba(232,132,60,.12);color:var(--encre);}
+  @media (max-width:560px){.mot{padding:1.2rem 1.1rem;}}
+
+  /* Texte et marge : une colonne sur petit écran (ordre de lecture du balisage);
+     sur grand écran, texte à gauche (~75 caractères), marge à droite
+     (versets, détails, sommaire), collante quand elle accompagne un long texte. */
+  .recherche .grille{max-width:var(--colonne);margin:0 auto;}
+  .sommaire a.actif{border-color:var(--or);background:rgba(232,132,60,.13);}
+  .marge__titre{
+    margin:0 0 1.2rem !important;font-size:.8rem;letter-spacing:.2em;
+    text-transform:uppercase;color:var(--or);
+  }
+
+  /* État du texte, Structure et grammaire : variantes en fiches (comme .mot), témoins
+     et observations entre filets, plan à gouttière de références. Ces blocs, chargés
+     de translittérations, sont alignés à gauche : pas de rivières. */
+  h3.marge__titre{font-family:inherit;font-weight:500;line-height:1.4;}
+  h3.marge__titre:not(:first-child){margin-top:2.6rem !important;}
+  .critique{max-width:var(--colonne,46rem);margin:0 auto;}  /* sermon-series : section sans grille */
+  .grille--apparat > .grille__texte + .grille__marge{margin-top:2.6rem;}  /* une colonne : la marge suit le texte */
+  .grille--apparat > .grille__texte{padding-top:1.2rem;}
+  .grille--apparat .lead,.critique .lead{text-align:left;}
+  .rangs dd,.temoins li,.encadre p,.section .plan p,.observations dd{
+    margin:0;text-align:left;-webkit-hyphens:auto;hyphens:auto;overflow-wrap:break-word;text-wrap:pretty;
+  }
+  .variante{padding:1.2rem 1.5rem .5rem;border:1px solid var(--filet);border-left:3px solid var(--or);
+    border-radius:0 8px 8px 0;background:linear-gradient(180deg,rgba(27,27,27,.6),rgba(18,18,18,.35));}
+  .variante + .variante{margin-top:1.3rem;}
+  .variante__ref,.observations dt{font-family:"Cormorant Garamond",serif;font-weight:600;line-height:1.2;color:var(--or-clair);}
+  .variante__ref{margin:0 0 .6rem;font-size:1.45rem;}
+  .rangs{margin:0;}
+  .rangs > div{display:grid;grid-template-columns:5.6rem minmax(0,1fr);column-gap:1.2rem;padding:.75rem 0;border-top:1px solid var(--filet);}
+  .rangs dt{padding-top:.3rem;}
+  .rangs dd{font-size:.9em;line-height:1.7;color:var(--encre-doux);}
+  .rangs .rangs__portee{color:var(--encre);}
+  .temoins{list-style:none;margin:0 0 2.2rem;padding:0;border-bottom:1px solid var(--filet);}
+  .temoins li{padding:.75rem 0;border-top:1px solid var(--filet);font-size:.9em;line-height:1.62;color:var(--encre-doux);}
+  .encadre{padding:1.15rem 1.3rem 1.3rem;border:1px solid var(--filet);border-radius:8px;
+    background:linear-gradient(180deg,rgba(27,27,27,.6),rgba(18,18,18,.3));}
+  .encadre .marge__titre{margin-bottom:.7rem !important;}
+  .encadre p{font-size:.9em;line-height:1.65;color:var(--encre-doux);}
+  /* Plan : références en gouttière, un filet et un losange par mouvement, le marqueur sous son titre */
+  .plan{--gouttiere:9.6rem;--ecart:1.3rem;list-style:none;margin:0;padding:0;}
+  .plan li{position:relative;display:grid;grid-template-columns:var(--gouttiere) minmax(0,1fr);column-gap:var(--ecart);}
+  .plan li::before{content:"";position:absolute;left:calc(var(--gouttiere) + var(--ecart) - .22rem);top:.62rem;
+    width:.45rem;height:.45rem;background:var(--or);transform:rotate(45deg);}
+  .section .plan .plan__ref{padding-top:.05rem;text-align:right;font-family:"Cormorant Garamond",serif;font-weight:600;
+    font-size:1.25rem;line-height:1.2;color:var(--or-clair);}
+  .plan__ref span{white-space:nowrap;}
+  .plan__corps{padding:0 0 1.6rem 1.5rem;border-left:1px solid var(--filet-fort);}
+  .plan li:last-child .plan__corps{padding-bottom:.2rem;}
+  .plan li:first-child,.plan li:first-child .plan__corps{border-image:linear-gradient(transparent .7rem,var(--filet-fort) 0) 1;}
+  .section .plan .plan__titre{margin-bottom:.55rem;font-family:"Cormorant Garamond",serif;font-weight:600;
+    font-size:1.3rem;line-height:1.3;color:var(--encre);text-wrap:balance;}
+  .section .plan .plan__marqueur{font-size:.9em;line-height:1.62;color:var(--encre-doux);}
+  .rangs dt,.plan__marqueur .mot__label{font-size:.8rem;}
+  .observations{margin:0;}
+  .observations > div + div{margin-top:1.4rem;padding-top:1.3rem;border-top:1px solid var(--filet);}
+  .observations dt{margin-bottom:.4rem;font-size:1.25rem;}
+  .observations dd{font-size:.9em;line-height:1.72;color:var(--encre-doux);}
+  @media (max-width:35rem){
+    .rangs > div{grid-template-columns:1fr;}
+    .rangs dt{padding-top:0;}
+    .variante{padding:1rem 1.1rem .4rem;}
+    .plan li{display:block;padding:0 0 1.4rem 1.3rem;border-left:1px solid var(--filet-fort);}
+    .plan li:last-child{padding-bottom:.2rem;}
+    .plan li::before{left:-.25rem;top:.45rem;}
+    .section .plan .plan__ref{margin-bottom:.25rem;text-align:left;}
+    .plan__corps,.plan li:last-child .plan__corps{padding:0;border:0;}
+  }
+  @media (min-width:72rem){
+    .recherche{--max:min(96vw,100rem);--large:96rem;}
+    /* Sections à grille : l'exergue, l'index et la légende s'alignent sur la grille */
+    .recherche .section > .lead,.recherche .mots-index,.recherche .mots-legende{max-width:var(--large);}
+    .recherche .mots-index{justify-content:flex-start;}
+    .recherche .mots-legende{text-align:left !important;}
+    .recherche .grille{
+      max-width:var(--large);display:grid;align-items:start;
+      grid-template-columns:minmax(0,48rem) minmax(18rem,1fr);
+      grid-template-rows:auto 1fr;grid-template-areas:"tete marge" "texte marge";
+      column-gap:clamp(2.5rem,4vw,4.5rem);
+    }
+    .recherche .grille--apparat{grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);}
+    .grille--apparat > .grille__texte + .grille__marge{margin-top:0;}
+    .grille__tete{grid-area:tete;}
+    .grille__texte{grid-area:texte;}
+    .grille__marge{grid-area:marge;}
+    .grille__marge > :first-child{margin-top:0;}
+    .grille__marge--collante{
+      position:sticky;top:5.5rem;max-height:calc(100vh - 7rem);
+      overflow-y:auto;scrollbar-width:thin;
+    }
+    .grille__marge .sommaire ol{grid-template-columns:1fr;}
+    .recherche .mots-cartes{max-width:var(--large);margin:0 auto;grid-template-columns:1fr 1fr;}
+    .recherche .mot{grid-template-columns:1fr;grid-template-rows:none;}
+    .recherche .mot__champ{grid-column:auto;grid-row:auto;}
+    .recherche .renvois{max-width:var(--large);margin-left:auto;margin-right:auto;grid-template-columns:repeat(3,1fr);}
+    /* Thèmes : trois fiches par rangée, volets empilés (lignes d'environ 60 caractères) */
+    .recherche .themes{max-width:var(--large);margin:0 auto;display:grid;gap:1.6rem;grid-template-columns:repeat(3,1fr);}
+    .recherche .themes .theme + .theme{margin-top:0;}
+    .recherche .themes .theme__grid{grid-template-columns:1fr;}
+    .recherche .themes .theme__title{align-items:baseline;line-height:1.25;}
+    .recherche .questions{max-width:var(--large);grid-template-columns:1fr 1fr;column-gap:3.5rem;}
+  }
+</style>
+</head>
+<body class="recherche">
+<div class="grain" aria-hidden="true"></div>
+<div class="vignette" aria-hidden="true"></div>
+<div class="progress" id="progress" aria-hidden="true"></div>
+
+<header class="nav" id="nav">
+  <div class="nav__progress" id="navProgress" aria-hidden="true"></div>
+  <a class="nav__brand" href="#hero">Marc 3</a>
+  <nav class="nav__links" aria-label="Sections"><a href="#contexte">Contexte</a><a href="#arriere-plan">Arrière-plan</a><a href="#texte">Texte</a><a href="#structure">Structure</a><a href="#mots-cles">Mots-clés</a><a href="#commentateurs">Commentateurs</a><a href="#renvois">Parallèles</a><a href="#themes">Thèmes</a><a href="#reflexion">Réflexion</a></nav>
+</header>
+
+<main>
+  <section class="hero" id="hero">
+    <div class="hero__frame" aria-hidden="true"></div>
+    <p class="hero__kicker">Recherche · <span style="white-space:nowrap">Marc 3</span></p>
+    <h1 class="hero__title">Complot mortel, institution des Douze et blasphème contre l'Esprit</h1>
+    <div class="ornament" aria-hidden="true"><span>◆</span></div>
+    <p class="hero__verse"><span class="q">«</span>&nbsp;Car, quiconque fait la volonté de Dieu, celui-là est mon frère, ma sœur, et ma mère.&nbsp;<span class="q">»</span></p>
+    <p class="hero__ref">Marc 3.35 · NEG</p>
+    <p class="hero__series">Série : <b>L'Évangile selon Marc</b></p>
+    <p class="hero__meta">Recherche exégétique · 5 décembre 2026 · André-Guy Bruneau</p>
+    <div class="scrollcue" aria-hidden="true">↓</div>
+  </section>
+
+<article class="section section--intro reveal" id="contexte">
+<header class="sec-head"><p class="kicker">Le passage</p><h2 class="sec-title">Contexte du passage</h2><p class="ref">Marc 3</p></header>
+<div class="grille"><div class="grille__tete"><p class="lead">Marc 3 marque un tournant dramatique dans la première moitié de l'Évangile : l'opposition des chefs religieux bascule dès le verset 6 dans le complot meurtrier, puis atteint son point de non-retour au verset 22 lorsque les scribes descendus de Jérusalem attribuent à Satan les œuvres de l'Esprit, tandis que Jésus établit les douze apôtres et redéfinit sa véritable famille autour de l'obéissance à Dieu.</p></div><aside class="grille__marge"><div class="verses"><figure class="verse"><p class="verse__text">Jésus entra de nouveau dans la synagogue. Il s’y trouvait un homme qui avait la main sèche.</p><cite class="verse__ref">Marc 3.1 · NEG</cite></figure><figure class="verse"><p class="verse__text">Ils observaient Jésus, pour voir s’il le guérirait le jour du sabbat: c’était afin de pouvoir l’accuser.</p><cite class="verse__ref">Marc 3.2 · NEG</cite></figure><figure class="verse"><p class="verse__text">Et Jésus dit à l’homme qui avait la main sèche: Lève-toi, là au milieu.</p><cite class="verse__ref">Marc 3.3 · NEG</cite></figure><figure class="verse"><p class="verse__text">Puis il leur dit: Est-il permis, le jour du sabbat, de faire du bien ou de faire du mal, de sauver une personne ou de la tuer? Mais ils gardèrent le silence.</p><cite class="verse__ref">Marc 3.4 · NEG</cite></figure><figure class="verse"><p class="verse__text">Alors, promenant ses regards sur eux avec indignation, et en même temps affligé de l’endurcissement de leur cœur, il dit à l’homme: Etends ta main. Il l’étendit, et sa main fut guérie.</p><cite class="verse__ref">Marc 3.5 · NEG</cite></figure><figure class="verse"><p class="verse__text">Les pharisiens sortirent, et aussitôt ils se consultèrent avec les hérodiens sur les moyens de le faire périr.</p><cite class="verse__ref">Marc 3.6 · NEG</cite></figure><figure class="verse"><p class="verse__text">Jésus se retira vers la mer avec ses disciples. Une grande multitude le suivit de la Galilée;</p><cite class="verse__ref">Marc 3.7 · NEG</cite></figure><figure class="verse"><p class="verse__text">et de la Judée, et de Jérusalem, et de l’Idumée, et d’au-delà du Jourdain, et des environs de Tyr et de Sidon, une grande multitude, apprenant tout ce qu’il faisait, vint à lui.</p><cite class="verse__ref">Marc 3.8 · NEG</cite></figure><figure class="verse"><p class="verse__text">Il chargea ses disciples de tenir toujours à sa disposition une petite barque, afin de ne pas être pressé par la foule.</p><cite class="verse__ref">Marc 3.9 · NEG</cite></figure><figure class="verse"><p class="verse__text">Car, comme il guérissait beaucoup de gens, tous ceux qui avaient des maladies se jetaient sur lui pour le toucher.</p><cite class="verse__ref">Marc 3.10 · NEG</cite></figure><figure class="verse"><p class="verse__text">Les esprits impurs, quand ils le voyaient, se prosternaient devant lui, et s’écriaient: Tu es le Fils de Dieu.</p><cite class="verse__ref">Marc 3.11 · NEG</cite></figure><figure class="verse"><p class="verse__text">Mais il leur recommandait très sévèrement de ne pas le faire connaître.</p><cite class="verse__ref">Marc 3.12 · NEG</cite></figure><figure class="verse"><p class="verse__text">Il monta ensuite sur la montagne; il appela ceux qu’il voulut, et ils vinrent auprès de lui.</p><cite class="verse__ref">Marc 3.13 · NEG</cite></figure><figure class="verse"><p class="verse__text">Il en établit douze, pour les avoir avec lui,</p><cite class="verse__ref">Marc 3.14 · NEG</cite></figure><figure class="verse"><p class="verse__text">et pour les envoyer prêcher avec le pouvoir de chasser les démons.</p><cite class="verse__ref">Marc 3.15 · NEG</cite></figure><figure class="verse"><p class="verse__text">Voici les douze qu’il établit: Simon, qu’il nomma Pierre;</p><cite class="verse__ref">Marc 3.16 · NEG</cite></figure><figure class="verse"><p class="verse__text">Jacques, fils de Zébédée, et Jean, frère de Jacques, auxquels il donna le nom de Boanergès, qui signifie fils du tonnerre;</p><cite class="verse__ref">Marc 3.17 · NEG</cite></figure><figure class="verse"><p class="verse__text">André; Philippe; Barthélemy; Matthieu; Thomas; Jacques, fils d’Alphée; Thaddée; Simon le Cananite;</p><cite class="verse__ref">Marc 3.18 · NEG</cite></figure><figure class="verse"><p class="verse__text">et Judas Iscariot, celui qui livra Jésus.</p><cite class="verse__ref">Marc 3.19 · NEG</cite></figure><figure class="verse"><p class="verse__text">Ils se rendirent à la maison, et la foule s’assembla de nouveau, en sorte qu’ils ne pouvaient même pas prendre leur repas.</p><cite class="verse__ref">Marc 3.20 · NEG</cite></figure><figure class="verse"><p class="verse__text">Les parents de Jésus, ayant appris ce qui se passait, vinrent pour se saisir de lui; car ils disaient: Il est hors de sens.</p><cite class="verse__ref">Marc 3.21 · NEG</cite></figure><figure class="verse"><p class="verse__text">Et les scribes, qui étaient descendus de Jérusalem, dirent: Il est possédé de Béelzébul; c’est par le prince des démons qu’il chasse les démons.</p><cite class="verse__ref">Marc 3.22 · NEG</cite></figure><figure class="verse"><p class="verse__text">Jésus les appela, et leur dit sous forme de paraboles: Comment Satan peut-il chasser Satan?</p><cite class="verse__ref">Marc 3.23 · NEG</cite></figure><figure class="verse"><p class="verse__text">Si un royaume est divisé contre lui-même, ce royaume ne peut subsister;</p><cite class="verse__ref">Marc 3.24 · NEG</cite></figure><figure class="verse"><p class="verse__text">et si une maison est divisée contre elle-même, cette maison ne peut subsister.</p><cite class="verse__ref">Marc 3.25 · NEG</cite></figure><figure class="verse"><p class="verse__text">Si donc Satan se révolte contre lui-même, il est divisé, et il ne peut subsister, mais c’en est fait de lui.</p><cite class="verse__ref">Marc 3.26 · NEG</cite></figure><figure class="verse"><p class="verse__text">Personne ne peut entrer dans la maison d’un homme fort et piller ses biens, sans avoir auparavant lié cet homme fort; alors il pillera sa maison.</p><cite class="verse__ref">Marc 3.27 · NEG</cite></figure><figure class="verse"><p class="verse__text">Je vous le dis en vérité, tous les péchés seront pardonnés aux fils des hommes, et les blasphèmes qu’ils auront proférés;</p><cite class="verse__ref">Marc 3.28 · NEG</cite></figure><figure class="verse"><p class="verse__text">mais quiconque blasphémera contre le Saint-Esprit n’obtiendra jamais de pardon: il est coupable d’un péché éternel.</p><cite class="verse__ref">Marc 3.29 · NEG</cite></figure><figure class="verse"><p class="verse__text">Jésus parla ainsi parce qu’ils disaient: Il est possédé d’un esprit impur.</p><cite class="verse__ref">Marc 3.30 · NEG</cite></figure><figure class="verse"><p class="verse__text">Survinrent sa mère et ses frères, qui, se tenant dehors, l’envoyèrent appeler.</p><cite class="verse__ref">Marc 3.31 · NEG</cite></figure><figure class="verse"><p class="verse__text">La foule était assise autour de lui, et on lui dit: Voici, ta mère et tes frères sont dehors et te demandent.</p><cite class="verse__ref">Marc 3.32 · NEG</cite></figure><figure class="verse"><p class="verse__text">Et il répondit: Qui est ma mère, et qui sont mes frères?</p><cite class="verse__ref">Marc 3.33 · NEG</cite></figure><figure class="verse"><p class="verse__text">Puis, jetant les regards sur ceux qui étaient assis tout autour de lui: Voici, dit-il, ma mère et mes frères.</p><cite class="verse__ref">Marc 3.34 · NEG</cite></figure><figure class="verse"><p class="verse__text">Car, quiconque fait la volonté de Dieu, celui-là est mon frère, ma sœur, et ma mère.</p><cite class="verse__ref">Marc 3.35 · NEG</cite></figure></div></aside><div class="grille__texte"><div class="body"><p>Écrit à Rome par Jean-Marc à partir de la prédication oculaire de l'apôtre Pierre pour des croyants romains dans les années 50 apr. J.-C. (<i>MacArthur Study Bible</i>), ce chapitre clôt d'abord la section où Jésus défend son ministère (2.1-⁠3.6) par le second volet du diptyque sur le sabbat (3.1-⁠6, prolongeant directement Marc 2.23-⁠28; 41-⁠11, 41-⁠12). Marc insère ensuite un grand sommaire panoramique (3.7-⁠12) qui fait le bilan du premier acte de l'Évangile (1.1-⁠3.6), avant d'ouvrir trois scènes décisives : le choix des Douze (3.13-⁠19), la confrontation avec les scribes de Jérusalem (3.22-⁠30) et l'encadrement consacré à la famille terrestre puis spirituelle de Jésus (3.20-⁠21, 31-⁠35).</p><p>Le genre littéraire est celui du récit évangélique articulant controverse de synagogue, sommaire narratif, liste institutionnelle et récit emboîté (technique caractéristique de Marc où deux récits s'éclairent mutuellement : la famille venue se saisir de Jésus encadre l'accusation démoniaque des scribes). Selon les règles propres au genre des Évangiles, les réactions contrastées des personnages (pharisiens, foules, esprits impurs, Douze, famille, scribes) se lisent dans le dessein central de Marc : démontrer que Jésus est le Fils de Dieu et conduire le lecteur à une décision claire devant des preuves irréfutables (41-⁠13, 41-⁠15).</p><p>Les bornes du chapitre font le pont entre l'escalade des controverses et le grand discours en paraboles du chapitre 4 : le rejet officiel des chefs d'Israël en 3.6 et 3.22-⁠30 explique directement pourquoi, dès Marc 4.1-⁠12, Jésus se retire au bord de la mer dans une barque et se met à enseigner les foules en paraboles qui révèlent aux disciples et voilent aux cœurs endurcis.</p></div></div></div>
+</article>
+<div class="divider" aria-hidden="true"><span>◆</span></div>
+<article class="section reveal" id="arriere-plan">
+<header class="sec-head"><p class="kicker">Monde du texte</p><h2 class="sec-title">Arrière-plan historique et culturel</h2><p class="ref">Marc 3</p></header>
+<div class="grille"><div class="grille__texte"><p class="lead">L'affrontement de 3.1-⁠6 éclate dans une synagogue galiléenne un jour de sabbat. Si l'Ancien Testament se bornait à prescrire la cessation du travail ordinaire, la tradition rabbinique assimilait l'intervention médicale ou l'aide à un malade à un travail interdit le sabbat, n'accordant d'exception qu'en cas de danger de mort imminent (41-⁠12). L'homme à la main sèche (sa main droite selon Luc 6.6, membre atrophié qui le privait probablement de son gagne-pain) n'était pas en péril immédiat : en le guérissant délibérément le sabbat, Jésus affrontait ouvertement le cœur légaliste du système pharisien (41-⁠12). La coalition aussitôt scellée entre pharisiens (religieux stricts hostiles à l'hellénisme) et hérodiens (partisans politiques sécularistes de la dynastie d'Hérode et de Rome) rassemble deux camps habituellement ennemis unis uniquement par leur haine commune contre Jésus (41-⁠12).</p><div class="body"><p>Le sommaire de 3.7-⁠12 témoigne d'un rayonnement géographique exceptionnel dans un monde antique dépourvu de médecine efficace : les foules affluent à la fois des régions juives (Galilée, Judée, Jérusalem), des territoires mixtes (Idumée au sud-est et Pérée au-delà du Jourdain) et des contrées païennes phéniciennes de Tyr et de Sidon (41-⁠13). Dans la mentalité religieuse de l'époque, les infirmités chroniques étaient souvent perçues comme un châtiment divin (d'où le terme grec <i>mastigas</i>, « fouets, fléaux », 3.10), ce qui frappait le malade d'isolement social et religieux (41-⁠13).</p><p>L'institution des Douze (3.13-⁠19) intervient dans une société dominée par l'élite académique des scribes et du Sanhédrin de Jérusalem. Or Jésus ne recrute aucun prêtre, aucun scribe ni aucun pharisien : il choisit douze laïcs galiléens ordinaires (hormis Judas Iscariot), mêlant jusqu'aux opposés politiques comme Matthieu le collecteur d'impôts au service de Rome et Simon le Zélote issu d'un courant nationaliste révolutionnaire (41-⁠14). Ce sont ensuite les scribes « descendus de Jérusalem » (délégation officielle de la capitale religieuse) qui viennent prononcer leur verdict sur Jésus en l'accusant d'être possédé de Béelzébul (3.22; 41-⁠16).</p></div></div><aside class="grille__marge"><p class="marge__titre">Trois détails échappent au lecteur moderne.</p><ul class="points"><li><b>Le représentant mandaté (<i>shaliach</i> / <i>seliah</i>) et le nombre douze (3.14).</b> Dans le judaïsme antique, le terme <i>shaliach</i> (translittéré <i>seliah</i> dans la transcription de 41-⁠14, équivalent de l'envoyé ou apôtre, <i>apostellō</i>) désignait un représentant officiel délégué par le Sanhédrin ou un maître avec pleine autorité pour agir en son nom. En choisissant précisément douze hommes ordinaires hors de l'élite religieuse, Jésus renvoie symboliquement aux douze tribus d'Israël et signifie la mise à l'écart des chefs apostats au profit d'une nouvelle direction de la Nouvelle Alliance (41-⁠14).</li><li><b>Les maladies appelées « fléaux » (<i>mastigas</i>, 3.10).</b> Le mot grec <i>mastix</i> (pluriel <i>mastigas</i>), traduit « maladies » en NEG79 et « fléau » en Darby, désigne proprement un fouet ou un châtiment. Cet emploi reflète la conviction répandue dans la culture juive du premier siècle que les maladies graves représentaient un coup de fouet de Dieu contre le pécheur (cf. Jean 9.2), renforçant la détresse des foules qui se jetaient sur Jésus pour le toucher (41-⁠13).</li><li><b>L'appellation méprisante « Béelzébul » (3.22).</b> Le nom renvoie au dieu philistin d'Ékron mentionné en 2 Rois 1, <i>Baal-Zebub</i> (« seigneur de la haute demeure » ou « des mouches »), volontairement déformé par les Juifs en <i>Béelzébul</i> (« seigneur du fumier ») par mépris pour les idoles cananéennes, avant de devenir un nom courant désignant Satan, le « prince des démons » (41-⁠16).</li></ul></aside></div>
+</article>
+<div class="divider" aria-hidden="true"><span>◆</span></div>
+<article class="section reveal" id="texte">
+<header class="sec-head"><p class="kicker">Établir le texte</p><h2 class="sec-title">État du texte</h2><p class="ref">Marc 3</p></header>
+<div class="grille grille--apparat"><div class="grille__tete"><p class="lead">Les variantes qui touchent le sens, la leçon que suit la NEG79 et leur portée, puis les témoins consultés et la numérotation.</p></div><div class="grille__texte"><h3 class="marge__titre">Variantes</h3><section class="variante"><h4 class="variante__ref">Marc 3.5</h4><dl class="rangs"><div><dt class="mot__label">Leçons</dt><dd><i>apekatestathē hē cheir autou</i>, « sa main fut rétablie » (SBLGNT, Nestle 1904, Westcott-Hort, Tregelles, Tischendorf, NA28) ou addition finale <i>hygiēs hōs hē allē</i>, « saine comme l'autre » (texte byzantin RP 2005, Église orthodoxe 1904, Textus Receptus 1550 et 1894, parallèle à Matthieu 12.13).</dd></div><div><dt class="mot__label">NEG79</dt><dd>« et sa main fut guérie. » Les cinq versions françaises comparées (NEG79, LSG, S21, Darby, NBS) suivent la leçon courte.</dd></div><div><dt class="mot__label">Portée</dt><dd class="rangs__portee">Aucun effet sur le sens : le verbe <i>apokathistēmi</i> indique déjà une restauration complète de la main.</dd></div></dl></section><section class="variante"><h4 class="variante__ref">Marc 3.14</h4><dl class="rangs"><div><dt class="mot__label">Leçons</dt><dd><i>kai epoiēsen dōdeka</i> sans proposition relative (SBLGNT, Nestle 1904, Tregelles, Tischendorf, texte byzantin RP 2005, Église orthodoxe 1904, Textus Receptus) ou addition <i>hous kai apostolous ōnomasen</i>, « auxquels il donna aussi le nom d'apôtres » (Westcott-Hort 1881, Westcott-Hort / NA27, NA28; comparable à Luc 6.13).</dd></div><div><dt class="mot__label">NEG79</dt><dd>« Il en établit douze, pour les avoir avec lui, » : la NEG79 suit la leçon courte (comme LSG et Darby); la S21 insère l'incise entre crochets (« [auxquels il donna le nom d’apôtres] ») et la NBS l'inclut sans crochets (« à qui il donna aussi le nom d'apôtres »).</dd></div><div><dt class="mot__label">Portée</dt><dd class="rangs__portee">L'absence de la relative dans le texte majoritaire et le SBLGNT concorde avec la remarque de MacArthur selon laquelle Marc n'emploie pas le titre « apôtre » ici mais le verbe <i>apostellō</i> (« envoyer ») juste après (41-⁠14). Sur le fond, la fonction apostolique des Douze est établie dès le verset 14 par leur envoi et confirmée en Marc 6.30 et Luc 6.13.</dd></div></dl></section><section class="variante"><h4 class="variante__ref">Marc 3.15</h4><dl class="rangs"><div><dt class="mot__label">Leçons</dt><dd><i>kai echein exousian ekballein ta daimonia</i>, « et avoir le pouvoir de chasser les démons » (SBLGNT, Nestle 1904, Westcott-Hort, Tregelles, Tischendorf, NA28) ou addition <i>therapeuein tas nosous kai</i>, « de guérir les maladies et » (texte byzantin RP 2005, Église orthodoxe 1904, Textus Receptus).</dd></div><div><dt class="mot__label">NEG79</dt><dd>« avec le pouvoir de chasser les démons. » La NEG79 suit la leçon courte (comme LSG et NBS); la S21 place « [de guérir les maladies et] » entre crochets et la Darby l'inclut sans crochets.</dd></div><div><dt class="mot__label">Portée</dt><dd class="rangs__portee">Le pouvoir de guérir les maladies confié aux Douze est de toute façon attesté de manière incontestée en Matthieu 10.1 (41-⁠14) ainsi que lors de leur mission en Marc 6.13.</dd></div></dl></section><section class="variante"><h4 class="variante__ref">Marc 3.29</h4><dl class="rangs"><div><dt class="mot__label">Leçons</dt><dd><i>aiōniou hamartēmatos</i>, « d'un péché éternel » (SBLGNT, Nestle 1904, Westcott-Hort, Tregelles, Tischendorf, NA28) ou <i>aiōniou kriseōs</i>, « d'un jugement éternel » (texte byzantin RP 2005, Église orthodoxe 1904, Textus Receptus).</dd></div><div><dt class="mot__label">NEG79</dt><dd>« il est coupable d’un péché éternel. » La NEG79 (comme LSG et NBS) suit la leçon critique <i>hamartēmatos</i>; la Darby (« passible du jugement éternel ») et la S21 (« mérite une condamnation éternelle ») reflètent <i>kriseōs</i>.</dd></div><div><dt class="mot__label">Portée</dt><dd class="rangs__portee">La leçon <i>hamartēmatos</i> (suivie par la NASB sur laquelle prêche MacArthur en 41-⁠16) souligne qu'il s'agit d'une faute aux conséquences éternelles sans remise possible; la leçon <i>kriseōs</i> explicite la condamnation éternelle qui en résulte. La gravité irrévocable du verdict est identique dans les deux leçons.</dd></div></dl></section></div><div class="grille__marge"><h3 class="marge__titre">Témoins consultés</h3><ul class="temoins" role="list"><li>grec : SBLGNT et son apparat (sblgntapp_Mark.txt), vérifiés sur les 35 versets du chapitre 3</li><li>éditions grecques comparées dans verses_data.json (Nestle 1904, Westcott-Hort 1881, Westcott-Hort / NA27, texte byzantin RP 2005, Église orthodoxe grecque 1904, Tischendorf 8e éd., Textus Receptus de Scrivener 1894 et Stephanus 1550)</li><li>versions françaises NEG79, LSG, S21, Darby et NBS vérifiées verset par verset</li></ul><div class="encadre"><h3 class="marge__titre">Numérotation</h3><p>Le chapitre compte 35 versets dans tous les témoins (NEG79, SBLGNT et sermons de MacArthur). À noter toutefois un découpage interne entre 3.14 et 3.15 : la NEG79 (comme la LSG) reporte la proposition « et pour les envoyer prêcher » au début du verset 15, alors que le SBLGNT (ainsi que S21, Darby et NBS) la place à la fin du verset 14.</p></div></div></div>
+</article>
+<div class="divider" aria-hidden="true"><span>◆</span></div>
+<article class="section reveal" id="structure">
+<header class="sec-head"><p class="kicker">Lire le texte</p><h2 class="sec-title">Structure et grammaire</h2><p class="ref">Marc 3</p></header>
+<div class="grille grille--apparat"><div class="grille__tete"><p class="lead">Le plan de la péricope, appuyé sur les marqueurs du texte, puis les observations grammaticales qui portent le sens.</p></div><div class="grille__texte"><h3 class="marge__titre">Plan de la péricope</h3><ol class="plan" role="list"><li><p class="plan__ref"><span>Marc</span> <span>3.1-⁠6</span></p><div class="plan__corps"><p class="plan__titre">Guérison de l'homme à la main sèche le sabbat et complot des pharisiens avec les hérodiens</p><p class="plan__marqueur"><span class="mot__label">Marqueur</span> reprise narrative <i>palin</i> (« entra de nouveau dans la synagogue », 3.1), antithèse sur le bien et le mal le sabbat (3.4) et rupture finale marquée par <i>euthys</i> (« aussitôt ils se consultèrent... pour le faire périr », 3.6).</p></div></li><li><p class="plan__ref"><span>Marc</span> <span>3.7-⁠12</span></p><div class="plan__corps"><p class="plan__titre">Sommaire panoramique au bord de la mer : affluence régionale, guérisons massives et silence imposé aux démons</p><p class="plan__marqueur"><span class="mot__label">Marqueur</span> retrait géographique « vers la mer » (3.7) et série d'imparfaits descriptifs (<i>etheōroun</i>, <i>prosepipton</i>, <i>ekrazon</i>, 3.11) résumant l'ensemble du premier acte (1.1-⁠3.6).</p></div></li><li><p class="plan__ref"><span>Marc</span> <span>3.13-⁠19</span></p><div class="plan__corps"><p class="plan__titre">Montée sur la montagne, institution souveraine et catalogue des douze apôtres</p><p class="plan__marqueur"><span class="mot__label">Marqueur</span> changement de décor (« Il monta ensuite sur la montagne », 3.13), double proposition finale en <i>hina</i> exposant leur vocation (3.14-⁠15) et liste close par la mention tragique de Judas qui livra Jésus (3.19).</p></div></li><li><p class="plan__ref"><span>Marc</span> <span>3.20-⁠21</span></p><div class="plan__corps"><p class="plan__titre">Ouverture du récit emboîté : affluence étouffante à la maison et intervention de la parenté de Jésus</p><p class="plan__marqueur"><span class="mot__label">Marqueur</span> retour « à la maison » (3.20) et diagnostic erroné de ses proches : « Il est hors de sens » (3.21), laissé en suspens jusqu'au verset 31.</p></div></li><li><p class="plan__ref"><span>Marc</span> <span>3.22-⁠30</span></p><div class="plan__corps"><p class="plan__titre">Noyau de l'inclusion : accusation de Béelzébul par les scribes de Jérusalem, paraboles de l'homme fort et blasphème contre le Saint-Esprit</p><p class="plan__marqueur"><span class="mot__label">Marqueur</span> arrivée des scribes « descendus de Jérusalem » (3.22), formule solennelle <i>Amēn legō hymin</i> (3.28) et explication éditoriale de Marc en 3.30 (« parce qu'ils disaient : Il est possédé d'un esprit impur »).</p></div></li><li><p class="plan__ref"><span>Marc</span> <span>3.31-⁠35</span></p><div class="plan__corps"><p class="plan__titre">Clôture du récit emboîté : arrivée de la mère et des frères de Jésus et définition de sa vraie famille spirituelle</p><p class="plan__marqueur"><span class="mot__label">Marqueur</span> reprise de l'action suspendue en 3.21 (« Survinrent sa mère et ses frères », 3.31), question rhétorique (3.33) et déclaration universelle de 3.35 (« quiconque fait la volonté de Dieu »).</p></div></li></ol></div><div class="grille__marge"><h3 class="marge__titre">Observations grammaticales</h3><dl class="observations"><div><dt>Marc 3.2 et 3.6</dt><dd>Au verset 2, l'imparfait actif <i>paretēroun</i> (« ils l'observaient de près ») décrit une surveillance malveillante et continue, tendue vers la proposition finale <i>hina katēgorēsōsin autou</i> (subjonctif aoriste actif, « afin de pouvoir l'accuser »). Au verset 6, l'imparfait <i>symboulion edidoun</i> (« ils se consultaient ») avec <i>hopōs auton apolesōsin</i> (subjonctif aoriste actif d'<i>apollymi</i>, « comment le détruire / faire périr ») montre un complot aussitôt mis en mouvement.</dd></div><div><dt>Marc 3.5</dt><dd>Marc associe deux participes de temps différents autour du même regard : <i>periblepsamenos</i> (participe aoriste moyen, « promenant ses regards sur eux avec colère », <i>met' orgēs</i>) et <i>syllypoumenos</i> (participe présent moyen/passif, « étant profondément affligé de l'endurcissement de leur cœur »). Le contraste d'aspect montre que la sainte indignation du regard s'accompagne d'une tristesse durable devant leur obstination.</dd></div><div><dt>Marc 3.13-⁠14</dt><dd>Au verset 13, deux présents historiques (<i>anabainei</i>, « monte »; <i>proskaleitai</i>, « appelle à lui ») sont suivis de l'imparfait <i>hous ēthelen autos</i> (« ceux qu'il voulait lui-même »), où le pronom intensif <i>autos</i> souligne l'initiative absolument souveraine de Jésus. Au verset 14 (la seconde proposition étant reportée au début du verset 15 en NEG79), deux propositions finales coordonnées par <i>hina</i> au subjonctif présent (<i>hina ōsin met' autou kai hina apostellē autous kēryssein</i>) hiérarchisent la formation : d'abord être avec lui de façon suivie, ensuite être envoyés prêcher.</dd></div><div><dt>Marc 3.21 et 3.22</dt><dd>Les deux diagnostics portés sur Jésus emploient tous deux l'imparfait descriptif <i>elegon</i> (« ils disaient » de façon répétée), mais s'opposent nettement : en 3.21, la parenté utilise l'aoriste intransitif <i>exestē</i> (« il est sorti de lui-même / hors de sens »); en 3.22, les scribes venus de Jérusalem utilisent deux présents d'état (<i>Beelzeboul echei</i> et <i>ekballei</i>) pour en faire une accusation permanente (reprise à l'imparfait en 3.30 : <i>hoti elegon</i>).</dd></div><div><dt>Marc 3.27</dt><dd>La parabole de l'homme fort articule une négation forte (<i>ou dynatai oudeis</i>, « personne ne peut »), une condition restrictive en <i>ean mē</i> avec subjonctif aoriste actif (<i>prōton ton ischyron dēsē</i>, « s'il n'a d'abord lié l'homme fort »), puis le résultat assuré au futur indicatif actif (<i>kai tote tēn oikian autou diarpasei</i>, « et alors il pillera sa maison ») : l'action visible de Jésus suppose une victoire préalable sur Satan.</dd></div><div><dt>Marc 3.28-⁠29</dt><dd>L'antithèse entre 3.28 et 3.29 est bâtie sur le contraste entre le futur passif universel <i>panta aphethēsetai</i> (« tout sera pardonné ») et la négation absolue au présent <i>ouk echei aphesin eis ton aiōna</i> (« n'a jamais de pardon pour l'éternité »), suivie de <i>alla enochos estin aiōniou hamartēmatos</i> (génitif de peine/culpabilité : « mais il est coupable d'un péché éternel »).</dd></div></dl></div></div>
+</article>
+<div class="divider" aria-hidden="true"><span>◆</span></div>
+<article class="section reveal" id="mots-cles">
+<header class="sec-head"><p class="kicker">Vocabulaire</p><h2 class="sec-title">Étude des mots-clés</h2><p class="ref">Cinq mots-clés</p></header>
+<p class="lead">Cinq mots portent le poids théologique du passage. Le sens vient du lexique; les versions montrent des rendus, non le sens.</p><nav class="mots-index" aria-label="Mots étudiés"><a href="#mot-1">endurcissement</a><a href="#mot-2">impurs</a><a href="#mot-3">pouvoir</a><a href="#mot-4">blasphèmes</a><a href="#mot-5">pardon</a></nav><p class="mots-legende">Traductions comparées : en relief, les versions qui s'écartent de la NEG79.</p><div class="mots-cartes"><article class="mot" id="mot-1"><header class="mot__tete"><h3 class="mot__fr">endurcissement</h3><p class="mot__translit">pōrōsei (pōrōsis)</p></header><p class="mot__sens"><span class="mot__label">Sens littéral</span>formation d'un cal, insensibilité, obstination</p><p class="mot__champ"><span class="mot__label">Lexique · Thayer</span>Thayer indique que <i>pōrōsis</i> désigne au propre le recouvrement par une callosité (attesté chez Hippocrate) et au figuré « l'obtusité du discernement mental, la perception émoussée », puis avec <i>tēs kardias</i> l'endurcissement du cœur, c'est-à-dire l'obstination et l'opiniâtreté, en citant expressément Marc 3.5 aux côtés de Romains 11.25 et Éphésiens 4.18.<span class="mot__label" style="margin-top:.9rem">Lecture retenue</span>MacArthur décrit cette <i>pōrōsis</i> en Marc 3.5 comme une dureté pétrifiée (évoquant la dureté du marbre) et une condition désormais fixée chez les chefs religieux qui refusent la lumière devant l'évidence même du miracle, provoquant simultanément la colère (<i>orgē</i>) et la tristesse (<i>syllypoumenos</i>) de Jésus (41-⁠12). Alors que NEG79, LSG, S21 et Darby retiennent « endurcissement », la NBS (« de les voir si obtus ») privilégie la nuance d'obtusité mentale également relevée par Thayer.</p><ul class="mot__trad" aria-label="Traductions comparées"><li><b>S21</b> endurcissement</li><li><b>NEG79</b> endurcissement</li><li><b>Darby</b> endurcissement</li><li><b>LSG</b> endurcissement</li><li class="ecart"><b>NBS</b> obtus</li></ul></article><article class="mot" id="mot-2"><header class="mot__tete"><h3 class="mot__fr">impurs</h3><p class="mot__translit">akatharta (akathartos)</p></header><p class="mot__sens"><span class="mot__label">Sens littéral</span>non purifié, souillé, impur</p><p class="mot__champ"><span class="mot__label">Lexique · Thayer</span>Thayer relève deux domaines pour <i>akathartos</i> (équivalent dans la Septante de l'hébreu <i>tame</i>) : (a) le sens cérémoniel lévitique de ce dont il faut s'abstenir pour ne pas contracter d'impureté (Actes 10.14, 28; 2 Corinthiens 6.17); (b) le sens moral d'impureté de pensée et de vie (Éphésiens 5.5), et particulièrement l'expression <i>pneumata akatharta</i> pour désigner les démons, mauvais anges, en citant expressément Marc 3.11 (avec 1.23, 26).<span class="mot__label" style="margin-top:.9rem">Lecture retenue</span>MacArthur relève l'ironie tragique de ce mot dans Marc 3 : en 3.11, les esprits impurs tombent aux pieds de Jésus et reconnaissent sans hésiter sa déité (« Tu es le Fils de Dieu »), tandis qu'en 3.30 les scribes religieux d'Israël retournent ce même qualificatif contre le Saint de Dieu en disant « Il est possédé d'un esprit impur », consommant ainsi leur blasphème contre le Saint-Esprit (41-⁠13, 41-⁠16). Le lexique et l'exposition convergent pleinement.</p><ul class="mot__trad" aria-label="Traductions comparées"><li><b>S21</b> impurs</li><li><b>NEG79</b> impurs</li><li class="ecart"><b>Darby</b> immondes</li><li><b>LSG</b> impurs</li><li><b>NBS</b> impurs</li></ul></article><article class="mot" id="mot-3"><header class="mot__tete"><h3 class="mot__fr">pouvoir</h3><p class="mot__translit">exousian (exousia)</p></header><p class="mot__sens"><span class="mot__label">Sens littéral</span>autorité déléguée, pouvoir légitime</p><p class="mot__champ"><span class="mot__label">Lexique · Thayer</span>Thayer définit <i>exousia</i> par pouvoir et autorité légitime, et cite explicitement Marc 3.15 sous le sens 2 (« pouvoir physique ou spirituel, capacité conférée pour accomplir une action », suivi de l'infinitif), tout en détaillant au sens 3 l'autorité déléguée (<i>Vollmacht</i>) reçue d'un supérieur et au sens 4 le pouvoir sur les esprits impurs (Marc 6.7; Matthieu 10.1).<span class="mot__label" style="margin-top:.9rem">Lecture retenue</span>MacArthur souligne que cette <i>exousia</i> confiée aux Douze en 3.15 n'est pas un pouvoir magique personnel mais l'autorité déléguée du Roi divin, comparable à celle du <i>shaliach</i> (<i>seliah</i>) juif, destinée à authentifier la prédication apostolique de la Nouvelle Alliance avant que le Nouveau Testament ne soit achevé (2 Corinthiens 12.12; 41-⁠14). La Darby et la NBS (« autorité ») rendent directement l'idée de mandat officiel, tandis que NEG79, LSG et S21 retiennent « pouvoir ».</p><ul class="mot__trad" aria-label="Traductions comparées"><li><b>S21</b> pouvoir</li><li><b>NEG79</b> pouvoir</li><li class="ecart"><b>Darby</b> autorité</li><li><b>LSG</b> pouvoir</li><li class="ecart"><b>NBS</b> autorité</li></ul></article><article class="mot" id="mot-4"><header class="mot__tete"><h3 class="mot__fr">blasphèmes</h3><p class="mot__translit">blasphēmiai (blasphēmia)</p></header><p class="mot__sens"><span class="mot__label">Sens littéral</span>parole outrageante, injure, blasphème</p><p class="mot__champ"><span class="mot__label">Lexique · Thayer</span>Thayer distingue deux sens pour <i>blasphēmia</i> : (a) au sens général, la calomnie, la médisance et les paroles injurieuses portant atteinte à la réputation d'autrui, rangeant Marc 3.28 dans cette acception large avec Matthieu 12.31 et Éphésiens 4.31; (b) au sens religieux spécifique, les paroles impies et outrageantes portant atteinte à la majesté divine (Matthieu 26.65; Apocalypse 13.6), sens qui gouverne le verbe <i>blasphēmeō eis to pneuma to hagion</i> au verset 29.<span class="mot__label" style="margin-top:.9rem">Lecture retenue</span>MacArthur associe 3.28 et 3.29 pour montrer l'immensité de la grâce et la limite précise de l'apostasie : tout blasphème prononcé dans l'ignorance peut être pardonné (comme chez l'apôtre Paul en 1 Timothée 1.12-⁠13), mais rejeter définitivement Jésus en pleine lumière de la révélation en attribuant à un esprit impur les œuvres accomplies par le Saint-Esprit constitue le blasphème impardonnable contre l'Esprit (41-⁠16). Le lexique éclaire ainsi la gradation de 3.28 à 3.29.</p><ul class="mot__trad" aria-label="Traductions comparées"><li><b>S21</b> blasphèmes</li><li><b>NEG79</b> blasphèmes</li><li class="ecart"><b>Darby</b> paroles injurieuses</li><li><b>LSG</b> blasphèmes</li><li><b>NBS</b> blasphèmes</li></ul></article><article class="mot" id="mot-5"><header class="mot__tete"><h3 class="mot__fr">pardon</h3><p class="mot__translit">aphesin (aphesis)</p></header><p class="mot__sens"><span class="mot__label">Sens littéral</span>relâchement, libération, rémission d'une dette</p><p class="mot__champ"><span class="mot__label">Lexique · Thayer</span>Thayer donne deux sens à <i>aphesis</i> (nom correspondant au verbe <i>aphiēmi</i>) : (1) libération de la captivité ou de l'esclavage (Luc 4.18, citant Ésaïe 61.1); (2) pardon, rémission de la peine des péchés, c'est-à-dire le fait de les laisser aller comme s'ils n'avaient pas été commis (Marc 1.4; Éphésiens 1.7), et employé absolument au sens de « pardon » en Marc 3.29 ainsi qu'en Hébreux 9.22 et 10.18.<span class="mot__label" style="margin-top:.9rem">Lecture retenue</span>MacArthur souligne l'emploi absolu et terrifiant de la négation en Marc 3.29 (« n'obtiendra jamais de pardon ») : celui qui, exposé à la révélation pleine de Christ attestée par le Saint-Esprit, tranche finalement que Christ est satanique refuse l'unique Sauveur et l'unique sacrifice capables de procurer la rémission (Hébreux 6.4-⁠6; 10.26-⁠29; 41-⁠16). Le lexique et l'exposition concordent pleinement.</p><ul class="mot__trad" aria-label="Traductions comparées"><li><b>S21</b> pardon</li><li><b>NEG79</b> pardon</li><li><b>Darby</b> pardon</li><li><b>LSG</b> pardon</li><li><b>NBS</b> pardon</li></ul></article></div>
+</article>
+<div class="divider" aria-hidden="true"><span>◆</span></div>
+<article class="section reveal" id="commentateurs">
+<header class="sec-head"><p class="kicker">Perspective MacArthur</p><h2 class="sec-title">Apports des commentateurs</h2><p class="ref">Marc 3</p></header>
+<div class="grille"><div class="grille__tete"><p class="lead">Marc 3 dévoile l'escalade décisive du rejet de Jésus par les chefs d'Israël, du complot sabbatique au verdict blasphématoire de Jérusalem, tout en établissant l'alternative souveraine de Dieu : les douze apôtres et la famille spirituelle de ceux qui accomplissent la volonté de Dieu (41-⁠12 à 41-⁠16).</p></div><aside class="grille__marge grille__marge--collante"><nav class="sommaire" aria-label="Dans cette section"><p class="sommaire__titre">Dans cette section</p><ol><li><a href="#t1-marc-3-1-6-le-seigneur-du-sabbat-face-aux-curs-endurcis-second-volet-du-diptyque"><span class="sommaire__ref">Marc 3.1-⁠6</span><span class="sommaire__lib">Le Seigneur du sabbat face aux cœurs endurcis (second volet du diptyque)</span></a></li><li><a href="#t2-marc-3-7-12-le-bilan-panoramique-du-premier-acte"><span class="sommaire__ref">Marc 3.7-⁠12</span><span class="sommaire__lib">Le bilan panoramique du premier acte</span></a></li><li><a href="#t3-marc-3-20-21-et-3-31-35-fou-menteur-ou-seigneur-et-la-vraie-famille-de-christ"><span class="sommaire__ref">Marc 3.20-⁠21 et 3.31-⁠35</span><span class="sommaire__lib">Fou, menteur ou Seigneur, et la vraie famille de Christ</span></a></li><li><a href="#t4-marc-3-22-30-l-absurdite-de-l-accusation-satanique-et-le-peche-impardonnable"><span class="sommaire__ref">Marc 3.22-⁠30</span><span class="sommaire__lib">L'absurdité de l'accusation satanique et le péché impardonnable</span></a></li></ol></nav><details class="sources"><summary><span class="sources__niveau">Niveau 1</span>Sources de l'exposition : cinq sermons Grace to You</summary><div class="sources__corps"><p>Niveau 1 : sermons Grace to You sur Marc 3 (41-⁠12 à 41-⁠16) et introduction de la MacArthur Study Bible</p><div class="table-wrap"><table class="mots"><thead><tr><th scope="col">Code</th><th scope="col">Sermon</th><th scope="col">Passage</th></tr></thead><tbody><tr><th scope="row"><span class="mot-fr">41-12</span></th><td><a href="https://www.gty.org/sermons/41-12" target="_blank" rel="noopener">Jesus Is Lord of the Sabbath, Part 2</a></td><td>Mc 3.1-⁠6</td></tr><tr><th scope="row"><span class="mot-fr">41-13</span></th><td><a href="https://www.gty.org/sermons/41-13" target="_blank" rel="noopener">Mark’s Sweeping Summary of Jesus</a></td><td>Mc 3.7-⁠12</td></tr><tr><th scope="row"><span class="mot-fr">41-14</span></th><td><a href="https://www.gty.org/sermons/41-14" target="_blank" rel="noopener">Twelve Ordinary Men</a></td><td>Mc 3.13-⁠19</td></tr><tr><th scope="row"><span class="mot-fr">41-15</span></th><td><a href="https://www.gty.org/sermons/41-15" target="_blank" rel="noopener">Jesus: Liar, Lunatic, or Lord?</a></td><td>Mc 3.20-⁠35</td></tr><tr><th scope="row"><span class="mot-fr">41-16</span></th><td><a href="https://www.gty.org/sermons/41-16" target="_blank" rel="noopener">The Unforgivable Sin</a></td><td>Mc 3.20-⁠35</td></tr></tbody></table></div></div></details></aside><div class="grille__texte"><div class="body"><h3 class="intertitre" id="t1-marc-3-1-6-le-seigneur-du-sabbat-face-aux-curs-endurcis-second-volet-du-diptyque"><span class="intertitre__ref">Marc 3.1-⁠6</span>Le Seigneur du sabbat face aux cœurs endurcis (second volet du diptyque)</h3><p>Dans le sermon 41-⁠12, qui prolonge directement 41-⁠11 (Marc 2.23-⁠28), MacArthur diagnostique la racine profonde de la haine des pharisiens : ce ne sont pas les guérisons de Jésus qu'ils haïssent, mais son attaque frontale contre leur orgueil spirituel et leur système de salut par les œuvres dont le sabbat était la vitrine publique (41-⁠12). Puisque la main sèche de cet homme ne mettait pas sa vie en danger, Jésus choisit délibérément de guérir le sabbat pour démasquer leurs traditions inhumaines, prenant appui sur l'esprit de l'Ancien Testament (Ésaïe 1.11-⁠17; 58.6-⁠13) : « Est-il permis, le jour du sabbat, de faire du bien ou de faire du mal, de sauver une personne ou de la tuer? » (3.4; 41-⁠12). Leur silence obstiné suscite la seule mention explicite de la colère (<i>orgē</i>) de Jésus dans les Évangiles, indissociablement mêlée à sa tristesse devant l'endurcissement (<i>pōrōsis</i>) de leur cœur, reflet de la tension entre la juste colère de Dieu et sa peine devant la perdition des rebelles (41-⁠12). La guérison instantanée, accomplie sans aucun geste de travail, plonge les pharisiens dans la fureur (Luc 6.11) et scelle leur alliance contre nature avec les hérodiens pour détruire Jésus (3.6). MacArthur rappelle au passage que le Seigneur du sabbat a accompli et aboli l'ombre sabbatique à la croix et par sa résurrection (Colossiens 2.16-⁠17; Hébreux 3-⁠4; 41-⁠12).</p><h3 class="intertitre" id="t2-marc-3-7-12-le-bilan-panoramique-du-premier-acte"><span class="intertitre__ref">Marc 3.7-⁠12</span>Le bilan panoramique du premier acte</h3><p>Le sermon 41-⁠13 décrit ces six versets comme un arrêt sur image au terme du premier acte de Marc (1.1-⁠3.6), résumant trois réalités : la popularité sans précédent de Jésus (des dizaines de milliers de personnes accourant des régions juives, mixtes et païennes, obligeant Jésus à prévoir une barque par prudence pour ne pas être écrasé), sa puissance créatrice sur les fléaux physiques (<i>mastigas</i>) et sur le monde démoniaque, et le témoignage forcé des esprits impurs (« Tu es le Fils de Dieu », 3.11; 41-⁠13). Personne en Israël ne conteste la réalité de ses miracles; pourtant, aucun être humain ne le confesse encore Fils de Dieu dans Marc avant le centenier romain au pied de la croix (15.39), car reconnaître Jésus exigeait de renoncer entièrement à l'ancien système religieux (41-⁠13, 41-⁠15). Jésus impose le silence aux démons parce qu'il refuse la publicité de l'enfer et toute précipitation politique avant l'heure fixée par Dieu (41-⁠13).</p><p class="p-cle"><b>Marc 3.13-⁠19 · douze hommes ordinaires, jugement sur Israël et fondement de la Nouvelle Alliance</b></p><p>Dans le sermon 41-⁠14, MacArthur met en relief la portée judiciaire souvent méconnue du choix des Douze : comme les deux purifications du temple et les malédictions de Matthieu 23, l'institution de douze nouveaux représentants marque la disqualification des chefs religieux apostats d'Israël. Aucun des Douze ne provient des scribes, des pharisiens ou des sacrificateurs : Dieu choisit délibérément des hommes ordinaires, faibles et disparates (jusqu'à réunir Matthieu le publicain et Simon le Zélote) afin que la puissance de l'Évangile paraisse venir de lui seul (1 Corinthiens 1.26-⁠29; Actes 4.13; 41-⁠14). Après une nuit entière de prière (Luc 6.12), Jésus appelle souverainement « ceux qu'il voulut » (3.13; Jean 15.16) selon un double but indissociable : être avec lui pour être formés, puis être envoyés prêcher avec une autorité miraculeuse destinée à authentifier leur message apostolique (2 Corinthiens 12.12; 41-⁠14). Les quatre listes du Nouveau Testament conservent les mêmes trois groupes de quatre menés par Pierre, Philippe et Jacques fils d'Alphée, avec Judas toujours dernier; ces douze appelés à juger les douze tribus d'Israël dans le royaume millénaire (Luc 22.28-⁠30) auront leurs noms inscrits sur les fondements de la Nouvelle Jérusalem (Apocalypse 21.12-⁠14; 41-⁠14).</p><h3 class="intertitre" id="t3-marc-3-20-21-et-3-31-35-fou-menteur-ou-seigneur-et-la-vraie-famille-de-christ"><span class="intertitre__ref">Marc 3.20-⁠21 et 3.31-⁠35</span>Fou, menteur ou Seigneur, et la vraie famille de Christ</h3><p>Dans le sermon 41-⁠15, MacArthur lit le récit emboîté de Marc 3.20-⁠35 à la lumière du célèbre trilemme de C. S. Lewis : puisque Jésus revendique la déité, il n'est pas possible de le réduire à un « bon maître »; il est soit un fou (diagnostic de sa parenté incrédule en 3.21), soit un menteur démoniaque (verdict des scribes en 3.22), soit le Seigneur attesté par l'Esprit (3.29; 41-⁠15). Tandis que Marie croit en lui tout en cherchant à le protéger des foules étouffantes, ses demi-frères (qui ne croyaient pas encore, Jean 7.5, mais qui viendront à la foi après la résurrection, Actes 1.14, Jacques et Jude se désignant eux-mêmes « esclaves » de Jésus-Christ) le croient hors de sens. À leur arrivée en 3.31-⁠35, Jésus ne nie pas son affection familiale (il pourvoira à Marie depuis la croix, Jean 19.26-⁠27), mais il relativise tout lien biologique devant le seul lien qui compte éternellement : appartenir à sa famille spirituelle en faisant la volonté de Dieu, c'est-à-dire en croyant au Fils (Jean 6.40) et en obéissant à sa Parole (Matthieu 7.21; 1 Jean 2.4; 41-⁠15, 41-⁠16).</p><h3 class="intertitre" id="t4-marc-3-22-30-l-absurdite-de-l-accusation-satanique-et-le-peche-impardonnable"><span class="intertitre__ref">Marc 3.22-⁠30</span>L'absurdité de l'accusation satanique et le péché impardonnable</h3><p>Le sermon 41-⁠16 expose le cœur de l'inclusion (3.22-⁠30) avec un double dessein pastoral : effrayer ceux qui se croient à l'aise dans leur incrédulité et rassurer les consciences troublées (41-⁠16). Contraints d'expliquer les miracles indéniables de Jésus tout en refusant de le reconnaître comme Dieu, les scribes venus de Jérusalem avancent la ligne officielle : « Il est possédé de Béelzébul » (3.22). Jésus démonte leur calomnie par deux analogies logiques imparables : un royaume ou une maison divisés s'effondrent (Satan ne démantèle pas son propre empire), et on ne pille les biens d'un homme fort (les âmes captives des démons) qu'après l'avoir lié, ce qui prouve que Jésus est plus fort que Satan, donc Dieu (3.23-⁠27; 41-⁠16). Jésus prononce alors son avertissement solennel (<i>Amēn legō hymin</i>) : tous les péchés et blasphèmes commis dans l'ignorance peuvent être pardonnés (comme pour Paul en 1 Timothée 1.12-⁠13), mais quiconque, exposé à la pleine révélation de Christ accomplie par la puissance du Saint-Esprit, conclut délibérément et définitivement que Jésus agit par un esprit impur (3.30) commet un péché éternel sans pardon possible, c'est-à-dire l'apostasie finale et éclairée décrite en Hébreux 2.3, 6.4-⁠6 et 10.26-⁠29, qui rejette l'unique sacrifice capable de sauver (41-⁠16).</p></div><p class="marge__titre">Indices du texte</p><ul class="points"><li><b>Marc 3.4-⁠6.</b> Le silence des pharisiens devant la question limpide de Jésus (« faire du bien ou faire du mal, sauver une personne ou la tuer »), la colère affligée de Jésus et le complot immédiat avec les hérodiens prouvent que leur rejet ne vient pas d'un manque de preuves mais de l'endurcissement du cœur.</li><li><b>Marc 3.11-⁠12.</b> Les esprits impurs se prosternent et crient « Tu es le Fils de Dieu », confirmant par la bouche même de l'ennemi la déité que les chefs d'Israël s'obstinent à nier.</li><li><b>Marc 3.13-⁠15.</b> Les expressions « ceux qu'il voulut » (<i>hous ēthelen autos</i>), « pour les avoir avec lui » et « pour les envoyer prêcher avec le pouvoir de chasser les démons » établissent la souveraineté de l'appel apostolique et la subordination des signes miraculeux à la prédication.</li><li><b>Marc 3.20-⁠21 et 3.31-⁠35.</b> L'encadrement volontaire de la querelle de Béelzébul par l'épisode de la famille de Jésus place en regard deux faux verdicts (folie et possession) et la vraie réponse attendue par le texte : faire la volonté de Dieu (3.35).</li><li><b>Marc 3.23-⁠27.</b> Le raisonnement par l'absurde (« Comment Satan peut-il chasser Satan? ») suivi de l'image de l'homme fort lié démontre que les exorcismes de Jésus manifestent sa victoire divine sur l'empire de Satan.</li><li><b>Marc 3.28-⁠30.</b> La remarque explicative de Marc au verset 30 (« Jésus parla ainsi parce qu'ils disaient : Il est possédé d'un esprit impur ») fixe rigoureusement dans le texte même la nature du blasphème contre le Saint-Esprit.</li></ul></div></div>
+</article>
+<div class="divider" aria-hidden="true"><span>◆</span></div>
+<article class="section reveal" id="renvois">
+<header class="sec-head"><p class="kicker">Échos bibliques</p><h2 class="sec-title">Renvois et passages parallèles</h2><p class="ref">Sept passages</p></header>
+<p class="lead">Sept passages éclairent le texte.</p><div class="renvois"><article class="renvoi"><div class="renvoi__head"><span class="renvoi__ref">Matthieu 12.9-⁠50 et Luc 6.6-⁠19; 11.14-⁠23</span><span class="renvoi__tag">Parallèle direct</span></div><p class="renvoi__desc">Matthieu 12 réunit dans le même ordre la main sèche, le complot, la controverse de Béelzébul (précédée de la guérison d'un démoniaque aveugle et muet) et la vraie famille de Jésus; Luc 6.6-⁠19 précise que la main était la droite, que Jésus pria toute la nuit avant de choisir les Douze, et Luc 11.14-⁠23 rapporte une confrontation semblable survenue plus tard en Judée (41-⁠12, 41-⁠14, 41-⁠15).</p></article><article class="renvoi"><div class="renvoi__head"><span class="renvoi__ref">Marc 2.23-⁠28</span><span class="renvoi__tag">Lien thématique</span></div><p class="renvoi__desc">Premier volet immédiat du diptyque sur la seigneurie de Jésus sur le sabbat (41-⁠11), qui prépare directement l'affrontement de la synagogue en Marc 3.1-⁠6 (41-⁠12) et l'alliance meurtrière des pharisiens avec les hérodiens.</p></article><article class="renvoi"><div class="renvoi__head"><span class="renvoi__ref">Ésaïe 1.11-⁠17 et 58.6-⁠14</span><span class="renvoi__tag">Arrière-plan AT</span></div><p class="renvoi__desc">Les reproches prophétiques contre les sabbats hypocrites dépourvus de justice et de miséricorde fondent la question accusatrice de Jésus en 3.4 sur ce qu'il est permis de faire le jour du sabbat (41-⁠12).</p></article><article class="renvoi"><div class="renvoi__head"><span class="renvoi__ref">2 Rois 1.2-⁠3</span><span class="renvoi__tag">Arrière-plan AT</span></div><p class="renvoi__desc">L'idole philistine Baal-Zebub d'Ékron constitue l'arrière-plan historique du nom de mépris « Béelzébul » que les scribes de Jérusalem lancent contre Jésus en 3.22 (41-⁠16).</p></article><article class="renvoi"><div class="renvoi__head"><span class="renvoi__ref">Luc 22.28-⁠30 et Apocalypse 21.12-⁠14</span><span class="renvoi__tag">Lien thématique</span></div><p class="renvoi__desc">La promesse que les douze apôtres siégeront sur des trônes pour juger les douze tribus d'Israël dans le royaume millénaire et que leurs noms orneront les fondements de la Nouvelle Jérusalem éclaire la signification du nombre douze en Marc 3.14 (41-⁠14).</p></article><article class="renvoi"><div class="renvoi__head"><span class="renvoi__ref">1 Corinthiens 1.26-⁠29</span><span class="renvoi__tag">Lien thématique</span></div><p class="renvoi__desc">Paul énonce le principe divin déjà manifesté dans le choix des Douze en Marc 3.13-⁠19 : Dieu choisit les choses faibles et méprisées du monde pour confondre les sages et montrer que toute la puissance vient de lui (41-⁠14).</p></article><article class="renvoi"><div class="renvoi__head"><span class="renvoi__ref">Hébreux 6.4-⁠6 et 10.26-⁠29</span><span class="renvoi__tag">Lien thématique</span></div><p class="renvoi__desc">Les avertissements contre ceux qui, après avoir été pleinement éclairés par la vérité et témoins de la puissance de l'Esprit, rejettent volontairement le Fils de Dieu et outragent l'Esprit de grâce offrent le commentaire apostolique le plus direct du péché éternel de Marc 3.28-⁠30 (41-⁠16).</p></article></div>
+</article>
+<div class="divider" aria-hidden="true"><span>◆</span></div>
+<article class="section reveal" id="themes">
+<header class="sec-head"><p class="kicker">Doctrine</p><h2 class="sec-title">Thèmes théologiques</h2><p class="ref">Quatre axes</p></header>
+<p class="lead">Pour chaque thème, ce que le texte affirme, puis ce qu'il demande à l'assemblée.</p><div class="themes"><section class="theme"><h3 class="theme__title">L'endurcissement du cœur religieux et la sainte colère affligée de Christ</h3><div class="theme__grid"><div class="theme__part"><p class="theme__label">Dans le texte</p><p>Les pharisiens observent Jésus pour l'accuser (3.2), restent muets devant sa question sur le bien et le mal (3.4), suscitent son regard d'indignation mêlé d'affliction devant « l'endurcissement de leur cœur » (3.5), puis se consultent aussitôt avec les hérodiens pour le faire périr (3.6).</p></div><div class="theme__part"><p class="theme__label">Ancrage doctrinal</p><p>Anthropologie (culpabilité et responsabilité humaine dans le rejet de la lumière) et christologie (colère sainte et compassion du Dieu incarné) dans <i>Biblical Doctrine</i> (41-⁠12).</p></div><div class="theme__part"><p class="theme__label">Révélation progressive</p><p>Dans la lignée de l'endurcissement dénoncé par Ésaïe (1.11-⁠17; 6.9-⁠10), le rejet du Messie malgré l'évidence de ses miracles prépare la rupture officielle d'Israël et l'enseignement en paraboles de Marc 4.</p></div><div class="theme__part theme__part--app"><p class="theme__label">Pour votre assemblée</p><p>La proximité avec les pratiques religieuses n'immunise jamais contre l'endurcissement : le cœur qui refuse la grâce pour défendre son orgueil spirituel s'expose à la juste colère de Christ.</p></div></div></section><section class="theme"><h3 class="theme__title">L'élection souveraine des Douze et la puissance de Dieu dans la faiblesse</h3><div class="theme__grid"><div class="theme__part"><p class="theme__label">Dans le texte</p><p>Jésus monte sur la montagne, appelle « ceux qu'il voulut » (3.13) et établit douze hommes ordinaires « pour les avoir avec lui, et pour les envoyer prêcher avec le pouvoir de chasser les démons » (3.14-⁠15).</p></div><div class="theme__part"><p class="theme__label">Ancrage doctrinal</p><p>Ecclésiologie et eschatologie : fondement apostolique de l'Église (Éphésiens 2.20), jugement sur l'ancienne direction apostate d'Israël et règne futur sur les douze tribus dans le royaume millénaire (<i>Biblical Doctrine</i>; 41-⁠14).</p></div><div class="theme__part"><p class="theme__label">Révélation progressive</p><p>Aux douze tribus de l'Ancienne Alliance répondent désormais les douze apôtres de la Nouvelle Alliance, témoins oculaires chargés de proclamer l'Évangile aux nations et dont les noms demeurent inscrits sur la Nouvelle Jérusalem (Apocalypse 21.14).</p></div><div class="theme__part theme__part--app"><p class="theme__label">Pour votre assemblée</p><p>Dieu n'attend ni prestige ni titres humains pour bâtir son Église : il appelle des croyants ordinaires qu'il forme dans sa communion et qu'il rend capables par son Esprit de proclamer fidèlement sa Parole.</p></div></div></section><section class="theme"><h3 class="theme__title">La victoire sur l'homme fort et l'avertissement contre le blasphème contre l'Esprit</h3><div class="theme__grid"><div class="theme__part"><p class="theme__label">Dans le texte</p><p>Jésus affirme qu'on ne peut piller la maison de l'homme fort sans l'avoir d'abord lié (3.27) et déclare solennellement que tous les péchés et blasphèmes seront pardonnés aux fils des hommes, mais que « quiconque blasphémera contre le Saint-Esprit n'obtiendra jamais de pardon : il est coupable d'un péché éternel » parce qu'ils disaient qu'il avait un esprit impur (3.28-⁠30).</p></div><div class="theme__part"><p class="theme__label">Ancrage doctrinal</p><p>Pneumatologie et sotériologie : témoignage authentificateur du Saint-Esprit envers Christ, nature de l'apostasie définitive en pleine lumière et étendue du pardon offert à tout pécheur repentant (<i>Biblical Doctrine</i>; 41-⁠16).</p></div><div class="theme__part"><p class="theme__label">Révélation progressive</p><p>En rejetant les œuvres du Saint-Esprit en Jésus comme démoniaques, les chefs d'Israël anticipent le péché d'apostasie éclairée contre lequel mettra en garde l'épître aux Hébreux (6.4-⁠6; 10.26-⁠29), tandis que l'apôtre Paul illustrera le pardon accordé au blasphémateur ignorant qui se repent (1 Timothée 1.12-⁠13).</p></div><div class="theme__part theme__part--app"><p class="theme__label">Pour votre assemblée</p><p>Ce passage avertit sévèrement ceux qui repoussent Christ tout en connaissant clairement l'Évangile, et rassure en même temps tout croyant troublé : la crainte même d'avoir offensé l'Esprit et le désir de venir à Christ attestent qu'on n'est pas dans ce rejet définitif.</p></div></div></section><section class="theme"><h3 class="theme__title">La vraie famille spirituelle définie par l'obéissance à la volonté de Dieu</h3><div class="theme__grid"><div class="theme__part"><p class="theme__label">Dans le texte</p><p>Alors que sa mère et ses frères le demandent dehors (3.31-⁠32), Jésus désigne ceux qui sont assis autour de lui et déclare : « Car, quiconque fait la volonté de Dieu, celui-là est mon frère, ma sœur, et ma mère » (3.34-⁠35).</p></div><div class="theme__part"><p class="theme__label">Ancrage doctrinal</p><p>Sotériologie et ecclésiologie : nature spirituelle de l'appartenance à Christ et obéissance comme fruit indispensable de la foi salvatrice (<i>Biblical Doctrine</i>; <i>The Gospel According to Jesus</i>; 41-⁠15).</p></div><div class="theme__part"><p class="theme__label">Révélation progressive</p><p>Déjà dans l'Ancien Testament, l'appartenance physique à Israël ne suffisait pas sans la circoncision du cœur; Jésus confirme ici que seule la foi obéissante en lui (Jean 6.40) fait entrer dans la famille des enfants de Dieu (Hébreux 2.11).</p></div><div class="theme__part theme__part--app"><p class="theme__label">Pour votre assemblée</p><p>Aucun héritage familial, aucune appartenance culturelle ou ecclésiale ne sauve : l'union vivante avec Christ se reconnaît concrètement à une vie transformée qui aime et pratique la volonté de Dieu révélée dans sa Parole.</p></div></div></section></div>
+</article>
+<div class="divider" aria-hidden="true"><span>◆</span></div>
+<article class="section section--conclusion reveal" id="reflexion">
+<header class="sec-head"><p class="kicker">Vers la chaire</p><h2 class="sec-title">Pistes de réflexion</h2><p class="ref">Six questions</p></header>
+<p class="lead">Non des réponses toutes faites, mais les tensions que la prédication devra tenir.</p><ol class="questions"><li>En Marc 3.5, Jésus regarde les pharisiens à la fois avec colère et avec affliction devant l'endurcissement de leur cœur : comment votre prédication tiendra-t-elle ensemble la juste indignation devant l'incrédulité obstinée et la compassion réelle pour les perdus?</li><li>Jésus choisit douze hommes ordinaires « pour les avoir avec lui » avant de « les envoyer prêcher » (3.14) : dans la vie de votre assemblée, la formation et la communion avec Christ précèdent-elles réellement l'activité et le service?</li><li>Marc 3.20-⁠35 confronte l'auditeur à l'impossibilité de rester neutre envers Jésus (ni simple sage, ni fou, ni menteur) : comment amènerez-vous des auditeurs polis et bienveillants envers Jésus à reconnaître qu'ils doivent soit le rejeter, soit le confesser Seigneur?</li><li>Le péché impardonnable (3.28-⁠30) trouble souvent des chrétiens sensibles tout en laissant indifférents des auditeurs endurcis : comment veillerez-vous, en vous appuyant sur le verset 30, à rassurer les consciences craintives tout en avertissant fermement ceux qui résistent à une lumière claire?</li><li>Jésus relativise les liens du sang en 3.31-⁠35 pour définir sa famille par l'obéissance à la volonté de Dieu : comment prêcherez-vous cet appel à l'obéissance comme fruit de la foi en Christ (Jean 6.40) sans glisser vers le moralisme ou le salut par les œuvres?</li><li>Marc 3.1-⁠6 achève le diptyque sabbatique entamé en 2.23-⁠28 et conduit immédiatement au complot de mort : comment montrerez-vous que le conflit autour du sabbat portait déjà sur la personne même de Christ et sur la fin du salut par les œuvres?</li></ol>
+</article>
+
+</main>
+
+<footer class="footer">
+  <p class="footer__church">André-Guy Bruneau</p>
+  <p class="footer__line">Recherche exégétique · Marc 3 · 5 décembre 2026</p>
+  <p class="footer__line">Série «&nbsp;L'Évangile selon Marc&nbsp;»</p>
+  <p class="footer__line">Citations bibliques : Nouvelle Édition de Genève 1979 (NEG)</p>
+  <p class="footer__line"><a href="Recherche-MacArthur-Marc-3.pdf" target="_blank" rel="noopener">Version PDF&nbsp;↗</a></p>
+  <p class="footer__sdg">Soli Deo Gloria</p>
+</footer>
+
+<script>
+  // Barre de progression de lecture
+  var progress = document.getElementById('progress');
+  var navProgress = document.getElementById('navProgress');
+  var nav = document.getElementById('nav');
+  var hero = document.getElementById('hero');
+
+  function onScroll(){
+    var h = document.documentElement;
+    var max = h.scrollHeight - h.clientHeight;
+    var pct = max > 0 ? (h.scrollTop || document.body.scrollTop) / max * 100 : 0;
+    progress.style.width = pct + '%';
+    if (navProgress) navProgress.style.width = pct + '%';
+  }
+  window.addEventListener('scroll', onScroll, {passive:true});
+  onScroll();
+
+  // Apparition de la navigation après le hero
+  if ('IntersectionObserver' in window){
+    var navObs = new IntersectionObserver(function(entries){
+      entries.forEach(function(e){
+        if (e.isIntersecting) nav.classList.remove('show');
+        else nav.classList.add('show');
+      });
+    }, {rootMargin:'-70px 0px 0px 0px'});
+    navObs.observe(hero);
+
+    // Révélation au défilement
+    var revObs = new IntersectionObserver(function(entries){
+      entries.forEach(function(e){
+        if (e.isIntersecting){ e.target.classList.add('in'); revObs.unobserve(e.target); }
+      });
+    }, {rootMargin:'0px 0px -12% 0px'}); // pas de threshold : une section plus haute que 8 écrans n'atteindrait jamais 12 %
+    document.querySelectorAll('.reveal').forEach(function(el){ revObs.observe(el); });
+
+    // Section en cours : lien de navigation marqué (classe « actif », mise en forme par la page)
+    var liens = {};
+    document.querySelectorAll('.nav__links a').forEach(function(a){ liens[a.getAttribute('href').slice(1)] = a; });
+    var secObs = new IntersectionObserver(function(entries){
+      entries.forEach(function(e){
+        var a = liens[e.target.id];
+        if (!e.isIntersecting || !a) return;
+        Object.keys(liens).forEach(function(k){ liens[k].classList.remove('actif'); liens[k].removeAttribute('aria-current'); });
+        a.classList.add('actif'); a.setAttribute('aria-current', 'location');
+        var barre = a.parentNode;
+        barre.scrollLeft = a.offsetLeft - (barre.clientWidth - a.offsetWidth) / 2;
+      });
+    }, {rootMargin:'-40% 0px -55% 0px'});
+    document.querySelectorAll('main > article[id]').forEach(function(s){ secObs.observe(s); });
+
+    // Intertitre en cours : entrée du sommaire local marquée (classe « actif »)
+    var entrees = {};
+    document.querySelectorAll('.sommaire a').forEach(function(a){ entrees[a.getAttribute('href').slice(1)] = a; });
+    var titObs = new IntersectionObserver(function(entries){
+      entries.forEach(function(e){
+        if (!e.isIntersecting) return;
+        Object.keys(entrees).forEach(function(k){ entrees[k].classList.remove('actif'); });
+        entrees[e.target.id].classList.add('actif');
+      });
+    }, {rootMargin:'0px 0px -70% 0px'});
+    document.querySelectorAll('.intertitre[id]').forEach(function(t){ if (entrees[t.id]) titObs.observe(t); });
+  } else {
+    document.querySelectorAll('.reveal').forEach(function(el){ el.classList.add('in'); });
+  }
+</script>
+</body>
+</html>

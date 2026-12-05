@@ -1,0 +1,835 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Marc 1 · L&#x27;avènement du nouveau Roi et son autorité souveraine · Recherche exégétique</title>
+<meta name="description" content="Recherche exégétique de Marc 1 dans la perspective de John MacArthur : L&#x27;avènement du nouveau Roi et son autorité souveraine.">
+<meta name="author" content="André-Guy Bruneau">
+<style>
+  :root{
+    /* ---- Palette Noir + orange ---- */
+    --nuit:#0a0a0a;        /* fond noir profond */
+    --nuit-1:#121212;
+    --nuit-2:#1b1b1b;      /* panneaux */
+    --encre:#f3f0ec;       /* texte principal, contraste élevé */
+    --encre-doux:#c9c2ba;  /* texte secondaire, demeure lisible */
+    --or:#e8843c;          /* orange chaud (accent principal) */
+    --or-clair:#f6a85c;
+    --feuille:#f0b659;     /* ambre lumineux (accent secondaire) */
+    --feuille-vif:#f7c97a;
+    --filet:rgba(232,132,60,.28);
+    --filet-fort:rgba(232,132,60,.52);
+    /* Largeur de contenu proportionnelle : ~80% de l'écran sur grand écran,
+       plancher 58rem pour que mobile/tablette gardent une lecture confortable */
+    --max:max(58rem,80vw);
+  }
+
+  *{box-sizing:border-box;}
+  html{
+    scroll-behavior:smooth;-webkit-text-size-adjust:100%;
+    scrollbar-color:var(--or) var(--nuit);scrollbar-width:thin;
+  }
+
+  body{
+    margin:0;
+    font-family:"EB Garamond",Georgia,"Times New Roman",serif;
+    /* Lecture confortable pour personnes aînées : grands caractères, interligne aéré */
+    font-size:clamp(1.2rem,.95rem + .85vw,1.45rem);
+    line-height:1.85;
+    color:var(--encre);
+    background:var(--nuit);
+    background-image:
+      radial-gradient(120% 80% at 50% -10%, rgba(240,182,89,.10), transparent 55%),
+      radial-gradient(90% 60% at 85% 8%, rgba(232,132,60,.06), transparent 60%),
+      radial-gradient(100% 70% at 12% 35%, rgba(232,132,60,.05), transparent 58%);
+    background-attachment:fixed;
+    overflow-x:hidden;
+  }
+
+  /* Grain de parchemin, très discret pour ne pas gêner la lecture */
+  .grain{
+    position:fixed;inset:0;z-index:3;pointer-events:none;
+    opacity:.03;mix-blend-mode:overlay;
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+  /* Voile sombre sur les bords, pour la profondeur */
+  .vignette{
+    position:fixed;inset:0;z-index:1;pointer-events:none;
+    background:radial-gradient(135% 105% at 50% 35%, transparent 56%, rgba(0,0,0,.42) 100%);
+  }
+
+  a{color:var(--feuille);text-decoration:none;}
+  a:focus-visible,.nav__links a:focus-visible{outline:2px solid var(--or);outline-offset:3px;border-radius:3px;}
+
+  ::selection{background:rgba(232,132,60,.34);color:#fff;}
+  ::-webkit-scrollbar{width:12px;}
+  ::-webkit-scrollbar-track{background:var(--nuit);}
+  ::-webkit-scrollbar-thumb{background:linear-gradient(var(--or),#7a4218);border:3px solid var(--nuit);border-radius:10px;}
+  ::-webkit-scrollbar-thumb:hover{background:var(--or-clair);}
+
+  /* ---- Barre de progression ---- */
+  .progress{
+    position:fixed;top:0;left:0;height:3px;width:0;z-index:60;
+    background:linear-gradient(90deg,var(--or),var(--or-clair),var(--feuille));
+    box-shadow:0 0 12px rgba(232,132,60,.6);
+    transition:width .1s linear;
+  }
+
+  /* ---- Navigation ---- */
+  .nav{
+    position:fixed;top:0;left:0;right:0;z-index:50;
+    display:flex;align-items:center;gap:1.5rem;
+    padding:.85rem clamp(1rem,4vw,2.5rem);
+    background:rgba(10,10,10,.82);
+    backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);
+    border-bottom:1px solid var(--filet);
+    transform:translateY(-110%);
+    transition:transform .45s cubic-bezier(.2,.7,.2,1);
+  }
+  .nav.show{transform:translateY(0);}
+  /* Barre de progression de lecture, intégrée au bas de la navigation */
+  .nav__progress{
+    position:absolute;left:0;bottom:-1px;height:2px;width:0;
+    background:linear-gradient(90deg,var(--or),var(--or-clair),var(--feuille));
+    box-shadow:0 0 10px rgba(232,132,60,.55);
+    transition:width .1s linear;
+  }
+  .nav__logo{
+    flex:none;display:block;
+  }
+  .nav__logo img{height:clamp(2.2rem,2rem + 1vw,2.9rem);width:auto;display:block;}
+  .nav__brand{
+    font-family:"Cormorant Garamond",serif;font-size:1.55rem;font-weight:600;
+    letter-spacing:.16em;text-transform:uppercase;color:var(--or-clair);
+    white-space:nowrap;
+  }
+  .nav__links{
+    display:flex;gap:.15rem;margin-left:auto;
+    overflow-x:auto;scrollbar-width:none;-ms-overflow-style:none;
+  }
+  .nav__links::-webkit-scrollbar{display:none;}
+  .nav__links a{
+    position:relative;
+    font-size:.86rem;letter-spacing:.14em;text-transform:uppercase;
+    color:var(--encre-doux);padding:.5rem .8rem;border-radius:2px;
+    white-space:nowrap;transition:color .25s;
+  }
+  .nav__links a::after{
+    content:"";position:absolute;left:.8rem;right:.8rem;bottom:.18rem;height:1px;
+    background:var(--or);transform:scaleX(0);transform-origin:left;transition:transform .3s;
+  }
+  .nav__links a:hover{color:var(--or-clair);}
+  .nav__links a:hover::after{transform:scaleX(1);}
+
+  /* ---- Hero / page-titre ---- */
+  .hero{
+    position:relative;min-height:100svh;
+    display:flex;flex-direction:column;align-items:center;justify-content:center;
+    text-align:center;padding:6rem 1.4rem 4rem;
+  }
+  .hero__frame{
+    position:absolute;inset:clamp(.9rem,3.5vw,2.4rem);
+    border:1px solid var(--filet);pointer-events:none;
+    opacity:0;animation:frameIn 1.5s ease .15s forwards;
+  }
+  .hero__frame::before,.hero__frame::after{
+    content:"";position:absolute;width:16px;height:16px;
+  }
+  .hero__frame::before{top:-1px;left:-1px;border-top:2px solid var(--or);border-left:2px solid var(--or);}
+  .hero__frame::after{bottom:-1px;right:-1px;border-bottom:2px solid var(--or);border-right:2px solid var(--or);}
+
+  .hero__kicker{
+    font-size:clamp(.85rem,.65rem + .6vw,1rem);
+    letter-spacing:.42em;text-transform:uppercase;
+    color:var(--or);margin:0 0 .2em .42em;
+  }
+  .hero__title{
+    font-family:"Cormorant Garamond",serif;
+    font-weight:600;
+    font-size:clamp(3.8rem,8vw + 1rem,9rem);
+    line-height:1;letter-spacing:.04em;margin:0;
+    /* Espace bas/côtés pour que les jambages du J et du q ne soient pas rognés par background-clip:text */
+    padding:.06em .08em .2em;
+    background:linear-gradient(176deg,#f9e1bb 0%,var(--or-clair) 45%,var(--or) 100%);
+    -webkit-background-clip:text;background-clip:text;
+    color:transparent;-webkit-text-fill-color:transparent;
+    filter:drop-shadow(0 0 34px rgba(240,182,89,.30)) drop-shadow(0 2px 3px rgba(0,0,0,.5));
+  }
+  .ornament{
+    display:flex;align-items:center;justify-content:center;gap:1rem;
+    margin:1.7rem 0;color:var(--or);width:min(22rem,80%);
+  }
+  .ornament::before,.ornament::after{
+    content:"";height:1px;flex:1;
+    background:linear-gradient(90deg,transparent,var(--filet-fort),transparent);
+  }
+  .ornament span{font-size:.8rem;}
+
+  .hero__verse{
+    font-family:"Cormorant Garamond",serif;font-style:italic;
+    font-weight:500;
+    font-size:clamp(1.5rem,1.1rem + 1.5vw,2.25rem);
+    line-height:1.55;color:var(--encre);
+    max-width:max(46rem,72vw);margin:0 auto;
+    text-wrap:balance;
+  }
+  .hero__verse .q{color:var(--or);font-style:normal;}
+  .hero__ref{
+    margin-top:1.7rem;font-size:.95rem;letter-spacing:.28em;
+    text-transform:uppercase;color:var(--or);
+  }
+  .hero__series{
+    margin-top:2.6rem;font-size:.88rem;letter-spacing:.28em;
+    text-transform:uppercase;color:var(--encre-doux);
+  }
+  .hero__series b{color:var(--feuille);font-weight:600;}
+  .scrollcue{
+    position:absolute;bottom:1.7rem;left:50%;transform:translateX(-50%);
+    color:var(--or);font-size:1.3rem;opacity:.75;
+    animation:bob 2.4s ease-in-out infinite;
+  }
+  @keyframes bob{0%,100%{transform:translate(-50%,0);}50%{transform:translate(-50%,7px);}}
+
+  /* Entrée orchestrée du hero (douce) */
+  @keyframes riseIn{from{opacity:0;transform:translateY(18px);}to{opacity:1;transform:none;}}
+  @keyframes frameIn{from{opacity:0;}to{opacity:1;}}
+  .hero__kicker,.hero__title,.ornament,.hero__verse,.hero__ref,.hero__series,.hero__meta{
+    opacity:0;animation:riseIn .95s cubic-bezier(.2,.7,.2,1) forwards;
+  }
+  .hero__kicker{animation-delay:.15s;}
+  .hero__title{animation-delay:.3s;}
+  .ornament{animation-delay:.6s;}
+  .hero__verse{animation-delay:.75s;}
+  .hero__ref{animation-delay:1s;}
+  .hero__series{animation-delay:1.15s;}
+  .hero__meta{animation-delay:1.3s;}
+
+  /* ---- Sections ---- */
+  main{position:relative;z-index:2;}
+  .section{
+    max-width:var(--max);margin:0 auto;
+    padding:clamp(3.5rem,9vw,7rem) clamp(1.4rem,5vw,2rem);
+    scroll-margin-top:5rem;
+  }
+  .sec-head{text-align:center;margin-bottom:2.8rem;}
+  .sec-num{
+    display:flex;align-items:center;justify-content:center;gap:1rem;
+    font-family:"Cormorant Garamond",serif;font-weight:500;
+    font-size:clamp(2.8rem,2rem + 3vw,4.2rem);line-height:1;
+    color:var(--or);letter-spacing:.05em;margin-bottom:.4rem;
+    filter:drop-shadow(0 0 22px rgba(232,132,60,.28));
+  }
+  .sec-num::before,.sec-num::after{
+    content:"";width:clamp(1.6rem,6vw,3rem);height:1px;
+    background:linear-gradient(90deg,transparent,var(--filet-fort));
+  }
+  .sec-num::after{background:linear-gradient(90deg,var(--filet-fort),transparent);}
+  .kicker{
+    font-size:.95rem;letter-spacing:.3em;text-transform:uppercase;
+    color:var(--or);margin:0 0 .65rem;
+  }
+  .sec-title{
+    font-family:"Cormorant Garamond",serif;font-weight:600;
+    font-size:clamp(2.1rem,1.4rem + 2.6vw,3.2rem);line-height:1.12;
+    color:var(--encre);margin:0;text-wrap:balance;
+  }
+  .sec-head .sec-title::after{
+    content:"";display:block;width:2.6rem;height:1px;
+    background:var(--filet-fort);margin:1.2rem auto 0;
+  }
+  .ref{
+    margin:1rem 0 0;font-size:.92rem;letter-spacing:.2em;
+    text-transform:uppercase;color:var(--encre-doux);
+  }
+
+  .lead{
+    font-size:1.22em;line-height:1.72;color:#faf3ec;
+    font-weight:500;
+    border-left:3px solid var(--or);
+    padding-left:1.3rem;margin:0 0 2.2rem;
+    text-wrap:pretty;
+  }
+  .section p{margin:0 0 1.45rem;text-wrap:pretty;}
+  .section .body p:first-of-type::first-letter{
+    font-family:"Cormorant Garamond",serif;font-weight:600;
+    float:left;font-size:3.6em;line-height:.66;
+    padding:.06em .14em 0 0;margin-top:.04em;
+    color:var(--or-clair);
+    text-shadow:0 0 22px rgba(232,132,60,.32);
+  }
+
+  /* ---- Points de forme structurés (repérage rapide) ---- */
+  .points{list-style:none;margin:0 0 2.2rem;padding:0;}
+  .points li{
+    position:relative;margin:0 0 1.5rem;padding-left:2rem;
+    text-wrap:pretty;
+  }
+  .points li:last-child{margin-bottom:0;}
+  .points li::before{
+    content:"\25C6";position:absolute;left:.2rem;top:.55em;
+    font-size:.6em;color:var(--or);
+    filter:drop-shadow(0 0 8px rgba(232,132,60,.4));
+  }
+  .points b{color:var(--or-clair);font-weight:600;}
+
+  /* ---- Texte souligné (mise en évidence) ; ajouter .italique pour l'italique ---- */
+  .surligne{
+    text-decoration:underline;
+    text-decoration-color:var(--or);
+    text-decoration-thickness:.08em;
+    text-underline-offset:.18em;
+  }
+  .surligne.italique{font-style:italic;}
+
+  /* ---- Texte justifié (lecture confortable, gauche et droite) ----
+     `.section > p` et `.section .body p` visent le corps du texte sans
+     toucher aux titres : les <p> de .sec-head sont des petits-enfants
+     de .section et restent donc centrés. */
+  .lead,.points li,.section > p,.section .body p{
+    text-align:justify;-webkit-hyphens:auto;hyphens:auto;
+  }
+
+  /* ---- Versets ---- */
+  .verses{margin:2.4rem 0;}
+  .verse{
+    position:relative;margin:0 0 1.1rem;
+    padding:1.3rem 1.4rem 1.3rem 1.6rem;
+    background:linear-gradient(180deg,rgba(232,132,60,.07),rgba(232,132,60,.03));
+    border:1px solid var(--filet);border-left:3px solid var(--or);
+    border-radius:0 5px 5px 0;
+    transition:border-left-color .3s,transform .3s,background .3s;
+  }
+  .verse:hover{border-left-color:var(--or-clair);transform:translateX(3px);}
+  .verse__text{
+    font-family:"Cormorant Garamond",serif;font-style:italic;
+    font-size:1.25em;line-height:1.55;color:var(--encre);margin:0;
+  }
+  .verse__text::before{content:"\201C";color:var(--or);font-size:1.1em;}
+  .verse__text::after{content:"\201D";color:var(--or);font-size:1.1em;}
+  .verse__ref{
+    display:block;margin-top:.8rem;
+    font-family:"EB Garamond",serif;font-style:normal;
+    font-size:.82rem;letter-spacing:.2em;text-transform:uppercase;
+    color:var(--or);
+  }
+
+  /* ---- Séparateur ---- */
+  .divider{
+    display:flex;align-items:center;justify-content:center;gap:1.4rem;
+    max-width:var(--max);margin:0 auto;
+    padding:0 2rem;color:var(--or);
+  }
+  .divider::before,.divider::after{
+    content:"";height:1px;width:min(7rem,22%);
+    background:linear-gradient(90deg,transparent,var(--filet-fort),transparent);
+  }
+  .divider span{font-size:.8rem;}
+
+  /* Variantes intro / conclusion */
+  .section--intro .sec-title,.section--conclusion .sec-title{color:var(--or-clair);}
+
+  /* ---- Pied de page ---- */
+  .footer{
+    position:relative;z-index:2;text-align:center;
+    border-top:1px solid var(--filet);
+    margin-top:2rem;padding:3.6rem 1.4rem 3.2rem;
+    background:linear-gradient(180deg,transparent,rgba(16,16,16,.7));
+  }
+  .footer__logo{
+    display:block;width:auto;
+    height:clamp(5rem,12vw,7rem);
+    margin:0 auto 1.6rem;
+  }
+  .footer__church{
+    font-family:"Cormorant Garamond",serif;font-size:1.7rem;font-weight:600;
+    letter-spacing:.04em;color:var(--encre);margin:0 0 .3rem;
+  }
+  .footer__line{font-size:1rem;color:var(--encre-doux);margin:.2rem 0;}
+  .footer__sdg{
+    margin-top:1.8rem;font-size:.86rem;letter-spacing:.36em;
+    text-transform:uppercase;color:var(--or);
+  }
+
+  /* ---- Révélation au défilement (groupes de contenu en cascade douce) ---- */
+  .reveal > *{
+    opacity:0;transform:translateY(16px);
+    transition:opacity .75s ease,transform .75s cubic-bezier(.2,.7,.2,1);
+  }
+  .reveal.in > *{opacity:1;transform:none;}
+  .reveal.in > *:nth-child(1){transition-delay:.04s;}
+  .reveal.in > *:nth-child(2){transition-delay:.13s;}
+  .reveal.in > *:nth-child(3){transition-delay:.22s;}
+  .reveal.in > *:nth-child(4){transition-delay:.31s;}
+  .reveal.in > *:nth-child(5){transition-delay:.40s;}
+  .reveal.in > *:nth-child(6){transition-delay:.49s;}
+
+  @media (max-width:560px){
+    .nav__brand{font-size:1.3rem;}
+    .lead{padding-left:1rem;}
+  }
+  @media (prefers-reduced-motion:reduce){
+    html{scroll-behavior:auto;}
+    .reveal > *{opacity:1;transform:none;transition:none;}
+    .scrollcue{animation:none;}
+    .hero__kicker,.hero__title,.ornament,.hero__verse,.hero__ref,.hero__series,.hero__meta,.hero__frame{
+      opacity:1;animation:none;
+    }
+  }
+
+  /* ============================================================
+     COMPOSANTS PROPRES À LA PAGE DE RECHERCHE
+     (s'ajoutent au gabarit, dans le même langage visuel)
+     ============================================================ */
+
+  /* Titre-héros thématique (plus long) + marque de nav (référence) */
+  .hero__title{font-size:clamp(3rem,5vw + 1.4rem,6rem);text-wrap:balance;}
+  .nav__brand{font-size:clamp(1.05rem,.9rem + .55vw,1.4rem);letter-spacing:.08em;}
+  .hero__meta{
+    margin-top:1.4rem;font-size:.8rem;letter-spacing:.26em;
+    text-transform:uppercase;color:var(--encre-doux);
+  }
+
+  /* ---- Tableau des mots-clés ---- */
+  .table-wrap{
+    margin:2.4rem 0 0;overflow-x:auto;-webkit-overflow-scrolling:touch;
+    border:1px solid var(--filet);border-radius:6px;
+  }
+  .mots{border-collapse:collapse;width:100%;min-width:52rem;}
+  .mots th,.mots td{
+    padding:1rem 1.15rem;text-align:left;vertical-align:top;
+    border-bottom:1px solid var(--filet);
+  }
+  .mots thead th{
+    background:var(--nuit-2);
+    font-family:"Cormorant Garamond",serif;font-weight:600;
+    font-size:.82rem;letter-spacing:.14em;text-transform:uppercase;
+    color:var(--or);border-bottom:1px solid var(--filet-fort);
+    white-space:nowrap;
+  }
+  .mots tbody tr:last-child td{border-bottom:none;}
+  .mots tbody tr:hover{background:rgba(232,132,60,.045);}
+  .mots td{font-size:.98rem;line-height:1.6;color:var(--encre-doux);}
+  .mot-fr{display:block;font-weight:600;color:var(--encre);}
+  .mot-gr{
+    display:block;margin-top:.25rem;
+    font-family:"Cormorant Garamond",serif;font-style:italic;
+    font-size:1.12em;color:var(--or-clair);
+  }
+  .col-sens{min-width:12rem;color:var(--encre);}
+  .trad{display:flex;flex-direction:column;gap:.3rem;font-size:.84rem;white-space:nowrap;}
+  .trad b{color:var(--or-clair);font-weight:600;letter-spacing:.03em;}
+
+  /* ---- Renvois / passages parallèles ---- */
+  .renvois{display:grid;gap:1.1rem;margin:2.4rem 0 0;grid-template-columns:1fr;}
+  @media (min-width:48rem){.renvois{grid-template-columns:1fr 1fr;}}
+  .renvoi{
+    border:1px solid var(--filet);border-left:3px solid var(--or);
+    border-radius:0 6px 6px 0;padding:1.1rem 1.3rem;
+    background:linear-gradient(180deg,rgba(232,132,60,.06),rgba(232,132,60,.015));
+  }
+  .renvoi__head{
+    display:flex;align-items:baseline;justify-content:space-between;
+    gap:.7rem;flex-wrap:wrap;margin-bottom:.55rem;
+  }
+  .renvoi__ref{
+    font-family:"Cormorant Garamond",serif;font-weight:600;
+    font-size:1.2rem;color:var(--or-clair);letter-spacing:.02em;
+  }
+  .renvoi__tag{
+    font-size:.66rem;letter-spacing:.16em;text-transform:uppercase;
+    color:var(--or);border:1px solid var(--filet-fort);
+    border-radius:999px;padding:.22rem .65rem;white-space:nowrap;
+  }
+  .renvoi__desc{margin:0;font-size:.95rem;line-height:1.6;color:var(--encre-doux);text-align:justify;hyphens:auto;}
+
+  /* ---- Thèmes théologiques (deux volets : texte / assemblée) ---- */
+  .theme{
+    margin:0;padding:1.6rem 1.7rem 1.5rem;
+    border:1px solid var(--filet);border-radius:9px;
+    background:linear-gradient(180deg,rgba(27,27,27,.55),rgba(18,18,18,.35));
+  }
+  .theme + .theme{margin-top:1.6rem;}
+  .theme__title{
+    display:flex;align-items:center;gap:.75rem;margin:0 0 1.2rem;
+    font-family:"Cormorant Garamond",serif;font-weight:600;
+    font-size:clamp(1.4rem,1.1rem + .9vw,1.8rem);color:var(--or-clair);
+  }
+  .theme__title::before{
+    content:"\25C6";font-size:.52em;color:var(--or);
+    filter:drop-shadow(0 0 8px rgba(232,132,60,.4));
+  }
+  .theme__grid{display:grid;gap:1.2rem;}
+  @media (min-width:47rem){.theme__grid{grid-template-columns:1fr 1fr;align-items:start;}}
+  .theme__label{
+    display:flex;align-items:center;gap:.6rem;margin:0 0 .55rem;
+    font-size:.74rem;letter-spacing:.2em;text-transform:uppercase;color:var(--or);
+  }
+  .theme__label::after{content:"";flex:1;height:1px;background:var(--filet);}
+  .theme__part p{margin:0;font-size:.95rem;line-height:1.64;color:var(--encre-doux);text-align:justify;hyphens:auto;}
+  .theme__part--app{
+    padding:1.05rem 1.15rem;border:1px solid var(--filet);border-radius:6px;
+    background:linear-gradient(180deg,rgba(232,132,60,.07),transparent);
+  }
+
+  /* ---- Pistes de réflexion (questions numérotées) ---- */
+  .questions{list-style:none;counter-reset:q;margin:2.4rem 0 0;padding:0;display:grid;gap:1.5rem;}
+  .questions li{
+    position:relative;counter-increment:q;padding-left:3.6rem;
+    text-align:justify;-webkit-hyphens:auto;hyphens:auto;
+  }
+  .questions li::before{
+    content:counter(q);position:absolute;left:0;top:-.15rem;
+    width:2.5rem;height:2.5rem;display:flex;align-items:center;justify-content:center;
+    font-family:"Cormorant Garamond",serif;font-weight:600;font-size:1.35rem;
+    color:var(--or);border:1px solid var(--filet-fort);border-radius:50%;
+    background:rgba(232,132,60,.06);
+    filter:drop-shadow(0 0 10px rgba(232,132,60,.18));
+  }
+
+  /* ============================================================
+     PAGE DE RECHERCHE : ERGONOMIE DE LECTURE (body.recherche)
+     Mêmes grands caractères, mais une colonne de texte d'environ
+     70 caractères; cartes, grilles et tableaux gardent plus de
+     largeur. Sans effet sur les autres pages du gabarit.
+     ============================================================ */
+  .recherche{--max:66rem;--colonne:44rem;}
+  .recherche .section > .lead,.recherche .section > .body,.recherche .section > p,
+  .recherche .verses,.recherche .points,.recherche .questions,
+  .recherche .sommaire,.recherche .sources,.recherche .mots-index,.recherche .mots-legende{
+    max-width:var(--colonne);margin-left:auto;margin-right:auto;
+  }
+  .recherche .lead{font-size:1.12em;}
+  .recherche .verse__text::before{content:"\00AB\00A0";}
+  .recherche .verse__text::after{content:"\00A0\00BB";}
+  .recherche .renvoi__desc,.recherche .theme__part p{font-size:1.04rem;line-height:1.7;}
+  .recherche .nav__links a.actif{color:var(--or-clair);}
+  .recherche .nav__links a.actif::after{transform:scaleX(1);}
+
+  /* Intertitres du corps (un par texte étudié) */
+  .intertitre{
+    font-family:"Cormorant Garamond",serif;font-weight:600;
+    font-size:clamp(1.55rem,1.2rem + 1vw,2rem);line-height:1.15;color:var(--or-clair);
+    margin:3.4rem 0 1.2rem;padding-top:1.6rem;border-top:1px solid var(--filet);
+    scroll-margin-top:5.5rem;text-wrap:balance;
+  }
+  .intertitre__ref{
+    display:block;margin-bottom:.45rem;
+    font-family:"EB Garamond",serif;font-weight:500;font-size:.46em;
+    letter-spacing:.24em;text-transform:uppercase;color:var(--or);
+  }
+  .recherche .body p.p-cle{margin-top:2.2rem;}
+  .recherche .body p.p-cle > b:first-child{color:var(--or-clair);}
+
+  /* Sommaire local d'une section */
+  .sommaire{margin-bottom:2.2rem;padding:1.15rem 1.3rem 1.3rem;border:1px solid var(--filet);border-radius:8px;
+    background:linear-gradient(180deg,rgba(27,27,27,.6),rgba(18,18,18,.3));}
+  .sommaire__titre{margin:0 0 .8rem !important;font-size:.74rem;letter-spacing:.24em;text-transform:uppercase;color:var(--or);text-align:left !important;}
+  .sommaire ol{list-style:none;margin:0;padding:0;counter-reset:s;
+    display:grid;gap:.55rem;grid-template-columns:repeat(auto-fill,minmax(12.5rem,1fr));}
+  .sommaire li{counter-increment:s;}
+  .sommaire a{position:relative;display:flex;flex-direction:column;height:100%;
+    padding:.55rem .8rem .6rem 2.3rem;border:1px solid var(--filet);border-radius:6px;
+    color:var(--encre);line-height:1.3;transition:border-color .25s,background .25s;}
+  .sommaire a::before{content:counter(s);position:absolute;left:.8rem;top:.5rem;
+    font-family:"Cormorant Garamond",serif;font-weight:600;font-size:1.15rem;color:var(--or);}
+  .sommaire a:hover{border-color:var(--or);background:rgba(232,132,60,.07);}
+  .sommaire__ref{font-size:.68rem;letter-spacing:.16em;text-transform:uppercase;color:var(--or);}
+  .sommaire__lib{font-size:1.02rem;}
+
+  /* Sources repliables : le niveau reste visible */
+  .sources{margin-bottom:2.6rem;border:1px solid var(--filet);border-radius:8px;background:rgba(18,18,18,.35);}
+  .sources > summary{
+    cursor:pointer;list-style:none;display:flex;align-items:center;gap:.8rem;
+    padding:.85rem 1.2rem;font-size:1rem;color:var(--encre-doux);
+  }
+  .sources > summary::-webkit-details-marker{display:none;}
+  .sources > summary::after{content:"+";margin-left:auto;font-size:1.4rem;line-height:1;color:var(--or);}
+  .sources[open] > summary::after{content:"\2212";}
+  .sources > summary:hover{color:var(--encre);}
+  .sources__niveau{
+    flex:none;padding:.18rem .7rem;border-radius:999px;background:var(--or);color:var(--nuit);
+    font-size:.72rem;font-weight:600;letter-spacing:.16em;text-transform:uppercase;
+  }
+  .sources__corps{padding:0 1.2rem 1.2rem;}
+  .sources__corps p{font-size:1rem;line-height:1.65;color:var(--encre-doux);text-align:justify;hyphens:auto;}
+  .sources .table-wrap{margin-top:1rem;}
+  .sources .mots{min-width:0;}
+
+  /* Mots-clés : une carte par mot (fiche de dictionnaire) */
+  .mots-index{display:flex;flex-wrap:wrap;justify-content:center;gap:.5rem;margin-bottom:1rem;}
+  .mots-index a{padding:.3rem .9rem;border:1px solid var(--filet-fort);border-radius:999px;
+    font-size:.95rem;color:var(--encre);transition:border-color .25s,color .25s;}
+  .mots-index a:hover{border-color:var(--or);color:var(--or-clair);}
+  .mots-legende{margin-bottom:2rem !important;font-size:.92rem;font-style:italic;color:var(--encre-doux);text-align:center !important;}
+  .mots-cartes{display:grid;gap:1.4rem;}
+  .mot{
+    display:grid;gap:1rem 2.2rem;align-content:start;padding:1.5rem 1.6rem;
+    border:1px solid var(--filet);border-left:3px solid var(--or);border-radius:0 8px 8px 0;
+    background:linear-gradient(180deg,rgba(27,27,27,.6),rgba(18,18,18,.35));scroll-margin-top:5.5rem;
+  }
+  @media (min-width:56rem){
+    .mot{grid-template-columns:15rem 1fr;grid-template-rows:auto auto 1fr;}
+    .mot__champ{grid-column:2;grid-row:1 / span 3;}
+  }
+  .mot__fr{margin:0;font-family:"Cormorant Garamond",serif;font-weight:600;font-size:1.75rem;line-height:1.15;color:var(--or-clair);}
+  .mot__translit{margin:.25rem 0 0 !important;font-family:"Cormorant Garamond",serif;font-style:italic;font-size:1.3rem;color:var(--feuille);}
+  .mot__sens{margin:0 !important;font-size:1rem;line-height:1.5;color:var(--encre);}
+  .mot__label{display:block;margin-bottom:.2rem;font-size:.7rem;letter-spacing:.2em;text-transform:uppercase;color:var(--or);}
+  .mot__champ{margin:0 !important;font-size:1.04rem;line-height:1.72;color:var(--encre-doux);text-align:justify;hyphens:auto;}
+  .mot__trad{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:.4rem;align-self:start;}
+  .mot__trad li{padding:.15rem .55rem;border:1px solid var(--filet);border-radius:4px;font-size:.86rem;color:var(--encre-doux);}
+  .mot__trad b{margin-right:.3rem;font-size:.86em;font-weight:600;letter-spacing:.04em;color:var(--or);}
+  .mot__trad li.ecart{border-color:var(--or);background:rgba(232,132,60,.12);color:var(--encre);}
+  @media (max-width:560px){.mot{padding:1.2rem 1.1rem;}}
+
+  /* Texte et marge : une colonne sur petit écran (ordre de lecture du balisage);
+     sur grand écran, texte à gauche (~75 caractères), marge à droite
+     (versets, détails, sommaire), collante quand elle accompagne un long texte. */
+  .recherche .grille{max-width:var(--colonne);margin:0 auto;}
+  .sommaire a.actif{border-color:var(--or);background:rgba(232,132,60,.13);}
+  .marge__titre{
+    margin:0 0 1.2rem !important;font-size:.8rem;letter-spacing:.2em;
+    text-transform:uppercase;color:var(--or);
+  }
+
+  /* État du texte, Structure et grammaire : variantes en fiches (comme .mot), témoins
+     et observations entre filets, plan à gouttière de références. Ces blocs, chargés
+     de translittérations, sont alignés à gauche : pas de rivières. */
+  h3.marge__titre{font-family:inherit;font-weight:500;line-height:1.4;}
+  h3.marge__titre:not(:first-child){margin-top:2.6rem !important;}
+  .critique{max-width:var(--colonne,46rem);margin:0 auto;}  /* sermon-series : section sans grille */
+  .grille--apparat > .grille__texte + .grille__marge{margin-top:2.6rem;}  /* une colonne : la marge suit le texte */
+  .grille--apparat > .grille__texte{padding-top:1.2rem;}
+  .grille--apparat .lead,.critique .lead{text-align:left;}
+  .rangs dd,.temoins li,.encadre p,.section .plan p,.observations dd{
+    margin:0;text-align:left;-webkit-hyphens:auto;hyphens:auto;overflow-wrap:break-word;text-wrap:pretty;
+  }
+  .variante{padding:1.2rem 1.5rem .5rem;border:1px solid var(--filet);border-left:3px solid var(--or);
+    border-radius:0 8px 8px 0;background:linear-gradient(180deg,rgba(27,27,27,.6),rgba(18,18,18,.35));}
+  .variante + .variante{margin-top:1.3rem;}
+  .variante__ref,.observations dt{font-family:"Cormorant Garamond",serif;font-weight:600;line-height:1.2;color:var(--or-clair);}
+  .variante__ref{margin:0 0 .6rem;font-size:1.45rem;}
+  .rangs{margin:0;}
+  .rangs > div{display:grid;grid-template-columns:5.6rem minmax(0,1fr);column-gap:1.2rem;padding:.75rem 0;border-top:1px solid var(--filet);}
+  .rangs dt{padding-top:.3rem;}
+  .rangs dd{font-size:.9em;line-height:1.7;color:var(--encre-doux);}
+  .rangs .rangs__portee{color:var(--encre);}
+  .temoins{list-style:none;margin:0 0 2.2rem;padding:0;border-bottom:1px solid var(--filet);}
+  .temoins li{padding:.75rem 0;border-top:1px solid var(--filet);font-size:.9em;line-height:1.62;color:var(--encre-doux);}
+  .encadre{padding:1.15rem 1.3rem 1.3rem;border:1px solid var(--filet);border-radius:8px;
+    background:linear-gradient(180deg,rgba(27,27,27,.6),rgba(18,18,18,.3));}
+  .encadre .marge__titre{margin-bottom:.7rem !important;}
+  .encadre p{font-size:.9em;line-height:1.65;color:var(--encre-doux);}
+  /* Plan : références en gouttière, un filet et un losange par mouvement, le marqueur sous son titre */
+  .plan{--gouttiere:9.6rem;--ecart:1.3rem;list-style:none;margin:0;padding:0;}
+  .plan li{position:relative;display:grid;grid-template-columns:var(--gouttiere) minmax(0,1fr);column-gap:var(--ecart);}
+  .plan li::before{content:"";position:absolute;left:calc(var(--gouttiere) + var(--ecart) - .22rem);top:.62rem;
+    width:.45rem;height:.45rem;background:var(--or);transform:rotate(45deg);}
+  .section .plan .plan__ref{padding-top:.05rem;text-align:right;font-family:"Cormorant Garamond",serif;font-weight:600;
+    font-size:1.25rem;line-height:1.2;color:var(--or-clair);}
+  .plan__ref span{white-space:nowrap;}
+  .plan__corps{padding:0 0 1.6rem 1.5rem;border-left:1px solid var(--filet-fort);}
+  .plan li:last-child .plan__corps{padding-bottom:.2rem;}
+  .plan li:first-child,.plan li:first-child .plan__corps{border-image:linear-gradient(transparent .7rem,var(--filet-fort) 0) 1;}
+  .section .plan .plan__titre{margin-bottom:.55rem;font-family:"Cormorant Garamond",serif;font-weight:600;
+    font-size:1.3rem;line-height:1.3;color:var(--encre);text-wrap:balance;}
+  .section .plan .plan__marqueur{font-size:.9em;line-height:1.62;color:var(--encre-doux);}
+  .rangs dt,.plan__marqueur .mot__label{font-size:.8rem;}
+  .observations{margin:0;}
+  .observations > div + div{margin-top:1.4rem;padding-top:1.3rem;border-top:1px solid var(--filet);}
+  .observations dt{margin-bottom:.4rem;font-size:1.25rem;}
+  .observations dd{font-size:.9em;line-height:1.72;color:var(--encre-doux);}
+  @media (max-width:35rem){
+    .rangs > div{grid-template-columns:1fr;}
+    .rangs dt{padding-top:0;}
+    .variante{padding:1rem 1.1rem .4rem;}
+    .plan li{display:block;padding:0 0 1.4rem 1.3rem;border-left:1px solid var(--filet-fort);}
+    .plan li:last-child{padding-bottom:.2rem;}
+    .plan li::before{left:-.25rem;top:.45rem;}
+    .section .plan .plan__ref{margin-bottom:.25rem;text-align:left;}
+    .plan__corps,.plan li:last-child .plan__corps{padding:0;border:0;}
+  }
+  @media (min-width:72rem){
+    .recherche{--max:min(96vw,100rem);--large:96rem;}
+    /* Sections à grille : l'exergue, l'index et la légende s'alignent sur la grille */
+    .recherche .section > .lead,.recherche .mots-index,.recherche .mots-legende{max-width:var(--large);}
+    .recherche .mots-index{justify-content:flex-start;}
+    .recherche .mots-legende{text-align:left !important;}
+    .recherche .grille{
+      max-width:var(--large);display:grid;align-items:start;
+      grid-template-columns:minmax(0,48rem) minmax(18rem,1fr);
+      grid-template-rows:auto 1fr;grid-template-areas:"tete marge" "texte marge";
+      column-gap:clamp(2.5rem,4vw,4.5rem);
+    }
+    .recherche .grille--apparat{grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);}
+    .grille--apparat > .grille__texte + .grille__marge{margin-top:0;}
+    .grille__tete{grid-area:tete;}
+    .grille__texte{grid-area:texte;}
+    .grille__marge{grid-area:marge;}
+    .grille__marge > :first-child{margin-top:0;}
+    .grille__marge--collante{
+      position:sticky;top:5.5rem;max-height:calc(100vh - 7rem);
+      overflow-y:auto;scrollbar-width:thin;
+    }
+    .grille__marge .sommaire ol{grid-template-columns:1fr;}
+    .recherche .mots-cartes{max-width:var(--large);margin:0 auto;grid-template-columns:1fr 1fr;}
+    .recherche .mot{grid-template-columns:1fr;grid-template-rows:none;}
+    .recherche .mot__champ{grid-column:auto;grid-row:auto;}
+    .recherche .renvois{max-width:var(--large);margin-left:auto;margin-right:auto;grid-template-columns:repeat(3,1fr);}
+    /* Thèmes : trois fiches par rangée, volets empilés (lignes d'environ 60 caractères) */
+    .recherche .themes{max-width:var(--large);margin:0 auto;display:grid;gap:1.6rem;grid-template-columns:repeat(3,1fr);}
+    .recherche .themes .theme + .theme{margin-top:0;}
+    .recherche .themes .theme__grid{grid-template-columns:1fr;}
+    .recherche .themes .theme__title{align-items:baseline;line-height:1.25;}
+    .recherche .questions{max-width:var(--large);grid-template-columns:1fr 1fr;column-gap:3.5rem;}
+  }
+</style>
+</head>
+<body class="recherche">
+<div class="grain" aria-hidden="true"></div>
+<div class="vignette" aria-hidden="true"></div>
+<div class="progress" id="progress" aria-hidden="true"></div>
+
+<header class="nav" id="nav">
+  <div class="nav__progress" id="navProgress" aria-hidden="true"></div>
+  <a class="nav__brand" href="#hero">Marc 1</a>
+  <nav class="nav__links" aria-label="Sections"><a href="#contexte">Contexte</a><a href="#arriere-plan">Arrière-plan</a><a href="#texte">Texte</a><a href="#structure">Structure</a><a href="#mots-cles">Mots-clés</a><a href="#commentateurs">Commentateurs</a><a href="#renvois">Parallèles</a><a href="#themes">Thèmes</a><a href="#reflexion">Réflexion</a></nav>
+</header>
+
+<main>
+  <section class="hero" id="hero">
+    <div class="hero__frame" aria-hidden="true"></div>
+    <p class="hero__kicker">Recherche · <span style="white-space:nowrap">Marc 1</span></p>
+    <h1 class="hero__title">L'avènement du nouveau Roi et son autorité souveraine</h1>
+    <div class="ornament" aria-hidden="true"><span>◆</span></div>
+    <p class="hero__verse"><span class="q">«</span>&nbsp;Il disait: Le temps est accompli, et le royaume de Dieu est proche. Repentez-vous, et croyez à la bonne nouvelle.&nbsp;<span class="q">»</span></p>
+    <p class="hero__ref">Marc 1.15 · NEG</p>
+    <p class="hero__series">Série : <b>L'Évangile selon Marc</b></p>
+    <p class="hero__meta">Recherche exégétique · 5 décembre 2026 · André-Guy Bruneau</p>
+    <div class="scrollcue" aria-hidden="true">↓</div>
+  </section>
+
+<article class="section section--intro reveal" id="contexte">
+<header class="sec-head"><p class="kicker">Le passage</p><h2 class="sec-title">Contexte du passage</h2><p class="ref">Marc 1</p></header>
+<div class="grille"><div class="grille__tete"><p class="lead">Marc ouvre son Évangile sans généalogie ni récit d'enfance : dès la première ligne, il proclame le « commencement de l'Evangile de Jésus-Christ, [Fils de Dieu] » (1.1) et entraîne le lecteur dans une succession rapide de scènes qui attestent l'identité divine et l'autorité cosmique du nouveau Roi.</p></div><aside class="grille__marge"><div class="verses"><figure class="verse"><p class="verse__text">Commencement de l’Evangile de Jésus-Christ, [Fils de Dieu].</p><cite class="verse__ref">Marc 1.1 · NEG</cite></figure><figure class="verse"><p class="verse__text">Selon ce qui est écrit dans Esaïe, le prophète: Voici, j’envoie devant toi mon messager, Qui préparera ton chemin;</p><cite class="verse__ref">Marc 1.2 · NEG</cite></figure><figure class="verse"><p class="verse__text">C’est la voix de celui qui crie dans le désert: Préparez le chemin du Seigneur, Aplanissez ses sentiers.</p><cite class="verse__ref">Marc 1.3 · NEG</cite></figure><figure class="verse"><p class="verse__text">Jean parut, baptisant dans le désert, et prêchant le baptême de repentance, pour le pardon des péchés.</p><cite class="verse__ref">Marc 1.4 · NEG</cite></figure><figure class="verse"><p class="verse__text">Tout le pays de Judée et tous les habitants de Jérusalem se rendaient auprès de lui; et, confessant leurs péchés, ils se faisaient baptiser par lui dans les eaux du Jourdain.</p><cite class="verse__ref">Marc 1.5 · NEG</cite></figure><figure class="verse"><p class="verse__text">Jean avait un vêtement de poils de chameau, et une ceinture de cuir autour des reins. Il se nourrissait de sauterelles et de miel sauvage.</p><cite class="verse__ref">Marc 1.6 · NEG</cite></figure><figure class="verse"><p class="verse__text">Il prêchait, disant: Il vient après moi celui qui est plus puissant que moi, et je ne suis pas digne de délier, en me baissant, la courroie de ses souliers.</p><cite class="verse__ref">Marc 1.7 · NEG</cite></figure><figure class="verse"><p class="verse__text">Moi, je vous ai baptisés d’eau; lui, il vous baptisera du Saint-Esprit.</p><cite class="verse__ref">Marc 1.8 · NEG</cite></figure><figure class="verse"><p class="verse__text">En ce temps-là, Jésus vint de Nazareth en Galilée, et il fut baptisé par Jean dans le Jourdain.</p><cite class="verse__ref">Marc 1.9 · NEG</cite></figure><figure class="verse"><p class="verse__text">Au moment où il sortait de l’eau, il vit les cieux s’ouvrir, et l’Esprit descendre sur lui comme une colombe.</p><cite class="verse__ref">Marc 1.10 · NEG</cite></figure><figure class="verse"><p class="verse__text">Et une voix fit entendre des cieux ces paroles: Tu es mon Fils bien-aimé, en toi j’ai mis toute mon affection.</p><cite class="verse__ref">Marc 1.11 · NEG</cite></figure><figure class="verse"><p class="verse__text">Aussitôt, l’Esprit poussa Jésus dans le désert,</p><cite class="verse__ref">Marc 1.12 · NEG</cite></figure><figure class="verse"><p class="verse__text">où il passa quarante jours, tenté par Satan. Il était avec les bêtes sauvages, et les anges le servaient.</p><cite class="verse__ref">Marc 1.13 · NEG</cite></figure><figure class="verse"><p class="verse__text">Après que Jean eut été livré, Jésus alla dans la Galilée, prêchant l’Evangile de Dieu.</p><cite class="verse__ref">Marc 1.14 · NEG</cite></figure><figure class="verse"><p class="verse__text">Il disait: Le temps est accompli, et le royaume de Dieu est proche. Repentez-vous, et croyez à la bonne nouvelle.</p><cite class="verse__ref">Marc 1.15 · NEG</cite></figure><figure class="verse"><p class="verse__text">Comme il passait le long de la mer de Galilée, il vit Simon et André, frère de Simon, qui jetaient un filet dans la mer; car ils étaient pêcheurs.</p><cite class="verse__ref">Marc 1.16 · NEG</cite></figure><figure class="verse"><p class="verse__text">Jésus leur dit: Suivez-moi, et je vous ferai pêcheurs d’hommes.</p><cite class="verse__ref">Marc 1.17 · NEG</cite></figure><figure class="verse"><p class="verse__text">Aussitôt, ils laissèrent leurs filets, et le suivirent.</p><cite class="verse__ref">Marc 1.18 · NEG</cite></figure><figure class="verse"><p class="verse__text">Etant allé un peu plus loin, il vit Jacques, fils de Zébédée, et Jean, son frère, qui, eux aussi, étaient dans une barque et réparaient les filets.</p><cite class="verse__ref">Marc 1.19 · NEG</cite></figure><figure class="verse"><p class="verse__text">Aussitôt, il les appela; et, laissant leur père Zébédée dans la barque avec les ouvriers, ils le suivirent.</p><cite class="verse__ref">Marc 1.20 · NEG</cite></figure><figure class="verse"><p class="verse__text">Ils se rendirent à Capernaüm. Et, le jour du sabbat, Jésus entra d’abord dans la synagogue, et il enseigna.</p><cite class="verse__ref">Marc 1.21 · NEG</cite></figure><figure class="verse"><p class="verse__text">Ils étaient frappés de sa doctrine; car il enseignait comme ayant autorité, et non pas comme les scribes.</p><cite class="verse__ref">Marc 1.22 · NEG</cite></figure><figure class="verse"><p class="verse__text">Il se trouva dans leur synagogue un homme qui avait un esprit impur, et qui s’écria:</p><cite class="verse__ref">Marc 1.23 · NEG</cite></figure><figure class="verse"><p class="verse__text">Qu’y a-t-il entre nous et toi, Jésus de Nazareth? Tu es venu pour nous perdre. Je sais qui tu es: le Saint de Dieu.</p><cite class="verse__ref">Marc 1.24 · NEG</cite></figure><figure class="verse"><p class="verse__text">Jésus le menaça, disant: Tais-toi, et sors de cet homme.</p><cite class="verse__ref">Marc 1.25 · NEG</cite></figure><figure class="verse"><p class="verse__text">Et l’esprit impur sortit de cet homme, en l’agitant avec violence, et en poussant un grand cri.</p><cite class="verse__ref">Marc 1.26 · NEG</cite></figure><figure class="verse"><p class="verse__text">Tous furent saisis de stupéfaction, de sorte qu’ils se demandaient les uns aux autres: Qu’est-ce que ceci? Une nouvelle doctrine! Il commande avec autorité même aux esprits impurs, et ils lui obéissent!</p><cite class="verse__ref">Marc 1.27 · NEG</cite></figure><figure class="verse"><p class="verse__text">Et sa renommée se répandit aussitôt dans tous les lieux environnants de la Galilée.</p><cite class="verse__ref">Marc 1.28 · NEG</cite></figure><figure class="verse"><p class="verse__text">En sortant de la synagogue, ils se rendirent avec Jacques et Jean à la maison de Simon et d’André.</p><cite class="verse__ref">Marc 1.29 · NEG</cite></figure><figure class="verse"><p class="verse__text">La belle-mère de Simon était couchée, ayant la fièvre; et aussitôt on parla d’elle à Jésus.</p><cite class="verse__ref">Marc 1.30 · NEG</cite></figure><figure class="verse"><p class="verse__text">S’étant approché, il la fit lever en lui prenant la main, et à l’instant la fièvre la quitta. Puis elle les servit.</p><cite class="verse__ref">Marc 1.31 · NEG</cite></figure><figure class="verse"><p class="verse__text">Le soir, après le coucher du soleil, on lui amena tous les malades et les démoniaques.</p><cite class="verse__ref">Marc 1.32 · NEG</cite></figure><figure class="verse"><p class="verse__text">Et toute la ville était rassemblée devant sa porte.</p><cite class="verse__ref">Marc 1.33 · NEG</cite></figure><figure class="verse"><p class="verse__text">Il guérit beaucoup de gens qui avaient diverses maladies; il chassa aussi beaucoup de démons, et il ne permettait pas aux démons de parler, parce qu’ils le connaissaient.</p><cite class="verse__ref">Marc 1.34 · NEG</cite></figure><figure class="verse"><p class="verse__text">Vers le matin, pendant qu’il faisait encore très sombre, il se leva, et sortit pour aller dans un lieu désert, où il pria.</p><cite class="verse__ref">Marc 1.35 · NEG</cite></figure><figure class="verse"><p class="verse__text">Simon et ceux qui étaient avec lui se mirent à sa recherche;</p><cite class="verse__ref">Marc 1.36 · NEG</cite></figure><figure class="verse"><p class="verse__text">et, quand ils l’eurent trouvé, ils lui dirent: Tous te cherchent.</p><cite class="verse__ref">Marc 1.37 · NEG</cite></figure><figure class="verse"><p class="verse__text">Il leur répondit: Allons ailleurs, dans les bourgades voisines, afin que j’y prêche aussi; car c’est pour cela que je suis sorti.</p><cite class="verse__ref">Marc 1.38 · NEG</cite></figure><figure class="verse"><p class="verse__text">Et il alla prêcher dans les synagogues, par toute la Galilée, et il chassa les démons.</p><cite class="verse__ref">Marc 1.39 · NEG</cite></figure><figure class="verse"><p class="verse__text">Un lépreux vint à lui; et, se jetant à genoux, il lui dit d’un ton suppliant: Si tu le veux, tu peux me rendre pur.</p><cite class="verse__ref">Marc 1.40 · NEG</cite></figure><figure class="verse"><p class="verse__text">Jésus, ému de compassion, étendit la main, le toucha, et dit: Je le veux, sois pur.</p><cite class="verse__ref">Marc 1.41 · NEG</cite></figure><figure class="verse"><p class="verse__text">Aussitôt la lèpre le quitta, et il fut purifié.</p><cite class="verse__ref">Marc 1.42 · NEG</cite></figure><figure class="verse"><p class="verse__text">Jésus le renvoya sur-le-champ, avec de sévères recommandations,</p><cite class="verse__ref">Marc 1.43 · NEG</cite></figure><figure class="verse"><p class="verse__text">et lui dit: Garde-toi de rien dire à personne; mais va te montrer au sacrificateur, et offre pour ta purification ce que Moïse a prescrit, afin que cela leur serve de témoignage.</p><cite class="verse__ref">Marc 1.44 · NEG</cite></figure><figure class="verse"><p class="verse__text">Mais cet homme, s’en étant allé, se mit à publier ouvertement la chose et à la divulguer, de sorte que Jésus ne pouvait plus entrer publiquement dans une ville. Il se tenait dehors, dans des lieux déserts, et l’on venait à lui de toutes parts.</p><cite class="verse__ref">Marc 1.45 · NEG</cite></figure></div></aside><div class="grille__texte"><div class="body"><p>Selon l'introduction de la <i>MacArthur Study Bible</i> et le sermon 41-⁠1, l'auteur est Jean-Marc, cousin de Barnabas (Colossiens 4.10), jeune aide qui avait déserté lors du premier voyage missionnaire (Actes 13.13; 15.38) avant d'être restauré et de devenir un collaborateur précieux de Paul (2 Timothée 4.11) ainsi que le « fils » spirituel et l'interprète de l'apôtre Pierre à Rome (1 Pierre 5.13). Les Pères de l'Église ancienne (Papias, Justin Martyr, Irénée, Origène, Clément et Eusèbe) attestent unanimement que Marc a mis par écrit les mémoires et la prédication oculaire de Pierre pour des croyants romains principalement d'origine païenne, probablement dans les années 50 de notre ère, avant la destruction du temple en 70 apr. J.-C. (<i>MacArthur Study Bible</i>; 41-⁠1). L'auditoire romain explique l'absence de généalogie, la traduction des termes araméens, l'explication des coutumes juives et l'usage de latinismes et de la division romaine du temps.</p><p>Le genre littéraire est celui de l'Évangile narratif à rythme vif : un récit d'action historique, rédigé pour être lu à voix haute devant un auditoire romain largement illettré, et sciemment dépouillé de longs discours au profit des actes souverains de Jésus (41-⁠1). Conformément aux règles de ce genre, chaque péricope se lit dans le dessein propre de Marc (démontrer dans les chapitres 1 à 8 que Jésus est le Christ par ses paroles et ses actes jusqu'à la confession de Pierre en 8.29, puis par sa mort et sa résurrection dans les chapitres 9 à 16) et en harmonie complémentaire avec les récits parallèles de Matthieu, Luc et Jean, tous trois inspirés indépendamment par le même Saint-Esprit (<i>MacArthur Study Bible</i>; 41-⁠1).</p><p>Les bornes du chapitre articulent deux grands ensembles : le prologue au désert (1.1-⁠13), qui présente le titre du livre, le précurseur, le baptême et la tentation de Jésus, suivi de l'inauguration du ministère public en Galilée (1.14-⁠45), où l'annonce du Royaume s'accompagne de l'appel des quatre pêcheurs, d'une journée type à Capernaüm et de la tournée galiléenne couronnée par la purification du lépreux. La note finale de 1.45, montrant Jésus contraint de rester hors des villes dans des lieux déserts tandis que les foules affluent de toutes parts, prépare immédiatement le siège de la maison de Capernaüm en Marc 2.1-⁠2.</p></div></div></div>
+</article>
+<div class="divider" aria-hidden="true"><span>◆</span></div>
+<article class="section reveal" id="arriere-plan">
+<header class="sec-head"><p class="kicker">Monde du texte</p><h2 class="sec-title">Arrière-plan historique et culturel</h2><p class="ref">Marc 1</p></header>
+<div class="grille"><div class="grille__texte"><p class="lead">Marc situe l'entrée en scène publique de Jésus autour de l'an 26 apr. J.-C., au terme de quatre siècles de silence prophétique en Israël depuis Malachie (41-⁠2, 41-⁠3). La Judée et la Galilée vivent sous la tutelle romaine, tandis que la Galilée appartient à la tétrarchie d'Hérode Antipas. Pour le lecteur romain, le terme même d'<i>euangelion</i> résonne avec les proclamations impériales : une inscription de 9 av. J.-C. dédiée à César Auguste célèbre la naissance de l'empereur comme le commencement de l'« évangile » (<i>euangelion</i>) apportant paix et ordre au monde (41-⁠2). En appliquant ce terme au singulier à Jésus-Christ, Fils de Dieu, Marc annonce l'avènement du seul véritable Roi souverain.</p><div class="body"><p>Dans le monde juif, Jean-Baptiste rompt avec le centre religieux de Jérusalem en prêchant dans le désert du Jourdain, vêtu de poils de chameau et d'une ceinture de cuir à la manière du prophète Élie (2 Rois 1.8) et nourri de sauterelles, seuls insectes purs selon Lévitique 11.22, et de miel sauvage (41-⁠2). Son baptême d'immersion constitue un choc pour les Juifs : le judaïsme ne pratiquait l'immersion unique que pour les prosélytes païens entrant dans l'alliance; appeler des fils d'Abraham à recevoir ce baptême de repentance revenait à leur demander de reconnaître qu'ils étaient spirituellement aussi impurs et éloignés de Dieu que des païens (41-⁠2). De même, Jésus vient de Nazareth, bourgade galiléenne si obscure qu'elle n'est mentionnée ni dans l'Ancien Testament, ni chez Josèphe, ni dans le Talmud, et il établit son quartier général à Capernaüm, carrefour commercial et centre de pêche prospère au bord du lac de Galilée (41-⁠3, 41-⁠4, 41-⁠5).</p><p>L'activité galiléenne s'enracine dans deux institutions majeures du judaïsme du premier siècle : la synagogue et les lois lévitiques de pureté. Nées après l'exil babylonien de 586 av. J.-C., les synagogues servaient de lieux de lecture et d'explication de la Loi le sabbat (Philon les nomme « maisons d'instruction »), d'écoles et de tribunaux locaux en semaine; il suffisait de dix hommes pour en fonder une, et un maître invité y recevait naturellement la parole (41-⁠5). Parallèlement, la lèpre décrite en Lévitique 13-⁠14 frappait le malade d'une double tragédie : destruction progressive du corps et exclusion rituelle totale hors des villes et du culte, sous la surveillance sanitaire et liturgique des sacrificateurs (41-⁠7).</p></div></div><aside class="grille__marge"><p class="marge__titre">Trois détails échappent au lecteur moderne.</p><ul class="points"><li><b>La courroie des sandales (1.7).</b> Dénouer la courroie des sandales d'un maître et laver ses pieds poussiéreux constituaient la tâche la plus basse du monde servile. Selon des sentences rabbiniques anciennes citées par MacArthur, un disciple devait rendre à son maître tous les services d'un esclave à l'exception de dénouer ses sandales, tâche jugée même au-dessous de la dignité d'un esclave hébreu (41-⁠2). En se déclarant indigne de s'abaisser jusque-là, Jean mesure l'abîme infini qui le sépare du Messie.</li><li><b>L'industrie de la pêche en Galilée (1.16-⁠20).</b> Le poisson constituait la principale source de viande du bassin méditerranéen, et le lac de Galilée comptait au moins seize ports actifs (Josèphe y réquisitionna 230 barques en 68 apr. J.-C.). Simon, André, Jacques et Jean n'étaient pas des journaliers miséreux : ils exploitaient en association une entreprise prospère dotée de barques, d'éperviers circulaires lestés (<i>amphiballō</i>) et d'ouvriers salariés auprès de Zébédée (1.20; 41-⁠4, 41-⁠6). Quitter aussitôt filets et barque représentait un renoncement économique majeur.</li><li><b>Le coucher du soleil et le sabbat (1.32).</b> Les habitants de Capernaüm attendent « le soir, après le coucher du soleil » pour apporter à Jésus les malades et les démoniaques, car le sabbat s'achevait à la tombée du jour et les prescriptions rabbiniques interdisaient de porter un fardeau ou de parcourir une longue distance avant la fin du jour saint (41-⁠6). L'afflux massif à la porte de la maison de Pierre (un complexe familial d'<i>insula</i> à une minute de la synagogue) montre l'ampleur immédiate de la renommée de Jésus.</li></ul></aside></div>
+</article>
+<div class="divider" aria-hidden="true"><span>◆</span></div>
+<article class="section reveal" id="texte">
+<header class="sec-head"><p class="kicker">Établir le texte</p><h2 class="sec-title">État du texte</h2><p class="ref">Marc 1</p></header>
+<div class="grille grille--apparat"><div class="grille__tete"><p class="lead">Les variantes qui touchent le sens, la leçon que suit la NEG79 et leur portée, puis les témoins consultés et la numérotation.</p></div><div class="grille__texte"><h3 class="marge__titre">Variantes</h3><section class="variante"><h4 class="variante__ref">Marc 1.1</h4><dl class="rangs"><div><dt class="mot__label">Leçons</dt><dd><i>Iēsou christou</i> sans apposition finale (SBLGNT, Westcott-Hort 1881, Tischendorf 8e éd.), <i>huiou theou</i> sans article (Nestle 1904, Tregelles, NA28; entre crochets dans Westcott-Hort / NA27), ou <i>huiou tou theou</i> avec article (texte byzantin RP 2005, Église orthodoxe grecque 1904, Textus Receptus 1550 et 1894).</dd></div><div><dt class="mot__label">NEG79</dt><dd>« Commencement de l’Evangile de Jésus-Christ, [Fils de Dieu]. » La NEG79 maintient le titre mais le place entre crochets pour signaler la variante; LSG, S21, Darby et NBS l'incluent sans crochets.</dd></div><div><dt class="mot__label">Portée</dt><dd class="rangs__portee">Même si la leçon courte sans <i>huiou theou</i> (SBLGNT, Westcott-Hort 1881, Tischendorf) est retenue en 1.1, la filiation divine de Jésus demeure affirmée sans équivoque dans le même chapitre par la voix du Père au baptême (1.11) et dans le reste de l'Évangile (3.11; 9.7; 15.39). MacArthur expose 1.1 avec le titre « Fils de Dieu », tel qu'il figure dans la NASB et la majorité des éditions (41-⁠1, 41-⁠2).</dd></div></dl></section><section class="variante"><h4 class="variante__ref">Marc 1.2</h4><dl class="rangs"><div><dt class="mot__label">Leçons</dt><dd><i>en tō Ēsaia tō prophētē</i>, « dans Ésaïe, le prophète » (SBLGNT, Nestle 1904, Westcott-Hort, Tregelles, Tischendorf, NA28) ou <i>en tois prophētais</i>, « dans les prophètes » (texte byzantin RP 2005, Église orthodoxe grecque 1904, Textus Receptus 1550 et 1894).</dd></div><div><dt class="mot__label">NEG79</dt><dd>« Selon ce qui est écrit dans Esaïe, le prophète » : la NEG79 suit la leçon critique (comme LSG, Darby et NBS), alors que la S21 (« dans les prophètes ») suit la leçon byzantine.</dd></div><div><dt class="mot__label">Portée</dt><dd class="rangs__portee">La citation composite qui suit associe Malachie 3.1 (v. 2) et Ésaïe 40.3 (v. 3). Avec la leçon critique « dans Ésaïe, le prophète », Marc attribue la citation double au plus marquant des deux prophètes (41-⁠2), tandis que la leçon byzantine plurielle « dans les prophètes » renvoie globalement aux écrits prophétiques sans modifier le sens de la promesse.</dd></div></dl></section><section class="variante"><h4 class="variante__ref">Marc 1.14</h4><dl class="rangs"><div><dt class="mot__label">Leçons</dt><dd><i>to euangelion tou theou</i>, « l'Évangile de Dieu » (SBLGNT, Nestle 1904, Westcott-Hort, Tregelles, Tischendorf, NA28) ou <i>to euangelion tēs basileias tou theou</i>, « l'Évangile du royaume de Dieu » (texte byzantin RP 2005, Église orthodoxe grecque 1904, Textus Receptus 1550 et 1894).</dd></div><div><dt class="mot__label">NEG79</dt><dd>« prêchant l’Evangile de Dieu. » La NEG79 suit la leçon courte (comme LSG et NBS); la S21 ajoute « [du royaume] » entre crochets et la Darby porte « l'évangile du royaume de Dieu ».</dd></div><div><dt class="mot__label">Portée</dt><dd class="rangs__portee">Aucun changement de fond : dès le verset 15, Jésus proclame explicitement que « le royaume de Dieu est proche ».</dd></div></dl></section><section class="variante"><h4 class="variante__ref">Marc 1.41</h4><dl class="rangs"><div><dt class="mot__label">Leçons</dt><dd><i>splanchnistheis</i>, « ému de compassion » (Nestle 1904, Westcott-Hort 1881 texte, Tregelles, Tischendorf, NA28, texte byzantin RP 2005, Église orthodoxe 1904, Textus Receptus) ou <i>orgistheis</i>, « saisi de colère / indigné » (SBLGNT / Holmes, marge de Westcott-Hort).</dd></div><div><dt class="mot__label">NEG79</dt><dd>« Jésus, ému de compassion » : la NEG79 suit <i>splanchnistheis</i> (comme LSG, S21 et Darby), tandis que la NBS choisit le terme neutre « Emu ».</dd></div><div><dt class="mot__label">Portée</dt><dd class="rangs__portee">La leçon <i>splanchnistheis</i>, suivie par la NASB sur laquelle prêche MacArthur (41-⁠7) et par la grande majorité des éditions comparées, met en relief la compassion qui meut Jésus vers l'exclu; la variante <i>orgistheis</i> (retenue dans le SBLGNT / Holmes et notée en marge de Westcott-Hort) exprimerait une indignation vive devant la détresse causée par la lèpre, sans rien ôter au geste immédiat de tendresse et de purification.</dd></div></dl></section></div><div class="grille__marge"><h3 class="marge__titre">Témoins consultés</h3><ul class="temoins" role="list"><li>grec : SBLGNT et son apparat (sblgntapp_Mark.txt), vérifiés sur les 45 versets du chapitre 1</li><li>éditions grecques comparées dans verses_data.json (Nestle 1904, Westcott-Hort 1881, Westcott-Hort / NA27, texte byzantin RP 2005, Église orthodoxe grecque 1904, Tischendorf 8e éd., Textus Receptus de Scrivener 1894 et Stephanus 1550)</li><li>versions françaises NEG79, LSG, S21, Darby et NBS vérifiées verset par verset</li></ul><div class="encadre"><h3 class="marge__titre">Numérotation</h3><p>Aucun écart de numérotation entre la NEG79, le SBLGNT et les sermons de MacArthur : le chapitre compte 45 versets dans tous les témoins.</p></div></div></div>
+</article>
+<div class="divider" aria-hidden="true"><span>◆</span></div>
+<article class="section reveal" id="structure">
+<header class="sec-head"><p class="kicker">Lire le texte</p><h2 class="sec-title">Structure et grammaire</h2><p class="ref">Marc 1</p></header>
+<div class="grille grille--apparat"><div class="grille__tete"><p class="lead">Le plan de la péricope, appuyé sur les marqueurs du texte, puis les observations grammaticales qui portent le sens.</p></div><div class="grille__texte"><h3 class="marge__titre">Plan de la péricope</h3><ol class="plan" role="list"><li><p class="plan__ref"><span>Marc</span> <span>1.1-⁠8</span></p><div class="plan__corps"><p class="plan__titre">Titre de l'Évangile et ministère du précurseur Jean-Baptiste au désert</p><p class="plan__marqueur"><span class="mot__label">Marqueur</span> phrase nominale inaugurale <i>Archē tou euangeliou</i> (1.1), formule prophétique « Selon ce qui est écrit » (1.2) et contraste pronominal entre <i>egō</i> (« Moi, je vous ai baptisés d'eau ») et <i>autos de</i> (« lui, il vous baptisera du Saint-Esprit », 1.8).</p></div></li><li><p class="plan__ref"><span>Marc</span> <span>1.9-⁠11</span></p><div class="plan__corps"><p class="plan__titre">Baptême de Jésus dans le Jourdain et attestation trinitaire venue des cieux</p><p class="plan__marqueur"><span class="mot__label">Marqueur</span> formule temporelle <i>en ekeinais tais hēmerais</i> (« En ce temps-là », 1.9), première occurrence de l'adverbe <i>euthys</i> (1.10) et intervention de la voix céleste du Père (1.11).</p></div></li><li><p class="plan__ref"><span>Marc</span> <span>1.12-⁠13</span></p><div class="plan__corps"><p class="plan__titre">Tentation de quarante jours au désert et service des anges</p><p class="plan__marqueur"><span class="mot__label">Marqueur</span> enchaînement immédiat <i>Kai euthys</i> (« Aussitôt », 1.12) et déplacement vers le désert sous l'impulsion de l'Esprit.</p></div></li><li><p class="plan__ref"><span>Marc</span> <span>1.14-⁠15</span></p><div class="plan__corps"><p class="plan__titre">Inauguration du ministère en Galilée et sommaire de la prédication du Royaume</p><p class="plan__marqueur"><span class="mot__label">Marqueur</span> repère historique de transition « Après que Jean eut été livré » (1.14) et double parfait suivi d'un double impératif au verset 15.</p></div></li><li><p class="plan__ref"><span>Marc</span> <span>1.16-⁠20</span></p><div class="plan__corps"><p class="plan__titre">Appel souverain des quatre premiers disciples au bord de la mer de Galilée</p><p class="plan__marqueur"><span class="mot__label">Marqueur</span> deux scènes parallèles construites en miroir : voir (<i>eiden</i>), appeler, réponse immédiate avec <i>euthys</i> et abandon (<i>aphentes</i>) des filets (1.16-⁠18) puis du père Zébédée (1.19-⁠20).</p></div></li><li><p class="plan__ref"><span>Marc</span> <span>1.21-⁠28</span></p><div class="plan__corps"><p class="plan__titre">Enseignement avec autorité et délivrance du démoniaque dans la synagogue de Capernaüm</p><p class="plan__marqueur"><span class="mot__label">Marqueur</span> changement de lieu (« Ils se rendirent à Capernaüm », 1.21) et inclusion autour de l'étonnement suscité par l'« autorité » (<i>exousia</i>, 1.22 et 1.27).</p></div></li><li><p class="plan__ref"><span>Marc</span> <span>1.29-⁠39</span></p><div class="plan__corps"><p class="plan__titre">Guérison de la belle-mère de Simon, foule du soir, prière matinale et tournée galiléenne</p><p class="plan__marqueur"><span class="mot__label">Marqueur</span> progression horaire serrée sur vingt-quatre heures : « En sortant de la synagogue » (1.29), « Le soir, après le coucher du soleil » (1.32), « Vers le matin, pendant qu'il faisait encore très sombre » (1.35), débouchant sur la mission itinérante en Galilée (1.38-⁠39).</p></div></li><li><p class="plan__ref"><span>Marc</span> <span>1.40-⁠45</span></p><div class="plan__corps"><p class="plan__titre">Purification du lépreux, ordre de silence et inversion des lieux entre Jésus et l'homme guéri</p><p class="plan__marqueur"><span class="mot__label">Marqueur</span> présent historique <i>erchetai</i> (« Un lépreux vint à lui », 1.40) et antithèse finale (1.45) où l'homme publie la nouvelle partout tandis que Jésus demeure hors des villes dans des lieux déserts.</p></div></li></ol></div><div class="grille__marge"><h3 class="marge__titre">Observations grammaticales</h3><dl class="observations"><div><dt>Marc 1.10 et 1.12</dt><dd>En 1.10, <i>schizomenous</i> est un participe présent moyen/passif accusatif masculin pluriel (« se déchirant »), complément de perception de l'aoriste <i>eiden</i> (« il vit »), qui rend l'événement vif et dramatique; <i>katabainon</i> (participe présent actif neutre) dépeint la descente de l'Esprit. En 1.12, Marc passe au présent historique actif <i>ekballei</i> (« pousse / chasse »), précédé de l'adverbe <i>euthys</i> (« aussitôt »), qui revient onze fois dans ce seul chapitre (1.10, 12, 18, 20, 21, 23, 28, 29, 30, 42, 43) pour imprimer au récit son tempo pressant.</dd></div><div><dt>Marc 1.11</dt><dd>Dans la déclaration du Père, <i>Sy ei ho Huios mou ho agapētos</i> associe le présent d'identité permanente (<i>ei</i>) à la répétition de l'article (<i>ho... ho...</i>) qui souligne le caractère unique du Fils bien-aimé. Le verbe <i>eudokēsa</i> est un aoriste indicatif actif à la première personne du singulier : probable aoriste d'état ou intemporel (traduit « j'ai mis toute mon affection » en NEG79), exprimant la complaisance établie et totale du Père envers le Fils.</dd></div><div><dt>Marc 1.15</dt><dd>La proclamation inaugurale de Jésus repose sur un équilibre remarquable de deux indicatifs parfaits suivis de deux impératifs présents : <i>Peplērōtai</i> (parfait passif de <i>plēroō</i>, « a été accompli ») et <i>ēngiken</i> (parfait actif d'<i>engizō</i>, « s'est approché ») posent le fait accompli dont les effets demeurent; <i>metanoeite</i> (« repentez-vous ») et <i>pisteuete</i> (« croyez »), deux impératifs présents actifs à la deuxième personne du pluriel, formulent la double réponse exigée par la venue du Royaume.</dd></div><div><dt>Marc 1.22</dt><dd>L'imparfait périphrastique <i>ēn gar didaskōn autous</i> (imparfait <i>ēn</i> + participe présent actif <i>didaskōn</i>) dépeint le caractère soutenu de l'enseignement de Jésus, tandis que l'imparfait moyen/passif <i>exeplēssonto</i> (« ils étaient frappés ») montre l'effet continu de stupéfaction sur l'auditoire. Le participe présent <i>echōn</i> (« ayant autorité ») fonde la différence radicale d'avec les scribes.</dd></div><div><dt>Marc 1.35 et 1.38</dt><dd>Au verset 35, trois adverbes temporels accumulés (<i>prōi ennycha lian</i>, « très tôt, encore en pleine nuit ») précèdent deux aoristes de mouvement (<i>exēlthen</i>, <i>apēlthen</i>) et aboutissent à l'imparfait <i>prosēucheto</i> (« il priait »), qui présente la prière comme une communion prolongée. Au verset 38, le subjonctif hortatif <i>Agōmen</i> (« Allons ») s'appuie sur la proposition finale <i>hina kai ekei kēryxō</i> (subjonctif aoriste actif) et sur le motif <i>eis touto gar exēlthon</i> (aoriste indicatif actif, « car c'est pour cela que je suis sorti »).</dd></div><div><dt>Marc 1.41-⁠43</dt><dd>L'enchaînement verbal du miracle concentre toute la puissance souveraine de Jésus : participes aoristes <i>splanchnistheis</i> (ou <i>orgistheis</i> selon SBLGNT) et <i>ekteinas</i>, aoriste moyen <i>hēpsato</i> (« il toucha »), présent historique <i>legei</i> (« il dit »), suivi du présent d'intention <i>Thelō</i> (« Je le veux ») et de l'impératif aoriste passif <i>katharisthēti</i> (« sois purifié »), immédiatement exaucé par les deux aoristes du verset 42 (<i>apēlthen</i>, <i>ekatharisthē</i>). Au verset 43, le participe aoriste moyen <i>embrimēsamenos</i> (« ayant sévèrement averti ») et l'aoriste actif <i>exebalen</i> (« il chassa / renvoya aussitôt ») soulignent la fermeté de l'injonction.</dd></div></dl></div></div>
+</article>
+<div class="divider" aria-hidden="true"><span>◆</span></div>
+<article class="section reveal" id="mots-cles">
+<header class="sec-head"><p class="kicker">Vocabulaire</p><h2 class="sec-title">Étude des mots-clés</h2><p class="ref">Cinq mots-clés</p></header>
+<p class="lead">Cinq mots portent le poids théologique du passage. Le sens vient du lexique; les versions montrent des rendus, non le sens.</p><nav class="mots-index" aria-label="Mots étudiés"><a href="#mot-1">Evangile</a><a href="#mot-2">s’ouvrir</a><a href="#mot-3">Repentez-vous</a><a href="#mot-4">autorité</a><a href="#mot-5">ému de compassion</a></nav><p class="mots-legende">Traductions comparées : en relief, les versions qui s'écartent de la NEG79.</p><div class="mots-cartes"><article class="mot" id="mot-1"><header class="mot__tete"><h3 class="mot__fr">Evangile</h3><p class="mot__translit">euangeliou (euangelion)</p></header><p class="mot__sens"><span class="mot__label">Sens littéral</span>bonne nouvelle, heureux message</p><p class="mot__champ"><span class="mot__label">Lexique · Thayer</span>Thayer distingue deux emplois généraux : (1) la récompense offerte pour une bonne nouvelle (2 Samuel 4.10 dans la Septante); (2) la bonne nouvelle elle-même. Dans le Nouveau Testament, le mot désigne spécifiquement la joyeuse annonce du royaume de Dieu sur le point d'être établi et de Jésus le Messie qui en est le fondateur (Marc 1.15; 8.35; 10.29), puis la proclamation du salut en Christ crucifié et ressuscité. Sur Marc 1.1, Thayer note que le terme peut viser à la fois le message proclamé sur Jésus-Christ (génitif objectif, comme en Romains 1.9) et le récit de ses paroles, de ses actes et de sa mort.<span class="mot__label" style="margin-top:.9rem">Lecture retenue</span>MacArthur souligne que dans le Nouveau Testament <i>euangelion</i> ne désigne jamais un genre livresque mais toujours le message du salut (41-⁠2). En s'appuyant sur Ésaïe 40.9 et 52.7 ainsi que sur l'inscription romaine de 9 av. J.-C. célébrant l'avènement d'Auguste, il montre que Juifs et Romains entendaient dans ce mot la proclamation officielle de l'intronisation d'un nouveau roi inaugurant une ère de paix et de salut, ici au singulier pour le seul Roi véritable (41-⁠2). En 1.14, il lit le génitif « de Dieu » comme génitif de source : la bonne nouvelle qui vient de Dieu (41-⁠4), sens que Thayer relève également pour <i>to euangelion tou Theou</i>.</p><ul class="mot__trad" aria-label="Traductions comparées"><li class="ecart"><b>S21</b> Évangile</li><li><b>NEG79</b> Evangile</li><li class="ecart"><b>Darby</b> évangile</li><li class="ecart"><b>LSG</b> Évangile</li><li class="ecart"><b>NBS</b> bonne nouvelle</li></ul></article><article class="mot" id="mot-2"><header class="mot__tete"><h3 class="mot__fr">s’ouvrir</h3><p class="mot__translit">schizomenous (schizō)</p></header><p class="mot__sens"><span class="mot__label">Sens littéral</span>fendre, déchirer en deux</p><p class="mot__champ"><span class="mot__label">Lexique · Thayer</span>Thayer définit <i>schizō</i> par « fendre, déchirer, séparer en déchirant » (en grec classique depuis Hésiode; dans la Septante pour les verbes hébreux signifiant fendre ou déchirer, dont Ésaïe 37.1). Au passif dans le Nouveau Testament, il s'emploie des rochers qui se fendent (Matthieu 27.51), des cieux qui se déchirent au baptême de Jésus (Marc 1.10), du voile du temple déchiré en deux à la croix (Marc 15.38; Matthieu 27.51; Luc 23.45), du filet qui ne se déchire pas (Jean 21.11) et, au figuré, d'une foule divisée en factions (Actes 14.4; 23.7).<span class="mot__label" style="margin-top:.9rem">Lecture retenue</span>MacArthur relève que Marc choisit ce verbe violent là où Matthieu et Luc emploient « ouvrir », créant un arc délibéré dans son Évangile entre les cieux déchirés au baptême (1.10) et le voile du temple déchiré à la mort de Jésus (15.38), en écho à la prière messianique d'Ésaïe 64.1 : « Oh! si tu déchirais les cieux, et si tu descendais! » (41-⁠3). La NBS (« se déchirer ») et la Darby (« se fendre ») conservent la force du verbe mieux que « s'ouvrir » (NEG79, LSG, S21).</p><ul class="mot__trad" aria-label="Traductions comparées"><li><b>S21</b> s’ouvrir</li><li><b>NEG79</b> s’ouvrir</li><li class="ecart"><b>Darby</b> se fendre</li><li><b>LSG</b> s’ouvrir</li><li class="ecart"><b>NBS</b> se déchirer</li></ul></article><article class="mot" id="mot-3"><header class="mot__tete"><h3 class="mot__fr">Repentez-vous</h3><p class="mot__translit">metanoeite (metanoeō)</p></header><p class="mot__sens"><span class="mot__label">Sens littéral</span>changer de pensée, se repentir</p><p class="mot__champ"><span class="mot__label">Lexique · Thayer</span>Thayer définit <i>metanoeō</i> par « changer d'avis, se repentir », spécialement de ceux qui, conscients de leurs péchés et avec des signes manifestes de tristesse, cherchent le pardon de Dieu, et plus précisément « changer de disposition mentale pour le mieux, s'amender de tout cœur avec horreur de ses péchés passés », en citant expressément Marc 1.15 aux côtés de Matthieu 3.2 et 4.17. Le verbe indique une direction spirituelle : se détourner du mal et se tourner vers Dieu (Actes 8.22; 26.20).<span class="mot__label" style="margin-top:.9rem">Lecture retenue</span>MacArthur associe étroitement <i>metanoeō</i> (1.15) et <i>metanoia</i> (1.4) : il ne s'agit ni d'un regret superficiel ni d'un rite extérieur, mais d'un retournement délibéré et complet qui abandonne le péché pour se tourner vers Dieu et porter des fruits dignes de la repentance, inséparable de la foi objective en la personne et l'œuvre de Christ (41-⁠2, 41-⁠4). Le lexique et l'exposition concordent pleinement; les rendus modernes (« Changez d'attitude » en S21, « Changez radicalement » en NBS) cherchent à restituer l'idée de retournement intérieur.</p><ul class="mot__trad" aria-label="Traductions comparées"><li class="ecart"><b>S21</b> Changez d’attitude</li><li><b>NEG79</b> Repentez-vous</li><li><b>Darby</b> repentez-vous</li><li><b>LSG</b> Repentez-vous</li><li class="ecart"><b>NBS</b> Changez radicalement</li></ul></article><article class="mot" id="mot-4"><header class="mot__tete"><h3 class="mot__fr">autorité</h3><p class="mot__translit">exousian (exousia)</p></header><p class="mot__sens"><span class="mot__label">Sens littéral</span>droit, pouvoir légitime, souveraineté</p><p class="mot__champ"><span class="mot__label">Lexique · Thayer</span>Thayer organise le champ d'<i>exousia</i> en quatre grandes acceptions : (1) liberté de choix, permission; (2) capacité physique ou mentale et poids exercé, en citant explicitement Marc 1.22 (<i>exousian echein</i>, le poids et la puissance de l'enseignement de Jésus) et Marc 1.27 (<i>kat' exousian</i>, avec puissance); (3) droit et autorité légitime, dont l'autorité divine conférée à Jésus comme Messie (Marc 2.10; 11.28); (4) pouvoir de gouvernement et de juridiction auquel tous doivent se soumettre (Matthieu 28.18; Marc 6.7).<span class="mot__label" style="margin-top:.9rem">Lecture retenue</span>MacArthur expose <i>exousia</i> en Marc 1.22 et 1.27 comme le droit souverain, la juridiction et la domination absolue du Fils de Dieu : Jésus enseigne sans jamais s'appuyer sur des citations rabbiniques, avec une vérité absolue, claire et convaincante, et il commande aux esprits impurs sans formule ni incantation (41-⁠5). Cette lecture conjoint les sens 2, 3 et 4 de Thayer pour rendre compte de l'étonnement redoublé de la synagogue.</p><ul class="mot__trad" aria-label="Traductions comparées"><li><b>S21</b> autorité</li><li><b>NEG79</b> autorité</li><li><b>Darby</b> autorité</li><li><b>LSG</b> autorité</li><li><b>NBS</b> autorité</li></ul></article><article class="mot" id="mot-5"><header class="mot__tete"><h3 class="mot__fr">ému de compassion</h3><p class="mot__translit">splanchnistheis (splanchnizomai)</p></header><p class="mot__sens"><span class="mot__label">Sens littéral</span>ému jusqu'aux entrailles, pris de compassion</p><p class="mot__champ"><span class="mot__label">Lexique · Thayer</span>Thayer définit <i>splanchnizomai</i> par « être remué dans ses entrailles » (siège antique de l'affection et de la pitié), d'où « être ému de compassion, avoir pitié ». Il relève que le participe aoriste passif <i>splanchnistheis</i> accompagne un verbe fini d'action en Matthieu 20.34 et Marc 1.41, ainsi que dans d'autres récits évangéliques de miséricorde (Marc 6.34; Luc 7.13; 10.33; 15.20).<span class="mot__label" style="margin-top:.9rem">Lecture retenue</span>Suivant la leçon majoritaire <i>splanchnistheis</i> (voir l'état du texte pour la variante <i>orgistheis</i> retenue par le SBLGNT), MacArthur souligne que la seule cause de la guérison du lépreux n'est pas le degré de foi de cet homme mais la compassion souveraine du cœur de Dieu qui ressent la douleur causée par le péché et l'isolement (41-⁠7). Cette compassion se traduit aussitôt par le toucher volontaire de l'intouchable et la parole créatrice « Je le veux, sois pur ».</p><ul class="mot__trad" aria-label="Traductions comparées"><li class="ecart"><b>S21</b> Rempli de compassion</li><li><b>NEG79</b> ému de compassion</li><li><b>Darby</b> ému de compassion</li><li><b>LSG</b> ému de compassion</li><li class="ecart"><b>NBS</b> Emu</li></ul></article></div>
+</article>
+<div class="divider" aria-hidden="true"><span>◆</span></div>
+<article class="section reveal" id="commentateurs">
+<header class="sec-head"><p class="kicker">Perspective MacArthur</p><h2 class="sec-title">Apports des commentateurs</h2><p class="ref">Marc 1</p></header>
+<div class="grille"><div class="grille__tete"><p class="lead">Marc 1 pose la thèse centrale de tout l'Évangile : Jésus-Christ est le nouveau Roi, le Fils de Dieu, investi d'une autorité cosmique absolue sur Satan, le péché, les pécheurs, les démons et la maladie, venu d'abord pour prêcher la bonne nouvelle du salut (41-⁠1 à 41-⁠7).</p></div><aside class="grille__marge grille__marge--collante"><nav class="sommaire" aria-label="Dans cette section"><p class="sommaire__titre">Dans cette section</p><ol><li><a href="#t1-marc-1-1-8-le-nouveau-roi-et-son-heraut-promis"><span class="sommaire__ref">Marc 1.1-⁠8</span><span class="sommaire__lib">Le nouveau Roi et son héraut promis</span></a></li><li><a href="#t2-marc-1-9-11-le-couronnement-trinitaire-du-roi"><span class="sommaire__ref">Marc 1.9-⁠11</span><span class="sommaire__lib">Le couronnement trinitaire du Roi</span></a></li><li><a href="#t3-marc-1-12-20-victoire-sur-satan-message-du-royaume-et-appel-des-disciples"><span class="sommaire__ref">Marc 1.12-⁠20</span><span class="sommaire__lib">Victoire sur Satan, message du Royaume et appel des disciples</span></a></li><li><a href="#t4-marc-1-21-28-l-autorite-cosmique-qui-fait-crier-les-demons"><span class="sommaire__ref">Marc 1.21-⁠28</span><span class="sommaire__lib">L'autorité cosmique qui fait crier les démons</span></a></li><li><a href="#t5-marc-1-40-45-la-compassion-souveraine-et-l-echange-avec-le-lepreux"><span class="sommaire__ref">Marc 1.40-⁠45</span><span class="sommaire__lib">La compassion souveraine et l'échange avec le lépreux</span></a></li></ol></nav><details class="sources"><summary><span class="sources__niveau">Niveau 1</span>Sources de l'exposition : sept sermons Grace to You</summary><div class="sources__corps"><p>Niveau 1 : sermons Grace to You sur Marc 1 (41-⁠1 à 41-⁠7) et introduction de la MacArthur Study Bible</p><div class="table-wrap"><table class="mots"><thead><tr><th scope="col">Code</th><th scope="col">Sermon</th><th scope="col">Passage</th></tr></thead><tbody><tr><th scope="row"><span class="mot-fr">41-1</span></th><td><a href="https://www.gty.org/sermons/41-1" target="_blank" rel="noopener">Mark, the Restored Deserter</a></td><td>Mc 1.1</td></tr><tr><th scope="row"><span class="mot-fr">41-2</span></th><td><a href="https://www.gty.org/sermons/41-2" target="_blank" rel="noopener">The Herald of the New King</a></td><td>Mc 1.1-⁠8</td></tr><tr><th scope="row"><span class="mot-fr">41-3</span></th><td><a href="https://www.gty.org/sermons/41-3" target="_blank" rel="noopener">The Significance of Jesus’ Baptism</a></td><td>Mc 1.9-⁠11</td></tr><tr><th scope="row"><span class="mot-fr">41-4</span></th><td><a href="https://www.gty.org/sermons/41-4" target="_blank" rel="noopener">Jesus’ Strategy for Effective Ministry</a></td><td>Mc 1.12-⁠20</td></tr><tr><th scope="row"><span class="mot-fr">41-5</span></th><td><a href="https://www.gty.org/sermons/41-5" target="_blank" rel="noopener">Cosmic Authority</a></td><td>Mc 1.21-⁠28</td></tr><tr><th scope="row"><span class="mot-fr">41-6</span></th><td><a href="https://www.gty.org/sermons/41-6" target="_blank" rel="noopener">Kingdom Power</a></td><td>Mc 1.29-⁠39</td></tr><tr><th scope="row"><span class="mot-fr">41-7</span></th><td><a href="https://www.gty.org/sermons/41-7" target="_blank" rel="noopener">Jesus Trades Places with a Leper</a></td><td>Mc 1.40-⁠45</td></tr></tbody></table></div></div></details></aside><div class="grille__texte"><div class="body"><h3 class="intertitre" id="t1-marc-1-1-8-le-nouveau-roi-et-son-heraut-promis"><span class="intertitre__ref">Marc 1.1-⁠8</span>Le nouveau Roi et son héraut promis</h3><p>Dans les sermons 41-⁠1 et 41-⁠2, MacArthur présente Marc 1.1 comme le titre de toute l'œuvre : « le commencement de l'Évangile de Jésus-Christ, Fils de Dieu », un commencement dont l'histoire se prolonge dans les Actes et jusqu'à l'établissement du règne éternel. Le nom humain Jésus (« l'Éternel sauve »), le titre royal Christ (« l'Oint », le Roi) et la filiation divine (« Fils de Dieu », coégal et coéternel avec Dieu) annoncent un Roi infiniment supérieur à César (41-⁠2). Parce qu'aucun roi n'arrive sans héraut officiel dans le monde antique, Marc ouvre par la seule citation vétérotestamentaire de son prologue, combinant Malachie 3.1 et Ésaïe 40.3 sous le nom du prophète majeur Ésaïe : or, puisque Malachie 3.1 déclare que le messager prépare le chemin devant l'Éternel lui-même et qu'Ésaïe 40.3 annonce « le chemin du Seigneur » (Yahvé), celui que Jean précède est Dieu lui-même venu en chair (41-⁠2). Vêtu comme Élie dans le désert, Jean appelle un Israël orgueilleux à se soumettre à un baptême de repentance semblable au baptême des prosélytes païens afin d'échapper au jugement, tout en s'effaçant complètement devant celui qui baptisera dans le Saint-Esprit pour opérer la transformation intérieure de la nouvelle naissance (41-⁠2).</p><h3 class="intertitre" id="t2-marc-1-9-11-le-couronnement-trinitaire-du-roi"><span class="intertitre__ref">Marc 1.9-⁠11</span>Le couronnement trinitaire du Roi</h3><p>Le sermon 41-⁠3 expose le baptême de Jésus comme son couronnement public et son inauguration officielle vers l'âge de trente ans. Alors que Jean hésitait devant l'homme sans péché (Matthieu 3.14), Jésus se soumet au baptême pour « accomplir tout ce qui est juste » : il manifeste ainsi sa justice active (obéissance totale à tout commandement de Dieu, qui sera imputée aux croyants) et préfigure symboliquement sa justice passive en s'identifiant aux pécheurs qu'il sauvera à la croix (41-⁠3). La sortie de l'eau déclenche une double attestation divine, visible et audible : les cieux se déchirent (<i>schizō</i>, répondant à Ésaïe 64.1), l'Esprit descend délicatement « comme une colombe » pour l'oindre sans mesure (Ésaïe 11.1-⁠2; 42.1; Jean 3.34) et assurer la médiation entre sa nature divine et sa nature humaine durant son ministère terrestre (MacArthur cite ici John Owen et George Smeaton, 41-⁠3), et la voix du Père le proclame son Fils unique bien-aimé en qui il met toute son affection (Psaume 2.7; Ésaïe 42.1). C'est précisément à ce baptême que Jésus renverra plus tard les chefs d'Israël en Marc 11.27-⁠33 lorsqu'ils contesteront son autorité (41-⁠3).</p><h3 class="intertitre" id="t3-marc-1-12-20-victoire-sur-satan-message-du-royaume-et-appel-des-disciples"><span class="intertitre__ref">Marc 1.12-⁠20</span>Victoire sur Satan, message du Royaume et appel des disciples</h3><p>Dans le sermon 41-⁠4, MacArthur montre comment ces trois brèves péricopes, séparées par les mois du ministère judéen que Marc passe sous silence, démontrent l'autorité du nouveau Roi sur trois domaines : sur Satan (1.12-⁠13), sur le péché par l'Évangile (1.14-⁠15) et sur les pécheurs par son appel souverain (1.16-⁠20). Aussitôt après son couronnement, l'Esprit pousse (<i>ekballō</i>) Jésus au désert sauvage, lieu d'isolement absolu opposé à l'Éden d'Adam, où, affaibli par quarante jours de jeûne, il repousse l'assaut de Satan qui cherche à lui faire abandonner son humiliation et la croix; le service des anges au terme de l'épreuve le nourrit et confirme l'approbation du Père (41-⁠4). Après l'arrestation de Jean, Jésus proclame en Galilée le moment décisif fixé par Dieu (<i>kairos</i>) et la venue du Royaume de Dieu, dont MacArthur distingue trois dimensions : le royaume spirituel présent dans le cœur des croyants, le royaume millénaire terrestre à venir et le royaume éternel (41-⁠4). L'entrée dans ce Royaume exige un message simple et sans compromis : se repentir et croire à la bonne nouvelle. Puis Jésus exerce son appel souverain et irrésistible sur quatre pêcheurs prospères (Simon, André, Jacques et Jean), posant le modèle durable du ministère fidèle : sainteté d'âme, simplicité du message et choix de successeurs fidèles (41-⁠4).</p><h3 class="intertitre" id="t4-marc-1-21-28-l-autorite-cosmique-qui-fait-crier-les-demons"><span class="intertitre__ref">Marc 1.21-⁠28</span>L'autorité cosmique qui fait crier les démons</h3><p>Le sermon 41-⁠5 oppose deux réactions saisissantes dans la synagogue de Capernaüm : la foule est stupéfaite (<i>ekplēssō</i>) sans savoir qui est Jésus, tandis que le démon est terrifié parce qu'il sait exactement qui se tient devant lui (« le Saint de Dieu », 1.24). Dans la première moitié de Marc, les démons sont les seuls à reconnaître sans hésitation l'identité de Jésus (41-⁠5). MacArthur relève quatre facettes de son autorité cosmique qui brisent la couverture religieuse du démon et le font hurler : l'autorité de sa Parole de vérité, qui détruit les mensonges de Satan sans citer les rabbins; l'autorité de son jugement, puisque les démons connaissent l'étang de feu qui les attend; l'autorité de sa pureté absolue face à un esprit impur; et l'autorité souveraine de sa puissance, qui ordonne sans incantation ni rituel d'exorcisme « Tais-toi, et sors de cet homme » (41-⁠5). Jésus refuse la publicité des démons et rappelle ainsi qu'il ne suffit pas d'être étonné par lui : les foules simplement stupéfaites et les démons terrifiés partagent la même perdition sans la repentance et la foi (41-⁠5).</p><p class="p-cle"><b>Marc 1.29-⁠39 · la preuve de sa personne, la puissance de la prière et la priorité de la prédication</b></p><p>Dans le sermon 41-⁠6, MacArthur structure cette journée sabbatique et le lendemain matin autour de trois axes : la preuve de sa personne par les miracles (1.29-⁠34), la puissance de son action par la prière (1.35) et la priorité de sa mission par la prédication (1.36-⁠39). La guérison instantanée et totale de la belle-mère de Simon, immédiatement capable de servir le repas, puis celle de toute la ville rassemblée après le coucher du soleil, illustrent les six marques constantes des guérisons de Jésus : accomplies d'un mot ou d'un toucher, instantanées, totales sans convalescence, accordées à tous sans condition de foi préalable, portant sur des maladies organiques et allant jusqu'à la résurrection des morts (41-⁠6). Ces miracles servaient à authentifier le Messie et sa Parole avant l'achèvement de l'Écriture du Nouveau Testament, montrant son pouvoir sur les effets spirituels et physiques de la chute (41-⁠6). Dès l'aube encore sombre, Jésus se retire dans un lieu désert pour prier, manifestant sa dépendance humaine envers la volonté du Père et la puissance de l'Esprit (41-⁠6). Quand Simon tente de le ramener vers la foule enthousiaste, Jésus tranche en donnant la raison ultime de sa venue : « Allons ailleurs, dans les bourgades voisines, afin que j'y prêche aussi; car c'est pour cela que je suis sorti » (1.38; 41-⁠6).</p><h3 class="intertitre" id="t5-marc-1-40-45-la-compassion-souveraine-et-l-echange-avec-le-lepreux"><span class="intertitre__ref">Marc 1.40-⁠45</span>La compassion souveraine et l'échange avec le lépreux</h3><p>Le sermon 41-⁠7 expose la purification du lépreux comme une démonstration de compassion créatrice et une image saisissante de la substitution. Brisant l'exclusion rituelle de Lévitique 13, cet homme « couvert de lèpre » (Luc 5.12) reconnaît la puissance de Jésus tout en s'en remettant à sa volonté souveraine (« Si tu le veux, tu peux me rendre pur », 1.40). Ému de compassion, Jésus étend la main et touche l'intouchable sans pouvoir être souillé, puis le purifie instantanément et totalement par sa parole créatrice, au point qu'il soit aussitôt apte à marcher jusqu'à Jérusalem (41-⁠7). Jésus lui adresse un avertissement sévère (<i>embrimaomai</i>) assorti de deux ordres : ne rien dire à personne et se présenter au sacrificateur selon Lévitique 14 afin que le miracle serve de témoignage irréfutable aux prêtres (41-⁠7). En désobéissant pour proclamer partout sa guérison, l'homme révèle la fragilité de sa soumission et provoque une hystérie populaire autour des guérisons qui empêche Jésus d'entrer publiquement dans les villes. Ainsi se produit le renversement de 1.45 : le lépreux, autrefois banni au désert, rentre librement dans la société, tandis que Jésus est relégué dans les lieux déserts. MacArthur voit dans cet échange une image puissante de la croix, où le Fils de Dieu a pris la place d'exclu des pécheurs pour les introduire dans la présence de Dieu (41-⁠7).</p></div><p class="marge__titre">Indices du texte</p><ul class="points"><li><b>Marc 1.2-⁠3 et 1.7-⁠8.</b> Les citations de Malachie 3.1 et d'Ésaïe 40.3 identifient celui dont Jean prépare la voie au « Seigneur » lui-même, et Jean confirme cet écart infini en opposant son baptême d'eau au baptême dans le Saint-Esprit accompli par celui qui vient après lui.</li><li><b>Marc 1.10-⁠11.</b> Le déchirement des cieux (<i>schizomenous</i>), la descente visible de l'Esprit et la voix céleste du Père (« Tu es mon Fils bien-aimé ») réunissent les trois personnes de la Trinité pour attester publiquement la filiation divine et l'onction messianique de Jésus.</li><li><b>Marc 1.15.</b> Les deux parfaits (« Le temps est accompli », « le royaume de Dieu est proche ») fondent directement les deux impératifs présents (« Repentez-vous, et croyez à la bonne nouvelle »), reliant l'annonce du Royaume à l'appel personnel à la conversion.</li><li><b>Marc 1.22 et 1.27.</b> La reprise du mot <i>exousia</i> (« autorité ») encadre la scène de la synagogue de Capernaüm et unit indissociablement la parole doctrinale de Jésus et son commandement souverain sur les esprits impurs.</li><li><b>Marc 1.35-⁠38.</b> Jésus quitte délibérément une ville entière qui le cherche pour des guérisons et explicite sa priorité par une clause finale et causale : « afin que j'y prêche aussi; car c'est pour cela que je suis sorti ».</li><li><b>Marc 1.41-⁠45.</b> Le contraste entre l'ordre strict de Jésus (« Garde-toi de rien dire à personne », 1.44) et son résultat après la désobéissance de l'homme (« Jésus ne pouvait plus entrer publiquement dans une ville. Il se tenait dehors, dans des lieux déserts », 1.45) démontre que la foule recherchait le thaumaturge plutôt que le prédicateur.</li></ul></div></div>
+</article>
+<div class="divider" aria-hidden="true"><span>◆</span></div>
+<article class="section reveal" id="renvois">
+<header class="sec-head"><p class="kicker">Échos bibliques</p><h2 class="sec-title">Renvois et passages parallèles</h2><p class="ref">Sept passages</p></header>
+<p class="lead">Sept passages éclairent le texte.</p><div class="renvois"><article class="renvoi"><div class="renvoi__head"><span class="renvoi__ref">Malachie 3.1 et Ésaïe 40.3</span><span class="renvoi__tag">Citation ou allusion</span></div><p class="renvoi__desc">Marc 1.2-⁠3 réunit deux oracles sous le nom du prophète majeur Ésaïe, dans une forme grecque propre à l'évangéliste : au verset 2, une citation interprétative de Malachie 3.1 où le pronom de première personne du texte hébreu (« devant moi ») devient deuxième personne (« devant toi... ton chemin ») pour faire du Père celui qui s'adresse au Fils; au verset 3, une reprise en grec d'Ésaïe 40.3 (« voix de celui qui crie dans le désert... aplanissez ses sentiers »). Dans leur contexte d'origine, Ésaïe 40 annonce le retour d'exil et la venue royale de l'Éternel et Malachie 3 l'arrivée soudaine du Seigneur dans son temple; Marc applique les deux prophéties à l'accomplissement en Jean-Baptiste et en Jésus, Dieu venu en chair (41-⁠2).</p></article><article class="renvoi"><div class="renvoi__head"><span class="renvoi__ref">Psaume 2.7 et Ésaïe 42.1</span><span class="renvoi__tag">Citation ou allusion</span></div><p class="renvoi__desc">La voix céleste de Marc 1.11 (« Tu es mon Fils bien-aimé, en toi j'ai mis toute mon affection ») reprend en grec les mots messianiques du Psaume 2.7 (psaume royal d'intronisation : « Tu es mon fils ») et l'oracle du Serviteur d'Ésaïe 42.1 (« mon élu, en qui mon âme prend plaisir », sur lequel repose l'hébreu de la complaisance divine). Marc rassemble ainsi dans une même proclamation céleste l'identité royale et la perfection sans péché du Serviteur oint de l'Esprit (41-⁠3).</p></article><article class="renvoi"><div class="renvoi__head"><span class="renvoi__ref">Ésaïe 64.1</span><span class="renvoi__tag">Arrière-plan AT</span></div><p class="renvoi__desc">Le cri prophétique d'Ésaïe 64.1 (cité par MacArthur en 41-⁠3 : « Oh! si tu déchirais les cieux et descendais! ») éclaire directement le choix par Marc du verbe fort <i>schizō</i> (« déchirer ») en 1.10 lors de l'irruption publique de Dieu au baptême de Jésus après quatre siècles de silence (41-⁠3).</p></article><article class="renvoi"><div class="renvoi__head"><span class="renvoi__ref">Lévitique 13.45-⁠46 et 14.1-⁠32</span><span class="renvoi__tag">Arrière-plan AT</span></div><p class="renvoi__desc">La loi de Moïse prescrivait l'isolement du lépreux hors du camp (« Impur! Impur! ») ainsi que l'examen sacerdotal et les offrandes de purification après guérison; c'est précisément à ce code que Jésus renvoie l'homme purifié en 1.44 « afin que cela leur serve de témoignage » (41-⁠7).</p></article><article class="renvoi"><div class="renvoi__head"><span class="renvoi__ref">Matthieu 3.1-⁠4.22 et Luc 3.1-⁠5.16</span><span class="renvoi__tag">Parallèle direct</span></div><p class="renvoi__desc">Les synoptiques confirment et complètent chaque séquence de Marc 1 : le dialogue de Jean avec Jésus au baptême (Matthieu 3.14-⁠15), le contenu des trois tentations au désert (Matthieu 4.1-⁠11; Luc 4.1-⁠13), la « forte fièvre » de la belle-mère de Simon et le fait que Jésus guérissait « chacun d'eux » (Luc 4.38-⁠40), ainsi que l'état avancé de l'homme « couvert de lèpre » (Luc 5.12).</p></article><article class="renvoi"><div class="renvoi__head"><span class="renvoi__ref">Marc 11.27-⁠33</span><span class="renvoi__tag">Lien thématique</span></div><p class="renvoi__desc">Lorsque les chefs religieux contestent l'autorité (<i>exousia</i>) de Jésus au temple, celui-ci les renvoie directement au baptême de Jean, confirmant que l'attestation céleste de Marc 1.9-⁠11 constitue le fondement public de toute son autorité (41-⁠3).</p></article><article class="renvoi"><div class="renvoi__head"><span class="renvoi__ref">Marc 15.38-⁠39</span><span class="renvoi__tag">Lien thématique</span></div><p class="renvoi__desc">Le verbe <i>schizō</i> (« déchirer ») et le titre « Fils de Dieu » reviennent en miroir à la mort de Jésus : les cieux déchirés et la voix du Père au début de l'Évangile (1.1, 10-⁠11) répondent au voile du temple déchiré et à la confession du centenier romain au pied de la croix (41-⁠3).</p></article></div>
+</article>
+<div class="divider" aria-hidden="true"><span>◆</span></div>
+<article class="section reveal" id="themes">
+<header class="sec-head"><p class="kicker">Doctrine</p><h2 class="sec-title">Thèmes théologiques</h2><p class="ref">Quatre axes</p></header>
+<p class="lead">Pour chaque thème, ce que le texte affirme, puis ce qu'il demande à l'assemblée.</p><div class="themes"><section class="theme"><h3 class="theme__title">La divinité et l'intronisation trinitaire de Jésus-Christ</h3><div class="theme__grid"><div class="theme__part"><p class="theme__label">Dans le texte</p><p>Marc annonce l'« Evangile de Jésus-Christ, [Fils de Dieu] » (1.1), applique à Jésus les prophéties annonçant la venue du Seigneur lui-même (1.2-⁠3), le montre baptisant du Saint-Esprit (1.8), oint de l'Esprit qui descend sur lui et déclaré par la voix du Père « mon Fils bien-aimé, en toi j'ai mis toute mon affection » (1.10-⁠11), puis reconnu par l'esprit impur comme « le Saint de Dieu » (1.24).</p></div><div class="theme__part"><p class="theme__label">Ancrage doctrinal</p><p>Christologie et théologie propre : pleine déité du Fils, Trinité manifestée dans l'histoire et impeccabilité de Christ (<i>Biblical Doctrine</i>; 41-⁠2, 41-⁠3).</p></div><div class="theme__part"><p class="theme__label">Révélation progressive</p><p>Après les annonces de l'Ancien Testament promettant que l'Éternel lui-même viendrait visiter son peuple et que le Serviteur messianique porterait l'Esprit (Ésaïe 40.3, 9; 42.1; Malachie 3.1; Psaume 2.7), Marc 1 révèle que ce Roi divin est présent en la personne historique de Jésus de Nazareth, avant que la croix et la résurrection n'achèvent cette démonstration (15.39; Romains 1.4).</p></div><div class="theme__part theme__part--app"><p class="theme__label">Pour votre assemblée</p><p>La foi chrétienne ne repose pas sur un simple maître de morale : l'assemblée est appelée à confesser et à adorer Jésus comme Dieu le Fils, souverain sur toute la création, devant qui l'étonnement superficiel ne suffit pas.</p></div></div></section><section class="theme"><h3 class="theme__title">L'autorité souveraine du Roi sur le royaume des ténèbres et la malédiction</h3><div class="theme__grid"><div class="theme__part"><p class="theme__label">Dans le texte</p><p>Jésus résiste quarante jours à la tentation de Satan au désert (1.12-⁠13), enseigne « comme ayant autorité » (1.22), réduit au silence et expulse l'esprit impur d'un seul ordre (1.25-⁠27), fait disparaître instantanément la fièvre et diverses maladies (1.30-⁠34) et purifie le lépreux par un toucher et une parole (1.41-⁠42).</p></div><div class="theme__part"><p class="theme__label">Ancrage doctrinal</p><p>Christologie et pneumatologie : victoire de Christ sur Satan et rôle d'authentification des miracles à l'ère fondatrice, dans la perspective cessationniste de MacArthur (<i>Biblical Doctrine</i>; 41-⁠5, 41-⁠6).</p></div><div class="theme__part"><p class="theme__label">Révélation progressive</p><p>Annoncé dès Genèse 3.15 comme celui qui écraserait la tête du serpent et en Ésaïe 53.4 comme celui qui porte nos infirmités, Jésus manifeste ici les prémices de sa victoire sur les effets spirituels et physiques de la chute, que sa résurrection et son règne à venir mèneront à leur consommation définitive.</p></div><div class="theme__part theme__part--app"><p class="theme__label">Pour votre assemblée</p><p>Les miracles de Marc 1 ne promettent pas une guérison physique garantie dans cette vie, mais ils assurent le croyant que le Christ auquel il appartient a déjà vaincu Satan et possède toute puissance pour ressusciter son corps dans la gloire.</p></div></div></section><section class="theme"><h3 class="theme__title">L'Évangile du Royaume, la repentance et la priorité de la prédication</h3><div class="theme__grid"><div class="theme__part"><p class="theme__label">Dans le texte</p><p>Jean prêche « le baptême de repentance, pour le pardon des péchés » (1.4); Jésus proclame « l'Evangile de Dieu » en déclarant « Le temps est accompli, et le royaume de Dieu est proche. Repentez-vous, et croyez à la bonne nouvelle » (1.14-⁠15), puis affirme qu'il est sorti pour prêcher dans les bourgades voisines (1.38).</p></div><div class="theme__part"><p class="theme__label">Ancrage doctrinal</p><p>Sotériologie et eschatologie : salut sous la seigneurie de Christ (repentance et foi indissociables), priorité de la prédication expositive et trois dimensions du Royaume (spirituel, millénaire, éternel) dans <i>Biblical Doctrine</i> (41-⁠4, 41-⁠6).</p></div><div class="theme__part"><p class="theme__label">Révélation progressive</p><p>La promesse vétérotestamentaire du règne de Dieu et du pardon (Ésaïe 40; Jérémie 31) atteint son heure décisive (<i>kairos</i>) dans le ministère de Jésus; les Actes et les épîtres expliqueront ensuite comment ce salut repose sur la mort expiatoire et la résurrection du Roi.</p></div><div class="theme__part theme__part--app"><p class="theme__label">Pour votre assemblée</p><p>À l'exemple de Jésus qui quitte la popularité des guérisons pour prêcher, l'Église ne doit jamais substituer le sensationnel ou le pragmatisme à la proclamation claire de l'Évangile appelant à la repentance et à la foi.</p></div></div></section><section class="theme"><h3 class="theme__title">L'appel souverain à suivre Christ et le coût de l'obéissance</h3><div class="theme__grid"><div class="theme__part"><p class="theme__label">Dans le texte</p><p>Jésus commande à Simon, André, Jacques et Jean : « Suivez-moi, et je vous ferai pêcheurs d'hommes » (1.17), et « aussitôt » ils laissent leurs filets, leur barque et leur père pour le suivre (1.18-⁠20); à l'inverse, le lépreux purifié désobéit à l'ordre formel de silence et entrave la circulation publique de Jésus dans les villes (1.43-⁠45).</p></div><div class="theme__part"><p class="theme__label">Ancrage doctrinal</p><p>Sotériologie : appel souverain de Dieu, obéissance comme marque de la foi véritable et dépendance de la prière (<i>Biblical Doctrine</i>; <i>The Gospel According to Jesus</i>; 41-⁠4, 41-⁠7).</p></div><div class="theme__part"><p class="theme__label">Révélation progressive</p><p>Contrairement aux disciples des rabbins qui choisissaient leur maître pour étudier la Torah, Jésus appelle souverainement les siens à s'attacher à sa propre personne, préparant l'envoi des Douze en Marc 3.13-⁠19 et la grande mission d'évangélisation des nations.</p></div><div class="theme__part theme__part--app"><p class="theme__label">Pour votre assemblée</p><p>Répondre à l'appel de Jésus ne s'accomplit pas par la force humaine mais par sa grâce souveraine qui arrache le cœur à ses sécurités; l'attachement authentique se vérifie moins par l'enthousiasme émotionnel que par l'obéissance concrète à sa Parole.</p></div></div></section></div>
+</article>
+<div class="divider" aria-hidden="true"><span>◆</span></div>
+<article class="section section--conclusion reveal" id="reflexion">
+<header class="sec-head"><p class="kicker">Vers la chaire</p><h2 class="sec-title">Pistes de réflexion</h2><p class="ref">Six questions</p></header>
+<p class="lead">Non des réponses toutes faites, mais les tensions que la prédication devra tenir.</p><ol class="questions"><li>En Marc 1.1, <i>euangelion</i> annonçait aux lecteurs romains l'intronisation d'un nouveau roi face à César : votre prédication présente-t-elle l'Évangile comme la proclamation royale du Fils de Dieu qui exige soumission, ou seulement comme une offre de bien-être personnel?</li><li>Jésus sans péché se fait baptiser par Jean dans le Jourdain (1.9-⁠11) pour s'identifier aux pécheurs et accomplir toute justice : comment ferez-vous saisir à votre assemblée le lien entre l'obéissance parfaite de la vie de Christ et sa substitution à la croix?</li><li>Dans la synagogue de Capernaüm, la foule est stupéfaite (1.22, 27) tandis que le démon est terrifié (1.24) : comment confronterez-vous les auditeurs qui admirent l'enseignement de Jésus sans jamais trembler devant sa sainteté ni se repentir?</li><li>Jésus quitte Capernaüm au sommet de son succès de guérisseur en disant « afin que j'y prêche aussi; car c'est pour cela que je suis sorti » (1.38) : quelles pressions dans votre Église ou votre ministère tendent à reléguer la prédication de la Parole derrière des attentes plus visibles?</li><li>Les quatre pêcheurs quittent aussitôt une entreprise familiale prospère (1.18-⁠20), tandis que le lépreux purifié désobéit à un ordre pourtant simple de Jésus (1.44-⁠45) : comment ce contraste éclaire-t-il la différence entre un enthousiasme religieux et l'obéissance d'un vrai disciple?</li><li>La note de critique textuelle sur 1.1 (« [Fils de Dieu] ») et sur 1.41 (<i>splanchnistheis</i> / <i>orgistheis</i>) touche deux versets clés du chapitre : comment exposerez-vous avec sérénité et transparence ce qui est fermement établi dans le texte sans ébranler inutilement la confiance de l'assemblée?</li></ol>
+</article>
+
+</main>
+
+<footer class="footer">
+  <p class="footer__church">André-Guy Bruneau</p>
+  <p class="footer__line">Recherche exégétique · Marc 1 · 5 décembre 2026</p>
+  <p class="footer__line">Série «&nbsp;L'Évangile selon Marc&nbsp;»</p>
+  <p class="footer__line">Citations bibliques : Nouvelle Édition de Genève 1979 (NEG)</p>
+  <p class="footer__line"><a href="Recherche-MacArthur-Marc-1.pdf" target="_blank" rel="noopener">Version PDF&nbsp;↗</a></p>
+  <p class="footer__sdg">Soli Deo Gloria</p>
+</footer>
+
+<script>
+  // Barre de progression de lecture
+  var progress = document.getElementById('progress');
+  var navProgress = document.getElementById('navProgress');
+  var nav = document.getElementById('nav');
+  var hero = document.getElementById('hero');
+
+  function onScroll(){
+    var h = document.documentElement;
+    var max = h.scrollHeight - h.clientHeight;
+    var pct = max > 0 ? (h.scrollTop || document.body.scrollTop) / max * 100 : 0;
+    progress.style.width = pct + '%';
+    if (navProgress) navProgress.style.width = pct + '%';
+  }
+  window.addEventListener('scroll', onScroll, {passive:true});
+  onScroll();
+
+  // Apparition de la navigation après le hero
+  if ('IntersectionObserver' in window){
+    var navObs = new IntersectionObserver(function(entries){
+      entries.forEach(function(e){
+        if (e.isIntersecting) nav.classList.remove('show');
+        else nav.classList.add('show');
+      });
+    }, {rootMargin:'-70px 0px 0px 0px'});
+    navObs.observe(hero);
+
+    // Révélation au défilement
+    var revObs = new IntersectionObserver(function(entries){
+      entries.forEach(function(e){
+        if (e.isIntersecting){ e.target.classList.add('in'); revObs.unobserve(e.target); }
+      });
+    }, {rootMargin:'0px 0px -12% 0px'}); // pas de threshold : une section plus haute que 8 écrans n'atteindrait jamais 12 %
+    document.querySelectorAll('.reveal').forEach(function(el){ revObs.observe(el); });
+
+    // Section en cours : lien de navigation marqué (classe « actif », mise en forme par la page)
+    var liens = {};
+    document.querySelectorAll('.nav__links a').forEach(function(a){ liens[a.getAttribute('href').slice(1)] = a; });
+    var secObs = new IntersectionObserver(function(entries){
+      entries.forEach(function(e){
+        var a = liens[e.target.id];
+        if (!e.isIntersecting || !a) return;
+        Object.keys(liens).forEach(function(k){ liens[k].classList.remove('actif'); liens[k].removeAttribute('aria-current'); });
+        a.classList.add('actif'); a.setAttribute('aria-current', 'location');
+        var barre = a.parentNode;
+        barre.scrollLeft = a.offsetLeft - (barre.clientWidth - a.offsetWidth) / 2;
+      });
+    }, {rootMargin:'-40% 0px -55% 0px'});
+    document.querySelectorAll('main > article[id]').forEach(function(s){ secObs.observe(s); });
+
+    // Intertitre en cours : entrée du sommaire local marquée (classe « actif »)
+    var entrees = {};
+    document.querySelectorAll('.sommaire a').forEach(function(a){ entrees[a.getAttribute('href').slice(1)] = a; });
+    var titObs = new IntersectionObserver(function(entries){
+      entries.forEach(function(e){
+        if (!e.isIntersecting) return;
+        Object.keys(entrees).forEach(function(k){ entrees[k].classList.remove('actif'); });
+        entrees[e.target.id].classList.add('actif');
+      });
+    }, {rootMargin:'0px 0px -70% 0px'});
+    document.querySelectorAll('.intertitre[id]').forEach(function(t){ if (entrees[t.id]) titObs.observe(t); });
+  } else {
+    document.querySelectorAll('.reveal').forEach(function(el){ el.classList.add('in'); });
+  }
+</script>
+</body>
+</html>

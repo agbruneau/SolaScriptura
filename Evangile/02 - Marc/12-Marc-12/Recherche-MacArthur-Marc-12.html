@@ -1,0 +1,835 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Marc 12 · La pierre rejetée, les pièges du sanhédrin et le Seigneur de David · Recherche exégétique</title>
+<meta name="description" content="Recherche exégétique de Marc 12 dans la perspective de John MacArthur : La pierre rejetée, les pièges du sanhédrin et le Seigneur de David.">
+<meta name="author" content="André-Guy Bruneau">
+<style>
+  :root{
+    /* ---- Palette Noir + orange ---- */
+    --nuit:#0a0a0a;        /* fond noir profond */
+    --nuit-1:#121212;
+    --nuit-2:#1b1b1b;      /* panneaux */
+    --encre:#f3f0ec;       /* texte principal, contraste élevé */
+    --encre-doux:#c9c2ba;  /* texte secondaire, demeure lisible */
+    --or:#e8843c;          /* orange chaud (accent principal) */
+    --or-clair:#f6a85c;
+    --feuille:#f0b659;     /* ambre lumineux (accent secondaire) */
+    --feuille-vif:#f7c97a;
+    --filet:rgba(232,132,60,.28);
+    --filet-fort:rgba(232,132,60,.52);
+    /* Largeur de contenu proportionnelle : ~80% de l'écran sur grand écran,
+       plancher 58rem pour que mobile/tablette gardent une lecture confortable */
+    --max:max(58rem,80vw);
+  }
+
+  *{box-sizing:border-box;}
+  html{
+    scroll-behavior:smooth;-webkit-text-size-adjust:100%;
+    scrollbar-color:var(--or) var(--nuit);scrollbar-width:thin;
+  }
+
+  body{
+    margin:0;
+    font-family:"EB Garamond",Georgia,"Times New Roman",serif;
+    /* Lecture confortable pour personnes aînées : grands caractères, interligne aéré */
+    font-size:clamp(1.2rem,.95rem + .85vw,1.45rem);
+    line-height:1.85;
+    color:var(--encre);
+    background:var(--nuit);
+    background-image:
+      radial-gradient(120% 80% at 50% -10%, rgba(240,182,89,.10), transparent 55%),
+      radial-gradient(90% 60% at 85% 8%, rgba(232,132,60,.06), transparent 60%),
+      radial-gradient(100% 70% at 12% 35%, rgba(232,132,60,.05), transparent 58%);
+    background-attachment:fixed;
+    overflow-x:hidden;
+  }
+
+  /* Grain de parchemin, très discret pour ne pas gêner la lecture */
+  .grain{
+    position:fixed;inset:0;z-index:3;pointer-events:none;
+    opacity:.03;mix-blend-mode:overlay;
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+  /* Voile sombre sur les bords, pour la profondeur */
+  .vignette{
+    position:fixed;inset:0;z-index:1;pointer-events:none;
+    background:radial-gradient(135% 105% at 50% 35%, transparent 56%, rgba(0,0,0,.42) 100%);
+  }
+
+  a{color:var(--feuille);text-decoration:none;}
+  a:focus-visible,.nav__links a:focus-visible{outline:2px solid var(--or);outline-offset:3px;border-radius:3px;}
+
+  ::selection{background:rgba(232,132,60,.34);color:#fff;}
+  ::-webkit-scrollbar{width:12px;}
+  ::-webkit-scrollbar-track{background:var(--nuit);}
+  ::-webkit-scrollbar-thumb{background:linear-gradient(var(--or),#7a4218);border:3px solid var(--nuit);border-radius:10px;}
+  ::-webkit-scrollbar-thumb:hover{background:var(--or-clair);}
+
+  /* ---- Barre de progression ---- */
+  .progress{
+    position:fixed;top:0;left:0;height:3px;width:0;z-index:60;
+    background:linear-gradient(90deg,var(--or),var(--or-clair),var(--feuille));
+    box-shadow:0 0 12px rgba(232,132,60,.6);
+    transition:width .1s linear;
+  }
+
+  /* ---- Navigation ---- */
+  .nav{
+    position:fixed;top:0;left:0;right:0;z-index:50;
+    display:flex;align-items:center;gap:1.5rem;
+    padding:.85rem clamp(1rem,4vw,2.5rem);
+    background:rgba(10,10,10,.82);
+    backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);
+    border-bottom:1px solid var(--filet);
+    transform:translateY(-110%);
+    transition:transform .45s cubic-bezier(.2,.7,.2,1);
+  }
+  .nav.show{transform:translateY(0);}
+  /* Barre de progression de lecture, intégrée au bas de la navigation */
+  .nav__progress{
+    position:absolute;left:0;bottom:-1px;height:2px;width:0;
+    background:linear-gradient(90deg,var(--or),var(--or-clair),var(--feuille));
+    box-shadow:0 0 10px rgba(232,132,60,.55);
+    transition:width .1s linear;
+  }
+  .nav__logo{
+    flex:none;display:block;
+  }
+  .nav__logo img{height:clamp(2.2rem,2rem + 1vw,2.9rem);width:auto;display:block;}
+  .nav__brand{
+    font-family:"Cormorant Garamond",serif;font-size:1.55rem;font-weight:600;
+    letter-spacing:.16em;text-transform:uppercase;color:var(--or-clair);
+    white-space:nowrap;
+  }
+  .nav__links{
+    display:flex;gap:.15rem;margin-left:auto;
+    overflow-x:auto;scrollbar-width:none;-ms-overflow-style:none;
+  }
+  .nav__links::-webkit-scrollbar{display:none;}
+  .nav__links a{
+    position:relative;
+    font-size:.86rem;letter-spacing:.14em;text-transform:uppercase;
+    color:var(--encre-doux);padding:.5rem .8rem;border-radius:2px;
+    white-space:nowrap;transition:color .25s;
+  }
+  .nav__links a::after{
+    content:"";position:absolute;left:.8rem;right:.8rem;bottom:.18rem;height:1px;
+    background:var(--or);transform:scaleX(0);transform-origin:left;transition:transform .3s;
+  }
+  .nav__links a:hover{color:var(--or-clair);}
+  .nav__links a:hover::after{transform:scaleX(1);}
+
+  /* ---- Hero / page-titre ---- */
+  .hero{
+    position:relative;min-height:100svh;
+    display:flex;flex-direction:column;align-items:center;justify-content:center;
+    text-align:center;padding:6rem 1.4rem 4rem;
+  }
+  .hero__frame{
+    position:absolute;inset:clamp(.9rem,3.5vw,2.4rem);
+    border:1px solid var(--filet);pointer-events:none;
+    opacity:0;animation:frameIn 1.5s ease .15s forwards;
+  }
+  .hero__frame::before,.hero__frame::after{
+    content:"";position:absolute;width:16px;height:16px;
+  }
+  .hero__frame::before{top:-1px;left:-1px;border-top:2px solid var(--or);border-left:2px solid var(--or);}
+  .hero__frame::after{bottom:-1px;right:-1px;border-bottom:2px solid var(--or);border-right:2px solid var(--or);}
+
+  .hero__kicker{
+    font-size:clamp(.85rem,.65rem + .6vw,1rem);
+    letter-spacing:.42em;text-transform:uppercase;
+    color:var(--or);margin:0 0 .2em .42em;
+  }
+  .hero__title{
+    font-family:"Cormorant Garamond",serif;
+    font-weight:600;
+    font-size:clamp(3.8rem,8vw + 1rem,9rem);
+    line-height:1;letter-spacing:.04em;margin:0;
+    /* Espace bas/côtés pour que les jambages du J et du q ne soient pas rognés par background-clip:text */
+    padding:.06em .08em .2em;
+    background:linear-gradient(176deg,#f9e1bb 0%,var(--or-clair) 45%,var(--or) 100%);
+    -webkit-background-clip:text;background-clip:text;
+    color:transparent;-webkit-text-fill-color:transparent;
+    filter:drop-shadow(0 0 34px rgba(240,182,89,.30)) drop-shadow(0 2px 3px rgba(0,0,0,.5));
+  }
+  .ornament{
+    display:flex;align-items:center;justify-content:center;gap:1rem;
+    margin:1.7rem 0;color:var(--or);width:min(22rem,80%);
+  }
+  .ornament::before,.ornament::after{
+    content:"";height:1px;flex:1;
+    background:linear-gradient(90deg,transparent,var(--filet-fort),transparent);
+  }
+  .ornament span{font-size:.8rem;}
+
+  .hero__verse{
+    font-family:"Cormorant Garamond",serif;font-style:italic;
+    font-weight:500;
+    font-size:clamp(1.5rem,1.1rem + 1.5vw,2.25rem);
+    line-height:1.55;color:var(--encre);
+    max-width:max(46rem,72vw);margin:0 auto;
+    text-wrap:balance;
+  }
+  .hero__verse .q{color:var(--or);font-style:normal;}
+  .hero__ref{
+    margin-top:1.7rem;font-size:.95rem;letter-spacing:.28em;
+    text-transform:uppercase;color:var(--or);
+  }
+  .hero__series{
+    margin-top:2.6rem;font-size:.88rem;letter-spacing:.28em;
+    text-transform:uppercase;color:var(--encre-doux);
+  }
+  .hero__series b{color:var(--feuille);font-weight:600;}
+  .scrollcue{
+    position:absolute;bottom:1.7rem;left:50%;transform:translateX(-50%);
+    color:var(--or);font-size:1.3rem;opacity:.75;
+    animation:bob 2.4s ease-in-out infinite;
+  }
+  @keyframes bob{0%,100%{transform:translate(-50%,0);}50%{transform:translate(-50%,7px);}}
+
+  /* Entrée orchestrée du hero (douce) */
+  @keyframes riseIn{from{opacity:0;transform:translateY(18px);}to{opacity:1;transform:none;}}
+  @keyframes frameIn{from{opacity:0;}to{opacity:1;}}
+  .hero__kicker,.hero__title,.ornament,.hero__verse,.hero__ref,.hero__series,.hero__meta{
+    opacity:0;animation:riseIn .95s cubic-bezier(.2,.7,.2,1) forwards;
+  }
+  .hero__kicker{animation-delay:.15s;}
+  .hero__title{animation-delay:.3s;}
+  .ornament{animation-delay:.6s;}
+  .hero__verse{animation-delay:.75s;}
+  .hero__ref{animation-delay:1s;}
+  .hero__series{animation-delay:1.15s;}
+  .hero__meta{animation-delay:1.3s;}
+
+  /* ---- Sections ---- */
+  main{position:relative;z-index:2;}
+  .section{
+    max-width:var(--max);margin:0 auto;
+    padding:clamp(3.5rem,9vw,7rem) clamp(1.4rem,5vw,2rem);
+    scroll-margin-top:5rem;
+  }
+  .sec-head{text-align:center;margin-bottom:2.8rem;}
+  .sec-num{
+    display:flex;align-items:center;justify-content:center;gap:1rem;
+    font-family:"Cormorant Garamond",serif;font-weight:500;
+    font-size:clamp(2.8rem,2rem + 3vw,4.2rem);line-height:1;
+    color:var(--or);letter-spacing:.05em;margin-bottom:.4rem;
+    filter:drop-shadow(0 0 22px rgba(232,132,60,.28));
+  }
+  .sec-num::before,.sec-num::after{
+    content:"";width:clamp(1.6rem,6vw,3rem);height:1px;
+    background:linear-gradient(90deg,transparent,var(--filet-fort));
+  }
+  .sec-num::after{background:linear-gradient(90deg,var(--filet-fort),transparent);}
+  .kicker{
+    font-size:.95rem;letter-spacing:.3em;text-transform:uppercase;
+    color:var(--or);margin:0 0 .65rem;
+  }
+  .sec-title{
+    font-family:"Cormorant Garamond",serif;font-weight:600;
+    font-size:clamp(2.1rem,1.4rem + 2.6vw,3.2rem);line-height:1.12;
+    color:var(--encre);margin:0;text-wrap:balance;
+  }
+  .sec-head .sec-title::after{
+    content:"";display:block;width:2.6rem;height:1px;
+    background:var(--filet-fort);margin:1.2rem auto 0;
+  }
+  .ref{
+    margin:1rem 0 0;font-size:.92rem;letter-spacing:.2em;
+    text-transform:uppercase;color:var(--encre-doux);
+  }
+
+  .lead{
+    font-size:1.22em;line-height:1.72;color:#faf3ec;
+    font-weight:500;
+    border-left:3px solid var(--or);
+    padding-left:1.3rem;margin:0 0 2.2rem;
+    text-wrap:pretty;
+  }
+  .section p{margin:0 0 1.45rem;text-wrap:pretty;}
+  .section .body p:first-of-type::first-letter{
+    font-family:"Cormorant Garamond",serif;font-weight:600;
+    float:left;font-size:3.6em;line-height:.66;
+    padding:.06em .14em 0 0;margin-top:.04em;
+    color:var(--or-clair);
+    text-shadow:0 0 22px rgba(232,132,60,.32);
+  }
+
+  /* ---- Points de forme structurés (repérage rapide) ---- */
+  .points{list-style:none;margin:0 0 2.2rem;padding:0;}
+  .points li{
+    position:relative;margin:0 0 1.5rem;padding-left:2rem;
+    text-wrap:pretty;
+  }
+  .points li:last-child{margin-bottom:0;}
+  .points li::before{
+    content:"\25C6";position:absolute;left:.2rem;top:.55em;
+    font-size:.6em;color:var(--or);
+    filter:drop-shadow(0 0 8px rgba(232,132,60,.4));
+  }
+  .points b{color:var(--or-clair);font-weight:600;}
+
+  /* ---- Texte souligné (mise en évidence) ; ajouter .italique pour l'italique ---- */
+  .surligne{
+    text-decoration:underline;
+    text-decoration-color:var(--or);
+    text-decoration-thickness:.08em;
+    text-underline-offset:.18em;
+  }
+  .surligne.italique{font-style:italic;}
+
+  /* ---- Texte justifié (lecture confortable, gauche et droite) ----
+     `.section > p` et `.section .body p` visent le corps du texte sans
+     toucher aux titres : les <p> de .sec-head sont des petits-enfants
+     de .section et restent donc centrés. */
+  .lead,.points li,.section > p,.section .body p{
+    text-align:justify;-webkit-hyphens:auto;hyphens:auto;
+  }
+
+  /* ---- Versets ---- */
+  .verses{margin:2.4rem 0;}
+  .verse{
+    position:relative;margin:0 0 1.1rem;
+    padding:1.3rem 1.4rem 1.3rem 1.6rem;
+    background:linear-gradient(180deg,rgba(232,132,60,.07),rgba(232,132,60,.03));
+    border:1px solid var(--filet);border-left:3px solid var(--or);
+    border-radius:0 5px 5px 0;
+    transition:border-left-color .3s,transform .3s,background .3s;
+  }
+  .verse:hover{border-left-color:var(--or-clair);transform:translateX(3px);}
+  .verse__text{
+    font-family:"Cormorant Garamond",serif;font-style:italic;
+    font-size:1.25em;line-height:1.55;color:var(--encre);margin:0;
+  }
+  .verse__text::before{content:"\201C";color:var(--or);font-size:1.1em;}
+  .verse__text::after{content:"\201D";color:var(--or);font-size:1.1em;}
+  .verse__ref{
+    display:block;margin-top:.8rem;
+    font-family:"EB Garamond",serif;font-style:normal;
+    font-size:.82rem;letter-spacing:.2em;text-transform:uppercase;
+    color:var(--or);
+  }
+
+  /* ---- Séparateur ---- */
+  .divider{
+    display:flex;align-items:center;justify-content:center;gap:1.4rem;
+    max-width:var(--max);margin:0 auto;
+    padding:0 2rem;color:var(--or);
+  }
+  .divider::before,.divider::after{
+    content:"";height:1px;width:min(7rem,22%);
+    background:linear-gradient(90deg,transparent,var(--filet-fort),transparent);
+  }
+  .divider span{font-size:.8rem;}
+
+  /* Variantes intro / conclusion */
+  .section--intro .sec-title,.section--conclusion .sec-title{color:var(--or-clair);}
+
+  /* ---- Pied de page ---- */
+  .footer{
+    position:relative;z-index:2;text-align:center;
+    border-top:1px solid var(--filet);
+    margin-top:2rem;padding:3.6rem 1.4rem 3.2rem;
+    background:linear-gradient(180deg,transparent,rgba(16,16,16,.7));
+  }
+  .footer__logo{
+    display:block;width:auto;
+    height:clamp(5rem,12vw,7rem);
+    margin:0 auto 1.6rem;
+  }
+  .footer__church{
+    font-family:"Cormorant Garamond",serif;font-size:1.7rem;font-weight:600;
+    letter-spacing:.04em;color:var(--encre);margin:0 0 .3rem;
+  }
+  .footer__line{font-size:1rem;color:var(--encre-doux);margin:.2rem 0;}
+  .footer__sdg{
+    margin-top:1.8rem;font-size:.86rem;letter-spacing:.36em;
+    text-transform:uppercase;color:var(--or);
+  }
+
+  /* ---- Révélation au défilement (groupes de contenu en cascade douce) ---- */
+  .reveal > *{
+    opacity:0;transform:translateY(16px);
+    transition:opacity .75s ease,transform .75s cubic-bezier(.2,.7,.2,1);
+  }
+  .reveal.in > *{opacity:1;transform:none;}
+  .reveal.in > *:nth-child(1){transition-delay:.04s;}
+  .reveal.in > *:nth-child(2){transition-delay:.13s;}
+  .reveal.in > *:nth-child(3){transition-delay:.22s;}
+  .reveal.in > *:nth-child(4){transition-delay:.31s;}
+  .reveal.in > *:nth-child(5){transition-delay:.40s;}
+  .reveal.in > *:nth-child(6){transition-delay:.49s;}
+
+  @media (max-width:560px){
+    .nav__brand{font-size:1.3rem;}
+    .lead{padding-left:1rem;}
+  }
+  @media (prefers-reduced-motion:reduce){
+    html{scroll-behavior:auto;}
+    .reveal > *{opacity:1;transform:none;transition:none;}
+    .scrollcue{animation:none;}
+    .hero__kicker,.hero__title,.ornament,.hero__verse,.hero__ref,.hero__series,.hero__meta,.hero__frame{
+      opacity:1;animation:none;
+    }
+  }
+
+  /* ============================================================
+     COMPOSANTS PROPRES À LA PAGE DE RECHERCHE
+     (s'ajoutent au gabarit, dans le même langage visuel)
+     ============================================================ */
+
+  /* Titre-héros thématique (plus long) + marque de nav (référence) */
+  .hero__title{font-size:clamp(3rem,5vw + 1.4rem,6rem);text-wrap:balance;}
+  .nav__brand{font-size:clamp(1.05rem,.9rem + .55vw,1.4rem);letter-spacing:.08em;}
+  .hero__meta{
+    margin-top:1.4rem;font-size:.8rem;letter-spacing:.26em;
+    text-transform:uppercase;color:var(--encre-doux);
+  }
+
+  /* ---- Tableau des mots-clés ---- */
+  .table-wrap{
+    margin:2.4rem 0 0;overflow-x:auto;-webkit-overflow-scrolling:touch;
+    border:1px solid var(--filet);border-radius:6px;
+  }
+  .mots{border-collapse:collapse;width:100%;min-width:52rem;}
+  .mots th,.mots td{
+    padding:1rem 1.15rem;text-align:left;vertical-align:top;
+    border-bottom:1px solid var(--filet);
+  }
+  .mots thead th{
+    background:var(--nuit-2);
+    font-family:"Cormorant Garamond",serif;font-weight:600;
+    font-size:.82rem;letter-spacing:.14em;text-transform:uppercase;
+    color:var(--or);border-bottom:1px solid var(--filet-fort);
+    white-space:nowrap;
+  }
+  .mots tbody tr:last-child td{border-bottom:none;}
+  .mots tbody tr:hover{background:rgba(232,132,60,.045);}
+  .mots td{font-size:.98rem;line-height:1.6;color:var(--encre-doux);}
+  .mot-fr{display:block;font-weight:600;color:var(--encre);}
+  .mot-gr{
+    display:block;margin-top:.25rem;
+    font-family:"Cormorant Garamond",serif;font-style:italic;
+    font-size:1.12em;color:var(--or-clair);
+  }
+  .col-sens{min-width:12rem;color:var(--encre);}
+  .trad{display:flex;flex-direction:column;gap:.3rem;font-size:.84rem;white-space:nowrap;}
+  .trad b{color:var(--or-clair);font-weight:600;letter-spacing:.03em;}
+
+  /* ---- Renvois / passages parallèles ---- */
+  .renvois{display:grid;gap:1.1rem;margin:2.4rem 0 0;grid-template-columns:1fr;}
+  @media (min-width:48rem){.renvois{grid-template-columns:1fr 1fr;}}
+  .renvoi{
+    border:1px solid var(--filet);border-left:3px solid var(--or);
+    border-radius:0 6px 6px 0;padding:1.1rem 1.3rem;
+    background:linear-gradient(180deg,rgba(232,132,60,.06),rgba(232,132,60,.015));
+  }
+  .renvoi__head{
+    display:flex;align-items:baseline;justify-content:space-between;
+    gap:.7rem;flex-wrap:wrap;margin-bottom:.55rem;
+  }
+  .renvoi__ref{
+    font-family:"Cormorant Garamond",serif;font-weight:600;
+    font-size:1.2rem;color:var(--or-clair);letter-spacing:.02em;
+  }
+  .renvoi__tag{
+    font-size:.66rem;letter-spacing:.16em;text-transform:uppercase;
+    color:var(--or);border:1px solid var(--filet-fort);
+    border-radius:999px;padding:.22rem .65rem;white-space:nowrap;
+  }
+  .renvoi__desc{margin:0;font-size:.95rem;line-height:1.6;color:var(--encre-doux);text-align:justify;hyphens:auto;}
+
+  /* ---- Thèmes théologiques (deux volets : texte / assemblée) ---- */
+  .theme{
+    margin:0;padding:1.6rem 1.7rem 1.5rem;
+    border:1px solid var(--filet);border-radius:9px;
+    background:linear-gradient(180deg,rgba(27,27,27,.55),rgba(18,18,18,.35));
+  }
+  .theme + .theme{margin-top:1.6rem;}
+  .theme__title{
+    display:flex;align-items:center;gap:.75rem;margin:0 0 1.2rem;
+    font-family:"Cormorant Garamond",serif;font-weight:600;
+    font-size:clamp(1.4rem,1.1rem + .9vw,1.8rem);color:var(--or-clair);
+  }
+  .theme__title::before{
+    content:"\25C6";font-size:.52em;color:var(--or);
+    filter:drop-shadow(0 0 8px rgba(232,132,60,.4));
+  }
+  .theme__grid{display:grid;gap:1.2rem;}
+  @media (min-width:47rem){.theme__grid{grid-template-columns:1fr 1fr;align-items:start;}}
+  .theme__label{
+    display:flex;align-items:center;gap:.6rem;margin:0 0 .55rem;
+    font-size:.74rem;letter-spacing:.2em;text-transform:uppercase;color:var(--or);
+  }
+  .theme__label::after{content:"";flex:1;height:1px;background:var(--filet);}
+  .theme__part p{margin:0;font-size:.95rem;line-height:1.64;color:var(--encre-doux);text-align:justify;hyphens:auto;}
+  .theme__part--app{
+    padding:1.05rem 1.15rem;border:1px solid var(--filet);border-radius:6px;
+    background:linear-gradient(180deg,rgba(232,132,60,.07),transparent);
+  }
+
+  /* ---- Pistes de réflexion (questions numérotées) ---- */
+  .questions{list-style:none;counter-reset:q;margin:2.4rem 0 0;padding:0;display:grid;gap:1.5rem;}
+  .questions li{
+    position:relative;counter-increment:q;padding-left:3.6rem;
+    text-align:justify;-webkit-hyphens:auto;hyphens:auto;
+  }
+  .questions li::before{
+    content:counter(q);position:absolute;left:0;top:-.15rem;
+    width:2.5rem;height:2.5rem;display:flex;align-items:center;justify-content:center;
+    font-family:"Cormorant Garamond",serif;font-weight:600;font-size:1.35rem;
+    color:var(--or);border:1px solid var(--filet-fort);border-radius:50%;
+    background:rgba(232,132,60,.06);
+    filter:drop-shadow(0 0 10px rgba(232,132,60,.18));
+  }
+
+  /* ============================================================
+     PAGE DE RECHERCHE : ERGONOMIE DE LECTURE (body.recherche)
+     Mêmes grands caractères, mais une colonne de texte d'environ
+     70 caractères; cartes, grilles et tableaux gardent plus de
+     largeur. Sans effet sur les autres pages du gabarit.
+     ============================================================ */
+  .recherche{--max:66rem;--colonne:44rem;}
+  .recherche .section > .lead,.recherche .section > .body,.recherche .section > p,
+  .recherche .verses,.recherche .points,.recherche .questions,
+  .recherche .sommaire,.recherche .sources,.recherche .mots-index,.recherche .mots-legende{
+    max-width:var(--colonne);margin-left:auto;margin-right:auto;
+  }
+  .recherche .lead{font-size:1.12em;}
+  .recherche .verse__text::before{content:"\00AB\00A0";}
+  .recherche .verse__text::after{content:"\00A0\00BB";}
+  .recherche .renvoi__desc,.recherche .theme__part p{font-size:1.04rem;line-height:1.7;}
+  .recherche .nav__links a.actif{color:var(--or-clair);}
+  .recherche .nav__links a.actif::after{transform:scaleX(1);}
+
+  /* Intertitres du corps (un par texte étudié) */
+  .intertitre{
+    font-family:"Cormorant Garamond",serif;font-weight:600;
+    font-size:clamp(1.55rem,1.2rem + 1vw,2rem);line-height:1.15;color:var(--or-clair);
+    margin:3.4rem 0 1.2rem;padding-top:1.6rem;border-top:1px solid var(--filet);
+    scroll-margin-top:5.5rem;text-wrap:balance;
+  }
+  .intertitre__ref{
+    display:block;margin-bottom:.45rem;
+    font-family:"EB Garamond",serif;font-weight:500;font-size:.46em;
+    letter-spacing:.24em;text-transform:uppercase;color:var(--or);
+  }
+  .recherche .body p.p-cle{margin-top:2.2rem;}
+  .recherche .body p.p-cle > b:first-child{color:var(--or-clair);}
+
+  /* Sommaire local d'une section */
+  .sommaire{margin-bottom:2.2rem;padding:1.15rem 1.3rem 1.3rem;border:1px solid var(--filet);border-radius:8px;
+    background:linear-gradient(180deg,rgba(27,27,27,.6),rgba(18,18,18,.3));}
+  .sommaire__titre{margin:0 0 .8rem !important;font-size:.74rem;letter-spacing:.24em;text-transform:uppercase;color:var(--or);text-align:left !important;}
+  .sommaire ol{list-style:none;margin:0;padding:0;counter-reset:s;
+    display:grid;gap:.55rem;grid-template-columns:repeat(auto-fill,minmax(12.5rem,1fr));}
+  .sommaire li{counter-increment:s;}
+  .sommaire a{position:relative;display:flex;flex-direction:column;height:100%;
+    padding:.55rem .8rem .6rem 2.3rem;border:1px solid var(--filet);border-radius:6px;
+    color:var(--encre);line-height:1.3;transition:border-color .25s,background .25s;}
+  .sommaire a::before{content:counter(s);position:absolute;left:.8rem;top:.5rem;
+    font-family:"Cormorant Garamond",serif;font-weight:600;font-size:1.15rem;color:var(--or);}
+  .sommaire a:hover{border-color:var(--or);background:rgba(232,132,60,.07);}
+  .sommaire__ref{font-size:.68rem;letter-spacing:.16em;text-transform:uppercase;color:var(--or);}
+  .sommaire__lib{font-size:1.02rem;}
+
+  /* Sources repliables : le niveau reste visible */
+  .sources{margin-bottom:2.6rem;border:1px solid var(--filet);border-radius:8px;background:rgba(18,18,18,.35);}
+  .sources > summary{
+    cursor:pointer;list-style:none;display:flex;align-items:center;gap:.8rem;
+    padding:.85rem 1.2rem;font-size:1rem;color:var(--encre-doux);
+  }
+  .sources > summary::-webkit-details-marker{display:none;}
+  .sources > summary::after{content:"+";margin-left:auto;font-size:1.4rem;line-height:1;color:var(--or);}
+  .sources[open] > summary::after{content:"\2212";}
+  .sources > summary:hover{color:var(--encre);}
+  .sources__niveau{
+    flex:none;padding:.18rem .7rem;border-radius:999px;background:var(--or);color:var(--nuit);
+    font-size:.72rem;font-weight:600;letter-spacing:.16em;text-transform:uppercase;
+  }
+  .sources__corps{padding:0 1.2rem 1.2rem;}
+  .sources__corps p{font-size:1rem;line-height:1.65;color:var(--encre-doux);text-align:justify;hyphens:auto;}
+  .sources .table-wrap{margin-top:1rem;}
+  .sources .mots{min-width:0;}
+
+  /* Mots-clés : une carte par mot (fiche de dictionnaire) */
+  .mots-index{display:flex;flex-wrap:wrap;justify-content:center;gap:.5rem;margin-bottom:1rem;}
+  .mots-index a{padding:.3rem .9rem;border:1px solid var(--filet-fort);border-radius:999px;
+    font-size:.95rem;color:var(--encre);transition:border-color .25s,color .25s;}
+  .mots-index a:hover{border-color:var(--or);color:var(--or-clair);}
+  .mots-legende{margin-bottom:2rem !important;font-size:.92rem;font-style:italic;color:var(--encre-doux);text-align:center !important;}
+  .mots-cartes{display:grid;gap:1.4rem;}
+  .mot{
+    display:grid;gap:1rem 2.2rem;align-content:start;padding:1.5rem 1.6rem;
+    border:1px solid var(--filet);border-left:3px solid var(--or);border-radius:0 8px 8px 0;
+    background:linear-gradient(180deg,rgba(27,27,27,.6),rgba(18,18,18,.35));scroll-margin-top:5.5rem;
+  }
+  @media (min-width:56rem){
+    .mot{grid-template-columns:15rem 1fr;grid-template-rows:auto auto 1fr;}
+    .mot__champ{grid-column:2;grid-row:1 / span 3;}
+  }
+  .mot__fr{margin:0;font-family:"Cormorant Garamond",serif;font-weight:600;font-size:1.75rem;line-height:1.15;color:var(--or-clair);}
+  .mot__translit{margin:.25rem 0 0 !important;font-family:"Cormorant Garamond",serif;font-style:italic;font-size:1.3rem;color:var(--feuille);}
+  .mot__sens{margin:0 !important;font-size:1rem;line-height:1.5;color:var(--encre);}
+  .mot__label{display:block;margin-bottom:.2rem;font-size:.7rem;letter-spacing:.2em;text-transform:uppercase;color:var(--or);}
+  .mot__champ{margin:0 !important;font-size:1.04rem;line-height:1.72;color:var(--encre-doux);text-align:justify;hyphens:auto;}
+  .mot__trad{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:.4rem;align-self:start;}
+  .mot__trad li{padding:.15rem .55rem;border:1px solid var(--filet);border-radius:4px;font-size:.86rem;color:var(--encre-doux);}
+  .mot__trad b{margin-right:.3rem;font-size:.86em;font-weight:600;letter-spacing:.04em;color:var(--or);}
+  .mot__trad li.ecart{border-color:var(--or);background:rgba(232,132,60,.12);color:var(--encre);}
+  @media (max-width:560px){.mot{padding:1.2rem 1.1rem;}}
+
+  /* Texte et marge : une colonne sur petit écran (ordre de lecture du balisage);
+     sur grand écran, texte à gauche (~75 caractères), marge à droite
+     (versets, détails, sommaire), collante quand elle accompagne un long texte. */
+  .recherche .grille{max-width:var(--colonne);margin:0 auto;}
+  .sommaire a.actif{border-color:var(--or);background:rgba(232,132,60,.13);}
+  .marge__titre{
+    margin:0 0 1.2rem !important;font-size:.8rem;letter-spacing:.2em;
+    text-transform:uppercase;color:var(--or);
+  }
+
+  /* État du texte, Structure et grammaire : variantes en fiches (comme .mot), témoins
+     et observations entre filets, plan à gouttière de références. Ces blocs, chargés
+     de translittérations, sont alignés à gauche : pas de rivières. */
+  h3.marge__titre{font-family:inherit;font-weight:500;line-height:1.4;}
+  h3.marge__titre:not(:first-child){margin-top:2.6rem !important;}
+  .critique{max-width:var(--colonne,46rem);margin:0 auto;}  /* sermon-series : section sans grille */
+  .grille--apparat > .grille__texte + .grille__marge{margin-top:2.6rem;}  /* une colonne : la marge suit le texte */
+  .grille--apparat > .grille__texte{padding-top:1.2rem;}
+  .grille--apparat .lead,.critique .lead{text-align:left;}
+  .rangs dd,.temoins li,.encadre p,.section .plan p,.observations dd{
+    margin:0;text-align:left;-webkit-hyphens:auto;hyphens:auto;overflow-wrap:break-word;text-wrap:pretty;
+  }
+  .variante{padding:1.2rem 1.5rem .5rem;border:1px solid var(--filet);border-left:3px solid var(--or);
+    border-radius:0 8px 8px 0;background:linear-gradient(180deg,rgba(27,27,27,.6),rgba(18,18,18,.35));}
+  .variante + .variante{margin-top:1.3rem;}
+  .variante__ref,.observations dt{font-family:"Cormorant Garamond",serif;font-weight:600;line-height:1.2;color:var(--or-clair);}
+  .variante__ref{margin:0 0 .6rem;font-size:1.45rem;}
+  .rangs{margin:0;}
+  .rangs > div{display:grid;grid-template-columns:5.6rem minmax(0,1fr);column-gap:1.2rem;padding:.75rem 0;border-top:1px solid var(--filet);}
+  .rangs dt{padding-top:.3rem;}
+  .rangs dd{font-size:.9em;line-height:1.7;color:var(--encre-doux);}
+  .rangs .rangs__portee{color:var(--encre);}
+  .temoins{list-style:none;margin:0 0 2.2rem;padding:0;border-bottom:1px solid var(--filet);}
+  .temoins li{padding:.75rem 0;border-top:1px solid var(--filet);font-size:.9em;line-height:1.62;color:var(--encre-doux);}
+  .encadre{padding:1.15rem 1.3rem 1.3rem;border:1px solid var(--filet);border-radius:8px;
+    background:linear-gradient(180deg,rgba(27,27,27,.6),rgba(18,18,18,.3));}
+  .encadre .marge__titre{margin-bottom:.7rem !important;}
+  .encadre p{font-size:.9em;line-height:1.65;color:var(--encre-doux);}
+  /* Plan : références en gouttière, un filet et un losange par mouvement, le marqueur sous son titre */
+  .plan{--gouttiere:9.6rem;--ecart:1.3rem;list-style:none;margin:0;padding:0;}
+  .plan li{position:relative;display:grid;grid-template-columns:var(--gouttiere) minmax(0,1fr);column-gap:var(--ecart);}
+  .plan li::before{content:"";position:absolute;left:calc(var(--gouttiere) + var(--ecart) - .22rem);top:.62rem;
+    width:.45rem;height:.45rem;background:var(--or);transform:rotate(45deg);}
+  .section .plan .plan__ref{padding-top:.05rem;text-align:right;font-family:"Cormorant Garamond",serif;font-weight:600;
+    font-size:1.25rem;line-height:1.2;color:var(--or-clair);}
+  .plan__ref span{white-space:nowrap;}
+  .plan__corps{padding:0 0 1.6rem 1.5rem;border-left:1px solid var(--filet-fort);}
+  .plan li:last-child .plan__corps{padding-bottom:.2rem;}
+  .plan li:first-child,.plan li:first-child .plan__corps{border-image:linear-gradient(transparent .7rem,var(--filet-fort) 0) 1;}
+  .section .plan .plan__titre{margin-bottom:.55rem;font-family:"Cormorant Garamond",serif;font-weight:600;
+    font-size:1.3rem;line-height:1.3;color:var(--encre);text-wrap:balance;}
+  .section .plan .plan__marqueur{font-size:.9em;line-height:1.62;color:var(--encre-doux);}
+  .rangs dt,.plan__marqueur .mot__label{font-size:.8rem;}
+  .observations{margin:0;}
+  .observations > div + div{margin-top:1.4rem;padding-top:1.3rem;border-top:1px solid var(--filet);}
+  .observations dt{margin-bottom:.4rem;font-size:1.25rem;}
+  .observations dd{font-size:.9em;line-height:1.72;color:var(--encre-doux);}
+  @media (max-width:35rem){
+    .rangs > div{grid-template-columns:1fr;}
+    .rangs dt{padding-top:0;}
+    .variante{padding:1rem 1.1rem .4rem;}
+    .plan li{display:block;padding:0 0 1.4rem 1.3rem;border-left:1px solid var(--filet-fort);}
+    .plan li:last-child{padding-bottom:.2rem;}
+    .plan li::before{left:-.25rem;top:.45rem;}
+    .section .plan .plan__ref{margin-bottom:.25rem;text-align:left;}
+    .plan__corps,.plan li:last-child .plan__corps{padding:0;border:0;}
+  }
+  @media (min-width:72rem){
+    .recherche{--max:min(96vw,100rem);--large:96rem;}
+    /* Sections à grille : l'exergue, l'index et la légende s'alignent sur la grille */
+    .recherche .section > .lead,.recherche .mots-index,.recherche .mots-legende{max-width:var(--large);}
+    .recherche .mots-index{justify-content:flex-start;}
+    .recherche .mots-legende{text-align:left !important;}
+    .recherche .grille{
+      max-width:var(--large);display:grid;align-items:start;
+      grid-template-columns:minmax(0,48rem) minmax(18rem,1fr);
+      grid-template-rows:auto 1fr;grid-template-areas:"tete marge" "texte marge";
+      column-gap:clamp(2.5rem,4vw,4.5rem);
+    }
+    .recherche .grille--apparat{grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);}
+    .grille--apparat > .grille__texte + .grille__marge{margin-top:0;}
+    .grille__tete{grid-area:tete;}
+    .grille__texte{grid-area:texte;}
+    .grille__marge{grid-area:marge;}
+    .grille__marge > :first-child{margin-top:0;}
+    .grille__marge--collante{
+      position:sticky;top:5.5rem;max-height:calc(100vh - 7rem);
+      overflow-y:auto;scrollbar-width:thin;
+    }
+    .grille__marge .sommaire ol{grid-template-columns:1fr;}
+    .recherche .mots-cartes{max-width:var(--large);margin:0 auto;grid-template-columns:1fr 1fr;}
+    .recherche .mot{grid-template-columns:1fr;grid-template-rows:none;}
+    .recherche .mot__champ{grid-column:auto;grid-row:auto;}
+    .recherche .renvois{max-width:var(--large);margin-left:auto;margin-right:auto;grid-template-columns:repeat(3,1fr);}
+    /* Thèmes : trois fiches par rangée, volets empilés (lignes d'environ 60 caractères) */
+    .recherche .themes{max-width:var(--large);margin:0 auto;display:grid;gap:1.6rem;grid-template-columns:repeat(3,1fr);}
+    .recherche .themes .theme + .theme{margin-top:0;}
+    .recherche .themes .theme__grid{grid-template-columns:1fr;}
+    .recherche .themes .theme__title{align-items:baseline;line-height:1.25;}
+    .recherche .questions{max-width:var(--large);grid-template-columns:1fr 1fr;column-gap:3.5rem;}
+  }
+</style>
+</head>
+<body class="recherche">
+<div class="grain" aria-hidden="true"></div>
+<div class="vignette" aria-hidden="true"></div>
+<div class="progress" id="progress" aria-hidden="true"></div>
+
+<header class="nav" id="nav">
+  <div class="nav__progress" id="navProgress" aria-hidden="true"></div>
+  <a class="nav__brand" href="#hero">Marc 12</a>
+  <nav class="nav__links" aria-label="Sections"><a href="#contexte">Contexte</a><a href="#arriere-plan">Arrière-plan</a><a href="#texte">Texte</a><a href="#structure">Structure</a><a href="#mots-cles">Mots-clés</a><a href="#commentateurs">Commentateurs</a><a href="#renvois">Parallèles</a><a href="#themes">Thèmes</a><a href="#reflexion">Réflexion</a></nav>
+</header>
+
+<main>
+  <section class="hero" id="hero">
+    <div class="hero__frame" aria-hidden="true"></div>
+    <p class="hero__kicker">Recherche · <span style="white-space:nowrap">Marc 12</span></p>
+    <h1 class="hero__title">La pierre rejetée, les pièges du sanhédrin et le Seigneur de David</h1>
+    <div class="ornament" aria-hidden="true"><span>◆</span></div>
+    <p class="hero__verse"><span class="q">«</span>&nbsp;David lui-même, animé par l’Esprit-Saint, a dit: Le Seigneur a dit à mon Seigneur: Assieds-toi à ma droite, Jusqu’à ce que je fasse de tes ennemis ton marchepied.&nbsp;<span class="q">»</span></p>
+    <p class="hero__ref">Marc 12.36 · NEG</p>
+    <p class="hero__series">Série : <b>L'Évangile selon Marc</b></p>
+    <p class="hero__meta">Recherche exégétique · 5 décembre 2026 · André-Guy Bruneau</p>
+    <div class="scrollcue" aria-hidden="true">↓</div>
+  </section>
+
+<article class="section section--intro reveal" id="contexte">
+<header class="sec-head"><p class="kicker">Le passage</p><h2 class="sec-title">Contexte du passage</h2><p class="ref">Marc 12</p></header>
+<div class="grille"><div class="grille__tete"><p class="lead">Marc 12 déroule la grande journée d'enseignement et d'affrontement du mercredi de la semaine de la Passion dans les parvis du temple de Jérusalem : poursuivant directement l'échange sur l'autorité ouvert en 11.27-⁠33, Jésus prononce la parabole accusatrice de la vigne (12.1-⁠12), déjoue trois délégations successives envoyées par le sanhédrin (12.13-⁠34), démontre par le Psaume 110 sa divinité messianique (12.35-⁠37) et clôt son ministère public en dénonçant l'hypocrisie rapace des scribes illustrée par la pauvre veuve au tronc (12.38-⁠44; 41-⁠60 à 41-⁠65).</p></div><aside class="grille__marge"><div class="verses"><figure class="verse"><p class="verse__text">Jésus se mit ensuite à leur parler en paraboles. Un homme planta une vigne. Il l’entoura d’une haie, creusa un pressoir, et bâtit une tour; puis il l’afferma à des vignerons, et quitta le pays.</p><cite class="verse__ref">Marc 12.1 · NEG</cite></figure><figure class="verse"><p class="verse__text">Au temps de la récolte, il envoya un serviteur vers les vignerons, pour recevoir d’eux une part du produit de la vigne.</p><cite class="verse__ref">Marc 12.2 · NEG</cite></figure><figure class="verse"><p class="verse__text">S’étant saisis de lui, ils le battirent, et le renvoyèrent à vide.</p><cite class="verse__ref">Marc 12.3 · NEG</cite></figure><figure class="verse"><p class="verse__text">Il envoya de nouveau vers eux un autre serviteur; ils le frappèrent à la tête, et l’outragèrent.</p><cite class="verse__ref">Marc 12.4 · NEG</cite></figure><figure class="verse"><p class="verse__text">Il en envoya un troisième, qu’ils tuèrent; puis plusieurs autres, qu’ils battirent ou tuèrent.</p><cite class="verse__ref">Marc 12.5 · NEG</cite></figure><figure class="verse"><p class="verse__text">Il avait encore un fils bien-aimé; il l’envoya vers eux le dernier, en disant: Ils auront du respect pour mon fils.</p><cite class="verse__ref">Marc 12.6 · NEG</cite></figure><figure class="verse"><p class="verse__text">Mais ces vignerons dirent entre eux: Voici l’héritier; venez, tuons-le, et l’héritage sera à nous.</p><cite class="verse__ref">Marc 12.7 · NEG</cite></figure><figure class="verse"><p class="verse__text">Et ils se saisirent de lui, le tuèrent, et le jetèrent hors de la vigne.</p><cite class="verse__ref">Marc 12.8 · NEG</cite></figure><figure class="verse"><p class="verse__text">Maintenant, que fera le maître de la vigne? Il viendra, fera périr les vignerons, et il donnera la vigne à d’autres.</p><cite class="verse__ref">Marc 12.9 · NEG</cite></figure><figure class="verse"><p class="verse__text">N’avez-vous pas lu cette parole de l’Ecriture: La pierre qu’ont rejetée ceux qui bâtissaient Est devenue la principale de l’angle;</p><cite class="verse__ref">Marc 12.10 · NEG</cite></figure><figure class="verse"><p class="verse__text">C’est par la volonté du Seigneur qu’elle l’est devenue, Et c’est un prodige à nos yeux?</p><cite class="verse__ref">Marc 12.11 · NEG</cite></figure><figure class="verse"><p class="verse__text">Ils cherchaient à se saisir de lui, mais ils craignaient la foule. Ils avaient compris que c’était pour eux que Jésus avait dit cette parabole. Et ils le quittèrent, et s’en allèrent.</p><cite class="verse__ref">Marc 12.12 · NEG</cite></figure><figure class="verse"><p class="verse__text">Ils envoyèrent auprès de Jésus quelques-uns des pharisiens et des hérodiens, afin de le surprendre par ses propres paroles.</p><cite class="verse__ref">Marc 12.13 · NEG</cite></figure><figure class="verse"><p class="verse__text">Et ils vinrent lui dire: Maître, nous savons que tu es vrai, et que tu ne t’inquiètes de personne; car tu ne regardes pas à l’apparence des hommes, et tu enseignes la voie de Dieu selon la vérité. Est-il permis, ou non, de payer le tribut à César? Devons-nous payer, ou ne pas payer?</p><cite class="verse__ref">Marc 12.14 · NEG</cite></figure><figure class="verse"><p class="verse__text">Jésus, connaissant leur hypocrisie, leur répondit: Pourquoi me tentez-vous? Apportez-moi un denier, afin que je le voie.</p><cite class="verse__ref">Marc 12.15 · NEG</cite></figure><figure class="verse"><p class="verse__text">Ils en apportèrent un; et Jésus leur demanda: De qui porte-t-il l’effigie et l’inscription? De César, lui répondirent-ils.</p><cite class="verse__ref">Marc 12.16 · NEG</cite></figure><figure class="verse"><p class="verse__text">Alors il leur dit: Rendez à César ce qui est à César, et à Dieu ce qui est à Dieu. Et ils furent à son égard dans l’étonnement.</p><cite class="verse__ref">Marc 12.17 · NEG</cite></figure><figure class="verse"><p class="verse__text">Les sadducéens, qui disent qu’il n’y a point de résurrection, vinrent auprès de Jésus, et lui posèrent cette question:</p><cite class="verse__ref">Marc 12.18 · NEG</cite></figure><figure class="verse"><p class="verse__text">Maître, voici ce que Moïse nous a prescrit: Si le frère de quelqu’un meurt, et laisse une femme, sans avoir d’enfants, son frère épousera sa veuve, et suscitera une postérité à son frère.</p><cite class="verse__ref">Marc 12.19 · NEG</cite></figure><figure class="verse"><p class="verse__text">Or, il y avait sept frères. Le premier se maria, et mourut sans laisser de postérité.</p><cite class="verse__ref">Marc 12.20 · NEG</cite></figure><figure class="verse"><p class="verse__text">Le second prit la veuve pour femme, et mourut sans laisser de postérité. Il en fut de même du troisième,</p><cite class="verse__ref">Marc 12.21 · NEG</cite></figure><figure class="verse"><p class="verse__text">et aucun des sept ne laissa de postérité. Après eux tous, la femme mourut aussi.</p><cite class="verse__ref">Marc 12.22 · NEG</cite></figure><figure class="verse"><p class="verse__text">A la résurrection, duquel d’entre eux sera-t-elle la femme? Car les sept l’ont eue pour femme.</p><cite class="verse__ref">Marc 12.23 · NEG</cite></figure><figure class="verse"><p class="verse__text">Jésus leur répondit: N’êtes-vous pas dans l’erreur, parce que vous ne comprenez ni les Ecritures, ni la puissance de Dieu?</p><cite class="verse__ref">Marc 12.24 · NEG</cite></figure><figure class="verse"><p class="verse__text">Car, à la résurrection des morts, les hommes ne prendront point de femmes, ni les femmes de maris, mais ils seront comme les anges dans les cieux.</p><cite class="verse__ref">Marc 12.25 · NEG</cite></figure><figure class="verse"><p class="verse__text">Pour ce qui est de la résurrection des morts, n’avez-vous pas lu, dans le livre de Moïse, ce que Dieu lui dit, à propos du buisson: Je suis le Dieu d’Abraham, le Dieu d’Isaac, et le Dieu de Jacob?</p><cite class="verse__ref">Marc 12.26 · NEG</cite></figure><figure class="verse"><p class="verse__text">Dieu n’est pas Dieu des morts, mais des vivants. Vous êtes grandement dans l’erreur.</p><cite class="verse__ref">Marc 12.27 · NEG</cite></figure><figure class="verse"><p class="verse__text">Un des scribes, qui les avait entendus discuter, sachant que Jésus avait bien répondu aux sadducéens, s’approcha, et lui demanda: Quel est le premier de tous les commandements?</p><cite class="verse__ref">Marc 12.28 · NEG</cite></figure><figure class="verse"><p class="verse__text">Jésus répondit: Voici le premier: Ecoute, Israël, le Seigneur, notre Dieu, est l’unique Seigneur;</p><cite class="verse__ref">Marc 12.29 · NEG</cite></figure><figure class="verse"><p class="verse__text">et: Tu aimeras le Seigneur, ton Dieu, de tout ton cœur, de toute ton âme, de toute ta pensée, et de toute ta force.</p><cite class="verse__ref">Marc 12.30 · NEG</cite></figure><figure class="verse"><p class="verse__text">Voici le second: Tu aimeras ton prochain comme toi-même. Il n’y a pas d’autre commandement plus grand que ceux-là.</p><cite class="verse__ref">Marc 12.31 · NEG</cite></figure><figure class="verse"><p class="verse__text">Le scribe lui dit: Bien, maître; tu as dit avec vérité que Dieu est unique, et qu’il n’y en a point d’autre que lui,</p><cite class="verse__ref">Marc 12.32 · NEG</cite></figure><figure class="verse"><p class="verse__text">et que l’aimer de tout son cœur, de toute sa pensée, de toute son âme et de toute sa force, et aimer son prochain comme soi-même, c’est plus que tous les holocaustes et tous les sacrifices.</p><cite class="verse__ref">Marc 12.33 · NEG</cite></figure><figure class="verse"><p class="verse__text">Jésus, voyant qu’il avait répondu avec intelligence, lui dit: Tu n’es pas loin du royaume de Dieu. Et personne n’osa plus lui proposer des questions.</p><cite class="verse__ref">Marc 12.34 · NEG</cite></figure><figure class="verse"><p class="verse__text">Jésus, continuant à enseigner dans le temple, dit: Comment les scribes disent-ils que le Christ est fils de David?</p><cite class="verse__ref">Marc 12.35 · NEG</cite></figure><figure class="verse"><p class="verse__text">David lui-même, animé par l’Esprit-Saint, a dit: Le Seigneur a dit à mon Seigneur: Assieds-toi à ma droite, Jusqu’à ce que je fasse de tes ennemis ton marchepied.</p><cite class="verse__ref">Marc 12.36 · NEG</cite></figure><figure class="verse"><p class="verse__text">David lui-même l’appelle Seigneur; comment donc est-il son fils? Et une grande foule l’écoutait avec plaisir.</p><cite class="verse__ref">Marc 12.37 · NEG</cite></figure><figure class="verse"><p class="verse__text">Il leur disait dans son enseignement: Gardez-vous des scribes, qui aiment à se promener en robes longues, et à être salués dans les places publiques;</p><cite class="verse__ref">Marc 12.38 · NEG</cite></figure><figure class="verse"><p class="verse__text">qui recherchent les premiers sièges dans les synagogues, et les premières places dans les festins;</p><cite class="verse__ref">Marc 12.39 · NEG</cite></figure><figure class="verse"><p class="verse__text">qui dévorent les maisons des veuves, et qui font pour l’apparence de longues prières. Ils seront jugés plus sévèrement.</p><cite class="verse__ref">Marc 12.40 · NEG</cite></figure><figure class="verse"><p class="verse__text">Jésus, s’étant assis vis-à-vis du tronc, regardait comment la foule y mettait de l’argent. Plusieurs riches mettaient beaucoup.</p><cite class="verse__ref">Marc 12.41 · NEG</cite></figure><figure class="verse"><p class="verse__text">Il vint aussi une pauvre veuve, et elle y mit deux petites pièces, faisant un quart de sou.</p><cite class="verse__ref">Marc 12.42 · NEG</cite></figure><figure class="verse"><p class="verse__text">Alors Jésus, ayant appelé ses disciples, leur dit: Je vous le dis en vérité, cette pauvre veuve a donné plus qu’aucun de ceux qui ont mis dans le tronc;</p><cite class="verse__ref">Marc 12.43 · NEG</cite></figure><figure class="verse"><p class="verse__text">car tous ont mis de leur superflu, mais elle a mis de son nécessaire, tout ce qu’elle possédait, tout ce qu’elle avait pour vivre.</p><cite class="verse__ref">Marc 12.44 · NEG</cite></figure></div></aside><div class="grille__texte"><div class="body"><p>Selon l'introduction de la MacArthur Study Bible, Jean-Marc rédige son Évangile dans les années 50 apr. J.-C., avant la chute de Jérusalem en 70, à l'intention de croyants païens de Rome en s'appuyant sur le témoignage oculaire de Pierre. Marc 12 reflète directement ce lectorat romain : Marc convertit la menue monnaie juive en monnaie romaine (« deux petites pièces, faisant un quart de sou », 12.42, soit deux <i>lepta</i> équivalant à un <i>kodrantēs</i>) et met en relief la parole de Jésus sur l'obéissance civile due à César en même temps que l'allégeance suprême due à Dieu (12.17; 41-⁠61, 41-⁠65).</p><p>Le genre est celui du récit évangélique historique combinant parabole prophétique (12.1-⁠12), controverses rabbiniques en série (questions pièges et contre-question scripturaire, 12.13-⁠37) et sentence prophétique de jugement (12.38-⁠44). Le chapitre se lit en harmonie avec Matthieu 21.33 à 23.39 (qui conserve les deux autres paraboles et le grand réquisitoire des sept malheurs) et Luc 20.9 à 21.4, en distinguant les paroles de Jésus à ses adversaires et à la foule de son dernier enseignement adressé aux seuls disciples à partir de 12.43 (41-⁠60, 41-⁠65).</p><p>Les bornes du chapitre sont solidement articulées au reste de la semaine pascale : 12.1 (« Jésus se mit ensuite à leur parler en paraboles ») prolonge immédiatement l'affrontement avec le sanhédrin de 11.27-⁠33, tandis que la scène de la veuve dépouillée par le système du temple (12.41-⁠44) sert de preuve directe à la prédiction de la ruine du sanctuaire dès la sortie du temple en Marc 13.1-⁠2 (41-⁠65).</p></div></div></div>
+</article>
+<div class="divider" aria-hidden="true"><span>◆</span></div>
+<article class="section reveal" id="arriere-plan">
+<header class="sec-head"><p class="kicker">Monde du texte</p><h2 class="sec-title">Arrière-plan historique et culturel</h2><p class="ref">Marc 12</p></header>
+<div class="grille"><div class="grille__texte"><p class="lead">En ce mercredi de la semaine pascale, le parvis du temple vient d'être vidé la veille par Jésus des « bazars d'Anne », le trafic lucratif d'animaux sacrificiels et de change de monnaies contrôlé par la caste sacerdotale (41-⁠61). Furieux de voir menacés à la fois leurs revenus, leur autorité doctrinale et leur ascendant sur une foule enthousiaste qui craint de les laisser arrêter Jésus en plein jour (12.12), les membres du sanhédrin (cour suprême de 70 membres plus le souverain sacrificateur, réunissant sadducéens, pharisiens et scribes) coordonnent trois vagues d'interrogatoires afin de discréditer Jésus devant le peuple et de le faire condamner par Rome comme agitateur politique, alors que Ponce Pilate et Hérode Antipas se trouvent tous deux à Jérusalem pour la Pâque (41-⁠61, 41-⁠63, 41-⁠65).</p><div class="body"><p>Chaque groupe reflète un courant précis du judaïsme du premier siècle. Les pharisiens et leurs scribes constituent le parti religieux influent auprès du peuple, attaché à l'Écriture et à la tradition orale (ils dénombraient 613 préceptes dans la Loi : 248 commandements positifs et 365 interdictions, débattant sans cesse des préceptes « légers » et « lourds », 41-⁠63). Les hérodiens formaient au contraire une faction politique favorable à la dynastie iduméenne d'Hérode et à Rome, méprisée des pharisiens mais mobilisée ici comme témoins politiques pour dénoncer toute parole antiromaine (41-⁠61). Les sadducéens, aristocrates riches contrôlant le sacerdoce et le temple sous protection romaine, rejetaient la tradition orale, les anges, les esprits et la résurrection; d'après Flavius Josèphe, ils s'en tenaient strictement au Pentateuque et disparurent complètement avec la destruction du temple en 70 apr. J.-C. (41-⁠62).</p><p>Sur le plan économique et cultuel, le ressentiment juif envers l'impôt romain de capitation (<i>kēnsos</i>, un denier d'argent annuel) avait déjà déclenché la révolte de Judas le Galiléen lors du recensement de l'an 6 apr. J.-C. (Actes 5.37; Josèphe), foyer idéologique qui devait aboutir à l'insurrection de 66 et à l'écrasement de Jérusalem en 70 (41-⁠61). À l'intérieur même du temple, dans le parvis des femmes accessible à tous, treize réceptacles en forme de trompettes formaient le tronc (<i>gazophylakion</i>) où les pèlerins déposaient leurs offrandes; dans le système religieux dénoncé par Jésus, les scribes exploitaient la vulnérabilité juridique et spirituelle des veuves en promettant la faveur divine contre leurs biens (41-⁠65).</p></div></div><aside class="grille__marge"><p class="marge__titre">Trois détails échappent au lecteur moderne.</p><ul class="points"><li><b>Le denier de Tibère et l'impôt de capitation (12.14-⁠16).</b> Le tribut mentionné en 12.14 (<i>kēnsos</i>) était une capitation annuelle d'un denier d'argent (l'équivalent d'une journée de salaire) due par tout habitant à l'empereur. Frappé par l'empereur seul, le denier de Tibère portait son effigie avec l'inscription le proclamant « fils du divin Auguste » et « Pontifex Maximus », ce qui en faisait aux yeux des juifs pieux un objet idolâtre qu'ils évitaient de porter sur eux, d'où la demande de Jésus : « Apportez-moi un denier » (12.15; 41-⁠61).</li><li><b>Le mariage léviratique et le canon des sadducéens (12.18-⁠23).</b> Prescrit en Deutéronome 25.5-⁠10 (et déjà illustré en Genèse 38 et dans le livre de Ruth), le lévirat obligeait le frère célibataire d'un homme mort sans enfant à épouser sa veuve afin de susciter un héritier qui perpétuerait le nom et le patrimoine tribal du défunt. Comme les sadducéens n'accordaient d'autorité décisive qu'aux cinq livres de Moïse (rejetant les Prophètes et les Psaumes comme simples commentaires), Jésus réfute leur scénario en citant directement le Pentateuque (Exode 3.6; 41-⁠62).</li><li><b>Le tronc du parvis des femmes et les deux leptes (12.41-⁠44).</b> Le tronc (<i>gazophylakion</i>) se trouvait dans le parvis des femmes et comprenait treize troncs en forme de trompettes (<i>shofar</i>) affectés à diverses taxes et offrandes du temple. Les deux petites pièces de cuivre déposées par la veuve (deux <i>lepta</i>, la plus infime monnaie juive, équivalant ensemble à un <i>kodrantēs</i> romain, soit un soixante-quatrième de denier) représentaient tout ce qui lui restait pour vivre (41-⁠65).</li></ul></aside></div>
+</article>
+<div class="divider" aria-hidden="true"><span>◆</span></div>
+<article class="section reveal" id="texte">
+<header class="sec-head"><p class="kicker">Établir le texte</p><h2 class="sec-title">État du texte</h2><p class="ref">Marc 12</p></header>
+<div class="grille grille--apparat"><div class="grille__tete"><p class="lead">Les variantes qui touchent le sens, la leçon que suit la NEG79 et leur portée, puis les témoins consultés et la numérotation.</p></div><div class="grille__texte"><h3 class="marge__titre">Variantes</h3><section class="variante"><h4 class="variante__ref">Marc 12.4</h4><dl class="rangs"><div><dt class="mot__label">Leçons</dt><dd><i>kakeinon ekephaliōsan kai ētimasan</i> (« ils le frappèrent à la tête et l'outragèrent » : SBLGNT, Nestle 1904, WH, NA28, Tischendorf; formes orthographiques <i>ekephalaiōsan</i> et <i>ētimēsan</i> chez Tregelles), ou addition de <i>lithobolēsantes</i> (« après lui avoir jeté des pierres ») et formule <i>apesteilan ētimōmenon</i> (« renvoyèrent couvert d'outrages » : texte byzantin RP 2005, Église orthodoxe 1904, Textus Receptus).</dd></div><div><dt class="mot__label">NEG79</dt><dd>« ils le frappèrent à la tête, et l'outragèrent. » La NEG79 (comme LSG, Darby et NBS) suit la leçon courte; la S21 insère « [lui jetèrent des pierres] » entre crochets.</dd></div><div><dt class="mot__label">Portée</dt><dd class="rangs__portee">L'addition <i>lithobolēsantes</i> résulte probablement d'une harmonisation avec Matthieu 21.35 (qui mentionne la lapidation, relevée en 41-⁠60); dans les deux leçons, la violence croissante des vignerons envers les envoyés du maître reste identique.</dd></div></dl></section><section class="variante"><h4 class="variante__ref">Marc 12.23</h4><dl class="rangs"><div><dt class="mot__label">Leçons</dt><dd><i>en tē anastasei hotan anastōsin</i> (« à la résurrection, quand ils ressusciteront » : SBLGNT, NA28, Nestle 1904, Tischendorf, RP 2005, Église orthodoxe 1904, TR) ou omission de <i>hotan anastōsin</i> (Westcott-Hort 1881, Tregelles; entre crochets dans NA27).</dd></div><div><dt class="mot__label">NEG79</dt><dd>« A la résurrection, duquel d'entre eux sera-t-elle la femme? » La NEG79 (comme LSG et S21) suit la leçon courte sans la proposition temporelle; Darby (« quand ils ressusciteront ») et NBS (« quand ils se relèveront ») traduisent la leçon longue (suivie aussi par la NASB citée en 41-⁠62).</dd></div><div><dt class="mot__label">Portée</dt><dd class="rangs__portee">Aucune incidence doctrinale : le pléonasme renforce simplement la tournure sarcastique des sadducéens.</dd></div></dl></section><section class="variante"><h4 class="variante__ref">Marc 12.30-⁠31</h4><dl class="rangs"><div><dt class="mot__label">Leçons</dt><dd>Fin de 12.30 sans clausule et 12.31 <i>deutera hautē</i> (SBLGNT, Nestle 1904, WH, NA28, Tischendorf), contre l'addition en 12.30 de <i>hautē prōtē entolē</i> (« tel est le premier commandement », Tregelles, RP 2005, Église orthodoxe 1904, TR) et en 12.31 de <i>kai deutera homoia hautē</i> (« et le second lui est semblable », RP 2005, Église orthodoxe 1904, TR; <i>homoia</i> seul chez Tregelles), harmonisation avec Matthieu 22.38-⁠39.</dd></div><div><dt class="mot__label">NEG79</dt><dd>« et: Tu aimeras le Seigneur, ton Dieu, de tout ton cœur, de toute ton âme, de toute ta pensée, et de toute ta force. / Voici le second: Tu aimeras ton prochain comme toi-même. » La NEG79 (avec LSG, S21 et NBS) suit la leçon courte; la Darby reflète les additions byzantines (« C'est là le premier commandement. Et le second lui est semblable »).</dd></div><div><dt class="mot__label">Portée</dt><dd class="rangs__portee">Aucune différence de sens : l'articulation entre « le premier » (12.29) et « le second » (12.31) et la conclusion sans variante (« Il n'y a pas d'autre commandement plus grand que ceux-là ») demeurent intactes (41-⁠63).</dd></div></dl></section><section class="variante"><h4 class="variante__ref">Marc 12.33</h4><dl class="rangs"><div><dt class="mot__label">Leçons</dt><dd>Trois termes seulement <i>ex holēs tēs kardias kai ex holēs tēs syneseōs kai ex holēs tēs ischyos</i> (« de tout son cœur, de toute son intelligence et de toute sa force » : SBLGNT, Nestle 1904, WH, NA28, Tischendorf) ou addition d'un quatrième terme <i>kai ex holēs tēs psychēs</i> (« et de toute son âme » : Tregelles, RP 2005, Église orthodoxe 1904, TR), harmonisation probable avec les quatre facultés du verset 30.</dd></div><div><dt class="mot__label">NEG79</dt><dd>« et que l'aimer de tout son cœur, de toute sa pensée, de toute son âme et de toute sa force ». La NEG79 (comme LSG et Darby) retient les quatre termes; la S21 place « [de toute son âme] » entre crochets; la NBS suit la leçon courte critique (comme la NASB citée en 41-⁠63).</dd></div><div><dt class="mot__label">Portée</dt><dd class="rangs__portee">Aucun impact doctrinal : les quatre dimensions figurent sans variante dans la parole de Jésus au verset 30, et dans les deux leçons le scribe acquiesce pleinement à l'amour total dû à Dieu.</dd></div></dl></section><section class="variante"><h4 class="variante__ref">Marc 12.36</h4><dl class="rangs"><div><dt class="mot__label">Leçons</dt><dd><i>hypokatō tōn podōn sou</i> (« sous tes pieds » : SBLGNT, Nestle 1904, WH, NA28) ou <i>hypopodion tōn podōn sou</i> (« marchepied de tes pieds » : Tregelles, Tischendorf, RP 2005, Église orthodoxe 1904, TR, conforme à la Septante du Psaume 110.1 et aux parallèles). En début de verset, <i>autos Dauid</i> (SBLGNT, WH, NA28, Tischendorf) alterne avec <i>autos gar Dauid</i> (Tregelles, RP 2005, Église orthodoxe 1904, TR).</dd></div><div><dt class="mot__label">NEG79</dt><dd>« David lui-même, animé par l'Esprit-Saint, a dit: ... Jusqu'à ce que je fasse de tes ennemis ton marchepied. » La NEG79 (avec LSG, S21 et Darby) rend <i>hypopodion</i> (« marchepied »; S21 ajoute « [En effet] » et Darby « Car » pour <i>gar</i>), tandis que la NBS suit <i>hypokatō</i> (« sous tes pieds », comme la NASB citée en 41-⁠64).</dd></div><div><dt class="mot__label">Portée</dt><dd class="rangs__portee">L'image royale de la soumission complète des ennemis sous l'autorité du Messie siégeant à la droite de Dieu est identique dans les deux variantes (41-⁠64).</dd></div></dl></section></div><div class="grille__marge"><h3 class="marge__titre">Témoins consultés</h3><ul class="temoins" role="list"><li>grec : SBLGNT 2010 et son apparat (sblgntapp_Mark.txt, comparant WH, Tregelles, NA28 et RP Byzantine), vérifiés sur les 44 versets du chapitre</li><li>éditions grecques comparées dans verses_data.json (Nestle 1904, Westcott-Hort 1881, Tischendorf 8e éd., texte byzantin RP 2005, Église orthodoxe grecque 1904, Textus Receptus de Scrivener 1894 et Stephanus 1550)</li><li>versions françaises NEG79, LSG, S21, Darby et NBS vérifiées verset par verset</li></ul><div class="encadre"><h3 class="marge__titre">Numérotation</h3><p>Le chapitre compte exactement 44 versets (12.1 à 12.44) dans toutes les éditions grecques et françaises consultées, sans omission ni dédoublement de verset. Un seul déplacement mineur de coupe existe entre 12.14 et 12.15 : le texte byzantin RP 2005 et le Textus Receptus placent la question <i>dōmen ē mē dōmen;</i> (« Devons-nous payer, ou ne pas payer? ») au début de 12.15, alors que SBLGNT, Nestle 1904, Westcott-Hort, Tischendorf, l'Église orthodoxe grecque 1904 et les cinq versions françaises la laissent à la fin de 12.14.</p></div></div></div>
+</article>
+<div class="divider" aria-hidden="true"><span>◆</span></div>
+<article class="section reveal" id="structure">
+<header class="sec-head"><p class="kicker">Lire le texte</p><h2 class="sec-title">Structure et grammaire</h2><p class="ref">Marc 12</p></header>
+<div class="grille grille--apparat"><div class="grille__tete"><p class="lead">Le plan de la péricope, appuyé sur les marqueurs du texte, puis les observations grammaticales qui portent le sens.</p></div><div class="grille__texte"><h3 class="marge__titre">Plan de la péricope</h3><ol class="plan" role="list"><li><p class="plan__ref"><span>Marc</span> <span>12.1-⁠12</span></p><div class="plan__corps"><p class="plan__titre">Parabole des vignerons meurtriers et citation de la pierre angulaire rejetée : jugement des chefs d'Israël et transfert de l'intendance</p><p class="plan__marqueur"><span class="mot__label">Marqueur</span> entrée en parabole (« Jésus se mit ensuite à leur parler en paraboles », 12.1), citation du Psaume 118.22-⁠23 (12.10-⁠11) et retraite des chefs (« Et ils le quittèrent, et s'en allèrent », 12.12).</p></div></li><li><p class="plan__ref"><span>Marc</span> <span>12.13-⁠17</span></p><div class="plan__corps"><p class="plan__titre">Premier piège (pharisiens et hérodiens) : l'impôt dû à César et l'allégeance suprême due à Dieu</p><p class="plan__marqueur"><span class="mot__label">Marqueur</span> envoi de la première délégation (« Ils envoyèrent auprès de Jésus quelques-uns des pharisiens et des hérodiens », 12.13) et réaction finale (« ils furent à son égard dans l'étonnement », 12.17).</p></div></li><li><p class="plan__ref"><span>Marc</span> <span>12.18-⁠27</span></p><div class="plan__corps"><p class="plan__titre">Deuxième piège (sadducéens) : réfutation du scénario léviratique et démonstration de la résurrection par le Pentateuque</p><p class="plan__marqueur"><span class="mot__label">Marqueur</span> arrivée du deuxième groupe (« Les sadducéens, qui disent qu'il n'y a point de résurrection, vinrent auprès de Jésus », 12.18) et inclusion de la réponse sur l'erreur (<i>planasthe</i>, 12.24 et 12.27).</p></div></li><li><p class="plan__ref"><span>Marc</span> <span>12.28-⁠34</span></p><div class="plan__corps"><p class="plan__titre">Troisième échange (un scribe) : le premier commandement, l'amour total de Dieu et du prochain, et la proximité du royaume</p><p class="plan__marqueur"><span class="mot__label">Marqueur</span> approche du scribe (« Un des scribes... s'approcha », 12.28) et formule de clôture des pièges (« Et personne n'osa plus lui proposer des questions », 12.34).</p></div></li><li><p class="plan__ref"><span>Marc</span> <span>12.35-⁠37</span></p><div class="plan__corps"><p class="plan__titre">Question de Jésus dans le temple sur le Psaume 110.1 : le Christ est à la fois Fils de David et Seigneur de David</p><p class="plan__marqueur"><span class="mot__label">Marqueur</span> prise d'initiative de Jésus (« Jésus, continuant à enseigner dans le temple, dit », 12.35) et notation sur la foule (« Et une grande foule l'écoutait avec plaisir », 12.37).</p></div></li><li><p class="plan__ref"><span>Marc</span> <span>12.38-⁠44</span></p><div class="plan__corps"><p class="plan__titre">Dernier avertissement public contre l'orgueil et la rapacité des scribes, suivi de la pauvre veuve déposant tout son nécessaire dans le tronc</p><p class="plan__marqueur"><span class="mot__label">Marqueur</span> impératif d'ouverture (« Gardez-vous des scribes », 12.38), déplacement face au tronc (12.41) et appel des seuls disciples (« ayant appelé ses disciples », 12.43).</p></div></li></ol></div><div class="grille__marge"><h3 class="marge__titre">Observations grammaticales</h3><dl class="observations"><div><dt>Marc 12.1-⁠8 et 12.10-⁠11</dt><dd>Au verset 1, six verbes à l'aoriste (<i>ephyteusen</i>, <i>periethēken</i>, <i>ōryxen</i>, <i>ōkodomēsen</i>, <i>exedeto</i>, <i>apedēmēsen</i>) résument en cadence rapide la préparation complète de la vigne; au verset 6, l'imparfait <i>eichen</i> (« il avait encore un fils bien-aimé ») marque un temps d'arrêt sur le caractère unique de l'héritier avant l'aoriste <i>apesteilen</i>. Au verset 10, le rejet humain à l'aoriste actif (<i>apedokimasan</i>) est renversé par le passif divin <i>egenēthē</i> (« est devenue »), explicité aussitôt par <i>para Kyriou egeneto</i> (« c'est du Seigneur que cela est venu », 12.11).</dd></div><div><dt>Marc 12.13-⁠17</dt><dd>Le présent historique <i>apostellousin</i> gouverne la finale <i>hina auton agreusōsin logō</i> (subjonctif aoriste d'<i>agreuō</i>, hapax néotestamentaire issu du vocabulaire de la chasse : prendre au piège, 12.13; 41-⁠61). Au verset 15, le participe parfait <i>eidōs</i> (« connaissant » leur <i>hypokrisin</i>) introduit la riposte de Jésus; au verset 17, l'impératif aoriste actif <i>apodote</i> (« rendez », du verbe composé <i>apodidōmi</i>, restituer ce qui est dû) encadre en position emphatique <i>Ta Kaisaros</i> et <i>ta tou Theou</i>, provoquant l'imparfait intensif <i>exethaumazon</i> (« ils restaient saisis d'étonnement »).</dd></div><div><dt>Marc 12.24-⁠27</dt><dd>Les versets 24 et 27 forment une inclusion sur l'indicatif présent passif/moyen <i>planasthe</i> (« vous vous égarez / vous êtes dans l'erreur »). Au verset 24, la négation <i>mē</i> (et non <i>ou</i>) devant le participe parfait <i>eidotes</i> (« ne connaissant ni les Écritures ni la puissance de Dieu ») souligne le caractère coupable et persistant de leur ignorance (41-⁠62). En 12.26-⁠27, l'argument tient au présent de l'identité divine (<i>Egō ho Theos Abraam...</i>; <i>ouk estin Theos nekrōn alla zōntōn</i>, participe présent actif substantivé : « des vivants »).</dd></div><div><dt>Marc 12.29-⁠33</dt><dd>L'impératif présent <i>Akoue</i> (« Écoute, Israël », 12.29) ouvre sur les deux futurs à valeur impérative <i>agapēseis</i> (« tu aimeras », 12.30 et 12.31, style légal de la Septante), amplifiés par la quadruple anaphore <i>ex holēs tēs...</i> (<i>kardias</i>, <i>psychēs</i>, <i>dianoias</i>, <i>ischyos</i>) qui exclut tout partage du cœur. Au verset 33, le scribe reprend l'exigence sous forme de deux infinitifs présents substantivés (<i>to agapan</i>) exprimant une disposition durable qui l'emporte sur les rites.</dd></div><div><dt>Marc 12.36-⁠40 et 12.43-⁠44</dt><dd>En 12.36, l'impératif présent moyen <i>Kathou</i> (« Assieds-toi », littéralement demeure assis, 41-⁠64) exprime la session permanente du Messie à la droite de Dieu jusqu'au subjonctif aoriste <i>heōs an thō</i> (« jusqu'à ce que je mette »); au verset 37, le présent <i>legei</i> (« David lui-même l'appelle Seigneur ») fait ressortir l'actualité de l'Écriture. En 12.38-⁠40, l'impératif présent <i>Blepete apo</i> (« Gardez-vous constamment ») dénonce par des participes présents habituels (<i>thelontōn</i>, <i>katesthiontes</i>, <i>proseuchomenoi</i>) une conduite vouée au futur <i>lēmpsontai perissoteron krima</i> (« recevront un jugement plus sévère »). Enfin, en 12.43-⁠44, l'aoriste <i>ebalen</i> s'oppose au participe présent <i>tōn ballontōn</i> et culmine dans l'apposition <i>holon ton bion autēs</i> (« tout ce qu'elle avait pour vivre »).</dd></div></dl></div></div>
+</article>
+<div class="divider" aria-hidden="true"><span>◆</span></div>
+<article class="section reveal" id="mots-cles">
+<header class="sec-head"><p class="kicker">Vocabulaire</p><h2 class="sec-title">Étude des mots-clés</h2><p class="ref">Cinq mots-clés</p></header>
+<p class="lead">Cinq mots portent le poids théologique du passage. Le sens vient du lexique; les versions montrent des rendus, non le sens.</p><nav class="mots-index" aria-label="Mots étudiés"><a href="#mot-1">paraboles</a><a href="#mot-2">rejetée</a><a href="#mot-3">résurrection</a><a href="#mot-4">aimeras</a><a href="#mot-5">Seigneur</a></nav><div class="mots-cartes"><article class="mot" id="mot-1"><header class="mot__tete"><h3 class="mot__fr">paraboles</h3><p class="mot__translit">parabolais (parabolē)</p></header><p class="mot__sens"><span class="mot__label">Sens littéral</span>mise côte à côte, comparaison, récit figuré</p><p class="mot__champ"><span class="mot__label">Lexique · Thayer</span>Thayer indique que <i>parabolē</i> (équivalent dans la Septante de l'hébreu <i>māshāl</i>) désigne d'abord le fait de placer une chose à côté d'une autre, puis une comparaison ou similitude, et spécifiquement « un récit fictif mais conforme aux lois et usages de la vie humaine, par lequel les devoirs des hommes ou les choses de Dieu, particulièrement la nature et l'histoire du royaume de Dieu, sont figurés » (trad., citant les parallèles de Matthieu 21.33, 45 et Luc 20.9, 19).<span class="mot__label" style="margin-top:.9rem">Lecture retenue</span>MacArthur rappelle que Jésus compose délibérément cette histoire familière d'un propriétaire absent et de vignerons fermiers pour amener les chefs d'Israël à prononcer eux-mêmes leur propre verdict avant de saisir qu'ils sont visés (12.12; 41-⁠60). L'emploi lexical défini par Thayer cadre exactement avec cette fonction judiciaire et révélatrice.</p><ul class="mot__trad" aria-label="Traductions comparées"><li><b>S21</b> paraboles</li><li><b>NEG79</b> paraboles</li><li><b>Darby</b> paraboles</li><li><b>LSG</b> paraboles</li><li><b>NBS</b> paraboles</li></ul></article><article class="mot" id="mot-2"><header class="mot__tete"><h3 class="mot__fr">rejetée</h3><p class="mot__translit">apedokimasan (apodokimazō)</p></header><p class="mot__sens"><span class="mot__label">Sens littéral</span>désapprouver après examen, rejeter, répudier</p><p class="mot__champ"><span class="mot__label">Lexique · Thayer</span>Thayer définit <i>apodokimazō</i> par « désapprouver, rejeter, répudier » (composé lié à <i>dokimazō</i>, mettre à l'épreuve), équivalent de l'hébreu <i>mā'as</i> dans la Septante du Psaume 118.22 (117.22 LXX), et cite expressément Marc 12.10 avec Marc 8.31, Matthieu 21.42, Luc 20.17 et 1 Pierre 2.4, 7.<span class="mot__label" style="margin-top:.9rem">Lecture retenue</span>MacArthur relève que les chefs d'Israël, « bâtisseurs » autoproclamés de la maison de Dieu, ont examiné Jésus et l'ont déclaré indigne, imparfait et inacceptable pour servir de pierre principale de l'angle; mais Dieu renverse leur sentence par la résurrection, faisant du Fils rejeté la pierre qui règle tout l'édifice du royaume (Éphésiens 2.20; 41-⁠60). Le sens précis relevé par Thayer éclaire directement ce renversement.</p><ul class="mot__trad" aria-label="Traductions comparées"><li><b>S21</b> rejetée</li><li><b>NEG79</b> rejetée</li><li><b>Darby</b> rejetée</li><li><b>LSG</b> rejetée</li><li><b>NBS</b> rejetée</li></ul></article><article class="mot" id="mot-3"><header class="mot__tete"><h3 class="mot__fr">résurrection</h3><p class="mot__translit">anastasin (anastasis)</p></header><p class="mot__sens"><span class="mot__label">Sens littéral</span>action de se lever, relèvement d'entre les morts</p><p class="mot__champ"><span class="mot__label">Lexique · Thayer</span>Thayer note le sens concret « action de se relever » (Luc 2.34) puis le sens théologique central de « relèvement d'entre les morts » (latin ecclésiastique <i>resurrectio</i>), appliqué tant à la résurrection de Christ qu'à celle de tous les hommes à la fin de l'âge présent; il cite expressément Marc 12.18 et 12.23 (avec Matthieu 22.23, 30 et Luc 20.27, 33, 36).<span class="mot__label" style="margin-top:.9rem">Lecture retenue</span>MacArthur montre que les sadducéens niaient toute survie après la mort (annihilation de l'âme et du corps selon Josèphe) et caricaturaient la résurrection comme un simple prolongement charnel de cette vie : Jésus affirme au contraire une résurrection corporelle réelle mais transformée par la puissance créatrice de Dieu, tant pour la vie éternelle que pour le jugement (Daniel 12.2; 1 Corinthiens 15; 41-⁠62). Le lexique et l'exposition se recoupent pleinement.</p><ul class="mot__trad" aria-label="Traductions comparées"><li><b>S21</b> résurrection</li><li><b>NEG79</b> résurrection</li><li><b>Darby</b> résurrection</li><li><b>LSG</b> résurrection</li><li><b>NBS</b> résurrection</li></ul></article><article class="mot" id="mot-4"><header class="mot__tete"><h3 class="mot__fr">aimeras</h3><p class="mot__translit">agapēseis (agapaō)</p></header><p class="mot__sens"><span class="mot__label">Sens littéral</span>aimer d'un amour délibéré, bienveillant et obéissant</p><p class="mot__champ"><span class="mot__label">Lexique · Thayer</span>Thayer définit <i>agapaō</i> par « aimer, être rempli de bienveillance et la manifester »; il précise que, lorsqu'il s'agit de l'amour envers un maître, Dieu ou Christ, le verbe emporte l'idée d'une « révérence affectueuse, d'une obéissance prompte et d'une reconnaissance pleine de gratitude pour les bienfaits reçus » (trad., citant Matthieu 22.37, Romains 8.28, 1 Corinthiens 2.9 et 8.3), et renvoie en fin d'article à la distinction d'usage avec <i>phileō</i>.<span class="mot__label" style="margin-top:.9rem">Lecture retenue</span>MacArthur souligne que Jésus emploie <i>agapaō</i> (amour d'intelligence, de volonté, de choix, de sacrifice et d'obéissance, et non <i>phileō</i>, l'attrait affectif spontané) : cet amour total de cœur, d'âme, de pensée et de force constitue la marque décisive du croyant régénéré (Exode 20.5-⁠6; Deutéronome 30.6) et ruine toute prétention légaliste fondée sur les seuls rites extérieurs (41-⁠63). La nuance soulignée par Thayer appuie cette lecture.</p><ul class="mot__trad" aria-label="Traductions comparées"><li><b>S21</b> aimeras</li><li><b>NEG79</b> aimeras</li><li><b>Darby</b> aimeras</li><li><b>LSG</b> aimeras</li><li><b>NBS</b> aimeras</li></ul></article><article class="mot" id="mot-5"><header class="mot__tete"><h3 class="mot__fr">Seigneur</h3><p class="mot__translit">Kyrios (kyrios)</p></header><p class="mot__sens"><span class="mot__label">Sens littéral</span>possesseur souverain, maître, Seigneur divin</p><p class="mot__champ"><span class="mot__label">Lexique · Thayer</span>Thayer définit <i>kyrios</i> comme celui à qui une personne ou une chose appartient et qui détient le pouvoir de décider : (a) propriétaire ou maître d'un bien, citant expressément Marc 12.9 (<i>kyrios tou ampelōnos</i>, le maître de la vigne); (b) titre de respect; (c) titre divin donné à Dieu, maître de l'univers (Septante pour <i>'ădōnāy</i>, <i>'ĕlōhîm</i> et <i>YHWH</i>, citant Marc 12.11 <i>para kyriou</i>), et appliqué au Messie de manière absolue, citant expressément Marc 12.36 (avec Matthieu 22.45 et Luc 20.44).<span class="mot__label" style="margin-top:.9rem">Lecture retenue</span>MacArthur fait de <i>Kyrios</i> (correspondant à l'hébreu <i>Adonai</i>) le pivot de la démonstration christologique de 12.35-⁠37 : en appelant son propre descendant « mon Seigneur » sous l'inspiration du Saint-Esprit et en le voyant siéger à la droite de Yahweh, David révèle que le Messie n'est pas un simple souverain humain, mais le Dieu-Homme coégal en rang et en autorité au Père (Philippiens 2.9-⁠11; Romains 10.9; 41-⁠64). Le spectre défini par Thayer éclaire à la fois 12.9, 12.11, 12.29 et 12.36-⁠37.</p><ul class="mot__trad" aria-label="Traductions comparées"><li><b>S21</b> Seigneur</li><li><b>NEG79</b> Seigneur</li><li><b>Darby</b> seigneur</li><li><b>LSG</b> Seigneur</li><li><b>NBS</b> Seigneur</li></ul></article></div>
+</article>
+<div class="divider" aria-hidden="true"><span>◆</span></div>
+<article class="section reveal" id="commentateurs">
+<header class="sec-head"><p class="kicker">Perspective MacArthur</p><h2 class="sec-title">Apports des commentateurs</h2><p class="ref">Marc 12</p></header>
+<div class="grille"><div class="grille__tete"><p class="lead">Marc 12 réunit les ultimes confrontations publiques de Jésus avec les autorités d'Israël le mercredi de la semaine de la Passion : de la parabole accusatrice de la vigne (12.1-⁠12) aux trois pièges successifs du sanhédrin (12.13-⁠34), puis de la contre-question décisive sur la divinité du Messie (12.35-⁠37) au verdict final sur les scribes et la pauvre veuve (12.38-⁠44), le Fils de Dieu expose la faillite de la religion apostate et s'affirme comme le Seigneur souverain marchant lucidement vers la croix (41-⁠60 à 41-⁠65).</p></div><aside class="grille__marge grille__marge--collante"><nav class="sommaire" aria-label="Dans cette section"><p class="sommaire__titre">Dans cette section</p><ol><li><a href="#t1-marc-12-1-12-la-pierre-angulaire-rejetee-et-le-transfert-de-l-intendance"><span class="sommaire__ref">Marc 12.1-⁠12</span><span class="sommaire__lib">La pierre angulaire rejetée et le transfert de l'intendance</span></a></li><li><a href="#t2-marc-12-13-17-la-pathologie-de-l-hypocrite-religieux-et-les-deux-spheres"><span class="sommaire__ref">Marc 12.13-⁠17</span><span class="sommaire__lib">La pathologie de l'hypocrite religieux et les deux sphères</span></a></li><li><a href="#t3-marc-12-18-27-l-ignorance-biblique-en-haut-lieu-et-la-certitude-de-la-resurrection"><span class="sommaire__ref">Marc 12.18-⁠27</span><span class="sommaire__lib">L'ignorance biblique en haut lieu et la certitude de la résurrection</span></a></li><li><a href="#t4-marc-12-28-34-aimer-dieu-de-tout-son-etre-et-la-limite-de-la-proximite-du-royaume"><span class="sommaire__ref">Marc 12.28-⁠34</span><span class="sommaire__lib">Aimer Dieu de tout son être et la limite de la proximité du royaume</span></a></li><li><a href="#t5-marc-12-35-37-fils-de-david-et-seigneur-de-david-l-identite-divine-du-messie"><span class="sommaire__ref">Marc 12.35-⁠37</span><span class="sommaire__lib">Fils de David et Seigneur de David : l'identité divine du Messie</span></a></li></ol></nav><details class="sources"><summary><span class="sources__niveau">Niveau 1</span>Sources de l'exposition : six sermons Grace to You</summary><div class="sources__corps"><p>Niveau 1 : sermons Grace to You sur Marc 12.1-⁠44 (41-⁠60 à 41-⁠65) et introduction de la MacArthur Study Bible</p><div class="table-wrap"><table class="mots"><thead><tr><th scope="col">Code</th><th scope="col">Sermon</th><th scope="col">Passage</th></tr></thead><tbody><tr><th scope="row"><span class="mot-fr">41-60</span></th><td><a href="https://www.gty.org/sermons/41-60" target="_blank" rel="noopener">The Rejected Cornerstone</a></td><td>Mc 12.1-⁠12</td></tr><tr><th scope="row"><span class="mot-fr">41-61</span></th><td><a href="https://www.gty.org/sermons/41-61" target="_blank" rel="noopener">The Pathology of a Religious Hypocrite</a></td><td>Mc 12.13-⁠17</td></tr><tr><th scope="row"><span class="mot-fr">41-62</span></th><td><a href="https://www.gty.org/sermons/41-62" target="_blank" rel="noopener">Biblical Ignorance in High Places</a></td><td>Mc 12.18-⁠27</td></tr><tr><th scope="row"><span class="mot-fr">41-63</span></th><td><a href="https://www.gty.org/sermons/41-63" target="_blank" rel="noopener">Loving God</a></td><td>Mc 12.28-⁠34</td></tr><tr><th scope="row"><span class="mot-fr">41-64</span></th><td><a href="https://www.gty.org/sermons/41-64" target="_blank" rel="noopener">Son of David, Lord of All</a></td><td>Mc 12.35-⁠37</td></tr><tr><th scope="row"><span class="mot-fr">41-65</span></th><td><a href="https://www.gty.org/sermons/41-65" target="_blank" rel="noopener">Religion and Its Victims</a></td><td>Mc 12.38-⁠44</td></tr></tbody></table></div></div></details></aside><div class="grille__texte"><div class="body"><h3 class="intertitre" id="t1-marc-12-1-12-la-pierre-angulaire-rejetee-et-le-transfert-de-l-intendance"><span class="intertitre__ref">Marc 12.1-⁠12</span>La pierre angulaire rejetée et le transfert de l'intendance</h3><p>Dans 41-⁠60, MacArthur souligne d'abord que la mort de Jésus n'est nullement l'échec tragique d'un réformateur, mais un dessein préécrit annoncé à trois reprises par Jésus lui-même (8.31; 9.31; 10.33-⁠34, 45). En reprenant l'imagerie familière d'Ésaïe 5.1-⁠7, Jésus fournit la clé immédiate de sa parabole : le planteur est Dieu, la vigne est Israël, les vignerons fermiers sont les chefs religieux chargés d'enseigner la Loi, les serviteurs maltraités et tués représentent toute la lignée des prophètes de Moïse à Jean-Baptiste (cf. Matthieu 23.29-⁠37), et le « fils bien-aimé » (12.6) est Jésus lui-même, unique héritier que les chefs vont mettre à mort et jeter hors de la vigne. Après avoir conduit ses auditeurs à prononcer leur propre sentence (Matthieu 21.41), Jésus annonce deux conséquences : la destruction des vignerons (accomplie historiquement en 70 apr. J.-C. avec la ruine définitive du sacerdoce et du temple, et éternellement dans le jugement) et le transfert de la vigne « à d'autres » (12.9), c'est-à-dire aux apôtres comme nouveaux intendants de la révélation divine, suivis de tous les fidèles prédicateurs de la doctrine apostolique (Actes 2.42). Puis la citation du Psaume 118.22-⁠23 (12.10-⁠11) déplace la métaphore vers la résurrection : la pierre rejetée par les bâtisseurs devient la pierre principale de l'angle de l'Église (Éphésiens 2.20), et une pierre de jugement qui écrase quiconque la refuse (Luc 20.18). Saisis de fureur en comprenant qu'ils sont visés, les chefs s'éloignent par crainte de la foule (12.12; 41-⁠60).</p><h3 class="intertitre" id="t2-marc-12-13-17-la-pathologie-de-l-hypocrite-religieux-et-les-deux-spheres"><span class="intertitre__ref">Marc 12.13-⁠17</span>La pathologie de l'hypocrite religieux et les deux sphères</h3><p>Dans 41-⁠61, MacArthur analyse la première vague envoyée par le sanhédrin comme un portrait clinique de l'hypocrisie religieuse : (1) des alliances contre nature contre la vérité (les pharisiens, nationalistes religieux, s'associent aux hérodiens pro-romains qu'ils méprisent pour piéger Jésus devant Pilate); (2) une flatterie calculée (« Maître, nous savons que tu es vrai... », 12.14), paroles objectivement vraies prononcées dans une intention perverse pour pousser Jésus à condamner l'impôt romain; (3) une fausse quête de vérité visant à le faire passer pour un rebelle comme Judas le Galiléen (Actes 5.37) ou à lui faire perdre la faveur populaire. Démasquant leur hypocrisie (12.15), Jésus se fait apporter un denier portant l'effigie de César et pose un principe capital : « Rendez à César ce qui est à César, et à Dieu ce qui est à Dieu » (12.17). MacArthur rattache l'autorité civile à la grâce commune instituée par Dieu pour l'ordre et la protection sociale (Romains 13.1-⁠7; 1 Timothée 2.1-⁠2; 1 Pierre 2.13-⁠17) : depuis la fin de la théocratie d'Israël et jusqu'au règne terrestre millénaire de Christ, il n'existe pas de société sacrale, et le croyant paie loyalement l'impôt même à un gouvernement païen (n'objectant que lorsqu'on lui ordonne ce que Dieu défend, Actes 5.29). Surtout, l'enjeu décisif est la seconde moitié : la pièce porte l'effigie de César, mais l'homme porte l'image de Dieu et lui doit son âme entière, son amour et sa foi en son Fils. Pris de stupeur, les adversaires se taisent, avant de recourir au mensonge pur devant Pilate en l'accusant d'avoir défendu de payer le tribut (Luc 23.1-⁠2; 41-⁠61).</p><h3 class="intertitre" id="t3-marc-12-18-27-l-ignorance-biblique-en-haut-lieu-et-la-certitude-de-la-resurrection"><span class="intertitre__ref">Marc 12.18-⁠27</span>L'ignorance biblique en haut lieu et la certitude de la résurrection</h3><p>Dans 41-⁠62, la deuxième vague vient des sadducéens, aristocrates contrôlant le temple qui niaient la résurrection, les anges et toute vie future (Actes 23.8; Josèphe). Incapables de piéger Jésus politiquement, ils tentent de le ridiculiser en forgeant le cas absurde des sept frères fondé sur la loi du lévirat (Deutéronome 25.5-⁠10) et sur la caricature pharisienne d'un au-delà calqué sur la vie terrestre. Jésus renverse l'accusation et diagnostique deux racines de toute erreur doctrinale : l'ignorance coupable des Écritures (<i>mē eidotes tas graphas</i>) et la méconnaissance de la puissance créatrice de Dieu (12.24). D'une part, le mariage (don précieux pour cette vie en vue de la procréation et de la complémentarité) cesse dans la résurrection, où les rachetés glorifiés et complets seront immortels « comme les anges dans les cieux » (12.25; 1 Corinthiens 15.35-⁠52; Philippiens 3.20-⁠21), allusion directe à ces anges mêmes que les sadducéens niaient. D'autre part, au lieu de citer les Psaumes (16.9-⁠11; 49.15) ou Daniel 12.2 qu'ils reléguaient au second rang, Jésus démontre la résurrection à partir du seul Pentateuque qu'ils révèrent : au buisson ardent (Exode 3.6), longtemps après la mort des patriarches, Dieu déclare au présent (et non au passé) : « Je suis le Dieu d'Abraham, le Dieu d'Isaac, et le Dieu de Jacob » (12.26). Dieu n'est pas le Dieu de cadavres mais de vivants : les patriarches vivent devant lui et ressusciteront, réduisant les sadducéens au silence sous le verdict « Vous êtes grandement dans l'erreur » (12.27; 41-⁠62).</p><h3 class="intertitre" id="t4-marc-12-28-34-aimer-dieu-de-tout-son-etre-et-la-limite-de-la-proximite-du-royaume"><span class="intertitre__ref">Marc 12.28-⁠34</span>Aimer Dieu de tout son être et la limite de la proximité du royaume</h3><p>Dans 41-⁠63, après une nouvelle réunion du sanhédrin (Matthieu 22.34, accomplissant le Psaume 2.2 selon Actes 4.25-⁠28), une troisième délégation envoie un scribe pharisien (plus objectif que ses collègues) demander quel est le premier de tous les commandements, dans l'espoir que Jésus contredise ou dépasse Moïse. Jésus se place résolument dans la solidarité totale avec la Loi de Moïse en unissant le <i>Shema</i> (Deutéronome 6.4-⁠5) et Lévitique 19.18 : reconnaître le Dieu unique et l'aimer (<i>agapaō</i>) de tout son cœur (centre de l'être), de toute son âme (affections), de toute sa pensée (volonté et intention) et de toute sa force (énergie active), et aimer son prochain comme soi-même (non pas apprendre à s'aimer soi-même, chose que tout homme fait déjà naturellement, mais traiter autrui avec le même soin attentif). MacArthur montre que cet amour total résume les deux tables du Décalogue, distingue fondamentalement les régénérés (ceux qui aiment Dieu) des irrégénérés (ceux qui le haïssent : Exode 20.5-⁠6; 1 Corinthiens 2.9; 8.3; 16.22), et brise tout légalisme, car aucun pécheur ne peut l'accomplir sans un cœur circoncis par Dieu (Deutéronome 30.6). Le scribe acquiesce avec lucidité, reconnaissant que cet amour intérieur vaut plus que tous les holocaustes et sacrifices (12.32-⁠33). Jésus lui répond : « Tu n'es pas loin du royaume de Dieu » (12.34) : il est proche parce qu'il saisit la nature intérieure et spirituelle de la vraie foi, mais être proche ne suffit pas, il faut entrer par la foi en Christ. Dès lors, personne n'ose plus poser de question piège (41-⁠63).</p><h3 class="intertitre" id="t5-marc-12-35-37-fils-de-david-et-seigneur-de-david-l-identite-divine-du-messie"><span class="intertitre__ref">Marc 12.35-⁠37</span>Fils de David et Seigneur de David : l'identité divine du Messie</h3><p>Dans 41-⁠64, Jésus prend l'offensive pour adresser une ultime invitation salvatrice aux chefs (et notamment au scribe « pas loin du royaume ») en corrigeant leur conception déficiente d'un Messie purement humain chargé de délivrer Israël politiquement. La descendance davidique de Jésus était légalement attestée par Joseph (Matthieu 1) et biologiquement par Marie (Luc 3) dans des registres vérifiables au temple, mais d'autres descendants de David existaient aussi : « Fils de David » ne suffit donc pas. Exposant le Psaume 110.1 (psaume universellement reconnu comme messianique et le plus cité du Nouveau Testament), Jésus souligne que David lui-même, parlant par l'inspiration du Saint-Esprit, appelle le Messie « mon Seigneur » (<i>Kyrios</i> / <i>Adonai</i>) et le montre siégeant de manière permanente (<i>Kathou</i>) à la droite de la puissance de Dieu jusqu'à l'assujettissement de ses ennemis (12.36-⁠37). Jamais un patriarche oriental n'appellerait son propre fils « mon Seigneur » : seul le Dieu-Homme, à la fois Fils de David selon la chair et Seigneur divin coégal au Père, résout l'énigme (Romains 10.9; Philippiens 2.9-⁠11). Les chefs restent muets (Matthieu 22.46) et la grande foule « l'écoutait avec plaisir » (12.37) : MacArthur avertit qu'être simplement diverti par Jésus sans se repentir ni confesser sa divinité mène à la même perdition que la haine ouverte (41-⁠64).</p><p class="p-cle"><b>Marc 12.38-⁠44 · la religion apostate et sa victime : mise en garde contre les scribes et la veuve</b></p><p>Dans 41-⁠65, Jésus prononce ses dernières paroles publiques (« Gardez-vous des scribes », 12.38, abrégé par Marc du grand réquisitoire de Matthieu 23) avant de ne plus s'adresser qu'à ses disciples (12.43). Il dénonce l'extériorité vaniteuse des faux docteurs (robes longues aux franges élargies, salutations et titres honorifiques, premières places, longues prières de façade, là où l'absence de réalité spirituelle multiplie les symboles) et leur cupidité impitoyable (eux « qui dévorent les maisons des veuves », 12.40), avertissant : « Ils seront jugés plus sévèrement » (12.40, littéralement <i>perissoteron krima</i>, un jugement plus sévère) pour avoir perverti la lumière reçue (Hébreux 10.29). MacArthur lit l'épisode de la pauvre veuve (12.41-⁠44) en continuité stricte avec ce contexte ininterrompu de jugement (12.38-⁠40 et 13.1-⁠2) : le texte ne dit rien de la foi ni des mobiles de cette femme, ne blâme nullement les riches qui donnent beaucoup et n'exhorte jamais les disciples à imiter son geste en vidant leur bourse dans une « caverne de voleurs » (11.17). Cette veuve indigente jetant ses deux dernières pièces (tout ce qu'elle avait pour vivre) dans un système qui enseignait à acheter sa rédemption par les aumônes incarne la victime tragique d'une religion corrompue qui dévore les maisons des veuves (12.40). C'est précisément ce spectacle qui explique le verdict immédiat de Marc 13.2 à la sortie du temple : « Il ne restera pas pierre sur pierre qui ne soit renversée » (accompli en 70 apr. J.-C.; 41-⁠65).</p></div><p class="marge__titre">Indices du texte</p><ul class="points"><li><b>Marc 12.1-⁠12.</b> L'ouverture calquée sur Ésaïe 5.1-⁠2, l'escalade des serviteurs maltraités jusqu'au « fils bien-aimé » (12.6), la citation du Psaume 118.22-⁠23 (12.10-⁠11) et la réaction des chefs qui « avaient compris que c'était pour eux que Jésus avait dit cette parabole » (12.12) établissent le caractère directement accusateur du récit.</li><li><b>Marc 12.15-⁠17.</b> La notation éditoriale « connaissant leur hypocrisie » (12.15), l'appel concret au denier portant l'effigie et l'inscription de César (12.16) et l'antithèse « à César ce qui est à César, et à Dieu ce qui est à Dieu » (12.17) montrent comment Jésus déplace le piège politique vers l'obligation spirituelle devant Dieu.</li><li><b>Marc 12.24-⁠27.</b> La double formule d'encadrement sur l'erreur (12.24 et 12.27) et le recours exclusif au « livre de Moïse » et à la parole dite « à propos du buisson » (12.26; Exode 3.6) fondent la démonstration de la résurrection sur le seul corpus scripturaire accepté par les sadducéens.</li><li><b>Marc 12.29-⁠34.</b> La jonction de Deutéronome 6.4-⁠5 et de Lévitique 19.18, la quadruple insistance sur « tout » (12.30), l'aveu du scribe plaçant cet amour au-dessus de « tous les holocaustes et tous les sacrifices » (12.33) et la parole « Tu n'es pas loin du royaume de Dieu » (12.34) opposent la vraie piété du cœur au ritualisme.</li><li><b>Marc 12.35-⁠44.</b> L'enchaînement immédiat entre la démonstration de la seigneurie divine du Messie (12.35-⁠37), l'accusation des scribes « qui dévorent les maisons des veuves » (12.40) et l'observation de la pauvre veuve déposant « tout ce qu'elle avait pour vivre » dans le tronc (12.41-⁠44) relie directement l'épisode final au jugement de la religion du temple qui s'ouvre en 13.1-⁠2.</li></ul></div></div>
+</article>
+<div class="divider" aria-hidden="true"><span>◆</span></div>
+<article class="section reveal" id="renvois">
+<header class="sec-head"><p class="kicker">Échos bibliques</p><h2 class="sec-title">Renvois et passages parallèles</h2><p class="ref">Sept passages</p></header>
+<p class="lead">Sept passages éclairent le texte.</p><div class="renvois"><article class="renvoi"><div class="renvoi__head"><span class="renvoi__ref">Matthieu 21.33 à 23.39</span><span class="renvoi__tag">Parallèle direct</span></div><p class="renvoi__desc">Matthieu rapporte la réponse spontanée des auditeurs sur les vignerons (21.41) et le transfert du royaume (21.43), la convocation du sanhédrin avant la question du scribe (22.34), le silence final des chefs après le Psaume 110 (22.46) et le développement intégral des sept malheurs contre les scribes et pharisiens au chapitre 23 (41-⁠60 à 41-⁠65).</p></article><article class="renvoi"><div class="renvoi__head"><span class="renvoi__ref">Luc 20.9 à 21.4</span><span class="renvoi__tag">Parallèle direct</span></div><p class="renvoi__desc">Luc ajoute le cri d'effroi « Loin de là! » (20.16), la parole sur la pierre qui brise et écrase (20.18), la mention des « espions qui feignaient d'être justes » (20.20) et la transition explicite entre la mise en garde contre les scribes, la veuve au tronc et la ruine annoncée du temple (20.45 à 21.6; 41-⁠60 à 41-⁠65).</p></article><article class="renvoi"><div class="renvoi__head"><span class="renvoi__ref">Ésaïe 5.1-⁠7</span><span class="renvoi__tag">Citation ou allusion</span></div><p class="renvoi__desc">Marc 12.1 reprend les éléments exacts du chant de la vigne d'Ésaïe 5.1-⁠2 (haie, pressoir, tour) selon la Septante (conforme au texte hébreu massorétique), fournissant l'identification explicite d'Ésaïe 5.7 : la vigne de l'Éternel est la maison d'Israël appelée à porter du fruit (41-⁠60).</p></article><article class="renvoi"><div class="renvoi__head"><span class="renvoi__ref">Psaume 118.22-⁠23</span><span class="renvoi__tag">Citation ou allusion</span></div><p class="renvoi__desc">Marc 12.10-⁠11 cite littéralement le Psaume 118.22-⁠23 d'après la Septante (conforme au texte hébreu massorétique) sur la pierre rejetée devenue pierre principale de l'angle, reliant l'affrontement du mercredi à l'acclamation du Psaume 118.26 entendue le lundi en Marc 11.9 (41-⁠60).</p></article><article class="renvoi"><div class="renvoi__head"><span class="renvoi__ref">Exode 3.6</span><span class="renvoi__tag">Citation ou allusion</span></div><p class="renvoi__desc">Marc 12.26 cite la révélation au buisson ardent (« Je suis le Dieu d'Abraham, le Dieu d'Isaac, et le Dieu de Jacob »), conforme au texte hébreu massorétique et à la Septante, pour fonder la résurrection des morts sur la continuité vivante de l'alliance attestée dans le Pentateuque même (41-⁠62).</p></article><article class="renvoi"><div class="renvoi__head"><span class="renvoi__ref">Deutéronome 6.4-⁠5 et Lévitique 19.18</span><span class="renvoi__tag">Citation ou allusion</span></div><p class="renvoi__desc">Marc 12.29-⁠31 associe le <i>Shema</i> de Deutéronome 6.4-⁠5 (conforme au texte hébreu massorétique, la tradition grecque de la Septante et Marc déployant quatre facultés : cœur, âme, pensée et force) au commandement de Lévitique 19.18 sur l'amour du prochain comme sommaire de toute la Loi (41-⁠63).</p></article><article class="renvoi"><div class="renvoi__head"><span class="renvoi__ref">Psaume 110.1</span><span class="renvoi__tag">Citation ou allusion</span></div><p class="renvoi__desc">Marc 12.36 cite l'oracle messianique de David (conforme au texte hébreu massorétique et à la Septante, la variante <i>hypokatō</i> / <i>hypopodion</i> reflétant l'alignement sur le grec de la Septante) pour établir la divinité et l'intronisation souveraine du Messie à la droite de Dieu (41-⁠64).</p></article></div>
+</article>
+<div class="divider" aria-hidden="true"><span>◆</span></div>
+<article class="section reveal" id="themes">
+<header class="sec-head"><p class="kicker">Doctrine</p><h2 class="sec-title">Thèmes théologiques</h2><p class="ref">Quatre axes</p></header>
+<p class="lead">Pour chaque thème, ce que le texte affirme, puis ce qu'il demande à l'assemblée.</p><div class="themes"><section class="theme"><h3 class="theme__title">Le Fils rejeté devenu pierre angulaire et Seigneur de David</h3><div class="theme__grid"><div class="theme__part"><p class="theme__label">Dans le texte</p><p>Le « fils bien-aimé » envoyé en dernier est tué et jeté hors de la vigne (12.6-⁠8), mais « La pierre qu'ont rejetée ceux qui bâtissaient est devenue la principale de l'angle » (12.10); et David inspiré par l'Esprit appelle son propre descendant « mon Seigneur » assis à la droite de Dieu (12.36-⁠37).</p></div><div class="theme__part"><p class="theme__label">Ancrage doctrinal</p><p>Christologie : union hypostatique du Dieu-Homme (à la fois Fils de David selon la chair et Seigneur divin coégal au Père), mort rédemptrice prédéterminée et exaltation souveraine par la résurrection (<i>Biblical Doctrine</i>; 41-⁠60, 41-⁠64).</p></div><div class="theme__part"><p class="theme__label">Révélation progressive</p><p>Prophétisé dans la promesse davidique (2 Samuel 7) et les Psaumes 118 et 110, ce mystère culmine à la croix, à la résurrection et à l'ascension (Actes 2.34-⁠36; Éphésiens 2.20; Philippiens 2.9-⁠11), jusqu'à la soumission finale de tous les ennemis (1 Corinthiens 15.25).</p></div><div class="theme__part theme__part--app"><p class="theme__label">Pour votre assemblée</p><p>Nul ne peut être sauvé avec une vue diminuée de Christ : il ne suffit pas de l'admirer comme maître ou de l'écouter avec plaisir (12.37), il faut le confesser comme Seigneur divin afin d'être bâti sur la pierre angulaire plutôt qu'écrasé par elle.</p></div></div></section><section class="theme"><h3 class="theme__title">Les devoirs envers l'autorité civile et l'allégeance suprême due à Dieu</h3><div class="theme__grid"><div class="theme__part"><p class="theme__label">Dans le texte</p><p>Devant le denier portant l'effigie et l'inscription de César, Jésus prononce : « Rendez à César ce qui est à César, et à Dieu ce qui est à Dieu » (12.16-⁠17).</p></div><div class="theme__part"><p class="theme__label">Ancrage doctrinal</p><p>Théologie propre et éthique sociale : grâce commune du gouvernement civil institué par Dieu (Romains 13.1-⁠7; 1 Pierre 2.13-⁠17), distinction entre l'Église et l'État dans l'âge présent, et primauté absolue de l'obéissance due à Dieu dont l'homme porte l'image (<i>Biblical Doctrine</i>; 41-⁠61).</p></div><div class="theme__part"><p class="theme__label">Révélation progressive</p><p>Entre la théocratie révolue de l'ancien Israël et le règne terrestre futur de Christ, le peuple de Dieu vit en citoyen loyal et pacifique sous les gouvernements humains tout en réservant à Dieu seul sa conscience, son culte et sa vie (Actes 5.29; 1 Timothée 2.1-⁠2).</p></div><div class="theme__part theme__part--app"><p class="theme__label">Pour votre assemblée</p><p>Le chrétien honore ses obligations fiscales et civiques sans compromis spirituel, mais ne perd jamais de vue l'essentiel : rendre à Dieu ce qui porte son image, c'est-à-dire tout son être.</p></div></div></section><section class="theme"><h3 class="theme__title">La certitude de la résurrection et la puissance du Dieu des vivants</h3><div class="theme__grid"><div class="theme__part"><p class="theme__label">Dans le texte</p><p>« N'êtes-vous pas dans l'erreur, parce que vous ne comprenez ni les Ecritures, ni la puissance de Dieu? » (12.24); « Dieu n'est pas Dieu des morts, mais des vivants » (12.27).</p></div><div class="theme__part"><p class="theme__label">Ancrage doctrinal</p><p>Eschatologie personnelle et bibliologie : autorité et exactitude verbale de l'Écriture (jusqu'au temps verbal d'Exode 3.6), survie consciente des croyants après la mort et transformation corporelle glorieuse par la puissance créatrice de Dieu (<i>Biblical Doctrine</i>; 41-⁠62).</p></div><div class="theme__part"><p class="theme__label">Révélation progressive</p><p>Ancrée dès le Pentateuque dans la fidélité d'alliance de Dieu envers les patriarches et précisée dans les Psaumes et Daniel 12.2, l'espérance de la résurrection trouve sa garantie définitive dans la résurrection de Christ et son exposition en 1 Corinthiens 15 et Philippiens 3.20-⁠21.</p></div><div class="theme__part theme__part--app"><p class="theme__label">Pour votre assemblée</p><p>Toute dérive théologique naît d'une lecture superficielle de l'Écriture et d'une vision trop étroite de Dieu : la promesse d'une vie ressuscitée parfaite libère le croyant des illusions matérialistes et nourrit une espérance concrète.</p></div></div></section><section class="theme"><h3 class="theme__title">L'amour total de Dieu contre l'hypocrisie religieuse dévoratrice</h3><div class="theme__grid"><div class="theme__part"><p class="theme__label">Dans le texte</p><p>« Tu aimeras le Seigneur, ton Dieu, de tout ton cœur, de toute ton âme, de toute ta pensée, et de toute ta force » et « ton prochain comme toi-même » (12.30-⁠31); à l'opposé, les scribes recherchent les honneurs, « dévorent les maisons des veuves », font « pour l'apparence de longues prières » et « seront jugés plus sévèrement » (12.38-⁠40), tandis qu'une pauvre veuve dépose dans le tronc « tout ce qu'elle avait pour vivre » (12.44).</p></div><div class="theme__part"><p class="theme__label">Ancrage doctrinal</p><p>Sotériologie et sanctification : régénération du cœur comme seule source d'un véritable amour pour Dieu (Deutéronome 30.6), insuffisance de la proximité intellectuelle sans conversion, et condamnation aggravée des faux docteurs cupides (<i>Biblical Doctrine</i>; 41-⁠63, 41-⁠65).</p></div><div class="theme__part"><p class="theme__label">Révélation progressive</p><p>Exigée dès le <i>Shema</i> de Deutéronome 6 et promise comme œuvre de Dieu circoncisant le cœur (Deutéronome 30.6; 1 Corinthiens 2.9; 8.3), la primauté de l'amour intérieur condamne le système religieux qui exploite les faibles et annonce son jugement définitif dès Marc 13.2.</p></div><div class="theme__part theme__part--app"><p class="theme__label">Pour votre assemblée</p><p>Connaître la vérité religieuse et s'approcher du royaume ne sauve pas (12.34) : la vraie foi se manifeste par un amour actif pour Dieu et le prochain, et par une vigilance sans compromis envers toute prédication cupide qui dépouille les vulnérables.</p></div></div></section></div>
+</article>
+<div class="divider" aria-hidden="true"><span>◆</span></div>
+<article class="section section--conclusion reveal" id="reflexion">
+<header class="sec-head"><p class="kicker">Vers la chaire</p><h2 class="sec-title">Pistes de réflexion</h2><p class="ref">Six questions</p></header>
+<p class="lead">Non des réponses toutes faites, mais les tensions que la prédication devra tenir.</p><ol class="questions"><li>Dans la parabole de la vigne (12.1-⁠12), Dieu retire l'intendance aux chefs infidèles pour la confier aux apôtres et à ceux qui gardent fidèlement leur doctrine : comment votre Église cultive-t-elle la fidélité dans la transmission de l'Écriture sans tomber dans le formalisme?</li><li>Jésus distingue les sphères de César et de Dieu (12.17) : comment enseigner aux croyants une soumission civique loyale (Romains 13) tout en rappelant avec fermeté que leur cœur et leur conscience appartiennent à Dieu seul?</li><li>Face aux sadducéens, Jésus ramène toute erreur doctrinale à deux carences : méconnaître les Écritures et méconnaître la puissance de Dieu (12.24). Où ces deux faiblesses risquent-elles aujourd'hui de réduire notre espérance de la résurrection?</li><li>Le scribe de 12.28-⁠34 comprend que l'amour total de Dieu vaut plus que tous les sacrifices, mais demeure seulement « pas loin du royaume de Dieu » : comment interpeller dans l'assemblée les auditeurs orthodoxes qui approuvent l'Évangile sans s'être encore soumis à Christ?</li><li>En 12.37, « une grande foule l'écoutait avec plaisir » sans reconnaître en lui le Seigneur de David : quelle différence y a-t-il entre apprécier une prédication biblique et confesser Jésus-Christ comme Seigneur de sa vie?</li><li>Selon la lecture de MacArthur (41-⁠65), la pauvre veuve de 12.41-⁠44 illustre les victimes des chefs religieux qui « dévorent les maisons des veuves » (12.40) : comment exposer clairement les abus modernes de type évangile de prospérité tout en enseignant la véritable générosité chrétienne?</li></ol>
+</article>
+
+</main>
+
+<footer class="footer">
+  <p class="footer__church">André-Guy Bruneau</p>
+  <p class="footer__line">Recherche exégétique · Marc 12 · 5 décembre 2026</p>
+  <p class="footer__line">Série «&nbsp;L'Évangile selon Marc&nbsp;»</p>
+  <p class="footer__line">Citations bibliques : Nouvelle Édition de Genève 1979 (NEG)</p>
+  <p class="footer__line"><a href="Recherche-MacArthur-Marc-12.pdf" target="_blank" rel="noopener">Version PDF&nbsp;↗</a></p>
+  <p class="footer__sdg">Soli Deo Gloria</p>
+</footer>
+
+<script>
+  // Barre de progression de lecture
+  var progress = document.getElementById('progress');
+  var navProgress = document.getElementById('navProgress');
+  var nav = document.getElementById('nav');
+  var hero = document.getElementById('hero');
+
+  function onScroll(){
+    var h = document.documentElement;
+    var max = h.scrollHeight - h.clientHeight;
+    var pct = max > 0 ? (h.scrollTop || document.body.scrollTop) / max * 100 : 0;
+    progress.style.width = pct + '%';
+    if (navProgress) navProgress.style.width = pct + '%';
+  }
+  window.addEventListener('scroll', onScroll, {passive:true});
+  onScroll();
+
+  // Apparition de la navigation après le hero
+  if ('IntersectionObserver' in window){
+    var navObs = new IntersectionObserver(function(entries){
+      entries.forEach(function(e){
+        if (e.isIntersecting) nav.classList.remove('show');
+        else nav.classList.add('show');
+      });
+    }, {rootMargin:'-70px 0px 0px 0px'});
+    navObs.observe(hero);
+
+    // Révélation au défilement
+    var revObs = new IntersectionObserver(function(entries){
+      entries.forEach(function(e){
+        if (e.isIntersecting){ e.target.classList.add('in'); revObs.unobserve(e.target); }
+      });
+    }, {rootMargin:'0px 0px -12% 0px'}); // pas de threshold : une section plus haute que 8 écrans n'atteindrait jamais 12 %
+    document.querySelectorAll('.reveal').forEach(function(el){ revObs.observe(el); });
+
+    // Section en cours : lien de navigation marqué (classe « actif », mise en forme par la page)
+    var liens = {};
+    document.querySelectorAll('.nav__links a').forEach(function(a){ liens[a.getAttribute('href').slice(1)] = a; });
+    var secObs = new IntersectionObserver(function(entries){
+      entries.forEach(function(e){
+        var a = liens[e.target.id];
+        if (!e.isIntersecting || !a) return;
+        Object.keys(liens).forEach(function(k){ liens[k].classList.remove('actif'); liens[k].removeAttribute('aria-current'); });
+        a.classList.add('actif'); a.setAttribute('aria-current', 'location');
+        var barre = a.parentNode;
+        barre.scrollLeft = a.offsetLeft - (barre.clientWidth - a.offsetWidth) / 2;
+      });
+    }, {rootMargin:'-40% 0px -55% 0px'});
+    document.querySelectorAll('main > article[id]').forEach(function(s){ secObs.observe(s); });
+
+    // Intertitre en cours : entrée du sommaire local marquée (classe « actif »)
+    var entrees = {};
+    document.querySelectorAll('.sommaire a').forEach(function(a){ entrees[a.getAttribute('href').slice(1)] = a; });
+    var titObs = new IntersectionObserver(function(entries){
+      entries.forEach(function(e){
+        if (!e.isIntersecting) return;
+        Object.keys(entrees).forEach(function(k){ entrees[k].classList.remove('actif'); });
+        entrees[e.target.id].classList.add('actif');
+      });
+    }, {rootMargin:'0px 0px -70% 0px'});
+    document.querySelectorAll('.intertitre[id]').forEach(function(t){ if (entrees[t.id]) titObs.observe(t); });
+  } else {
+    document.querySelectorAll('.reveal').forEach(function(el){ el.classList.add('in'); });
+  }
+</script>
+</body>
+</html>

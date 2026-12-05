@@ -1,0 +1,835 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Marc 5 · Puissance souveraine et compassion face aux démons, à la maladie et à la mort · Recherche exégétique</title>
+<meta name="description" content="Recherche exégétique de Marc 5 dans la perspective de John MacArthur : Puissance souveraine et compassion face aux démons, à la maladie et à la mort.">
+<meta name="author" content="André-Guy Bruneau">
+<style>
+  :root{
+    /* ---- Palette Noir + orange ---- */
+    --nuit:#0a0a0a;        /* fond noir profond */
+    --nuit-1:#121212;
+    --nuit-2:#1b1b1b;      /* panneaux */
+    --encre:#f3f0ec;       /* texte principal, contraste élevé */
+    --encre-doux:#c9c2ba;  /* texte secondaire, demeure lisible */
+    --or:#e8843c;          /* orange chaud (accent principal) */
+    --or-clair:#f6a85c;
+    --feuille:#f0b659;     /* ambre lumineux (accent secondaire) */
+    --feuille-vif:#f7c97a;
+    --filet:rgba(232,132,60,.28);
+    --filet-fort:rgba(232,132,60,.52);
+    /* Largeur de contenu proportionnelle : ~80% de l'écran sur grand écran,
+       plancher 58rem pour que mobile/tablette gardent une lecture confortable */
+    --max:max(58rem,80vw);
+  }
+
+  *{box-sizing:border-box;}
+  html{
+    scroll-behavior:smooth;-webkit-text-size-adjust:100%;
+    scrollbar-color:var(--or) var(--nuit);scrollbar-width:thin;
+  }
+
+  body{
+    margin:0;
+    font-family:"EB Garamond",Georgia,"Times New Roman",serif;
+    /* Lecture confortable pour personnes aînées : grands caractères, interligne aéré */
+    font-size:clamp(1.2rem,.95rem + .85vw,1.45rem);
+    line-height:1.85;
+    color:var(--encre);
+    background:var(--nuit);
+    background-image:
+      radial-gradient(120% 80% at 50% -10%, rgba(240,182,89,.10), transparent 55%),
+      radial-gradient(90% 60% at 85% 8%, rgba(232,132,60,.06), transparent 60%),
+      radial-gradient(100% 70% at 12% 35%, rgba(232,132,60,.05), transparent 58%);
+    background-attachment:fixed;
+    overflow-x:hidden;
+  }
+
+  /* Grain de parchemin, très discret pour ne pas gêner la lecture */
+  .grain{
+    position:fixed;inset:0;z-index:3;pointer-events:none;
+    opacity:.03;mix-blend-mode:overlay;
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+  /* Voile sombre sur les bords, pour la profondeur */
+  .vignette{
+    position:fixed;inset:0;z-index:1;pointer-events:none;
+    background:radial-gradient(135% 105% at 50% 35%, transparent 56%, rgba(0,0,0,.42) 100%);
+  }
+
+  a{color:var(--feuille);text-decoration:none;}
+  a:focus-visible,.nav__links a:focus-visible{outline:2px solid var(--or);outline-offset:3px;border-radius:3px;}
+
+  ::selection{background:rgba(232,132,60,.34);color:#fff;}
+  ::-webkit-scrollbar{width:12px;}
+  ::-webkit-scrollbar-track{background:var(--nuit);}
+  ::-webkit-scrollbar-thumb{background:linear-gradient(var(--or),#7a4218);border:3px solid var(--nuit);border-radius:10px;}
+  ::-webkit-scrollbar-thumb:hover{background:var(--or-clair);}
+
+  /* ---- Barre de progression ---- */
+  .progress{
+    position:fixed;top:0;left:0;height:3px;width:0;z-index:60;
+    background:linear-gradient(90deg,var(--or),var(--or-clair),var(--feuille));
+    box-shadow:0 0 12px rgba(232,132,60,.6);
+    transition:width .1s linear;
+  }
+
+  /* ---- Navigation ---- */
+  .nav{
+    position:fixed;top:0;left:0;right:0;z-index:50;
+    display:flex;align-items:center;gap:1.5rem;
+    padding:.85rem clamp(1rem,4vw,2.5rem);
+    background:rgba(10,10,10,.82);
+    backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);
+    border-bottom:1px solid var(--filet);
+    transform:translateY(-110%);
+    transition:transform .45s cubic-bezier(.2,.7,.2,1);
+  }
+  .nav.show{transform:translateY(0);}
+  /* Barre de progression de lecture, intégrée au bas de la navigation */
+  .nav__progress{
+    position:absolute;left:0;bottom:-1px;height:2px;width:0;
+    background:linear-gradient(90deg,var(--or),var(--or-clair),var(--feuille));
+    box-shadow:0 0 10px rgba(232,132,60,.55);
+    transition:width .1s linear;
+  }
+  .nav__logo{
+    flex:none;display:block;
+  }
+  .nav__logo img{height:clamp(2.2rem,2rem + 1vw,2.9rem);width:auto;display:block;}
+  .nav__brand{
+    font-family:"Cormorant Garamond",serif;font-size:1.55rem;font-weight:600;
+    letter-spacing:.16em;text-transform:uppercase;color:var(--or-clair);
+    white-space:nowrap;
+  }
+  .nav__links{
+    display:flex;gap:.15rem;margin-left:auto;
+    overflow-x:auto;scrollbar-width:none;-ms-overflow-style:none;
+  }
+  .nav__links::-webkit-scrollbar{display:none;}
+  .nav__links a{
+    position:relative;
+    font-size:.86rem;letter-spacing:.14em;text-transform:uppercase;
+    color:var(--encre-doux);padding:.5rem .8rem;border-radius:2px;
+    white-space:nowrap;transition:color .25s;
+  }
+  .nav__links a::after{
+    content:"";position:absolute;left:.8rem;right:.8rem;bottom:.18rem;height:1px;
+    background:var(--or);transform:scaleX(0);transform-origin:left;transition:transform .3s;
+  }
+  .nav__links a:hover{color:var(--or-clair);}
+  .nav__links a:hover::after{transform:scaleX(1);}
+
+  /* ---- Hero / page-titre ---- */
+  .hero{
+    position:relative;min-height:100svh;
+    display:flex;flex-direction:column;align-items:center;justify-content:center;
+    text-align:center;padding:6rem 1.4rem 4rem;
+  }
+  .hero__frame{
+    position:absolute;inset:clamp(.9rem,3.5vw,2.4rem);
+    border:1px solid var(--filet);pointer-events:none;
+    opacity:0;animation:frameIn 1.5s ease .15s forwards;
+  }
+  .hero__frame::before,.hero__frame::after{
+    content:"";position:absolute;width:16px;height:16px;
+  }
+  .hero__frame::before{top:-1px;left:-1px;border-top:2px solid var(--or);border-left:2px solid var(--or);}
+  .hero__frame::after{bottom:-1px;right:-1px;border-bottom:2px solid var(--or);border-right:2px solid var(--or);}
+
+  .hero__kicker{
+    font-size:clamp(.85rem,.65rem + .6vw,1rem);
+    letter-spacing:.42em;text-transform:uppercase;
+    color:var(--or);margin:0 0 .2em .42em;
+  }
+  .hero__title{
+    font-family:"Cormorant Garamond",serif;
+    font-weight:600;
+    font-size:clamp(3.8rem,8vw + 1rem,9rem);
+    line-height:1;letter-spacing:.04em;margin:0;
+    /* Espace bas/côtés pour que les jambages du J et du q ne soient pas rognés par background-clip:text */
+    padding:.06em .08em .2em;
+    background:linear-gradient(176deg,#f9e1bb 0%,var(--or-clair) 45%,var(--or) 100%);
+    -webkit-background-clip:text;background-clip:text;
+    color:transparent;-webkit-text-fill-color:transparent;
+    filter:drop-shadow(0 0 34px rgba(240,182,89,.30)) drop-shadow(0 2px 3px rgba(0,0,0,.5));
+  }
+  .ornament{
+    display:flex;align-items:center;justify-content:center;gap:1rem;
+    margin:1.7rem 0;color:var(--or);width:min(22rem,80%);
+  }
+  .ornament::before,.ornament::after{
+    content:"";height:1px;flex:1;
+    background:linear-gradient(90deg,transparent,var(--filet-fort),transparent);
+  }
+  .ornament span{font-size:.8rem;}
+
+  .hero__verse{
+    font-family:"Cormorant Garamond",serif;font-style:italic;
+    font-weight:500;
+    font-size:clamp(1.5rem,1.1rem + 1.5vw,2.25rem);
+    line-height:1.55;color:var(--encre);
+    max-width:max(46rem,72vw);margin:0 auto;
+    text-wrap:balance;
+  }
+  .hero__verse .q{color:var(--or);font-style:normal;}
+  .hero__ref{
+    margin-top:1.7rem;font-size:.95rem;letter-spacing:.28em;
+    text-transform:uppercase;color:var(--or);
+  }
+  .hero__series{
+    margin-top:2.6rem;font-size:.88rem;letter-spacing:.28em;
+    text-transform:uppercase;color:var(--encre-doux);
+  }
+  .hero__series b{color:var(--feuille);font-weight:600;}
+  .scrollcue{
+    position:absolute;bottom:1.7rem;left:50%;transform:translateX(-50%);
+    color:var(--or);font-size:1.3rem;opacity:.75;
+    animation:bob 2.4s ease-in-out infinite;
+  }
+  @keyframes bob{0%,100%{transform:translate(-50%,0);}50%{transform:translate(-50%,7px);}}
+
+  /* Entrée orchestrée du hero (douce) */
+  @keyframes riseIn{from{opacity:0;transform:translateY(18px);}to{opacity:1;transform:none;}}
+  @keyframes frameIn{from{opacity:0;}to{opacity:1;}}
+  .hero__kicker,.hero__title,.ornament,.hero__verse,.hero__ref,.hero__series,.hero__meta{
+    opacity:0;animation:riseIn .95s cubic-bezier(.2,.7,.2,1) forwards;
+  }
+  .hero__kicker{animation-delay:.15s;}
+  .hero__title{animation-delay:.3s;}
+  .ornament{animation-delay:.6s;}
+  .hero__verse{animation-delay:.75s;}
+  .hero__ref{animation-delay:1s;}
+  .hero__series{animation-delay:1.15s;}
+  .hero__meta{animation-delay:1.3s;}
+
+  /* ---- Sections ---- */
+  main{position:relative;z-index:2;}
+  .section{
+    max-width:var(--max);margin:0 auto;
+    padding:clamp(3.5rem,9vw,7rem) clamp(1.4rem,5vw,2rem);
+    scroll-margin-top:5rem;
+  }
+  .sec-head{text-align:center;margin-bottom:2.8rem;}
+  .sec-num{
+    display:flex;align-items:center;justify-content:center;gap:1rem;
+    font-family:"Cormorant Garamond",serif;font-weight:500;
+    font-size:clamp(2.8rem,2rem + 3vw,4.2rem);line-height:1;
+    color:var(--or);letter-spacing:.05em;margin-bottom:.4rem;
+    filter:drop-shadow(0 0 22px rgba(232,132,60,.28));
+  }
+  .sec-num::before,.sec-num::after{
+    content:"";width:clamp(1.6rem,6vw,3rem);height:1px;
+    background:linear-gradient(90deg,transparent,var(--filet-fort));
+  }
+  .sec-num::after{background:linear-gradient(90deg,var(--filet-fort),transparent);}
+  .kicker{
+    font-size:.95rem;letter-spacing:.3em;text-transform:uppercase;
+    color:var(--or);margin:0 0 .65rem;
+  }
+  .sec-title{
+    font-family:"Cormorant Garamond",serif;font-weight:600;
+    font-size:clamp(2.1rem,1.4rem + 2.6vw,3.2rem);line-height:1.12;
+    color:var(--encre);margin:0;text-wrap:balance;
+  }
+  .sec-head .sec-title::after{
+    content:"";display:block;width:2.6rem;height:1px;
+    background:var(--filet-fort);margin:1.2rem auto 0;
+  }
+  .ref{
+    margin:1rem 0 0;font-size:.92rem;letter-spacing:.2em;
+    text-transform:uppercase;color:var(--encre-doux);
+  }
+
+  .lead{
+    font-size:1.22em;line-height:1.72;color:#faf3ec;
+    font-weight:500;
+    border-left:3px solid var(--or);
+    padding-left:1.3rem;margin:0 0 2.2rem;
+    text-wrap:pretty;
+  }
+  .section p{margin:0 0 1.45rem;text-wrap:pretty;}
+  .section .body p:first-of-type::first-letter{
+    font-family:"Cormorant Garamond",serif;font-weight:600;
+    float:left;font-size:3.6em;line-height:.66;
+    padding:.06em .14em 0 0;margin-top:.04em;
+    color:var(--or-clair);
+    text-shadow:0 0 22px rgba(232,132,60,.32);
+  }
+
+  /* ---- Points de forme structurés (repérage rapide) ---- */
+  .points{list-style:none;margin:0 0 2.2rem;padding:0;}
+  .points li{
+    position:relative;margin:0 0 1.5rem;padding-left:2rem;
+    text-wrap:pretty;
+  }
+  .points li:last-child{margin-bottom:0;}
+  .points li::before{
+    content:"\25C6";position:absolute;left:.2rem;top:.55em;
+    font-size:.6em;color:var(--or);
+    filter:drop-shadow(0 0 8px rgba(232,132,60,.4));
+  }
+  .points b{color:var(--or-clair);font-weight:600;}
+
+  /* ---- Texte souligné (mise en évidence) ; ajouter .italique pour l'italique ---- */
+  .surligne{
+    text-decoration:underline;
+    text-decoration-color:var(--or);
+    text-decoration-thickness:.08em;
+    text-underline-offset:.18em;
+  }
+  .surligne.italique{font-style:italic;}
+
+  /* ---- Texte justifié (lecture confortable, gauche et droite) ----
+     `.section > p` et `.section .body p` visent le corps du texte sans
+     toucher aux titres : les <p> de .sec-head sont des petits-enfants
+     de .section et restent donc centrés. */
+  .lead,.points li,.section > p,.section .body p{
+    text-align:justify;-webkit-hyphens:auto;hyphens:auto;
+  }
+
+  /* ---- Versets ---- */
+  .verses{margin:2.4rem 0;}
+  .verse{
+    position:relative;margin:0 0 1.1rem;
+    padding:1.3rem 1.4rem 1.3rem 1.6rem;
+    background:linear-gradient(180deg,rgba(232,132,60,.07),rgba(232,132,60,.03));
+    border:1px solid var(--filet);border-left:3px solid var(--or);
+    border-radius:0 5px 5px 0;
+    transition:border-left-color .3s,transform .3s,background .3s;
+  }
+  .verse:hover{border-left-color:var(--or-clair);transform:translateX(3px);}
+  .verse__text{
+    font-family:"Cormorant Garamond",serif;font-style:italic;
+    font-size:1.25em;line-height:1.55;color:var(--encre);margin:0;
+  }
+  .verse__text::before{content:"\201C";color:var(--or);font-size:1.1em;}
+  .verse__text::after{content:"\201D";color:var(--or);font-size:1.1em;}
+  .verse__ref{
+    display:block;margin-top:.8rem;
+    font-family:"EB Garamond",serif;font-style:normal;
+    font-size:.82rem;letter-spacing:.2em;text-transform:uppercase;
+    color:var(--or);
+  }
+
+  /* ---- Séparateur ---- */
+  .divider{
+    display:flex;align-items:center;justify-content:center;gap:1.4rem;
+    max-width:var(--max);margin:0 auto;
+    padding:0 2rem;color:var(--or);
+  }
+  .divider::before,.divider::after{
+    content:"";height:1px;width:min(7rem,22%);
+    background:linear-gradient(90deg,transparent,var(--filet-fort),transparent);
+  }
+  .divider span{font-size:.8rem;}
+
+  /* Variantes intro / conclusion */
+  .section--intro .sec-title,.section--conclusion .sec-title{color:var(--or-clair);}
+
+  /* ---- Pied de page ---- */
+  .footer{
+    position:relative;z-index:2;text-align:center;
+    border-top:1px solid var(--filet);
+    margin-top:2rem;padding:3.6rem 1.4rem 3.2rem;
+    background:linear-gradient(180deg,transparent,rgba(16,16,16,.7));
+  }
+  .footer__logo{
+    display:block;width:auto;
+    height:clamp(5rem,12vw,7rem);
+    margin:0 auto 1.6rem;
+  }
+  .footer__church{
+    font-family:"Cormorant Garamond",serif;font-size:1.7rem;font-weight:600;
+    letter-spacing:.04em;color:var(--encre);margin:0 0 .3rem;
+  }
+  .footer__line{font-size:1rem;color:var(--encre-doux);margin:.2rem 0;}
+  .footer__sdg{
+    margin-top:1.8rem;font-size:.86rem;letter-spacing:.36em;
+    text-transform:uppercase;color:var(--or);
+  }
+
+  /* ---- Révélation au défilement (groupes de contenu en cascade douce) ---- */
+  .reveal > *{
+    opacity:0;transform:translateY(16px);
+    transition:opacity .75s ease,transform .75s cubic-bezier(.2,.7,.2,1);
+  }
+  .reveal.in > *{opacity:1;transform:none;}
+  .reveal.in > *:nth-child(1){transition-delay:.04s;}
+  .reveal.in > *:nth-child(2){transition-delay:.13s;}
+  .reveal.in > *:nth-child(3){transition-delay:.22s;}
+  .reveal.in > *:nth-child(4){transition-delay:.31s;}
+  .reveal.in > *:nth-child(5){transition-delay:.40s;}
+  .reveal.in > *:nth-child(6){transition-delay:.49s;}
+
+  @media (max-width:560px){
+    .nav__brand{font-size:1.3rem;}
+    .lead{padding-left:1rem;}
+  }
+  @media (prefers-reduced-motion:reduce){
+    html{scroll-behavior:auto;}
+    .reveal > *{opacity:1;transform:none;transition:none;}
+    .scrollcue{animation:none;}
+    .hero__kicker,.hero__title,.ornament,.hero__verse,.hero__ref,.hero__series,.hero__meta,.hero__frame{
+      opacity:1;animation:none;
+    }
+  }
+
+  /* ============================================================
+     COMPOSANTS PROPRES À LA PAGE DE RECHERCHE
+     (s'ajoutent au gabarit, dans le même langage visuel)
+     ============================================================ */
+
+  /* Titre-héros thématique (plus long) + marque de nav (référence) */
+  .hero__title{font-size:clamp(3rem,5vw + 1.4rem,6rem);text-wrap:balance;}
+  .nav__brand{font-size:clamp(1.05rem,.9rem + .55vw,1.4rem);letter-spacing:.08em;}
+  .hero__meta{
+    margin-top:1.4rem;font-size:.8rem;letter-spacing:.26em;
+    text-transform:uppercase;color:var(--encre-doux);
+  }
+
+  /* ---- Tableau des mots-clés ---- */
+  .table-wrap{
+    margin:2.4rem 0 0;overflow-x:auto;-webkit-overflow-scrolling:touch;
+    border:1px solid var(--filet);border-radius:6px;
+  }
+  .mots{border-collapse:collapse;width:100%;min-width:52rem;}
+  .mots th,.mots td{
+    padding:1rem 1.15rem;text-align:left;vertical-align:top;
+    border-bottom:1px solid var(--filet);
+  }
+  .mots thead th{
+    background:var(--nuit-2);
+    font-family:"Cormorant Garamond",serif;font-weight:600;
+    font-size:.82rem;letter-spacing:.14em;text-transform:uppercase;
+    color:var(--or);border-bottom:1px solid var(--filet-fort);
+    white-space:nowrap;
+  }
+  .mots tbody tr:last-child td{border-bottom:none;}
+  .mots tbody tr:hover{background:rgba(232,132,60,.045);}
+  .mots td{font-size:.98rem;line-height:1.6;color:var(--encre-doux);}
+  .mot-fr{display:block;font-weight:600;color:var(--encre);}
+  .mot-gr{
+    display:block;margin-top:.25rem;
+    font-family:"Cormorant Garamond",serif;font-style:italic;
+    font-size:1.12em;color:var(--or-clair);
+  }
+  .col-sens{min-width:12rem;color:var(--encre);}
+  .trad{display:flex;flex-direction:column;gap:.3rem;font-size:.84rem;white-space:nowrap;}
+  .trad b{color:var(--or-clair);font-weight:600;letter-spacing:.03em;}
+
+  /* ---- Renvois / passages parallèles ---- */
+  .renvois{display:grid;gap:1.1rem;margin:2.4rem 0 0;grid-template-columns:1fr;}
+  @media (min-width:48rem){.renvois{grid-template-columns:1fr 1fr;}}
+  .renvoi{
+    border:1px solid var(--filet);border-left:3px solid var(--or);
+    border-radius:0 6px 6px 0;padding:1.1rem 1.3rem;
+    background:linear-gradient(180deg,rgba(232,132,60,.06),rgba(232,132,60,.015));
+  }
+  .renvoi__head{
+    display:flex;align-items:baseline;justify-content:space-between;
+    gap:.7rem;flex-wrap:wrap;margin-bottom:.55rem;
+  }
+  .renvoi__ref{
+    font-family:"Cormorant Garamond",serif;font-weight:600;
+    font-size:1.2rem;color:var(--or-clair);letter-spacing:.02em;
+  }
+  .renvoi__tag{
+    font-size:.66rem;letter-spacing:.16em;text-transform:uppercase;
+    color:var(--or);border:1px solid var(--filet-fort);
+    border-radius:999px;padding:.22rem .65rem;white-space:nowrap;
+  }
+  .renvoi__desc{margin:0;font-size:.95rem;line-height:1.6;color:var(--encre-doux);text-align:justify;hyphens:auto;}
+
+  /* ---- Thèmes théologiques (deux volets : texte / assemblée) ---- */
+  .theme{
+    margin:0;padding:1.6rem 1.7rem 1.5rem;
+    border:1px solid var(--filet);border-radius:9px;
+    background:linear-gradient(180deg,rgba(27,27,27,.55),rgba(18,18,18,.35));
+  }
+  .theme + .theme{margin-top:1.6rem;}
+  .theme__title{
+    display:flex;align-items:center;gap:.75rem;margin:0 0 1.2rem;
+    font-family:"Cormorant Garamond",serif;font-weight:600;
+    font-size:clamp(1.4rem,1.1rem + .9vw,1.8rem);color:var(--or-clair);
+  }
+  .theme__title::before{
+    content:"\25C6";font-size:.52em;color:var(--or);
+    filter:drop-shadow(0 0 8px rgba(232,132,60,.4));
+  }
+  .theme__grid{display:grid;gap:1.2rem;}
+  @media (min-width:47rem){.theme__grid{grid-template-columns:1fr 1fr;align-items:start;}}
+  .theme__label{
+    display:flex;align-items:center;gap:.6rem;margin:0 0 .55rem;
+    font-size:.74rem;letter-spacing:.2em;text-transform:uppercase;color:var(--or);
+  }
+  .theme__label::after{content:"";flex:1;height:1px;background:var(--filet);}
+  .theme__part p{margin:0;font-size:.95rem;line-height:1.64;color:var(--encre-doux);text-align:justify;hyphens:auto;}
+  .theme__part--app{
+    padding:1.05rem 1.15rem;border:1px solid var(--filet);border-radius:6px;
+    background:linear-gradient(180deg,rgba(232,132,60,.07),transparent);
+  }
+
+  /* ---- Pistes de réflexion (questions numérotées) ---- */
+  .questions{list-style:none;counter-reset:q;margin:2.4rem 0 0;padding:0;display:grid;gap:1.5rem;}
+  .questions li{
+    position:relative;counter-increment:q;padding-left:3.6rem;
+    text-align:justify;-webkit-hyphens:auto;hyphens:auto;
+  }
+  .questions li::before{
+    content:counter(q);position:absolute;left:0;top:-.15rem;
+    width:2.5rem;height:2.5rem;display:flex;align-items:center;justify-content:center;
+    font-family:"Cormorant Garamond",serif;font-weight:600;font-size:1.35rem;
+    color:var(--or);border:1px solid var(--filet-fort);border-radius:50%;
+    background:rgba(232,132,60,.06);
+    filter:drop-shadow(0 0 10px rgba(232,132,60,.18));
+  }
+
+  /* ============================================================
+     PAGE DE RECHERCHE : ERGONOMIE DE LECTURE (body.recherche)
+     Mêmes grands caractères, mais une colonne de texte d'environ
+     70 caractères; cartes, grilles et tableaux gardent plus de
+     largeur. Sans effet sur les autres pages du gabarit.
+     ============================================================ */
+  .recherche{--max:66rem;--colonne:44rem;}
+  .recherche .section > .lead,.recherche .section > .body,.recherche .section > p,
+  .recherche .verses,.recherche .points,.recherche .questions,
+  .recherche .sommaire,.recherche .sources,.recherche .mots-index,.recherche .mots-legende{
+    max-width:var(--colonne);margin-left:auto;margin-right:auto;
+  }
+  .recherche .lead{font-size:1.12em;}
+  .recherche .verse__text::before{content:"\00AB\00A0";}
+  .recherche .verse__text::after{content:"\00A0\00BB";}
+  .recherche .renvoi__desc,.recherche .theme__part p{font-size:1.04rem;line-height:1.7;}
+  .recherche .nav__links a.actif{color:var(--or-clair);}
+  .recherche .nav__links a.actif::after{transform:scaleX(1);}
+
+  /* Intertitres du corps (un par texte étudié) */
+  .intertitre{
+    font-family:"Cormorant Garamond",serif;font-weight:600;
+    font-size:clamp(1.55rem,1.2rem + 1vw,2rem);line-height:1.15;color:var(--or-clair);
+    margin:3.4rem 0 1.2rem;padding-top:1.6rem;border-top:1px solid var(--filet);
+    scroll-margin-top:5.5rem;text-wrap:balance;
+  }
+  .intertitre__ref{
+    display:block;margin-bottom:.45rem;
+    font-family:"EB Garamond",serif;font-weight:500;font-size:.46em;
+    letter-spacing:.24em;text-transform:uppercase;color:var(--or);
+  }
+  .recherche .body p.p-cle{margin-top:2.2rem;}
+  .recherche .body p.p-cle > b:first-child{color:var(--or-clair);}
+
+  /* Sommaire local d'une section */
+  .sommaire{margin-bottom:2.2rem;padding:1.15rem 1.3rem 1.3rem;border:1px solid var(--filet);border-radius:8px;
+    background:linear-gradient(180deg,rgba(27,27,27,.6),rgba(18,18,18,.3));}
+  .sommaire__titre{margin:0 0 .8rem !important;font-size:.74rem;letter-spacing:.24em;text-transform:uppercase;color:var(--or);text-align:left !important;}
+  .sommaire ol{list-style:none;margin:0;padding:0;counter-reset:s;
+    display:grid;gap:.55rem;grid-template-columns:repeat(auto-fill,minmax(12.5rem,1fr));}
+  .sommaire li{counter-increment:s;}
+  .sommaire a{position:relative;display:flex;flex-direction:column;height:100%;
+    padding:.55rem .8rem .6rem 2.3rem;border:1px solid var(--filet);border-radius:6px;
+    color:var(--encre);line-height:1.3;transition:border-color .25s,background .25s;}
+  .sommaire a::before{content:counter(s);position:absolute;left:.8rem;top:.5rem;
+    font-family:"Cormorant Garamond",serif;font-weight:600;font-size:1.15rem;color:var(--or);}
+  .sommaire a:hover{border-color:var(--or);background:rgba(232,132,60,.07);}
+  .sommaire__ref{font-size:.68rem;letter-spacing:.16em;text-transform:uppercase;color:var(--or);}
+  .sommaire__lib{font-size:1.02rem;}
+
+  /* Sources repliables : le niveau reste visible */
+  .sources{margin-bottom:2.6rem;border:1px solid var(--filet);border-radius:8px;background:rgba(18,18,18,.35);}
+  .sources > summary{
+    cursor:pointer;list-style:none;display:flex;align-items:center;gap:.8rem;
+    padding:.85rem 1.2rem;font-size:1rem;color:var(--encre-doux);
+  }
+  .sources > summary::-webkit-details-marker{display:none;}
+  .sources > summary::after{content:"+";margin-left:auto;font-size:1.4rem;line-height:1;color:var(--or);}
+  .sources[open] > summary::after{content:"\2212";}
+  .sources > summary:hover{color:var(--encre);}
+  .sources__niveau{
+    flex:none;padding:.18rem .7rem;border-radius:999px;background:var(--or);color:var(--nuit);
+    font-size:.72rem;font-weight:600;letter-spacing:.16em;text-transform:uppercase;
+  }
+  .sources__corps{padding:0 1.2rem 1.2rem;}
+  .sources__corps p{font-size:1rem;line-height:1.65;color:var(--encre-doux);text-align:justify;hyphens:auto;}
+  .sources .table-wrap{margin-top:1rem;}
+  .sources .mots{min-width:0;}
+
+  /* Mots-clés : une carte par mot (fiche de dictionnaire) */
+  .mots-index{display:flex;flex-wrap:wrap;justify-content:center;gap:.5rem;margin-bottom:1rem;}
+  .mots-index a{padding:.3rem .9rem;border:1px solid var(--filet-fort);border-radius:999px;
+    font-size:.95rem;color:var(--encre);transition:border-color .25s,color .25s;}
+  .mots-index a:hover{border-color:var(--or);color:var(--or-clair);}
+  .mots-legende{margin-bottom:2rem !important;font-size:.92rem;font-style:italic;color:var(--encre-doux);text-align:center !important;}
+  .mots-cartes{display:grid;gap:1.4rem;}
+  .mot{
+    display:grid;gap:1rem 2.2rem;align-content:start;padding:1.5rem 1.6rem;
+    border:1px solid var(--filet);border-left:3px solid var(--or);border-radius:0 8px 8px 0;
+    background:linear-gradient(180deg,rgba(27,27,27,.6),rgba(18,18,18,.35));scroll-margin-top:5.5rem;
+  }
+  @media (min-width:56rem){
+    .mot{grid-template-columns:15rem 1fr;grid-template-rows:auto auto 1fr;}
+    .mot__champ{grid-column:2;grid-row:1 / span 3;}
+  }
+  .mot__fr{margin:0;font-family:"Cormorant Garamond",serif;font-weight:600;font-size:1.75rem;line-height:1.15;color:var(--or-clair);}
+  .mot__translit{margin:.25rem 0 0 !important;font-family:"Cormorant Garamond",serif;font-style:italic;font-size:1.3rem;color:var(--feuille);}
+  .mot__sens{margin:0 !important;font-size:1rem;line-height:1.5;color:var(--encre);}
+  .mot__label{display:block;margin-bottom:.2rem;font-size:.7rem;letter-spacing:.2em;text-transform:uppercase;color:var(--or);}
+  .mot__champ{margin:0 !important;font-size:1.04rem;line-height:1.72;color:var(--encre-doux);text-align:justify;hyphens:auto;}
+  .mot__trad{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:.4rem;align-self:start;}
+  .mot__trad li{padding:.15rem .55rem;border:1px solid var(--filet);border-radius:4px;font-size:.86rem;color:var(--encre-doux);}
+  .mot__trad b{margin-right:.3rem;font-size:.86em;font-weight:600;letter-spacing:.04em;color:var(--or);}
+  .mot__trad li.ecart{border-color:var(--or);background:rgba(232,132,60,.12);color:var(--encre);}
+  @media (max-width:560px){.mot{padding:1.2rem 1.1rem;}}
+
+  /* Texte et marge : une colonne sur petit écran (ordre de lecture du balisage);
+     sur grand écran, texte à gauche (~75 caractères), marge à droite
+     (versets, détails, sommaire), collante quand elle accompagne un long texte. */
+  .recherche .grille{max-width:var(--colonne);margin:0 auto;}
+  .sommaire a.actif{border-color:var(--or);background:rgba(232,132,60,.13);}
+  .marge__titre{
+    margin:0 0 1.2rem !important;font-size:.8rem;letter-spacing:.2em;
+    text-transform:uppercase;color:var(--or);
+  }
+
+  /* État du texte, Structure et grammaire : variantes en fiches (comme .mot), témoins
+     et observations entre filets, plan à gouttière de références. Ces blocs, chargés
+     de translittérations, sont alignés à gauche : pas de rivières. */
+  h3.marge__titre{font-family:inherit;font-weight:500;line-height:1.4;}
+  h3.marge__titre:not(:first-child){margin-top:2.6rem !important;}
+  .critique{max-width:var(--colonne,46rem);margin:0 auto;}  /* sermon-series : section sans grille */
+  .grille--apparat > .grille__texte + .grille__marge{margin-top:2.6rem;}  /* une colonne : la marge suit le texte */
+  .grille--apparat > .grille__texte{padding-top:1.2rem;}
+  .grille--apparat .lead,.critique .lead{text-align:left;}
+  .rangs dd,.temoins li,.encadre p,.section .plan p,.observations dd{
+    margin:0;text-align:left;-webkit-hyphens:auto;hyphens:auto;overflow-wrap:break-word;text-wrap:pretty;
+  }
+  .variante{padding:1.2rem 1.5rem .5rem;border:1px solid var(--filet);border-left:3px solid var(--or);
+    border-radius:0 8px 8px 0;background:linear-gradient(180deg,rgba(27,27,27,.6),rgba(18,18,18,.35));}
+  .variante + .variante{margin-top:1.3rem;}
+  .variante__ref,.observations dt{font-family:"Cormorant Garamond",serif;font-weight:600;line-height:1.2;color:var(--or-clair);}
+  .variante__ref{margin:0 0 .6rem;font-size:1.45rem;}
+  .rangs{margin:0;}
+  .rangs > div{display:grid;grid-template-columns:5.6rem minmax(0,1fr);column-gap:1.2rem;padding:.75rem 0;border-top:1px solid var(--filet);}
+  .rangs dt{padding-top:.3rem;}
+  .rangs dd{font-size:.9em;line-height:1.7;color:var(--encre-doux);}
+  .rangs .rangs__portee{color:var(--encre);}
+  .temoins{list-style:none;margin:0 0 2.2rem;padding:0;border-bottom:1px solid var(--filet);}
+  .temoins li{padding:.75rem 0;border-top:1px solid var(--filet);font-size:.9em;line-height:1.62;color:var(--encre-doux);}
+  .encadre{padding:1.15rem 1.3rem 1.3rem;border:1px solid var(--filet);border-radius:8px;
+    background:linear-gradient(180deg,rgba(27,27,27,.6),rgba(18,18,18,.3));}
+  .encadre .marge__titre{margin-bottom:.7rem !important;}
+  .encadre p{font-size:.9em;line-height:1.65;color:var(--encre-doux);}
+  /* Plan : références en gouttière, un filet et un losange par mouvement, le marqueur sous son titre */
+  .plan{--gouttiere:9.6rem;--ecart:1.3rem;list-style:none;margin:0;padding:0;}
+  .plan li{position:relative;display:grid;grid-template-columns:var(--gouttiere) minmax(0,1fr);column-gap:var(--ecart);}
+  .plan li::before{content:"";position:absolute;left:calc(var(--gouttiere) + var(--ecart) - .22rem);top:.62rem;
+    width:.45rem;height:.45rem;background:var(--or);transform:rotate(45deg);}
+  .section .plan .plan__ref{padding-top:.05rem;text-align:right;font-family:"Cormorant Garamond",serif;font-weight:600;
+    font-size:1.25rem;line-height:1.2;color:var(--or-clair);}
+  .plan__ref span{white-space:nowrap;}
+  .plan__corps{padding:0 0 1.6rem 1.5rem;border-left:1px solid var(--filet-fort);}
+  .plan li:last-child .plan__corps{padding-bottom:.2rem;}
+  .plan li:first-child,.plan li:first-child .plan__corps{border-image:linear-gradient(transparent .7rem,var(--filet-fort) 0) 1;}
+  .section .plan .plan__titre{margin-bottom:.55rem;font-family:"Cormorant Garamond",serif;font-weight:600;
+    font-size:1.3rem;line-height:1.3;color:var(--encre);text-wrap:balance;}
+  .section .plan .plan__marqueur{font-size:.9em;line-height:1.62;color:var(--encre-doux);}
+  .rangs dt,.plan__marqueur .mot__label{font-size:.8rem;}
+  .observations{margin:0;}
+  .observations > div + div{margin-top:1.4rem;padding-top:1.3rem;border-top:1px solid var(--filet);}
+  .observations dt{margin-bottom:.4rem;font-size:1.25rem;}
+  .observations dd{font-size:.9em;line-height:1.72;color:var(--encre-doux);}
+  @media (max-width:35rem){
+    .rangs > div{grid-template-columns:1fr;}
+    .rangs dt{padding-top:0;}
+    .variante{padding:1rem 1.1rem .4rem;}
+    .plan li{display:block;padding:0 0 1.4rem 1.3rem;border-left:1px solid var(--filet-fort);}
+    .plan li:last-child{padding-bottom:.2rem;}
+    .plan li::before{left:-.25rem;top:.45rem;}
+    .section .plan .plan__ref{margin-bottom:.25rem;text-align:left;}
+    .plan__corps,.plan li:last-child .plan__corps{padding:0;border:0;}
+  }
+  @media (min-width:72rem){
+    .recherche{--max:min(96vw,100rem);--large:96rem;}
+    /* Sections à grille : l'exergue, l'index et la légende s'alignent sur la grille */
+    .recherche .section > .lead,.recherche .mots-index,.recherche .mots-legende{max-width:var(--large);}
+    .recherche .mots-index{justify-content:flex-start;}
+    .recherche .mots-legende{text-align:left !important;}
+    .recherche .grille{
+      max-width:var(--large);display:grid;align-items:start;
+      grid-template-columns:minmax(0,48rem) minmax(18rem,1fr);
+      grid-template-rows:auto 1fr;grid-template-areas:"tete marge" "texte marge";
+      column-gap:clamp(2.5rem,4vw,4.5rem);
+    }
+    .recherche .grille--apparat{grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);}
+    .grille--apparat > .grille__texte + .grille__marge{margin-top:0;}
+    .grille__tete{grid-area:tete;}
+    .grille__texte{grid-area:texte;}
+    .grille__marge{grid-area:marge;}
+    .grille__marge > :first-child{margin-top:0;}
+    .grille__marge--collante{
+      position:sticky;top:5.5rem;max-height:calc(100vh - 7rem);
+      overflow-y:auto;scrollbar-width:thin;
+    }
+    .grille__marge .sommaire ol{grid-template-columns:1fr;}
+    .recherche .mots-cartes{max-width:var(--large);margin:0 auto;grid-template-columns:1fr 1fr;}
+    .recherche .mot{grid-template-columns:1fr;grid-template-rows:none;}
+    .recherche .mot__champ{grid-column:auto;grid-row:auto;}
+    .recherche .renvois{max-width:var(--large);margin-left:auto;margin-right:auto;grid-template-columns:repeat(3,1fr);}
+    /* Thèmes : trois fiches par rangée, volets empilés (lignes d'environ 60 caractères) */
+    .recherche .themes{max-width:var(--large);margin:0 auto;display:grid;gap:1.6rem;grid-template-columns:repeat(3,1fr);}
+    .recherche .themes .theme + .theme{margin-top:0;}
+    .recherche .themes .theme__grid{grid-template-columns:1fr;}
+    .recherche .themes .theme__title{align-items:baseline;line-height:1.25;}
+    .recherche .questions{max-width:var(--large);grid-template-columns:1fr 1fr;column-gap:3.5rem;}
+  }
+</style>
+</head>
+<body class="recherche">
+<div class="grain" aria-hidden="true"></div>
+<div class="vignette" aria-hidden="true"></div>
+<div class="progress" id="progress" aria-hidden="true"></div>
+
+<header class="nav" id="nav">
+  <div class="nav__progress" id="navProgress" aria-hidden="true"></div>
+  <a class="nav__brand" href="#hero">Marc 5</a>
+  <nav class="nav__links" aria-label="Sections"><a href="#contexte">Contexte</a><a href="#arriere-plan">Arrière-plan</a><a href="#texte">Texte</a><a href="#structure">Structure</a><a href="#mots-cles">Mots-clés</a><a href="#commentateurs">Commentateurs</a><a href="#renvois">Parallèles</a><a href="#themes">Thèmes</a><a href="#reflexion">Réflexion</a></nav>
+</header>
+
+<main>
+  <section class="hero" id="hero">
+    <div class="hero__frame" aria-hidden="true"></div>
+    <p class="hero__kicker">Recherche · <span style="white-space:nowrap">Marc 5</span></p>
+    <h1 class="hero__title">Puissance souveraine et compassion face aux démons, à la maladie et à la mort</h1>
+    <div class="ornament" aria-hidden="true"><span>◆</span></div>
+    <p class="hero__verse"><span class="q">«</span>&nbsp;Jésus ne le lui permit pas, mais il lui dit: Va dans ta maison, vers les tiens, et raconte-leur tout ce que le Seigneur t’a fait, et comment il a eu pitié de toi.&nbsp;<span class="q">»</span></p>
+    <p class="hero__ref">Marc 5.19 · NEG</p>
+    <p class="hero__series">Série : <b>L'Évangile selon Marc</b></p>
+    <p class="hero__meta">Recherche exégétique · 5 décembre 2026 · André-Guy Bruneau</p>
+    <div class="scrollcue" aria-hidden="true">↓</div>
+  </section>
+
+<article class="section section--intro reveal" id="contexte">
+<header class="sec-head"><p class="kicker">Le passage</p><h2 class="sec-title">Contexte du passage</h2><p class="ref">Marc 5</p></header>
+<div class="grille"><div class="grille__tete"><p class="lead">Marc 5 prolonge immédiatement l'apaisement de la tempête (4.35-⁠41) par trois démonstrations croissantes de la souveraineté de Jésus : sur une légion de démons (5.1-⁠20), sur une maladie incurable de douze ans (5.21-⁠34) et sur la mort elle-même (5.35-⁠43).</p></div><aside class="grille__marge"><div class="verses"><figure class="verse"><p class="verse__text">Ils arrivèrent sur l’autre bord de la mer, dans le pays des Gadaréniens.</p><cite class="verse__ref">Marc 5.1 · NEG</cite></figure><figure class="verse"><p class="verse__text">Aussitôt que Jésus fut hors de la barque, il vint au-devant de lui un homme, sortant des sépulcres, et possédé d’un esprit impur.</p><cite class="verse__ref">Marc 5.2 · NEG</cite></figure><figure class="verse"><p class="verse__text">Cet homme avait sa demeure dans les sépulcres, et personne ne pouvait plus le lier, même avec une chaîne.</p><cite class="verse__ref">Marc 5.3 · NEG</cite></figure><figure class="verse"><p class="verse__text">Car souvent il avait eu les fers aux pieds et avait été lié de chaînes, mais il avait rompu les chaînes et brisé les fers, et personne n’avait la force de le dompter.</p><cite class="verse__ref">Marc 5.4 · NEG</cite></figure><figure class="verse"><p class="verse__text">Il était sans cesse, nuit et jour, dans les sépulcres et sur les montagnes, criant, et se meurtrissant avec des pierres.</p><cite class="verse__ref">Marc 5.5 · NEG</cite></figure><figure class="verse"><p class="verse__text">Ayant vu Jésus de loin, il accourut, se prosterna devant lui,</p><cite class="verse__ref">Marc 5.6 · NEG</cite></figure><figure class="verse"><p class="verse__text">et s’écria d’une voix forte: Qu’y a-t-il entre moi et toi, Jésus, Fils du Dieu Très-Haut? Je t’en conjure au nom de Dieu, ne me tourmente pas.</p><cite class="verse__ref">Marc 5.7 · NEG</cite></figure><figure class="verse"><p class="verse__text">Car Jésus lui disait: Sors de cet homme, esprit impur!</p><cite class="verse__ref">Marc 5.8 · NEG</cite></figure><figure class="verse"><p class="verse__text">Et il lui demanda: Quel est ton nom? Légion est mon nom, lui répondit-il, car nous sommes plusieurs.</p><cite class="verse__ref">Marc 5.9 · NEG</cite></figure><figure class="verse"><p class="verse__text">Et il le priait instamment de ne pas les envoyer hors du pays.</p><cite class="verse__ref">Marc 5.10 · NEG</cite></figure><figure class="verse"><p class="verse__text">Il y avait là, vers la montagne, un grand troupeau de pourceaux qui paissaient.</p><cite class="verse__ref">Marc 5.11 · NEG</cite></figure><figure class="verse"><p class="verse__text">Et les démons le prièrent, disant: Envoie-nous dans ces pourceaux, afin que nous entrions en eux.</p><cite class="verse__ref">Marc 5.12 · NEG</cite></figure><figure class="verse"><p class="verse__text">Il le leur permit. Et les esprits impurs sortirent, entrèrent dans les pourceaux, et le troupeau se précipita des pentes escarpées dans la mer: il y en avait environ deux mille, et ils se noyèrent dans la mer.</p><cite class="verse__ref">Marc 5.13 · NEG</cite></figure><figure class="verse"><p class="verse__text">Ceux qui les faisaient paître s’enfuirent, et répandirent la nouvelle dans la ville et dans les campagnes. Les gens allèrent voir ce qui était arrivé.</p><cite class="verse__ref">Marc 5.14 · NEG</cite></figure><figure class="verse"><p class="verse__text">Ils vinrent auprès de Jésus, et ils virent le démoniaque, celui qui avait eu la légion, assis, vêtu, et dans son bon sens; et ils furent saisis de frayeur.</p><cite class="verse__ref">Marc 5.15 · NEG</cite></figure><figure class="verse"><p class="verse__text">Ceux qui avaient vu ce qui s’était passé leur racontèrent ce qui était arrivé au démoniaque et aux pourceaux.</p><cite class="verse__ref">Marc 5.16 · NEG</cite></figure><figure class="verse"><p class="verse__text">Alors ils se mirent à supplier Jésus de quitter leur territoire.</p><cite class="verse__ref">Marc 5.17 · NEG</cite></figure><figure class="verse"><p class="verse__text">Comme il montait dans la barque, celui qui avait été démoniaque lui demanda la permission de rester avec lui.</p><cite class="verse__ref">Marc 5.18 · NEG</cite></figure><figure class="verse"><p class="verse__text">Jésus ne le lui permit pas, mais il lui dit: Va dans ta maison, vers les tiens, et raconte-leur tout ce que le Seigneur t’a fait, et comment il a eu pitié de toi.</p><cite class="verse__ref">Marc 5.19 · NEG</cite></figure><figure class="verse"><p class="verse__text">Il s’en alla, et se mit à publier dans la Décapole tout ce que Jésus avait fait pour lui. Et tous furent dans l’étonnement.</p><cite class="verse__ref">Marc 5.20 · NEG</cite></figure><figure class="verse"><p class="verse__text">Jésus dans la barque regagna l’autre rive, où une grande foule s’assembla près de lui. Il était au bord de la mer.</p><cite class="verse__ref">Marc 5.21 · NEG</cite></figure><figure class="verse"><p class="verse__text">Alors vint un des chefs de la synagogue, nommé Jaïrus, qui, l’ayant aperçu, se jeta à ses pieds,</p><cite class="verse__ref">Marc 5.22 · NEG</cite></figure><figure class="verse"><p class="verse__text">et lui adressa cette instante prière: Ma petite fille est à l’extrémité, viens, impose-lui les mains, afin qu’elle soit sauvée et qu’elle vive.</p><cite class="verse__ref">Marc 5.23 · NEG</cite></figure><figure class="verse"><p class="verse__text">Jésus s’en alla avec lui. Et une grande foule le suivait et le pressait.</p><cite class="verse__ref">Marc 5.24 · NEG</cite></figure><figure class="verse"><p class="verse__text">Or, il y avait une femme atteinte d’une perte de sang depuis douze ans.</p><cite class="verse__ref">Marc 5.25 · NEG</cite></figure><figure class="verse"><p class="verse__text">Elle avait beaucoup souffert entre les mains de plusieurs médecins, elle avait dépensé tout ce qu’elle possédait, et elle n’avait éprouvé aucun soulagement, mais était allée plutôt en empirant.</p><cite class="verse__ref">Marc 5.26 · NEG</cite></figure><figure class="verse"><p class="verse__text">Ayant entendu parler de Jésus, elle vint dans la foule par derrière, et toucha son vêtement.</p><cite class="verse__ref">Marc 5.27 · NEG</cite></figure><figure class="verse"><p class="verse__text">Car elle disait: Si je puis seulement toucher ses vêtements, je serai guérie.</p><cite class="verse__ref">Marc 5.28 · NEG</cite></figure><figure class="verse"><p class="verse__text">Au même instant la perte de sang s’arrêta, et elle sentit dans son corps qu’elle était guérie de son mal.</p><cite class="verse__ref">Marc 5.29 · NEG</cite></figure><figure class="verse"><p class="verse__text">Jésus connut aussitôt en lui-même qu’une force était sortie de lui; et, se retournant au milieu de la foule, il dit: Qui a touché mes vêtements?</p><cite class="verse__ref">Marc 5.30 · NEG</cite></figure><figure class="verse"><p class="verse__text">Ses disciples lui dirent: Tu vois la foule qui te presse, et tu dis: Qui m’a touché?</p><cite class="verse__ref">Marc 5.31 · NEG</cite></figure><figure class="verse"><p class="verse__text">Et il regardait autour de lui, pour voir celle qui avait fait cela.</p><cite class="verse__ref">Marc 5.32 · NEG</cite></figure><figure class="verse"><p class="verse__text">La femme, effrayée et tremblante, sachant ce qui s’était passé en elle, vint se jeter à ses pieds, et lui dit toute la vérité.</p><cite class="verse__ref">Marc 5.33 · NEG</cite></figure><figure class="verse"><p class="verse__text">Mais Jésus lui dit: Ma fille, ta foi t’a sauvée; va en paix, et sois guérie de ton mal.</p><cite class="verse__ref">Marc 5.34 · NEG</cite></figure><figure class="verse"><p class="verse__text">Comme il parlait encore, survinrent de chez le chef de la synagogue des gens qui dirent: Ta fille est morte; pourquoi importuner davantage le maître?</p><cite class="verse__ref">Marc 5.35 · NEG</cite></figure><figure class="verse"><p class="verse__text">Mais Jésus, sans tenir compte de ces paroles, dit au chef de la synagogue: Ne crains pas, crois seulement.</p><cite class="verse__ref">Marc 5.36 · NEG</cite></figure><figure class="verse"><p class="verse__text">Et il ne permit à personne de l’accompagner, si ce n’est à Pierre, à Jacques, et à Jean, frère de Jacques.</p><cite class="verse__ref">Marc 5.37 · NEG</cite></figure><figure class="verse"><p class="verse__text">Ils arrivèrent à la maison du chef de la synagogue, où Jésus vit une foule bruyante et des gens qui pleuraient et poussaient de grands cris.</p><cite class="verse__ref">Marc 5.38 · NEG</cite></figure><figure class="verse"><p class="verse__text">Il entra, et leur dit: Pourquoi faites-vous du bruit, et pourquoi pleurez-vous? L’enfant n’est pas morte, mais elle dort.</p><cite class="verse__ref">Marc 5.39 · NEG</cite></figure><figure class="verse"><p class="verse__text">Et ils se moquèrent de lui. Alors, ayant fait sortir tout le monde, il prit avec lui le père et la mère de l’enfant, et ceux qui l’avaient accompagné, et il entra là où était l’enfant.</p><cite class="verse__ref">Marc 5.40 · NEG</cite></figure><figure class="verse"><p class="verse__text">Il la saisit par la main, et lui dit: Talitha koumi, ce qui signifie: Jeune fille, lève-toi, je te le dis.</p><cite class="verse__ref">Marc 5.41 · NEG</cite></figure><figure class="verse"><p class="verse__text">Aussitôt la jeune fille se leva, et se mit à marcher; car elle avait douze ans. Et ils furent dans un grand étonnement.</p><cite class="verse__ref">Marc 5.42 · NEG</cite></figure><figure class="verse"><p class="verse__text">Jésus leur adressa de fortes recommandations, pour que personne ne sache la chose; et il dit qu’on donne à manger à la jeune fille.</p><cite class="verse__ref">Marc 5.43 · NEG</cite></figure></div></aside><div class="grille__texte"><div class="body"><p>Selon l'introduction de la MacArthur Study Bible, l'auteur du second Évangile est Jean-Marc, cousin de Barnabas (Colossiens 4.10) et compagnon proche de l'apôtre Pierre (« Marc, mon fils », 1 Pierre 5.13), identifié unanimement par les Pères anciens (Papias vers 140, Justin Martyr vers 150, Irénée vers 185) comme l'interprète mettant par écrit la prédication de Pierre. MacArthur situe la rédaction à une date précoce, probablement dans les années 50 (et avant la destruction du temple en 70 apr. J.-C.), depuis Rome et à l'intention de croyants romains d'origine païenne. Marc 5 illustre cette destination païenne par l'emploi du latinisme militaire <i>legiōn</i> (5.9, 15) et par la traduction explicite de la parole araméenne de Jésus <i>Talitha koumi</i> (5.41).</p><p>Le genre littéraire est celui du récit évangélique d'action, vif et concentré sur les œuvres du Serviteur souffrant pour prouver que Jésus est « le Christ, le Fils de Dieu » (1.1; 41-⁠22, 41-⁠23). Conformément aux règles de lecture du genre narratif et évangélique, chaque épisode doit être lu dans le mouvement voulu par l'évangéliste et à la lumière de ses parallèles synoptiques (Matthieu 8.28-⁠34; 9.18-⁠26; Luc 8.26-⁠56). Marc adopte ici deux procédés caractéristiques : l'enchaînement rapide ponctué par l'adverbe « aussitôt » (5.2, 29, 30, 42) et la composition par enchâssement (souvent appelée sandwich markien), où la guérison de la femme (5.25-⁠34) s'insère au cœur de la marche vers la fille mourante de Jaïrus (5.21-⁠24, 35-⁠43), laissant monter la tension jusqu'à l'annonce de la mort (41-⁠24, 41-⁠25).</p><p>Dans le plan d'ensemble retenu par MacArthur (introduction de la MacArthur Study Bible), Marc 5 achève la sous-section des grandes preuves de puissance de Jésus en Galilée et sur la rive orientale (4.35-⁠5.43) : après sa domination sur la nature (4.35-⁠41), il manifeste son autorité sur les esprits impurs (5.1-⁠20), la maladie (5.21-⁠34) et la mort (5.35-⁠43). Les bornes du chapitre sont nettes : 5.1 marque l'accostage sur l'autre rive après la traversée commencée en 4.35, et 6.1 ouvre un nouveau mouvement avec le départ de Capernaüm vers la patrie de Jésus, Nazareth.</p></div></div></div>
+</article>
+<div class="divider" aria-hidden="true"><span>◆</span></div>
+<article class="section reveal" id="arriere-plan">
+<header class="sec-head"><p class="kicker">Monde du texte</p><h2 class="sec-title">Arrière-plan historique et culturel</h2><p class="ref">Marc 5</p></header>
+<div class="grille"><div class="grille__texte"><p class="lead">Les deux rives de la mer de Galilée forment un contraste culturel et religieux saisissant au cœur de Marc 5. En débarquant sur la rive orientale, Jésus entre en territoire païen, rattaché à la Décapole, ligue de dix villes d'influence grecque à l'est du Jourdain (5.1, 20; 41-⁠22, 41-⁠23). La présence d'un vaste troupeau d'environ deux mille pourceaux paissant sur la montagne (5.11, 13) confirme ce milieu non juif, le porc étant un animal impur interdit par la loi mosaïque; MacArthur note que la taille du troupeau suggère probablement une entreprise communautaire du village (41-⁠23). Le relief escarpé de la côte orientale, près de l'actuelle Kursi (identifiée au site de Gérasa, dans le district plus large de Gadara au sud-est), comporte encore des grottes sépulcrales creusées dans la colline et une pente raide plongeant vers le lac (41-⁠22, 41-⁠23).</p><div class="body"><p>De retour sur la rive nord-ouest près de Capernaüm (5.21), Jésus retrouve le milieu juif de Galilée, dominé par l'influence religieuse des scribes et des pharisiens déjà hostiles à son ministère (41-⁠24). Jaïrus y occupe la charge respectée de chef de synagogue (<i>archisynagōgos</i>), administrateur laïc responsable des locaux, des rouleaux de l'Écriture et de l'organisation des lectures et des prières dans la synagogue locale (41-⁠24, 41-⁠25). En contraste absolu, la femme atteinte d'une perte de sang depuis douze ans vivait sous le coup des lois lévitiques d'impureté rituelle (Lévitique 12.3-⁠8; 15.19-⁠27) : toute personne ou tout objet qu'elle touchait devenait cérémoniellement impur, ce qui l'excluait depuis douze ans du temple, de la synagogue et de la vie familiale normale (41-⁠24).</p><p>Les réalités médicales et funéraires de l'Antiquité éclairent la détresse des personnages. Avant la médecine moderne, les remèdes recommandés dans le Talmud contre les hémorragies mêlaient astringents et pratiques superstitieuses inefficaces, laissant la malade ruinée et dans un état pire qu'auparavant (5.26; 41-⁠24). De même, le deuil juif au premier siècle reposait sur une expression sonore et publique de la douleur : déchirement codifié des vêtements, pleureuses professionnelles et joueurs de flûte jouant des airs plaintifs (au moins deux flûtes et une pleureuse même pour les plus pauvres), expliquant le tumulte immédiat dans la maison de Jaïrus (5.38; 41-⁠25).</p></div></div><aside class="grille__marge"><p class="marge__titre">Trois détails échappent au lecteur moderne.</p><ul class="points"><li><b>Le nom militaire « Légion » (5.9).</b> Une légion romaine comptait jusqu'à six mille soldats (41-⁠23). L'emploi de ce terme latin par les démons ne constitue pas un nom propre, mais signale à des lecteurs romains l'occupation massive, organisée et écrasante d'un seul homme par des milliers d'esprits impurs, mettant en relief l'ampleur sans parallèle de l'autorité de Jésus.</li><li><b>Les franges du manteau et le « fléau » (5.27, 34).</b> Conformément à Nombres 15.37-⁠40, tout Juif pieux portait des franges aux coins de son manteau pour rappeler l'appartenance à Dieu et l'obéissance à ses commandements (41-⁠24). En venant par derrière saisir le vêtement de Jésus dans la foule, la femme bravait l'interdit d'impureté rituelle; le terme que Marc emploie pour son mal (<i>mastigos</i>, 5.29, 34) désigne littéralement un fouet ou un fléau, soulignant la cruauté prolongée de son épreuve (41-⁠24).</li><li><b>Les funérailles bruyantes et « Talitha koumi » (5.38, 41).</b> Le deuil oriental amplifiait la douleur par des cris, des vêtements déchirés selon une casuistique détaillée (trente-neuf prescriptions dans la tradition juive), des pleureuses engagées et des joueurs de flûte (41-⁠25). Après avoir fait sortir cette foule moqueuse, Jésus s'adresse à la fillette de douze ans en araméen, sa langue quotidienne : Marc conserve <i>Talitha koumi</i> (<i>talitha</i> évoquant une jeune fille ou un « petit agneau », terme d'affection tendre selon 41-⁠25) et le traduit aussitôt pour son auditoire païen.</li></ul></aside></div>
+</article>
+<div class="divider" aria-hidden="true"><span>◆</span></div>
+<article class="section reveal" id="texte">
+<header class="sec-head"><p class="kicker">Établir le texte</p><h2 class="sec-title">État du texte</h2><p class="ref">Marc 5</p></header>
+<div class="grille grille--apparat"><div class="grille__tete"><p class="lead">Les variantes qui touchent le sens, la leçon que suit la NEG79 et leur portée, puis les témoins consultés et la numérotation.</p></div><div class="grille__texte"><h3 class="marge__titre">Variantes</h3><section class="variante"><h4 class="variante__ref">Marc 5.1</h4><dl class="rangs"><div><dt class="mot__label">Leçons</dt><dd><i>tōn Gerasēnōn</i>, « des Géraséniens » (SBLGNT, Nestle 1904, Westcott-Hort, Tregelles, NA28, Tischendorf); <i>tōn Gadarēnōn</i>, « des Gadaréniens » (texte byzantin RP 2005, Textus Receptus 1550 et 1894); <i>tōn Gergesēnōn</i>, « des Gergéséniens » (Église orthodoxe grecque 1904).</dd></div><div><dt class="mot__label">NEG79</dt><dd>« dans le pays des Gadaréniens » : la NEG79 suit la leçon byzantine et du Textus Receptus (comme LSG, S21 et Darby), tandis que la NBS porte « dans le pays des Géraséniens » conformément au SBLGNT et à la NASB lue par MacArthur.</dd></div><div><dt class="mot__label">Portée</dt><dd class="rangs__portee">Aucune contradiction géographique : comme le relève MacArthur (41-⁠22, 41-⁠23), Gérasa (aujourd'hui Kursi) désigne le petit bourg riverain sur la rive orientale et Gadara la ville plus importante au sud-est qui donnait son nom à la région.</dd></div></dl></section><section class="variante"><h4 class="variante__ref">Marc 5.12</h4><dl class="rangs"><div><dt class="mot__label">Leçons</dt><dd><i>kai parekalesan auton legontes</i>, sans sujet exprimé (SBLGNT, Nestle 1904, Westcott-Hort, Tregelles, NA28, Tischendorf) ou addition de <i>pantes hoi daimones</i>, « tous les démons » (texte byzantin RP 2005, Église orthodoxe grecque 1904, Textus Receptus 1550 et 1894).</dd></div><div><dt class="mot__label">NEG79</dt><dd>« Et les démons le prièrent, disant: » La NEG79 (comme la LSG) explicite le sujet (« les démons »), la S21 reproduit l'addition complète (« Tous les démons »), la NBS rend par « Les esprits impurs », et la Darby suit la leçon courte (« Et ils le prièrent »).</dd></div><div><dt class="mot__label">Portée</dt><dd class="rangs__portee">Le sujet implicite du verbe pluriel <i>parekalesan</i> renvoie de toute manière aux esprits impurs mentionnés au verset 10 et au verset 13; l'addition byzantine clarifie le sujet sans changer le sens.</dd></div></dl></section><section class="variante"><h4 class="variante__ref">Marc 5.36</h4><dl class="rangs"><div><dt class="mot__label">Leçons</dt><dd><i>ho de Iēsous parakousas ton logon laloumenon</i>, avec le participe <i>parakousas</i> (SBLGNT, Nestle 1904, Westcott-Hort, Tregelles, NA28, Tischendorf) ou <i>eutheōs akousas</i>, « ayant aussitôt entendu » (texte byzantin RP 2005, Église orthodoxe grecque 1904, Textus Receptus 1550 et 1894).</dd></div><div><dt class="mot__label">NEG79</dt><dd>« Mais Jésus, sans tenir compte de ces paroles, dit au chef de la synagogue: » La NEG79 (comme la LSG) et la NBS (« qui avait surpris ces paroles ») reflètent les deux sens possibles de <i>parakouō</i> (ignorer / entendre au passage), tandis que la S21 (« Dès qu'il entendit cette parole ») et la Darby (« ayant entendu ... dit aussitôt ») suivent la leçon byzantine <i>eutheōs akousas</i>.</dd></div><div><dt class="mot__label">Portée</dt><dd class="rangs__portee">Dans la leçon critique (<i>parakousas</i>), le verbe peut signifier soit « surprendre au passage » (comme la NASB lue par MacArthur en 41-⁠25, « overhearing »), soit « ne pas tenir compte de » (NEG79), soulignant dans les deux cas le calme imperturbable de Jésus qui rassure aussitôt Jaïrus.</dd></div></dl></section><section class="variante"><h4 class="variante__ref">Marc 5.41</h4><dl class="rangs"><div><dt class="mot__label">Leçons</dt><dd><i>Talitha koum</i> et <i>egeire</i> (SBLGNT, Nestle 1904, Westcott-Hort, Tregelles, NA28, Tischendorf) ou <i>Talitha koumi</i> et <i>egeirai</i> (texte byzantin RP 2005, Textus Receptus 1550 et 1894; l'Église orthodoxe grecque 1904 combine <i>koumi</i> et <i>egeire</i>).</dd></div><div><dt class="mot__label">NEG79</dt><dd>« Talitha koumi, ce qui signifie: Jeune fille, lève-toi, je te le dis. » La NEG79 (comme LSG, S21 et Darby, cette dernière orthographiant « Talitha coumi » avec un « c ») garde la transcription <i>koumi</i>, tandis que la NBS reflète la forme courte <i>koum</i> (« Talitha koum »).</dd></div><div><dt class="mot__label">Portée</dt><dd class="rangs__portee">Simple variante de translittération de l'impératif féminin araméen (« lève-toi ») et de flexion verbale grecque (<i>egeire</i> présent actif ou <i>egeirai</i> aoriste moyen) sans incidence sur la signification.</dd></div></dl></section></div><div class="grille__marge"><h3 class="marge__titre">Témoins consultés</h3><ul class="temoins" role="list"><li>grec : SBLGNT et son apparat (sblgntapp_Mark.txt), vérifiés sur les versets 1 à 43</li><li>neuf éditions grecques comparées dans verses_data.json (SBLGNT 2010, Nestle 1904, Westcott-Hort 1881, Westcott-Hort / variantes NA27, texte byzantin RP 2005, Église orthodoxe grecque 1904, Tischendorf 8e éd., Textus Receptus de Scrivener 1894 et de Stephanus 1550)</li><li>versions françaises NEG79, LSG, S21, Darby et NBS vérifiées verset par verset</li></ul><div class="encadre"><h3 class="marge__titre">Numérotation</h3><p>Aucun écart de numérotation entre la NEG79, le SBLGNT et les sermons de MacArthur : le chapitre compte 43 versets dans tous les témoins.</p></div></div></div>
+</article>
+<div class="divider" aria-hidden="true"><span>◆</span></div>
+<article class="section reveal" id="structure">
+<header class="sec-head"><p class="kicker">Lire le texte</p><h2 class="sec-title">Structure et grammaire</h2><p class="ref">Marc 5</p></header>
+<div class="grille grille--apparat"><div class="grille__tete"><p class="lead">Le plan de la péricope, appuyé sur les marqueurs du texte, puis les observations grammaticales qui portent le sens.</p></div><div class="grille__texte"><h3 class="marge__titre">Plan de la péricope</h3><ol class="plan" role="list"><li><p class="plan__ref"><span>Marc</span> <span>5.1-⁠7</span></p><div class="plan__corps"><p class="plan__titre">Rencontre avec le démoniaque des sépulcres : ravages de l'esprit impur et terreur des démons devant le Fils du Dieu Très-Haut</p><p class="plan__marqueur"><span class="mot__label">Marqueur</span> arrivée sur l'autre rive (<i>kai ēlthon eis to peran tēs thalassēs</i>, 5.1) et adverbe d'urgence <i>euthys</i> (« aussitôt », 5.2), culminant dans le cri de reconnaissance et de supplication (5.7).</p></div></li><li><p class="plan__ref"><span>Marc</span> <span>5.8-⁠13</span></p><div class="plan__corps"><p class="plan__titre">Expulsion de Légion : interrogation du nom, permission accordée par Jésus et noyade du troupeau de deux mille pourceaux</p><p class="plan__marqueur"><span class="mot__label">Marqueur</span> explication causale rétrospective introduite par <i>gar</i> (<i>elegen gar autō</i>, « car Jésus lui disait », 5.8) et clôture par la disparition du troupeau dans la mer (5.13).</p></div></li><li><p class="plan__ref"><span>Marc</span> <span>5.14-⁠20</span></p><div class="plan__corps"><p class="plan__titre">Réactions opposées à la délivrance : frayeur et rejet des habitants face à l'homme rétabli, puis envoi de l'ancien démoniaque en Décapole</p><p class="plan__marqueur"><span class="mot__label">Marqueur</span> fuite des gardiens et afflux des habitants (5.14), contraste entre deux supplications adressées à Jésus (le peuple le supplie de partir, 5.17; l'homme délivré le prie de rester avec lui, 5.18) et proclamation finale dans la Décapole (5.20).</p></div></li><li><p class="plan__ref"><span>Marc</span> <span>5.21-⁠34</span></p><div class="plan__corps"><p class="plan__titre">Requête de Jaïrus et guérison enchâssée de la femme atteinte d'une perte de sang depuis douze ans</p><p class="plan__marqueur"><span class="mot__label">Marqueur</span> retour en barque sur l'autre rive (5.21), interruption du trajet vers la maison de Jaïrus (5.24-⁠25) par sept participes décrivant la femme (5.25-⁠27), puis confession publique et parole de salut et de paix (5.33-⁠34).</p></div></li><li><p class="plan__ref"><span>Marc</span> <span>5.35-⁠43</span></p><div class="plan__corps"><p class="plan__titre">Annonce de la mort, exhortation à la foi et résurrection de la fille de Jaïrus</p><p class="plan__marqueur"><span class="mot__label">Marqueur</span> synchronisme narratif <i>eti autou lalountos</i> (« comme il parlait encore », 5.35), restriction aux trois disciples intimes (5.37), expulsion des pleureurs moqueurs (5.40), parole araméenne <i>Talitha koumi</i> (5.41) et ordre de silence suivi d'un soin concret (5.43).</p></div></li></ol></div><div class="grille__marge"><h3 class="marge__titre">Observations grammaticales</h3><dl class="observations"><div><dt>Marc 5.8</dt><dd>L'imparfait indicatif actif <i>elegen</i> (« il lui disait »), introduit par la conjonction explicative <i>gar</i> (« car »), situe l'ordre d'expulsion avant ou pendant le cri du verset 7 : Jésus était déjà en train de commander à l'esprit impur de sortir. L'ordre <i>exelthe</i> (aoriste impératif actif) est suivi du vocatif articulé <i>to pneuma to akatharton</i> (« esprit impur »), tournure sémitique emphatique fréquente dans les Évangiles.</dd></div><div><dt>Marc 5.15</dt><dd>Marc oppose la folie passée au rétablissement complet par une série de participes à l'accusatif compléments de <i>theōrousin</i> (présent historique, « ils voient ») : <i>kathēmenon</i> (participe présent moyen/passif, « assis »), <i>himatismenon</i> (participe parfait passif, soulignant l'état désormais acquis d'être vêtu) et <i>sōphronounta</i> (participe présent actif, « dans son bon sens »), suivis du participe parfait actif <i>ton eschēkota ton legiōna</i> (« celui qui avait eu la légion »). L'aoriste passif <i>ephobēthēsan</i> (« ils furent saisis de frayeur ») marque leur réaction immédiate devant ce spectacle.</dd></div><div><dt>Marc 5.25-⁠27</dt><dd>Sept participes féminins singuliers au nominatif s'enchaînent avant le premier verbe principal conjugué, créant une longue période qui traduit l'épuisement accumulé pendant douze ans : <i>ousa</i> (présent actif, « étant »), <i>pathousa</i> (aoriste actif, « ayant souffert »), <i>dapanēsasa</i> (aoriste actif, « ayant dépensé »), <i>ōphelētheisa</i> (aoriste passif, « n'ayant tiré aucun profit »), <i>elthousa</i> (aoriste actif, « étant allée en empirant »), <i>akousasa</i> (aoriste actif, « ayant entendu ») et un second <i>elthousa</i> (« étant venue »), débouchant enfin sur l'aoriste indicatif moyen <i>hēpsato</i> (« elle toucha », 5.27).</dd></div><div><dt>Marc 5.34</dt><dd>Jésus emploie le parfait indicatif actif <i>sesōken</i> (« ta foi t'a sauvée »), qui présente l'action accomplie avec ses effets durables dans le présent, suivi de deux présents impératifs actifs : <i>hypage eis eirēnēn</i> (« va en paix ») et <i>isthi hygiēs</i> (« sois guérie / demeure en santé »). Le contraste entre le verbe <i>sōzō</i> (« sauver / guérir ») et l'adjectif <i>hygiēs</i> (« saine, guérie ») joint au génitif <i>apo tēs mastigos sou</i> (« de ton mal / fléau ») appuie la distinction entre le salut de la femme et la confirmation de sa guérison corporelle.</dd></div><div><dt>Marc 5.36 et 5.42</dt><dd>En 5.36, Jésus juxtapose la négation <i>mē</i> avec l'impératif présent moyen/passif <i>phobou</i> et l'impératif présent actif <i>pisteue</i> (« Ne crains pas, crois seulement ») : le contexte de panique déjà déclenchée par les messagers rend probable la nuance « cesse de craindre, continue de croire » (41-⁠25). En 5.42, l'aoriste actif <i>anestē</i> (« se leva ») est aussitôt suivi de l'imparfait <i>periepatei</i> (« se mit à marcher / marchait »), indiquant une vitalité immédiate et durable, puis du datif cognat <i>exestēsan ... ekstasei megalē</i> (« ils furent saisis d'un grand étonnement »).</dd></div></dl></div></div>
+</article>
+<div class="divider" aria-hidden="true"><span>◆</span></div>
+<article class="section reveal" id="mots-cles">
+<header class="sec-head"><p class="kicker">Vocabulaire</p><h2 class="sec-title">Étude des mots-clés</h2><p class="ref">Cinq mots-clés</p></header>
+<p class="lead">Cinq mots portent le poids théologique du passage. Le sens vient du lexique; les versions montrent des rendus, non le sens.</p><nav class="mots-index" aria-label="Mots étudiés"><a href="#mot-1">impur</a><a href="#mot-2">force</a><a href="#mot-3">sauvée</a><a href="#mot-4">furent saisis de frayeur</a><a href="#mot-5">étonnement</a></nav><p class="mots-legende">Traductions comparées : en relief, les versions qui s'écartent de la NEG79.</p><div class="mots-cartes"><article class="mot" id="mot-1"><header class="mot__tete"><h3 class="mot__fr">impur</h3><p class="mot__translit">akathartō (akathartos)</p></header><p class="mot__sens"><span class="mot__label">Sens littéral</span>non purifié, impur, souillé</p><p class="mot__champ"><span class="mot__label">Lexique · Thayer</span>Thayer relève que <i>akathartos</i> correspond à l'hébreu <i>tamē'</i> dans la Septante et s'emploie dans deux registres : (a) cérémoniel, désignant ce dont il faut s'abstenir selon la loi lévitique pour ne pas contracter d'impureté (aliments, personnes, objets liés à l'idolâtrie : Actes 10.14, 28; 2 Corinthiens 6.17); (b) moral, qualifiant ce qui est souillé en pensée et en conduite (Éphésiens 5.5) et, appliqué aux <i>pneumata</i> dans vingt-trois passages des Évangiles, des Actes et de l'Apocalypse, les démons ou mauvais anges (Marc 1.23, 26; 3.11; etc.).<span class="mot__label" style="margin-top:.9rem">Lecture retenue</span>MacArthur souligne que l'expression « esprit impur » en 5.2, 8 et 13 est un terme descriptif synonyme de démon, c'est-à-dire d'ange déchu, et précise que tous les démons sont moralement impurs et corrompus (41-⁠22). Le lexique et la lecture de MacArthur concordent pleinement.</p><ul class="mot__trad" aria-label="Traductions comparées"><li><b>S21</b> impur</li><li><b>NEG79</b> impur</li><li class="ecart"><b>Darby</b> immonde</li><li><b>LSG</b> impur</li><li><b>NBS</b> impur</li></ul></article><article class="mot" id="mot-2"><header class="mot__tete"><h3 class="mot__fr">force</h3><p class="mot__translit">dynamin (dynamis)</p></header><p class="mot__sens"><span class="mot__label">Sens littéral</span>puissance, force inhérente, capacité d'agir</p><p class="mot__champ"><span class="mot__label">Lexique · Thayer</span>Thayer définit <i>dynamis</i> comme « force, capacité, puissance » : (a) puissance inhérente résidant dans un être en vertu de sa nature ou exercée par lui; appliqué à Christ, Thayer cite expressément Marc 5.30 (avec Luc 5.17; 6.19; 8.46) pour désigner « une puissance de guérir la maladie qui sort de lui » (trad.); (b) spécifiquement la puissance d'accomplir des miracles et, par métonymie, un acte puissant (Marc 6.2, 5); (c) excellence morale, ressources ou armées célestes.<span class="mot__label" style="margin-top:.9rem">Lecture retenue</span>MacArthur relève que Jésus perçoit immédiatement en lui-même la sortie de cette puissance (5.30), ce qui montre que son agir divin n'est jamais une force impersonnelle ni une vertu magique logée dans un vêtement : Dieu est personnellement et consciemment engagé dans chaque acte de guérison et de salut (41-⁠24). Le sens lexical de puissance inhérente et personnelle concorde avec cette exposition.</p><ul class="mot__trad" aria-label="Traductions comparées"><li><b>S21</b> force</li><li><b>NEG79</b> force</li><li class="ecart"><b>Darby</b> puissance</li><li><b>LSG</b> force</li><li><b>NBS</b> force</li></ul></article><article class="mot" id="mot-3"><header class="mot__tete"><h3 class="mot__fr">sauvée</h3><p class="mot__translit">sesōken (sōzō)</p></header><p class="mot__sens"><span class="mot__label">Sens littéral</span>sauver, préserver sain et sauf, délivrer du péril</p><p class="mot__champ"><span class="mot__label">Lexique · Thayer</span>Thayer distingue deux grandes sphères : (a) sens général : sauver d'un danger ou d'une souffrance, rétablir la santé, guérir; Thayer range expressément Marc 5.34 (ainsi que les passifs de Marc 5.23 et 5.28) sous ce sens physique de guérison, tout en mentionnant sur le parallèle Luc 7.50 que certains y incluent la guérison spirituelle; (b) sens biblique technique : délivrer du jugement et des péchés et faire participer au salut en Christ (Matthieu 1.21; Marc 10.26; Éphésiens 2.5, 8).<span class="mot__label" style="margin-top:.9rem">Lecture retenue</span>En 5.34, MacArthur retient le sens fort de salut spirituel (« ta foi t'a littéralement sauvée », 41-⁠24, 41-⁠25), observant que Marc emploie <i>iaomai</i> au verset 29 pour la guérison corporelle et que Jésus appelle ici la femme « Ma fille », l'envoie « en paix » et ajoute ensuite « et sois guérie de ton mal ». Cette lecture va au-delà du classement strict de Thayer pour 5.34 : c'est une décision d'interprétation fondée sur l'ensemble des indices du verset 34. Les versions montrent la tension du verbe : en 5.28, NEG79, LSG, S21 et Darby rendent <i>sōthēsomai</i> par « guérie » (NBS « sauvée »), tandis qu'en 5.34 quatre versions portent « sauvée » (Darby « guérie »).</p><ul class="mot__trad" aria-label="Traductions comparées"><li><b>S21</b> sauvée</li><li><b>NEG79</b> sauvée</li><li class="ecart"><b>Darby</b> guérie</li><li><b>LSG</b> sauvée</li><li><b>NBS</b> sauvée</li></ul></article><article class="mot" id="mot-4"><header class="mot__tete"><h3 class="mot__fr">furent saisis de frayeur</h3><p class="mot__translit">ephobēthēsan (phobeō)</p></header><p class="mot__sens"><span class="mot__label">Sens littéral</span>au passif : craindre, être frappé de peur ou de stupeur</p><p class="mot__champ"><span class="mot__label">Lexique · Thayer</span>Au passif, Thayer distingue : (1) être mis en fuite (sens homérique); (2) craindre, être saisi d'alarme ou de peur devant un danger, un spectacle insolite ou un prodige : Thayer classe Marc 5.15 parmi ceux qui sont « frappés d'étonnement » (comme Luc 5.10; 8.25, 35) et range Marc 5.33 et 5.36 sous l'effroi ou l'alarme; (3) révérer, vénérer avec une crainte respectueuse (Marc 6.20; Luc 1.50).<span class="mot__label" style="margin-top:.9rem">Lecture retenue</span>MacArthur tisse ensemble les occurrences de <i>phobeō</i> en Marc 4.41 et Marc 5 (5.15, 33, 36) : chez les Géraséniens (5.15), il parle du « traumatisme de la sainteté » ressenti par des pécheurs face à la présence manifeste de Dieu (41-⁠23), et chez la femme guérie (5.33), d'une « terreur sainte » ou « crainte sainte » devant la puissance divine (41-⁠24). Chez les habitants incrédules, cet effroi conduit au rejet de Jésus (5.17); chez la femme, il mène à la prosternation et à la confession (5.33); chez Jaïrus (5.36), Jésus commande d'y substituer la foi (41-⁠25). Le lexique confirme le sens d'effroi soudain et de saisissement, tandis que la lecture unifiée autour de la présence divine prolonge l'analyse contextuelle.</p><ul class="mot__trad" aria-label="Traductions comparées"><li><b>S21</b> furent saisis de frayeur</li><li><b>NEG79</b> furent saisis de frayeur</li><li class="ecart"><b>Darby</b> eurent peur</li><li><b>LSG</b> furent saisis de frayeur</li><li class="ecart"><b>NBS</b> eurent peur</li></ul></article><article class="mot" id="mot-5"><header class="mot__tete"><h3 class="mot__fr">étonnement</h3><p class="mot__translit">ekstasei (ekstasis)</p></header><p class="mot__sens"><span class="mot__label">Sens littéral</span>déplacement hors de son état normal; stupeur mêlée de crainte</p><p class="mot__champ"><span class="mot__label">Lexique · Thayer</span>Thayer distingue trois sens : (1) déplacement d'une chose hors de son lieu ou de son état normal; (2) ravissement ou perte de l'état ordinaire de l'esprit, soit égarement mental (Deutéronome 28.28), soit extase visionnaire (Actes 10.10; 11.5; 22.17); (3) dans l'Ancien et le Nouveau Testament, stupeur ou saisissement (« état de celui qui, devant l'importance ou la nouveauté d'un événement, est jeté dans un mélange de crainte et d'émerveillement », trad.), citant expressément <i>exestēsan ekstasei megalē</i> en Marc 5.42 (avec Ézéchiel 26.16 et Marc 16.8).<span class="mot__label" style="margin-top:.9rem">Lecture retenue</span>MacArthur explique l'expression par le verbe apparenté <i>existēmi</i> (« se tenir hors de soi », « être hors de soi de stupeur », 41-⁠25), décrivant l'incapacité des parents et des trois apôtres à trouver une explication naturelle devant la résurrection instantanée de la fillette. Le lexique et la lecture de MacArthur concordent parfaitement.</p><ul class="mot__trad" aria-label="Traductions comparées"><li><b>S21</b> étonnement</li><li><b>NEG79</b> étonnement</li><li class="ecart"><b>Darby</b> admiration</li><li><b>LSG</b> étonnement</li><li class="ecart"><b>NBS</b> stupéfaction</li></ul></article></div>
+</article>
+<div class="divider" aria-hidden="true"><span>◆</span></div>
+<article class="section reveal" id="commentateurs">
+<header class="sec-head"><p class="kicker">Perspective MacArthur</p><h2 class="sec-title">Apports des commentateurs</h2><p class="ref">Marc 5</p></header>
+<div class="grille"><div class="grille__tete"><p class="lead">Marc 5 répond à la question centrale qui traverse tout l'Évangile : qui est Jésus? Par trois miracles escaladant l'impossible (expulsion d'une légion de démons, guérison instantanée d'une hémorragie chronique, résurrection d'une fillette morte), Jésus prouve qu'il est le Fils de Dieu, investi à la fois d'une puissance divine sans limite et d'une compassion personnelle envers les pécheurs accablés (41-⁠22 à 41-⁠25).</p></div><aside class="grille__marge grille__marge--collante"><nav class="sommaire" aria-label="Dans cette section"><p class="sommaire__titre">Dans cette section</p><ol><li><a href="#t1-marc-5-1-20-trois-puissances-en-conflit-sur-la-rive-orientale"><span class="sommaire__ref">Marc 5.1-⁠20</span><span class="sommaire__lib">Trois puissances en conflit sur la rive orientale</span></a></li><li><a href="#t2-marc-5-21-34-l-accessibilite-la-disponibilite-et-la-grace-efficace-de-jesus"><span class="sommaire__ref">Marc 5.21-⁠34</span><span class="sommaire__lib">L'accessibilité, la disponibilité et la grâce efficace de Jésus</span></a></li><li><a href="#t3-marc-5-35-43-le-calme-souverain-et-la-tendresse-du-vainqueur-de-la-mort"><span class="sommaire__ref">Marc 5.35-⁠43</span><span class="sommaire__lib">Le calme souverain et la tendresse du vainqueur de la mort</span></a></li></ol></nav><details class="sources"><summary><span class="sources__niveau">Niveau 1</span>Sources de l'exposition : quatre sermons Grace to You</summary><div class="sources__corps"><p>Niveau 1 : sermons Grace to You sur Marc 5 (41-⁠22 à 41-⁠25) et introduction de la MacArthur Study Bible</p><div class="table-wrap"><table class="mots"><thead><tr><th scope="col">Code</th><th scope="col">Sermon</th><th scope="col">Passage</th></tr></thead><tbody><tr><th scope="row"><span class="mot-fr">41-22</span></th><td><a href="https://www.gty.org/sermons/41-22" target="_blank" rel="noopener">Dominating Powers, Part 1</a></td><td>Mc 5.1-⁠20</td></tr><tr><th scope="row"><span class="mot-fr">41-23</span></th><td><a href="https://www.gty.org/sermons/41-23" target="_blank" rel="noopener">Dominating Powers, Part 2</a></td><td>Mc 5.1-⁠20</td></tr><tr><th scope="row"><span class="mot-fr">41-24</span></th><td><a href="https://www.gty.org/sermons/41-24" target="_blank" rel="noopener">The Power and Pity of Jesus, Part 1</a></td><td>Mc 5.21-⁠34</td></tr><tr><th scope="row"><span class="mot-fr">41-25</span></th><td><a href="https://www.gty.org/sermons/41-25" target="_blank" rel="noopener">The Power and Pity of Jesus, Part 2</a></td><td>Mc 5.35-⁠43</td></tr></tbody></table></div></div></details></aside><div class="grille__texte"><div class="body"><h3 class="intertitre" id="t1-marc-5-1-20-trois-puissances-en-conflit-sur-la-rive-orientale"><span class="intertitre__ref">Marc 5.1-⁠20</span>Trois puissances en conflit sur la rive orientale</h3><p>Dans les sermons 41-⁠22 et 41-⁠23, MacArthur structure le récit du démoniaque autour de trois puissances : la puissance destructrice des démons (5.1-⁠7), la puissance libératrice de la divinité (5.8-⁠15) et la puissance mortelle de la dépravation humaine (5.16-⁠17), suivie de la grâce qui fait du miraculé le premier missionnaire envoyé par Jésus (5.18-⁠20). Il souligne qu'aucune confrontation aussi vaste avec les forces des ténèbres n'apparaît ailleurs dans l'Écriture entre la chute originelle de Satan et son enchaînement millénaire futur (41-⁠22). L'homme des sépulcres illustre ce que les démons infligent à l'image de Dieu : isolement, nudité (mentionnée en Luc 8.27), force surhumaine, violence, insomnie et automutilation (41-⁠22). Pourtant, la seule présence de Jésus jette le possédé à ses pieds : les démons ont une théologie orthodoxe sur la personne de Jésus (« Fils du Dieu Très-Haut ») et même sur le calendrier eschatologique de leur jugement (cf. Matthieu 8.29; Luc 8.31), sachant que l'abîme (<i>abussos</i>) et l'étang de feu relèvent de l'autorité absolue de Christ (41-⁠22, 41-⁠23).</p><p>Dans 41-⁠23, MacArthur explique que Jésus exige le nom (« Légion ») non par ignorance mais pour révéler l'ampleur du combat, et qu'il accorde aux démons la permission (<i>epitrepō</i>) d'entrer dans les deux mille pourceaux pour trois raisons : rendre visible la sortie des démons hors de l'homme, manifester sa puissance souveraine et exposer l'intention foncièrement destructrice des esprits impurs. Aucun démon ne peut agir hors des limites permises par Dieu (41-⁠23). La réaction des Géraséniens révèle la profondeur de la dépravation : devant l'homme assis, vêtu et sain d'esprit, ils éprouvent une terreur sainte devant la présence de Dieu et supplient Jésus de partir, préférant la présence familière de Satan et de leur péché à celle de la sainteté divine (41-⁠23). Même un miracle incontestable ne brise pas un cœur endurci sans l'œuvre régénératrice de Dieu. À l'inverse, l'homme délivré veut rester avec Jésus; le Seigneur le renvoie chez les siens comme premier témoin envoyé avant même les douze, et sa proclamation fidèle dans la Décapole prépare l'accueil des foules lorsque Jésus y reviendra en Marc 7.31-⁠37 et 8.1 (41-⁠23).</p><h3 class="intertitre" id="t2-marc-5-21-34-l-accessibilite-la-disponibilite-et-la-grace-efficace-de-jesus"><span class="intertitre__ref">Marc 5.21-⁠34</span>L'accessibilité, la disponibilité et la grâce efficace de Jésus</h3><p>Dans 41-⁠24, MacArthur aborde le récit enchâssé de Jaïrus et de la femme malade (5.21-⁠43) en relevant le contraste social frappant entre les deux croyants au sein d'une foule avide de miracles temporels : un chef de synagogue respecté dont la fille de douze ans se meurt, et une femme pauvre, impure et exclue depuis exactement douze ans. Il dégage les traits du ministère de Jésus dans 5.21-⁠34 : son accessibilité au milieu de la foule, sa disponibilité immédiate envers Jaïrus qui se prosterne avec une foi authentique, son ouverture à l'interruption en chemin et sa détermination invincible à mener l'œuvre jusqu'au salut (41-⁠24). La femme, épuisée par douze années de souffrances, d'exclusion lévitique et de médecins impuissants, saisit par derrière le vêtement de Jésus dans une foi sans superstition et est guérie à l'instant même.</p><p>Jésus perçoit la puissance sortie de lui et pose la question « Qui a touché mes vêtements? » non pour s'informer mais pour attirer la femme à une confession publique (41-⁠24). MacArthur voit dans cette démarche l'appel efficace et la grâce irrésistible du Bon Berger qui connaît ses brebis et ne se contente pas d'une guérison physique secrète : il la fait sortir de l'ombre pour la rétablir socialement et surtout pour confirmer son salut spirituel. Tremblante devant la présence divine, elle se prosterne et dit toute la vérité; Jésus lui répond par l'unique adresse « Ma fille » des Évangiles, lui déclare que sa foi l'a sauvée (<i>sōzō</i>) et l'envoie dans la paix de Dieu (41-⁠24).</p><h3 class="intertitre" id="t3-marc-5-35-43-le-calme-souverain-et-la-tendresse-du-vainqueur-de-la-mort"><span class="intertitre__ref">Marc 5.35-⁠43</span>Le calme souverain et la tendresse du vainqueur de la mort</h3><p>Dans 41-⁠25, MacArthur poursuit le portrait du Sauveur face à la nouvelle du décès de l'enfant : Jésus se montre imperturbable au milieu de la panique et du vacarme funéraire, puis plein de tendresse. Lorsque les messagers invitent à ne plus importuner « le maître » (<i>didaskalos</i>, titre attestant que l'enseignement de Jésus primait même sur ses miracles), Jésus rassure aussitôt Jaïrus (« cesse de craindre, continue de croire ») et n'emmène avec lui que Pierre, Jacques et Jean, inaugurant pour la première fois le cercle restreint des trois apôtres témoins (41-⁠25). Devant les pleureurs et les joueurs de flûte qui passent instantanément des lamentations aux rires moqueurs (<i>katagelaō</i> en Luc), Jésus redéfinit la mort comme un « sommeil », état temporaire dont il a le pouvoir de réveiller, annonçant la manière dont le Nouveau Testament parlera de la mort des croyants (41-⁠25).</p><p>Après avoir fait sortir la foule incrédule, Jésus entre avec les parents et les trois apôtres, prend la main de l'enfant et prononce la parole araméenne tendre « Talitha koumi » (« petit agneau, je te le dis, lève-toi »). La résurrection est immédiate et complète, sans convalescence : la fillette se lève et marche aussitôt (<i>peripateō</i>), et Jésus, attentif à son besoin le plus ordinaire, demande qu'on lui donne à manger (41-⁠25). Quant à l'ordre strict de silence (5.43), MacArthur avance plusieurs raisons (éviter une ruée sur la maison, prévenir les fausses attentes d'un Messie politique comme en Jean 6.15, ne pas précipiter l'hostilité des chefs religieux avant l'heure fixée par Dieu) mais retient un motif décisif : l'Évangile ne pouvait être proclamé dans sa plénitude avant la croix et la résurrection, où Jésus serait pleinement révélé non seulement comme vainqueur des démons, de la maladie et de la mort physique, mais comme Rédempteur et substitut des pécheurs (41-⁠25).</p></div><p class="marge__titre">Indices du texte</p><ul class="points"><li><b>Marc 5.6-⁠13.</b> L'homme que personne ne pouvait enchaîner tombe aussitôt devant Jésus, les démons le reconnaissent comme « Fils du Dieu Très-Haut », le supplient de ne pas les tourmenter et ne peuvent même entrer dans les pourceaux sans sa permission (5.13) : la souveraineté de Christ sur le monde spirituel est inscrite dans chaque verbe du dialogue.</li><li><b>Marc 5.15-⁠20.</b> Le parallélisme inversé des deux requêtes (les habitants supplient Jésus de quitter leur territoire en 5.17, tandis que l'homme délivré demande à rester avec lui en 5.18) et l'équivalence entre « le Seigneur » (5.19) et « Jésus » (5.20) démontrent à la fois le refus de la lumière et l'identité divine du Libérateur.</li><li><b>Marc 5.25-⁠29.</b> L'accumulation des sept participes décrivant douze ans d'impuissance médicale contraste avec la brièveté de l'action de Jésus (« Au même instant la perte de sang s'arrêta », 5.29), prouvant que la guérison est immédiate et totale.</li><li><b>Marc 5.30-⁠34.</b> La conscience immédiate de Jésus qu'une force est sortie de lui, sa recherche active de la femme, la confession publique de celle-ci et la séquence « Ma fille, ta foi t'a sauvée; va en paix, et sois guérie de ton mal » distinguent la délivrance personnelle et spirituelle d'un simple contact anonyme.</li><li><b>Marc 5.36-⁠43.</b> La réponse de Jésus à l'annonce de la mort (« Ne crains pas, crois seulement »), la qualification de la mort comme sommeil (5.39), le geste personnel de saisir la main de la morte (5.41), la marche immédiate de l'enfant (5.42) et le souci de la nourrir (5.43) unissent autorité créatrice et compassion concrète.</li></ul></div></div>
+</article>
+<div class="divider" aria-hidden="true"><span>◆</span></div>
+<article class="section reveal" id="renvois">
+<header class="sec-head"><p class="kicker">Échos bibliques</p><h2 class="sec-title">Renvois et passages parallèles</h2><p class="ref">Sept passages</p></header>
+<p class="lead">Sept passages éclairent le texte.</p><div class="renvois"><article class="renvoi"><div class="renvoi__head"><span class="renvoi__ref">Matthieu 8.28-⁠34</span><span class="renvoi__tag">Parallèle direct</span></div><p class="renvoi__desc">Récit parallèle de la délivrance en territoire des Gadaréniens, précisant qu'il y avait deux démoniaques si violents que nul ne pouvait passer par là, et rapportant la question eschatologique des démons : « Es-tu venu ici pour nous tourmenter avant le temps? » (41-⁠22).</p></article><article class="renvoi"><div class="renvoi__head"><span class="renvoi__ref">Luc 8.26-⁠56</span><span class="renvoi__tag">Parallèle direct</span></div><p class="renvoi__desc">Parallèle complet des trois miracles de Marc 5, ajoutant la nudité du démoniaque, la supplication des démons de ne pas être envoyés dans l'abîme (8.31), le fait que la femme toucha le bord du vêtement, la promesse faite à Jaïrus (« elle sera sauvée », 8.50) et le retour de l'esprit de l'enfant (8.55).</p></article><article class="renvoi"><div class="renvoi__head"><span class="renvoi__ref">Marc 4.35-⁠41</span><span class="renvoi__tag">Lien thématique</span></div><p class="renvoi__desc">Épisode immédiatement précédent qui ouvre la série des quatre démonstrations de puissance (nature, démons, maladie, mort) et introduit le motif récurrent de la grande frayeur suscitée par la manifestation de la puissance divine de Jésus (4.41; 5.15, 33).</p></article><article class="renvoi"><div class="renvoi__head"><span class="renvoi__ref">Genèse 3.15</span><span class="renvoi__tag">Arrière-plan AT</span></div><p class="renvoi__desc">La promesse fondatrice que la descendance de la femme écrasera la tête du serpent fonde l'attente messianique d'un Libérateur qui triomphe de Satan et de ses anges, accomplie dans les exorcismes de Jésus (41-⁠22, 41-⁠23; cf. 1 Jean 3.8).</p></article><article class="renvoi"><div class="renvoi__head"><span class="renvoi__ref">Lévitique 15.19-⁠27</span><span class="renvoi__tag">Arrière-plan AT</span></div><p class="renvoi__desc">La loi de pureté rituelle sur les pertes de sang prolongeait l'impureté de la femme pendant toute la durée de son écoulement, expliquant son exclusion sociale et religieuse de douze ans ainsi que sa démarche discrète par derrière dans la foule (41-⁠24).</p></article><article class="renvoi"><div class="renvoi__head"><span class="renvoi__ref">Nombres 15.37-⁠40</span><span class="renvoi__tag">Arrière-plan AT</span></div><p class="renvoi__desc">L'ordonnance des franges aux bords des vêtements israélites éclaire le geste de la femme saisissant le manteau de Jésus (précisé comme le bord du vêtement en Luc 8.44; 41-⁠24).</p></article><article class="renvoi"><div class="renvoi__head"><span class="renvoi__ref">Marc 7.31-⁠37</span><span class="renvoi__tag">Lien thématique</span></div><p class="renvoi__desc">Le retour ultérieur de Jésus dans le territoire de la Décapole, où l'on s'empresse de lui amener un sourd-muet (puis une grande foule en 8.1), illustre le fruit du témoignage persévérant de l'ancien démoniaque envoyé en 5.19-⁠20 (41-⁠23).</p></article></div>
+</article>
+<div class="divider" aria-hidden="true"><span>◆</span></div>
+<article class="section reveal" id="themes">
+<header class="sec-head"><p class="kicker">Doctrine</p><h2 class="sec-title">Thèmes théologiques</h2><p class="ref">Quatre axes</p></header>
+<p class="lead">Pour chaque thème, ce que le texte affirme, puis ce qu'il demande à l'assemblée.</p><div class="themes"><section class="theme"><h3 class="theme__title">La souveraineté absolue du Fils de Dieu sur la malédiction</h3><div class="theme__grid"><div class="theme__part"><p class="theme__label">Dans le texte</p><p>Jésus commande à une légion d'esprits impurs qui ne peuvent même entrer dans des pourceaux sans sa permission (5.8-⁠13), laisse sortir de lui une force qui tarit instantanément une hémorragie de douze ans (5.29-⁠30) et rappelle une enfant de la mort d'une seule parole (5.41-⁠42).</p></div><div class="theme__part"><p class="theme__label">Ancrage doctrinal</p><p>Christologie : pleine divinité, puissance créatrice et victoire messianique de Christ sur Satan, la maladie et la mort (<i>Biblical Doctrine</i>; 41-⁠22 à 41-⁠25). L'alternance entre « le Seigneur » (5.19) et « Jésus » (5.20) atteste son identité divine.</p></div><div class="theme__part"><p class="theme__label">Révélation progressive</p><p>Depuis la promesse de Genèse 3.15 et les oracles prophétiques d'un Messie qui renverse la malédiction (Ésaïe 35.5-⁠6), Jésus anticipe par ces signes son triomphe décisif à la croix et par sa résurrection, jusqu'à l'anéantissement final de Satan et de la mort (Apocalypse 20.10, 14).</p></div><div class="theme__part theme__part--app"><p class="theme__label">Pour votre assemblée</p><p>La confiance du croyant ne repose pas sur des techniques spirituelles ni sur l'illusion d'un duel incertain entre Dieu et Satan : elle s'appuie sur le Seigneur souverain devant qui aucune puissance des ténèbres ni la mort elle-même ne tiennent.</p></div></div></section><section class="theme"><h3 class="theme__title">L'impuissance des miracles devant l'endurcissement du cœur</h3><div class="theme__grid"><div class="theme__part"><p class="theme__label">Dans le texte</p><p>Bien que les habitants voient de leurs yeux l'ancien démoniaque « assis, vêtu, et dans son bon sens » (5.15) et entendent le récit des témoins, ils « se mirent à supplier Jésus de quitter leur territoire » (5.17); de même, les pleureurs « se moquèrent de lui » devant l'annonce que la fillette dort (5.40).</p></div><div class="theme__part"><p class="theme__label">Ancrage doctrinal</p><p>Anthropologie et sotériologie : dépravation totale et nécessité de la régénération souveraine de Dieu pour amener un pécheur à la foi (<i>Biblical Doctrine</i>; 41-⁠23, 41-⁠24).</p></div><div class="theme__part"><p class="theme__label">Révélation progressive</p><p>Comme Israël au désert malgré les prodiges de l'Exode, les témoins oculaires de Marc 5 confirment que les signes visibles n'engendrent pas la foi salvatrice par eux-mêmes, préparant l'explication apostolique selon laquelle l'homme naturel refuse les choses de l'Esprit (1 Corinthiens 2.14).</p></div><div class="theme__part theme__part--app"><p class="theme__label">Pour votre assemblée</p><p>Dans l'évangélisation, le prédicateur ne mise pas sur le spectaculaire pour convaincre les cœurs : il annonce fidèlement la Parole de Christ et prie que l'Esprit brise l'hostilité intérieure qui préfère le péché à la présence sainte de Dieu.</p></div></div></section><section class="theme"><h3 class="theme__title">La compassion personnelle qui appelle à la foi et à la confession</h3><div class="theme__grid"><div class="theme__part"><p class="theme__label">Dans le texte</p><p>Jésus s'arrête au milieu d'une foule pressante pour amener une femme tremblante à dire « toute la vérité » et l'appelle « Ma fille, ta foi t'a sauvée; va en paix » (5.30-⁠34); il encourage Jaïrus à ne pas craindre mais à croire seulement (5.36), prend la main de l'enfant morte et veille à ce qu'on lui donne à manger (5.41, 43).</p></div><div class="theme__part"><p class="theme__label">Ancrage doctrinal</p><p>Sotériologie : appel efficace, foi salvatrice et paix avec Dieu en Christ (<i>Biblical Doctrine</i>); MacArthur lit l'insistance de Jésus à faire sortir la femme de l'anonymat comme l'illustration de la grâce irrésistible du Sauveur cherchant les siens (41-⁠24).</p></div><div class="theme__part"><p class="theme__label">Révélation progressive</p><p>L'accomplissement de la compassion annoncée du Serviteur en Ésaïe 42.3 se manifeste dans l'accueil de deux exclus ou humiliés de la vie (un chef brisé et une femme impure), annonçant l'appel universel à confesser Christ devant les hommes (Romains 10.9-⁠10).</p></div><div class="theme__part theme__part--app"><p class="theme__label">Pour votre assemblée</p><p>L'appel à suivre Christ ne se réduit ni à un bénéfice privé ni à une démarche cachée : la grâce reçue libère de la honte et conduit, par l'œuvre de l'Esprit, à une confession ouverte de Jésus comme Sauveur et Seigneur.</p></div></div></section><section class="theme"><h3 class="theme__title">La miséricorde reçue comme moteur du témoignage obéissant</h3><div class="theme__grid"><div class="theme__part"><p class="theme__label">Dans le texte</p><p>Jésus renvoie l'homme guéri vers les siens avec un mandat précis : « raconte-leur tout ce que le Seigneur t'a fait, et comment il a eu pitié de toi » (5.19); l'homme obéit et publie dans toute la Décapole ce que Jésus a fait pour lui (5.20), tandis qu'en territoire juif Jésus impose le silence autour de la résurrection (5.43).</p></div><div class="theme__part"><p class="theme__label">Ancrage doctrinal</p><p>Ecclésiologie et missiologie : évangélisation enracinée dans la grâce expérimentée et soumise au calendrier rédempteur de Christ centré sur la croix (<i>Biblical Doctrine</i>; 41-⁠23, 41-⁠25).</p></div><div class="theme__part"><p class="theme__label">Révélation progressive</p><p>En territoire païen, où n'existe pas l'attente politique dévoyée du Messie, le premier témoin envoyé annonce déjà la miséricorde du Seigneur, préfigurant la mission universelle qui ne sera proclamée pleinement qu'après la croix et la résurrection (Marc 16.15; 1 Corinthiens 2.2; 41-⁠25).</p></div><div class="theme__part theme__part--app"><p class="theme__label">Pour votre assemblée</p><p>L'obéissance missionnaire ne naît pas d'un sentiment de supériorité ni d'une expertise préalable, mais de la gratitude d'un pécheur transformé qui raconte fidèlement la miséricorde que le Seigneur lui a faite.</p></div></div></section></div>
+</article>
+<div class="divider" aria-hidden="true"><span>◆</span></div>
+<article class="section section--conclusion reveal" id="reflexion">
+<header class="sec-head"><p class="kicker">Vers la chaire</p><h2 class="sec-title">Pistes de réflexion</h2><p class="ref">Six questions</p></header>
+<p class="lead">Non des réponses toutes faites, mais les tensions que la prédication devra tenir.</p><ol class="questions"><li>Les Géraséniens ont peur devant un ancien forcené rendu sain d'esprit et supplient Jésus de partir (5.15-⁠17) : comment montrerez-vous à votre assemblée que le cœur incrédule redoute davantage la présence sainte de Dieu que la familiarité de son péché?</li><li>Pourquoi Jésus envoie-t-il l'ancien démoniaque publier sa délivrance dans toute la Décapole (5.19-⁠20) alors qu'il interdit strictement à Jaïrus et aux siens d'ébruiter la résurrection de la fillette (5.43)? Comment tiendrez-vous ce contraste à partir du texte et du rôle central de la croix?</li><li>Thayer range <i>sesōken</i> en 5.34 sous la guérison physique, tandis que MacArthur y lit le salut spirituel en s'appuyant sur « Ma fille », « va en paix » et la distinction finale « sois guérie de ton mal » : comment exposerez-vous cette richesse sans forcer le verbe lui-même?</li><li>Marc enchâsse la guérison de la femme de douze ans de souffrance dans le trajet vers la fille de douze ans qui meurt en chemin : qu'est-ce que ce délai apparemment fatal révèle sur l'épreuve de la foi de Jaïrus et sur la souveraineté calme de Christ?</li><li>L'auditoire contemporain tend à réduire les guérisons de Marc 5 à une promesse de bien-être physique immédiat : quels indices du chapitre (rejet des foules, appel à la confession publique, lien à la croix) ramènent les miracles à leur fonction véritable de signes attestant l'identité du Fils de Dieu?</li><li>Comment l'ordre « Ne crains pas, crois seulement » (5.36) et la redéfinition de la mort comme un sommeil (5.39) passent-ils du récit historique de Capernaüm à l'espérance de votre assemblée face au deuil et à la peur de la mort?</li></ol>
+</article>
+
+</main>
+
+<footer class="footer">
+  <p class="footer__church">André-Guy Bruneau</p>
+  <p class="footer__line">Recherche exégétique · Marc 5 · 5 décembre 2026</p>
+  <p class="footer__line">Série «&nbsp;L'Évangile selon Marc&nbsp;»</p>
+  <p class="footer__line">Citations bibliques : Nouvelle Édition de Genève 1979 (NEG)</p>
+  <p class="footer__line"><a href="Recherche-MacArthur-Marc-5.pdf" target="_blank" rel="noopener">Version PDF&nbsp;↗</a></p>
+  <p class="footer__sdg">Soli Deo Gloria</p>
+</footer>
+
+<script>
+  // Barre de progression de lecture
+  var progress = document.getElementById('progress');
+  var navProgress = document.getElementById('navProgress');
+  var nav = document.getElementById('nav');
+  var hero = document.getElementById('hero');
+
+  function onScroll(){
+    var h = document.documentElement;
+    var max = h.scrollHeight - h.clientHeight;
+    var pct = max > 0 ? (h.scrollTop || document.body.scrollTop) / max * 100 : 0;
+    progress.style.width = pct + '%';
+    if (navProgress) navProgress.style.width = pct + '%';
+  }
+  window.addEventListener('scroll', onScroll, {passive:true});
+  onScroll();
+
+  // Apparition de la navigation après le hero
+  if ('IntersectionObserver' in window){
+    var navObs = new IntersectionObserver(function(entries){
+      entries.forEach(function(e){
+        if (e.isIntersecting) nav.classList.remove('show');
+        else nav.classList.add('show');
+      });
+    }, {rootMargin:'-70px 0px 0px 0px'});
+    navObs.observe(hero);
+
+    // Révélation au défilement
+    var revObs = new IntersectionObserver(function(entries){
+      entries.forEach(function(e){
+        if (e.isIntersecting){ e.target.classList.add('in'); revObs.unobserve(e.target); }
+      });
+    }, {rootMargin:'0px 0px -12% 0px'}); // pas de threshold : une section plus haute que 8 écrans n'atteindrait jamais 12 %
+    document.querySelectorAll('.reveal').forEach(function(el){ revObs.observe(el); });
+
+    // Section en cours : lien de navigation marqué (classe « actif », mise en forme par la page)
+    var liens = {};
+    document.querySelectorAll('.nav__links a').forEach(function(a){ liens[a.getAttribute('href').slice(1)] = a; });
+    var secObs = new IntersectionObserver(function(entries){
+      entries.forEach(function(e){
+        var a = liens[e.target.id];
+        if (!e.isIntersecting || !a) return;
+        Object.keys(liens).forEach(function(k){ liens[k].classList.remove('actif'); liens[k].removeAttribute('aria-current'); });
+        a.classList.add('actif'); a.setAttribute('aria-current', 'location');
+        var barre = a.parentNode;
+        barre.scrollLeft = a.offsetLeft - (barre.clientWidth - a.offsetWidth) / 2;
+      });
+    }, {rootMargin:'-40% 0px -55% 0px'});
+    document.querySelectorAll('main > article[id]').forEach(function(s){ secObs.observe(s); });
+
+    // Intertitre en cours : entrée du sommaire local marquée (classe « actif »)
+    var entrees = {};
+    document.querySelectorAll('.sommaire a').forEach(function(a){ entrees[a.getAttribute('href').slice(1)] = a; });
+    var titObs = new IntersectionObserver(function(entries){
+      entries.forEach(function(e){
+        if (!e.isIntersecting) return;
+        Object.keys(entrees).forEach(function(k){ entrees[k].classList.remove('actif'); });
+        entrees[e.target.id].classList.add('actif');
+      });
+    }, {rootMargin:'0px 0px -70% 0px'});
+    document.querySelectorAll('.intertitre[id]').forEach(function(t){ if (entrees[t.id]) titObs.observe(t); });
+  } else {
+    document.querySelectorAll('.reveal').forEach(function(el){ el.classList.add('in'); });
+  }
+</script>
+</body>
+</html>
