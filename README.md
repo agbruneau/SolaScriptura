@@ -7,11 +7,11 @@ un cadre baptiste réformé conforme à la théologie de John MacArthur, sur le 
 | Projet | Contenu | Point d'entrée |
 |---|---|---|
 | [`CoramDeo/`](CoramDeo) | Ressource de l'Église Baptiste de Charlesbourg (Québec) en trois volets : **Vision** (4 traités de doctrine), **Mission** (4 pages sur la vie de l'homme racheté) et **Pérégrination** (886 péricopes en exposition suivie : le Nouveau Testament au complet, 27 livres et 848 péricopes, et 38 péricopes de l'Ancien Testament en trois séries : Genèse 1-11, Psaume 19, Psaume 119). | [`CoramDeo/index.html`](CoramDeo/index.html) |
-| [`EgliseApostolique/`](EgliseApostolique) | Étude fondée sur l'**Église Apostolique**, réunissant **Luc** (`00 - Luc/` et `01 - Actes/`), **Paul** (les treize épîtres dans l'ordre chronologique de rédaction selon MacArthur, prolongées par **Hébreux**) et **Jacques** (17 livres étudiés au complet, de Luc à Jacques) : pour chaque livre, une recherche globale, une recherche par chapitre (157 au total), un plan de série à raison d'un sermon par chapitre et un portail HTML. S'y ajoute une page d'accueil qui présente le corpus apostolique, une synthèse historique sur la vie de Paul et mène aux études. | [`EgliseApostolique/index.html`](EgliseApostolique/index.html) |
+| [`Evangile/`](Evangile) | Étude fondée sur l'**Évangile**, réunissant **Luc** (`00 - Luc/` et `01 - Actes/`), **Paul** (les treize épîtres dans l'ordre chronologique de rédaction selon MacArthur, prolongées par **Hébreux**) et **Jacques** (17 livres étudiés au complet, de Luc à Jacques) : pour chaque livre, une recherche globale, une recherche par chapitre (157 au total), un plan de série à raison d'un sermon par chapitre et un portail HTML. S'y ajoute une page d'accueil qui présente le corpus de l'Évangile, une synthèse historique sur la vie de Paul et mène aux études. | [`Evangile/index.html`](Evangile/index.html) |
 
 Le détail de chaque projet (méthode, sources, conventions, couverture, audits) se trouve dans son
-propre README : [`CoramDeo/README.md`](CoramDeo/README.md) et [`EgliseApostolique/README.md`](EgliseApostolique/README.md).
-Les conventions de production d'EgliseApostolique sont dans [`EgliseApostolique/AGENTS.md`](EgliseApostolique/AGENTS.md).
+propre README : [`CoramDeo/README.md`](CoramDeo/README.md) et [`Evangile/README.md`](Evangile/README.md).
+Les conventions de production d'Evangile sont dans [`Evangile/AGENTS.md`](Evangile/AGENTS.md).
 
 ## Structure
 
@@ -29,8 +29,8 @@ SolaScriptura/
 │   ├── tools/                génération et contrôle (Python)
 │   ├── .claude/skills/       skills sermon-research et sermon-series
 │   └── LICENSE
-└── EgliseApostolique/
-    ├── index.html            accueil : Église Apostolique (Luc, Paul, Jacques), vie de Paul, accès aux 17 livres
+└── Evangile/
+    ├── index.html            accueil : Évangile (Luc, Paul, Jacques), vie de Paul, accès aux 17 livres
     ├── 00 - Luc/ … 16 - Jacques/   17 livres étudiés au complet (157 chapitres / sermons, 747 fichiers)
     │   ├── index.html        portail de l'étude
     │   ├── Plan-Serie-*.md   plan de série (et PDF)
@@ -42,13 +42,13 @@ SolaScriptura/
 ## Consultation
 
 Les pages sont des fichiers HTML autonomes : il suffit d'ouvrir un `index.html` dans un navigateur,
-sans serveur ni installation (`CoramDeo/index.html` ou `EgliseApostolique/index.html` pour commencer). Les recherches existent aussi en Markdown, lisible directement sur
+sans serveur ni installation (`CoramDeo/index.html` ou `Evangile/index.html` pour commencer). Les recherches existent aussi en Markdown, lisible directement sur
 GitHub, et en PDF pour l'impression.
 
 ## Production et contrôle
 
-Les recherches et les pages ont été produites avec Claude Code (Anthropic) et, pour l'ajout de Luc et des Actes dans `EgliseApostolique/`, avec Antigravity (Google), à partir de skills
-versionnés (`CoramDeo/.claude/skills/`, `EgliseApostolique/.agents/skills/etude-livre/`), sous la direction
+Les recherches et les pages ont été produites avec Claude Code (Anthropic) et, pour l'ajout de Luc et des Actes dans `Evangile/`, avec Antigravity (Google), à partir de skills
+versionnés (`CoramDeo/.claude/skills/`, `Evangile/.agents/skills/etude-livre/`), sous la direction
 de l'auteur, qui en a fixé le cadre théologique, les sources autorisées et les règles de
 vérification. La portée des relectures et des audits est documentée dans chaque projet.
 
@@ -60,7 +60,7 @@ python tools/pages.py --selftest
 python tools/check.py
 ```
 
-Ceux d'EgliseApostolique se lancent depuis `EgliseApostolique/`, un dossier de livre à la fois : `verify` contrôle les
+Ceux d'Evangile se lancent depuis `Evangile/`, un dossier de livre à la fois : `verify` contrôle les
 `4 × N + 7` fichiers attendus, l'absence de tiret cadratin et les liens et ancres du portail et du
 plan de série.
 
@@ -68,20 +68,20 @@ plan de série.
 python .agents/skills/etude-livre/scripts/etude_livre.py verify --book "Luc" --book-dir "00 - Luc" --output "$TEMP/verify-luc.json"
 ```
 
-Les dérivés `.md`, `.html` et `.pdf` des recherches d'EgliseApostolique sont produits depuis leur `.json` par
+Les dérivés `.md`, `.html` et `.pdf` des recherches d'Evangile sont produits depuis leur `.json` par
 le générateur `generate.py` de la skill `sermon-research` de l'auteur, qui vit hors dépôt
 (`%USERPROFILE%\.gemini\config\skills\sermon-research\`) : le dépôt seul ne suffit pas à les
-régénérer (voir `EgliseApostolique/.agents/skills/etude-livre/SKILL.md`).
+régénérer (voir `Evangile/.agents/skills/etude-livre/SKILL.md`).
 
 ## Licence
 
-Une licence unique couvre tout le dépôt, CoramDeo et EgliseApostolique compris : texte complet dans
+Une licence unique couvre tout le dépôt, CoramDeo et Evangile compris : texte complet dans
 [`LICENSE`](LICENSE).
 
 - **Contenu** (pages, recherches, plans de série, présentations) :
   [CC BY-NC-ND 4.0](https://creativecommons.org/licenses/by-nc-nd/4.0/deed.fr), © 2026 André-Guy
   Bruneau.
-- **Code** (fichiers `*.py`, `CoramDeo/tools/`, `CoramDeo/.claude/`, `EgliseApostolique/.agents/`) : MIT. Les
+- **Code** (fichiers `*.py`, `CoramDeo/tools/`, `CoramDeo/.claude/`, `Evangile/.agents/`) : MIT. Les
   polices de `CoramDeo/.claude/shared/fonts/` restent sous SIL OFL 1.1.
 - **Exclus** : la confession de foi et les logos appartiennent à leurs titulaires, et les
   citations bibliques et celles de John MacArthur restent sous le droit de leurs éditeurs.

@@ -546,7 +546,7 @@ RESEARCH_SECTIONS = [
     ("reflexion", "Pistes de réflexion"),
 ]
 
-# Lien de retour du portail vers la page d'accueil de la collection (EgliseApostolique/index.html).
+# Lien de retour du portail vers la page d'accueil de la collection (Evangile/index.html).
 ACCUEIL_CSS = """  /* ---- Lien de retour vers l'accueil de la collection ---- */
   .fil{margin:0 0 .5rem;}
   .fil a{display:inline-flex;align-items:center;gap:.45rem;min-height:2.75rem;font-size:var(--etiq);letter-spacing:.2em;text-transform:uppercase;color:var(--feuille);text-decoration:none;}
@@ -653,7 +653,7 @@ def cmd_portal(args: argparse.Namespace) -> None:
     series_title = spec["series_title"]
     series_phrase = spec["series_phrase"]
     accueil_css, accueil_nav, accueil_pied = accueil_blocs(
-        getattr(args, "accueil", "../index.html"), getattr(args, "accueil_libelle", "Église Apostolique")
+        getattr(args, "accueil", "../index.html"), getattr(args, "accueil_libelle", "Évangile")
     )
 
     blocks = spec["blocks"]
@@ -1354,7 +1354,7 @@ def build_parser() -> argparse.ArgumentParser:
         help="Lien relatif vers la page d'accueil de la collection, placé en tête et en pied du portail "
         "(défaut : ../index.html; chaîne vide pour l'omettre).",
     )
-    p_por.add_argument("--accueil-libelle", default="Église Apostolique", help="Nom de la collection dans le lien de retour.")
+    p_por.add_argument("--accueil-libelle", default="Évangile", help="Nom de la collection dans le lien de retour.")
     p_por.set_defaults(func=cmd_portal)
 
     p_ver = sub.add_parser("verify", help="Vérifier l'intégrité des 4*N+7 fichiers d'un dossier de livre.")

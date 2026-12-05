@@ -1,18 +1,18 @@
-# Église Apostolique
+# Évangile
 
-Préparation de prédications expositives consacrées à l'**Église Apostolique**, réunissant l'œuvre historique de **Luc** (Évangile selon Luc et Actes des Apôtres), les treize épîtres de **Paul** (prolongées par l'épître aux **Hébreux**) et l'épître de **Jacques** : recherches exégétiques dans la perspective de John MacArthur et plans de série, sur le texte de la NEG79.
+Préparation de prédications expositives consacrées à l'**Évangile**, réunissant l'œuvre historique de **Luc** (Évangile selon Luc et Actes des Apôtres), les treize épîtres de **Paul** (prolongées par l'épître aux **Hébreux**) et l'épître de **Jacques** : recherches exégétiques dans la perspective de John MacArthur et plans de série, sur le texte de la NEG79.
 
 Auteur : André-Guy Bruneau
 
 ## Point d'entrée
 
-[`index.html`](index.html), à ouvrir dans un navigateur, est la page d'accueil du dossier. Elle présente le corpus de l'Église Apostolique (Luc, Paul et Jacques) ainsi qu'une synthèse historique sur la vie de Paul : cinq constats, chronologie de 33 à 69, vie et ministère, épîtres de la captivité, portrait. Elle présente les dix-sept livres du dossier et les portails de leurs études complètes (cent cinquante-sept sermons, de Luc à Jacques), rangés selon l'œuvre historique de Luc, les périodes de la vie de Paul, son cercle apostolique et l'Église mère de Jérusalem, et datés d'après MacArthur.
+[`index.html`](index.html), à ouvrir dans un navigateur, est la page d'accueil du dossier. Elle présente le corpus de l'Évangile (Luc, Paul et Jacques) ainsi qu'une synthèse historique sur la vie de Paul : cinq constats, chronologie de 33 à 69, vie et ministère, épîtres de la captivité, portrait. Elle présente les dix-sept livres du dossier et les portails de leurs études complètes (cent cinquante-sept sermons, de Luc à Jacques), rangés selon l'œuvre historique de Luc, les périodes de la vie de Paul, son cercle apostolique et l'Église mère de Jérusalem, et datés d'après MacArthur.
 
 Les citations bibliques y sont alignées sur la NEG79 (Phœbé « diaconesse », Alexandre « le forgeron »). Évodie et Syntyche y sont rattachées à Philippiens 4.2-3, et non à Romains 16. Le grand-prêtre de 36 n'y est pas nommé Ananias, qui ne l'était pas encore. Enfin, le sens de la croix y est formulé d'après Galates 3.13.
 
-La page est autonome comme les portails (CSS et JS en ligne, aucune ressource externe) et se maintient à la main : un nouveau livre, ou un titre de série modifié, doit y être reporté. En retour, chaque portail de livre y renvoie par un lien « Accueil · Église Apostolique » en tête et en pied de page, que `etude_livre.py portal` produit par défaut (option `--accueil`).
+La page est autonome comme les portails (CSS et JS en ligne, aucune ressource externe) et se maintient à la main : un nouveau livre, ou un titre de série modifié, doit y être reporté. En retour, chaque portail de livre y renvoie par un lien « Accueil · Évangile » en tête et en pied de page, que `etude_livre.py portal` produit par défaut (option `--accueil`).
 
-## Les livres de l'Église Apostolique : Luc, Paul et Jacques
+## Les livres de l'Évangile : Luc, Paul et Jacques
 
 La collection réunit dix-sept livres du Nouveau Testament qui fondent, racontent et structurent la vie de l'Église apostolique :
 
@@ -45,7 +45,7 @@ Les dates, approximatives, et les lieux sont ceux des introductions de MacArthur
 
 ## Dossier d'un livre
 
-Chaque livre a son dossier à la racine d'`EgliseApostolique/`, préfixé de son rang dans la table ci-dessus (`00 - Luc/` à `16 - Jacques/`); un livre de `N` chapitres réunit exactement `4 × N + 7` fichiers (p. ex. 103 fichiers dans `00 - Luc/`, 119 dans `01 - Actes/`, 31 dans `02 - Galates/`, soit 747 fichiers d'étude au total). À l'intérieur, les noms de fichiers gardent le nom court du livre (`Plan-Serie-Luc-1-24.md`, `Plan-Serie-Actes-1-28.md`, `Plan-Serie-Galates-1-6.md`). Modèle compact, `02 - Galates/` :
+Chaque livre a son dossier à la racine d'`Evangile/`, préfixé de son rang dans la table ci-dessus (`00 - Luc/` à `16 - Jacques/`); un livre de `N` chapitres réunit exactement `4 × N + 7` fichiers (p. ex. 103 fichiers dans `00 - Luc/`, 119 dans `01 - Actes/`, 31 dans `02 - Galates/`, soit 747 fichiers d'étude au total). À l'intérieur, les noms de fichiers gardent le nom court du livre (`Plan-Serie-Luc-1-24.md`, `Plan-Serie-Actes-1-28.md`, `Plan-Serie-Galates-1-6.md`). Modèle compact, `02 - Galates/` :
 
 - [`index.html`](<02 - Galates/index.html>) : page d'accueil de l'étude.
 - [`Plan-Serie-Galates-1-6.md`](<02 - Galates/Plan-Serie-Galates-1-6.md>) ([PDF](<02 - Galates/Plan-Serie-Galates-1-6.pdf>)) : plan de série en six sermons, un par chapitre, regroupés selon les trois blocs de MacArthur (1-2, 3-4, 5-6). Pour chaque sermon : idée centrale, phrase à faire retenir, but, étapes, appuis exégétiques, application, puis transition vers le sermon suivant ou, au sixième, conclusion de la série.

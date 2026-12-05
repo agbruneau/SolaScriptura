@@ -1,6 +1,6 @@
-# Église Apostolique
+# Évangile
 
-Ce dossier réunit les études consacrées à l'Église Apostolique : l'œuvre historique de Luc (`00 - Luc/` et `01 - Actes/`), les treize épîtres de Paul (`02 - Galates/` à `14 - 2 Timothée/`), l'épître aux Hébreux (`15 - Hébreux/`) et l'épître de Jacques (`16 - Jacques/`), selon la chronologie et l'exégèse de John MacArthur (table et conventions générales dans `README.md`). Les dossiers `02 - Galates/`, `03 - 1 Thessaloniciens/` et `04 - 2 Thessaloniciens/` servent d'implémentations de référence pour les épîtres, et `00 - Luc/` et `01 - Actes/` pour les livres narratifs longs (24 et 28 chapitres).
+Ce dossier réunit les études consacrées à l'Évangile : l'œuvre historique de Luc (`00 - Luc/` et `01 - Actes/`), les treize épîtres de Paul (`02 - Galates/` à `14 - 2 Timothée/`), l'épître aux Hébreux (`15 - Hébreux/`) et l'épître de Jacques (`16 - Jacques/`), selon la chronologie et l'exégèse de John MacArthur (table et conventions générales dans `README.md`). Les dossiers `02 - Galates/`, `03 - 1 Thessaloniciens/` et `04 - 2 Thessaloniciens/` servent d'implémentations de référence pour les épîtres, et `00 - Luc/` et `01 - Actes/` pour les livres narratifs longs (24 et 28 chapitres).
 
 ## Conventions du dossier
 
