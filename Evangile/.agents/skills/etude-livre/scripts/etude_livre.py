@@ -97,10 +97,10 @@ BOOKS_TABLE: list[dict[str, Any]] = [
     {"num": 59, "name": "Jacques", "slug": "Jacques", "usfm": "JAS", "bh": "james", "sbl": "Jas", "mob": "jas", "chapters": 5},
     {"num": 60, "name": "1 Pierre", "slug": "1-Pierre", "usfm": "1PE", "bh": "1_peter", "sbl": "1Pet", "mob": "1pe", "chapters": 5},
     {"num": 61, "name": "2 Pierre", "slug": "2-Pierre", "usfm": "2PE", "bh": "2_peter", "sbl": "2Pet", "mob": "2pe", "chapters": 3},
-    {"num": 62, "name": "1 Jean", "slug": "1-Jean", "usfm": "1JN", "bh": "1_john", "sbl": "1John", "mob": "1jo", "chapters": 5},
-    {"num": 63, "name": "2 Jean", "slug": "2-Jean", "usfm": "2JN", "bh": "2_john", "sbl": "2John", "mob": "2jo", "chapters": 1},
-    {"num": 64, "name": "3 Jean", "slug": "3-Jean", "usfm": "3JN", "bh": "3_john", "sbl": "3John", "mob": "3jo", "chapters": 1},
-    {"num": 65, "name": "Jude", "slug": "Jude", "usfm": "JUD", "bh": "jude", "sbl": "Jude", "mob": "jud", "chapters": 1},
+    {"num": 62, "name": "1 Jean", "slug": "1-Jean", "usfm": "1JN", "bh": "1_john", "sbl": "1John", "mob": "1jn", "chapters": 5},
+    {"num": 63, "name": "2 Jean", "slug": "2-Jean", "usfm": "2JN", "bh": "2_john", "sbl": "2John", "mob": "2jn", "chapters": 1},
+    {"num": 64, "name": "3 Jean", "slug": "3-Jean", "usfm": "3JN", "bh": "3_john", "sbl": "3John", "mob": "3jn", "chapters": 1},
+    {"num": 65, "name": "Jude", "slug": "Jude", "usfm": "JUD", "bh": "jude", "sbl": "Jude", "mob": "jde", "chapters": 1},
     {"num": 66, "name": "Apocalypse", "slug": "Apocalypse", "usfm": "REV", "bh": "revelation", "sbl": "Rev", "mob": "rev", "chapters": 22},
 ]
 

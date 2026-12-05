@@ -7,7 +7,7 @@ un cadre baptiste réformé conforme à la théologie de John MacArthur, sur le 
 | Projet | Contenu | Point d'entrée |
 |---|---|---|
 | [`CoramDeo/`](CoramDeo) | Ressource de l'Église Baptiste de Charlesbourg (Québec) en trois volets : **Vision** (4 traités de doctrine), **Mission** (4 pages sur la vie de l'homme racheté) et **Pérégrination** (886 péricopes en exposition suivie : le Nouveau Testament au complet, 27 livres et 848 péricopes, et 38 péricopes de l'Ancien Testament en trois séries : Genèse 1-11, Psaume 19, Psaume 119). | [`CoramDeo/index.html`](CoramDeo/index.html) |
-| [`Evangile/`](Evangile) | Étude fondée sur l'**Évangile**, réunissant **Luc** (`00 - Luc/` et `01 - Actes/`), **Paul** (les treize épîtres dans l'ordre chronologique de rédaction selon MacArthur, prolongées par **Hébreux**) et **Jacques** (17 livres étudiés au complet, de Luc à Jacques) : pour chaque livre, une recherche globale, une recherche par chapitre (157 au total), un plan de série à raison d'un sermon par chapitre et un portail HTML. S'y ajoute une page d'accueil qui présente le corpus de l'Évangile, une synthèse historique sur la vie de Paul et mène aux études. | [`Evangile/index.html`](Evangile/index.html) |
+| [`Evangile/`](Evangile) | Étude consacrée à l'**Évangile** sur l'ensemble des **27 livres du Nouveau Testament** dans l'ordre canonique (`01 - Matthieu/` à `27 - Apocalypse/`, 260 chapitres au total) : **17 études complètes** (Luc, Actes, les treize épîtres de Paul, Hébreux et Jacques; 157 chapitres / sermons) et **10 dossiers prêts** pour les études à venir (103 chapitres). Pour chaque livre étudié : une recherche globale, une recherche par chapitre, un plan de série à raison d'un sermon par chapitre et un portail HTML. S'y ajoute une page d'accueil qui présente l'ensemble du Nouveau Testament, une synthèse historique sur la vie de Paul et mène aux études. | [`Evangile/index.html`](Evangile/index.html) |
 
 Le détail de chaque projet (méthode, sources, conventions, couverture, audits) se trouve dans son
 propre README : [`CoramDeo/README.md`](CoramDeo/README.md) et [`Evangile/README.md`](Evangile/README.md).
@@ -30,8 +30,8 @@ SolaScriptura/
 │   ├── .claude/skills/       skills sermon-research et sermon-series
 │   └── LICENSE
 └── Evangile/
-    ├── index.html            accueil : Évangile (Luc, Paul, Jacques), vie de Paul, accès aux 17 livres
-    ├── 00 - Luc/ … 16 - Jacques/   17 livres étudiés au complet (157 chapitres / sermons, 747 fichiers)
+    ├── index.html            accueil : Nouveau Testament (27 livres), vie de Paul, accès aux études
+    ├── 01 - Matthieu/ … 27 - Apocalypse/   27 livres du NT (17 étudiés : 157 chapitres / sermons, 747 fichiers; 10 à venir)
     │   ├── index.html        portail de l'étude
     │   ├── Plan-Serie-*.md   plan de série (et PDF)
     │   ├── Sommaire/         recherche sur le livre entier
@@ -60,12 +60,12 @@ python tools/pages.py --selftest
 python tools/check.py
 ```
 
-Ceux d'Evangile se lancent depuis `Evangile/`, un dossier de livre à la fois : `verify` contrôle les
+Ceux d'Evangile se lancent depuis `Evangile/`, un dossier de livre étudié à la fois : `verify` contrôle les
 `4 × N + 7` fichiers attendus, l'absence de tiret cadratin et les liens et ancres du portail et du
 plan de série.
 
 ```bash
-python .agents/skills/etude-livre/scripts/etude_livre.py verify --book "Luc" --book-dir "00 - Luc" --output "$TEMP/verify-luc.json"
+python .agents/skills/etude-livre/scripts/etude_livre.py verify --book "Luc" --book-dir "03 - Luc" --output "$TEMP/verify-luc.json"
 ```
 
 Les dérivés `.md`, `.html` et `.pdf` des recherches d'Evangile sont produits depuis leur `.json` par

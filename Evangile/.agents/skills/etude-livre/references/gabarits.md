@@ -87,13 +87,13 @@ La sous-commande `portal` lit une spécification JSON (`--spec`) et écrit `<Liv
 - **Sommaire de la série.** Au plus trois colonnes, en rangées équilibrées (6 blocs : 3 + 3; 5 : 3 + 2; 4 : 2 + 2). Trois colonnes à partir de 69 rem, une ou deux à partir de 60 rem.
 - **Lien de retour.** Lien vers l'accueil de la collection, en tête et en pied : `--accueil` (défaut `../index.html`; chaîne vide pour l'omettre) et `--accueil-libelle` (défaut `Évangile`).
 
-**Exemple complet et exécutable :** [`portal_spec.exemple.json`](portal_spec.exemple.json). C'est la spécification de `13 - Tite/index.html` (trois blocs d'un sermon chacun, avec transitions et sermons GTY). La régénérer reproduit ce portail à l'identique, ce qui vérifie que le schéma décrit ici et le générateur concordent :
+**Exemple complet et exécutable :** [`portal_spec.exemple.json`](portal_spec.exemple.json). C'est la spécification de `17 - Tite/index.html` (trois blocs d'un sermon chacun, avec transitions et sermons GTY). La régénérer reproduit ce portail à l'identique, ce qui vérifie que le schéma décrit ici et le générateur concordent :
 
 ```powershell
 uv run python .agents/skills/etude-livre/scripts/etude_livre.py portal `
   --spec .agents/skills/etude-livre/references/portal_spec.exemple.json `
   --output "$env:TEMP\portail-tite\index.html"
-# puis comparer à "13 - Tite/index.html" (fins de ligne mises à part)
+# puis comparer à "17 - Tite/index.html" (fins de ligne mises à part)
 ```
 
 ### Champs de premier niveau
