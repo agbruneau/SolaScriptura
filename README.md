@@ -81,8 +81,7 @@ Une licence unique couvre tout le dépôt, CoramDeo et Evangile compris : texte 
 - **Contenu** (pages, recherches, plans de série, présentations) :
   [CC BY-NC-ND 4.0](https://creativecommons.org/licenses/by-nc-nd/4.0/deed.fr), © 2026 André-Guy
   Bruneau.
-- **Code** (fichiers `*.py`, `CoramDeo/tools/`, `CoramDeo/.claude/`, `Evangile/.agents/`) : MIT. Les
-  polices de `CoramDeo/.claude/shared/fonts/` restent sous SIL OFL 1.1.
+- **Code** (fichiers `*.py`, `CoramDeo/tools/`, `CoramDeo/.claude/`, `Evangile/.agents/`) : MIT.
 - **Exclus** : la confession de foi et les logos appartiennent à leurs titulaires, et les
   citations bibliques et celles de John MacArthur restent sous le droit de leurs éditeurs.
 
