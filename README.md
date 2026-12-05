@@ -7,7 +7,7 @@ un cadre baptiste réformé conforme à la théologie de John MacArthur, sur le 
 | Projet | Contenu | Point d'entrée |
 |---|---|---|
 | [`CoramDeo/`](CoramDeo) | Ressource de l'Église Baptiste de Charlesbourg (Québec) en trois volets : **Vision** (4 traités de doctrine), **Mission** (4 pages sur la vie de l'homme racheté) et **Pérégrination** (886 péricopes en exposition suivie : le Nouveau Testament au complet, 27 livres et 848 péricopes, et 38 péricopes de l'Ancien Testament en trois séries : Genèse 1-11, Psaume 19, Psaume 119). | [`CoramDeo/index.html`](CoramDeo/index.html) |
-| [`Evangile/`](Evangile) | Étude consacrée à l'**Évangile** sur l'ensemble des **27 livres du Nouveau Testament** dans l'ordre canonique (`01 - Matthieu/` à `27 - Apocalypse/`, 260 chapitres au total) : **24 études complètes** (Marc, Luc, Actes, les treize épîtres de Paul et les huit épîtres générales, soit les vingt et une épîtres du Nouveau Testament au complet; 189 chapitres / sermons) et **3 dossiers prêts** pour les études à venir (Matthieu, Jean et Apocalypse; 71 chapitres). Pour chaque livre étudié : une recherche globale, une recherche par chapitre, un plan de série à raison d'un sermon par chapitre et un portail HTML. S'y ajoute une page d'accueil qui présente l'ensemble du Nouveau Testament, une synthèse historique sur la vie de Paul et mène aux études. | [`Evangile/index.html`](Evangile/index.html) |
+| [`Evangile/`](Evangile) | Étude consacrée à l'**Évangile** sur l'ensemble des **27 livres du Nouveau Testament** dans l'ordre canonique (`01 - Matthieu/` à `27 - Apocalypse/`, 260 chapitres au total) : **25 études complètes** (Matthieu, Marc, Luc, Actes, les treize épîtres de Paul et les huit épîtres générales, soit les vingt et une épîtres du Nouveau Testament au complet; 217 chapitres / sermons) et **2 dossiers prêts** pour les études à venir (Jean et Apocalypse; 43 chapitres). Pour chaque livre étudié : une recherche globale, une recherche par chapitre, un plan de série à raison d'un sermon par chapitre et un portail HTML. S'y ajoute une page d'accueil qui présente l'ensemble du Nouveau Testament, une synthèse historique sur la vie de Paul et mène aux études. | [`Evangile/index.html`](Evangile/index.html) |
 
 Le détail de chaque projet (méthode, sources, conventions, couverture, audits) se trouve dans son
 propre README : [`CoramDeo/README.md`](CoramDeo/README.md) et [`Evangile/README.md`](Evangile/README.md).
@@ -31,7 +31,7 @@ SolaScriptura/
 │   └── LICENSE
 └── Evangile/
     ├── index.html            accueil : Nouveau Testament (27 livres), vie de Paul, accès aux études
-    ├── 01 - Matthieu/ … 27 - Apocalypse/   27 livres du NT (24 étudiés : 189 chapitres / sermons, 924 fichiers; 3 à venir)
+    ├── 01 - Matthieu/ … 27 - Apocalypse/   27 livres du NT (25 étudiés : 217 chapitres / sermons, 1 043 fichiers; 2 à venir)
     │   ├── index.html        portail de l'étude
     │   ├── Plan-Serie-*.md   plan de série (et PDF)
     │   ├── Sommaire/         recherche sur le livre entier
@@ -47,7 +47,7 @@ GitHub, et en PDF pour l'impression.
 
 ## Production et contrôle
 
-Les recherches et les pages ont été produites avec Claude Code (Anthropic) et, pour l'ajout de Marc, de Luc, des Actes et des épîtres de Pierre, de Jean et de Jude dans `Evangile/`, avec Antigravity (Google), à partir de skills
+Les recherches et les pages ont été produites avec Claude Code (Anthropic) et, pour l'ajout de Matthieu, de Marc, de Luc, des Actes et des épîtres de Pierre, de Jean et de Jude dans `Evangile/`, avec Antigravity (Google), à partir de skills
 versionnés (`CoramDeo/.claude/skills/`, `Evangile/.agents/skills/etude-livre/`), sous la direction
 de l'auteur, qui en a fixé le cadre théologique, les sources autorisées et les règles de
 vérification. La portée des relectures et des audits est documentée dans chaque projet.

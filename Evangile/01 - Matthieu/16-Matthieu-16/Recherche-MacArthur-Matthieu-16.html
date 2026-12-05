@@ -1,0 +1,835 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Matthieu 16 · De l&#x27;aveuglement à la confession suprême et à la voie de la croix · Recherche exégétique</title>
+<meta name="description" content="Recherche exégétique de Matthieu 16 dans la perspective de John MacArthur : De l&#x27;aveuglement à la confession suprême et à la voie de la croix.">
+<meta name="author" content="André-Guy Bruneau">
+<style>
+  :root{
+    /* ---- Palette Noir + orange ---- */
+    --nuit:#0a0a0a;        /* fond noir profond */
+    --nuit-1:#121212;
+    --nuit-2:#1b1b1b;      /* panneaux */
+    --encre:#f3f0ec;       /* texte principal, contraste élevé */
+    --encre-doux:#c9c2ba;  /* texte secondaire, demeure lisible */
+    --or:#e8843c;          /* orange chaud (accent principal) */
+    --or-clair:#f6a85c;
+    --feuille:#f0b659;     /* ambre lumineux (accent secondaire) */
+    --feuille-vif:#f7c97a;
+    --filet:rgba(232,132,60,.28);
+    --filet-fort:rgba(232,132,60,.52);
+    /* Largeur de contenu proportionnelle : ~80% de l'écran sur grand écran,
+       plancher 58rem pour que mobile/tablette gardent une lecture confortable */
+    --max:max(58rem,80vw);
+  }
+
+  *{box-sizing:border-box;}
+  html{
+    scroll-behavior:smooth;-webkit-text-size-adjust:100%;
+    scrollbar-color:var(--or) var(--nuit);scrollbar-width:thin;
+  }
+
+  body{
+    margin:0;
+    font-family:"EB Garamond",Georgia,"Times New Roman",serif;
+    /* Lecture confortable pour personnes aînées : grands caractères, interligne aéré */
+    font-size:clamp(1.2rem,.95rem + .85vw,1.45rem);
+    line-height:1.85;
+    color:var(--encre);
+    background:var(--nuit);
+    background-image:
+      radial-gradient(120% 80% at 50% -10%, rgba(240,182,89,.10), transparent 55%),
+      radial-gradient(90% 60% at 85% 8%, rgba(232,132,60,.06), transparent 60%),
+      radial-gradient(100% 70% at 12% 35%, rgba(232,132,60,.05), transparent 58%);
+    background-attachment:fixed;
+    overflow-x:hidden;
+  }
+
+  /* Grain de parchemin, très discret pour ne pas gêner la lecture */
+  .grain{
+    position:fixed;inset:0;z-index:3;pointer-events:none;
+    opacity:.03;mix-blend-mode:overlay;
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+  /* Voile sombre sur les bords, pour la profondeur */
+  .vignette{
+    position:fixed;inset:0;z-index:1;pointer-events:none;
+    background:radial-gradient(135% 105% at 50% 35%, transparent 56%, rgba(0,0,0,.42) 100%);
+  }
+
+  a{color:var(--feuille);text-decoration:none;}
+  a:focus-visible,.nav__links a:focus-visible{outline:2px solid var(--or);outline-offset:3px;border-radius:3px;}
+
+  ::selection{background:rgba(232,132,60,.34);color:#fff;}
+  ::-webkit-scrollbar{width:12px;}
+  ::-webkit-scrollbar-track{background:var(--nuit);}
+  ::-webkit-scrollbar-thumb{background:linear-gradient(var(--or),#7a4218);border:3px solid var(--nuit);border-radius:10px;}
+  ::-webkit-scrollbar-thumb:hover{background:var(--or-clair);}
+
+  /* ---- Barre de progression ---- */
+  .progress{
+    position:fixed;top:0;left:0;height:3px;width:0;z-index:60;
+    background:linear-gradient(90deg,var(--or),var(--or-clair),var(--feuille));
+    box-shadow:0 0 12px rgba(232,132,60,.6);
+    transition:width .1s linear;
+  }
+
+  /* ---- Navigation ---- */
+  .nav{
+    position:fixed;top:0;left:0;right:0;z-index:50;
+    display:flex;align-items:center;gap:1.5rem;
+    padding:.85rem clamp(1rem,4vw,2.5rem);
+    background:rgba(10,10,10,.82);
+    backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);
+    border-bottom:1px solid var(--filet);
+    transform:translateY(-110%);
+    transition:transform .45s cubic-bezier(.2,.7,.2,1);
+  }
+  .nav.show{transform:translateY(0);}
+  /* Barre de progression de lecture, intégrée au bas de la navigation */
+  .nav__progress{
+    position:absolute;left:0;bottom:-1px;height:2px;width:0;
+    background:linear-gradient(90deg,var(--or),var(--or-clair),var(--feuille));
+    box-shadow:0 0 10px rgba(232,132,60,.55);
+    transition:width .1s linear;
+  }
+  .nav__logo{
+    flex:none;display:block;
+  }
+  .nav__logo img{height:clamp(2.2rem,2rem + 1vw,2.9rem);width:auto;display:block;}
+  .nav__brand{
+    font-family:"Cormorant Garamond",serif;font-size:1.55rem;font-weight:600;
+    letter-spacing:.16em;text-transform:uppercase;color:var(--or-clair);
+    white-space:nowrap;
+  }
+  .nav__links{
+    display:flex;gap:.15rem;margin-left:auto;
+    overflow-x:auto;scrollbar-width:none;-ms-overflow-style:none;
+  }
+  .nav__links::-webkit-scrollbar{display:none;}
+  .nav__links a{
+    position:relative;
+    font-size:.86rem;letter-spacing:.14em;text-transform:uppercase;
+    color:var(--encre-doux);padding:.5rem .8rem;border-radius:2px;
+    white-space:nowrap;transition:color .25s;
+  }
+  .nav__links a::after{
+    content:"";position:absolute;left:.8rem;right:.8rem;bottom:.18rem;height:1px;
+    background:var(--or);transform:scaleX(0);transform-origin:left;transition:transform .3s;
+  }
+  .nav__links a:hover{color:var(--or-clair);}
+  .nav__links a:hover::after{transform:scaleX(1);}
+
+  /* ---- Hero / page-titre ---- */
+  .hero{
+    position:relative;min-height:100svh;
+    display:flex;flex-direction:column;align-items:center;justify-content:center;
+    text-align:center;padding:6rem 1.4rem 4rem;
+  }
+  .hero__frame{
+    position:absolute;inset:clamp(.9rem,3.5vw,2.4rem);
+    border:1px solid var(--filet);pointer-events:none;
+    opacity:0;animation:frameIn 1.5s ease .15s forwards;
+  }
+  .hero__frame::before,.hero__frame::after{
+    content:"";position:absolute;width:16px;height:16px;
+  }
+  .hero__frame::before{top:-1px;left:-1px;border-top:2px solid var(--or);border-left:2px solid var(--or);}
+  .hero__frame::after{bottom:-1px;right:-1px;border-bottom:2px solid var(--or);border-right:2px solid var(--or);}
+
+  .hero__kicker{
+    font-size:clamp(.85rem,.65rem + .6vw,1rem);
+    letter-spacing:.42em;text-transform:uppercase;
+    color:var(--or);margin:0 0 .2em .42em;
+  }
+  .hero__title{
+    font-family:"Cormorant Garamond",serif;
+    font-weight:600;
+    font-size:clamp(3.8rem,8vw + 1rem,9rem);
+    line-height:1;letter-spacing:.04em;margin:0;
+    /* Espace bas/côtés pour que les jambages du J et du q ne soient pas rognés par background-clip:text */
+    padding:.06em .08em .2em;
+    background:linear-gradient(176deg,#f9e1bb 0%,var(--or-clair) 45%,var(--or) 100%);
+    -webkit-background-clip:text;background-clip:text;
+    color:transparent;-webkit-text-fill-color:transparent;
+    filter:drop-shadow(0 0 34px rgba(240,182,89,.30)) drop-shadow(0 2px 3px rgba(0,0,0,.5));
+  }
+  .ornament{
+    display:flex;align-items:center;justify-content:center;gap:1rem;
+    margin:1.7rem 0;color:var(--or);width:min(22rem,80%);
+  }
+  .ornament::before,.ornament::after{
+    content:"";height:1px;flex:1;
+    background:linear-gradient(90deg,transparent,var(--filet-fort),transparent);
+  }
+  .ornament span{font-size:.8rem;}
+
+  .hero__verse{
+    font-family:"Cormorant Garamond",serif;font-style:italic;
+    font-weight:500;
+    font-size:clamp(1.5rem,1.1rem + 1.5vw,2.25rem);
+    line-height:1.55;color:var(--encre);
+    max-width:max(46rem,72vw);margin:0 auto;
+    text-wrap:balance;
+  }
+  .hero__verse .q{color:var(--or);font-style:normal;}
+  .hero__ref{
+    margin-top:1.7rem;font-size:.95rem;letter-spacing:.28em;
+    text-transform:uppercase;color:var(--or);
+  }
+  .hero__series{
+    margin-top:2.6rem;font-size:.88rem;letter-spacing:.28em;
+    text-transform:uppercase;color:var(--encre-doux);
+  }
+  .hero__series b{color:var(--feuille);font-weight:600;}
+  .scrollcue{
+    position:absolute;bottom:1.7rem;left:50%;transform:translateX(-50%);
+    color:var(--or);font-size:1.3rem;opacity:.75;
+    animation:bob 2.4s ease-in-out infinite;
+  }
+  @keyframes bob{0%,100%{transform:translate(-50%,0);}50%{transform:translate(-50%,7px);}}
+
+  /* Entrée orchestrée du hero (douce) */
+  @keyframes riseIn{from{opacity:0;transform:translateY(18px);}to{opacity:1;transform:none;}}
+  @keyframes frameIn{from{opacity:0;}to{opacity:1;}}
+  .hero__kicker,.hero__title,.ornament,.hero__verse,.hero__ref,.hero__series,.hero__meta{
+    opacity:0;animation:riseIn .95s cubic-bezier(.2,.7,.2,1) forwards;
+  }
+  .hero__kicker{animation-delay:.15s;}
+  .hero__title{animation-delay:.3s;}
+  .ornament{animation-delay:.6s;}
+  .hero__verse{animation-delay:.75s;}
+  .hero__ref{animation-delay:1s;}
+  .hero__series{animation-delay:1.15s;}
+  .hero__meta{animation-delay:1.3s;}
+
+  /* ---- Sections ---- */
+  main{position:relative;z-index:2;}
+  .section{
+    max-width:var(--max);margin:0 auto;
+    padding:clamp(3.5rem,9vw,7rem) clamp(1.4rem,5vw,2rem);
+    scroll-margin-top:5rem;
+  }
+  .sec-head{text-align:center;margin-bottom:2.8rem;}
+  .sec-num{
+    display:flex;align-items:center;justify-content:center;gap:1rem;
+    font-family:"Cormorant Garamond",serif;font-weight:500;
+    font-size:clamp(2.8rem,2rem + 3vw,4.2rem);line-height:1;
+    color:var(--or);letter-spacing:.05em;margin-bottom:.4rem;
+    filter:drop-shadow(0 0 22px rgba(232,132,60,.28));
+  }
+  .sec-num::before,.sec-num::after{
+    content:"";width:clamp(1.6rem,6vw,3rem);height:1px;
+    background:linear-gradient(90deg,transparent,var(--filet-fort));
+  }
+  .sec-num::after{background:linear-gradient(90deg,var(--filet-fort),transparent);}
+  .kicker{
+    font-size:.95rem;letter-spacing:.3em;text-transform:uppercase;
+    color:var(--or);margin:0 0 .65rem;
+  }
+  .sec-title{
+    font-family:"Cormorant Garamond",serif;font-weight:600;
+    font-size:clamp(2.1rem,1.4rem + 2.6vw,3.2rem);line-height:1.12;
+    color:var(--encre);margin:0;text-wrap:balance;
+  }
+  .sec-head .sec-title::after{
+    content:"";display:block;width:2.6rem;height:1px;
+    background:var(--filet-fort);margin:1.2rem auto 0;
+  }
+  .ref{
+    margin:1rem 0 0;font-size:.92rem;letter-spacing:.2em;
+    text-transform:uppercase;color:var(--encre-doux);
+  }
+
+  .lead{
+    font-size:1.22em;line-height:1.72;color:#faf3ec;
+    font-weight:500;
+    border-left:3px solid var(--or);
+    padding-left:1.3rem;margin:0 0 2.2rem;
+    text-wrap:pretty;
+  }
+  .section p{margin:0 0 1.45rem;text-wrap:pretty;}
+  .section .body p:first-of-type::first-letter{
+    font-family:"Cormorant Garamond",serif;font-weight:600;
+    float:left;font-size:3.6em;line-height:.66;
+    padding:.06em .14em 0 0;margin-top:.04em;
+    color:var(--or-clair);
+    text-shadow:0 0 22px rgba(232,132,60,.32);
+  }
+
+  /* ---- Points de forme structurés (repérage rapide) ---- */
+  .points{list-style:none;margin:0 0 2.2rem;padding:0;}
+  .points li{
+    position:relative;margin:0 0 1.5rem;padding-left:2rem;
+    text-wrap:pretty;
+  }
+  .points li:last-child{margin-bottom:0;}
+  .points li::before{
+    content:"\25C6";position:absolute;left:.2rem;top:.55em;
+    font-size:.6em;color:var(--or);
+    filter:drop-shadow(0 0 8px rgba(232,132,60,.4));
+  }
+  .points b{color:var(--or-clair);font-weight:600;}
+
+  /* ---- Texte souligné (mise en évidence) ; ajouter .italique pour l'italique ---- */
+  .surligne{
+    text-decoration:underline;
+    text-decoration-color:var(--or);
+    text-decoration-thickness:.08em;
+    text-underline-offset:.18em;
+  }
+  .surligne.italique{font-style:italic;}
+
+  /* ---- Texte justifié (lecture confortable, gauche et droite) ----
+     `.section > p` et `.section .body p` visent le corps du texte sans
+     toucher aux titres : les <p> de .sec-head sont des petits-enfants
+     de .section et restent donc centrés. */
+  .lead,.points li,.section > p,.section .body p{
+    text-align:justify;-webkit-hyphens:auto;hyphens:auto;
+  }
+
+  /* ---- Versets ---- */
+  .verses{margin:2.4rem 0;}
+  .verse{
+    position:relative;margin:0 0 1.1rem;
+    padding:1.3rem 1.4rem 1.3rem 1.6rem;
+    background:linear-gradient(180deg,rgba(232,132,60,.07),rgba(232,132,60,.03));
+    border:1px solid var(--filet);border-left:3px solid var(--or);
+    border-radius:0 5px 5px 0;
+    transition:border-left-color .3s,transform .3s,background .3s;
+  }
+  .verse:hover{border-left-color:var(--or-clair);transform:translateX(3px);}
+  .verse__text{
+    font-family:"Cormorant Garamond",serif;font-style:italic;
+    font-size:1.25em;line-height:1.55;color:var(--encre);margin:0;
+  }
+  .verse__text::before{content:"\201C";color:var(--or);font-size:1.1em;}
+  .verse__text::after{content:"\201D";color:var(--or);font-size:1.1em;}
+  .verse__ref{
+    display:block;margin-top:.8rem;
+    font-family:"EB Garamond",serif;font-style:normal;
+    font-size:.82rem;letter-spacing:.2em;text-transform:uppercase;
+    color:var(--or);
+  }
+
+  /* ---- Séparateur ---- */
+  .divider{
+    display:flex;align-items:center;justify-content:center;gap:1.4rem;
+    max-width:var(--max);margin:0 auto;
+    padding:0 2rem;color:var(--or);
+  }
+  .divider::before,.divider::after{
+    content:"";height:1px;width:min(7rem,22%);
+    background:linear-gradient(90deg,transparent,var(--filet-fort),transparent);
+  }
+  .divider span{font-size:.8rem;}
+
+  /* Variantes intro / conclusion */
+  .section--intro .sec-title,.section--conclusion .sec-title{color:var(--or-clair);}
+
+  /* ---- Pied de page ---- */
+  .footer{
+    position:relative;z-index:2;text-align:center;
+    border-top:1px solid var(--filet);
+    margin-top:2rem;padding:3.6rem 1.4rem 3.2rem;
+    background:linear-gradient(180deg,transparent,rgba(16,16,16,.7));
+  }
+  .footer__logo{
+    display:block;width:auto;
+    height:clamp(5rem,12vw,7rem);
+    margin:0 auto 1.6rem;
+  }
+  .footer__church{
+    font-family:"Cormorant Garamond",serif;font-size:1.7rem;font-weight:600;
+    letter-spacing:.04em;color:var(--encre);margin:0 0 .3rem;
+  }
+  .footer__line{font-size:1rem;color:var(--encre-doux);margin:.2rem 0;}
+  .footer__sdg{
+    margin-top:1.8rem;font-size:.86rem;letter-spacing:.36em;
+    text-transform:uppercase;color:var(--or);
+  }
+
+  /* ---- Révélation au défilement (groupes de contenu en cascade douce) ---- */
+  .reveal > *{
+    opacity:0;transform:translateY(16px);
+    transition:opacity .75s ease,transform .75s cubic-bezier(.2,.7,.2,1);
+  }
+  .reveal.in > *{opacity:1;transform:none;}
+  .reveal.in > *:nth-child(1){transition-delay:.04s;}
+  .reveal.in > *:nth-child(2){transition-delay:.13s;}
+  .reveal.in > *:nth-child(3){transition-delay:.22s;}
+  .reveal.in > *:nth-child(4){transition-delay:.31s;}
+  .reveal.in > *:nth-child(5){transition-delay:.40s;}
+  .reveal.in > *:nth-child(6){transition-delay:.49s;}
+
+  @media (max-width:560px){
+    .nav__brand{font-size:1.3rem;}
+    .lead{padding-left:1rem;}
+  }
+  @media (prefers-reduced-motion:reduce){
+    html{scroll-behavior:auto;}
+    .reveal > *{opacity:1;transform:none;transition:none;}
+    .scrollcue{animation:none;}
+    .hero__kicker,.hero__title,.ornament,.hero__verse,.hero__ref,.hero__series,.hero__meta,.hero__frame{
+      opacity:1;animation:none;
+    }
+  }
+
+  /* ============================================================
+     COMPOSANTS PROPRES À LA PAGE DE RECHERCHE
+     (s'ajoutent au gabarit, dans le même langage visuel)
+     ============================================================ */
+
+  /* Titre-héros thématique (plus long) + marque de nav (référence) */
+  .hero__title{font-size:clamp(3rem,5vw + 1.4rem,6rem);text-wrap:balance;}
+  .nav__brand{font-size:clamp(1.05rem,.9rem + .55vw,1.4rem);letter-spacing:.08em;}
+  .hero__meta{
+    margin-top:1.4rem;font-size:.8rem;letter-spacing:.26em;
+    text-transform:uppercase;color:var(--encre-doux);
+  }
+
+  /* ---- Tableau des mots-clés ---- */
+  .table-wrap{
+    margin:2.4rem 0 0;overflow-x:auto;-webkit-overflow-scrolling:touch;
+    border:1px solid var(--filet);border-radius:6px;
+  }
+  .mots{border-collapse:collapse;width:100%;min-width:52rem;}
+  .mots th,.mots td{
+    padding:1rem 1.15rem;text-align:left;vertical-align:top;
+    border-bottom:1px solid var(--filet);
+  }
+  .mots thead th{
+    background:var(--nuit-2);
+    font-family:"Cormorant Garamond",serif;font-weight:600;
+    font-size:.82rem;letter-spacing:.14em;text-transform:uppercase;
+    color:var(--or);border-bottom:1px solid var(--filet-fort);
+    white-space:nowrap;
+  }
+  .mots tbody tr:last-child td{border-bottom:none;}
+  .mots tbody tr:hover{background:rgba(232,132,60,.045);}
+  .mots td{font-size:.98rem;line-height:1.6;color:var(--encre-doux);}
+  .mot-fr{display:block;font-weight:600;color:var(--encre);}
+  .mot-gr{
+    display:block;margin-top:.25rem;
+    font-family:"Cormorant Garamond",serif;font-style:italic;
+    font-size:1.12em;color:var(--or-clair);
+  }
+  .col-sens{min-width:12rem;color:var(--encre);}
+  .trad{display:flex;flex-direction:column;gap:.3rem;font-size:.84rem;white-space:nowrap;}
+  .trad b{color:var(--or-clair);font-weight:600;letter-spacing:.03em;}
+
+  /* ---- Renvois / passages parallèles ---- */
+  .renvois{display:grid;gap:1.1rem;margin:2.4rem 0 0;grid-template-columns:1fr;}
+  @media (min-width:48rem){.renvois{grid-template-columns:1fr 1fr;}}
+  .renvoi{
+    border:1px solid var(--filet);border-left:3px solid var(--or);
+    border-radius:0 6px 6px 0;padding:1.1rem 1.3rem;
+    background:linear-gradient(180deg,rgba(232,132,60,.06),rgba(232,132,60,.015));
+  }
+  .renvoi__head{
+    display:flex;align-items:baseline;justify-content:space-between;
+    gap:.7rem;flex-wrap:wrap;margin-bottom:.55rem;
+  }
+  .renvoi__ref{
+    font-family:"Cormorant Garamond",serif;font-weight:600;
+    font-size:1.2rem;color:var(--or-clair);letter-spacing:.02em;
+  }
+  .renvoi__tag{
+    font-size:.66rem;letter-spacing:.16em;text-transform:uppercase;
+    color:var(--or);border:1px solid var(--filet-fort);
+    border-radius:999px;padding:.22rem .65rem;white-space:nowrap;
+  }
+  .renvoi__desc{margin:0;font-size:.95rem;line-height:1.6;color:var(--encre-doux);text-align:justify;hyphens:auto;}
+
+  /* ---- Thèmes théologiques (deux volets : texte / assemblée) ---- */
+  .theme{
+    margin:0;padding:1.6rem 1.7rem 1.5rem;
+    border:1px solid var(--filet);border-radius:9px;
+    background:linear-gradient(180deg,rgba(27,27,27,.55),rgba(18,18,18,.35));
+  }
+  .theme + .theme{margin-top:1.6rem;}
+  .theme__title{
+    display:flex;align-items:center;gap:.75rem;margin:0 0 1.2rem;
+    font-family:"Cormorant Garamond",serif;font-weight:600;
+    font-size:clamp(1.4rem,1.1rem + .9vw,1.8rem);color:var(--or-clair);
+  }
+  .theme__title::before{
+    content:"\25C6";font-size:.52em;color:var(--or);
+    filter:drop-shadow(0 0 8px rgba(232,132,60,.4));
+  }
+  .theme__grid{display:grid;gap:1.2rem;}
+  @media (min-width:47rem){.theme__grid{grid-template-columns:1fr 1fr;align-items:start;}}
+  .theme__label{
+    display:flex;align-items:center;gap:.6rem;margin:0 0 .55rem;
+    font-size:.74rem;letter-spacing:.2em;text-transform:uppercase;color:var(--or);
+  }
+  .theme__label::after{content:"";flex:1;height:1px;background:var(--filet);}
+  .theme__part p{margin:0;font-size:.95rem;line-height:1.64;color:var(--encre-doux);text-align:justify;hyphens:auto;}
+  .theme__part--app{
+    padding:1.05rem 1.15rem;border:1px solid var(--filet);border-radius:6px;
+    background:linear-gradient(180deg,rgba(232,132,60,.07),transparent);
+  }
+
+  /* ---- Pistes de réflexion (questions numérotées) ---- */
+  .questions{list-style:none;counter-reset:q;margin:2.4rem 0 0;padding:0;display:grid;gap:1.5rem;}
+  .questions li{
+    position:relative;counter-increment:q;padding-left:3.6rem;
+    text-align:justify;-webkit-hyphens:auto;hyphens:auto;
+  }
+  .questions li::before{
+    content:counter(q);position:absolute;left:0;top:-.15rem;
+    width:2.5rem;height:2.5rem;display:flex;align-items:center;justify-content:center;
+    font-family:"Cormorant Garamond",serif;font-weight:600;font-size:1.35rem;
+    color:var(--or);border:1px solid var(--filet-fort);border-radius:50%;
+    background:rgba(232,132,60,.06);
+    filter:drop-shadow(0 0 10px rgba(232,132,60,.18));
+  }
+
+  /* ============================================================
+     PAGE DE RECHERCHE : ERGONOMIE DE LECTURE (body.recherche)
+     Mêmes grands caractères, mais une colonne de texte d'environ
+     70 caractères; cartes, grilles et tableaux gardent plus de
+     largeur. Sans effet sur les autres pages du gabarit.
+     ============================================================ */
+  .recherche{--max:66rem;--colonne:44rem;}
+  .recherche .section > .lead,.recherche .section > .body,.recherche .section > p,
+  .recherche .verses,.recherche .points,.recherche .questions,
+  .recherche .sommaire,.recherche .sources,.recherche .mots-index,.recherche .mots-legende{
+    max-width:var(--colonne);margin-left:auto;margin-right:auto;
+  }
+  .recherche .lead{font-size:1.12em;}
+  .recherche .verse__text::before{content:"\00AB\00A0";}
+  .recherche .verse__text::after{content:"\00A0\00BB";}
+  .recherche .renvoi__desc,.recherche .theme__part p{font-size:1.04rem;line-height:1.7;}
+  .recherche .nav__links a.actif{color:var(--or-clair);}
+  .recherche .nav__links a.actif::after{transform:scaleX(1);}
+
+  /* Intertitres du corps (un par texte étudié) */
+  .intertitre{
+    font-family:"Cormorant Garamond",serif;font-weight:600;
+    font-size:clamp(1.55rem,1.2rem + 1vw,2rem);line-height:1.15;color:var(--or-clair);
+    margin:3.4rem 0 1.2rem;padding-top:1.6rem;border-top:1px solid var(--filet);
+    scroll-margin-top:5.5rem;text-wrap:balance;
+  }
+  .intertitre__ref{
+    display:block;margin-bottom:.45rem;
+    font-family:"EB Garamond",serif;font-weight:500;font-size:.46em;
+    letter-spacing:.24em;text-transform:uppercase;color:var(--or);
+  }
+  .recherche .body p.p-cle{margin-top:2.2rem;}
+  .recherche .body p.p-cle > b:first-child{color:var(--or-clair);}
+
+  /* Sommaire local d'une section */
+  .sommaire{margin-bottom:2.2rem;padding:1.15rem 1.3rem 1.3rem;border:1px solid var(--filet);border-radius:8px;
+    background:linear-gradient(180deg,rgba(27,27,27,.6),rgba(18,18,18,.3));}
+  .sommaire__titre{margin:0 0 .8rem !important;font-size:.74rem;letter-spacing:.24em;text-transform:uppercase;color:var(--or);text-align:left !important;}
+  .sommaire ol{list-style:none;margin:0;padding:0;counter-reset:s;
+    display:grid;gap:.55rem;grid-template-columns:repeat(auto-fill,minmax(12.5rem,1fr));}
+  .sommaire li{counter-increment:s;}
+  .sommaire a{position:relative;display:flex;flex-direction:column;height:100%;
+    padding:.55rem .8rem .6rem 2.3rem;border:1px solid var(--filet);border-radius:6px;
+    color:var(--encre);line-height:1.3;transition:border-color .25s,background .25s;}
+  .sommaire a::before{content:counter(s);position:absolute;left:.8rem;top:.5rem;
+    font-family:"Cormorant Garamond",serif;font-weight:600;font-size:1.15rem;color:var(--or);}
+  .sommaire a:hover{border-color:var(--or);background:rgba(232,132,60,.07);}
+  .sommaire__ref{font-size:.68rem;letter-spacing:.16em;text-transform:uppercase;color:var(--or);}
+  .sommaire__lib{font-size:1.02rem;}
+
+  /* Sources repliables : le niveau reste visible */
+  .sources{margin-bottom:2.6rem;border:1px solid var(--filet);border-radius:8px;background:rgba(18,18,18,.35);}
+  .sources > summary{
+    cursor:pointer;list-style:none;display:flex;align-items:center;gap:.8rem;
+    padding:.85rem 1.2rem;font-size:1rem;color:var(--encre-doux);
+  }
+  .sources > summary::-webkit-details-marker{display:none;}
+  .sources > summary::after{content:"+";margin-left:auto;font-size:1.4rem;line-height:1;color:var(--or);}
+  .sources[open] > summary::after{content:"\2212";}
+  .sources > summary:hover{color:var(--encre);}
+  .sources__niveau{
+    flex:none;padding:.18rem .7rem;border-radius:999px;background:var(--or);color:var(--nuit);
+    font-size:.72rem;font-weight:600;letter-spacing:.16em;text-transform:uppercase;
+  }
+  .sources__corps{padding:0 1.2rem 1.2rem;}
+  .sources__corps p{font-size:1rem;line-height:1.65;color:var(--encre-doux);text-align:justify;hyphens:auto;}
+  .sources .table-wrap{margin-top:1rem;}
+  .sources .mots{min-width:0;}
+
+  /* Mots-clés : une carte par mot (fiche de dictionnaire) */
+  .mots-index{display:flex;flex-wrap:wrap;justify-content:center;gap:.5rem;margin-bottom:1rem;}
+  .mots-index a{padding:.3rem .9rem;border:1px solid var(--filet-fort);border-radius:999px;
+    font-size:.95rem;color:var(--encre);transition:border-color .25s,color .25s;}
+  .mots-index a:hover{border-color:var(--or);color:var(--or-clair);}
+  .mots-legende{margin-bottom:2rem !important;font-size:.92rem;font-style:italic;color:var(--encre-doux);text-align:center !important;}
+  .mots-cartes{display:grid;gap:1.4rem;}
+  .mot{
+    display:grid;gap:1rem 2.2rem;align-content:start;padding:1.5rem 1.6rem;
+    border:1px solid var(--filet);border-left:3px solid var(--or);border-radius:0 8px 8px 0;
+    background:linear-gradient(180deg,rgba(27,27,27,.6),rgba(18,18,18,.35));scroll-margin-top:5.5rem;
+  }
+  @media (min-width:56rem){
+    .mot{grid-template-columns:15rem 1fr;grid-template-rows:auto auto 1fr;}
+    .mot__champ{grid-column:2;grid-row:1 / span 3;}
+  }
+  .mot__fr{margin:0;font-family:"Cormorant Garamond",serif;font-weight:600;font-size:1.75rem;line-height:1.15;color:var(--or-clair);}
+  .mot__translit{margin:.25rem 0 0 !important;font-family:"Cormorant Garamond",serif;font-style:italic;font-size:1.3rem;color:var(--feuille);}
+  .mot__sens{margin:0 !important;font-size:1rem;line-height:1.5;color:var(--encre);}
+  .mot__label{display:block;margin-bottom:.2rem;font-size:.7rem;letter-spacing:.2em;text-transform:uppercase;color:var(--or);}
+  .mot__champ{margin:0 !important;font-size:1.04rem;line-height:1.72;color:var(--encre-doux);text-align:justify;hyphens:auto;}
+  .mot__trad{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:.4rem;align-self:start;}
+  .mot__trad li{padding:.15rem .55rem;border:1px solid var(--filet);border-radius:4px;font-size:.86rem;color:var(--encre-doux);}
+  .mot__trad b{margin-right:.3rem;font-size:.86em;font-weight:600;letter-spacing:.04em;color:var(--or);}
+  .mot__trad li.ecart{border-color:var(--or);background:rgba(232,132,60,.12);color:var(--encre);}
+  @media (max-width:560px){.mot{padding:1.2rem 1.1rem;}}
+
+  /* Texte et marge : une colonne sur petit écran (ordre de lecture du balisage);
+     sur grand écran, texte à gauche (~75 caractères), marge à droite
+     (versets, détails, sommaire), collante quand elle accompagne un long texte. */
+  .recherche .grille{max-width:var(--colonne);margin:0 auto;}
+  .sommaire a.actif{border-color:var(--or);background:rgba(232,132,60,.13);}
+  .marge__titre{
+    margin:0 0 1.2rem !important;font-size:.8rem;letter-spacing:.2em;
+    text-transform:uppercase;color:var(--or);
+  }
+
+  /* État du texte, Structure et grammaire : variantes en fiches (comme .mot), témoins
+     et observations entre filets, plan à gouttière de références. Ces blocs, chargés
+     de translittérations, sont alignés à gauche : pas de rivières. */
+  h3.marge__titre{font-family:inherit;font-weight:500;line-height:1.4;}
+  h3.marge__titre:not(:first-child){margin-top:2.6rem !important;}
+  .critique{max-width:var(--colonne,46rem);margin:0 auto;}  /* sermon-series : section sans grille */
+  .grille--apparat > .grille__texte + .grille__marge{margin-top:2.6rem;}  /* une colonne : la marge suit le texte */
+  .grille--apparat > .grille__texte{padding-top:1.2rem;}
+  .grille--apparat .lead,.critique .lead{text-align:left;}
+  .rangs dd,.temoins li,.encadre p,.section .plan p,.observations dd{
+    margin:0;text-align:left;-webkit-hyphens:auto;hyphens:auto;overflow-wrap:break-word;text-wrap:pretty;
+  }
+  .variante{padding:1.2rem 1.5rem .5rem;border:1px solid var(--filet);border-left:3px solid var(--or);
+    border-radius:0 8px 8px 0;background:linear-gradient(180deg,rgba(27,27,27,.6),rgba(18,18,18,.35));}
+  .variante + .variante{margin-top:1.3rem;}
+  .variante__ref,.observations dt{font-family:"Cormorant Garamond",serif;font-weight:600;line-height:1.2;color:var(--or-clair);}
+  .variante__ref{margin:0 0 .6rem;font-size:1.45rem;}
+  .rangs{margin:0;}
+  .rangs > div{display:grid;grid-template-columns:5.6rem minmax(0,1fr);column-gap:1.2rem;padding:.75rem 0;border-top:1px solid var(--filet);}
+  .rangs dt{padding-top:.3rem;}
+  .rangs dd{font-size:.9em;line-height:1.7;color:var(--encre-doux);}
+  .rangs .rangs__portee{color:var(--encre);}
+  .temoins{list-style:none;margin:0 0 2.2rem;padding:0;border-bottom:1px solid var(--filet);}
+  .temoins li{padding:.75rem 0;border-top:1px solid var(--filet);font-size:.9em;line-height:1.62;color:var(--encre-doux);}
+  .encadre{padding:1.15rem 1.3rem 1.3rem;border:1px solid var(--filet);border-radius:8px;
+    background:linear-gradient(180deg,rgba(27,27,27,.6),rgba(18,18,18,.3));}
+  .encadre .marge__titre{margin-bottom:.7rem !important;}
+  .encadre p{font-size:.9em;line-height:1.65;color:var(--encre-doux);}
+  /* Plan : références en gouttière, un filet et un losange par mouvement, le marqueur sous son titre */
+  .plan{--gouttiere:9.6rem;--ecart:1.3rem;list-style:none;margin:0;padding:0;}
+  .plan li{position:relative;display:grid;grid-template-columns:var(--gouttiere) minmax(0,1fr);column-gap:var(--ecart);}
+  .plan li::before{content:"";position:absolute;left:calc(var(--gouttiere) + var(--ecart) - .22rem);top:.62rem;
+    width:.45rem;height:.45rem;background:var(--or);transform:rotate(45deg);}
+  .section .plan .plan__ref{padding-top:.05rem;text-align:right;font-family:"Cormorant Garamond",serif;font-weight:600;
+    font-size:1.25rem;line-height:1.2;color:var(--or-clair);}
+  .plan__ref span{white-space:nowrap;}
+  .plan__corps{padding:0 0 1.6rem 1.5rem;border-left:1px solid var(--filet-fort);}
+  .plan li:last-child .plan__corps{padding-bottom:.2rem;}
+  .plan li:first-child,.plan li:first-child .plan__corps{border-image:linear-gradient(transparent .7rem,var(--filet-fort) 0) 1;}
+  .section .plan .plan__titre{margin-bottom:.55rem;font-family:"Cormorant Garamond",serif;font-weight:600;
+    font-size:1.3rem;line-height:1.3;color:var(--encre);text-wrap:balance;}
+  .section .plan .plan__marqueur{font-size:.9em;line-height:1.62;color:var(--encre-doux);}
+  .rangs dt,.plan__marqueur .mot__label{font-size:.8rem;}
+  .observations{margin:0;}
+  .observations > div + div{margin-top:1.4rem;padding-top:1.3rem;border-top:1px solid var(--filet);}
+  .observations dt{margin-bottom:.4rem;font-size:1.25rem;}
+  .observations dd{font-size:.9em;line-height:1.72;color:var(--encre-doux);}
+  @media (max-width:35rem){
+    .rangs > div{grid-template-columns:1fr;}
+    .rangs dt{padding-top:0;}
+    .variante{padding:1rem 1.1rem .4rem;}
+    .plan li{display:block;padding:0 0 1.4rem 1.3rem;border-left:1px solid var(--filet-fort);}
+    .plan li:last-child{padding-bottom:.2rem;}
+    .plan li::before{left:-.25rem;top:.45rem;}
+    .section .plan .plan__ref{margin-bottom:.25rem;text-align:left;}
+    .plan__corps,.plan li:last-child .plan__corps{padding:0;border:0;}
+  }
+  @media (min-width:72rem){
+    .recherche{--max:min(96vw,100rem);--large:96rem;}
+    /* Sections à grille : l'exergue, l'index et la légende s'alignent sur la grille */
+    .recherche .section > .lead,.recherche .mots-index,.recherche .mots-legende{max-width:var(--large);}
+    .recherche .mots-index{justify-content:flex-start;}
+    .recherche .mots-legende{text-align:left !important;}
+    .recherche .grille{
+      max-width:var(--large);display:grid;align-items:start;
+      grid-template-columns:minmax(0,48rem) minmax(18rem,1fr);
+      grid-template-rows:auto 1fr;grid-template-areas:"tete marge" "texte marge";
+      column-gap:clamp(2.5rem,4vw,4.5rem);
+    }
+    .recherche .grille--apparat{grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);}
+    .grille--apparat > .grille__texte + .grille__marge{margin-top:0;}
+    .grille__tete{grid-area:tete;}
+    .grille__texte{grid-area:texte;}
+    .grille__marge{grid-area:marge;}
+    .grille__marge > :first-child{margin-top:0;}
+    .grille__marge--collante{
+      position:sticky;top:5.5rem;max-height:calc(100vh - 7rem);
+      overflow-y:auto;scrollbar-width:thin;
+    }
+    .grille__marge .sommaire ol{grid-template-columns:1fr;}
+    .recherche .mots-cartes{max-width:var(--large);margin:0 auto;grid-template-columns:1fr 1fr;}
+    .recherche .mot{grid-template-columns:1fr;grid-template-rows:none;}
+    .recherche .mot__champ{grid-column:auto;grid-row:auto;}
+    .recherche .renvois{max-width:var(--large);margin-left:auto;margin-right:auto;grid-template-columns:repeat(3,1fr);}
+    /* Thèmes : trois fiches par rangée, volets empilés (lignes d'environ 60 caractères) */
+    .recherche .themes{max-width:var(--large);margin:0 auto;display:grid;gap:1.6rem;grid-template-columns:repeat(3,1fr);}
+    .recherche .themes .theme + .theme{margin-top:0;}
+    .recherche .themes .theme__grid{grid-template-columns:1fr;}
+    .recherche .themes .theme__title{align-items:baseline;line-height:1.25;}
+    .recherche .questions{max-width:var(--large);grid-template-columns:1fr 1fr;column-gap:3.5rem;}
+  }
+</style>
+</head>
+<body class="recherche">
+<div class="grain" aria-hidden="true"></div>
+<div class="vignette" aria-hidden="true"></div>
+<div class="progress" id="progress" aria-hidden="true"></div>
+
+<header class="nav" id="nav">
+  <div class="nav__progress" id="navProgress" aria-hidden="true"></div>
+  <a class="nav__brand" href="#hero">Matthieu 16</a>
+  <nav class="nav__links" aria-label="Sections"><a href="#contexte">Contexte</a><a href="#arriere-plan">Arrière-plan</a><a href="#texte">Texte</a><a href="#structure">Structure</a><a href="#mots-cles">Mots-clés</a><a href="#commentateurs">Commentateurs</a><a href="#renvois">Parallèles</a><a href="#themes">Thèmes</a><a href="#reflexion">Réflexion</a></nav>
+</header>
+
+<main>
+  <section class="hero" id="hero">
+    <div class="hero__frame" aria-hidden="true"></div>
+    <p class="hero__kicker">Recherche · <span style="white-space:nowrap">Matthieu 16</span></p>
+    <h1 class="hero__title">De l'aveuglement à la confession suprême et à la voie de la croix</h1>
+    <div class="ornament" aria-hidden="true"><span>◆</span></div>
+    <p class="hero__verse"><span class="q">«</span>&nbsp;Simon Pierre répondit: Tu es le Christ, le Fils du Dieu vivant.&nbsp;<span class="q">»</span></p>
+    <p class="hero__ref">Matthieu 16.16 · NEG</p>
+    <p class="hero__series">Série : <b>L'Évangile selon Matthieu</b></p>
+    <p class="hero__meta">Recherche exégétique · 5 décembre 2026 · André-Guy Bruneau</p>
+    <div class="scrollcue" aria-hidden="true">↓</div>
+  </section>
+
+<article class="section section--intro reveal" id="contexte">
+<header class="sec-head"><p class="kicker">Le passage</p><h2 class="sec-title">Contexte du passage</h2><p class="ref">Matthieu 16</p></header>
+<div class="grille"><div class="grille__tete"><p class="lead">Matthieu 16 marque le point culminant et le pivot décisif du premier Évangile : après l'ultime affrontement avec les pharisiens et les sadducéens incrédules (16.1-⁠12), Jésus conduit ses disciples à Césarée de Philippe pour recueillir la confession suprême de son identité messianique et divine (16.13-⁠20), puis inaugure explicitement la marche vers Jérusalem, la croix, le renoncement du disciple et la gloire du retour (16.21-⁠28).</p></div><aside class="grille__marge"><div class="verses"><figure class="verse"><p class="verse__text">Les pharisiens et les sadducéens abordèrent Jésus et, pour l’éprouver, lui demandèrent de leur faire voir un signe venant du ciel.</p><cite class="verse__ref">Matthieu 16.1 · NEG</cite></figure><figure class="verse"><p class="verse__text">Jésus leur répondit: Le soir, vous dites: Il fera beau, car le ciel est rouge; et le matin:</p><cite class="verse__ref">Matthieu 16.2 · NEG</cite></figure><figure class="verse"><p class="verse__text">Il y aura de l’orage aujourd’hui, car le ciel est d’un rouge sombre. Vous savez discerner l’aspect du ciel, et vous ne pouvez discerner les signes des temps.</p><cite class="verse__ref">Matthieu 16.3 · NEG</cite></figure><figure class="verse"><p class="verse__text">Une génération méchante et adultère demande un miracle; il ne lui sera donné d’autre miracle que celui de Jonas. Puis il les quitta, et s’en alla.</p><cite class="verse__ref">Matthieu 16.4 · NEG</cite></figure><figure class="verse"><p class="verse__text">Les disciples, en passant sur l’autre bord, avaient oublié de prendre des pains.</p><cite class="verse__ref">Matthieu 16.5 · NEG</cite></figure><figure class="verse"><p class="verse__text">Jésus leur dit: Gardez-vous avec soin du levain des pharisiens et des sadducéens.</p><cite class="verse__ref">Matthieu 16.6 · NEG</cite></figure><figure class="verse"><p class="verse__text">Les disciples raisonnaient en eux-mêmes, et disaient: C’est parce que nous n’avons pas pris de pains.</p><cite class="verse__ref">Matthieu 16.7 · NEG</cite></figure><figure class="verse"><p class="verse__text">Jésus, l’ayant su, dit: Pourquoi raisonnez-vous en vous-mêmes, gens de peu de foi, sur le fait que vous n’avez pas pris de pains?</p><cite class="verse__ref">Matthieu 16.8 · NEG</cite></figure><figure class="verse"><p class="verse__text">Etes-vous encore sans intelligence, et ne vous rappelez-vous plus les cinq pains des cinq mille hommes et combien de paniers vous avez emportés,</p><cite class="verse__ref">Matthieu 16.9 · NEG</cite></figure><figure class="verse"><p class="verse__text">ni les sept pains des quatre mille hommes et combien de corbeilles vous avez emportées?</p><cite class="verse__ref">Matthieu 16.10 · NEG</cite></figure><figure class="verse"><p class="verse__text">Comment ne comprenez-vous pas que ce n’est pas au sujet de pains que je vous ai parlé? Gardez-vous du levain des pharisiens et des sadducéens.</p><cite class="verse__ref">Matthieu 16.11 · NEG</cite></figure><figure class="verse"><p class="verse__text">Alors ils comprirent que ce n’était pas du levain du pain qu’il avait dit de se garder, mais de l’enseignement des pharisiens et des sadducéens.</p><cite class="verse__ref">Matthieu 16.12 · NEG</cite></figure><figure class="verse"><p class="verse__text">Jésus, étant arrivé dans le territoire de Césarée de Philippe, demanda à ses disciples: Qui suis-je au dire des hommes, moi le Fils de l’homme?</p><cite class="verse__ref">Matthieu 16.13 · NEG</cite></figure><figure class="verse"><p class="verse__text">Ils répondirent: Les uns disent que tu es Jean-Baptiste; les autres, Elie; les autres, Jérémie, ou l’un des prophètes.</p><cite class="verse__ref">Matthieu 16.14 · NEG</cite></figure><figure class="verse"><p class="verse__text">Et vous, leur dit-il, qui dites-vous que je suis?</p><cite class="verse__ref">Matthieu 16.15 · NEG</cite></figure><figure class="verse"><p class="verse__text">Simon Pierre répondit: Tu es le Christ, le Fils du Dieu vivant.</p><cite class="verse__ref">Matthieu 16.16 · NEG</cite></figure><figure class="verse"><p class="verse__text">Jésus, reprenant la parole, lui dit: Tu es heureux, Simon, fils de Jonas; car ce ne sont pas la chair et le sang qui t’ont révélé cela, mais c’est mon Père qui est dans les cieux.</p><cite class="verse__ref">Matthieu 16.17 · NEG</cite></figure><figure class="verse"><p class="verse__text">Et moi, je te dis que tu es Pierre, et que sur ce roc je bâtirai mon Eglise, et que les portes du séjour des morts ne prévaudront point contre elle.</p><cite class="verse__ref">Matthieu 16.18 · NEG</cite></figure><figure class="verse"><p class="verse__text">Je te donnerai les clés du royaume des cieux: ce que tu lieras sur la terre sera lié dans les cieux, et ce que tu délieras sur la terre sera délié dans les cieux.</p><cite class="verse__ref">Matthieu 16.19 · NEG</cite></figure><figure class="verse"><p class="verse__text">Alors il recommanda aux disciples de ne dire à personne qu’il était le Christ.</p><cite class="verse__ref">Matthieu 16.20 · NEG</cite></figure><figure class="verse"><p class="verse__text">Dès lors Jésus commença à faire connaître à ses disciples qu’il fallait qu’il aille à Jérusalem, qu’il souffre beaucoup de la part des anciens, des principaux sacrificateurs et des scribes, qu’il soit mis à mort, et qu’il ressuscite le troisième jour.</p><cite class="verse__ref">Matthieu 16.21 · NEG</cite></figure><figure class="verse"><p class="verse__text">Pierre, l’ayant pris à part, se mit à le reprendre, et dit: A Dieu ne plaise, Seigneur! Cela ne t’arrivera pas.</p><cite class="verse__ref">Matthieu 16.22 · NEG</cite></figure><figure class="verse"><p class="verse__text">Mais Jésus, se retournant, dit à Pierre: Arrière de moi, Satan! tu m’es en scandale; car tes pensées ne sont pas les pensées de Dieu, mais celles des hommes.</p><cite class="verse__ref">Matthieu 16.23 · NEG</cite></figure><figure class="verse"><p class="verse__text">Alors Jésus dit à ses disciples: Si quelqu’un veut venir après moi, qu’il renonce à lui-même, qu’il se charge de sa croix, et qu’il me suive.</p><cite class="verse__ref">Matthieu 16.24 · NEG</cite></figure><figure class="verse"><p class="verse__text">Car celui qui voudra sauver sa vie la perdra, mais celui qui la perdra à cause de moi la trouvera.</p><cite class="verse__ref">Matthieu 16.25 · NEG</cite></figure><figure class="verse"><p class="verse__text">Et que servirait-il à un homme de gagner tout le monde, s’il perdait son âme? ou, que donnerait un homme en échange de son âme?</p><cite class="verse__ref">Matthieu 16.26 · NEG</cite></figure><figure class="verse"><p class="verse__text">Car le Fils de l’homme doit venir dans la gloire de son Père, avec ses anges; et alors il rendra à chacun selon ses œuvres.</p><cite class="verse__ref">Matthieu 16.27 · NEG</cite></figure><figure class="verse"><p class="verse__text">Je vous le dis en vérité, quelques-uns de ceux qui sont ici ne mourront point, qu’ils n’aient vu le Fils de l’homme venir dans son règne.</p><cite class="verse__ref">Matthieu 16.28 · NEG</cite></figure></div></aside><div class="grille__texte"><div class="body"><p>Selon l'introduction de la <i>MacArthur Study Bible</i>, l'auteur est Matthieu (« don du Seigneur »), autre nom de Lévi (9.9), ancien collecteur d'impôts devenu l'un des Douze et témoin oculaire, dont la paternité fut unanime dans l'Église primitive (Origène cité par Eusèbe, <i>Histoire ecclésiastique</i> 6.25). Rédigé à une date précoce, avant la destruction du temple en 70 apr. J.-C. (dès 50 apr. J.-C. selon plusieurs commentateurs), l'Évangile vise un auditoire principalement juif hellénistique, comme l'attestent la généalogie remontant à Abraham, plus de soixante citations prophétiques de l'Ancien Testament, l'absence d'explication des coutumes juives, le titre « Fils de David » et l'expression « royaume des cieux », propre à Matthieu (32 occurrences). L'objectif central est de démontrer que Jésus de Nazareth est le Messie promis et le Roi d'Israël, en reliant le Messie des promesses vétérotestamentaires au Christ de l'histoire.</p><p>Le genre littéraire est celui de l'Évangile narratif à architecture thématique, organisé autour de cinq grands discours alternant avec des sections narratives encadrées par un prologue (1-⁠4) et un épilogue (28.16-⁠20). Conformément aux règles de ce genre, chaque péricope se lit dans le dessein propre de Matthieu (ici la montée du rejet d'Israël et la formation d'un reste confessant) et à côté des récits parallèles de Marc 8 et Luc 9, qui éclairent des détails complémentaires comme le soupir profond de Jésus (Marc 8.12), le levain d'Hérode (Marc 8.15) ou la prière qui précède la question à Césarée de Philippe (Luc 9.18; 2315, 2316, 2317).</p><p>Dans le plan de la <i>MacArthur Study Bible</i>, Matthieu 16 appartient à la quatrième grande section (<i>The King's Adversaries</i>, 13.1-⁠17.27), au cœur du troisième récit (<i>The Kingdom Conflict</i>, 13.53-⁠17.27). Les versets 16.1-⁠12 achèvent les huit illustrations de l'âge de mystère inauguré en 13.53, où se mêlent le rejet majoritaire et la foi des disciples (2315). À partir de 16.13, Jésus se retire des foules pour consacrer les derniers mois avant la Pâque à instruire les Douze; la formule charnière « Dès lors Jésus commença » (16.21), qui fait écho à 4.17, ouvre le ministère privé centré sur la passion (2320). Enfin, les versets 16.27-⁠28 ne forment pas une clôture isolée : ils ouvrent la trilogie inter-chapitres de MacArthur (2322-⁠2324, <i>Preview of the Second Coming</i>), liant directement l'annonce du retour en gloire à la Transfiguration qui survient six jours plus tard en Matthieu 17.1-⁠13 (2322).</p></div></div></div>
+</article>
+<div class="divider" aria-hidden="true"><span>◆</span></div>
+<article class="section reveal" id="arriere-plan">
+<header class="sec-head"><p class="kicker">Monde du texte</p><h2 class="sec-title">Arrière-plan historique et culturel</h2><p class="ref">Matthieu 16</p></header>
+<div class="grille"><div class="grille__texte"><p class="lead">Matthieu 16 s'ouvre sur le retour bref de Jésus en territoire juif, à Magadan sur la rive occidentale de la mer de Galilée (15.39), après des mois de ministère en régions païennes (Tyr, Sidon et la Décapole, 2315). Aussitôt débarqué, il est abordé par une coalition inédite : les pharisiens et les sadducéens. Ces deux partis se haïssaient profondément (2315). Issus des Hasidim de la période maccabéenne, les pharisiens étaient des séparatistes issus du peuple, attachés à la Loi écrite et aux traditions orales des anciens, croyant à la résurrection, aux anges et aux esprits; les sadducéens formaient l'aristocratie sacerdotale fortunée qui contrôlait les concessions du temple et le souverain sacerdoce, rejetait la tradition orale, niait la résurrection et les anges (Actes 23.6-⁠8) et composait volontiers avec les Hérodiens et l'hellénisme (2315, 2316). Leur hostilité commune envers Jésus et leur religion fondée sur la propre justice les réunissent pourtant contre lui.</p><div class="body"><p>Après avoir retraversé le lac vers la rive orientale (16.5), Jésus conduit les Douze jusqu'au territoire de Césarée de Philippe (16.13), à environ vingt-cinq milles au nord-est de la mer de Galilée, sur un plateau élevé au pied du mont Hermon, près des sources du Jourdain (2317). Anciennement appelée Panias en raison d'une grotte dédiée au culte du dieu grec Pan, cette cité majoritairement païenne située à la frontière nord d'Israël (près de l'antique Dan) avait été agrandie et rebaptisée par le tétrarque Philippe en l'honneur de César (2317). Cette retraite fraîche et reculée éloignait Jésus de l'hostilité d'Hérode Antipas, des chefs religieux et des foules aux attentes politiques, pour poser au carrefour du judaïsme et du paganisme la question décisive de son identité (2317, 2318).</p><p>La deuxième moitié du chapitre mobilise deux réalités institutionnelles majeures du premier siècle : le sanhédrin et la crucifixion romaine. Les trois groupes nommés en 16.21, les anciens (chefs respectés du peuple), les principaux sacrificateurs (majoritairement sadducéens) et les scribes (majoritairement pharisiens), constituaient le tribunal suprême d'Israël à Jérusalem (2320). De même, lorsque Jésus appelle en 16.24 chaque disciple à se charger de sa croix, ses auditeurs n'y voient aucune métaphore pieuse : la crucifixion romaine était un spectacle connu en Palestine, où le proconsul Varus avait fait crucifier deux mille Juifs lors de la révolte qui suivit la mort d'Hérode le Grand; porter sa croix évoquait aussitôt le condamné marchant vers son exécution avec la traverse attachée au dos (2321).</p></div></div><aside class="grille__marge"><p class="marge__titre">Trois détails échappent au lecteur moderne.</p><ul class="points"><li><b>Le signe venant du ciel et la météo du soir (16.1-⁠3).</b> Les adversaires réclament un signe « venant du ciel » (<i>ek tou ouranou</i>, 16.1). MacArthur relève la superstition juive selon laquelle les démons pouvaient imiter des prodiges terrestres (accusation déjà portée en 12.24), alors que seul Dieu produisait un signe céleste comme l'arrêt du soleil par Josué ou le feu tombé du ciel à la prière d'Élie (2315). La réponse de Jésus oppose leur savoir-faire météorologique familier (ciel rouge le soir annonçant le beau temps, rouge sombre le matin annonçant l'orage) à leur incapacité totale à discerner les <i>kairoi</i>, les temps décisifs de l'histoire rédemptrice (2315).</li><li><b>Les deux sortes de paniers (16.9-⁠10).</b> Lorsque Jésus rappelle les deux multiplications des pains pour réveiller la foi des disciples, Matthieu maintient exactement la distinction lexicale des récits précédents : <i>kophinous</i> (16.9, petits paniers juifs en osier recueillis au nombre de douze lors du repas des cinq mille en territoire juif, 14.20) et <i>spyridas</i> (16.10, grandes corbeilles d'usage courant en milieu païen, recueillies au nombre de sept lors du repas des quatre mille en Décapole, 15.37; 2316).</li><li><b>Élie, Jérémie et l'attente d'un précurseur revenu (16.14).</b> Les opinions populaires rapportées en 16.14 ont deux points communs : Jésus est tenu pour un précurseur du Messie (non le Messie lui-même) et pour un prophète revenu de la mort ou du ciel afin d'expliquer ses miracles (2317). L'attente d'Élie reposait sur Malachie 4.5 (et se reflète encore dans la chaise vide réservée à Élie à la table pascale juive), tandis que celle de Jérémie tenait à une légende rapportée dans 2 Maccabées selon laquelle le prophète aurait caché l'arche de l'alliance et l'autel des parfums au mont Nébo avant 586 av. J.-C. pour les rapporter avant la venue du Messie (2317).</li></ul></aside></div>
+</article>
+<div class="divider" aria-hidden="true"><span>◆</span></div>
+<article class="section reveal" id="texte">
+<header class="sec-head"><p class="kicker">Établir le texte</p><h2 class="sec-title">État du texte</h2><p class="ref">Matthieu 16</p></header>
+<div class="grille grille--apparat"><div class="grille__tete"><p class="lead">Les variantes qui touchent le sens, la leçon que suit la NEG79 et leur portée, puis les témoins consultés et la numérotation.</p></div><div class="grille__texte"><h3 class="marge__titre">Variantes</h3><section class="variante"><h4 class="variante__ref">Matthieu 16.2b-3</h4><dl class="rangs"><div><dt class="mot__label">Leçons</dt><dd>Le passage <i>Opsias genomenēs ... ou dynasthe</i> (16.2b-3) figure dans SBLGNT (signalé comme variante dans l'apparat), Nestle 1904, Tregelles, NA28, texte byzantin RP 2005, Église orthodoxe grecque 1904 et Textus Receptus (1550 et 1894), mais est encadré de doubles crochets dans Westcott-Hort (WH) et de crochets dans Tischendorf 8e éd. (omis dans d'anciens témoins majeurs). De plus, devant <i>to men prosōpon</i> en 16.3, le texte byzantin RP 2005, l'Église orthodoxe grecque 1904 et le Textus Receptus (1550 et 1894) ajoutent <i>Hypokritai</i> (« Hypocrites! »), absent de SBLGNT, Nestle 1904, Westcott-Hort, Tregelles, NA28 et Tischendorf; l'Église orthodoxe 1904 ajoute aussi <i>gnōnai</i> en fin de verset.</dd></div><div><dt class="mot__label">NEG79</dt><dd>Imprime 16.2b-3 sans crochets et omet « Hypocrites! » (comme LSG, Darby et NBS), alors que la S21 place l'ensemble de 16.2b-3 entre crochets et inclut « Hypocrites ! ».</dd></div><div><dt class="mot__label">Portée</dt><dd class="rangs__portee">Même sans 16.2b-3, le refus de donner d'autre signe que celui de Jonas (16.4) demeure entier et un enseignement analogue sur le discernement du ciel et du temps est solidement attesté en Luc 12.54-⁠56. MacArthur expose 16.2b-3 avec le vocatif « Hypocrites » (2315, 2316) pour souligner le contraste entre leur habileté météorologique et leur aveuglement spirituel.</dd></div></dl></section><section class="variante"><h4 class="variante__ref">Matthieu 16.4</h4><dl class="rangs"><div><dt class="mot__label">Leçons</dt><dd><i>to sēmeion Iōna</i> (SBLGNT, Nestle 1904, Westcott-Hort, Tregelles, NA28, Tischendorf) ou <i>to sēmeion Iōna tou prophētou</i> (texte byzantin RP 2005, Église orthodoxe grecque 1904, Textus Receptus 1550 et 1894).</dd></div><div><dt class="mot__label">NEG79</dt><dd>« celui de Jonas » : suit la leçon courte (comme LSG, Darby et NBS), tandis que la S21 ajoute « [le prophète] » entre crochets.</dd></div><div><dt class="mot__label">Portée</dt><dd class="rangs__portee">Harmonisation probable avec Matthieu 12.39; aucune incidence sur le sens du signe de Jonas.</dd></div></dl></section><section class="variante"><h4 class="variante__ref">Matthieu 16.8 et 16.11-⁠12</h4><dl class="rangs"><div><dt class="mot__label">Leçons</dt><dd>En 16.8, <i>ouk elabete</i> (« n'avez pas pris », SBLGNT, Tregelles, Tischendorf, texte byzantin RP 2005, Église orthodoxe 1904, Textus Receptus) ou <i>ouk echete</i> (« n'avez pas », Nestle 1904, Westcott-Hort, NA28); le texte byzantin, l'Église orthodoxe et le Textus Receptus ajoutent <i>autois</i> après <i>eipen</i>. En 16.11, <i>peri artōn ... prosechete de</i> (SBLGNT, Nestle 1904, Westcott-Hort, Tregelles, NA28, Tischendorf) ou <i>peri artou ... prosechein</i> (texte byzantin RP 2005, Textus Receptus; Église orthodoxe 1904 <i>artōn ... prosechein</i>). En 16.12, <i>tōn artōn</i> (SBLGNT, Nestle 1904, Westcott-Hort, Tregelles, NA28), <i>tou artou</i> (byzantin, Église orthodoxe, Textus Receptus) ou <i>tōn Pharisaiōn kai Saddoukaiōn</i> (Tischendorf).</dd></div><div><dt class="mot__label">NEG79</dt><dd>Suit <i>elabete</i> en 16.8 (« vous n’avez pas pris de pains », comme LSG et S21; NBS « vous n'avez pas de pains »), le pluriel « de pains » et l'impératif indépendant « Gardez-vous » en 16.11 (Darby suit l'infinitif dépendant), et le singulier « du pain » en 16.12 (comme LSG, S21 et Darby; NBS « des pains »).</dd></div><div><dt class="mot__label">Portée</dt><dd class="rangs__portee">Variations mineures de nombre (pain/pains) et de ponctuation syntaxique, sans effet sur la portée de la mise en garde contre l'enseignement des pharisiens et des sadducéens.</dd></div></dl></section><section class="variante"><h4 class="variante__ref">Matthieu 16.13 et 16.20-⁠21</h4><dl class="rangs"><div><dt class="mot__label">Leçons</dt><dd>En 16.13, <i>Tina legousin</i> sans pronom <i>me</i> (SBLGNT, Nestle 1904, Westcott-Hort, Tregelles, NA28, Tischendorf) ou <i>Tina me legousin</i> (texte byzantin RP 2005, Église orthodoxe 1904, Textus Receptus). En 16.20, <i>diesteilato</i> (SBLGNT, Tregelles, NA28, Tischendorf, byzantin, Église orthodoxe, Textus Receptus) ou <i>epetimēsen</i> (Nestle 1904, Westcott-Hort); byzantin, Église orthodoxe et Textus Receptus ajoutent <i>autou</i> après <i>mathētais</i> et <i>Iēsous</i> devant <i>ho Christos</i>. En 16.21, <i>ho Iēsous</i> (SBLGNT, Tregelles, NA28, Tischendorf, byzantin, Église orthodoxe, Textus Receptus) ou <i>Iēsous Christos</i> (Nestle 1904, Westcott-Hort 1881; <i>[ho] Iēsous (Christos)</i> dans WH / NA27).</dd></div><div><dt class="mot__label">NEG79</dt><dd>En 16.13, « Qui suis-je au dire des hommes, moi le Fils de l’homme? » rend le pronom de première personne (comme LSG, S21 et Darby; NBS « qui est le Fils de l'homme ? » suit littéralement la leçon courte). En 16.20, « aux disciples [...] qu’il était le Christ » suit la leçon courte sans <i>Iēsous</i> ni <i>autou</i> (comme LSG, S21, Darby et NBS), et en 16.21 « Jésus » suit <i>ho Iēsous</i>.</dd></div><div><dt class="mot__label">Portée</dt><dd class="rangs__portee">Dans les deux leçons de 16.13, Jésus s'identifie au Fils de l'homme (confirmé par « qui dites-vous que je suis? » au v. 15), et les variantes de 16.20-⁠21 ne modifient ni l'ordre de silence messianique ni le tournant vers la passion.</dd></div></dl></section><section class="variante"><h4 class="variante__ref">Matthieu 16.26</h4><dl class="rangs"><div><dt class="mot__label">Leçons</dt><dd>Futur passif <i>ōphelēthēsetai</i> (SBLGNT, Nestle 1904, Westcott-Hort, Tregelles, NA28, Tischendorf) ou présent moyen/passif <i>ōpheleitai</i> (texte byzantin RP 2005, Église orthodoxe 1904, Textus Receptus 1550 et 1894).</dd></div><div><dt class="mot__label">NEG79</dt><dd>« que servirait-il » (comme LSG), là où S21 (« servira-t-il »), Darby (« profitera-t-il ») et NBS (« servira-t-il ») rendent explicitement le futur critique.</dd></div><div><dt class="mot__label">Portée</dt><dd class="rangs__portee">Le futur accentue la perspective eschatologique développée aussitôt au verset 27, sans altérer le sens du paradoxe entre le gain du monde et la perte de l'âme.</dd></div></dl></section></div><div class="grille__marge"><h3 class="marge__titre">Témoins consultés</h3><ul class="temoins" role="list"><li>grec : SBLGNT (bible.audio) et son apparat critique (LogosBible/SBLGNT), vérifiés sur les 28 versets du chapitre 16</li><li>éditions grecques comparées (Bible Hub : Nestle 1904, Westcott-Hort 1881, Westcott-Hort / NA27, texte byzantin RP 2005, Église orthodoxe grecque 1904, Tischendorf 8e éd., Textus Receptus de Scrivener 1894 et Stephanus 1550)</li><li>versions françaises NEG79, LSG, S21, Darby et NBS vérifiées verset par verset</li></ul><div class="encadre"><h3 class="marge__titre">Numérotation</h3><p>Le chapitre compte 28 versets dans la NEG79, le SBLGNT et les sermons de MacArthur (2315 à 2322), sans écart de numérotation globale. Toutefois, une frontière interne sépare 16.2 et 16.3 : la NEG79 (comme la LSG et la S21) rattache les mots « et le matin: » à la fin du verset 2, tandis que la Darby, la NBS, le SBLGNT (<i>kai prōi</i>) et l'ensemble des éditions grecques comparées, ainsi que les versions anglaises suivies par MacArthur (« And in the morning », 2315, 2316), ouvrent le verset 3 par cette formule.</p></div></div></div>
+</article>
+<div class="divider" aria-hidden="true"><span>◆</span></div>
+<article class="section reveal" id="structure">
+<header class="sec-head"><p class="kicker">Lire le texte</p><h2 class="sec-title">Structure et grammaire</h2><p class="ref">Matthieu 16</p></header>
+<div class="grille grille--apparat"><div class="grille__tete"><p class="lead">Le plan de la péricope, appuyé sur les marqueurs du texte, puis les observations grammaticales qui portent le sens.</p></div><div class="grille__texte"><h3 class="marge__titre">Plan de la péricope</h3><ol class="plan" role="list"><li><p class="plan__ref"><span>Matthieu</span> <span>16.1-⁠4</span></p><div class="plan__corps"><p class="plan__titre">Coalition hostile des pharisiens et des sadducéens et refus d'autre signe que celui de Jonas</p><p class="plan__marqueur"><span class="mot__label">Marqueur</span> arrivée des adversaires (<i>proselthontes hoi Pharisaioi kai Saddoukaioi</i>, 16.1) encadrée par le départ définitif de Jésus (<i>katalipōn autous apēlthen</i>, « Puis il les quitta, et s’en alla », 16.4).</p></div></li><li><p class="plan__ref"><span>Matthieu</span> <span>16.5-⁠12</span></p><div class="plan__corps"><p class="plan__titre">Mise en garde contre le levain des pharisiens et des sadducéens et patience pédagogique de Jésus</p><p class="plan__marqueur"><span class="mot__label">Marqueur</span> traversée sur l'autre rive (<i>eis to peran</i>, 16.5), double impératif d'alerte (<i>Horate kai prosechete</i>, 16.6) et résolution marquée par <i>tote synēkan</i> (« Alors ils comprirent », 16.12).</p></div></li><li><p class="plan__ref"><span>Matthieu</span> <span>16.13-⁠17</span></p><div class="plan__corps"><p class="plan__titre">Retraite à Césarée de Philippe, double question de Jésus et confession révélée par le Père</p><p class="plan__marqueur"><span class="mot__label">Marqueur</span> changement géographique (<i>eis ta merē Kaisareias tēs Philippou</i>, 16.13), contraste pronominal entre l'opinion des hommes et <i>Hymeis de</i> (« Et vous », 16.15), suivi de la béatitude <i>Makarios ei</i> (16.17).</p></div></li><li><p class="plan__ref"><span>Matthieu</span> <span>16.18-⁠20</span></p><div class="plan__corps"><p class="plan__titre">Promesse de bâtir l'Église, invincibilité face au séjour des morts, clés du royaume et silence messianique</p><p class="plan__marqueur"><span class="mot__label">Marqueur</span> reprise emphatique <i>kagō de soi legō</i> (« Et moi, je te dis », 16.18), futurs de promesse (<i>oikodomēsō</i>, <i>ou katischysousin</i>, <i>dōsō</i>) et clôture par <i>tote diesteilato</i> (16.20).</p></div></li><li><p class="plan__ref"><span>Matthieu</span> <span>16.21-⁠23</span></p><div class="plan__corps"><p class="plan__titre">Première annonce explicite de la passion et de la résurrection, protestation et réprimande de Pierre</p><p class="plan__marqueur"><span class="mot__label">Marqueur</span> formule charnière matthéenne <i>Apo tote ērxato</i> (« Dès lors [...] commença », 16.21, écho de 4.17), nécessité divine (<i>dei</i>) et retournement brusque de Jésus (<i>ho de strapheis</i>, 16.23).</p></div></li><li><p class="plan__ref"><span>Matthieu</span> <span>16.24-⁠28</span></p><div class="plan__corps"><p class="plan__titre">Conditions de la vie de disciple, paradoxe de la vie perdue et trouvée, retour en gloire et aperçu promis</p><p class="plan__marqueur"><span class="mot__label">Marqueur</span> transition immédiate <i>Tote</i> (16.24), triple impératif du disciple, chaîne explicative de trois <i>gar</i> (« car », 16.25, 26, 27) et formule solennelle <i>amēn legō hymin</i> ouvrant sur 17.1 (16.28).</p></div></li></ol></div><div class="grille__marge"><h3 class="marge__titre">Observations grammaticales</h3><dl class="observations"><div><dt>Matthieu 16.1 et 16.4</dt><dd>En 16.1, un seul article défini nominatif masculin pluriel <i>hoi</i> gouverne les deux groupes (<i>hoi Pharisaioi kai Saddoukaioi</i>), soulignant leur coalition inhabituelle en un seul front hostile (2315). Le participe présent actif <i>peirazontes</i> a une valeur probable de but ou concomitante (« pour l'éprouver »). En 16.4, le participe aoriste actif <i>katalipōn</i> joint à l'aoriste <i>apēlthen</i> (« les ayant abandonnés, il s'en alla ») marque une rupture nette.</dd></div><div><dt>Matthieu 16.15-⁠16</dt><dd>Deux pronoms personnels emphatiques placés en tête structurent le dialogue : <i>Hymeis de</i> (nominatif pluriel, « Et vous », 16.15) adresse la question à tous les Douze, et <i>Sy ei</i> (nominatif singulier, « Tu es », 16.16) introduit la réponse de Simon Pierre. L'accumulation de quatre articles définis dans <i>ho Christos ho Huios tou Theou tou zōntos</i> (avec le participe présent génitif <i>zōntos</i>, « vivant ») confère à la confession son caractère unique et absolu.</dd></div><div><dt>Matthieu 16.18-⁠19</dt><dd>Au verset 18, Jésus passe du nom masculin <i>Petros</i> au groupe démonstratif féminin au datif <i>epi tautē tē petra</i> (« sur ce roc »), suivi des futurs indicatifs actifs <i>oikodomēsō</i> (« je bâtirai ») et <i>ou katischysousin autēs</i> (génitif féminin singulier renvoyant à <i>tēn ekklēsian</i>). Au verset 19, après les deux subjonctifs aoristes conditionnels <i>ho ean dēsēs</i> et <i>ho ean lysēs</i>, les deux futurs antérieurs périphrastiques <i>estai dedemenon</i> et <i>estai lelymenon</i> (futur <i>estai</i> + participe parfait moyen/passif neutre singulier) expriment un état déjà établi dans les cieux (« aura été lié [...] aura été délié », comme le rend la S21), indiquant que l'autorité exercée sur la terre ratifie ce que le ciel a déjà décrété (2319, 2321).</dd></div><div><dt>Matthieu 16.21-⁠22</dt><dd>La locution <i>Apo tote ērxato</i> (« Dès lors [il] commença », aoriste moyen de <i>archomai</i>) reprend mot pour mot la charnière de 4.17 (2320). L'indicatif présent impersonnel <i>dei</i> (« il faut ») gouverne quatre infinitifs aoristes en progression : deux actifs (<i>apelthein</i>, <i>pathein</i>) puis deux passifs (<i>apoktanthēnai</i>, « être mis à mort », et <i>egerthēnai</i>, « être ressuscité »). Au verset 22, la double négation emphatique <i>ou mē</i> jointe au futur <i>estai</i> (<i>ou mē estai soi touto</i>) traduit l'opposition catégorique de Pierre.</dd></div><div><dt>Matthieu 16.24</dt><dd>Après la protase conditionnelle réelle <i>Ei tis thelei</i> (« Si quelqu'un veut »), trois impératifs à la troisième personne du singulier définissent la suite du Christ : deux impératifs aoristes (<i>aparnēsasthō</i>, moyen, « qu'il renonce »; <i>aratō</i>, actif, « qu'il se charge »), qui présentent l'acte décisif en bloc (sans signifier à eux seuls « une fois pour toutes »), suivis d'un impératif présent actif (<i>akoloutheitō</i>, « qu'il me suive »), qui exprime la fidélité continue du disciple sur ce chemin (2321).</dd></div><div><dt>Matthieu 16.27-⁠28</dt><dd>En 16.27, la périphrase <i>mellei ... erchesthai</i> (présent indicatif de <i>mellō</i> + infinitif présent) annonce la venue certaine et imminente dans le plan divin, suivie du futur <i>apodōsei</i> (« il rendra ») selon <i>tēn praxin</i> (singulier collectif : la conduite d'ensemble). En 16.28, la double négation <i>ou mē</i> avec le subjonctif aoriste moyen <i>geusōntai</i> (« ne goûteront nullement la mort ») est limitée par <i>heōs an idōsin</i> (subjonctif aoriste actif) et le participe présent <i>erchomenon</i> (« venant dans son règne »).</dd></div></dl></div></div>
+</article>
+<div class="divider" aria-hidden="true"><span>◆</span></div>
+<article class="section reveal" id="mots-cles">
+<header class="sec-head"><p class="kicker">Vocabulaire</p><h2 class="sec-title">Étude des mots-clés</h2><p class="ref">Cinq mots-clés</p></header>
+<p class="lead">Cinq mots portent le poids théologique du passage. Le sens vient du lexique; les versions montrent des rendus, non le sens.</p><nav class="mots-index" aria-label="Mots étudiés"><a href="#mot-1">roc</a><a href="#mot-2">Eglise</a><a href="#mot-3">séjour des morts</a><a href="#mot-4">scandale</a><a href="#mot-5">renonce</a></nav><p class="mots-legende">Traductions comparées : en relief, les versions qui s'écartent de la NEG79.</p><div class="mots-cartes"><article class="mot" id="mot-1"><header class="mot__tete"><h3 class="mot__fr">roc</h3><p class="mot__translit">petra (et Petros)</p></header><p class="mot__sens"><span class="mot__label">Sens littéral</span>rocher, massif rocheux, falaise</p><p class="mot__champ"><span class="mot__label">Lexique · Thayer</span>Pour <i>petra</i> (G4073), Thayer donne « un roc, un banc rocheux, une falaise » (Septante pour l'hébreu <i>sela'</i> et <i>tsûr</i>), employé au propre (Matthieu 7.24; 27.51, 60) ou pour une grosse pierre (Romains 9.33; 1 Pierre 2.8); sous le sens métaphorique, il range Matthieu 16.18 (un homme semblable à un roc par sa fermeté), tout en signalant que des interprètes jugent importante la distinction généralement observée en grec classique entre <i>petra</i> (roc massif vivant) et <i>petros</i> (fragment détaché mais grand), alors que d'autres expliquent le changement de genre par la référence d'abord personnelle puis matérielle. Pour <i>Petros</i> (G4074), Thayer donne un nom propre appellatif signifiant « une pierre, un roc, un escarpement », correspondant à l'araméen <i>Kēphas</i> (Jean 1.42) et donné comme surnom à Simon.<span class="mot__label" style="margin-top:.9rem">Lecture retenue</span>Dans le sermon 2319, MacArthur note que la lecture protestante traditionnelle distingue <i>Petros</i> (pierre au masculin) et <i>petra</i> (massif rocheux) pour identifier le roc à la confession de Pierre en 16.16, lecture qu'il juge recevable; il penche toutefois lui-même vers le rapprochement avec Éphésiens 2.20, où l'Église est édifiée sur le fondement des apôtres et des prophètes : <i>Petros</i> étant au masculin parce qu'il s'agit d'un homme, Jésus peut viser Pierre comme représentant du collège apostolique, fondement non par un rang ou une primauté (explicitement démentie par 18.1-⁠4, 20.20-⁠28 et 1 Pierre 5.1-⁠5), mais par la révélation divine qu'il confesse et proclame (Actes 2.42; 1 Corinthiens 3.11), de sorte que les deux lectures convergent. C'est une décision d'interprétation fondée sur le contexte canonique.</p><ul class="mot__trad" aria-label="Traductions comparées"><li class="ecart"><b>S21</b> rocher</li><li><b>NEG79</b> roc</li><li><b>Darby</b> roc</li><li class="ecart"><b>LSG</b> pierre</li><li class="ecart"><b>NBS</b> pierre</li></ul></article><article class="mot" id="mot-2"><header class="mot__tete"><h3 class="mot__fr">Eglise</h3><p class="mot__translit">ekklēsian (ekklēsia)</p></header><p class="mot__sens"><span class="mot__label">Sens littéral</span>assemblée convoquée, rassemblement</p><p class="mot__champ"><span class="mot__label">Lexique · Thayer</span>Thayer définit <i>ekklēsia</i> (étymologie : de <i>ekklētos</i>, « appelé dehors », et <i>ekkaleō</i>) comme une assemblée de citoyens convoqués hors de leurs demeures dans un lieu public : (1) chez les Grecs, l'assemblée civique délibérante (Actes 19.39); (2) dans la Septante, souvent l'équivalent de l'hébreu <i>qahal</i>, l'assemblée d'Israël, surtout pour un rassemblement sacré (Deutéronome 31.30; Actes 7.38); (3) toute foule réunie par hasard ou en tumulte (Actes 19.32, 41); (4) au sens chrétien, l'assemblée locale (Matthieu 18.17), l'ensemble universel des chrétiens (où Thayer range Matthieu 16.18) et l'assemblée céleste des fidèles (Hébreux 12.23).<span class="mot__label" style="margin-top:.9rem">Lecture retenue</span>Dans les sermons 2318 et 2319, MacArthur relève qu'il s'agit de la toute première occurrence du mot dans le Nouveau Testament (il ne reparaît dans les Évangiles qu'en 18.17) et choisit de le lire ici en un sens général et non technique, équivalent à l'hébreu/araméen <i>qahal</i> (« assemblée ») comme en Actes 7.38, Actes 19.32 et Hébreux 12.23, mis en parallèle avec « le royaume des cieux » au verset 19 : Jésus promet de continuer à rassembler son peuple racheté malgré le rejet d'Israël, l'usage technique propre à l'Église du Nouveau Testament se précisant ensuite dans les Actes et les épîtres. Cette lecture va au-delà du classement de Thayer sur 16.18 et constitue une décision d'interprétation assumée par MacArthur (2318, 2319).</p><ul class="mot__trad" aria-label="Traductions comparées"><li class="ecart"><b>S21</b> Église</li><li><b>NEG79</b> Eglise</li><li class="ecart"><b>Darby</b> assemblée</li><li class="ecart"><b>LSG</b> Église</li><li><b>NBS</b> Eglise</li></ul></article><article class="mot" id="mot-3"><header class="mot__tete"><h3 class="mot__fr">séjour des morts</h3><p class="mot__translit">hadou (hadēs)</p></header><p class="mot__sens"><span class="mot__label">Sens littéral</span>le royaume des morts, l'invisible (Hadès)</p><p class="mot__champ"><span class="mot__label">Lexique · Thayer</span>Thayer distingue (1) chez Homère le nom propre du dieu des régions inférieures et (2) l'appellatif désignant le monde souterrain, le royaume des morts. Dans la Septante, le mot rend presque toujours l'hébreu <i>shĕ'ōl</i>; en grec biblique, il désigne le lieu obscur et profond, réceptacle commun des esprits séparés du corps (Luc 16.23; Actes 2.27, 31), distinct de la géhenne. Thayer cite explicitement <i>pylai hadou</i> en Matthieu 16.18 (en renvoyant à Job 38.17) et <i>kleis tou hadou</i> en Apocalypse 1.18.<span class="mot__label" style="margin-top:.9rem">Lecture retenue</span>MacArthur suit pleinement le lexique : <i>hadēs</i> correspond au <i>shĕ'ōl</i> de l'Ancien Testament (Ésaïe 38.10; Job; Psaumes) et désigne la tombe, le royaume des morts, et non les tourments de l'enfer final (2319, 2320). Parce que des portes ne sont pas des armes offensives mais des barreaux qui retiennent captifs, la promesse signifie que la mort elle-même, fût-ce le martyre de Christ et des siens, ne pourra retenir son peuple ni arrêter son œuvre : c'est une promesse de résurrection garantie par celui qui détient les clés de la mort et du séjour des morts (Actes 2.24; 1 Corinthiens 15.55; Hébreux 2.14; Apocalypse 1.18; 2319).</p><ul class="mot__trad" aria-label="Traductions comparées"><li><b>S21</b> séjour des morts</li><li><b>NEG79</b> séjour des morts</li><li class="ecart"><b>Darby</b> hadès</li><li><b>LSG</b> séjour des morts</li><li><b>NBS</b> séjour des morts</li></ul></article><article class="mot" id="mot-4"><header class="mot__tete"><h3 class="mot__fr">scandale</h3><p class="mot__translit">skandalon</p></header><p class="mot__sens"><span class="mot__label">Sens littéral</span>détente d'un piège, pierre d'achoppement</p><p class="mot__champ"><span class="mot__label">Lexique · Thayer</span>Thayer indique qu'il s'agit d'un terme proprement biblique et ecclésiastique (pour <i>skandalēthron</i>), traduisant dans la Septante l'hébreu <i>mōqēsh</i> (lacet, piège) et <i>mikshōl</i> (obstacle) : (a) au propre, la baguette mobile ou détente d'un piège, un piège ou tout obstacle placé sur le chemin pour faire trébucher (Lévitique 19.14); (b) au figuré, toute personne ou chose qui attire dans l'erreur ou le péché, en citant expressément Matthieu 16.23 pour une personne (en précisant qu'il s'agit de la nature de l'acte de Pierre, non d'un effet sur Jésus).<span class="mot__label" style="margin-top:.9rem">Lecture retenue</span>MacArthur reprend exactement cette image du piège tendu pour faire tomber et détruire : en voulant détourner Jésus de Jérusalem et de la croix selon un raisonnement purement humain, Pierre devient l'instrument par lequel Satan renouvelle la tentation du désert (Matthieu 4) et tend un piège au Messie (2320). Le rendu de la S21 (« piège ») et de la NBS (« cause de chute ») restitue mieux cette image concrète que le terme vieilli « scandale ».</p><ul class="mot__trad" aria-label="Traductions comparées"><li class="ecart"><b>S21</b> piège</li><li><b>NEG79</b> scandale</li><li><b>Darby</b> scandale</li><li><b>LSG</b> scandale</li><li class="ecart"><b>NBS</b> cause de chute</li></ul></article><article class="mot" id="mot-5"><header class="mot__tete"><h3 class="mot__fr">renonce</h3><p class="mot__translit">aparnēsasthō (aparneomai)</p></header><p class="mot__sens"><span class="mot__label">Sens littéral</span>nier, désavouer, rompre toute relation avec</p><p class="mot__champ"><span class="mot__label">Lexique · Thayer</span>Verbe déponent signifiant pour Thayer « nier, renier » : avec un accusatif de personne, affirmer qu'on n'a aucune connaissance ni relation avec quelqu'un (comme Pierre reniant Jésus en Matthieu 26.34-⁠35, 75); avec le pronom réfléchi <i>heauton</i>, « s'oublier soi-même, perdre de vue sa propre personne et ses propres intérêts », en citant expressément Matthieu 16.24, Marc 8.34 et Luc 9.23.<span class="mot__label" style="margin-top:.9rem">Lecture retenue</span>MacArthur donne au verbe toute la force du désaveu : se renier soi-même, c'est refuser toute association avec le moi charnel, dire de soi ce que Pierre dira de Jésus (« Je ne connais pas cet homme »), reconnaître sa faillite spirituelle complète (Matthieu 5.3; Romains 7.18) et rejeter toute autosuffisance pour se soumettre à la seigneurie de Christ, tant à l'entrée du salut que dans la vie quotidienne du disciple (2321). Le lexique et l'exposition concordent, la lecture de MacArthur rattachant directement cet impératif à la nature de la foi salvatrice.</p><ul class="mot__trad" aria-label="Traductions comparées"><li><b>S21</b> renonce</li><li><b>NEG79</b> renonce</li><li class="ecart"><b>Darby</b> se renonce</li><li><b>LSG</b> renonce</li><li class="ecart"><b>NBS</b> se renie</li></ul></article></div>
+</article>
+<div class="divider" aria-hidden="true"><span>◆</span></div>
+<article class="section reveal" id="commentateurs">
+<header class="sec-head"><p class="kicker">Perspective MacArthur</p><h2 class="sec-title">Apports des commentateurs</h2><p class="ref">Matthieu 16</p></header>
+<div class="grille"><div class="grille__tete"><p class="lead">Matthieu 16 oppose l'aveuglement incorrigible des chefs d'Israël à la lumière souverainement révélée aux disciples, pour établir la confession fondatrice du christianisme (« Tu es le Christ, le Fils du Dieu vivant ») et montrer que la construction invincible de l'Église passe nécessairement par la croix du Roi, le renoncement du disciple et la gloire certaine de son retour (2315 à 2322).</p></div><aside class="grille__marge grille__marge--collante"><nav class="sommaire" aria-label="Dans cette section"><p class="sommaire__titre">Dans cette section</p><ol><li><a href="#t1-matthieu-16-1-12-deux-formes-d-aveuglement-spirituel"><span class="sommaire__ref">Matthieu 16.1-⁠12</span><span class="sommaire__lib">Deux formes d'aveuglement spirituel</span></a></li><li><a href="#t2-matthieu-16-13-17-la-confession-supreme-et-sa-source-celeste"><span class="sommaire__ref">Matthieu 16.13-⁠17</span><span class="sommaire__lib">La confession suprême et sa source céleste</span></a></li><li><a href="#t3-matthieu-16-18-20-l-eglise-que-christ-batit"><span class="sommaire__ref">Matthieu 16.18-⁠20</span><span class="sommaire__lib">L'Église que Christ bâtit</span></a></li><li><a href="#t4-matthieu-16-21-23-le-plan-divin-de-la-croix-contre-la-pensee-des-hommes"><span class="sommaire__ref">Matthieu 16.21-⁠23</span><span class="sommaire__lib">Le plan divin de la croix contre la pensée des hommes</span></a></li><li><a href="#t5-matthieu-16-24-28-le-paradoxe-du-disciple-et-l-apercu-du-retour-en-gloire"><span class="sommaire__ref">Matthieu 16.24-⁠28</span><span class="sommaire__lib">Le paradoxe du disciple et l'aperçu du retour en gloire</span></a></li></ol></nav><details class="sources"><summary><span class="sources__niveau">Niveau 1</span>Sources de l'exposition : huit sermons Grace to You</summary><div class="sources__corps"><p>Niveau 1 : sermons Grace to You sur Matthieu 16 (2315 à 2322) et introduction de la MacArthur Study Bible</p><div class="table-wrap"><table class="mots"><thead><tr><th scope="col">Code</th><th scope="col">Sermon</th><th scope="col">Passage</th></tr></thead><tbody><tr><th scope="row"><span class="mot-fr">2315</span></th><td><a href="https://www.gty.org/sermons/2315" target="_blank" rel="noopener">Dealing with Spiritual Blindness, Part 1</a></td><td>Mt 16.1-⁠4</td></tr><tr><th scope="row"><span class="mot-fr">2316</span></th><td><a href="https://www.gty.org/sermons/2316" target="_blank" rel="noopener">Dealing with Spiritual Blindness, Part 2</a></td><td>Mt 16.5-⁠12</td></tr><tr><th scope="row"><span class="mot-fr">2317</span></th><td><a href="https://www.gty.org/sermons/2317" target="_blank" rel="noopener">The Supreme Confession</a></td><td>Mt 16.13-⁠17</td></tr><tr><th scope="row"><span class="mot-fr">2318</span></th><td><a href="https://www.gty.org/sermons/2318" target="_blank" rel="noopener">Church that Christ Builds, The Part 1</a></td><td>Mt 16.18-⁠20</td></tr><tr><th scope="row"><span class="mot-fr">2319</span></th><td><a href="https://www.gty.org/sermons/2319" target="_blank" rel="noopener">Church that Christ Builds, The Part 2</a></td><td>Mt 16.18-⁠20</td></tr><tr><th scope="row"><span class="mot-fr">2320</span></th><td><a href="https://www.gty.org/sermons/2320" target="_blank" rel="noopener">Offending Christ</a></td><td>Mt 16.21-⁠23</td></tr><tr><th scope="row"><span class="mot-fr">2321</span></th><td><a href="https://www.gty.org/sermons/2321" target="_blank" rel="noopener">Winning by Losing: The Paradox of Discipleship</a></td><td>Mt 16.24-⁠28</td></tr><tr><th scope="row"><span class="mot-fr">2322</span></th><td><a href="https://www.gty.org/sermons/2322" target="_blank" rel="noopener">Preview of the Second Coming, Part 1</a></td><td>Mt 16.27-⁠28</td></tr></tbody></table></div></div></details></aside><div class="grille__texte"><div class="body"><h3 class="intertitre" id="t1-matthieu-16-1-12-deux-formes-d-aveuglement-spirituel"><span class="intertitre__ref">Matthieu 16.1-⁠12</span>Deux formes d'aveuglement spirituel</h3><p>Dans les sermons 2315 et 2316, MacArthur lit 16.1-⁠12 comme une seule unité sur l'aveuglement spirituel universel de l'humanité déchue (triplement aveuglée par le péché, par Satan en 2 Corinthiens 4.3-⁠4 et par le jugement souverain de Dieu en Luc 19.42), en distinguant les aveugles qui ne verront jamais (16.1-⁠4) des aveugles que le Seigneur fait voir (16.5-⁠12). Les pharisiens et les sadducéens, unis malgré leurs haines doctrinales et sociales sous un seul article grec, illustrent quatre traits de l'aveuglement définitif : ils cherchent la compagnie des ténèbres, maudissent la lumière en réclamant un signe céleste pour discréditer Jésus après tant de miracles, s'enfoncent dans l'obscurité en sachant lire le ciel météo sans discerner les <i>kairoi</i> du Royaume, et subissent l'abandon judiciaire de Jésus (« Puis il les quitta, et s’en alla », 16.4), ne recevant d'autre signe que celui de Jonas, type de la résurrection (12.39-⁠40; 2315). À l'inverse, les disciples, bien que lents et englués au niveau matériel après avoir oublié le pain (16.5-⁠7), suivent la lumière sur l'autre rive et sont patiemment instruits par le Seigneur jusqu'à comprendre que le « levain » (influence ancienne qui fermente toute la pâte) désigne l'enseignement corrupteur du légalisme hypocrite des pharisiens (Luc 12.1), du libéralisme rationaliste des sadducéens (Actes 23.6-⁠8) et du sécularisme d'Hérode (Marc 8.15; 2316).</p><h3 class="intertitre" id="t2-matthieu-16-13-17-la-confession-supreme-et-sa-source-celeste"><span class="intertitre__ref">Matthieu 16.13-⁠17</span>La confession suprême et sa source céleste</h3><p>Le sermon 2317 présente la scène de Césarée de Philippe comme « l'examen final » de deux ans et demi de formation, concentré en une question unique dont dépend la destinée éternelle : « Et vous, leur dit-il, qui dites-vous que je suis? » (16.15). La première question fait ressortir l'insuffisance des opinions humaines les plus élogieuses (Jean-Baptiste, Élie, Jérémie ou un prophète), qui reconnaissent toutes un précurseur doté d'un pouvoir surnaturel mais refusent sa messianité. Par la voix de Simon Pierre, porte-parole du groupe, les Douze prononcent la confession formelle et sans réserve : « Tu es le Christ, le Fils du Dieu vivant » (16.16), affirmant à la fois sa charge de Messie promis et son égalité d'essence avec le seul Dieu vivant face aux idoles mortes comme Pan (2317). Jésus prononce alors une béatitude sur « Simon, fils de Jonas » (son ancien nom humain, soulignant son impuissance naturelle) : cette connaissance ne vient pas de la chair et du sang mais de la révélation souveraine du Père céleste (cf. 11.27), communiquée concrètement par la présence, les paroles, les œuvres et la seigneurie même de Jésus sur tout le système sabbatique et jubiléen d'Israël (12.8; Lévitique 23 et 25; Luc 4.16-⁠21; 2317).</p><h3 class="intertitre" id="t3-matthieu-16-18-20-l-eglise-que-christ-batit"><span class="intertitre__ref">Matthieu 16.18-⁠20</span>L'Église que Christ bâtit</h3><p>Dans les sermons 2318 et 2319, MacArthur organise 16.18-⁠20 autour de sept marques de l'Église bâtie par Christ : sa certitude (« je bâtirai », promesse divine inébranlable qui continue son œuvre malgré le rejet apparent), son intimité (« mon Eglise », possession personnelle acquise par son sang, Actes 20.28), son identité et sa continuité (<i>ekklēsia</i> lu ici au sens général et non technique d'assemblée des rachetés correspondant au <i>qahal</i> et mis en parallèle avec le royaume des cieux en 16.19, 2318, 2319), son fondement, son invincibilité, son autorité et sa nature spirituelle. Sur le roc de 16.18, MacArthur rejette catégoriquement toute idée de papauté ou de primauté de Pierre (démentie par 18.1-⁠4, 20.20-⁠28 et 1 Pierre 5.1-⁠5), juge recevable la distinction protestante entre <i>Petros</i> et <i>petra</i> renvoyant à la confession de 16.16, mais montre que le texte s'accorde tout autant avec Éphésiens 2.20 : Pierre représente les apôtres devenus pierres de fondation par la révélation divine qu'ils confessent et enseignent sur Christ, seul véritable fondement (1 Corinthiens 3.11; Actes 2.42; 2319). Les « portes du séjour des morts » (<i>hadēs</i>, le royaume de la mort) ne sont pas des armes d'assaut mais des barreaux incapables de retenir captif le peuple de Christ, promesse de résurrection et de victoire sur le martyre (Actes 2.24; Apocalypse 1.18; 2319). Les « clés du royaume » et l'autorité de lier (interdire / retenir les péchés) et de délier (permettre / déclarer pardonnés), étendues à tous les apôtres (Jean 20.23) puis à toute l'assemblée (Matthieu 18.17-⁠18), reposent exclusivement sur l'application de la Parole révélée, ratifiant sur terre ce que le ciel a déjà statué (futurs antérieurs périphrastiques, 2319). L'ordre de silence du verset 20 protège enfin la nature spirituelle de sa mission contre les attentes politiques déformées des foules (2319).</p><h3 class="intertitre" id="t4-matthieu-16-21-23-le-plan-divin-de-la-croix-contre-la-pensee-des-hommes"><span class="intertitre__ref">Matthieu 16.21-⁠23</span>Le plan divin de la croix contre la pensée des hommes</h3><p>Le sermon 2320 relève le tournant structurel marqué par « Dès lors Jésus commença » (16.21, parallèle à 4.17) : Jésus inaugure l'instruction privée des Douze sur le <i>dei</i>, le « il faut » éternel de Dieu commandé par le péché humain, l'exigence d'expiation par le sang, le décret divin et la prophétie, en quatre étapes précises (aller à Jérusalem, souffrir de la part du sanhédrin, être mis à mort et ressusciter le troisième jour). Incapable d'entendre la résurrection tant l'idée d'un Messie exécuté choque ses attentes de gloire immédiate, Pierre entraîne Jésus à part et le reprend avec présomption (« A Dieu ne plaise, Seigneur! »). Jésus décèle aussitôt la voix du tentateur qui, dès Matthieu 4, cherchait à lui offrir la couronne sans la croix : le même disciple qui venait d'être porte-parole du Père devient au verset suivant un <i>skandalon</i> (piège satanique) parce qu'il pense selon les hommes (la gloire sans douleur) plutôt que selon Dieu (la souffrance avant la gloire, 2320).</p><h3 class="intertitre" id="t5-matthieu-16-24-28-le-paradoxe-du-disciple-et-l-apercu-du-retour-en-gloire"><span class="intertitre__ref">Matthieu 16.24-⁠28</span>Le paradoxe du disciple et l'aperçu du retour en gloire</h3><p>Dans le sermon 2321, MacArthur expose 16.24-⁠28 selon quatre temps : le principe (16.24), le paradoxe (16.25-⁠26), la parousie (16.27) et l'aperçu promis (16.28). Venir après Christ, tant à la conversion que dans toute la vie chrétienne, exige le renoncement radical au moi charnel (<i>aparneomai</i>), la disposition à porter sa croix (opprobre, persécution, voire martyre) et l'obéissance fidèle continue; vouloir préserver son confort terrestre conduit à perdre son âme pour toujours, tandis que perdre sa vie pour Christ la sauve éternellement (2321). Le sermon 2322 (<i>Preview of the Second Coming, Part 1</i>), qui ouvre la trilogie inter-chapitres 2322-⁠2324 avec Matthieu 17.1-⁠13, approfondit 16.27-⁠28 : première annonce explicite du retour glorieux du Fils de l'homme (Daniel 7.13-⁠14; Matthieu 24.30), le verset 27 est à la fois promesse consolante pour le disciple souffrant et avertissement redoutable pour l'incrédule, les œuvres constituant le critère objectif qui atteste devant Dieu la réalité ou l'absence de la foi salvatrice (Romains 2.6-⁠10; 2321, 2322). Quant au verset 28, MacArthur réfute les identifications à la résurrection, à la Pentecôte, à l'an 70 ou à une venue spirituelle : en rendant <i>basileia</i> par « majesté royale », il montre que les trois synoptiques enchaînent immédiatement sur la Transfiguration (17.1-⁠13), où « quelques-uns » (Pierre, Jacques et Jean) reçoivent six jours plus tard un aperçu oculaire de la gloire du second avènement (2 Pierre 1.16-⁠18; Jean 1.14; 2322).</p></div><p class="marge__titre">Indices du texte</p><ul class="points"><li><b>Matthieu 16.1-⁠4 et 16.5-⁠12.</b> L'opposition structurelle entre les chefs qui exigent un signe et que Jésus abandonne (16.4) et les disciples qui le suivent sur l'autre rive et parviennent enfin à comprendre (<i>tote synēkan</i>, 16.12) fonde directement le contraste entre deux aveuglements spirituels.</li><li><b>Matthieu 16.15-⁠17.</b> La déclaration de Jésus (« ce ne sont pas la chair et le sang qui t’ont révélé cela, mais c’est mon Père qui est dans les cieux ») attribue explicitement la confession de 16.16 à une révélation souveraine de Dieu plutôt qu'à la perspicacité humaine de Simon.</li><li><b>Matthieu 16.18-⁠19.</b> Le parallèle immédiat entre « mon Eglise » (16.18) et « les clés du royaume des cieux » (16.19), joint aux futurs antérieurs périphrastiques <i>estai dedemenon</i> et <i>estai lelymenon</i>, appuie la nature déléguée et soumise au ciel de l'autorité exercée par l'assemblée fondée sur la révélation apostolique.</li><li><b>Matthieu 16.21-⁠23.</b> L'impersonnel <i>dei</i> (« il fallait ») placé en tête des quatre étapes de la passion puis le motif « car tes pensées ne sont pas les pensées de Dieu, mais celles des hommes » (16.23) démontrent que la croix n'est pas un accident mais le décret divin auquel s'oppose toute sagesse charnelle.</li><li><b>Matthieu 16.24-⁠27.</b> La chaîne des trois « car » (<i>gar</i>, 16.25, 26, 27) rattache directement le triple impératif du disciple (renoncer à soi, prendre sa croix, suivre) au paradoxe de la vie sauvée ou perdue et au jugement eschatologique lors du retour du Fils de l'homme.</li><li><b>Matthieu 16.28 et 17.1-⁠2.</b> L'enchaînement immédiat « Six jours après, Jésus prit avec lui Pierre, Jacques, et Jean » (17.1), identique dans les trois synoptiques, identifie sans rupture textuelle les « quelques-uns » promis en 16.28 aux trois témoins oculaires de la Transfiguration.</li></ul></div></div>
+</article>
+<div class="divider" aria-hidden="true"><span>◆</span></div>
+<article class="section reveal" id="renvois">
+<header class="sec-head"><p class="kicker">Échos bibliques</p><h2 class="sec-title">Renvois et passages parallèles</h2><p class="ref">Sept passages</p></header>
+<p class="lead">Sept passages éclairent le texte.</p><div class="renvois"><article class="renvoi"><div class="renvoi__head"><span class="renvoi__ref">Matthieu 12.39-⁠40</span><span class="renvoi__tag">Parallèle direct</span></div><p class="renvoi__desc">Jésus y répond déjà dans les mêmes termes : « Une génération méchante et adultère demande un miracle; il ne lui sera donné d’autre miracle que celui du prophète Jonas. Car, de même que Jonas fut trois jours et trois nuits dans le ventre d’un grand poisson, de même le Fils de l’homme sera trois jours et trois nuits dans le sein de la terre. » Ce parallèle explicite le sens typologique du signe de Jonas en 16.4 : la mort et la résurrection de Christ (2315, 2320).</p></article><article class="renvoi"><div class="renvoi__head"><span class="renvoi__ref">Marc 8.11-⁠9.1 et Luc 9.18-⁠27</span><span class="renvoi__tag">Parallèle direct</span></div><p class="renvoi__desc">Les récits synoptiques complètent chaque séquence de Matthieu 16 : Marc mentionne le profond soupir de Jésus devant l'incrédulité des pharisiens (Marc 8.12), un seul pain dans la barque (Marc 8.14) et le levain d'Hérode (Marc 8.15; 2315, 2316), tandis que Luc précise que Jésus priait à l'écart avant l'examen de Césarée de Philippe (Luc 9.18) et ajoute le mot « chaque jour » au port de la croix (Luc 9.23; 2317, 2321).</p></article><article class="renvoi"><div class="renvoi__head"><span class="renvoi__ref">Daniel 7.13-⁠14</span><span class="renvoi__tag">Citation ou allusion</span></div><p class="renvoi__desc">L'autodésignation « Fils de l’homme » (16.13) et l'annonce « le Fils de l’homme doit venir dans la gloire de son Père, avec ses anges » (16.27) reprennent en forme propre à Jésus l'imagerie de la vision araméenne du texte massorétique et de sa traduction grecque (Septante/Théodotion) en Daniel 7.9-⁠14. Dans son contexte source, l'Ancien des jours siège avec des myriades d'anges pour le jugement et remet au Fils de l'homme venant sur les nuées une domination et un règne éternels; Jésus se l'applique directement pour annoncer son retour judiciaire et glorieux (2317, 2322).</p></article><article class="renvoi"><div class="renvoi__head"><span class="renvoi__ref">Ésaïe 38.10 et Job 38.17</span><span class="renvoi__tag">Arrière-plan AT</span></div><p class="renvoi__desc">L'expression « les portes du séjour des morts » (<i>pylai hadou</i>, 16.18) reprend une formule vétérotestamentaire courante (portes du schéol / de la mort, traduite <i>pylai hadou</i> ou <i>pylōroi hadou</i> dans la Septante) désignant l'emprise de la mort dont Christ affirme que son Église sera délivrée par la résurrection (2319, 2320).</p></article><article class="renvoi"><div class="renvoi__head"><span class="renvoi__ref">Éphésiens 2.20 et 1 Corinthiens 3.11</span><span class="renvoi__tag">Lien thématique</span></div><p class="renvoi__desc">Paul décrit l'Église comme édifiée sur le fondement des apôtres et des prophètes, Jésus-Christ étant la pierre angulaire et l'unique fondement (1 Corinthiens 3.11) : MacArthur rapproche ces deux textes de Matthieu 16.18 pour montrer que Pierre représente le collège apostolique fondateur par l'enseignement révélé qu'il confesse sur Christ, sans aucune primauté personnelle (2319).</p></article><article class="renvoi"><div class="renvoi__head"><span class="renvoi__ref">Matthieu 18.17-⁠18</span><span class="renvoi__tag">Lien thématique</span></div><p class="renvoi__desc">Seul autre emploi du mot <i>ekklēsia</i> dans les Évangiles, Matthieu 18.17-⁠18 étend à toute l'assemblée locale la promesse de lier et de délier (« Je vous le dis en vérité, tout ce que vous lierez sur la terre sera lié dans le ciel, et tout ce que vous délierez sur la terre sera délié dans le ciel », 18.18), confirmant que l'autorité des clés en 16.19 n'est pas un privilège exclusif de Pierre (2319).</p></article><article class="renvoi"><div class="renvoi__head"><span class="renvoi__ref">Matthieu 17.1-⁠2 et 2 Pierre 1.16-⁠18</span><span class="renvoi__tag">Lien thématique</span></div><p class="renvoi__desc">Six jours après 16.28 (« Six jours après, Jésus prit avec lui Pierre, Jacques, et Jean, son frère [...] Il fut transfiguré devant eux; son visage resplendit comme le soleil », 17.1-⁠2), trois disciples reçoivent l'aperçu promis de la majesté royale du Fils de l'homme, témoignage que Pierre lui-même invoque en 2 Pierre 1.16-⁠18 comme garantie oculaire de la puissance et de l'avènement de Christ (2322).</p></article></div>
+</article>
+<div class="divider" aria-hidden="true"><span>◆</span></div>
+<article class="section reveal" id="themes">
+<header class="sec-head"><p class="kicker">Doctrine</p><h2 class="sec-title">Thèmes théologiques</h2><p class="ref">Cinq axes</p></header>
+<p class="lead">Pour chaque thème, ce que le texte affirme, puis ce qu'il demande à l'assemblée.</p><div class="themes"><section class="theme"><h3 class="theme__title">L'aveuglement humain et la révélation souveraine du Père</h3><div class="theme__grid"><div class="theme__part"><p class="theme__label">Dans le texte</p><p>Les pharisiens et les sadducéens ne peuvent discerner « les signes des temps » (16.3) et sont quittés par Jésus (16.4); même les disciples sont repris comme « gens de peu de foi » (16.8) avant de comprendre par son enseignement (16.12); et la confession de Pierre (« Tu es le Christ, le Fils du Dieu vivant », 16.16) ne provient pas de la chair et du sang (16.17), mais de « mon Père qui est dans les cieux » (16.17).</p></div><div class="theme__part"><p class="theme__label">Ancrage doctrinal</p><p>Anthropologie, sotériologie et pneumatologie : incapacité spirituelle de l'homme déchu, révélation souveraine du Père et ministère d'illumination du Saint-Esprit (<i>Biblical Doctrine</i>; 2315, 2316, 2317).</p></div><div class="theme__part"><p class="theme__label">Révélation progressive</p><p>Les prophètes avaient déjà annoncé l'endurcissement d'un peuple ayant des yeux pour ne pas voir (Ésaïe 6.9-⁠10; Matthieu 13.14-⁠15); Matthieu 16 montre que la connaissance salvatrice de Christ vient du Père par la présence du Fils, ce que Paul développera ensuite comme œuvre de l'Esprit ouvrant les cœurs à l'Évangile (1 Corinthiens 2.9-⁠14; 2 Corinthiens 4.3-⁠6).</p></div><div class="theme__part theme__part--app"><p class="theme__label">Pour votre assemblée</p><p>Une assemblée ne doit ni s'étonner que le monde rejette des preuves abondantes, ni s'enorgueillir de sa propre foi : la lucidité spirituelle est un don humble qui se nourrit dans l'écoute assidue de la Parole sous la lumière de l'Esprit et dans la vigilance face au levain du légalisme, du libéralisme et du sécularisme (2316).</p></div></div></section><section class="theme"><h3 class="theme__title">La messianité divine de Christ et l'Église invincible qu'il bâtit</h3><div class="theme__grid"><div class="theme__part"><p class="theme__label">Dans le texte</p><p>Jésus accepte la confession « Tu es le Christ, le Fils du Dieu vivant » (16.16) et promet : « sur ce roc je bâtirai mon Eglise, et que les portes du séjour des morts ne prévaudront point contre elle » (16.18), remettant les clés du royaume des cieux et la déclaration conforme au ciel de ce qui est lié ou délié (16.19).</p></div><div class="theme__part"><p class="theme__label">Ancrage doctrinal</p><p>Christologie et ecclésiologie : pleine divinité du Messie, souveraineté de Christ comme bâtisseur de l'Église, fondement apostolique de l'Écriture et autorité ministérielle subordonnée à la Parole (<i>Biblical Doctrine</i>; 2317, 2318, 2319).</p></div><div class="theme__part"><p class="theme__label">Révélation progressive</p><p>La promesse royale de l'Ancien Testament (2 Samuel 7; Psaume 2) s'incarne dans le Fils du Dieu vivant; la première mention d'<i>ekklēsia</i> dans le Nouveau Testament pose la continuité du peuple racheté, avant que la Pentecôte (Actes 2) et les épîtres ne révèlent pleinement le mystère du corps de Christ réunissant Juifs et païens (Éphésiens 2.11-⁠22).</p></div><div class="theme__part theme__part--app"><p class="theme__label">Pour votre assemblée</p><p>L'Église locale ne dépend ni des stratagèmes humains ni de la stabilité politique d'une nation : elle demeure un canal fidèle de l'œuvre de Christ uniquement en restant ancrée dans la confession apostolique et en proclamant sans compromis l'autorité de la Parole de Dieu (2318, 2319).</p></div></div></section><section class="theme"><h3 class="theme__title">La nécessité divine de la croix et de la résurrection</h3><div class="theme__grid"><div class="theme__part"><p class="theme__label">Dans le texte</p><p>Jésus déclare à ses disciples « qu’il fallait qu’il aille à Jérusalem, qu’il souffre beaucoup de la part des anciens, des principaux sacrificateurs et des scribes, qu’il soit mis à mort, et qu’il ressuscite le troisième jour » (16.21), et qualifie la tentative de Pierre de l'en détourner de pensée humaine et de scandale satanique (16.22-⁠23).</p></div><div class="theme__part"><p class="theme__label">Ancrage doctrinal</p><p>Christologie et sotériologie : nécessité du sacrifice substitutif de Christ selon le décret éternel de Dieu et résurrection corporelle le troisième jour (<i>Biblical Doctrine</i>; 2320).</p></div><div class="theme__part"><p class="theme__label">Révélation progressive</p><p>Annoncée de façon voilée dans les sacrifices lévitiques, le Psaume 22, Ésaïe 53 et le signe de Jonas (12.40), la mort expiatoire du Messie est révélée ici pour la première fois en termes explicites aux Douze, ouvrant la série des annonces de la passion (17.22-⁠23; 20.17-⁠19) dont le sens plein ne s'éclairera qu'après Pâques et la Pentecôte.</p></div><div class="theme__part theme__part--app"><p class="theme__label">Pour votre assemblée</p><p>Tout croyant reste exposé à juger les voies de Dieu selon des critères humains de confort ou de succès : recevoir Christ, c'est accepter le Messie crucifié tel que Dieu l'a donné et soumettre nos plans à la sagesse divine, même au travers de l'épreuve (2320).</p></div></div></section><section class="theme"><h3 class="theme__title">Le paradoxe du disciple : renoncer à soi et porter sa croix</h3><div class="theme__grid"><div class="theme__part"><p class="theme__label">Dans le texte</p><p>« Si quelqu’un veut venir après moi, qu’il renonce à lui-même, qu’il se charge de sa croix, et qu’il me suive. Car celui qui voudra sauver sa vie la perdra, mais celui qui la perdra à cause de moi la trouvera » (16.24-⁠25); gagner le monde entier ne sert à rien si l'on perd son âme (16.26).</p></div><div class="theme__part"><p class="theme__label">Ancrage doctrinal</p><p>Sotériologie : salut sous la seigneurie de Christ, repentance et renoncement au moi charnel comme fruit de la grâce salvatrice et marque durable de la sanctification (<i>Biblical Doctrine</i>; <i>The Gospel According to Jesus</i>; 2321).</p></div><div class="theme__part"><p class="theme__label">Révélation progressive</p><p>Déjà posé en Matthieu 10.37-⁠39 lors de l'envoi des Douze, cet appel est désormais rattaché explicitement à la propre mort de Jésus annoncée trois versets plus haut; les épîtres le fonderont ensuite sur l'union du croyant à Christ crucifié et ressuscité (Galates 2.20; Philippiens 3.7-⁠11).</p></div><div class="theme__part theme__part--app"><p class="theme__label">Pour votre assemblée</p><p>Contre un christianisme de consommation centré sur le bien-être ou l'estime de soi, l'assemblée est appelée à une vie qui dit non à la chair et accepte l'opprobre de Christ, non par héroïsme autonome, mais par la grâce qui arrache le cœur au monde présent pour un trésor éternel (2321).</p></div></div></section><section class="theme"><h3 class="theme__title">Le retour en gloire du Fils de l'homme et le jugement selon les œuvres</h3><div class="theme__grid"><div class="theme__part"><p class="theme__label">Dans le texte</p><p>« Car le Fils de l’homme doit venir dans la gloire de son Père, avec ses anges; et alors il rendra à chacun selon ses œuvres » (16.27), promesse immédiatement confirmée par l'annonce que quelques-uns des témoins présents verront le Fils de l'homme venir dans son règne (16.28).</p></div><div class="theme__part"><p class="theme__label">Ancrage doctrinal</p><p>Eschatologie et sotériologie : retour visible et glorieux de Christ, jugement des croyants pour récompense et des incroyants pour condamnation, où les œuvres constituent l'évidence objective de la foi véritable sans jamais être la cause du salut (<i>Biblical Doctrine</i>; 2321, 2322).</p></div><div class="theme__part"><p class="theme__label">Révélation progressive</p><p>Annoncée en Daniel 7.13-⁠14 et confirmée six jours plus tard par l'aperçu de la Transfiguration (17.1-⁠13; 2 Pierre 1.16-⁠18), cette première déclaration explicite du second avènement sera développée dans le discours du mont des Oliviers (Matthieu 24-⁠25) et déployée dans l'Apocalypse.</p></div><div class="theme__part theme__part--app"><p class="theme__label">Pour votre assemblée</p><p>L'attente du retour glorieux a une double portée pastorale : elle soutient la persévérance du croyant qui porte sa croix dans la certitude que sa fidélité n'est pas vaine, et elle avertit solennellement celui dont la vie ne porte aucun fruit de l'Esprit (2322).</p></div></div></section></div>
+</article>
+<div class="divider" aria-hidden="true"><span>◆</span></div>
+<article class="section section--conclusion reveal" id="reflexion">
+<header class="sec-head"><p class="kicker">Vers la chaire</p><h2 class="sec-title">Pistes de réflexion</h2><p class="ref">Six questions</p></header>
+<p class="lead">Non des réponses toutes faites, mais les tensions que la prédication devra tenir.</p><ol class="questions"><li>En 16.1-⁠12, les pharisiens réclament une preuve de plus tandis que les disciples raisonnent encore au niveau du pain : comment amènerez-vous votre assemblée à reconnaître le levain subtil du légalisme, du rationalisme ou du matérialisme qui altère discrètement son discernement spirituel?</li><li>La confession de Pierre (16.16) est déclarée œuvre du Père céleste et non de la chair et du sang (16.17) : votre prédication préserve-t-elle la souveraineté absolue de Dieu dans l'ouverture des yeux tout en pressant chaque auditeur de répondre personnellement à la question « Et vous, leur dit-il, qui dites-vous que je suis? » (16.15)?</li><li>Sur Matthieu 16.18-⁠19, MacArthur lit <i>ekklēsia</i> comme l'assemblée des rachetés en parallèle avec le royaume et explique le roc en lien avec Éphésiens 2.20 plutôt que par la seule distinction <i>Petros/petra</i> : comment exposerez-vous ce texte avec rigueur lexicale sans caricature polémique ni concession sur l'unique fondement apostolique?</li><li>Pierre passe en cinq versets de porte-parole du Père (16.16-⁠17) à piège satanique (<i>skandalon</i>, 16.22-⁠23) parce qu'il veut la gloire sans la croix : où votre assemblée est-elle tentée de corriger le plan de Dieu en recherchant une vie chrétienne exempte de souffrance et d'opprobre?</li><li>Les trois impératifs de 16.24 (renoncer à soi, porter sa croix, suivre) s'opposent frontalement à un évangile réduit au bien-être ou à l'estime de soi : comment prêcherez-vous le coût radical du disciple sans verser dans le moralisme ni laisser entendre que le salut s'achète par l'effort humain?</li><li>En 16.27, Jésus promet de rendre « à chacun selon ses œuvres » : comment articulerez-vous clairement la justification par la foi seule avec le rôle évidentiel des œuvres au jour du jugement, en gardant à la fois la consolation pour le croyant imparfait et l'avertissement pour celui qui professe la foi sans fruit?</li></ol>
+</article>
+
+</main>
+
+<footer class="footer">
+  <p class="footer__church">André-Guy Bruneau</p>
+  <p class="footer__line">Recherche exégétique · Matthieu 16 · 5 décembre 2026</p>
+  <p class="footer__line">Série «&nbsp;L'Évangile selon Matthieu&nbsp;»</p>
+  <p class="footer__line">Citations bibliques : Nouvelle Édition de Genève 1979 (NEG)</p>
+  <p class="footer__line"><a href="Recherche-MacArthur-Matthieu-16.pdf" target="_blank" rel="noopener">Version PDF&nbsp;↗</a></p>
+  <p class="footer__sdg">Soli Deo Gloria</p>
+</footer>
+
+<script>
+  // Barre de progression de lecture
+  var progress = document.getElementById('progress');
+  var navProgress = document.getElementById('navProgress');
+  var nav = document.getElementById('nav');
+  var hero = document.getElementById('hero');
+
+  function onScroll(){
+    var h = document.documentElement;
+    var max = h.scrollHeight - h.clientHeight;
+    var pct = max > 0 ? (h.scrollTop || document.body.scrollTop) / max * 100 : 0;
+    progress.style.width = pct + '%';
+    if (navProgress) navProgress.style.width = pct + '%';
+  }
+  window.addEventListener('scroll', onScroll, {passive:true});
+  onScroll();
+
+  // Apparition de la navigation après le hero
+  if ('IntersectionObserver' in window){
+    var navObs = new IntersectionObserver(function(entries){
+      entries.forEach(function(e){
+        if (e.isIntersecting) nav.classList.remove('show');
+        else nav.classList.add('show');
+      });
+    }, {rootMargin:'-70px 0px 0px 0px'});
+    navObs.observe(hero);
+
+    // Révélation au défilement
+    var revObs = new IntersectionObserver(function(entries){
+      entries.forEach(function(e){
+        if (e.isIntersecting){ e.target.classList.add('in'); revObs.unobserve(e.target); }
+      });
+    }, {rootMargin:'0px 0px -12% 0px'}); // pas de threshold : une section plus haute que 8 écrans n'atteindrait jamais 12 %
+    document.querySelectorAll('.reveal').forEach(function(el){ revObs.observe(el); });
+
+    // Section en cours : lien de navigation marqué (classe « actif », mise en forme par la page)
+    var liens = {};
+    document.querySelectorAll('.nav__links a').forEach(function(a){ liens[a.getAttribute('href').slice(1)] = a; });
+    var secObs = new IntersectionObserver(function(entries){
+      entries.forEach(function(e){
+        var a = liens[e.target.id];
+        if (!e.isIntersecting || !a) return;
+        Object.keys(liens).forEach(function(k){ liens[k].classList.remove('actif'); liens[k].removeAttribute('aria-current'); });
+        a.classList.add('actif'); a.setAttribute('aria-current', 'location');
+        var barre = a.parentNode;
+        barre.scrollLeft = a.offsetLeft - (barre.clientWidth - a.offsetWidth) / 2;
+      });
+    }, {rootMargin:'-40% 0px -55% 0px'});
+    document.querySelectorAll('main > article[id]').forEach(function(s){ secObs.observe(s); });
+
+    // Intertitre en cours : entrée du sommaire local marquée (classe « actif »)
+    var entrees = {};
+    document.querySelectorAll('.sommaire a').forEach(function(a){ entrees[a.getAttribute('href').slice(1)] = a; });
+    var titObs = new IntersectionObserver(function(entries){
+      entries.forEach(function(e){
+        if (!e.isIntersecting) return;
+        Object.keys(entrees).forEach(function(k){ entrees[k].classList.remove('actif'); });
+        entrees[e.target.id].classList.add('actif');
+      });
+    }, {rootMargin:'0px 0px -70% 0px'});
+    document.querySelectorAll('.intertitre[id]').forEach(function(t){ if (entrees[t.id]) titObs.observe(t); });
+  } else {
+    document.querySelectorAll('.reveal').forEach(function(el){ el.classList.add('in'); });
+  }
+</script>
+</body>
+</html>

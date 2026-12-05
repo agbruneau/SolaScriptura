@@ -1,0 +1,835 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Matthieu 3 · Le héraut du Roi, l&#x27;appel à la repentance et le baptême du Messie · Recherche exégétique</title>
+<meta name="description" content="Recherche exégétique de Matthieu 3 dans la perspective de John MacArthur : Le héraut du Roi, l&#x27;appel à la repentance et le baptême du Messie.">
+<meta name="author" content="André-Guy Bruneau">
+<style>
+  :root{
+    /* ---- Palette Noir + orange ---- */
+    --nuit:#0a0a0a;        /* fond noir profond */
+    --nuit-1:#121212;
+    --nuit-2:#1b1b1b;      /* panneaux */
+    --encre:#f3f0ec;       /* texte principal, contraste élevé */
+    --encre-doux:#c9c2ba;  /* texte secondaire, demeure lisible */
+    --or:#e8843c;          /* orange chaud (accent principal) */
+    --or-clair:#f6a85c;
+    --feuille:#f0b659;     /* ambre lumineux (accent secondaire) */
+    --feuille-vif:#f7c97a;
+    --filet:rgba(232,132,60,.28);
+    --filet-fort:rgba(232,132,60,.52);
+    /* Largeur de contenu proportionnelle : ~80% de l'écran sur grand écran,
+       plancher 58rem pour que mobile/tablette gardent une lecture confortable */
+    --max:max(58rem,80vw);
+  }
+
+  *{box-sizing:border-box;}
+  html{
+    scroll-behavior:smooth;-webkit-text-size-adjust:100%;
+    scrollbar-color:var(--or) var(--nuit);scrollbar-width:thin;
+  }
+
+  body{
+    margin:0;
+    font-family:"EB Garamond",Georgia,"Times New Roman",serif;
+    /* Lecture confortable pour personnes aînées : grands caractères, interligne aéré */
+    font-size:clamp(1.2rem,.95rem + .85vw,1.45rem);
+    line-height:1.85;
+    color:var(--encre);
+    background:var(--nuit);
+    background-image:
+      radial-gradient(120% 80% at 50% -10%, rgba(240,182,89,.10), transparent 55%),
+      radial-gradient(90% 60% at 85% 8%, rgba(232,132,60,.06), transparent 60%),
+      radial-gradient(100% 70% at 12% 35%, rgba(232,132,60,.05), transparent 58%);
+    background-attachment:fixed;
+    overflow-x:hidden;
+  }
+
+  /* Grain de parchemin, très discret pour ne pas gêner la lecture */
+  .grain{
+    position:fixed;inset:0;z-index:3;pointer-events:none;
+    opacity:.03;mix-blend-mode:overlay;
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+  /* Voile sombre sur les bords, pour la profondeur */
+  .vignette{
+    position:fixed;inset:0;z-index:1;pointer-events:none;
+    background:radial-gradient(135% 105% at 50% 35%, transparent 56%, rgba(0,0,0,.42) 100%);
+  }
+
+  a{color:var(--feuille);text-decoration:none;}
+  a:focus-visible,.nav__links a:focus-visible{outline:2px solid var(--or);outline-offset:3px;border-radius:3px;}
+
+  ::selection{background:rgba(232,132,60,.34);color:#fff;}
+  ::-webkit-scrollbar{width:12px;}
+  ::-webkit-scrollbar-track{background:var(--nuit);}
+  ::-webkit-scrollbar-thumb{background:linear-gradient(var(--or),#7a4218);border:3px solid var(--nuit);border-radius:10px;}
+  ::-webkit-scrollbar-thumb:hover{background:var(--or-clair);}
+
+  /* ---- Barre de progression ---- */
+  .progress{
+    position:fixed;top:0;left:0;height:3px;width:0;z-index:60;
+    background:linear-gradient(90deg,var(--or),var(--or-clair),var(--feuille));
+    box-shadow:0 0 12px rgba(232,132,60,.6);
+    transition:width .1s linear;
+  }
+
+  /* ---- Navigation ---- */
+  .nav{
+    position:fixed;top:0;left:0;right:0;z-index:50;
+    display:flex;align-items:center;gap:1.5rem;
+    padding:.85rem clamp(1rem,4vw,2.5rem);
+    background:rgba(10,10,10,.82);
+    backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);
+    border-bottom:1px solid var(--filet);
+    transform:translateY(-110%);
+    transition:transform .45s cubic-bezier(.2,.7,.2,1);
+  }
+  .nav.show{transform:translateY(0);}
+  /* Barre de progression de lecture, intégrée au bas de la navigation */
+  .nav__progress{
+    position:absolute;left:0;bottom:-1px;height:2px;width:0;
+    background:linear-gradient(90deg,var(--or),var(--or-clair),var(--feuille));
+    box-shadow:0 0 10px rgba(232,132,60,.55);
+    transition:width .1s linear;
+  }
+  .nav__logo{
+    flex:none;display:block;
+  }
+  .nav__logo img{height:clamp(2.2rem,2rem + 1vw,2.9rem);width:auto;display:block;}
+  .nav__brand{
+    font-family:"Cormorant Garamond",serif;font-size:1.55rem;font-weight:600;
+    letter-spacing:.16em;text-transform:uppercase;color:var(--or-clair);
+    white-space:nowrap;
+  }
+  .nav__links{
+    display:flex;gap:.15rem;margin-left:auto;
+    overflow-x:auto;scrollbar-width:none;-ms-overflow-style:none;
+  }
+  .nav__links::-webkit-scrollbar{display:none;}
+  .nav__links a{
+    position:relative;
+    font-size:.86rem;letter-spacing:.14em;text-transform:uppercase;
+    color:var(--encre-doux);padding:.5rem .8rem;border-radius:2px;
+    white-space:nowrap;transition:color .25s;
+  }
+  .nav__links a::after{
+    content:"";position:absolute;left:.8rem;right:.8rem;bottom:.18rem;height:1px;
+    background:var(--or);transform:scaleX(0);transform-origin:left;transition:transform .3s;
+  }
+  .nav__links a:hover{color:var(--or-clair);}
+  .nav__links a:hover::after{transform:scaleX(1);}
+
+  /* ---- Hero / page-titre ---- */
+  .hero{
+    position:relative;min-height:100svh;
+    display:flex;flex-direction:column;align-items:center;justify-content:center;
+    text-align:center;padding:6rem 1.4rem 4rem;
+  }
+  .hero__frame{
+    position:absolute;inset:clamp(.9rem,3.5vw,2.4rem);
+    border:1px solid var(--filet);pointer-events:none;
+    opacity:0;animation:frameIn 1.5s ease .15s forwards;
+  }
+  .hero__frame::before,.hero__frame::after{
+    content:"";position:absolute;width:16px;height:16px;
+  }
+  .hero__frame::before{top:-1px;left:-1px;border-top:2px solid var(--or);border-left:2px solid var(--or);}
+  .hero__frame::after{bottom:-1px;right:-1px;border-bottom:2px solid var(--or);border-right:2px solid var(--or);}
+
+  .hero__kicker{
+    font-size:clamp(.85rem,.65rem + .6vw,1rem);
+    letter-spacing:.42em;text-transform:uppercase;
+    color:var(--or);margin:0 0 .2em .42em;
+  }
+  .hero__title{
+    font-family:"Cormorant Garamond",serif;
+    font-weight:600;
+    font-size:clamp(3.8rem,8vw + 1rem,9rem);
+    line-height:1;letter-spacing:.04em;margin:0;
+    /* Espace bas/côtés pour que les jambages du J et du q ne soient pas rognés par background-clip:text */
+    padding:.06em .08em .2em;
+    background:linear-gradient(176deg,#f9e1bb 0%,var(--or-clair) 45%,var(--or) 100%);
+    -webkit-background-clip:text;background-clip:text;
+    color:transparent;-webkit-text-fill-color:transparent;
+    filter:drop-shadow(0 0 34px rgba(240,182,89,.30)) drop-shadow(0 2px 3px rgba(0,0,0,.5));
+  }
+  .ornament{
+    display:flex;align-items:center;justify-content:center;gap:1rem;
+    margin:1.7rem 0;color:var(--or);width:min(22rem,80%);
+  }
+  .ornament::before,.ornament::after{
+    content:"";height:1px;flex:1;
+    background:linear-gradient(90deg,transparent,var(--filet-fort),transparent);
+  }
+  .ornament span{font-size:.8rem;}
+
+  .hero__verse{
+    font-family:"Cormorant Garamond",serif;font-style:italic;
+    font-weight:500;
+    font-size:clamp(1.5rem,1.1rem + 1.5vw,2.25rem);
+    line-height:1.55;color:var(--encre);
+    max-width:max(46rem,72vw);margin:0 auto;
+    text-wrap:balance;
+  }
+  .hero__verse .q{color:var(--or);font-style:normal;}
+  .hero__ref{
+    margin-top:1.7rem;font-size:.95rem;letter-spacing:.28em;
+    text-transform:uppercase;color:var(--or);
+  }
+  .hero__series{
+    margin-top:2.6rem;font-size:.88rem;letter-spacing:.28em;
+    text-transform:uppercase;color:var(--encre-doux);
+  }
+  .hero__series b{color:var(--feuille);font-weight:600;}
+  .scrollcue{
+    position:absolute;bottom:1.7rem;left:50%;transform:translateX(-50%);
+    color:var(--or);font-size:1.3rem;opacity:.75;
+    animation:bob 2.4s ease-in-out infinite;
+  }
+  @keyframes bob{0%,100%{transform:translate(-50%,0);}50%{transform:translate(-50%,7px);}}
+
+  /* Entrée orchestrée du hero (douce) */
+  @keyframes riseIn{from{opacity:0;transform:translateY(18px);}to{opacity:1;transform:none;}}
+  @keyframes frameIn{from{opacity:0;}to{opacity:1;}}
+  .hero__kicker,.hero__title,.ornament,.hero__verse,.hero__ref,.hero__series,.hero__meta{
+    opacity:0;animation:riseIn .95s cubic-bezier(.2,.7,.2,1) forwards;
+  }
+  .hero__kicker{animation-delay:.15s;}
+  .hero__title{animation-delay:.3s;}
+  .ornament{animation-delay:.6s;}
+  .hero__verse{animation-delay:.75s;}
+  .hero__ref{animation-delay:1s;}
+  .hero__series{animation-delay:1.15s;}
+  .hero__meta{animation-delay:1.3s;}
+
+  /* ---- Sections ---- */
+  main{position:relative;z-index:2;}
+  .section{
+    max-width:var(--max);margin:0 auto;
+    padding:clamp(3.5rem,9vw,7rem) clamp(1.4rem,5vw,2rem);
+    scroll-margin-top:5rem;
+  }
+  .sec-head{text-align:center;margin-bottom:2.8rem;}
+  .sec-num{
+    display:flex;align-items:center;justify-content:center;gap:1rem;
+    font-family:"Cormorant Garamond",serif;font-weight:500;
+    font-size:clamp(2.8rem,2rem + 3vw,4.2rem);line-height:1;
+    color:var(--or);letter-spacing:.05em;margin-bottom:.4rem;
+    filter:drop-shadow(0 0 22px rgba(232,132,60,.28));
+  }
+  .sec-num::before,.sec-num::after{
+    content:"";width:clamp(1.6rem,6vw,3rem);height:1px;
+    background:linear-gradient(90deg,transparent,var(--filet-fort));
+  }
+  .sec-num::after{background:linear-gradient(90deg,var(--filet-fort),transparent);}
+  .kicker{
+    font-size:.95rem;letter-spacing:.3em;text-transform:uppercase;
+    color:var(--or);margin:0 0 .65rem;
+  }
+  .sec-title{
+    font-family:"Cormorant Garamond",serif;font-weight:600;
+    font-size:clamp(2.1rem,1.4rem + 2.6vw,3.2rem);line-height:1.12;
+    color:var(--encre);margin:0;text-wrap:balance;
+  }
+  .sec-head .sec-title::after{
+    content:"";display:block;width:2.6rem;height:1px;
+    background:var(--filet-fort);margin:1.2rem auto 0;
+  }
+  .ref{
+    margin:1rem 0 0;font-size:.92rem;letter-spacing:.2em;
+    text-transform:uppercase;color:var(--encre-doux);
+  }
+
+  .lead{
+    font-size:1.22em;line-height:1.72;color:#faf3ec;
+    font-weight:500;
+    border-left:3px solid var(--or);
+    padding-left:1.3rem;margin:0 0 2.2rem;
+    text-wrap:pretty;
+  }
+  .section p{margin:0 0 1.45rem;text-wrap:pretty;}
+  .section .body p:first-of-type::first-letter{
+    font-family:"Cormorant Garamond",serif;font-weight:600;
+    float:left;font-size:3.6em;line-height:.66;
+    padding:.06em .14em 0 0;margin-top:.04em;
+    color:var(--or-clair);
+    text-shadow:0 0 22px rgba(232,132,60,.32);
+  }
+
+  /* ---- Points de forme structurés (repérage rapide) ---- */
+  .points{list-style:none;margin:0 0 2.2rem;padding:0;}
+  .points li{
+    position:relative;margin:0 0 1.5rem;padding-left:2rem;
+    text-wrap:pretty;
+  }
+  .points li:last-child{margin-bottom:0;}
+  .points li::before{
+    content:"\25C6";position:absolute;left:.2rem;top:.55em;
+    font-size:.6em;color:var(--or);
+    filter:drop-shadow(0 0 8px rgba(232,132,60,.4));
+  }
+  .points b{color:var(--or-clair);font-weight:600;}
+
+  /* ---- Texte souligné (mise en évidence) ; ajouter .italique pour l'italique ---- */
+  .surligne{
+    text-decoration:underline;
+    text-decoration-color:var(--or);
+    text-decoration-thickness:.08em;
+    text-underline-offset:.18em;
+  }
+  .surligne.italique{font-style:italic;}
+
+  /* ---- Texte justifié (lecture confortable, gauche et droite) ----
+     `.section > p` et `.section .body p` visent le corps du texte sans
+     toucher aux titres : les <p> de .sec-head sont des petits-enfants
+     de .section et restent donc centrés. */
+  .lead,.points li,.section > p,.section .body p{
+    text-align:justify;-webkit-hyphens:auto;hyphens:auto;
+  }
+
+  /* ---- Versets ---- */
+  .verses{margin:2.4rem 0;}
+  .verse{
+    position:relative;margin:0 0 1.1rem;
+    padding:1.3rem 1.4rem 1.3rem 1.6rem;
+    background:linear-gradient(180deg,rgba(232,132,60,.07),rgba(232,132,60,.03));
+    border:1px solid var(--filet);border-left:3px solid var(--or);
+    border-radius:0 5px 5px 0;
+    transition:border-left-color .3s,transform .3s,background .3s;
+  }
+  .verse:hover{border-left-color:var(--or-clair);transform:translateX(3px);}
+  .verse__text{
+    font-family:"Cormorant Garamond",serif;font-style:italic;
+    font-size:1.25em;line-height:1.55;color:var(--encre);margin:0;
+  }
+  .verse__text::before{content:"\201C";color:var(--or);font-size:1.1em;}
+  .verse__text::after{content:"\201D";color:var(--or);font-size:1.1em;}
+  .verse__ref{
+    display:block;margin-top:.8rem;
+    font-family:"EB Garamond",serif;font-style:normal;
+    font-size:.82rem;letter-spacing:.2em;text-transform:uppercase;
+    color:var(--or);
+  }
+
+  /* ---- Séparateur ---- */
+  .divider{
+    display:flex;align-items:center;justify-content:center;gap:1.4rem;
+    max-width:var(--max);margin:0 auto;
+    padding:0 2rem;color:var(--or);
+  }
+  .divider::before,.divider::after{
+    content:"";height:1px;width:min(7rem,22%);
+    background:linear-gradient(90deg,transparent,var(--filet-fort),transparent);
+  }
+  .divider span{font-size:.8rem;}
+
+  /* Variantes intro / conclusion */
+  .section--intro .sec-title,.section--conclusion .sec-title{color:var(--or-clair);}
+
+  /* ---- Pied de page ---- */
+  .footer{
+    position:relative;z-index:2;text-align:center;
+    border-top:1px solid var(--filet);
+    margin-top:2rem;padding:3.6rem 1.4rem 3.2rem;
+    background:linear-gradient(180deg,transparent,rgba(16,16,16,.7));
+  }
+  .footer__logo{
+    display:block;width:auto;
+    height:clamp(5rem,12vw,7rem);
+    margin:0 auto 1.6rem;
+  }
+  .footer__church{
+    font-family:"Cormorant Garamond",serif;font-size:1.7rem;font-weight:600;
+    letter-spacing:.04em;color:var(--encre);margin:0 0 .3rem;
+  }
+  .footer__line{font-size:1rem;color:var(--encre-doux);margin:.2rem 0;}
+  .footer__sdg{
+    margin-top:1.8rem;font-size:.86rem;letter-spacing:.36em;
+    text-transform:uppercase;color:var(--or);
+  }
+
+  /* ---- Révélation au défilement (groupes de contenu en cascade douce) ---- */
+  .reveal > *{
+    opacity:0;transform:translateY(16px);
+    transition:opacity .75s ease,transform .75s cubic-bezier(.2,.7,.2,1);
+  }
+  .reveal.in > *{opacity:1;transform:none;}
+  .reveal.in > *:nth-child(1){transition-delay:.04s;}
+  .reveal.in > *:nth-child(2){transition-delay:.13s;}
+  .reveal.in > *:nth-child(3){transition-delay:.22s;}
+  .reveal.in > *:nth-child(4){transition-delay:.31s;}
+  .reveal.in > *:nth-child(5){transition-delay:.40s;}
+  .reveal.in > *:nth-child(6){transition-delay:.49s;}
+
+  @media (max-width:560px){
+    .nav__brand{font-size:1.3rem;}
+    .lead{padding-left:1rem;}
+  }
+  @media (prefers-reduced-motion:reduce){
+    html{scroll-behavior:auto;}
+    .reveal > *{opacity:1;transform:none;transition:none;}
+    .scrollcue{animation:none;}
+    .hero__kicker,.hero__title,.ornament,.hero__verse,.hero__ref,.hero__series,.hero__meta,.hero__frame{
+      opacity:1;animation:none;
+    }
+  }
+
+  /* ============================================================
+     COMPOSANTS PROPRES À LA PAGE DE RECHERCHE
+     (s'ajoutent au gabarit, dans le même langage visuel)
+     ============================================================ */
+
+  /* Titre-héros thématique (plus long) + marque de nav (référence) */
+  .hero__title{font-size:clamp(3rem,5vw + 1.4rem,6rem);text-wrap:balance;}
+  .nav__brand{font-size:clamp(1.05rem,.9rem + .55vw,1.4rem);letter-spacing:.08em;}
+  .hero__meta{
+    margin-top:1.4rem;font-size:.8rem;letter-spacing:.26em;
+    text-transform:uppercase;color:var(--encre-doux);
+  }
+
+  /* ---- Tableau des mots-clés ---- */
+  .table-wrap{
+    margin:2.4rem 0 0;overflow-x:auto;-webkit-overflow-scrolling:touch;
+    border:1px solid var(--filet);border-radius:6px;
+  }
+  .mots{border-collapse:collapse;width:100%;min-width:52rem;}
+  .mots th,.mots td{
+    padding:1rem 1.15rem;text-align:left;vertical-align:top;
+    border-bottom:1px solid var(--filet);
+  }
+  .mots thead th{
+    background:var(--nuit-2);
+    font-family:"Cormorant Garamond",serif;font-weight:600;
+    font-size:.82rem;letter-spacing:.14em;text-transform:uppercase;
+    color:var(--or);border-bottom:1px solid var(--filet-fort);
+    white-space:nowrap;
+  }
+  .mots tbody tr:last-child td{border-bottom:none;}
+  .mots tbody tr:hover{background:rgba(232,132,60,.045);}
+  .mots td{font-size:.98rem;line-height:1.6;color:var(--encre-doux);}
+  .mot-fr{display:block;font-weight:600;color:var(--encre);}
+  .mot-gr{
+    display:block;margin-top:.25rem;
+    font-family:"Cormorant Garamond",serif;font-style:italic;
+    font-size:1.12em;color:var(--or-clair);
+  }
+  .col-sens{min-width:12rem;color:var(--encre);}
+  .trad{display:flex;flex-direction:column;gap:.3rem;font-size:.84rem;white-space:nowrap;}
+  .trad b{color:var(--or-clair);font-weight:600;letter-spacing:.03em;}
+
+  /* ---- Renvois / passages parallèles ---- */
+  .renvois{display:grid;gap:1.1rem;margin:2.4rem 0 0;grid-template-columns:1fr;}
+  @media (min-width:48rem){.renvois{grid-template-columns:1fr 1fr;}}
+  .renvoi{
+    border:1px solid var(--filet);border-left:3px solid var(--or);
+    border-radius:0 6px 6px 0;padding:1.1rem 1.3rem;
+    background:linear-gradient(180deg,rgba(232,132,60,.06),rgba(232,132,60,.015));
+  }
+  .renvoi__head{
+    display:flex;align-items:baseline;justify-content:space-between;
+    gap:.7rem;flex-wrap:wrap;margin-bottom:.55rem;
+  }
+  .renvoi__ref{
+    font-family:"Cormorant Garamond",serif;font-weight:600;
+    font-size:1.2rem;color:var(--or-clair);letter-spacing:.02em;
+  }
+  .renvoi__tag{
+    font-size:.66rem;letter-spacing:.16em;text-transform:uppercase;
+    color:var(--or);border:1px solid var(--filet-fort);
+    border-radius:999px;padding:.22rem .65rem;white-space:nowrap;
+  }
+  .renvoi__desc{margin:0;font-size:.95rem;line-height:1.6;color:var(--encre-doux);text-align:justify;hyphens:auto;}
+
+  /* ---- Thèmes théologiques (deux volets : texte / assemblée) ---- */
+  .theme{
+    margin:0;padding:1.6rem 1.7rem 1.5rem;
+    border:1px solid var(--filet);border-radius:9px;
+    background:linear-gradient(180deg,rgba(27,27,27,.55),rgba(18,18,18,.35));
+  }
+  .theme + .theme{margin-top:1.6rem;}
+  .theme__title{
+    display:flex;align-items:center;gap:.75rem;margin:0 0 1.2rem;
+    font-family:"Cormorant Garamond",serif;font-weight:600;
+    font-size:clamp(1.4rem,1.1rem + .9vw,1.8rem);color:var(--or-clair);
+  }
+  .theme__title::before{
+    content:"\25C6";font-size:.52em;color:var(--or);
+    filter:drop-shadow(0 0 8px rgba(232,132,60,.4));
+  }
+  .theme__grid{display:grid;gap:1.2rem;}
+  @media (min-width:47rem){.theme__grid{grid-template-columns:1fr 1fr;align-items:start;}}
+  .theme__label{
+    display:flex;align-items:center;gap:.6rem;margin:0 0 .55rem;
+    font-size:.74rem;letter-spacing:.2em;text-transform:uppercase;color:var(--or);
+  }
+  .theme__label::after{content:"";flex:1;height:1px;background:var(--filet);}
+  .theme__part p{margin:0;font-size:.95rem;line-height:1.64;color:var(--encre-doux);text-align:justify;hyphens:auto;}
+  .theme__part--app{
+    padding:1.05rem 1.15rem;border:1px solid var(--filet);border-radius:6px;
+    background:linear-gradient(180deg,rgba(232,132,60,.07),transparent);
+  }
+
+  /* ---- Pistes de réflexion (questions numérotées) ---- */
+  .questions{list-style:none;counter-reset:q;margin:2.4rem 0 0;padding:0;display:grid;gap:1.5rem;}
+  .questions li{
+    position:relative;counter-increment:q;padding-left:3.6rem;
+    text-align:justify;-webkit-hyphens:auto;hyphens:auto;
+  }
+  .questions li::before{
+    content:counter(q);position:absolute;left:0;top:-.15rem;
+    width:2.5rem;height:2.5rem;display:flex;align-items:center;justify-content:center;
+    font-family:"Cormorant Garamond",serif;font-weight:600;font-size:1.35rem;
+    color:var(--or);border:1px solid var(--filet-fort);border-radius:50%;
+    background:rgba(232,132,60,.06);
+    filter:drop-shadow(0 0 10px rgba(232,132,60,.18));
+  }
+
+  /* ============================================================
+     PAGE DE RECHERCHE : ERGONOMIE DE LECTURE (body.recherche)
+     Mêmes grands caractères, mais une colonne de texte d'environ
+     70 caractères; cartes, grilles et tableaux gardent plus de
+     largeur. Sans effet sur les autres pages du gabarit.
+     ============================================================ */
+  .recherche{--max:66rem;--colonne:44rem;}
+  .recherche .section > .lead,.recherche .section > .body,.recherche .section > p,
+  .recherche .verses,.recherche .points,.recherche .questions,
+  .recherche .sommaire,.recherche .sources,.recherche .mots-index,.recherche .mots-legende{
+    max-width:var(--colonne);margin-left:auto;margin-right:auto;
+  }
+  .recherche .lead{font-size:1.12em;}
+  .recherche .verse__text::before{content:"\00AB\00A0";}
+  .recherche .verse__text::after{content:"\00A0\00BB";}
+  .recherche .renvoi__desc,.recherche .theme__part p{font-size:1.04rem;line-height:1.7;}
+  .recherche .nav__links a.actif{color:var(--or-clair);}
+  .recherche .nav__links a.actif::after{transform:scaleX(1);}
+
+  /* Intertitres du corps (un par texte étudié) */
+  .intertitre{
+    font-family:"Cormorant Garamond",serif;font-weight:600;
+    font-size:clamp(1.55rem,1.2rem + 1vw,2rem);line-height:1.15;color:var(--or-clair);
+    margin:3.4rem 0 1.2rem;padding-top:1.6rem;border-top:1px solid var(--filet);
+    scroll-margin-top:5.5rem;text-wrap:balance;
+  }
+  .intertitre__ref{
+    display:block;margin-bottom:.45rem;
+    font-family:"EB Garamond",serif;font-weight:500;font-size:.46em;
+    letter-spacing:.24em;text-transform:uppercase;color:var(--or);
+  }
+  .recherche .body p.p-cle{margin-top:2.2rem;}
+  .recherche .body p.p-cle > b:first-child{color:var(--or-clair);}
+
+  /* Sommaire local d'une section */
+  .sommaire{margin-bottom:2.2rem;padding:1.15rem 1.3rem 1.3rem;border:1px solid var(--filet);border-radius:8px;
+    background:linear-gradient(180deg,rgba(27,27,27,.6),rgba(18,18,18,.3));}
+  .sommaire__titre{margin:0 0 .8rem !important;font-size:.74rem;letter-spacing:.24em;text-transform:uppercase;color:var(--or);text-align:left !important;}
+  .sommaire ol{list-style:none;margin:0;padding:0;counter-reset:s;
+    display:grid;gap:.55rem;grid-template-columns:repeat(auto-fill,minmax(12.5rem,1fr));}
+  .sommaire li{counter-increment:s;}
+  .sommaire a{position:relative;display:flex;flex-direction:column;height:100%;
+    padding:.55rem .8rem .6rem 2.3rem;border:1px solid var(--filet);border-radius:6px;
+    color:var(--encre);line-height:1.3;transition:border-color .25s,background .25s;}
+  .sommaire a::before{content:counter(s);position:absolute;left:.8rem;top:.5rem;
+    font-family:"Cormorant Garamond",serif;font-weight:600;font-size:1.15rem;color:var(--or);}
+  .sommaire a:hover{border-color:var(--or);background:rgba(232,132,60,.07);}
+  .sommaire__ref{font-size:.68rem;letter-spacing:.16em;text-transform:uppercase;color:var(--or);}
+  .sommaire__lib{font-size:1.02rem;}
+
+  /* Sources repliables : le niveau reste visible */
+  .sources{margin-bottom:2.6rem;border:1px solid var(--filet);border-radius:8px;background:rgba(18,18,18,.35);}
+  .sources > summary{
+    cursor:pointer;list-style:none;display:flex;align-items:center;gap:.8rem;
+    padding:.85rem 1.2rem;font-size:1rem;color:var(--encre-doux);
+  }
+  .sources > summary::-webkit-details-marker{display:none;}
+  .sources > summary::after{content:"+";margin-left:auto;font-size:1.4rem;line-height:1;color:var(--or);}
+  .sources[open] > summary::after{content:"\2212";}
+  .sources > summary:hover{color:var(--encre);}
+  .sources__niveau{
+    flex:none;padding:.18rem .7rem;border-radius:999px;background:var(--or);color:var(--nuit);
+    font-size:.72rem;font-weight:600;letter-spacing:.16em;text-transform:uppercase;
+  }
+  .sources__corps{padding:0 1.2rem 1.2rem;}
+  .sources__corps p{font-size:1rem;line-height:1.65;color:var(--encre-doux);text-align:justify;hyphens:auto;}
+  .sources .table-wrap{margin-top:1rem;}
+  .sources .mots{min-width:0;}
+
+  /* Mots-clés : une carte par mot (fiche de dictionnaire) */
+  .mots-index{display:flex;flex-wrap:wrap;justify-content:center;gap:.5rem;margin-bottom:1rem;}
+  .mots-index a{padding:.3rem .9rem;border:1px solid var(--filet-fort);border-radius:999px;
+    font-size:.95rem;color:var(--encre);transition:border-color .25s,color .25s;}
+  .mots-index a:hover{border-color:var(--or);color:var(--or-clair);}
+  .mots-legende{margin-bottom:2rem !important;font-size:.92rem;font-style:italic;color:var(--encre-doux);text-align:center !important;}
+  .mots-cartes{display:grid;gap:1.4rem;}
+  .mot{
+    display:grid;gap:1rem 2.2rem;align-content:start;padding:1.5rem 1.6rem;
+    border:1px solid var(--filet);border-left:3px solid var(--or);border-radius:0 8px 8px 0;
+    background:linear-gradient(180deg,rgba(27,27,27,.6),rgba(18,18,18,.35));scroll-margin-top:5.5rem;
+  }
+  @media (min-width:56rem){
+    .mot{grid-template-columns:15rem 1fr;grid-template-rows:auto auto 1fr;}
+    .mot__champ{grid-column:2;grid-row:1 / span 3;}
+  }
+  .mot__fr{margin:0;font-family:"Cormorant Garamond",serif;font-weight:600;font-size:1.75rem;line-height:1.15;color:var(--or-clair);}
+  .mot__translit{margin:.25rem 0 0 !important;font-family:"Cormorant Garamond",serif;font-style:italic;font-size:1.3rem;color:var(--feuille);}
+  .mot__sens{margin:0 !important;font-size:1rem;line-height:1.5;color:var(--encre);}
+  .mot__label{display:block;margin-bottom:.2rem;font-size:.7rem;letter-spacing:.2em;text-transform:uppercase;color:var(--or);}
+  .mot__champ{margin:0 !important;font-size:1.04rem;line-height:1.72;color:var(--encre-doux);text-align:justify;hyphens:auto;}
+  .mot__trad{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:.4rem;align-self:start;}
+  .mot__trad li{padding:.15rem .55rem;border:1px solid var(--filet);border-radius:4px;font-size:.86rem;color:var(--encre-doux);}
+  .mot__trad b{margin-right:.3rem;font-size:.86em;font-weight:600;letter-spacing:.04em;color:var(--or);}
+  .mot__trad li.ecart{border-color:var(--or);background:rgba(232,132,60,.12);color:var(--encre);}
+  @media (max-width:560px){.mot{padding:1.2rem 1.1rem;}}
+
+  /* Texte et marge : une colonne sur petit écran (ordre de lecture du balisage);
+     sur grand écran, texte à gauche (~75 caractères), marge à droite
+     (versets, détails, sommaire), collante quand elle accompagne un long texte. */
+  .recherche .grille{max-width:var(--colonne);margin:0 auto;}
+  .sommaire a.actif{border-color:var(--or);background:rgba(232,132,60,.13);}
+  .marge__titre{
+    margin:0 0 1.2rem !important;font-size:.8rem;letter-spacing:.2em;
+    text-transform:uppercase;color:var(--or);
+  }
+
+  /* État du texte, Structure et grammaire : variantes en fiches (comme .mot), témoins
+     et observations entre filets, plan à gouttière de références. Ces blocs, chargés
+     de translittérations, sont alignés à gauche : pas de rivières. */
+  h3.marge__titre{font-family:inherit;font-weight:500;line-height:1.4;}
+  h3.marge__titre:not(:first-child){margin-top:2.6rem !important;}
+  .critique{max-width:var(--colonne,46rem);margin:0 auto;}  /* sermon-series : section sans grille */
+  .grille--apparat > .grille__texte + .grille__marge{margin-top:2.6rem;}  /* une colonne : la marge suit le texte */
+  .grille--apparat > .grille__texte{padding-top:1.2rem;}
+  .grille--apparat .lead,.critique .lead{text-align:left;}
+  .rangs dd,.temoins li,.encadre p,.section .plan p,.observations dd{
+    margin:0;text-align:left;-webkit-hyphens:auto;hyphens:auto;overflow-wrap:break-word;text-wrap:pretty;
+  }
+  .variante{padding:1.2rem 1.5rem .5rem;border:1px solid var(--filet);border-left:3px solid var(--or);
+    border-radius:0 8px 8px 0;background:linear-gradient(180deg,rgba(27,27,27,.6),rgba(18,18,18,.35));}
+  .variante + .variante{margin-top:1.3rem;}
+  .variante__ref,.observations dt{font-family:"Cormorant Garamond",serif;font-weight:600;line-height:1.2;color:var(--or-clair);}
+  .variante__ref{margin:0 0 .6rem;font-size:1.45rem;}
+  .rangs{margin:0;}
+  .rangs > div{display:grid;grid-template-columns:5.6rem minmax(0,1fr);column-gap:1.2rem;padding:.75rem 0;border-top:1px solid var(--filet);}
+  .rangs dt{padding-top:.3rem;}
+  .rangs dd{font-size:.9em;line-height:1.7;color:var(--encre-doux);}
+  .rangs .rangs__portee{color:var(--encre);}
+  .temoins{list-style:none;margin:0 0 2.2rem;padding:0;border-bottom:1px solid var(--filet);}
+  .temoins li{padding:.75rem 0;border-top:1px solid var(--filet);font-size:.9em;line-height:1.62;color:var(--encre-doux);}
+  .encadre{padding:1.15rem 1.3rem 1.3rem;border:1px solid var(--filet);border-radius:8px;
+    background:linear-gradient(180deg,rgba(27,27,27,.6),rgba(18,18,18,.3));}
+  .encadre .marge__titre{margin-bottom:.7rem !important;}
+  .encadre p{font-size:.9em;line-height:1.65;color:var(--encre-doux);}
+  /* Plan : références en gouttière, un filet et un losange par mouvement, le marqueur sous son titre */
+  .plan{--gouttiere:9.6rem;--ecart:1.3rem;list-style:none;margin:0;padding:0;}
+  .plan li{position:relative;display:grid;grid-template-columns:var(--gouttiere) minmax(0,1fr);column-gap:var(--ecart);}
+  .plan li::before{content:"";position:absolute;left:calc(var(--gouttiere) + var(--ecart) - .22rem);top:.62rem;
+    width:.45rem;height:.45rem;background:var(--or);transform:rotate(45deg);}
+  .section .plan .plan__ref{padding-top:.05rem;text-align:right;font-family:"Cormorant Garamond",serif;font-weight:600;
+    font-size:1.25rem;line-height:1.2;color:var(--or-clair);}
+  .plan__ref span{white-space:nowrap;}
+  .plan__corps{padding:0 0 1.6rem 1.5rem;border-left:1px solid var(--filet-fort);}
+  .plan li:last-child .plan__corps{padding-bottom:.2rem;}
+  .plan li:first-child,.plan li:first-child .plan__corps{border-image:linear-gradient(transparent .7rem,var(--filet-fort) 0) 1;}
+  .section .plan .plan__titre{margin-bottom:.55rem;font-family:"Cormorant Garamond",serif;font-weight:600;
+    font-size:1.3rem;line-height:1.3;color:var(--encre);text-wrap:balance;}
+  .section .plan .plan__marqueur{font-size:.9em;line-height:1.62;color:var(--encre-doux);}
+  .rangs dt,.plan__marqueur .mot__label{font-size:.8rem;}
+  .observations{margin:0;}
+  .observations > div + div{margin-top:1.4rem;padding-top:1.3rem;border-top:1px solid var(--filet);}
+  .observations dt{margin-bottom:.4rem;font-size:1.25rem;}
+  .observations dd{font-size:.9em;line-height:1.72;color:var(--encre-doux);}
+  @media (max-width:35rem){
+    .rangs > div{grid-template-columns:1fr;}
+    .rangs dt{padding-top:0;}
+    .variante{padding:1rem 1.1rem .4rem;}
+    .plan li{display:block;padding:0 0 1.4rem 1.3rem;border-left:1px solid var(--filet-fort);}
+    .plan li:last-child{padding-bottom:.2rem;}
+    .plan li::before{left:-.25rem;top:.45rem;}
+    .section .plan .plan__ref{margin-bottom:.25rem;text-align:left;}
+    .plan__corps,.plan li:last-child .plan__corps{padding:0;border:0;}
+  }
+  @media (min-width:72rem){
+    .recherche{--max:min(96vw,100rem);--large:96rem;}
+    /* Sections à grille : l'exergue, l'index et la légende s'alignent sur la grille */
+    .recherche .section > .lead,.recherche .mots-index,.recherche .mots-legende{max-width:var(--large);}
+    .recherche .mots-index{justify-content:flex-start;}
+    .recherche .mots-legende{text-align:left !important;}
+    .recherche .grille{
+      max-width:var(--large);display:grid;align-items:start;
+      grid-template-columns:minmax(0,48rem) minmax(18rem,1fr);
+      grid-template-rows:auto 1fr;grid-template-areas:"tete marge" "texte marge";
+      column-gap:clamp(2.5rem,4vw,4.5rem);
+    }
+    .recherche .grille--apparat{grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);}
+    .grille--apparat > .grille__texte + .grille__marge{margin-top:0;}
+    .grille__tete{grid-area:tete;}
+    .grille__texte{grid-area:texte;}
+    .grille__marge{grid-area:marge;}
+    .grille__marge > :first-child{margin-top:0;}
+    .grille__marge--collante{
+      position:sticky;top:5.5rem;max-height:calc(100vh - 7rem);
+      overflow-y:auto;scrollbar-width:thin;
+    }
+    .grille__marge .sommaire ol{grid-template-columns:1fr;}
+    .recherche .mots-cartes{max-width:var(--large);margin:0 auto;grid-template-columns:1fr 1fr;}
+    .recherche .mot{grid-template-columns:1fr;grid-template-rows:none;}
+    .recherche .mot__champ{grid-column:auto;grid-row:auto;}
+    .recherche .renvois{max-width:var(--large);margin-left:auto;margin-right:auto;grid-template-columns:repeat(3,1fr);}
+    /* Thèmes : trois fiches par rangée, volets empilés (lignes d'environ 60 caractères) */
+    .recherche .themes{max-width:var(--large);margin:0 auto;display:grid;gap:1.6rem;grid-template-columns:repeat(3,1fr);}
+    .recherche .themes .theme + .theme{margin-top:0;}
+    .recherche .themes .theme__grid{grid-template-columns:1fr;}
+    .recherche .themes .theme__title{align-items:baseline;line-height:1.25;}
+    .recherche .questions{max-width:var(--large);grid-template-columns:1fr 1fr;column-gap:3.5rem;}
+  }
+</style>
+</head>
+<body class="recherche">
+<div class="grain" aria-hidden="true"></div>
+<div class="vignette" aria-hidden="true"></div>
+<div class="progress" id="progress" aria-hidden="true"></div>
+
+<header class="nav" id="nav">
+  <div class="nav__progress" id="navProgress" aria-hidden="true"></div>
+  <a class="nav__brand" href="#hero">Matthieu 3</a>
+  <nav class="nav__links" aria-label="Sections"><a href="#contexte">Contexte</a><a href="#arriere-plan">Arrière-plan</a><a href="#texte">Texte</a><a href="#structure">Structure</a><a href="#mots-cles">Mots-clés</a><a href="#commentateurs">Commentateurs</a><a href="#renvois">Parallèles</a><a href="#themes">Thèmes</a><a href="#reflexion">Réflexion</a></nav>
+</header>
+
+<main>
+  <section class="hero" id="hero">
+    <div class="hero__frame" aria-hidden="true"></div>
+    <p class="hero__kicker">Recherche · <span style="white-space:nowrap">Matthieu 3</span></p>
+    <h1 class="hero__title">Le héraut du Roi, l'appel à la repentance et le baptême du Messie</h1>
+    <div class="ornament" aria-hidden="true"><span>◆</span></div>
+    <p class="hero__verse"><span class="q">«</span>&nbsp;Et voici, une voix fit entendre des cieux ces paroles: Celui-ci est mon Fils bien-aimé, en qui j’ai mis toute mon affection.&nbsp;<span class="q">»</span></p>
+    <p class="hero__ref">Matthieu 3.17 · NEG</p>
+    <p class="hero__series">Série : <b>L'Évangile selon Matthieu</b></p>
+    <p class="hero__meta">Recherche exégétique · 5 décembre 2026 · André-Guy Bruneau</p>
+    <div class="scrollcue" aria-hidden="true">↓</div>
+  </section>
+
+<article class="section section--intro reveal" id="contexte">
+<header class="sec-head"><p class="kicker">Le passage</p><h2 class="sec-title">Contexte du passage</h2><p class="ref">Matthieu 3</p></header>
+<div class="grille"><div class="grille__tete"><p class="lead">Après un silence narratif d'environ trente ans depuis l'installation à Nazareth (2.23), Matthieu 3 inaugure la seconde moitié du prologue, « L'entrée du Roi dans son ministère public » (3.1-⁠4.25), en présentant deux scènes décisives : le ministère de Jean-Baptiste, héraut royal qui rompt quatre siècles de silence prophétique (3.1-⁠12), et le baptême de Jésus, où le Roi sort enfin de l'obscurité pour recevoir son investiture trinitaire publique (3.13-⁠17; 2187, 2190).</p></div><aside class="grille__marge"><div class="verses"><figure class="verse"><p class="verse__text">En ce temps-là parut Jean-Baptiste, prêchant dans le désert de Judée.</p><cite class="verse__ref">Matthieu 3.1 · NEG</cite></figure><figure class="verse"><p class="verse__text">Il disait: Repentez-vous, car le royaume des cieux est proche.</p><cite class="verse__ref">Matthieu 3.2 · NEG</cite></figure><figure class="verse"><p class="verse__text">Jean est celui qui avait été annoncé par Esaïe, le prophète, lorsqu’il dit: C’est ici la voix de celui qui crie dans le désert: Préparez le chemin du Seigneur, Aplanissez ses sentiers.</p><cite class="verse__ref">Matthieu 3.3 · NEG</cite></figure><figure class="verse"><p class="verse__text">Jean avait un vêtement de poils de chameau, et une ceinture de cuir autour des reins. Il se nourrissait de sauterelles et de miel sauvage.</p><cite class="verse__ref">Matthieu 3.4 · NEG</cite></figure><figure class="verse"><p class="verse__text">Les habitants de Jérusalem, de toute la Judée et de tout le pays des environs du Jourdain, se rendaient auprès de lui;</p><cite class="verse__ref">Matthieu 3.5 · NEG</cite></figure><figure class="verse"><p class="verse__text">et, confessant leurs péchés, ils se faisaient baptiser par lui dans les eaux du Jourdain.</p><cite class="verse__ref">Matthieu 3.6 · NEG</cite></figure><figure class="verse"><p class="verse__text">Mais, voyant venir à son baptême beaucoup de pharisiens et de sadducéens, il leur dit: Races de vipères, qui vous a appris à fuir la colère à venir?</p><cite class="verse__ref">Matthieu 3.7 · NEG</cite></figure><figure class="verse"><p class="verse__text">Produisez donc du fruit digne de la repentance,</p><cite class="verse__ref">Matthieu 3.8 · NEG</cite></figure><figure class="verse"><p class="verse__text">et ne prétendez pas dire en vous-mêmes: Nous avons Abraham pour père! Car je vous déclare que de ces pierres-ci Dieu peut susciter des enfants à Abraham.</p><cite class="verse__ref">Matthieu 3.9 · NEG</cite></figure><figure class="verse"><p class="verse__text">Déjà la cognée est mise à la racine des arbres: tout arbre donc qui ne produit pas de bons fruits sera coupé et jeté au feu.</p><cite class="verse__ref">Matthieu 3.10 · NEG</cite></figure><figure class="verse"><p class="verse__text">Moi, je vous baptise d’eau, pour vous amener à la repentance; mais celui qui vient après moi est plus puissant que moi, et je ne suis pas digne de porter ses souliers. Lui, il vous baptisera du Saint-Esprit et de feu.</p><cite class="verse__ref">Matthieu 3.11 · NEG</cite></figure><figure class="verse"><p class="verse__text">Il a son van à la main; il nettoiera son aire, et il amassera son blé dans le grenier, mais il brûlera la paille dans un feu qui ne s’éteint point.</p><cite class="verse__ref">Matthieu 3.12 · NEG</cite></figure><figure class="verse"><p class="verse__text">Alors Jésus vint de la Galilée au Jourdain vers Jean, pour être baptisé par lui.</p><cite class="verse__ref">Matthieu 3.13 · NEG</cite></figure><figure class="verse"><p class="verse__text">Mais Jean s’y opposait, en disant: C’est moi qui ai besoin d’être baptisé par toi, et tu viens à moi!</p><cite class="verse__ref">Matthieu 3.14 · NEG</cite></figure><figure class="verse"><p class="verse__text">Jésus lui répondit: Laisse faire maintenant, car il est convenable que nous accomplissions ainsi tout ce qui est juste. Et Jean ne lui résista plus.</p><cite class="verse__ref">Matthieu 3.15 · NEG</cite></figure><figure class="verse"><p class="verse__text">Dès que Jésus eut été baptisé, il sortit de l’eau. Et voici, les cieux s’ouvrirent, et il vit l’Esprit de Dieu descendre comme une colombe et venir sur lui.</p><cite class="verse__ref">Matthieu 3.16 · NEG</cite></figure><figure class="verse"><p class="verse__text">Et voici, une voix fit entendre des cieux ces paroles: Celui-ci est mon Fils bien-aimé, en qui j’ai mis toute mon affection.</p><cite class="verse__ref">Matthieu 3.17 · NEG</cite></figure></div></aside><div class="grille__texte"><div class="body"><p>Écrit par l'apôtre Matthieu entre 50 et 70 apr. J.-C. pour des lecteurs juifs, ce chapitre prolonge systématiquement la démonstration royale des chapitres 1 et 2 : comme tout souverain antique se fait précéder d'un héraut chargé d'annoncer son arrivée et d'aplanir la route, Jésus est annoncé par le plus grand des prophètes nés de femmes (Matthieu 11.11; 2187). Pour l'auditoire juif habitué à se croire automatiquement héritier du royaume par sa descendance abrahamique, l'exigence d'une repentance radicale et d'un baptême d'eau administré au désert loin du temple constitue un électrochoc spirituel (2187, 2188).</p><p>Le genre littéraire est celui de l'Évangile narratif biographique et prophétique, mêlant sommaire historique (3.1-⁠6), échantillon de prédication prophétique en images agricoles (3.7-⁠12) et récit de théophanie trinitaire (3.13-⁠17). Conformément aux règles de ce genre, chaque scène se lit dans le dessein propre de Matthieu (attester la royauté et la sainteté du Messie face aux chefs d'Israël) tout en s'éclairant par ses parallèles synoptiques et johanniques : Luc 1 et 3 fournissent les origines familiales de Jean (cousin de Jésus, né six mois avant lui), les applications pratiques de la repentance (Luc 3.10-⁠14) et l'âge d'environ trente ans de Jésus (Luc 3.23), tandis que Jean 1.29-⁠34 explicite le signe de la colombe donné à Jean-Baptiste (2187, 2189, 2190).</p><p>Les bornes du chapitre sont marquées par une double apparition officielle introduite par le même verbe grec au présent historique, <i>paraginetai</i> : « parut Jean-Baptiste » (3.1) puis « Alors Jésus vint » (3.13; 2187, 2190). L'onction de l'Esprit et la déclaration du Père « Celui-ci est mon Fils bien-aimé » (3.16-⁠17) conduisent immédiatement à la mise à l'épreuve de cette filiation au désert dès Matthieu 4.1 (« Si tu es Fils de Dieu », 4.3, 6).</p></div></div></div>
+</article>
+<div class="divider" aria-hidden="true"><span>◆</span></div>
+<article class="section reveal" id="arriere-plan">
+<header class="sec-head"><p class="kicker">Monde du texte</p><h2 class="sec-title">Arrière-plan historique et culturel</h2><p class="ref">Matthieu 3</p></header>
+<div class="grille"><div class="grille__texte"><p class="lead">Quatre siècles séparent la dernière prophétie de Malachie (annonçant un précurseur venant dans l'esprit et la puissance d'Élie, Malachie 4.5-⁠6; Luc 1.17) de la voix de Jean-Baptiste dans le désert de Judée, terres arides et désolées descendant de Jérusalem vers la vallée inférieure du Jourdain et la mer Morte (2187, 2189). En appelant tout Israël loin de Jérusalem et du système religieux du temple, Jean évoque par sa tenue même le prophète Élie (manteau grossier de poils de chameau et ceinture de cuir, cf. 2 Rois 1.8) et vit d'une nourriture austère autorisée par la Loi (sauterelles pures selon Lévitique 11.22 et miel sauvage des rochers selon Deutéronome 32.13, relevés en 2187).</p><div class="body"><p>Le chapitre met en scène le cœur des courants religieux du judaïsme du premier siècle : les pharisiens et les sadducéens (à côté des esséniens retirés au désert, copistes des manuscrits de la mer Morte, 2188). Issus des <i>Hasidim</i> (« les pieux ») qui avaient soutenu la révolte maccabéenne contre l'hellénisation d'Antiochus Épiphane avant de se séparer des dirigeants hasmonéens politisés sous Jean Hyrcan, les pharisiens (« séparatistes ») représentaient la majorité populaire, attachée à la résurrection, aux anges, à l'Écriture complétée par la tradition orale et à un légalisme rituel minutieux (Actes 23.6-⁠8; Marc 7.4; 2188). Les sadducéens (vraisemblablement reliés à la lignée sacerdotale de Tsadok), minorité aristocratique et fortunée contrôlant le souverain sacerdoce, le Sanhédrin et les commerces du temple, collaboraient avec Rome, rejetaient la tradition orale, les anges et la résurrection, et privilégiaient le Pentateuque (2188). Rivaux sur presque tout, ritualistes et rationalistes partageaient une même religion de l'effort humain et s'unirent contre Jean, puis contre Jésus (2188).</p><p>Sur le plan religieux et agraire, deux réalités encadrent le ministère de Jean : le baptême unique des prosélytes et les travaux de la moisson. Alors que le judaïsme connaissait de multiples ablutions rituelles répétées (Lévitique; esséniens), l'immersion unique était réservée aux païens convertis entrant dans l'alliance juive : exiger ce rite des fils d'Abraham revenait à déclarer qu'ils se trouvaient spirituellement hors du royaume, au même niveau que les païens (2187, 2188). Quant à l'imagerie de 3.10-⁠12, elle renvoie aux vergers où les arbres stériles étaient abattus à la cognée après la récolte et aux aires de battage surélevées (de trente à cinquante pieds de diamètre) où, au souffle des brises méditerranéennes d'après-midi entre mai et septembre, le paysan lançait le grain foulé en l'air à l'aide d'une pelle à vanner (<i>ptyon</i>) pour séparer le blé lourd de la paille emportée et brûlée (2189).</p></div></div><aside class="grille__marge"><p class="marge__titre">Trois détails échappent au lecteur moderne.</p><ul class="points"><li><b>Le choc du baptême des prosélytes imposé à des Juifs (3.6).</b> Aucun Juif ne se soumettait à un baptême unique, réservé aux prosélytes païens qui reconnaissaient leur impureté et entraient dans le peuple de Dieu; les purifications lévitiques ou esséniennes étaient quant à elles répétitives (2187). En appelant Jérusalem et la Judée à descendre dans le Jourdain en confessant leurs péchés, Jean brisait la conviction rabbinique selon laquelle « tous les Israélites ont part au monde à venir » grâce aux mérites d'Abraham (2187, 2188).</li><li><b>Les vipères fuyant l'incendie de broussailles (3.7).</b> La vipère du désert (<i>echidna</i>) ressemble à un rameau mort avant de frapper avec son venin (comme en Actes 28.3). Lorsqu'un feu parcourait les herbes sèches et les buissons épineux du désert ou les champs après la moisson, les serpents sortaient précipitamment de leurs cachettes devant le mur de flammes : c'est cette image saisie sur le vif que Jean retourne contre les pharisiens et les sadducéens qui s'approchent sans vraie repentance devant l'incendie du jugement à venir (2188).</li><li><b>Porter les sandales et la colombe des pauvres (3.11, 16).</b> Dans le monde antique, délier et porter les sandales (<i>hypodēmata</i>, semelles attachées sous le pied) de son maître constituait la tâche la plus vile, réservée au dernier des esclaves; Jean se juge indigne même de ce rang devant le Messie (2189). De même, pour un auditeur juif, la colombe (3.16) évoquait d'emblée le sacrifice d'expiation le plus courant, celui des pauvres et du peuple ordinaire (évoqué en 2190; cf. Lévitique 5.7; 12.8), annonçant que le Roi oint venait s'offrir en sacrifice pour les pécheurs (2190).</li></ul></aside></div>
+</article>
+<div class="divider" aria-hidden="true"><span>◆</span></div>
+<article class="section reveal" id="texte">
+<header class="sec-head"><p class="kicker">Établir le texte</p><h2 class="sec-title">État du texte</h2><p class="ref">Matthieu 3</p></header>
+<div class="grille grille--apparat"><div class="grille__tete"><p class="lead">Les variantes qui touchent le sens, la leçon que suit la NEG79 et leur portée, puis les témoins consultés et la numérotation.</p></div><div class="grille__texte"><h3 class="marge__titre">Variantes</h3><section class="variante"><h4 class="variante__ref">Matthieu 3.11</h4><dl class="rangs"><div><dt class="mot__label">Leçons</dt><dd><i>en pneumati hagiō kai pyri</i>, « du Saint-Esprit et de feu » (SBLGNT, Nestle 1904, Westcott-Hort 1881, Tregelles, NA28, Église orthodoxe grecque 1904, Tischendorf 8e éd., Textus Receptus de Scrivener 1894 et Stephanus 1550) contre l'omission de <i>kai pyri</i> dans le seul texte byzantin majoritaire RP 2005 (qui porte aussi l'ordre <i>baptizō hymas</i> comme le Textus Receptus, face à <i>hymas baptizō</i> dans les éditions critiques et l'Église orthodoxe 1904).</dd></div><div><dt class="mot__label">NEG79</dt><dd>« Lui, il vous baptisera du Saint-Esprit et de feu. » Les cinq versions françaises comparées (NEG79, LSG, S21, Darby et NBS) maintiennent unanimement « et de feu ».</dd></div><div><dt class="mot__label">Portée</dt><dd class="rangs__portee">L'attestation quasi unanime de <i>kai pyri</i> (y compris SBLGNT, NA28, l'Église orthodoxe 1904 et le Textus Receptus) fonde le triple parallélisme du feu qui clôt successivement les versets 10, 11 et 12 et soutient directement l'exposition de MacArthur sur le baptême de jugement réservé aux impénitents (2189).</dd></div></dl></section><section class="variante"><h4 class="variante__ref">Matthieu 3.16</h4><dl class="rangs"><div><dt class="mot__label">Leçons</dt><dd>Le texte court omet le datif <i>autō</i> (« pour lui »), les articles devant <i>pneuma theou</i> et la conjonction <i>kai</i> avant <i>erchomenon</i> : <i>ēneōchthēsan hoi ouranoi, kai eiden pneuma theou katabainon hōsei peristeran erchomenon ep' auton</i> (SBLGNT, Nestle 1904, Westcott-Hort 1881, Tischendorf 8e éd.; mots entre crochets dans WH / NA27), tandis que la leçon longue ajoute <i>autō</i>, <i>to pneuma tou theou</i> et <i>kai</i> (Tregelles, NA28, texte byzantin RP 2005, Église orthodoxe grecque 1904, Textus Receptus 1550 et 1894; RP/GOC/TR ont aussi <i>Kai baptistheis</i> et <i>anebē euthys</i> au lieu de <i>baptistheis de</i> et <i>euthys anebē</i>).</dd></div><div><dt class="mot__label">NEG79</dt><dd>« Et voici, les cieux s’ouvrirent, et il vit l’Esprit de Dieu descendre comme une colombe et venir sur lui. » La NEG79 (comme la LSG) n'imprime pas « pour lui »; la S21 ajoute « [pour lui] » entre crochets, tandis que la Darby (« lui furent ouverts ») et la NBS (« s'ouvrirent pour lui ») suivent <i>autō</i>.</dd></div><div><dt class="mot__label">Portée</dt><dd class="rangs__portee">Que <i>autō</i> figure ou non dans le texte, la scène reste une ouverture réelle des cieux vue à la fois par Jésus (<i>eiden</i>) et par Jean-Baptiste selon Jean 1.32-⁠34, attestant objectivement l'onction du Messie par l'Esprit (2190).</dd></div></dl></section><section class="variante"><h4 class="variante__ref">Matthieu 3.3 et 3.6</h4><dl class="rangs"><div><dt class="mot__label">Leçons</dt><dd>En 3.3, <i>dia Ēsaiou tou prophētou</i> (SBLGNT, Nestle 1904, Westcott-Hort 1881, Tregelles, NA28, Église orthodoxe grecque 1904, Tischendorf 8e éd.) contre <i>hypo Ēsaiou</i> (RP 2005, Textus Receptus 1550 et 1894). En 3.6, <i>en tō Iordanē potamō</i> (éditions critiques et Église orthodoxe 1904) contre l'omission de <i>potamō</i> (RP 2005, Textus Receptus 1550 et 1894). Variantes mineures sans incidence sur le sens : présence/omission de <i>kai</i> (3.2), <i>autou</i> (3.7, 3.12), <i>kai</i> (3.10), <i>Iōannēs</i> (3.14), et <i>pros auton</i> vs <i>autō</i> (3.15).</dd></div><div><dt class="mot__label">NEG79</dt><dd>En 3.3, la NEG79 porte « annoncé par Esaïe, le prophète » (NBS « par l'entremise du prophète Esaïe »); en 3.6, NEG79 et S21 portent « dans les eaux du Jourdain » (LSG « dans le fleuve du Jourdain »), tandis que Darby et NBS portent « dans le Jourdain ».</dd></div><div><dt class="mot__label">Portée</dt><dd class="rangs__portee">En 3.3, la préposition critique <i>dia</i> confirme la constance stylistique de Matthieu présentant le prophète comme l'instrument humain de la parole divine; les autres écarts n'affectent pas l'interprétation.</dd></div></dl></section></div><div class="grille__marge"><h3 class="marge__titre">Témoins consultés</h3><ul class="temoins" role="list"><li>grec : SBLGNT et son apparat critique (bible.audio / LogosBible SBLGNT), vérifiés sur les 17 versets du chapitre 3</li><li>éditions grecques comparées sur Bible Hub (Nestle 1904, Westcott-Hort 1881, Westcott-Hort / NA27, texte byzantin RP 2005, Église orthodoxe grecque 1904, Tischendorf 8e éd., Textus Receptus de Scrivener 1894 et Stephanus 1550)</li><li>versions françaises NEG79, LSG, S21, Darby et NBS vérifiées verset par verset</li></ul><div class="encadre"><h3 class="marge__titre">Numérotation</h3><p>Aucun écart de numérotation dans Matthieu 3 entre la NEG79, le SBLGNT et les sermons de MacArthur : le chapitre compte 17 versets dans tous les témoins.</p></div></div></div>
+</article>
+<div class="divider" aria-hidden="true"><span>◆</span></div>
+<article class="section reveal" id="structure">
+<header class="sec-head"><p class="kicker">Lire le texte</p><h2 class="sec-title">Structure et grammaire</h2><p class="ref">Matthieu 3</p></header>
+<div class="grille grille--apparat"><div class="grille__tete"><p class="lead">Le plan de la péricope, appuyé sur les marqueurs du texte, puis les observations grammaticales qui portent le sens.</p></div><div class="grille__texte"><h3 class="marge__titre">Plan de la péricope</h3><ol class="plan" role="list"><li><p class="plan__ref"><span>Matthieu</span> <span>3.1-⁠4</span></p><div class="plan__corps"><p class="plan__titre">Apparition officielle de Jean-Baptiste au désert, proclamation du Royaume et identité prophétique</p><p class="plan__marqueur"><span class="mot__label">Marqueur</span> formule temporelle de rupture <i>En de tais hēmerais ekeinais</i> + présent historique <i>paraginetai</i> (3.1), sommaire du message (3.2), citation d'Ésaïe 40.3 (3.3) et portrait vestimentaire et alimentaire de Jean (3.4).</p></div></li><li><p class="plan__ref"><span>Matthieu</span> <span>3.5-⁠6</span></p><div class="plan__corps"><p class="plan__titre">Afflux massif de Jérusalem et de la Judée, confession des péchés et baptême dans le Jourdain</p><p class="plan__marqueur"><span class="mot__label">Marqueur</span> adverbe narratif <i>Tote</i> (« Alors »), triple totalité géographique (Jérusalem, toute la Judée, toute la région du Jourdain) et imparfaits descriptifs <i>exeporeueto</i> et <i>ebaptizonto</i>.</p></div></li><li><p class="plan__ref"><span>Matthieu</span> <span>3.7-⁠10</span></p><div class="plan__corps"><p class="plan__titre">Confrontation des pharisiens et des sadducéens : exigence de fruits dignes de la repentance et menace imminente de la cognée</p><p class="plan__marqueur"><span class="mot__label">Marqueur</span> participe de contraste <i>Idōn de</i> (3.7), apostrophe incisive <i>Gennēmata echidnōn</i>, impératif <i>poiēsate oun karpon axion</i> (3.8), réfutation de l'ascendance abrahamique (3.9) et image de la cognée déjà posée (<i>ēdē</i>, 3.10).</p></div></li><li><p class="plan__ref"><span>Matthieu</span> <span>3.11-⁠12</span></p><div class="plan__corps"><p class="plan__titre">Effacement de Jean devant le Messie plus puissant : baptême du Saint-Esprit et jugement par le feu inextinguible</p><p class="plan__marqueur"><span class="mot__label">Marqueur</span> antithèse pronominale <i>Egō men... ho de opisō mou erchomenos... autos hymas baptisei</i> (3.11) prolongée par l'image du van et de l'aire de battage (3.12).</p></div></li><li><p class="plan__ref"><span>Matthieu</span> <span>3.13-⁠15</span></p><div class="plan__corps"><p class="plan__titre">Venue publique de Jésus au Jourdain, résistance de Jean et réponse souveraine de Jésus</p><p class="plan__marqueur"><span class="mot__label">Marqueur</span> reprise exacte du présent historique <i>Tote paraginetai ho Iēsous</i> en miroir de 3.1 (3.13), imparfait conatif <i>diekōlyen</i> (3.14) et premières paroles publiques de Jésus (<i>Aphes arti... plērōsai pasan dikaiosynēn</i>, 3.15).</p></div></li><li><p class="plan__ref"><span>Matthieu</span> <span>3.16-⁠17</span></p><div class="plan__corps"><p class="plan__titre">Sortie de l'eau, ouverture des cieux, onction visible de l'Esprit et attestation vocale du Père</p><p class="plan__marqueur"><span class="mot__label">Marqueur</span> double interjection théophanique <i>kai idou</i> (« Et voici ») ouvrant successivement la vision céleste de l'Esprit en colombe (3.16) et la déclaration du Père (3.17).</p></div></li></ol></div><div class="grille__marge"><h3 class="marge__titre">Observations grammaticales</h3><dl class="observations"><div><dt>Matthieu 3.1-⁠2 et 3.13</dt><dd>Matthieu emploie le même verbe au présent historique, <i>paraginetai</i> (« arrive / paraît officiellement »), pour introduire Jean-Baptiste en 3.1 et Jésus en 3.13, marquant deux entrées en scène solennelles. En 3.2, l'impératif présent actif <i>Metanoeite</i> (« Repentez-vous ») repose sur le motif introduit par <i>gar</i> et exprimé par le parfait indicatif actif <i>ēngiken</i> (« s'est approché / est tout proche ») : l'imminence déjà établie du royaume fonde l'urgence de la conversion.</dd></div><div><dt>Matthieu 3.5-⁠6</dt><dd>Les deux imparfaits <i>exeporeueto</i> (« se rendait ») et <i>ebaptizonto</i> (« se faisaient baptiser », moyen/passif) peignent un mouvement continu et prolongé vers le Jourdain, accompagné du participe présent moyen <i>exomologoumenoi</i> (« confessant ouvertement » leurs péchés), qui exprime la circonstance concomitante indispensable à un baptême authentique.</dd></div><div><dt>Matthieu 3.7-⁠8</dt><dd>En 3.7, un seul article génitif pluriel gouverne les deux groupes : <i>tōn Pharisaiōn kai Saddoukaiōn</i>, ce qui les unit grammaticalement comme une seule classe religieuse hypocrite devant Jean (2188). La préposition <i>epi</i> + accusatif (<i>epi to baptisma autou</i>) indique la direction ou le but (« pour recevoir son baptême »). En 3.8, l'impératif aoriste <i>poiēsate</i> (« produisez ») suivi de l'adjectif <i>axion</i> (« digne / de même poids ») exige un fruit concret correspondant à la repentance professée.</dd></div><div><dt>Matthieu 3.10-⁠12</dt><dd>En 3.10, trois présents indicatifs dramatiques (<i>keitai</i>, « est déjà posée »; <i>ekkoptetai</i>, « est coupé »; et <i>balletai</i>, « est jeté ») confèrent au jugement une certitude et une imminence saisissantes, renforcées par l'adverbe <i>ēdē</i> (« déjà »). En 3.11, le contraste <i>Egō men</i> (« Moi, certes ») / <i>ho de... autos</i> (« mais lui ») oppose le présent <i>baptizō</i> au futur <i>baptisei</i>, suivi en 3.12 de trois futurs actifs de jugement définitif (<i>diakathariei</i>, <i>synaxei</i>, <i>katakausei</i>). Les trois versets 10, 11 et 12 s'achèvent chacun sur la mention du feu (<i>eis pyr balletai</i>, <i>kai pyri</i>, <i>pyri asbestō</i>; en 2189, MacArthur relève sur le texte anglais la répétition finale du mot <i>fire</i>).</dd></div><div><dt>Matthieu 3.13-⁠15</dt><dd>En 3.13, l'infinitif aoriste passif articulé au génitif <i>tou baptisthēnai</i> exprime clairement le but délibéré de Jésus (« afin d'être baptisé »). En 3.14, le verbe composé à l'imparfait actif <i>diekōlyen</i> (imparfait conatif : « cherchait instamment à l'en empêcher ») et le chiasme des quatre pronoms emphatiques (<i>Egō... hypo sou... kai sy... pros me</i>) mettent en relief l'abîme moral entre le précurseur pécheur et le Messie sans péché. En 3.15, l'impératif aoriste <i>Aphes arti</i> (« Laisse faire maintenant ») et la première personne du pluriel <i>hēmin</i> (« pour nous ») associent Jean et Jésus dans l'accomplissement de toute justice (infinitif aoriste <i>plērōsai</i>).</dd></div><div><dt>Matthieu 3.16-⁠17</dt><dd>En 3.16, le participe aoriste passif <i>baptistheis</i> précède l'aoriste <i>anebē apo tou hydatos</i> (« remonta hors de l'eau »), puis les participes présents <i>katabainon</i> et <i>erchomenon</i> décrivent la descente visible de l'Esprit. En 3.17, la déclaration du Père emploie l'aoriste indicatif actif <i>eudokēsa</i> (« j'ai mis toute mon affection / j'ai trouvé mon plaisir ») : probable aoriste récapitulatif ou intemporel qui, dans le contexte de l'entrée en ministère, scelle l'approbation complète du Père sur le Fils bien-aimé (<i>ho Huios mou ho agapētos</i>, double article d'unicité).</dd></div></dl></div></div>
+</article>
+<div class="divider" aria-hidden="true"><span>◆</span></div>
+<article class="section reveal" id="mots-cles">
+<header class="sec-head"><p class="kicker">Vocabulaire</p><h2 class="sec-title">Étude des mots-clés</h2><p class="ref">Cinq mots-clés</p></header>
+<p class="lead">Cinq mots portent le poids théologique du passage. Le sens vient du lexique; les versions montrent des rendus, non le sens.</p><nav class="mots-index" aria-label="Mots étudiés"><a href="#mot-1">prêchant</a><a href="#mot-2">Repentez-vous</a><a href="#mot-3">royaume</a><a href="#mot-4">baptise</a><a href="#mot-5">tout ce qui est juste</a></nav><p class="mots-legende">Traductions comparées : en relief, les versions qui s'écartent de la NEG79.</p><div class="mots-cartes"><article class="mot" id="mot-1"><header class="mot__tete"><h3 class="mot__fr">prêchant</h3><p class="mot__translit">kēryssōn (kēryssō)</p></header><p class="mot__sens"><span class="mot__label">Sens littéral</span>proclamer en tant que héraut officiel</p><p class="mot__champ"><span class="mot__label">Lexique · Thayer</span>Thayer (dérivé de <i>kēryx</i>, « héraut », attesté dès Homère; Septante pour <i>qara</i>) définit <i>kēryssō</i> par « faire office de héraut, proclamer à la manière d'un héraut, toujours avec une connotation de solennité, de gravité et d'une autorité qui doit être écoutée et obéie ». Dans le Nouveau Testament, le verbe désigne la proclamation publique de l'Évangile et du royaume par Jean-Baptiste (citant explicitement Matthieu 3.1-⁠2), par Jésus et par les apôtres.<span class="mot__label" style="margin-top:.9rem">Lecture retenue</span>MacArthur reprend exactement cette image royale : <i>kēryssō</i> décrit le héraut envoyé devant un monarque antique pour annoncer d'une voix forte son arrivée imminente et préparer la route, ici la route des cœurs vers le Roi des rois (2187). La NBS (« proclamait ») fait mieux entendre la solennité du héraut que « prêchant » (NEG79, LSG, Darby) ou « prêchait » (S21).</p><ul class="mot__trad" aria-label="Traductions comparées"><li class="ecart"><b>S21</b> prêchait</li><li><b>NEG79</b> prêchant</li><li><b>Darby</b> prêchant</li><li><b>LSG</b> prêchant</li><li class="ecart"><b>NBS</b> proclamait</li></ul></article><article class="mot" id="mot-2"><header class="mot__tete"><h3 class="mot__fr">Repentez-vous</h3><p class="mot__translit">Metanoeite (metanoeō)</p></header><p class="mot__sens"><span class="mot__label">Sens littéral</span>changer de pensée, se détourner du péché, se convertir</p><p class="mot__champ"><span class="mot__label">Lexique · Thayer</span>Thayer définit <i>metanoeō</i> par « changer d'avis, se repentir », spécialement de ceux qui, conscients de leurs péchés et avec des signes manifestes de tristesse, cherchent le pardon de Dieu, et plus précisément « changer de disposition mentale pour le mieux, s'amender de tout cœur avec horreur de ses péchés passés », en citant expressément Matthieu 3.2 (relié à la confession de 3.6 et aux fruits dignes de la repentance en 3.8). Le verbe exprime une orientation spirituelle qui se détourne du mal vers Dieu (Actes 8.22; 26.20).<span class="mot__label" style="margin-top:.9rem">Lecture retenue</span>MacArthur (citant John Broadus et Erich Sauer) souligne que <i>metanoeō</i> dépasse largement le regret émotionnel : c'est un retournement complet à 180 degrés (« convertissez-vous »), un don de Dieu (2 Timothée 2.25) comportant trois volets inséparables : reconnaissance intellectuelle du péché, douleur selon Dieu dans les affections (<i>lypē kata theon</i>, distincte du simple remords face aux conséquences comme chez Judas) et volte-face de la volonté manifestée par des fruits concrets (2187, 2188, 2189). Le lexique et l'exposition concordent pleinement; S21 (« Changez d’attitude ») et NBS (« Changez radicalement ») traduisent ce retournement intérieur.</p><ul class="mot__trad" aria-label="Traductions comparées"><li class="ecart"><b>S21</b> Changez d’attitude</li><li><b>NEG79</b> Repentez-vous</li><li><b>Darby</b> Repentez-vous</li><li><b>LSG</b> Repentez-vous</li><li class="ecart"><b>NBS</b> Changez radicalement</li></ul></article><article class="mot" id="mot-3"><header class="mot__tete"><h3 class="mot__fr">royaume</h3><p class="mot__translit">basileia</p></header><p class="mot__sens"><span class="mot__label">Sens littéral</span>pouvoir royal, règne, royaume soumis à un roi</p><p class="mot__champ"><span class="mot__label">Lexique · Thayer</span>Thayer distingue trois sens majeurs : (1) le pouvoir royal, la souveraineté, le règne (Luc 1.33; Jean 18.36); (2) le territoire soumis à un roi (Matthieu 4.8; 12.25); (3) le règne messianique de Dieu, exprimé par « royaume de Dieu » ou, exclusivement chez Matthieu, par <i>hē basileia tōn ouranōn</i> (« le royaume des cieux », c'est-à-dire le royaume d'origine et de nature célestes ou divines).<span class="mot__label" style="margin-top:.9rem">Lecture retenue</span>MacArthur montre que « royaume des cieux » et « royaume de Dieu » sont synonymes (en lien avec Daniel 2.44 et 4.37, Matthieu respectant la réserve juive envers le nom de Dieu), et il distingue une sphère extérieure de profession et une sphère intérieure de régénération, ainsi que cinq phases historiques du règne de Dieu : prophétisé, imminent (« proche » chez Jean et Jésus), intérimaire sous forme de mystère après le rejet du Roi, manifeste durant le règne millénaire terrestre et enfin éternel (2187). Cette articulation en cinq phases relève du cadre eschatologique dispensationaliste exposé par MacArthur au-delà du seul lexique. La NBS rend <i>basileia</i> par « règne » (sens 1 de Thayer), les quatre autres versions par « royaume ».</p><ul class="mot__trad" aria-label="Traductions comparées"><li><b>S21</b> royaume</li><li><b>NEG79</b> royaume</li><li><b>Darby</b> royaume</li><li><b>LSG</b> royaume</li><li class="ecart"><b>NBS</b> règne</li></ul></article><article class="mot" id="mot-4"><header class="mot__tete"><h3 class="mot__fr">baptise</h3><p class="mot__translit">baptizō</p></header><p class="mot__sens"><span class="mot__label">Sens littéral</span>plonger, immerger, submerger</p><p class="mot__champ"><span class="mot__label">Lexique · Thayer</span>Thayer définit <i>baptizō</i> au sens propre par « plonger à plusieurs reprises, immerger, submerger » (Sens I.1), puis « nettoyer en plongeant, laver » (I.2) et au figuré « submerger » de calamités (I.3, Luc 12.50). Dans le Nouveau Testament (Sens II), il désigne le rite sacré institué par Jean-Baptiste puis ordonné par Christ : « une immersion dans l'eau, accomplie comme signe de l'effacement du péché ». Sur Matthieu 3.11 en particulier, Thayer note que <i>en pneumati hagiō</i> signifie « imprégner abondamment du Saint-Esprit » et que l'ajout <i>kai pyri</i> signifie « submerger de feu (ceux qui ne se repentent pas), c'est-à-dire les soumettre aux châtiments terribles de l'enfer ».<span class="mot__label" style="margin-top:.9rem">Lecture retenue</span>MacArthur s'appuie à la fois sur le sens lexical d'immersion, les prépositions (<i>en</i> et <i>eis</i> en Marc 1.9), la remontée hors de l'eau (3.16), l'abondance d'eau (Jean 3.23) et la symbolique de purification, de mort et de résurrection (2190). Sur 3.11, il rejoint exactement la lecture de Thayer : trois baptêmes distincts s'y succèdent, le baptême d'eau préparatoire de Jean, le baptême du Saint-Esprit qui unit tout croyant au corps de Christ (1 Corinthiens 12.13) et le baptême de feu qui immerge les impénitents dans le jugement éternel (2189). Les cinq versions françaises emploient toutes la transcription « baptise » (3.11).</p><ul class="mot__trad" aria-label="Traductions comparées"><li><b>S21</b> baptise</li><li><b>NEG79</b> baptise</li><li><b>Darby</b> baptise</li><li><b>LSG</b> baptise</li><li><b>NBS</b> baptise</li></ul></article><article class="mot" id="mot-5"><header class="mot__tete"><h3 class="mot__fr">tout ce qui est juste</h3><p class="mot__translit">pasan dikaiosynēn (dikaiosynē)</p></header><p class="mot__sens"><span class="mot__label">Sens littéral</span>toute justice, droiture conforme à ce qui est juste devant Dieu</p><p class="mot__champ"><span class="mot__label">Lexique · Thayer</span>Thayer (Septante pour <i>tsedeq</i> et <i>tsedaqah</i>) définit <i>dikaiosynē</i> au sens large comme l'état de celui qui est tel qu'il doit être, la condition agréable à Dieu : (1.b) intégrité, vertu, droiture dans les pensées, les sentiments et les actes, citant explicitement l'expression de Matthieu 3.15, <i>plēroun pasan dikaiosynēn</i> (« accomplir complètement tout ce qui est juste »), et notant qu'appliqué à Christ le mot désigne sa parfaite pureté morale et son absence de péché; (1.c) dans les épîtres de Paul, la justice imputée reçue par la foi en Christ.<span class="mot__label" style="margin-top:.9rem">Lecture retenue</span>MacArthur reconnaît le sens premier de Thayer (Jésus accomplit chaque acte juste prescrit par Dieu, comme plus tard le paiement de l'impôt en Matthieu 17.24-⁠27), mais approfondit le sens christologique de 3.15 : pour accomplir toute justice et procurer la justice aux pécheurs (Ésaïe 53.11-⁠12, cité en 2190; cf. aussi 2 Corinthiens 5.21), le Fils sans péché devait s'identifier volontairement aux pécheurs repentants dès l'ouverture de son ministère et préfigurer dans l'eau sa mort substitutive et sa résurrection (Luc 12.50; 2190). Darby et NBS conservent la concision littérale « toute justice », tandis que NEG79, LSG et S21 explicitent « tout ce qui est juste ».</p><ul class="mot__trad" aria-label="Traductions comparées"><li><b>S21</b> tout ce qui est juste</li><li><b>NEG79</b> tout ce qui est juste</li><li class="ecart"><b>Darby</b> toute justice</li><li><b>LSG</b> tout ce qui est juste</li><li class="ecart"><b>NBS</b> toute justice</li></ul></article></div>
+</article>
+<div class="divider" aria-hidden="true"><span>◆</span></div>
+<article class="section reveal" id="commentateurs">
+<header class="sec-head"><p class="kicker">Perspective MacArthur</p><h2 class="sec-title">Apports des commentateurs</h2><p class="ref">Matthieu 3</p></header>
+<div class="grille"><div class="grille__tete"><p class="lead">Matthieu 3 achève la présentation du Roi en réunissant le témoignage du plus grand prophète de l'ancienne alliance et l'attestation directe de la Trinité : Jean-Baptiste appelle Israël à une repentance authentique face à un jugement imminent (3.1-⁠12), puis s'efface devant le Fils sans péché qui s'identifie aux pécheurs dans le Jourdain et reçoit l'onction de l'Esprit et l'approbation du Père (3.13-⁠17; 2187 à 2190).</p></div><aside class="grille__marge grille__marge--collante"><nav class="sommaire" aria-label="Dans cette section"><p class="sommaire__titre">Dans cette section</p><ol><li><a href="#t1-matthieu-3-1-6-le-plus-grand-des-hommes-heraut-du-roi"><span class="sommaire__ref">Matthieu 3.1-⁠6</span><span class="sommaire__lib">Le plus grand des hommes, héraut du Roi</span></a></li><li><a href="#t2-matthieu-3-7-12-hypocrisie-demasquee-fruits-de-repentance-et-feu-du-jugement"><span class="sommaire__ref">Matthieu 3.7-⁠12</span><span class="sommaire__lib">Hypocrisie démasquée, fruits de repentance et feu du jugement</span></a></li><li><a href="#t3-matthieu-3-13-17-l-investiture-trinitaire-du-roi-au-jourdain"><span class="sommaire__ref">Matthieu 3.13-⁠17</span><span class="sommaire__lib">L'investiture trinitaire du Roi au Jourdain</span></a></li></ol></nav><details class="sources"><summary><span class="sources__niveau">Niveau 1</span>Sources de l'exposition : quatre sermons Grace to You</summary><div class="sources__corps"><p>Niveau 1 : sermons Grace to You sur Matthieu 3 (2187 à 2190) et introduction de la MacArthur Study Bible</p><div class="table-wrap"><table class="mots"><thead><tr><th scope="col">Code</th><th scope="col">Sermon</th><th scope="col">Passage</th></tr></thead><tbody><tr><th scope="row"><span class="mot-fr">2187</span></th><td><a href="https://www.gty.org/sermons/2187" target="_blank" rel="noopener">The Greatest Man</a></td><td>Mt 3.1-⁠6</td></tr><tr><th scope="row"><span class="mot-fr">2188</span></th><td><a href="https://www.gty.org/sermons/2188" target="_blank" rel="noopener">The Fruits of True Repentance, Part 1</a></td><td>Mt 3.7-⁠10</td></tr><tr><th scope="row"><span class="mot-fr">2189</span></th><td><a href="https://www.gty.org/sermons/2189" target="_blank" rel="noopener">The Fruits of True Repentance, Part 2</a></td><td>Mt 3.7-⁠12</td></tr><tr><th scope="row"><span class="mot-fr">2190</span></th><td><a href="https://www.gty.org/sermons/2190" target="_blank" rel="noopener">The Commissioning of the King</a></td><td>Mt 3.13-⁠17</td></tr></tbody></table></div></div></details></aside><div class="grille__texte"><div class="body"><h3 class="intertitre" id="t1-matthieu-3-1-6-le-plus-grand-des-hommes-heraut-du-roi"><span class="intertitre__ref">Matthieu 3.1-⁠6</span>Le plus grand des hommes, héraut du Roi</h3><p>Dans le sermon 2187, MacArthur montre que Jean-Baptiste incarne la vraie grandeur aux yeux de Dieu (Luc 1.15; Matthieu 11.11) par six marques : son obéissance à l'appel divin, la plénitude de l'Esprit dès le sein maternel, sa maîtrise de soi, son humilité radicale (« Il faut qu’il croisse, et que je diminue », Jean 3.30), sa proclamation fidèle de la Parole et les âmes tournées vers Dieu. Envoyé dans l'esprit et la puissance d'Élie (Malachie 4.5-⁠6; Luc 1.17), Jean aurait accompli pleinement cette promesse si Israël l'avait reçu (Matthieu 11.14; 17.12), mais le rejet du précurseur et du Roi reporte la manifestation terrestre du royaume à l'avenir, ouvrant la phase intérimaire de mystère dans le cœur des croyants (2187). Par son isolement au désert, son vêtement d'Élie et son régime de sauterelles et de miel sauvage, Jean lance un reproche vivant au matérialisme et à l'hypocrisie religieuse. Son message court, « Repentez-vous, car le royaume des cieux est proche. » (3.2), brise l'illusion nationale d'Israël : avant la bonne nouvelle du Royaume vient la mauvaise nouvelle que les fils d'Abraham sont spirituellement dehors et doivent recevoir un baptême unique de conversion semblable à celui des prosélytes païens (2187).</p><h3 class="intertitre" id="t2-matthieu-3-7-12-hypocrisie-demasquee-fruits-de-repentance-et-feu-du-jugement"><span class="intertitre__ref">Matthieu 3.7-⁠12</span>Hypocrisie démasquée, fruits de repentance et feu du jugement</h3><p>Dans les sermons 2188 et 2189, MacArthur structure l'échantillon de prédication de Jean en cinq mouvements : l'assemblée (pharisiens et sadducéens réunis sous un seul article grec comme une unique classe adonnée à « la religion de l'accomplissement humain », opposée à « la religion de l'accomplissement divin »), la confrontation (« Races de vipères », serpents venimeux fuyant devant le feu de broussailles sans crainte véritable de Dieu), la condamnation (3.8-⁠10), la conflagration (3.10-⁠12) et la consolation (3.11-⁠12). S'appuyant sur Erich Sauer et sur le Psaume 51, MacArthur définit la vraie repentance, don de Dieu (2 Timothée 2.25), par trois dimensions indissociables : intellectuelle (reconnaître son péché), émotionnelle (douleur orientée vers Dieu, <i>lypē kata theon</i>, et non simple regret des conséquences comme chez Judas) et volitive (retournement concret de la volonté, comme le fils prodigue ou le brigand sur la croix, 2189). Cette repentance porte nécessairement des fruits visibles (Luc 3.10-⁠14; Ésaïe 1.16-⁠17; Jonas 3.10), réduisant à néant la confiance rabbinique dans les mérites d'Abraham (le riche en enfer appelait pourtant Abraham son père; Dieu peut susciter des enfants à Abraham à partir de « pierres », annonçant l'appel des païens en Matthieu 8.10-⁠12; 2188).</p><p>En 3.10-⁠12, la cognée déjà posée à la racine des arbres stériles et le van qui sépare sur l'aire le blé destiné au grenier (le ciel) de la paille livrée au feu inextinguible (l'enfer) rappellent que le Messie vient à la fois comme Sauveur et comme Juge (Ésaïe 11.1-⁠4; 61.1-⁠2; Malachie 3.1-⁠3 et 4.1-⁠3; 2189). Jean s'efface dans une humilité profonde devant celui dont il n'est pas digne de porter les sandales (tâche du plus humble esclave) et annonce deux baptêmes distincts au verset 11 : le baptême du Saint-Esprit, promesse de consolation accomplie à partir de la Pentecôte pour placer chaque croyant dans le corps de Christ (Joël 2; Ézéchiel 36; 1 Corinthiens 12.13), et le baptême de feu, immersion dans le jugement éternel réservé aux impénitents, en continuité directe avec l'image du « feu » qui clôt successivement les versets 10, 11 et 12 (<i>eis pyr balletai</i>, <i>kai pyri</i>, <i>pyri asbestō</i>; parallélisme final souligné sur le texte anglais en 2189).</p><h3 class="intertitre" id="t3-matthieu-3-13-17-l-investiture-trinitaire-du-roi-au-jourdain"><span class="intertitre__ref">Matthieu 3.13-⁠17</span>L'investiture trinitaire du Roi au Jourdain</h3><p>Le sermon 2190 expose la sortie de Jésus de trente années d'obscurité patiente à Nazareth pour se présenter officiellement (<i>paraginetai</i>) au Jourdain dans la foule des pécheurs (Luc 3.21). L'opposition insistante de Jean (<i>diekōlyen</i>, imparfait d'un verbe composé intensif, assorti de pronoms emphatiques, 3.14) constitue l'un des témoignages les plus puissants de l'Écriture en faveur de la perfection sans péché de Jésus : le plus grand prophète se range du côté des pécheurs et place Jésus dans une catégorie unique (2190). Lorsque Jésus répond « Laisse faire maintenant, car il est convenable que nous accomplissions ainsi tout ce qui est juste. » (3.15), il manifeste à la fois sa soumission à toute ordonnance juste de Dieu et surtout la raison suprême de sa venue : s'identifier volontairement aux pécheurs (Ésaïe 53.11-⁠12, cité en 2190; cf. aussi 2 Corinthiens 5.21) et préfigurer par son immersion et sa sortie de l'eau le « baptême » de sa mort substitutive et de sa résurrection (Luc 12.50; citant J. R. Miller sur l'ombre de la croix tombant sur le Jourdain, 2190). Aussitôt remonté hors de l'eau, les cieux s'ouvrent réellement : l'Esprit de Dieu descend visiblement « comme une colombe », signe promis à Jean-Baptiste (Jean 1.32-⁠34), onction royale et prophétique fortifiant l'humanité de Jésus pour son ministère (Psaume 45.8 [45.7 angl.]; Ésaïe 61.1; Actes 10.38), et symbole du sacrifice d'expiation des pauvres annonçant le Roi-Sacrifice (2190). Enfin, la voix du Père scelle l'investiture trinitaire en déclarant au passé (<i>eudokēsa</i>) sa pleine complaisance sur trente années sans tache : l'offrande est agréée et sans défaut (2190).</p></div><p class="marge__titre">Indices du texte</p><ul class="points"><li><b>Matthieu 3.1 et 3.13.</b> La reprise du même présent historique solennel <i>paraginetai</i> pour l'entrée en scène de Jean puis de Jésus articule le chapitre autour du passage de témoin entre le héraut et le Roi.</li><li><b>Matthieu 3.7-⁠9.</b> L'article unique réunissant pharisiens et sadducéens (3.7), l'exigence d'un « fruit digne de la repentance » (3.8) et le rejet explicite du slogan « Nous avons Abraham pour père! » (3.9) prouvent que l'appartenance religieuse extérieure ne protège nullement de la colère à venir.</li><li><b>Matthieu 3.10, 11 et 12.</b> L'image du « feu » clôt successivement chacun des trois versets (arbres jetés au feu en 3.10, baptême de feu en 3.11, paille brûlée dans un feu inextinguible en 3.12; parallélisme final relevé sur l'anglais en 2189), confirmant contextuellement le sens judiciaire du « feu » au verset 11.</li><li><b>Matthieu 3.14-⁠15.</b> Le refus obstiné de Jean (« C’est moi qui ai besoin d’être baptisé par toi », 3.14) atteste l'absence de péché de Jésus, tandis que la réponse « accomplissions ainsi tout ce qui est juste » (3.15) fonde son identification volontaire avec les pécheurs repentants.</li><li><b>Matthieu 3.16-⁠17.</b> Le Fils sortant de l'eau, l'Esprit de Dieu descendant visiblement sur lui et la voix du Père parlant depuis les cieux manifestent simultanément la distinction et l'unité des trois personnes de la Trinité.</li></ul></div></div>
+</article>
+<div class="divider" aria-hidden="true"><span>◆</span></div>
+<article class="section reveal" id="renvois">
+<header class="sec-head"><p class="kicker">Échos bibliques</p><h2 class="sec-title">Renvois et passages parallèles</h2><p class="ref">Sept passages</p></header>
+<p class="lead">Sept passages éclairent le texte.</p><div class="renvois"><article class="renvoi"><div class="renvoi__head"><span class="renvoi__ref">Ésaïe 40.3</span><span class="renvoi__tag">Citation ou allusion</span></div><p class="renvoi__desc">Matthieu 3.3 suit la Septante d'Ésaïe 40.3 (<i>Phōnē boōntos en tē erēmō: Hetoimasate tēn hodon Kyriou, eutheias poieite tas tribous autou</i>), rattachant « dans le désert » à « celui qui crie » (alors que l'hébreu massorétique le lie au parallélisme « préparez dans le désert ») et remplaçant « notre Dieu » par le pronom possessif « ses » (<i>autou</i>), forme propre aux Évangiles synoptiques. Dans son contexte source, Ésaïe 40 ouvre la consolation de Jérusalem en annonçant la venue royale de l'Éternel; Matthieu l'applique comme accomplissement prophétique identifiant Jean-Baptiste au héraut préparant les cœurs à la venue du Seigneur Jésus (2187).</p></article><article class="renvoi"><div class="renvoi__head"><span class="renvoi__ref">Psaume 2.7 et Ésaïe 42.1</span><span class="renvoi__tag">Citation ou allusion</span></div><p class="renvoi__desc">La déclaration céleste de Matthieu 3.17 (« Celui-ci est mon Fils bien-aimé, en qui j’ai mis toute mon affection. ») combine dans une forme grecque propre aux Évangiles l'oracle royal d'intronisation de Psaume 2.7 (hébreu massorétique et Septante : « Tu es mon fils ») et la complaisance divine envers le Serviteur oint de l'Esprit en Ésaïe 42.1 (rejoignant le sens de l'hébreu massorétique sur le plaisir que Dieu prend en son élu). Matthieu réunit ainsi la royauté messianique du Fils et la perfection sans tache du Serviteur destiné au sacrifice (2190).</p></article><article class="renvoi"><div class="renvoi__head"><span class="renvoi__ref">Malachie 3.1-⁠3 et 4.1-⁠6</span><span class="renvoi__tag">Arrière-plan AT</span></div><p class="renvoi__desc">Clôture prophétique de l'Ancien Testament annonçant avant quatre siècles de silence le messager qui prépare la voie du Seigneur, la venue d'un prophète dans l'esprit et la puissance d'Élie (Luc 1.17; Matthieu 11.14; 17.12) et le feu qui purifie et consume les méchants comme du chaume, arrière-plan direct du ministère et du baptême de feu prêchés par Jean (2187, 2189).</p></article><article class="renvoi"><div class="renvoi__head"><span class="renvoi__ref">Ésaïe 53.11-⁠12 et 61.1-⁠2</span><span class="renvoi__tag">Arrière-plan AT</span></div><p class="renvoi__desc">Ésaïe 53 annonce le Serviteur juste compté parmi les transgresseurs pour porter les péchés de beaucoup, éclairant l'identification volontaire de Jésus sans péché au baptême des pécheurs en 3.15 (2190); Ésaïe 61.1-⁠2 relie l'onction de l'Esprit sur le Messie à la proclamation conjointe de l'année de grâce et du jour de vengeance de Dieu (2189, 2190).</p></article><article class="renvoi"><div class="renvoi__head"><span class="renvoi__ref">2 Rois 1.8 et Lévitique 11.22</span><span class="renvoi__tag">Arrière-plan AT</span></div><p class="renvoi__desc">Le vêtement de poils et la ceinture de cuir d'Élie (parallèle biblique en 2 Rois 1.8 de l'allure élienne commentée par MacArthur) ainsi que la liste des sauterelles pures autorisées par la Loi (Lévitique 11.22, cité en 2187) éclairent le portrait austère de Jean-Baptiste en 3.4 comme prophète vivant en rupture avec le luxe de son époque (2187).</p></article><article class="renvoi"><div class="renvoi__head"><span class="renvoi__ref">Marc 1.1-⁠11; Luc 3.1-⁠23 et Jean 1.29-⁠34</span><span class="renvoi__tag">Parallèle direct</span></div><p class="renvoi__desc">Les autres Évangiles complètent Matthieu 3 : Marc note que Jésus vient de Nazareth et est baptisé « dans » (<i>eis</i>) le Jourdain (1.9); Luc rapporte les exigences concrètes de la repentance adressées aux foules, aux publicains et aux soldats (3.10-⁠14) et l'âge d'environ trente ans de Jésus (3.23); Jean révèle que la descente de la colombe était le signe promis à Jean-Baptiste pour attester celui qui baptise du Saint-Esprit (1.32-⁠34; 2188, 2189, 2190).</p></article><article class="renvoi"><div class="renvoi__head"><span class="renvoi__ref">Actes 19.1-⁠6 et 1 Corinthiens 12.13</span><span class="renvoi__tag">Lien thématique</span></div><p class="renvoi__desc">Paul distingue le baptême préparatoire de repentance administré par Jean (Actes 19.4) de la foi explicite en Jésus-Christ, et définit le baptême du Saint-Esprit annoncé en Matthieu 3.11 comme l'acte qui place tous les croyants dans le seul corps de Christ dès la conversion (1 Corinthiens 12.13; 2188, 2189).</p></article></div>
+</article>
+<div class="divider" aria-hidden="true"><span>◆</span></div>
+<article class="section reveal" id="themes">
+<header class="sec-head"><p class="kicker">Doctrine</p><h2 class="sec-title">Thèmes théologiques</h2><p class="ref">Quatre axes</p></header>
+<p class="lead">Pour chaque thème, ce que le texte affirme, puis ce qu'il demande à l'assemblée.</p><div class="themes"><section class="theme"><h3 class="theme__title">La vraie repentance, don de Dieu vérifié par ses fruits</h3><div class="theme__grid"><div class="theme__part"><p class="theme__label">Dans le texte</p><p>Jean proclame « Repentez-vous, car le royaume des cieux est proche. » (3.2), accueille les foules « confessant leurs péchés » (3.6), mais interpelle les pharisiens et les sadducéens : « Produisez donc du fruit digne de la repentance, et ne prétendez pas dire en vous-mêmes: Nous avons Abraham pour père! » (3.8-⁠9).</p></div><div class="theme__part"><p class="theme__label">Ancrage doctrinal</p><p>Sotériologie : salut sous la seigneurie de Christ, où la repentance authentique (intellectuelle, émotionnelle et volitive, accordée par Dieu) produit nécessairement un changement de vie et ruine toute confiance dans la religion extérieure ou la filiation ethnique (<i>Biblical Doctrine</i>; <i>The Gospel According to Jesus</i>; 2187, 2188, 2189).</p></div><div class="theme__part"><p class="theme__label">Révélation progressive</p><p>En continuité directe avec l'appel des prophètes à la circoncision du cœur et aux œuvres de justice (Ésaïe 1.16-⁠17; Ézéchiel 33.18; Osée 14.1), Jean réclame une repentance préparatoire que Jésus reprendra mot pour mot en 4.17 et que les apôtres prêcheront à toutes les nations (Actes 17.30; 26.20).</p></div><div class="theme__part theme__part--app"><p class="theme__label">Pour votre assemblée</p><p>Toute profession de foi ou participation à un rite extérieur sans haine du péché ni transformation concrète demeure illusoire : l'assemblée doit s'examiner non sur son héritage familial ou sa conformité religieuse, mais sur les fruits que la grâce produit dans sa vie.</p></div></div></section><section class="theme"><h3 class="theme__title">La venue du Messie : baptême du Saint-Esprit et jugement par le feu</h3><div class="theme__grid"><div class="theme__part"><p class="theme__label">Dans le texte</p><p>Jean annonce que « tout arbre donc qui ne produit pas de bons fruits sera coupé et jeté au feu » (3.10), que celui qui est plus puissant que lui « vous baptisera du Saint-Esprit et de feu » (3.11), qu'il « amassera son blé dans le grenier, mais il brûlera la paille dans un feu qui ne s’éteint point » (3.12).</p></div><div class="theme__part"><p class="theme__label">Ancrage doctrinal</p><p>Pneumatologie et eschatologie : baptême du Saint-Esprit unissant tout croyant au corps de Christ dès la conversion (1 Corinthiens 12.13) et réalité du châtiment conscient éternel des impénitents, ainsi que les phases du royaume dans le cadre prémillénariste de MacArthur (<i>Biblical Doctrine</i>; 2187, 2189).</p></div><div class="theme__part"><p class="theme__label">Révélation progressive</p><p>Les prophètes de l'Ancien Testament unissaient dans une même perspective l'effusion de l'Esprit (Joël 2; Ézéchiel 36) et le feu du jour du Seigneur (Malachie 3-⁠4); la révélation ultérieure distingue la première venue, culminant à la Pentecôte (Actes 2), du retour en jugement où les anges sépareront le blé de la paille (Matthieu 13.41-⁠42).</p></div><div class="theme__part theme__part--app"><p class="theme__label">Pour votre assemblée</p><p>L'Évangile n'est pas une simple proposition d'épanouissement personnel : Christ se tient devant chaque auditeur soit comme Sauveur qui communique son Esprit, soit comme Juge devant lequel nul ne peut échapper au feu inextinguible.</p></div></div></section><section class="theme"><h3 class="theme__title">L'identification volontaire du Fils sans péché avec les pécheurs</h3><div class="theme__grid"><div class="theme__part"><p class="theme__label">Dans le texte</p><p>Alors que Jean s'oppose au baptême en disant « C’est moi qui ai besoin d’être baptisé par toi, et tu viens à moi! » (3.14), Jésus répond : « Laisse faire maintenant, car il est convenable que nous accomplissions ainsi tout ce qui est juste. » (3.15).</p></div><div class="theme__part"><p class="theme__label">Ancrage doctrinal</p><p>Christologie et sotériologie : impeccabilité de Christ, obéissance active accomplissant toute justice et préfiguration de son expiation pénale substitutive à la croix (<i>Biblical Doctrine</i>; 2190).</p></div><div class="theme__part"><p class="theme__label">Révélation progressive</p><p>Annoncé par Ésaïe 53 comme le Serviteur juste compté parmi les transgresseurs pour porter leurs péchés, Jésus manifeste dès l'ouverture de son ministère que sa royauté passera par le « baptême » de la croix (Luc 12.50), accomplissement que les épîtres expliqueront comme l'échange de 2 Corinthiens 5.21.</p></div><div class="theme__part theme__part--app"><p class="theme__label">Pour votre assemblée</p><p>Le croyant trouve son assurance non dans une justice qu'il fabriquerait lui-même comme les pharisiens, mais dans le Sauveur sans péché qui est volontairement descendu dans les eaux des pécheurs pour porter leur condamnation et les revêtir de sa justice.</p></div></div></section><section class="theme"><h3 class="theme__title">La manifestation trinitaire et l'investiture du Roi-Serviteur</h3><div class="theme__grid"><div class="theme__part"><p class="theme__label">Dans le texte</p><p>Aussitôt que Jésus est sorti de l'eau, « les cieux s’ouvrirent, et il vit l’Esprit de Dieu descendre comme une colombe et venir sur lui », tandis qu'« une voix fit entendre des cieux ces paroles: Celui-ci est mon Fils bien-aimé, en qui j’ai mis toute mon affection. » (3.16-⁠17).</p></div><div class="theme__part"><p class="theme__label">Ancrage doctrinal</p><p>Théologie propre et christologie : révélation historique de la Trinité (Père, Fils et Saint-Esprit agissant simultanément et distinctement) et onction du Fils incarné dans son humanité pour sa mission messianique (<i>Biblical Doctrine</i>; 2190).</p></div><div class="theme__part"><p class="theme__label">Révélation progressive</p><p>Déjà esquissée en Ésaïe 42.1 et 61.1 où l'Éternel place son Esprit sur son Serviteur, la présence conjointe des trois personnes divines apparaît au grand jour au Jourdain avant d'être formulée dans le commandement baptismal final de Matthieu 28.19.</p></div><div class="theme__part theme__part--app"><p class="theme__label">Pour votre assemblée</p><p>La mission de Jésus ne repose pas sur une initiative humaine mais sur le plein accord du Père, du Fils et de l'Esprit : la perfection sans tache attestée par le Père fonde la certitude absolue que le sacrifice de Christ suffit entièrement à sauver tous ceux qui croient.</p></div></div></section></div>
+</article>
+<div class="divider" aria-hidden="true"><span>◆</span></div>
+<article class="section section--conclusion reveal" id="reflexion">
+<header class="sec-head"><p class="kicker">Vers la chaire</p><h2 class="sec-title">Pistes de réflexion</h2><p class="ref">Six questions</p></header>
+<p class="lead">Non des réponses toutes faites, mais les tensions que la prédication devra tenir.</p><ol class="questions"><li>Jean-Baptiste impose aux fils d'Abraham un baptême unique réservé aux prosélytes païens (3.6) et pulvérise leur slogan « Nous avons Abraham pour père! » (3.9) : sur quelles appartenances héritées (famille chrétienne, dénomination, baptême passé) certains membres de votre assemblée risquent-ils de s'appuyer à la place d'une conversion réelle?</li><li>MacArthur relève que pharisiens (ritualistes) et sadducéens (rationalistes) se rejoignent dans une même « religion de l'accomplissement humain » (2188) : quelles expressions modernes de légalisme ou de rationalisme se côtoient aujourd'hui dans la culture autour de votre Église?</li><li>En Matthieu 3.8, Jean exige « du fruit digne de la repentance » : comment prêcherez-vous la nécessité indispensable des œuvres comme preuve d'une vraie repentance sans jamais en faire la condition méritoire du pardon?</li><li>L'image du « feu » clôt tour à tour les versets 10, 11 et 12 : votre prédication annonce-t-elle fidèlement la gravité du jugement éternel et de la colère à venir (3.7, 12), ou tend-elle à édulcorer l'avertissement de Jean pour ne garder que le réconfort?</li><li>Au verset 15, Jésus sans péché s'abaisse afin « que nous accomplissions ainsi tout ce qui est juste » en s'identifiant aux pécheurs et en préfigurant sa mort : comment aiderez-vous l'assemblée à saisir le caractère unique du baptême de Jésus, qui fonde notre salut plutôt qu'il ne sert de simple exemple moral?</li><li>Avant même le premier miracle ou le premier discours public de Jésus, le Père déclare sa pleine complaisance sur trente années obscures à Nazareth (3.17, <i>eudokēsa</i>) : que dit cette approbation céleste sur la valeur de la fidélité cachée et quotidienne aux yeux de Dieu?</li></ol>
+</article>
+
+</main>
+
+<footer class="footer">
+  <p class="footer__church">André-Guy Bruneau</p>
+  <p class="footer__line">Recherche exégétique · Matthieu 3 · 5 décembre 2026</p>
+  <p class="footer__line">Série «&nbsp;L'Évangile selon Matthieu&nbsp;»</p>
+  <p class="footer__line">Citations bibliques : Nouvelle Édition de Genève 1979 (NEG)</p>
+  <p class="footer__line"><a href="Recherche-MacArthur-Matthieu-3.pdf" target="_blank" rel="noopener">Version PDF&nbsp;↗</a></p>
+  <p class="footer__sdg">Soli Deo Gloria</p>
+</footer>
+
+<script>
+  // Barre de progression de lecture
+  var progress = document.getElementById('progress');
+  var navProgress = document.getElementById('navProgress');
+  var nav = document.getElementById('nav');
+  var hero = document.getElementById('hero');
+
+  function onScroll(){
+    var h = document.documentElement;
+    var max = h.scrollHeight - h.clientHeight;
+    var pct = max > 0 ? (h.scrollTop || document.body.scrollTop) / max * 100 : 0;
+    progress.style.width = pct + '%';
+    if (navProgress) navProgress.style.width = pct + '%';
+  }
+  window.addEventListener('scroll', onScroll, {passive:true});
+  onScroll();
+
+  // Apparition de la navigation après le hero
+  if ('IntersectionObserver' in window){
+    var navObs = new IntersectionObserver(function(entries){
+      entries.forEach(function(e){
+        if (e.isIntersecting) nav.classList.remove('show');
+        else nav.classList.add('show');
+      });
+    }, {rootMargin:'-70px 0px 0px 0px'});
+    navObs.observe(hero);
+
+    // Révélation au défilement
+    var revObs = new IntersectionObserver(function(entries){
+      entries.forEach(function(e){
+        if (e.isIntersecting){ e.target.classList.add('in'); revObs.unobserve(e.target); }
+      });
+    }, {rootMargin:'0px 0px -12% 0px'}); // pas de threshold : une section plus haute que 8 écrans n'atteindrait jamais 12 %
+    document.querySelectorAll('.reveal').forEach(function(el){ revObs.observe(el); });
+
+    // Section en cours : lien de navigation marqué (classe « actif », mise en forme par la page)
+    var liens = {};
+    document.querySelectorAll('.nav__links a').forEach(function(a){ liens[a.getAttribute('href').slice(1)] = a; });
+    var secObs = new IntersectionObserver(function(entries){
+      entries.forEach(function(e){
+        var a = liens[e.target.id];
+        if (!e.isIntersecting || !a) return;
+        Object.keys(liens).forEach(function(k){ liens[k].classList.remove('actif'); liens[k].removeAttribute('aria-current'); });
+        a.classList.add('actif'); a.setAttribute('aria-current', 'location');
+        var barre = a.parentNode;
+        barre.scrollLeft = a.offsetLeft - (barre.clientWidth - a.offsetWidth) / 2;
+      });
+    }, {rootMargin:'-40% 0px -55% 0px'});
+    document.querySelectorAll('main > article[id]').forEach(function(s){ secObs.observe(s); });
+
+    // Intertitre en cours : entrée du sommaire local marquée (classe « actif »)
+    var entrees = {};
+    document.querySelectorAll('.sommaire a').forEach(function(a){ entrees[a.getAttribute('href').slice(1)] = a; });
+    var titObs = new IntersectionObserver(function(entries){
+      entries.forEach(function(e){
+        if (!e.isIntersecting) return;
+        Object.keys(entrees).forEach(function(k){ entrees[k].classList.remove('actif'); });
+        entrees[e.target.id].classList.add('actif');
+      });
+    }, {rootMargin:'0px 0px -70% 0px'});
+    document.querySelectorAll('.intertitre[id]').forEach(function(t){ if (entrees[t.id]) titObs.observe(t); });
+  } else {
+    document.querySelectorAll('.reveal').forEach(function(el){ el.classList.add('in'); });
+  }
+</script>
+</body>
+</html>

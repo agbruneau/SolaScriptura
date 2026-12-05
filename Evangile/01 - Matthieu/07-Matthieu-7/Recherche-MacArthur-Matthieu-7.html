@@ -1,0 +1,835 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Matthieu 7 · Relations du royaume, porte étroite et verdicts finaux · Recherche exégétique</title>
+<meta name="description" content="Recherche exégétique de Matthieu 7 dans la perspective de John MacArthur : Relations du royaume, porte étroite et verdicts finaux.">
+<meta name="author" content="André-Guy Bruneau">
+<style>
+  :root{
+    /* ---- Palette Noir + orange ---- */
+    --nuit:#0a0a0a;        /* fond noir profond */
+    --nuit-1:#121212;
+    --nuit-2:#1b1b1b;      /* panneaux */
+    --encre:#f3f0ec;       /* texte principal, contraste élevé */
+    --encre-doux:#c9c2ba;  /* texte secondaire, demeure lisible */
+    --or:#e8843c;          /* orange chaud (accent principal) */
+    --or-clair:#f6a85c;
+    --feuille:#f0b659;     /* ambre lumineux (accent secondaire) */
+    --feuille-vif:#f7c97a;
+    --filet:rgba(232,132,60,.28);
+    --filet-fort:rgba(232,132,60,.52);
+    /* Largeur de contenu proportionnelle : ~80% de l'écran sur grand écran,
+       plancher 58rem pour que mobile/tablette gardent une lecture confortable */
+    --max:max(58rem,80vw);
+  }
+
+  *{box-sizing:border-box;}
+  html{
+    scroll-behavior:smooth;-webkit-text-size-adjust:100%;
+    scrollbar-color:var(--or) var(--nuit);scrollbar-width:thin;
+  }
+
+  body{
+    margin:0;
+    font-family:"EB Garamond",Georgia,"Times New Roman",serif;
+    /* Lecture confortable pour personnes aînées : grands caractères, interligne aéré */
+    font-size:clamp(1.2rem,.95rem + .85vw,1.45rem);
+    line-height:1.85;
+    color:var(--encre);
+    background:var(--nuit);
+    background-image:
+      radial-gradient(120% 80% at 50% -10%, rgba(240,182,89,.10), transparent 55%),
+      radial-gradient(90% 60% at 85% 8%, rgba(232,132,60,.06), transparent 60%),
+      radial-gradient(100% 70% at 12% 35%, rgba(232,132,60,.05), transparent 58%);
+    background-attachment:fixed;
+    overflow-x:hidden;
+  }
+
+  /* Grain de parchemin, très discret pour ne pas gêner la lecture */
+  .grain{
+    position:fixed;inset:0;z-index:3;pointer-events:none;
+    opacity:.03;mix-blend-mode:overlay;
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+  /* Voile sombre sur les bords, pour la profondeur */
+  .vignette{
+    position:fixed;inset:0;z-index:1;pointer-events:none;
+    background:radial-gradient(135% 105% at 50% 35%, transparent 56%, rgba(0,0,0,.42) 100%);
+  }
+
+  a{color:var(--feuille);text-decoration:none;}
+  a:focus-visible,.nav__links a:focus-visible{outline:2px solid var(--or);outline-offset:3px;border-radius:3px;}
+
+  ::selection{background:rgba(232,132,60,.34);color:#fff;}
+  ::-webkit-scrollbar{width:12px;}
+  ::-webkit-scrollbar-track{background:var(--nuit);}
+  ::-webkit-scrollbar-thumb{background:linear-gradient(var(--or),#7a4218);border:3px solid var(--nuit);border-radius:10px;}
+  ::-webkit-scrollbar-thumb:hover{background:var(--or-clair);}
+
+  /* ---- Barre de progression ---- */
+  .progress{
+    position:fixed;top:0;left:0;height:3px;width:0;z-index:60;
+    background:linear-gradient(90deg,var(--or),var(--or-clair),var(--feuille));
+    box-shadow:0 0 12px rgba(232,132,60,.6);
+    transition:width .1s linear;
+  }
+
+  /* ---- Navigation ---- */
+  .nav{
+    position:fixed;top:0;left:0;right:0;z-index:50;
+    display:flex;align-items:center;gap:1.5rem;
+    padding:.85rem clamp(1rem,4vw,2.5rem);
+    background:rgba(10,10,10,.82);
+    backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);
+    border-bottom:1px solid var(--filet);
+    transform:translateY(-110%);
+    transition:transform .45s cubic-bezier(.2,.7,.2,1);
+  }
+  .nav.show{transform:translateY(0);}
+  /* Barre de progression de lecture, intégrée au bas de la navigation */
+  .nav__progress{
+    position:absolute;left:0;bottom:-1px;height:2px;width:0;
+    background:linear-gradient(90deg,var(--or),var(--or-clair),var(--feuille));
+    box-shadow:0 0 10px rgba(232,132,60,.55);
+    transition:width .1s linear;
+  }
+  .nav__logo{
+    flex:none;display:block;
+  }
+  .nav__logo img{height:clamp(2.2rem,2rem + 1vw,2.9rem);width:auto;display:block;}
+  .nav__brand{
+    font-family:"Cormorant Garamond",serif;font-size:1.55rem;font-weight:600;
+    letter-spacing:.16em;text-transform:uppercase;color:var(--or-clair);
+    white-space:nowrap;
+  }
+  .nav__links{
+    display:flex;gap:.15rem;margin-left:auto;
+    overflow-x:auto;scrollbar-width:none;-ms-overflow-style:none;
+  }
+  .nav__links::-webkit-scrollbar{display:none;}
+  .nav__links a{
+    position:relative;
+    font-size:.86rem;letter-spacing:.14em;text-transform:uppercase;
+    color:var(--encre-doux);padding:.5rem .8rem;border-radius:2px;
+    white-space:nowrap;transition:color .25s;
+  }
+  .nav__links a::after{
+    content:"";position:absolute;left:.8rem;right:.8rem;bottom:.18rem;height:1px;
+    background:var(--or);transform:scaleX(0);transform-origin:left;transition:transform .3s;
+  }
+  .nav__links a:hover{color:var(--or-clair);}
+  .nav__links a:hover::after{transform:scaleX(1);}
+
+  /* ---- Hero / page-titre ---- */
+  .hero{
+    position:relative;min-height:100svh;
+    display:flex;flex-direction:column;align-items:center;justify-content:center;
+    text-align:center;padding:6rem 1.4rem 4rem;
+  }
+  .hero__frame{
+    position:absolute;inset:clamp(.9rem,3.5vw,2.4rem);
+    border:1px solid var(--filet);pointer-events:none;
+    opacity:0;animation:frameIn 1.5s ease .15s forwards;
+  }
+  .hero__frame::before,.hero__frame::after{
+    content:"";position:absolute;width:16px;height:16px;
+  }
+  .hero__frame::before{top:-1px;left:-1px;border-top:2px solid var(--or);border-left:2px solid var(--or);}
+  .hero__frame::after{bottom:-1px;right:-1px;border-bottom:2px solid var(--or);border-right:2px solid var(--or);}
+
+  .hero__kicker{
+    font-size:clamp(.85rem,.65rem + .6vw,1rem);
+    letter-spacing:.42em;text-transform:uppercase;
+    color:var(--or);margin:0 0 .2em .42em;
+  }
+  .hero__title{
+    font-family:"Cormorant Garamond",serif;
+    font-weight:600;
+    font-size:clamp(3.8rem,8vw + 1rem,9rem);
+    line-height:1;letter-spacing:.04em;margin:0;
+    /* Espace bas/côtés pour que les jambages du J et du q ne soient pas rognés par background-clip:text */
+    padding:.06em .08em .2em;
+    background:linear-gradient(176deg,#f9e1bb 0%,var(--or-clair) 45%,var(--or) 100%);
+    -webkit-background-clip:text;background-clip:text;
+    color:transparent;-webkit-text-fill-color:transparent;
+    filter:drop-shadow(0 0 34px rgba(240,182,89,.30)) drop-shadow(0 2px 3px rgba(0,0,0,.5));
+  }
+  .ornament{
+    display:flex;align-items:center;justify-content:center;gap:1rem;
+    margin:1.7rem 0;color:var(--or);width:min(22rem,80%);
+  }
+  .ornament::before,.ornament::after{
+    content:"";height:1px;flex:1;
+    background:linear-gradient(90deg,transparent,var(--filet-fort),transparent);
+  }
+  .ornament span{font-size:.8rem;}
+
+  .hero__verse{
+    font-family:"Cormorant Garamond",serif;font-style:italic;
+    font-weight:500;
+    font-size:clamp(1.5rem,1.1rem + 1.5vw,2.25rem);
+    line-height:1.55;color:var(--encre);
+    max-width:max(46rem,72vw);margin:0 auto;
+    text-wrap:balance;
+  }
+  .hero__verse .q{color:var(--or);font-style:normal;}
+  .hero__ref{
+    margin-top:1.7rem;font-size:.95rem;letter-spacing:.28em;
+    text-transform:uppercase;color:var(--or);
+  }
+  .hero__series{
+    margin-top:2.6rem;font-size:.88rem;letter-spacing:.28em;
+    text-transform:uppercase;color:var(--encre-doux);
+  }
+  .hero__series b{color:var(--feuille);font-weight:600;}
+  .scrollcue{
+    position:absolute;bottom:1.7rem;left:50%;transform:translateX(-50%);
+    color:var(--or);font-size:1.3rem;opacity:.75;
+    animation:bob 2.4s ease-in-out infinite;
+  }
+  @keyframes bob{0%,100%{transform:translate(-50%,0);}50%{transform:translate(-50%,7px);}}
+
+  /* Entrée orchestrée du hero (douce) */
+  @keyframes riseIn{from{opacity:0;transform:translateY(18px);}to{opacity:1;transform:none;}}
+  @keyframes frameIn{from{opacity:0;}to{opacity:1;}}
+  .hero__kicker,.hero__title,.ornament,.hero__verse,.hero__ref,.hero__series,.hero__meta{
+    opacity:0;animation:riseIn .95s cubic-bezier(.2,.7,.2,1) forwards;
+  }
+  .hero__kicker{animation-delay:.15s;}
+  .hero__title{animation-delay:.3s;}
+  .ornament{animation-delay:.6s;}
+  .hero__verse{animation-delay:.75s;}
+  .hero__ref{animation-delay:1s;}
+  .hero__series{animation-delay:1.15s;}
+  .hero__meta{animation-delay:1.3s;}
+
+  /* ---- Sections ---- */
+  main{position:relative;z-index:2;}
+  .section{
+    max-width:var(--max);margin:0 auto;
+    padding:clamp(3.5rem,9vw,7rem) clamp(1.4rem,5vw,2rem);
+    scroll-margin-top:5rem;
+  }
+  .sec-head{text-align:center;margin-bottom:2.8rem;}
+  .sec-num{
+    display:flex;align-items:center;justify-content:center;gap:1rem;
+    font-family:"Cormorant Garamond",serif;font-weight:500;
+    font-size:clamp(2.8rem,2rem + 3vw,4.2rem);line-height:1;
+    color:var(--or);letter-spacing:.05em;margin-bottom:.4rem;
+    filter:drop-shadow(0 0 22px rgba(232,132,60,.28));
+  }
+  .sec-num::before,.sec-num::after{
+    content:"";width:clamp(1.6rem,6vw,3rem);height:1px;
+    background:linear-gradient(90deg,transparent,var(--filet-fort));
+  }
+  .sec-num::after{background:linear-gradient(90deg,var(--filet-fort),transparent);}
+  .kicker{
+    font-size:.95rem;letter-spacing:.3em;text-transform:uppercase;
+    color:var(--or);margin:0 0 .65rem;
+  }
+  .sec-title{
+    font-family:"Cormorant Garamond",serif;font-weight:600;
+    font-size:clamp(2.1rem,1.4rem + 2.6vw,3.2rem);line-height:1.12;
+    color:var(--encre);margin:0;text-wrap:balance;
+  }
+  .sec-head .sec-title::after{
+    content:"";display:block;width:2.6rem;height:1px;
+    background:var(--filet-fort);margin:1.2rem auto 0;
+  }
+  .ref{
+    margin:1rem 0 0;font-size:.92rem;letter-spacing:.2em;
+    text-transform:uppercase;color:var(--encre-doux);
+  }
+
+  .lead{
+    font-size:1.22em;line-height:1.72;color:#faf3ec;
+    font-weight:500;
+    border-left:3px solid var(--or);
+    padding-left:1.3rem;margin:0 0 2.2rem;
+    text-wrap:pretty;
+  }
+  .section p{margin:0 0 1.45rem;text-wrap:pretty;}
+  .section .body p:first-of-type::first-letter{
+    font-family:"Cormorant Garamond",serif;font-weight:600;
+    float:left;font-size:3.6em;line-height:.66;
+    padding:.06em .14em 0 0;margin-top:.04em;
+    color:var(--or-clair);
+    text-shadow:0 0 22px rgba(232,132,60,.32);
+  }
+
+  /* ---- Points de forme structurés (repérage rapide) ---- */
+  .points{list-style:none;margin:0 0 2.2rem;padding:0;}
+  .points li{
+    position:relative;margin:0 0 1.5rem;padding-left:2rem;
+    text-wrap:pretty;
+  }
+  .points li:last-child{margin-bottom:0;}
+  .points li::before{
+    content:"\25C6";position:absolute;left:.2rem;top:.55em;
+    font-size:.6em;color:var(--or);
+    filter:drop-shadow(0 0 8px rgba(232,132,60,.4));
+  }
+  .points b{color:var(--or-clair);font-weight:600;}
+
+  /* ---- Texte souligné (mise en évidence) ; ajouter .italique pour l'italique ---- */
+  .surligne{
+    text-decoration:underline;
+    text-decoration-color:var(--or);
+    text-decoration-thickness:.08em;
+    text-underline-offset:.18em;
+  }
+  .surligne.italique{font-style:italic;}
+
+  /* ---- Texte justifié (lecture confortable, gauche et droite) ----
+     `.section > p` et `.section .body p` visent le corps du texte sans
+     toucher aux titres : les <p> de .sec-head sont des petits-enfants
+     de .section et restent donc centrés. */
+  .lead,.points li,.section > p,.section .body p{
+    text-align:justify;-webkit-hyphens:auto;hyphens:auto;
+  }
+
+  /* ---- Versets ---- */
+  .verses{margin:2.4rem 0;}
+  .verse{
+    position:relative;margin:0 0 1.1rem;
+    padding:1.3rem 1.4rem 1.3rem 1.6rem;
+    background:linear-gradient(180deg,rgba(232,132,60,.07),rgba(232,132,60,.03));
+    border:1px solid var(--filet);border-left:3px solid var(--or);
+    border-radius:0 5px 5px 0;
+    transition:border-left-color .3s,transform .3s,background .3s;
+  }
+  .verse:hover{border-left-color:var(--or-clair);transform:translateX(3px);}
+  .verse__text{
+    font-family:"Cormorant Garamond",serif;font-style:italic;
+    font-size:1.25em;line-height:1.55;color:var(--encre);margin:0;
+  }
+  .verse__text::before{content:"\201C";color:var(--or);font-size:1.1em;}
+  .verse__text::after{content:"\201D";color:var(--or);font-size:1.1em;}
+  .verse__ref{
+    display:block;margin-top:.8rem;
+    font-family:"EB Garamond",serif;font-style:normal;
+    font-size:.82rem;letter-spacing:.2em;text-transform:uppercase;
+    color:var(--or);
+  }
+
+  /* ---- Séparateur ---- */
+  .divider{
+    display:flex;align-items:center;justify-content:center;gap:1.4rem;
+    max-width:var(--max);margin:0 auto;
+    padding:0 2rem;color:var(--or);
+  }
+  .divider::before,.divider::after{
+    content:"";height:1px;width:min(7rem,22%);
+    background:linear-gradient(90deg,transparent,var(--filet-fort),transparent);
+  }
+  .divider span{font-size:.8rem;}
+
+  /* Variantes intro / conclusion */
+  .section--intro .sec-title,.section--conclusion .sec-title{color:var(--or-clair);}
+
+  /* ---- Pied de page ---- */
+  .footer{
+    position:relative;z-index:2;text-align:center;
+    border-top:1px solid var(--filet);
+    margin-top:2rem;padding:3.6rem 1.4rem 3.2rem;
+    background:linear-gradient(180deg,transparent,rgba(16,16,16,.7));
+  }
+  .footer__logo{
+    display:block;width:auto;
+    height:clamp(5rem,12vw,7rem);
+    margin:0 auto 1.6rem;
+  }
+  .footer__church{
+    font-family:"Cormorant Garamond",serif;font-size:1.7rem;font-weight:600;
+    letter-spacing:.04em;color:var(--encre);margin:0 0 .3rem;
+  }
+  .footer__line{font-size:1rem;color:var(--encre-doux);margin:.2rem 0;}
+  .footer__sdg{
+    margin-top:1.8rem;font-size:.86rem;letter-spacing:.36em;
+    text-transform:uppercase;color:var(--or);
+  }
+
+  /* ---- Révélation au défilement (groupes de contenu en cascade douce) ---- */
+  .reveal > *{
+    opacity:0;transform:translateY(16px);
+    transition:opacity .75s ease,transform .75s cubic-bezier(.2,.7,.2,1);
+  }
+  .reveal.in > *{opacity:1;transform:none;}
+  .reveal.in > *:nth-child(1){transition-delay:.04s;}
+  .reveal.in > *:nth-child(2){transition-delay:.13s;}
+  .reveal.in > *:nth-child(3){transition-delay:.22s;}
+  .reveal.in > *:nth-child(4){transition-delay:.31s;}
+  .reveal.in > *:nth-child(5){transition-delay:.40s;}
+  .reveal.in > *:nth-child(6){transition-delay:.49s;}
+
+  @media (max-width:560px){
+    .nav__brand{font-size:1.3rem;}
+    .lead{padding-left:1rem;}
+  }
+  @media (prefers-reduced-motion:reduce){
+    html{scroll-behavior:auto;}
+    .reveal > *{opacity:1;transform:none;transition:none;}
+    .scrollcue{animation:none;}
+    .hero__kicker,.hero__title,.ornament,.hero__verse,.hero__ref,.hero__series,.hero__meta,.hero__frame{
+      opacity:1;animation:none;
+    }
+  }
+
+  /* ============================================================
+     COMPOSANTS PROPRES À LA PAGE DE RECHERCHE
+     (s'ajoutent au gabarit, dans le même langage visuel)
+     ============================================================ */
+
+  /* Titre-héros thématique (plus long) + marque de nav (référence) */
+  .hero__title{font-size:clamp(3rem,5vw + 1.4rem,6rem);text-wrap:balance;}
+  .nav__brand{font-size:clamp(1.05rem,.9rem + .55vw,1.4rem);letter-spacing:.08em;}
+  .hero__meta{
+    margin-top:1.4rem;font-size:.8rem;letter-spacing:.26em;
+    text-transform:uppercase;color:var(--encre-doux);
+  }
+
+  /* ---- Tableau des mots-clés ---- */
+  .table-wrap{
+    margin:2.4rem 0 0;overflow-x:auto;-webkit-overflow-scrolling:touch;
+    border:1px solid var(--filet);border-radius:6px;
+  }
+  .mots{border-collapse:collapse;width:100%;min-width:52rem;}
+  .mots th,.mots td{
+    padding:1rem 1.15rem;text-align:left;vertical-align:top;
+    border-bottom:1px solid var(--filet);
+  }
+  .mots thead th{
+    background:var(--nuit-2);
+    font-family:"Cormorant Garamond",serif;font-weight:600;
+    font-size:.82rem;letter-spacing:.14em;text-transform:uppercase;
+    color:var(--or);border-bottom:1px solid var(--filet-fort);
+    white-space:nowrap;
+  }
+  .mots tbody tr:last-child td{border-bottom:none;}
+  .mots tbody tr:hover{background:rgba(232,132,60,.045);}
+  .mots td{font-size:.98rem;line-height:1.6;color:var(--encre-doux);}
+  .mot-fr{display:block;font-weight:600;color:var(--encre);}
+  .mot-gr{
+    display:block;margin-top:.25rem;
+    font-family:"Cormorant Garamond",serif;font-style:italic;
+    font-size:1.12em;color:var(--or-clair);
+  }
+  .col-sens{min-width:12rem;color:var(--encre);}
+  .trad{display:flex;flex-direction:column;gap:.3rem;font-size:.84rem;white-space:nowrap;}
+  .trad b{color:var(--or-clair);font-weight:600;letter-spacing:.03em;}
+
+  /* ---- Renvois / passages parallèles ---- */
+  .renvois{display:grid;gap:1.1rem;margin:2.4rem 0 0;grid-template-columns:1fr;}
+  @media (min-width:48rem){.renvois{grid-template-columns:1fr 1fr;}}
+  .renvoi{
+    border:1px solid var(--filet);border-left:3px solid var(--or);
+    border-radius:0 6px 6px 0;padding:1.1rem 1.3rem;
+    background:linear-gradient(180deg,rgba(232,132,60,.06),rgba(232,132,60,.015));
+  }
+  .renvoi__head{
+    display:flex;align-items:baseline;justify-content:space-between;
+    gap:.7rem;flex-wrap:wrap;margin-bottom:.55rem;
+  }
+  .renvoi__ref{
+    font-family:"Cormorant Garamond",serif;font-weight:600;
+    font-size:1.2rem;color:var(--or-clair);letter-spacing:.02em;
+  }
+  .renvoi__tag{
+    font-size:.66rem;letter-spacing:.16em;text-transform:uppercase;
+    color:var(--or);border:1px solid var(--filet-fort);
+    border-radius:999px;padding:.22rem .65rem;white-space:nowrap;
+  }
+  .renvoi__desc{margin:0;font-size:.95rem;line-height:1.6;color:var(--encre-doux);text-align:justify;hyphens:auto;}
+
+  /* ---- Thèmes théologiques (deux volets : texte / assemblée) ---- */
+  .theme{
+    margin:0;padding:1.6rem 1.7rem 1.5rem;
+    border:1px solid var(--filet);border-radius:9px;
+    background:linear-gradient(180deg,rgba(27,27,27,.55),rgba(18,18,18,.35));
+  }
+  .theme + .theme{margin-top:1.6rem;}
+  .theme__title{
+    display:flex;align-items:center;gap:.75rem;margin:0 0 1.2rem;
+    font-family:"Cormorant Garamond",serif;font-weight:600;
+    font-size:clamp(1.4rem,1.1rem + .9vw,1.8rem);color:var(--or-clair);
+  }
+  .theme__title::before{
+    content:"\25C6";font-size:.52em;color:var(--or);
+    filter:drop-shadow(0 0 8px rgba(232,132,60,.4));
+  }
+  .theme__grid{display:grid;gap:1.2rem;}
+  @media (min-width:47rem){.theme__grid{grid-template-columns:1fr 1fr;align-items:start;}}
+  .theme__label{
+    display:flex;align-items:center;gap:.6rem;margin:0 0 .55rem;
+    font-size:.74rem;letter-spacing:.2em;text-transform:uppercase;color:var(--or);
+  }
+  .theme__label::after{content:"";flex:1;height:1px;background:var(--filet);}
+  .theme__part p{margin:0;font-size:.95rem;line-height:1.64;color:var(--encre-doux);text-align:justify;hyphens:auto;}
+  .theme__part--app{
+    padding:1.05rem 1.15rem;border:1px solid var(--filet);border-radius:6px;
+    background:linear-gradient(180deg,rgba(232,132,60,.07),transparent);
+  }
+
+  /* ---- Pistes de réflexion (questions numérotées) ---- */
+  .questions{list-style:none;counter-reset:q;margin:2.4rem 0 0;padding:0;display:grid;gap:1.5rem;}
+  .questions li{
+    position:relative;counter-increment:q;padding-left:3.6rem;
+    text-align:justify;-webkit-hyphens:auto;hyphens:auto;
+  }
+  .questions li::before{
+    content:counter(q);position:absolute;left:0;top:-.15rem;
+    width:2.5rem;height:2.5rem;display:flex;align-items:center;justify-content:center;
+    font-family:"Cormorant Garamond",serif;font-weight:600;font-size:1.35rem;
+    color:var(--or);border:1px solid var(--filet-fort);border-radius:50%;
+    background:rgba(232,132,60,.06);
+    filter:drop-shadow(0 0 10px rgba(232,132,60,.18));
+  }
+
+  /* ============================================================
+     PAGE DE RECHERCHE : ERGONOMIE DE LECTURE (body.recherche)
+     Mêmes grands caractères, mais une colonne de texte d'environ
+     70 caractères; cartes, grilles et tableaux gardent plus de
+     largeur. Sans effet sur les autres pages du gabarit.
+     ============================================================ */
+  .recherche{--max:66rem;--colonne:44rem;}
+  .recherche .section > .lead,.recherche .section > .body,.recherche .section > p,
+  .recherche .verses,.recherche .points,.recherche .questions,
+  .recherche .sommaire,.recherche .sources,.recherche .mots-index,.recherche .mots-legende{
+    max-width:var(--colonne);margin-left:auto;margin-right:auto;
+  }
+  .recherche .lead{font-size:1.12em;}
+  .recherche .verse__text::before{content:"\00AB\00A0";}
+  .recherche .verse__text::after{content:"\00A0\00BB";}
+  .recherche .renvoi__desc,.recherche .theme__part p{font-size:1.04rem;line-height:1.7;}
+  .recherche .nav__links a.actif{color:var(--or-clair);}
+  .recherche .nav__links a.actif::after{transform:scaleX(1);}
+
+  /* Intertitres du corps (un par texte étudié) */
+  .intertitre{
+    font-family:"Cormorant Garamond",serif;font-weight:600;
+    font-size:clamp(1.55rem,1.2rem + 1vw,2rem);line-height:1.15;color:var(--or-clair);
+    margin:3.4rem 0 1.2rem;padding-top:1.6rem;border-top:1px solid var(--filet);
+    scroll-margin-top:5.5rem;text-wrap:balance;
+  }
+  .intertitre__ref{
+    display:block;margin-bottom:.45rem;
+    font-family:"EB Garamond",serif;font-weight:500;font-size:.46em;
+    letter-spacing:.24em;text-transform:uppercase;color:var(--or);
+  }
+  .recherche .body p.p-cle{margin-top:2.2rem;}
+  .recherche .body p.p-cle > b:first-child{color:var(--or-clair);}
+
+  /* Sommaire local d'une section */
+  .sommaire{margin-bottom:2.2rem;padding:1.15rem 1.3rem 1.3rem;border:1px solid var(--filet);border-radius:8px;
+    background:linear-gradient(180deg,rgba(27,27,27,.6),rgba(18,18,18,.3));}
+  .sommaire__titre{margin:0 0 .8rem !important;font-size:.74rem;letter-spacing:.24em;text-transform:uppercase;color:var(--or);text-align:left !important;}
+  .sommaire ol{list-style:none;margin:0;padding:0;counter-reset:s;
+    display:grid;gap:.55rem;grid-template-columns:repeat(auto-fill,minmax(12.5rem,1fr));}
+  .sommaire li{counter-increment:s;}
+  .sommaire a{position:relative;display:flex;flex-direction:column;height:100%;
+    padding:.55rem .8rem .6rem 2.3rem;border:1px solid var(--filet);border-radius:6px;
+    color:var(--encre);line-height:1.3;transition:border-color .25s,background .25s;}
+  .sommaire a::before{content:counter(s);position:absolute;left:.8rem;top:.5rem;
+    font-family:"Cormorant Garamond",serif;font-weight:600;font-size:1.15rem;color:var(--or);}
+  .sommaire a:hover{border-color:var(--or);background:rgba(232,132,60,.07);}
+  .sommaire__ref{font-size:.68rem;letter-spacing:.16em;text-transform:uppercase;color:var(--or);}
+  .sommaire__lib{font-size:1.02rem;}
+
+  /* Sources repliables : le niveau reste visible */
+  .sources{margin-bottom:2.6rem;border:1px solid var(--filet);border-radius:8px;background:rgba(18,18,18,.35);}
+  .sources > summary{
+    cursor:pointer;list-style:none;display:flex;align-items:center;gap:.8rem;
+    padding:.85rem 1.2rem;font-size:1rem;color:var(--encre-doux);
+  }
+  .sources > summary::-webkit-details-marker{display:none;}
+  .sources > summary::after{content:"+";margin-left:auto;font-size:1.4rem;line-height:1;color:var(--or);}
+  .sources[open] > summary::after{content:"\2212";}
+  .sources > summary:hover{color:var(--encre);}
+  .sources__niveau{
+    flex:none;padding:.18rem .7rem;border-radius:999px;background:var(--or);color:var(--nuit);
+    font-size:.72rem;font-weight:600;letter-spacing:.16em;text-transform:uppercase;
+  }
+  .sources__corps{padding:0 1.2rem 1.2rem;}
+  .sources__corps p{font-size:1rem;line-height:1.65;color:var(--encre-doux);text-align:justify;hyphens:auto;}
+  .sources .table-wrap{margin-top:1rem;}
+  .sources .mots{min-width:0;}
+
+  /* Mots-clés : une carte par mot (fiche de dictionnaire) */
+  .mots-index{display:flex;flex-wrap:wrap;justify-content:center;gap:.5rem;margin-bottom:1rem;}
+  .mots-index a{padding:.3rem .9rem;border:1px solid var(--filet-fort);border-radius:999px;
+    font-size:.95rem;color:var(--encre);transition:border-color .25s,color .25s;}
+  .mots-index a:hover{border-color:var(--or);color:var(--or-clair);}
+  .mots-legende{margin-bottom:2rem !important;font-size:.92rem;font-style:italic;color:var(--encre-doux);text-align:center !important;}
+  .mots-cartes{display:grid;gap:1.4rem;}
+  .mot{
+    display:grid;gap:1rem 2.2rem;align-content:start;padding:1.5rem 1.6rem;
+    border:1px solid var(--filet);border-left:3px solid var(--or);border-radius:0 8px 8px 0;
+    background:linear-gradient(180deg,rgba(27,27,27,.6),rgba(18,18,18,.35));scroll-margin-top:5.5rem;
+  }
+  @media (min-width:56rem){
+    .mot{grid-template-columns:15rem 1fr;grid-template-rows:auto auto 1fr;}
+    .mot__champ{grid-column:2;grid-row:1 / span 3;}
+  }
+  .mot__fr{margin:0;font-family:"Cormorant Garamond",serif;font-weight:600;font-size:1.75rem;line-height:1.15;color:var(--or-clair);}
+  .mot__translit{margin:.25rem 0 0 !important;font-family:"Cormorant Garamond",serif;font-style:italic;font-size:1.3rem;color:var(--feuille);}
+  .mot__sens{margin:0 !important;font-size:1rem;line-height:1.5;color:var(--encre);}
+  .mot__label{display:block;margin-bottom:.2rem;font-size:.7rem;letter-spacing:.2em;text-transform:uppercase;color:var(--or);}
+  .mot__champ{margin:0 !important;font-size:1.04rem;line-height:1.72;color:var(--encre-doux);text-align:justify;hyphens:auto;}
+  .mot__trad{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:.4rem;align-self:start;}
+  .mot__trad li{padding:.15rem .55rem;border:1px solid var(--filet);border-radius:4px;font-size:.86rem;color:var(--encre-doux);}
+  .mot__trad b{margin-right:.3rem;font-size:.86em;font-weight:600;letter-spacing:.04em;color:var(--or);}
+  .mot__trad li.ecart{border-color:var(--or);background:rgba(232,132,60,.12);color:var(--encre);}
+  @media (max-width:560px){.mot{padding:1.2rem 1.1rem;}}
+
+  /* Texte et marge : une colonne sur petit écran (ordre de lecture du balisage);
+     sur grand écran, texte à gauche (~75 caractères), marge à droite
+     (versets, détails, sommaire), collante quand elle accompagne un long texte. */
+  .recherche .grille{max-width:var(--colonne);margin:0 auto;}
+  .sommaire a.actif{border-color:var(--or);background:rgba(232,132,60,.13);}
+  .marge__titre{
+    margin:0 0 1.2rem !important;font-size:.8rem;letter-spacing:.2em;
+    text-transform:uppercase;color:var(--or);
+  }
+
+  /* État du texte, Structure et grammaire : variantes en fiches (comme .mot), témoins
+     et observations entre filets, plan à gouttière de références. Ces blocs, chargés
+     de translittérations, sont alignés à gauche : pas de rivières. */
+  h3.marge__titre{font-family:inherit;font-weight:500;line-height:1.4;}
+  h3.marge__titre:not(:first-child){margin-top:2.6rem !important;}
+  .critique{max-width:var(--colonne,46rem);margin:0 auto;}  /* sermon-series : section sans grille */
+  .grille--apparat > .grille__texte + .grille__marge{margin-top:2.6rem;}  /* une colonne : la marge suit le texte */
+  .grille--apparat > .grille__texte{padding-top:1.2rem;}
+  .grille--apparat .lead,.critique .lead{text-align:left;}
+  .rangs dd,.temoins li,.encadre p,.section .plan p,.observations dd{
+    margin:0;text-align:left;-webkit-hyphens:auto;hyphens:auto;overflow-wrap:break-word;text-wrap:pretty;
+  }
+  .variante{padding:1.2rem 1.5rem .5rem;border:1px solid var(--filet);border-left:3px solid var(--or);
+    border-radius:0 8px 8px 0;background:linear-gradient(180deg,rgba(27,27,27,.6),rgba(18,18,18,.35));}
+  .variante + .variante{margin-top:1.3rem;}
+  .variante__ref,.observations dt{font-family:"Cormorant Garamond",serif;font-weight:600;line-height:1.2;color:var(--or-clair);}
+  .variante__ref{margin:0 0 .6rem;font-size:1.45rem;}
+  .rangs{margin:0;}
+  .rangs > div{display:grid;grid-template-columns:5.6rem minmax(0,1fr);column-gap:1.2rem;padding:.75rem 0;border-top:1px solid var(--filet);}
+  .rangs dt{padding-top:.3rem;}
+  .rangs dd{font-size:.9em;line-height:1.7;color:var(--encre-doux);}
+  .rangs .rangs__portee{color:var(--encre);}
+  .temoins{list-style:none;margin:0 0 2.2rem;padding:0;border-bottom:1px solid var(--filet);}
+  .temoins li{padding:.75rem 0;border-top:1px solid var(--filet);font-size:.9em;line-height:1.62;color:var(--encre-doux);}
+  .encadre{padding:1.15rem 1.3rem 1.3rem;border:1px solid var(--filet);border-radius:8px;
+    background:linear-gradient(180deg,rgba(27,27,27,.6),rgba(18,18,18,.3));}
+  .encadre .marge__titre{margin-bottom:.7rem !important;}
+  .encadre p{font-size:.9em;line-height:1.65;color:var(--encre-doux);}
+  /* Plan : références en gouttière, un filet et un losange par mouvement, le marqueur sous son titre */
+  .plan{--gouttiere:9.6rem;--ecart:1.3rem;list-style:none;margin:0;padding:0;}
+  .plan li{position:relative;display:grid;grid-template-columns:var(--gouttiere) minmax(0,1fr);column-gap:var(--ecart);}
+  .plan li::before{content:"";position:absolute;left:calc(var(--gouttiere) + var(--ecart) - .22rem);top:.62rem;
+    width:.45rem;height:.45rem;background:var(--or);transform:rotate(45deg);}
+  .section .plan .plan__ref{padding-top:.05rem;text-align:right;font-family:"Cormorant Garamond",serif;font-weight:600;
+    font-size:1.25rem;line-height:1.2;color:var(--or-clair);}
+  .plan__ref span{white-space:nowrap;}
+  .plan__corps{padding:0 0 1.6rem 1.5rem;border-left:1px solid var(--filet-fort);}
+  .plan li:last-child .plan__corps{padding-bottom:.2rem;}
+  .plan li:first-child,.plan li:first-child .plan__corps{border-image:linear-gradient(transparent .7rem,var(--filet-fort) 0) 1;}
+  .section .plan .plan__titre{margin-bottom:.55rem;font-family:"Cormorant Garamond",serif;font-weight:600;
+    font-size:1.3rem;line-height:1.3;color:var(--encre);text-wrap:balance;}
+  .section .plan .plan__marqueur{font-size:.9em;line-height:1.62;color:var(--encre-doux);}
+  .rangs dt,.plan__marqueur .mot__label{font-size:.8rem;}
+  .observations{margin:0;}
+  .observations > div + div{margin-top:1.4rem;padding-top:1.3rem;border-top:1px solid var(--filet);}
+  .observations dt{margin-bottom:.4rem;font-size:1.25rem;}
+  .observations dd{font-size:.9em;line-height:1.72;color:var(--encre-doux);}
+  @media (max-width:35rem){
+    .rangs > div{grid-template-columns:1fr;}
+    .rangs dt{padding-top:0;}
+    .variante{padding:1rem 1.1rem .4rem;}
+    .plan li{display:block;padding:0 0 1.4rem 1.3rem;border-left:1px solid var(--filet-fort);}
+    .plan li:last-child{padding-bottom:.2rem;}
+    .plan li::before{left:-.25rem;top:.45rem;}
+    .section .plan .plan__ref{margin-bottom:.25rem;text-align:left;}
+    .plan__corps,.plan li:last-child .plan__corps{padding:0;border:0;}
+  }
+  @media (min-width:72rem){
+    .recherche{--max:min(96vw,100rem);--large:96rem;}
+    /* Sections à grille : l'exergue, l'index et la légende s'alignent sur la grille */
+    .recherche .section > .lead,.recherche .mots-index,.recherche .mots-legende{max-width:var(--large);}
+    .recherche .mots-index{justify-content:flex-start;}
+    .recherche .mots-legende{text-align:left !important;}
+    .recherche .grille{
+      max-width:var(--large);display:grid;align-items:start;
+      grid-template-columns:minmax(0,48rem) minmax(18rem,1fr);
+      grid-template-rows:auto 1fr;grid-template-areas:"tete marge" "texte marge";
+      column-gap:clamp(2.5rem,4vw,4.5rem);
+    }
+    .recherche .grille--apparat{grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);}
+    .grille--apparat > .grille__texte + .grille__marge{margin-top:0;}
+    .grille__tete{grid-area:tete;}
+    .grille__texte{grid-area:texte;}
+    .grille__marge{grid-area:marge;}
+    .grille__marge > :first-child{margin-top:0;}
+    .grille__marge--collante{
+      position:sticky;top:5.5rem;max-height:calc(100vh - 7rem);
+      overflow-y:auto;scrollbar-width:thin;
+    }
+    .grille__marge .sommaire ol{grid-template-columns:1fr;}
+    .recherche .mots-cartes{max-width:var(--large);margin:0 auto;grid-template-columns:1fr 1fr;}
+    .recherche .mot{grid-template-columns:1fr;grid-template-rows:none;}
+    .recherche .mot__champ{grid-column:auto;grid-row:auto;}
+    .recherche .renvois{max-width:var(--large);margin-left:auto;margin-right:auto;grid-template-columns:repeat(3,1fr);}
+    /* Thèmes : trois fiches par rangée, volets empilés (lignes d'environ 60 caractères) */
+    .recherche .themes{max-width:var(--large);margin:0 auto;display:grid;gap:1.6rem;grid-template-columns:repeat(3,1fr);}
+    .recherche .themes .theme + .theme{margin-top:0;}
+    .recherche .themes .theme__grid{grid-template-columns:1fr;}
+    .recherche .themes .theme__title{align-items:baseline;line-height:1.25;}
+    .recherche .questions{max-width:var(--large);grid-template-columns:1fr 1fr;column-gap:3.5rem;}
+  }
+</style>
+</head>
+<body class="recherche">
+<div class="grain" aria-hidden="true"></div>
+<div class="vignette" aria-hidden="true"></div>
+<div class="progress" id="progress" aria-hidden="true"></div>
+
+<header class="nav" id="nav">
+  <div class="nav__progress" id="navProgress" aria-hidden="true"></div>
+  <a class="nav__brand" href="#hero">Matthieu 7</a>
+  <nav class="nav__links" aria-label="Sections"><a href="#contexte">Contexte</a><a href="#arriere-plan">Arrière-plan</a><a href="#texte">Texte</a><a href="#structure">Structure</a><a href="#mots-cles">Mots-clés</a><a href="#commentateurs">Commentateurs</a><a href="#renvois">Parallèles</a><a href="#themes">Thèmes</a><a href="#reflexion">Réflexion</a></nav>
+</header>
+
+<main>
+  <section class="hero" id="hero">
+    <div class="hero__frame" aria-hidden="true"></div>
+    <p class="hero__kicker">Recherche · <span style="white-space:nowrap">Matthieu 7</span></p>
+    <h1 class="hero__title">Relations du royaume, porte étroite et verdicts finaux</h1>
+    <div class="ornament" aria-hidden="true"><span>◆</span></div>
+    <p class="hero__verse"><span class="q">«</span>&nbsp;Ceux qui me disent: Seigneur, Seigneur! n’entreront pas tous dans le royaume des cieux, mais seulement celui qui fait la volonté de mon Père qui est dans les cieux.&nbsp;<span class="q">»</span></p>
+    <p class="hero__ref">Matthieu 7.21 · NEG</p>
+    <p class="hero__series">Série : <b>L'Évangile selon Matthieu</b></p>
+    <p class="hero__meta">Recherche exégétique · 5 décembre 2026 · André-Guy Bruneau</p>
+    <div class="scrollcue" aria-hidden="true">↓</div>
+  </section>
+
+<article class="section section--intro reveal" id="contexte">
+<header class="sec-head"><p class="kicker">Le passage</p><h2 class="sec-title">Contexte du passage</h2><p class="ref">Matthieu 7</p></header>
+<div class="grille"><div class="grille__tete"><p class="lead">Matthieu 7 conduit le Sermon sur la montagne (ch. 5 à 7) à son point culminant : après avoir résumé les relations humaines dans le royaume par le refus de la critique hypocrite et par la règle d'or (7.1-⁠12), Jésus place chaque auditeur devant le choix décisif de la porte étroite et prononce des avertissements solennels contre les faux prophètes et l'auto-illusion religieuse (7.13-⁠27), suscitant la stupeur devant son autorité souveraine (7.28-⁠29).</p></div><aside class="grille__marge"><div class="verses"><figure class="verse"><p class="verse__text">Ne jugez point, afin que vous ne soyez point jugés.</p><cite class="verse__ref">Matthieu 7.1 · NEG</cite></figure><figure class="verse"><p class="verse__text">Car on vous jugera du jugement dont vous jugez, et l’on vous mesurera avec la mesure dont vous mesurez.</p><cite class="verse__ref">Matthieu 7.2 · NEG</cite></figure><figure class="verse"><p class="verse__text">Pourquoi vois-tu la paille qui est dans l’œil de ton frère, et n’aperçois-tu pas la poutre qui est dans ton œil?</p><cite class="verse__ref">Matthieu 7.3 · NEG</cite></figure><figure class="verse"><p class="verse__text">Ou comment peux-tu dire à ton frère: Laisse-moi ôter une paille de ton œil, toi qui as une poutre dans le tien?</p><cite class="verse__ref">Matthieu 7.4 · NEG</cite></figure><figure class="verse"><p class="verse__text">Hypocrite, ôte premièrement la poutre de ton œil, et alors tu verras comment ôter la paille de l’œil de ton frère.</p><cite class="verse__ref">Matthieu 7.5 · NEG</cite></figure><figure class="verse"><p class="verse__text">Ne donnez pas les choses saintes aux chiens, et ne jetez pas vos perles devant les pourceaux, de peur qu’ils ne les foulent aux pieds, ne se retournent et ne vous déchirent.</p><cite class="verse__ref">Matthieu 7.6 · NEG</cite></figure><figure class="verse"><p class="verse__text">Demandez, et l’on vous donnera; cherchez, et vous trouverez; frappez, et l’on vous ouvrira.</p><cite class="verse__ref">Matthieu 7.7 · NEG</cite></figure><figure class="verse"><p class="verse__text">Car quiconque demande reçoit, celui qui cherche trouve, et l’on ouvre à celui qui frappe.</p><cite class="verse__ref">Matthieu 7.8 · NEG</cite></figure><figure class="verse"><p class="verse__text">Lequel de vous donnera une pierre à son fils, s’il lui demande du pain?</p><cite class="verse__ref">Matthieu 7.9 · NEG</cite></figure><figure class="verse"><p class="verse__text">Ou, s’il demande un poisson, lui donnera-t-il un serpent?</p><cite class="verse__ref">Matthieu 7.10 · NEG</cite></figure><figure class="verse"><p class="verse__text">Si donc, méchants comme vous l’êtes, vous savez donner de bonnes choses à vos enfants, à combien plus forte raison votre Père qui est dans les cieux donnera-t-il de bonnes choses à ceux qui les lui demandent.</p><cite class="verse__ref">Matthieu 7.11 · NEG</cite></figure><figure class="verse"><p class="verse__text">Tout ce que vous voulez que les hommes fassent pour vous, faites-le de même pour eux, car c’est la loi et les prophètes.</p><cite class="verse__ref">Matthieu 7.12 · NEG</cite></figure><figure class="verse"><p class="verse__text">Entrez par la porte étroite. Car large est la porte, spacieux le chemin qui mènent à la perdition, et il y en a beaucoup qui entrent par là.</p><cite class="verse__ref">Matthieu 7.13 · NEG</cite></figure><figure class="verse"><p class="verse__text">Mais étroite est la porte, resserré le chemin qui mènent à la vie, et il y en a peu qui les trouvent.</p><cite class="verse__ref">Matthieu 7.14 · NEG</cite></figure><figure class="verse"><p class="verse__text">Gardez-vous des faux prophètes. Ils viennent à vous en vêtements de brebis, mais au-dedans ce sont des loups ravisseurs.</p><cite class="verse__ref">Matthieu 7.15 · NEG</cite></figure><figure class="verse"><p class="verse__text">Vous les reconnaîtrez à leurs fruits. Cueille-t-on des raisins sur des épines, ou des figues sur des chardons?</p><cite class="verse__ref">Matthieu 7.16 · NEG</cite></figure><figure class="verse"><p class="verse__text">Tout bon arbre porte de bons fruits, mais le mauvais arbre porte de mauvais fruits.</p><cite class="verse__ref">Matthieu 7.17 · NEG</cite></figure><figure class="verse"><p class="verse__text">Un bon arbre ne peut porter de mauvais fruits, ou un mauvais arbre porter de bons fruits.</p><cite class="verse__ref">Matthieu 7.18 · NEG</cite></figure><figure class="verse"><p class="verse__text">Tout arbre qui ne porte pas de bons fruits est coupé et jeté au feu.</p><cite class="verse__ref">Matthieu 7.19 · NEG</cite></figure><figure class="verse"><p class="verse__text">C’est donc à leurs fruits que vous les reconnaîtrez.</p><cite class="verse__ref">Matthieu 7.20 · NEG</cite></figure><figure class="verse"><p class="verse__text">Ceux qui me disent: Seigneur, Seigneur! n’entreront pas tous dans le royaume des cieux, mais seulement celui qui fait la volonté de mon Père qui est dans les cieux.</p><cite class="verse__ref">Matthieu 7.21 · NEG</cite></figure><figure class="verse"><p class="verse__text">Plusieurs me diront en ce jour-là: Seigneur, Seigneur, n’avons-nous pas prophétisé par ton nom? n’avons-nous pas chassé des démons par ton nom? et n’avons-nous pas fait beaucoup de miracles par ton nom?</p><cite class="verse__ref">Matthieu 7.22 · NEG</cite></figure><figure class="verse"><p class="verse__text">Alors je leur dirai ouvertement: Je ne vous ai jamais connus, retirez-vous de moi, vous qui commettez l’iniquité.</p><cite class="verse__ref">Matthieu 7.23 · NEG</cite></figure><figure class="verse"><p class="verse__text">C’est pourquoi, quiconque entend ces paroles que je dis et les met en pratique, sera semblable à un homme prudent qui a bâti sa maison sur le roc.</p><cite class="verse__ref">Matthieu 7.24 · NEG</cite></figure><figure class="verse"><p class="verse__text">La pluie est tombée, les torrents sont venus, les vents ont soufflé et se sont jetés contre cette maison: elle n’est point tombée, parce qu’elle était fondée sur le roc.</p><cite class="verse__ref">Matthieu 7.25 · NEG</cite></figure><figure class="verse"><p class="verse__text">Mais quiconque entend ces paroles que je dis, et ne les met pas en pratique, sera semblable à un homme insensé qui a bâti sa maison sur le sable.</p><cite class="verse__ref">Matthieu 7.26 · NEG</cite></figure><figure class="verse"><p class="verse__text">La pluie est tombée, les torrents sont venus, les vents ont soufflé et ont battu cette maison: elle est tombée, et sa ruine a été grande.</p><cite class="verse__ref">Matthieu 7.27 · NEG</cite></figure><figure class="verse"><p class="verse__text">Après que Jésus eut achevé ces discours, la foule fut frappée de sa doctrine;</p><cite class="verse__ref">Matthieu 7.28 · NEG</cite></figure><figure class="verse"><p class="verse__text">car il enseignait comme ayant autorité, et non pas comme leurs scribes.</p><cite class="verse__ref">Matthieu 7.29 · NEG</cite></figure></div></aside><div class="grille__texte"><div class="body"><p>Selon l'introduction de la <i>MacArthur Study Bible</i>, l'auteur est Matthieu, autre nom de Lévi (9.9), ancien collecteur d'impôts devenu l'un des Douze (10.3), dont la paternité est unanimement attestée par l'Église primitive (Origène cité par Eusèbe, <i>Histoire ecclésiastique</i> 6.25). Rédigé tôt, avant la destruction du temple en 70 apr. J.-C. (certains commentateurs proposent dès 50 apr. J.-C.), l'Évangile s'adresse à un auditoire principalement juif, probablement des Juifs hellénistiques, afin de démontrer que Jésus de Nazareth est le Messie promis et le Roi d'Israël. C'est dans cette perspective royale que revient l'expression propre à Matthieu « royaume des cieux » (7.21), qui respecte la sensibilité juive envers le nom de Dieu.</p><p>Le genre littéraire est celui du discours didactique et parénétique inséré dans le genre de l'Évangile : il s'agit du premier des cinq grands discours autour desquels Matthieu organise son œuvre, chacun clos par une variante de la formule « Après que Jésus eut achevé ces discours » (7.28; cf. 11.1; 13.53; 19.1; 26.1). Conformément aux règles de ce genre, les maximes sapientielles, les images frappantes (paille et poutre, chiens et pourceaux, arbres et fruits) et la parabole finale des deux bâtisseurs communiquent une vérité centrale sans allégorisation arbitraire de chaque détail (2256), et se lisent dans le contraste constant entre la justice exigée par Christ et la justice extérieure des scribes et des pharisiens (5.20; 2250, 2252, 2255).</p><p>Dans le plan de la <i>MacArthur Study Bible</i>, Matthieu 7 forme les deux dernières sections du Sermon sur la montagne (« Justice et relations humaines », 7.1-⁠12; « Justice et salut », 7.13-⁠29) au sein de la deuxième grande division, « L'autorité du Roi » (5.1-⁠9.38). La formule de clôture de 7.28-⁠29, qui met en relief l'autorité (<i>exousia</i>) unique de l'enseignement de Jésus par opposition aux scribes, sert de transition directe vers la section narrative des miracles d'authentification aux chapitres 8 et 9.</p></div></div></div>
+</article>
+<div class="divider" aria-hidden="true"><span>◆</span></div>
+<article class="section reveal" id="arriere-plan">
+<header class="sec-head"><p class="kicker">Monde du texte</p><h2 class="sec-title">Arrière-plan historique et culturel</h2><p class="ref">Matthieu 7</p></header>
+<div class="grille"><div class="grille__texte"><p class="lead">L'ensemble du chapitre 7 résonne sur l'arrière-plan religieux de la Palestine du premier siècle, dominé par l'influence des scribes et des pharisiens (2250, 2252). Fiers de leur conformité extérieure et convaincus de leur supériorité morale, ces maîtres d'Israël avaient multiplié les traditions humaines autour de la Loi et jugeaient les autres avec mépris, à l'image du pharisien méprisant le publicain dans la parabole de Luc 18.9-⁠14 (2250). Leur système représentait le sommet de la religion d'accomplissement humain, offrant une sécurité religieuse illusoire fondée sur l'ascendance abrahamique, la circoncision et l'observance rituelle (2252, 2255).</p><div class="body"><p>Sur le plan éthique, la règle d'or formulée positivement par Jésus en 7.12 tranche avec les maximes négatives connues dans le monde juif et hellénistique : le célèbre rabbin Hillel enseignait « ce qui t'est odieux, ne le fais pas à autrui », formule proche de celle du livre de Tobie ou de la Lettre d'Aristée (2251). Passer de l'abstention prudente à l'action positive et désintéressée envers autrui exigeait un cœur renouvelé, bien au-delà de l'intérêt personnel (2251).</p><p>Enfin, le contraste final de 7.29 renvoie directement à la pédagogie rabbinique de l'époque : les scribes, interprètes officiels de la Loi, ne parlaient jamais en leur propre nom mais empilaient des chaînes de citations d'autorités antérieures pour justifier chaque avis (2256). Qu'un homme de Galilée se présente comme le seul juge final (7.22-⁠23) et le fondement normatif de la vie éternelle (7.24-⁠27) sans s'appuyer sur aucune tradition rabbinique provoquait chez la foule une stupéfaction sans précédent (2256).</p></div></div><aside class="grille__marge"><p class="marge__titre">Trois détails échappent au lecteur moderne.</p><ul class="points"><li><b>Les chiens errants et les pourceaux (7.6).</b> Contrairement aux animaux de compagnie modernes, les chiens des villes orientales, hors les chiens de troupeau, étaient des bêtes sauvages, impures et féroces vivant dans les tas d'ordures, méprisées dans l'Ancien Testament (2250). Joints aux pourceaux, animaux rituellement impurs pour Israël, ils illustrent avec force la profanation de ce qui est saint par des hommes hostiles et endurcis qui se retournent pour déchirer.</li><li><b>Le pain rond, la pierre et le poisson pur (7.9-⁠10).</b> Les petits pains ronds de farine pâle en Israël ressemblaient de près aux galets calcaires du rivage, tandis que le poisson était un aliment pur selon Lévitique 11.12 à la différence du serpent ou de l'anguille, animaux impurs (2251). Jésus évoque donc un père qui ne trompe pas son fils (pierre au lieu de pain) et ne le souille pas rituellement (animal impur au lieu de poisson), afin de souligner a fortiori la générosité du Père céleste.</li><li><b>L'habit de laine et les torrents palestiniens (7.15, 24-⁠27).</b> En 7.15, les « vêtements de brebis » évoquent le manteau de laine porté par le berger lui-même, de sorte que le loup ravisseur se déguise en conducteur du troupeau (2254). En 7.24-⁠27, l'image renvoie aux vallées palestiniennes où un lit de cours d'eau sec en été paraît commode pour bâtir rapidement sur le sable, avant que les pluies hivernales et les crues soudaines ne balaient tout édifice non ancré sur le socle rocheux (<i>petra</i>, 2256).</li></ul></aside></div>
+</article>
+<div class="divider" aria-hidden="true"><span>◆</span></div>
+<article class="section reveal" id="texte">
+<header class="sec-head"><p class="kicker">Établir le texte</p><h2 class="sec-title">État du texte</h2><p class="ref">Matthieu 7</p></header>
+<div class="grille grille--apparat"><div class="grille__tete"><p class="lead">Les variantes qui touchent le sens, la leçon que suit la NEG79 et leur portée, puis les témoins consultés et la numérotation.</p></div><div class="grille__texte"><h3 class="marge__titre">Variantes</h3><section class="variante"><h4 class="variante__ref">Matthieu 7.13-⁠14</h4><dl class="rangs"><div><dt class="mot__label">Leçons</dt><dd>Au verset 13, <i>plateia hē pylē</i> (« large est la porte » : SBLGNT, Nestle 1904, Tregelles, NA28, texte byzantin RP 2005, Église orthodoxe grecque 1904, Textus Receptus 1550 et 1894) ou omission de <i>hē pylē</i> (Westcott-Hort 1881; entre crochets <i>[hē pylē]</i> dans Westcott-Hort / NA27 et Tischendorf 8e éd., qui met aussi <i>[hē pylē]</i> entre crochets au v. 14). Au début du verset 14, conjonction causale <i>hoti</i> (« car » : SBLGNT, Nestle 1904, Westcott-Hort 1881, Tischendorf, Textus Receptus 1550 et 1894) ou adverbe exclamatif <i>ti</i> (« comme / combien est étroite! » : Tregelles, NA28, texte byzantin RP 2005, Église orthodoxe grecque 1904; double indication <i>hoti / ti</i> dans Westcott-Hort / NA27).</dd></div><div><dt class="mot__label">NEG79</dt><dd>Au verset 13, « Car large est la porte » maintient <i>hē pylē</i> (comme LSG, S21, Darby et NBS). Au verset 14, « Mais étroite est la porte » rend la transition de manière adversative (comme LSG, S21 et NBS), tandis que la Darby (« car étroite est la porte ») suit directement le causal <i>hoti</i>.</dd></div><div><dt class="mot__label">Portée</dt><dd class="rangs__portee">L'antithèse entre les deux portes et les deux chemins demeure entière dans toutes les leçons : la variante <i>hoti / ti</i> au verset 14 ne change que la nuance stylistique (motif causal ou exclamation admirative devant l'étroitesse de la porte).</dd></div></dl></section><section class="variante"><h4 class="variante__ref">Matthieu 7.24</h4><dl class="rangs"><div><dt class="mot__label">Leçons</dt><dd><i>homoiōthēsetai</i>, futur passif à la troisième personne (« sera semblable » : SBLGNT, Nestle 1904, Westcott-Hort 1881, Westcott-Hort / NA27, Tischendorf 8e éd., NA28) ou <i>homoiōsō auton</i>, futur actif à la première personne (« je le comparerai » : texte byzantin RP 2005, Église orthodoxe grecque 1904, Textus Receptus 1550 et 1894). S'ajoute une variante d'ordre des mots sans effet sur le sens (<i>autou tēn oikian</i> contre <i>tēn oikian autou</i>, aussi en 7.26).</dd></div><div><dt class="mot__label">NEG79</dt><dd>« sera semblable à un homme prudent » : la NEG79 suit la leçon critique passive <i>homoiōthēsetai</i> (comme LSG et NBS « sera comme »), alors que la S21 (« je la comparerai ») et la Darby (« je le comparerai ») suivent la leçon byzantine et du Textus Receptus.</dd></div><div><dt class="mot__label">Portée</dt><dd class="rangs__portee">Les deux leçons énoncent exactement la même comparaison et maintiennent la symétrie avec le verset 26 (où tous les témoins portent le passif <i>homoiōthēsetai</i>); la leçon active accentue simplement la première personne de Jésus qui prononce le verdict.</dd></div></dl></section><section class="variante"><h4 class="variante__ref">Matthieu 7.29</h4><dl class="rangs"><div><dt class="mot__label">Leçons</dt><dd><i>hoi grammateis autōn</i>, « leurs scribes » (SBLGNT, Nestle 1904, Westcott-Hort 1881, Westcott-Hort / NA27, Tischendorf 8e éd., NA28) ou <i>hoi grammateis</i> sans pronom possessif (texte byzantin RP 2005, Église orthodoxe grecque 1904, Textus Receptus 1550 et 1894). Au verset 28, le verbe composé <i>synetelesen</i> (RP, TR) alterne avec <i>etelesen</i> (SBLGNT, WH, NA28, Tischendorf, Église orthodoxe) sans différence de sens.</dd></div><div><dt class="mot__label">NEG79</dt><dd>« et non pas comme leurs scribes » : la NEG79 suit la leçon critique avec <i>autōn</i>, comme la LSG, la S21 (« leurs spécialistes de la loi »), la Darby et la NBS.</dd></div><div><dt class="mot__label">Portée</dt><dd class="rangs__portee">Le possessif <i>autōn</i> souligne la distance entre Jésus et les maîtres officiels de l'auditoire juif, renforçant le contraste propre à Matthieu sans modifier le fond de l'observation.</dd></div></dl></section></div><div class="grille__marge"><h3 class="marge__titre">Témoins consultés</h3><ul class="temoins" role="list"><li>grec : SBLGNT et son apparat (sblgntapp_Matt.txt), vérifiés sur les 29 versets du chapitre 7</li><li>éditions grecques comparées dans verses_data.json (Nestle 1904, Westcott-Hort 1881, Westcott-Hort / NA27, texte byzantin RP 2005, Église orthodoxe grecque 1904, Tischendorf 8e éd., Textus Receptus de Scrivener 1894 et Stephanus 1550)</li><li>versions françaises NEG79, LSG, S21, Darby et NBS vérifiées verset par verset</li></ul><div class="encadre"><h3 class="marge__titre">Numérotation</h3><p>Aucun écart de numérotation entre la NEG79, le SBLGNT et les sermons de MacArthur : le chapitre 7 compte 29 versets dans tous les témoins.</p></div></div></div>
+</article>
+<div class="divider" aria-hidden="true"><span>◆</span></div>
+<article class="section reveal" id="structure">
+<header class="sec-head"><p class="kicker">Lire le texte</p><h2 class="sec-title">Structure et grammaire</h2><p class="ref">Matthieu 7</p></header>
+<div class="grille grille--apparat"><div class="grille__tete"><p class="lead">Le plan de la péricope, appuyé sur les marqueurs du texte, puis les observations grammaticales qui portent le sens.</p></div><div class="grille__texte"><h3 class="marge__titre">Plan de la péricope</h3><ol class="plan" role="list"><li><p class="plan__ref"><span>Matthieu</span> <span>7.1-⁠6</span></p><div class="plan__corps"><p class="plan__titre">Ne pas juger avec hypocrisie, se corriger d'abord et exercer le discernement</p><p class="plan__marqueur"><span class="mot__label">Marqueur</span> double prohibition d'ouverture <i>Mē krinete</i> (7.1) et <i>Mē dōte</i> (7.6), encadrant le vocatif accusateur <i>hypokrita</i> et l'adverbe <i>prōton</i> (« premièrement », 7.5).</p></div></li><li><p class="plan__ref"><span>Matthieu</span> <span>7.7-⁠12</span></p><div class="plan__corps"><p class="plan__titre">La prière confiante adressée au Père céleste et la règle d'or résumant la Loi</p><p class="plan__marqueur"><span class="mot__label">Marqueur</span> triade d'impératifs <i>Aiteite... zēteite... krouete</i> (7.7), raisonnement a fortiori <i>Ei oun... posō mallon</i> (7.11) et conclusion synthétique <i>Panta oun</i>... « car c'est la loi et les prophètes » (7.12).</p></div></li><li><p class="plan__ref"><span>Matthieu</span> <span>7.13-⁠14</span></p><div class="plan__corps"><p class="plan__titre">L'appel décisif à entrer par la porte étroite et le chemin resserré</p><p class="plan__marqueur"><span class="mot__label">Marqueur</span> impératif aoriste d'ouverture <i>Eiselthate</i> (« Entrez », 7.13) ouvrant une antithèse serrée en quatre couples : deux portes, deux chemins, deux issues (perdition / vie) et deux foules (beaucoup / peu).</p></div></li><li><p class="plan__ref"><span>Matthieu</span> <span>7.15-⁠20</span></p><div class="plan__corps"><p class="plan__titre">Mise en garde contre les faux prophètes démasqués à leurs fruits</p><p class="plan__marqueur"><span class="mot__label">Marqueur</span> impératif d'alerte <i>Prosechete</i> (« Gardez-vous », 7.15) et inclusion explicite entre 7.16 (« Vous les reconnaîtrez à leurs fruits ») et 7.20 (« C'est donc à leurs fruits que vous les reconnaîtrez »).</p></div></li><li><p class="plan__ref"><span>Matthieu</span> <span>7.21-⁠23</span></p><div class="plan__corps"><p class="plan__titre">Le rejet eschatologique des faux disciples qui professent « Seigneur, Seigneur » sans obéir</p><p class="plan__marqueur"><span class="mot__label">Marqueur</span> double vocatif <i>Kyrie, Kyrie</i> (7.21, 22), repère eschatologique <i>en ekeinē tē hēmera</i> (« en ce jour-là », 7.22) et déclaration solennelle de rejet <i>kai tote homologēsō autois</i> (7.23).</p></div></li><li><p class="plan__ref"><span>Matthieu</span> <span>7.24-⁠29</span></p><div class="plan__corps"><p class="plan__titre">La parabole des deux bâtisseurs et la stupéfaction des foules devant l'autorité de Jésus</p><p class="plan__marqueur"><span class="mot__label">Marqueur</span> connecteur conclusif <i>Pas oun hostis</i> (7.24) ouvrant deux tableaux symétriques (roc / sable, 7.24-⁠27), suivis de la formule matthéenne de clôture du discours <i>Kai egeneto hote etelesen ho Iēsous tous logous toutous</i> (7.28-⁠29).</p></div></li></ol></div><div class="grille__marge"><h3 class="marge__titre">Observations grammaticales</h3><dl class="observations"><div><dt>Matthieu 7.1-⁠2</dt><dd><i>Mē krinete</i> est un présent impératif actif à la deuxième personne du pluriel précédé de la négation <i>mē</i>, suivi de la proposition finale <i>hina mē krithēte</i> (subjonctif aoriste passif, probable passif divin) et des deux futurs indicatifs passifs <i>krithēsesthe</i> et <i>metrēthēsetai</i> au verset 2. Sans réduire mécaniquement le présent impératif à une seule valeur, le contexte immédiat des versets 3 à 6 précise qu'il vise l'esprit critique hypocrite et non le discernement moral requis par Jésus lui-même.</dd></div><div><dt>Matthieu 7.5</dt><dd>Après le vocatif masculin singulier <i>hypokrita</i>, Jésus emploie l'impératif aoriste actif <i>ekbale</i> (« ôte ») renforcé par l'adverbe superlatif <i>prōton</i> (« premièrement ») avant d'annoncer la conséquence au futur indicatif actif <i>diablepseis</i> (« tu verras clairement ») suivi de l'infinitif aoriste <i>ekbalein</i>. La syntaxe fixe un ordre strict : le jugement de soi précède et rend possible la restauration du frère.</dd></div><div><dt>Matthieu 7.7-⁠8</dt><dd>Les trois ordres du verset 7 sont des impératifs présents actifs à la deuxième personne du pluriel (<i>Aiteite</i>, <i>zēteite</i>, <i>krouete</i>), chacun suivi d'une promesse au futur, dont deux probables passifs divins (<i>dothēsetai</i>, <i>anoigēsetai</i>) et un futur actif (<i>heurēsete</i>). Le verset 8 reprend la triade au moyen de participes présents substantivés (<i>ho aitōn</i>, <i>ho zētōn</i>, <i>tō krouonti</i>) joints à deux présents d'énoncé général (<i>lambanei</i>, <i>heuriskei</i>) et à un futur indicatif passif (<i>anoigēsetai</i>, probable passif divin; seul Tregelles lit le présent <i>anoigetai</i>), soulignant la constance de la démarche confiante envers le Père.</dd></div><div><dt>Matthieu 7.13-⁠14</dt><dd>L'impératif aoriste actif <i>Eiselthate</i> (« Entrez ») présente l'entrée comme un acte décisif pris en bloc, par contraste avec les participes présents <i>apagousa</i> (« menant »), <i>eiserchomenoi</i> (« entrant ») et <i>heuriskontes</i> (« trouvant »). Au verset 14, le chemin de la vie est qualifié par le participe parfait moyen/passif <i>tethlimmenē</i> (« resserré, comprimé »), décrivant un état durable et exigeant.</dd></div><div><dt>Matthieu 7.21-⁠23</dt><dd>Le verset 21 oppose deux participes présents actifs substantivés au nominatif masculin singulier : <i>ho legōn</i> (« celui qui dit ») contre <i>ho poiōn</i> (« celui qui fait la volonté de mon Père »). Au verset 23, le futur actif <i>homologēsō</i> (« je déclarerai ouvertement ») introduit l'aoriste actif nié <i>Oudepote egnōn hymas</i> (« Je ne vous ai jamais connus ») et l'impératif présent <i>apochōreite</i> (« retirez-vous ») adressé au vocatif du participe présent <i>hoi ergazomenoi tēn anomian</i> (« vous qui pratiquez l'iniquité »), caractérisant un mode de vie habituel.</dd></div><div><dt>Matthieu 7.24-⁠25 et 7.28-⁠29</dt><dd>En 7.24 et 7.26, les participes présents <i>akouōn</i> et <i>poiōn</i> (et les présents indicatifs <i>akouei</i> et <i>poiei</i> au v. 24) caractérisent l'écoute suivie ou non de pratique, tandis que le plus-que-parfait passif <i>tethemeliōto</i> (7.25, « elle avait été fondée sur le roc ») indique la solidité antérieure qui explique la résistance à la tempête. En 7.28-⁠29, l'imparfait moyen/passif <i>exeplēssonto</i> (« étaient frappés ») et l'imparfait périphrastique <i>ēn gar didaskōn</i> avec le participe présent <i>echōn</i> (« ayant autorité ») décrivent l'effet soutenu d'un enseignement radicalement différent de celui des scribes.</dd></div></dl></div></div>
+</article>
+<div class="divider" aria-hidden="true"><span>◆</span></div>
+<article class="section reveal" id="mots-cles">
+<header class="sec-head"><p class="kicker">Vocabulaire</p><h2 class="sec-title">Étude des mots-clés</h2><p class="ref">Cinq mots-clés</p></header>
+<p class="lead">Cinq mots portent le poids théologique du passage. Le sens vient du lexique; les versions montrent des rendus, non le sens.</p><nav class="mots-index" aria-label="Mots étudiés"><a href="#mot-1">jugez</a><a href="#mot-2">étroite</a><a href="#mot-3">faux prophètes</a><a href="#mot-4">iniquité</a><a href="#mot-5">autorité</a></nav><p class="mots-legende">Traductions comparées : en relief, les versions qui s'écartent de la NEG79.</p><div class="mots-cartes"><article class="mot" id="mot-1"><header class="mot__tete"><h3 class="mot__fr">jugez</h3><p class="mot__translit">krinete (krinō)</p></header><p class="mot__sens"><span class="mot__label">Sens littéral</span>séparer, discerner, prononcer un jugement ou censurer</p><p class="mot__champ"><span class="mot__label">Lexique · Thayer</span>Thayer déploie un champ très étendu pour <i>krinō</i> : séparer et choisir, approuver, estimer ou décider, juger au sens judiciaire (humain ou divin, parfois jusqu'à condamner), exercer un jugement disciplinaire dans l'Église (1 Corinthiens 5.12), et censurer sévèrement ou injustement en cherchant la faute chez autrui. Thayer range expressément Matthieu 7.1 sous ce dernier sens (juger avec sévérité et injustice en trouvant à redire chez les autres) et cite Matthieu 7.2 pour l'expression <i>en krimati tini krinein</i>.<span class="mot__label" style="margin-top:.9rem">Lecture retenue</span>MacArthur souligne que <i>krinō</i> comporte de nombreuses acceptions dont seul le contexte fixe la portée : Jésus n'interdit pas le discernement doctrinal ni la reprise fraternelle, exigés dans le même chapitre (7.5, 6, 15), mais l'esprit critique arrogant et condamnant des pharisiens qui usurpe le trône judiciaire de Dieu (2250). Le lexique et la lecture retenue concordent pleinement.</p><ul class="mot__trad" aria-label="Traductions comparées"><li><b>S21</b> jugez</li><li><b>NEG79</b> jugez</li><li><b>Darby</b> jugez</li><li><b>LSG</b> jugez</li><li><b>NBS</b> jugez</li></ul></article><article class="mot" id="mot-2"><header class="mot__tete"><h3 class="mot__fr">étroite</h3><p class="mot__translit">stenēs (stenos)</p></header><p class="mot__sens"><span class="mot__label">Sens littéral</span>étroit, resserré</p><p class="mot__champ"><span class="mot__label">Lexique · Thayer</span>Thayer définit brièvement <i>stenos</i> par « étroit, resserré » (<i>narrow, strait</i>, employé dans la Septante pour l'hébreu <i>tsar</i>), en citant précisément son emploi avec <i>pylē</i> (« porte ») en Matthieu 7.13-⁠14 et Luc 13.24.<span class="mot__label" style="margin-top:.9rem">Lecture retenue</span>MacArthur voit dans la répétition de <i>stenos</i> (7.13, 14) l'image d'une entrée unique et rigoureusement prescrite, par contraste avec le système large et permissif des pharisiens : on y entre seul, dépouillé de sa propre justice, par la repentance et la foi en Christ seul (2252). Cette portée sotériologique développe le sens spatial établi par le lexique à partir de l'ensemble du Sermon sur la montagne et de Luc 13.24.</p><ul class="mot__trad" aria-label="Traductions comparées"><li><b>S21</b> étroite</li><li><b>NEG79</b> étroite</li><li><b>Darby</b> étroite</li><li><b>LSG</b> étroite</li><li><b>NBS</b> étroite</li></ul></article><article class="mot" id="mot-3"><header class="mot__tete"><h3 class="mot__fr">faux prophètes</h3><p class="mot__translit">pseudoprophētōn (pseudoprophētēs)</p></header><p class="mot__sens"><span class="mot__label">Sens littéral</span>faux prophète, celui qui prononce des mensonges au nom de Dieu</p><p class="mot__champ"><span class="mot__label">Lexique · Thayer</span>Thayer définit <i>pseudoprophētēs</i> comme celui qui, jouant le rôle d'un prophète divinement inspiré, profère des mensonges sous le nom de prophéties divines, citant Matthieu 7.15 en tête de liste aux côtés de Matthieu 24.11, 24, 2 Pierre 2.1 et 1 Jean 4.1, ainsi que son usage dans la Septante (Jérémie, Zacharie) et chez Philon et Josèphe.<span class="mot__label" style="margin-top:.9rem">Lecture retenue</span>MacArthur reprend cette définition précise : le faux prophète ne possède ni commission divine ni message venant de Dieu, mais se fait passer pour un porte-parole de Dieu et un berger du troupeau afin de pousser les âmes sur le chemin spacieux de la perdition (2253, 2254). La S21 (« prétendus prophètes ») et la NBS (« prophètes de mensonge ») explicitent l'idée d'imposture contenue dans le terme.</p><ul class="mot__trad" aria-label="Traductions comparées"><li class="ecart"><b>S21</b> prétendus prophètes</li><li><b>NEG79</b> faux prophètes</li><li><b>Darby</b> faux prophètes</li><li><b>LSG</b> faux prophètes</li><li class="ecart"><b>NBS</b> prophètes de mensonge</li></ul></article><article class="mot" id="mot-4"><header class="mot__tete"><h3 class="mot__fr">iniquité</h3><p class="mot__translit">anomian (anomia)</p></header><p class="mot__sens"><span class="mot__label">Sens littéral</span>état sans loi, mépris et violation de la loi</p><p class="mot__champ"><span class="mot__label">Lexique · Thayer</span>Thayer distingue deux sens pour <i>anomia</i> : (1) proprement, la condition de celui qui est sans loi, par ignorance ou par transgression; (2) le mépris et la violation de la loi, l'iniquité, la méchanceté, opposé à la justice (<i>dikaiosynē</i>) et à la sanctification (2 Corinthiens 6.14; Romains 6.19). Il cite expressément l'expression <i>ergazesthai tēn anomian</i> de Matthieu 7.23 au sens de « pratiquer l'iniquité, agir avec méchanceté ».<span class="mot__label" style="margin-top:.9rem">Lecture retenue</span>MacArthur oppose directement <i>anomia</i> (v. 23) à « la volonté de mon Père » (v. 21), qui récapitule les principes justes du Sermon sur la montagne : malgré leurs professions orthodoxes et leurs œuvres impressionnantes, ces faux disciples vivent dans une pratique continuelle d'insoumission à la loi de Dieu (2255). Le rendu « le mal » (S21, NBS) atténue légèrement la référence explicite à la violation de la loi que conserve « iniquité » (NEG79, LSG, Darby).</p><ul class="mot__trad" aria-label="Traductions comparées"><li class="ecart"><b>S21</b> le mal</li><li><b>NEG79</b> l’iniquité</li><li><b>Darby</b> l’iniquité</li><li><b>LSG</b> l’iniquité</li><li class="ecart"><b>NBS</b> le mal</li></ul></article><article class="mot" id="mot-5"><header class="mot__tete"><h3 class="mot__fr">autorité</h3><p class="mot__translit">exousian (exousia)</p></header><p class="mot__sens"><span class="mot__label">Sens littéral</span>pouvoir légitime, capacité, droit souverain</p><p class="mot__champ"><span class="mot__label">Lexique · Thayer</span>Thayer classe <i>exousia</i> en quatre catégories : (1) liberté de choix ou permission; (2) puissance physique ou mentale, capacité et poids exercés, en citant explicitement <i>exousian echein</i> en Matthieu 7.29 (et Marc 1.22) pour désigner la capacité et le poids manifestés par Jésus dans son enseignement; (3) droit et autorité légitime (Matthieu 9.6; 21.23); (4) pouvoir de gouvernement et juridiction souveraine (Matthieu 28.18).<span class="mot__label" style="margin-top:.9rem">Lecture retenue</span>MacArthur lit <i>exousia</i> en 7.29 comme la puissance et l'autorité souveraines propres à Jésus lui-même : contrairement aux scribes qui citaient des rabbins faillibles, Jésus parle de sa propre autorité divine comme Roi, Législateur et Juge final (2256). Cette lecture associe le poids magistral relevé par Thayer sur 7.29 à la souveraineté messianique affirmée par les revendications des versets 21 à 27.</p><ul class="mot__trad" aria-label="Traductions comparées"><li><b>S21</b> autorité</li><li><b>NEG79</b> autorité</li><li><b>Darby</b> autorité</li><li><b>LSG</b> autorité</li><li class="ecart"><b>NBS</b> l'autorité</li></ul></article></div>
+</article>
+<div class="divider" aria-hidden="true"><span>◆</span></div>
+<article class="section reveal" id="commentateurs">
+<header class="sec-head"><p class="kicker">Perspective MacArthur</p><h2 class="sec-title">Apports des commentateurs</h2><p class="ref">Matthieu 7</p></header>
+<div class="grille"><div class="grille__tete"><p class="lead">La question centrale de Matthieu 7 est double : comment se vivent les relations humaines dans le royaume de Dieu (7.1-⁠12), et comment entrer véritablement dans ce royaume sans céder ni aux faux prophètes ni à l'auto-illusion religieuse (7.13-⁠29)? MacArthur montre que Jésus achève le Sermon sur la montagne en brisant toute confiance dans la justice humaine pour appeler à une entrée décisive et obéissante par la porte étroite (2250 à 2256).</p></div><aside class="grille__marge grille__marge--collante"><nav class="sommaire" aria-label="Dans cette section"><p class="sommaire__titre">Dans cette section</p><ol><li><a href="#t1-matthieu-7-1-6-cesser-de-critiquer-se-corriger-et-discerner"><span class="sommaire__ref">Matthieu 7.1-⁠6</span><span class="sommaire__lib">Cesser de critiquer, se corriger et discerner</span></a></li><li><a href="#t2-matthieu-7-7-12-prier-le-pere-genereux-et-pratiquer-la-regle-d-or"><span class="sommaire__ref">Matthieu 7.7-⁠12</span><span class="sommaire__lib">Prier le Père généreux et pratiquer la règle d'or</span></a></li><li><a href="#t3-matthieu-7-13-14-les-deux-portes-deux-chemins-deux-foules-et-deux-issues"><span class="sommaire__ref">Matthieu 7.13-⁠14</span><span class="sommaire__lib">Les deux portes, deux chemins, deux foules et deux issues</span></a></li><li><a href="#t4-matthieu-7-15-20-demasquer-les-faux-prophetes-a-leurs-fruits"><span class="sommaire__ref">Matthieu 7.15-⁠20</span><span class="sommaire__lib">Démasquer les faux prophètes à leurs fruits</span></a></li><li><a href="#t5-matthieu-7-21-23-la-tragedie-des-paroles-vides"><span class="sommaire__ref">Matthieu 7.21-⁠23</span><span class="sommaire__lib">La tragédie des paroles vides</span></a></li><li><a href="#t6-matthieu-7-24-29-la-tragedie-des-curs-vides-et-la-stupeur-sans-conversion"><span class="sommaire__ref">Matthieu 7.24-⁠29</span><span class="sommaire__lib">La tragédie des cœurs vides et la stupeur sans conversion</span></a></li></ol></nav><details class="sources"><summary><span class="sources__niveau">Niveau 1</span>Sources de l'exposition : sept sermons Grace to You</summary><div class="sources__corps"><p>Niveau 1 : sermons Grace to You sur Matthieu 7 (2250 à 2256) et introduction de la MacArthur Study Bible</p><div class="table-wrap"><table class="mots"><thead><tr><th scope="col">Code</th><th scope="col">Sermon</th><th scope="col">Passage</th></tr></thead><tbody><tr><th scope="row"><span class="mot-fr">2250</span></th><td><a href="https://www.gty.org/sermons/2250" target="_blank" rel="noopener">Stop Criticizing</a></td><td>Mt 7.1-⁠6</td></tr><tr><th scope="row"><span class="mot-fr">2251</span></th><td><a href="https://www.gty.org/sermons/2251" target="_blank" rel="noopener">Start Loving</a></td><td>Mt 7.7-⁠12</td></tr><tr><th scope="row"><span class="mot-fr">2252</span></th><td><a href="https://www.gty.org/sermons/2252" target="_blank" rel="noopener">Which Way to Heaven?</a></td><td>Mt 7.13-⁠14</td></tr><tr><th scope="row"><span class="mot-fr">2253</span></th><td><a href="https://www.gty.org/sermons/2253" target="_blank" rel="noopener">Beware of False Prophets, Part 1</a></td><td>Mt 7.15-⁠20</td></tr><tr><th scope="row"><span class="mot-fr">2254</span></th><td><a href="https://www.gty.org/sermons/2254" target="_blank" rel="noopener">Beware of False Prophets, Part 2</a></td><td>Mt 7.15-⁠20</td></tr><tr><th scope="row"><span class="mot-fr">2255</span></th><td><a href="https://www.gty.org/sermons/2255" target="_blank" rel="noopener">Empty Words</a></td><td>Mt 7.21-⁠23</td></tr><tr><th scope="row"><span class="mot-fr">2256</span></th><td><a href="https://www.gty.org/sermons/2256" target="_blank" rel="noopener">Empty Hearts</a></td><td>Mt 7.24-⁠29</td></tr></tbody></table></div></div></details></aside><div class="grille__texte"><div class="body"><h3 class="intertitre" id="t1-matthieu-7-1-6-cesser-de-critiquer-se-corriger-et-discerner"><span class="intertitre__ref">Matthieu 7.1-⁠6</span>Cesser de critiquer, se corriger et discerner</h3><p>Dans le sermon 2250, MacArthur situe 7.1-⁠12 comme le sommet de l'enseignement du sermon sur les relations humaines : un volet négatif (7.1-⁠6, cesser l'esprit critique) suivi d'un volet positif (7.7-⁠12, aimer activement). Contrairement aux usages abusifs de « Ne jugez point », Jésus n'abolit ni le discernement doctrinal ni la reprise fraternelle, que le passage lui-même commande immédiatement (7.5, 6, 15; cf. Lévitique 19.17; 1 Corinthiens 5; Romains 16.17). Ce qu'il condamne, sur l'arrière-plan de la suffisance pharisienne, c'est l'attitude hypercritique qui usurpe le rôle de Dieu comme juge final (7.1-⁠2; Jean 5; 1 Corinthiens 4.3-⁠5). Pour MacArthur, la « poutre » dans son propre œil représente précisément l'orgueil et la propre justice qui aveuglent le critique (2250) : il faut d'abord confesser et ôter son propre péché (7.5) pour pouvoir ensuite aider son frère avec humilité. Enfin, l'avertissement du verset 6 appelle au discernement devant les hommes endurcis et méprisants (que MacArthur rapproche des faux docteurs de 2 Pierre 2.22), afin de ne pas exposer la vérité sainte à la profanation (2250).</p><h3 class="intertitre" id="t2-matthieu-7-7-12-prier-le-pere-genereux-et-pratiquer-la-regle-d-or"><span class="intertitre__ref">Matthieu 7.7-⁠12</span>Prier le Père généreux et pratiquer la règle d'or</h3><p>Le sermon 2251 prend le verset 12 comme sommet éthique de la section : la règle d'or résume la seconde table de la Loi (« aimer son prochain comme soi-même », Lévitique 19.18; Matthieu 22.37-⁠40; « la loi royale » en Jacques 2.8) et dépasse radicalement les maximes négatives des traditions rabbiniques et antiques (Hillel, Tobie, Lettre d'Aristée), qui relèvent encore de la protection de soi. Or, un homme non régénéré, dominé par l'égoïsme, est incapable d'un tel amour sacrificiel : seule la vie de Dieu et le fruit de l'Esprit le rendent possible (2251). MacArthur relie organiquement les versets 7 à 11 au contexte qui précède et à celui qui suit : demander, chercher et frapper répondent d'abord au besoin de discernement divin face aux versets 1 à 6, et fondent ensuite le « donc » de 7.12 (<i>oun</i>), car le croyant peut donner généreusement à autrui en sachant que son Père céleste pourvoit fidèlement à ses besoins (2251). L'argument a fortiori des versets 9 à 11 souligne à la fois la nature déchue des pères humains (« méchants comme vous l'êtes ») et la générosité sainte du Père céleste, modèle de nos relations (2251).</p><h3 class="intertitre" id="t3-matthieu-7-13-14-les-deux-portes-deux-chemins-deux-foules-et-deux-issues"><span class="intertitre__ref">Matthieu 7.13-⁠14</span>Les deux portes, deux chemins, deux foules et deux issues</h3><p>Dans le sermon 2252, MacArthur montre que les versets 13 et 14 forment le grand tournant d'invitation du Sermon sur la montagne. L'opposition ne sépare pas la religion de l'athéisme, mais deux chemins qui prétendent tous deux mener au ciel : la religion de l'accomplissement humain (la porte large et le chemin spacieux des scribes, des pharisiens et de toutes les fausses religions) et la religion de l'accomplissement divin (la porte étroite de Christ seul, Jean 10; 14.6; Actes 4.12). MacArthur articule quatre contrastes (deux portes, deux chemins, deux destinées, deux foules) et insiste sur la difficulté réelle d'entrer par la porte étroite : l'impératif aoriste commande une décision urgente, personnelle et solitaire, dépouillée de toute propre justice, accompagnée de repentance et de soumission entière à la seigneurie de Christ (2252, citant Luc 13.23-⁠24 et 14.33). Peu la trouvent, tandis que la foule religieuse satisfaite d'elle-même marche vers la perdition.</p><h3 class="intertitre" id="t4-matthieu-7-15-20-demasquer-les-faux-prophetes-a-leurs-fruits"><span class="intertitre__ref">Matthieu 7.15-⁠20</span>Démasquer les faux prophètes à leurs fruits</h3><p>Les sermons 2253 et 2254 exposent pourquoi la porte étroite est si difficile à trouver : des faux prophètes se tiennent au carrefour pour détourner les âmes vers le chemin large. Dans 2253, MacArthur développe trois traits du verset 15 : la définition (celui qui parle sans mandat ni message de Dieu, comme les faux prophètes dénoncés en Deutéronome 13, Jérémie et Ézéchiel 22.27-⁠28), le danger mortel (« Gardez-vous », retenir son esprit loin de loups ravisseurs qui dévorent les âmes), et la ruse du déguisement (l'habit de laine du berger, distinguant le faux prophète subtil de l'hérétique ou de l'apostat déclaré). Dans 2254, il montre que Jésus assure aux croyants qu'ils peuvent les reconnaître à leurs fruits (7.16-⁠20) : leur caractère et leur conduite (leur mode de vie démasqué en 2 Pierre 2), leur doctrine (notamment un évangile élargi et bon marché qui élude la sainteté et la porte étroite), leurs convertis et, ultimement, leur condamnation certaine (7.19, l'arbre coupé et jeté au feu).</p><h3 class="intertitre" id="t5-matthieu-7-21-23-la-tragedie-des-paroles-vides"><span class="intertitre__ref">Matthieu 7.21-⁠23</span>La tragédie des paroles vides</h3><p>Le sermon 2255 identifie le second grand obstacle à la porte étroite : l'auto-illusion religieuse, déclinée en deux tableaux (paroles vides en 7.21-⁠23, cœurs vides en 7.24-⁠27; MacArthur cite J. C. Ryle et R. V. G. Tasker). Les « plusieurs » de 7.22 ne sont pas des athées, mais des gens profondément religieux qui emploient une confession orthodoxe et fervente (« Seigneur, Seigneur ») et revendiquent prophéties, exorcismes et miracles accomplis au nom de Jésus. MacArthur examine trois explications possibles à leurs prétentions (utilisation ponctuelle d'incroyants par Dieu comme Balaam, Saül ou Caïphe; prodiges sataniques selon Matthieu 24.24 et 2 Thessaloniciens 2.8-⁠10; pure supercherie) pour conclure que rien de tout cela ne prouve le salut (2255). Le seul critère d'entrée est de faire la volonté du Père, qui commence par la foi repentante en Christ et se vérifie par une vie obéissante. La sentence du verset 23 (<i>homologēsō</i>, en écho au Psaume 6) est terrifiante : « Je ne vous ai jamais connus », au sens biblique d'une relation intime et salvatrice (cf. Amos 3.2), car ils n'ont cessé de pratiquer l'iniquité (2255).</p><h3 class="intertitre" id="t6-matthieu-7-24-29-la-tragedie-des-curs-vides-et-la-stupeur-sans-conversion"><span class="intertitre__ref">Matthieu 7.24-⁠29</span>La tragédie des cœurs vides et la stupeur sans conversion</h3><p>Dans le sermon 2256, MacArthur expose la parabole des deux bâtisseurs comme le pendant de 7.21-⁠23 : après ceux qui disent sans faire, voici ceux qui entendent sans mettre en pratique. Les deux hommes bâtissent une maison semblable au même endroit, image des vrais et des faux croyants mêlés dans la même assemblée; seule la fondation cachée les sépare : le socle rocheux (<i>petra</i>) de l'obéissance profonde aux paroles de Christ (creusé en profondeur selon Luc 6.47-⁠48), ou le sable mouvant de la volonté propre (2256). Refusant d'allégoriser séparément la pluie, les torrents et les vents, MacArthur voit dans la tempête le jour du jugement divin qui révèle la vérité de chaque fondation (2256). Enfin, il note la réaction tragique de 7.28-⁠29 : au terme de ce chef-d'œuvre de vérité et de mise en garde, les foules ne se convertissent pas; elles sont seulement « frappées » (<i>ekplēssomai</i>) par une autorité (<i>exousia</i>) radicalement différente de celle des scribes, rappelant que l'admiration intellectuelle devant Jésus ne sauve personne (2256).</p></div><p class="marge__titre">Indices du texte</p><ul class="points"><li><b>Matthieu 7.1-⁠6.</b> Le commandement « Ne jugez point » (7.1) coexiste dans la même péricope avec l'ordre d'ôter la paille de l'œil du frère après s'être examiné soi-même (7.5) et de ne pas livrer les choses saintes aux chiens et aux pourceaux (7.6), ce qui exclut une interdiction de tout discernement.</li><li><b>Matthieu 7.11-⁠12.</b> La conjonction conclusive <i>oun</i> (« C'est pourquoi / donc » dans le texte grec de 7.12) rattache directement la règle d'or à la bonté généreuse du Père céleste établie aux versets 7 à 11, puis l'identifie au résumé de « la loi et les prophètes ».</li><li><b>Matthieu 7.13-⁠14.</b> L'impératif aoriste « Entrez par la porte étroite » et la quadruple symétrie (large/étroite, spacieux/resserré, perdition/vie, beaucoup/peu) démontrent que Jésus n'offre pas un idéal facultatif mais un choix exclusif entre deux destinées.</li><li><b>Matthieu 7.16 et 7.20.</b> La répétition en inclusion de « Vous les reconnaîtrez à leurs fruits » encadre l'impossibilité naturelle qu'un mauvais arbre porte de bons fruits (7.17-⁠18) et le jugement par le feu (7.19), fondant la vérification de la nature intérieure par les œuvres.</li><li><b>Matthieu 7.21-⁠23.</b> L'opposition grammaticale entre « celui qui dit » (<i>ho legōn</i>) et « celui qui fait la volonté de mon Père » (<i>ho poiōn</i>), suivie du rejet définitif de ceux qui revendiquent prophéties, exorcismes et miracles au nom de Jésus, établit que ni la confession verbale ni les signes spectaculaires ne remplacent l'obéissance.</li><li><b>Matthieu 7.24-⁠29.</b> Les deux bâtisseurs entendent exactement les mêmes « paroles que je dis » (7.24, 26), mais seule leur mise en pratique détermine la tenue dans la tempête; le contraste final avec « leurs scribes » (7.29) confirme que Jésus revendique l'autorité absolue de Dieu lui-même.</li></ul></div></div>
+</article>
+<div class="divider" aria-hidden="true"><span>◆</span></div>
+<article class="section reveal" id="renvois">
+<header class="sec-head"><p class="kicker">Échos bibliques</p><h2 class="sec-title">Renvois et passages parallèles</h2><p class="ref">Sept passages</p></header>
+<p class="lead">Sept passages éclairent le texte.</p><div class="renvois"><article class="renvoi"><div class="renvoi__head"><span class="renvoi__ref">Luc 6.37-⁠49</span><span class="renvoi__tag">Parallèle direct</span></div><p class="renvoi__desc">Le sermon dans la plaine reprend dans un ordre semblable l'interdiction du jugement hypocrite, la paille et la poutre, l'arbre connu à son fruit, l'interpellation « Seigneur, Seigneur » sans obéissance et les deux maisons, en ajoutant que le bâtisseur prudent « a creusé profondément » jusqu'au roc (2256).</p></article><article class="renvoi"><div class="renvoi__head"><span class="renvoi__ref">Luc 13.23-⁠28</span><span class="renvoi__tag">Parallèle direct</span></div><p class="renvoi__desc">À la question « Seigneur, n'y a-t-il que peu de gens qui soient sauvés? », Jésus répond par l'appel à s'efforcer d'entrer par la porte étroite et par le rejet de ceux qui s'entendront dire qu'il ne sait d'où ils sont, éclairant directement Matthieu 7.13-⁠14 et 7.21-⁠23 (2252).</p></article><article class="renvoi"><div class="renvoi__head"><span class="renvoi__ref">Matthieu 5.20 et 5.48</span><span class="renvoi__tag">Lien thématique</span></div><p class="renvoi__desc">« Car, je vous le dis, si votre justice ne surpasse celle des scribes et des pharisiens, vous n’entrerez point dans le royaume des cieux » (5.20) et « Soyez donc parfaits, comme votre Père céleste est parfait » (5.48) fixent l'exigence de justice du Sermon sur la montagne à laquelle répondent la porte étroite et la volonté du Père au chapitre 7 (2255).</p></article><article class="renvoi"><div class="renvoi__head"><span class="renvoi__ref">Lévitique 19.17-⁠18 et Matthieu 22.37-⁠40</span><span class="renvoi__tag">Arrière-plan AT</span></div><p class="renvoi__desc">Lévitique 19.17-⁠18 unit le devoir de reprendre son prochain sans le haïr (éclairage direct de 7.1-⁠5, 2250) et le commandement d'aimer son prochain comme soi-même, que Jésus associe en Matthieu 22.40 au même résumé qu'en 7.12 : « De ces deux commandements dépendent toute la loi et les prophètes » (2251).</p></article><article class="renvoi"><div class="renvoi__head"><span class="renvoi__ref">Deutéronome 30.15-⁠20 et Jérémie 21.8</span><span class="renvoi__tag">Arrière-plan AT</span></div><p class="renvoi__desc">Dès Moïse puis Jérémie, l'Éternel place Israël devant deux chemins exclusifs, le chemin de la vie et le chemin de la mort; Jésus reprend cet appel prophétique à la décision en 7.13-⁠14 en le centrant sur l'entrée dans son royaume (2252).</p></article><article class="renvoi"><div class="renvoi__head"><span class="renvoi__ref">Deutéronome 13.1-⁠5 et Ézéchiel 22.27-⁠28</span><span class="renvoi__tag">Arrière-plan AT</span></div><p class="renvoi__desc">L'Ancien Testament condamne sévèrement les faux prophètes qui détournent le peuple de Dieu et compare les chefs cupides d'Israël à des loups qui déchirent leur proie, préparant directement l'image des « loups ravisseurs » de 7.15 (2253).</p></article><article class="renvoi"><div class="renvoi__head"><span class="renvoi__ref">Matthieu 25.11-⁠12 et 2 Pierre 2.1-⁠22</span><span class="renvoi__tag">Lien thématique</span></div><p class="renvoi__desc">La parabole des dix vierges reprend le cri « Seigneur, Seigneur, ouvre-nous » et la réponse « Je vous le dis en vérité, je ne vous connais pas » (25.11-⁠12; 2255), tandis que 2 Pierre 2 décrit les faux docteurs à leur fruit moral corrompu et reprend l'image du chien et de la truie (2250, 2254).</p></article></div>
+</article>
+<div class="divider" aria-hidden="true"><span>◆</span></div>
+<article class="section reveal" id="themes">
+<header class="sec-head"><p class="kicker">Doctrine</p><h2 class="sec-title">Thèmes théologiques</h2><p class="ref">Quatre axes</p></header>
+<p class="lead">Pour chaque thème, ce que le texte affirme, puis ce qu'il demande à l'assemblée.</p><div class="themes"><section class="theme"><h3 class="theme__title">Relations du royaume : humilité, discernement et amour actif</h3><div class="theme__grid"><div class="theme__part"><p class="theme__label">Dans le texte</p><p>Jésus interdit de juger avec hypocrisie afin de ne pas être jugé de la même mesure (7.1-⁠2), exige d'ôter d'abord la poutre de son propre œil pour aider son frère (7.3-⁠5), ordonne de ne pas livrer les choses saintes aux chiens et aux pourceaux (7.6), assure que le Père céleste donne de bonnes choses à ceux qui demandent, cherchent et frappent (7.7-⁠11), et résume la loi et les prophètes par l'action positive envers autrui (7.12).</p></div><div class="theme__part"><p class="theme__label">Ancrage doctrinal</p><p>Anthropologie (nature déchue rappelée en 7.11, « méchants comme vous l'êtes »), théologie propre (bonté paternelle de Dieu) et sanctification par l'Esprit (<i>Biblical Doctrine</i>; 2250, 2251).</p></div><div class="theme__part"><p class="theme__label">Révélation progressive</p><p>La Loi mosaïque commandait déjà la reprise fraternelle et l'amour du prochain (Lévitique 19.17-⁠18), mais la tradition rabbinique l'avait réduite à des formules négatives et à la séparation pharisienne; Jésus en restaure la plénitude positive, que les épîtres fonderont explicitement sur l'amour répandu dans les cœurs par l'Esprit (Romains 5.5; Galates 5.22).</p></div><div class="theme__part theme__part--app"><p class="theme__label">Pour votre assemblée</p><p>L'assemblée doit refuser deux dérives opposées : l'esprit critique arrogant qui joue au juge suprême, et la naïveté qui abdique tout discernement moral ou doctrinal. L'amour actif de la règle d'or ne se produit pas par effort moral autonome, mais dans la dépendance priante envers le Père et par l'œuvre de l'Esprit.</p></div></div></section><section class="theme"><h3 class="theme__title">L'exclusivité du salut et le péril des faux guides</h3><div class="theme__grid"><div class="theme__part"><p class="theme__label">Dans le texte</p><p>Jésus ordonne d'entrer « par la porte étroite » (7.13), oppose le chemin spacieux de la perdition emprunté par beaucoup au chemin resserré de la vie trouvé par peu (7.13-⁠14), et met en garde contre les « faux prophètes » déguisés en brebis mais intérieurement « loups ravisseurs », reconnus à leurs fruits et voués au feu (7.15-⁠20).</p></div><div class="theme__part"><p class="theme__label">Ancrage doctrinal</p><p>Sotériologie (exclusivité de Christ, repentance et foi inséparables) et bibliologie / ecclésiologie (vigilance doctrinale de l'Église face aux faux docteurs, <i>Biblical Doctrine</i>; 2252, 2253, 2254).</p></div><div class="theme__part"><p class="theme__label">Révélation progressive</p><p>Dans la lignée de Moïse (Deutéronome 13; 30.15-⁠20) et des prophètes (Jérémie 21.8), Jésus réaffirme qu'il n'existe que deux voies devant Dieu; les actes apostoliques et les épîtres préciseront que Christ lui-même est l'unique porte et qu'après le départ des apôtres des loups cruels s'introduiront dans le troupeau (Actes 4.12; 20.29; 2 Pierre 2).</p></div><div class="theme__part theme__part--app"><p class="theme__label">Pour votre assemblée</p><p>La prédication ne peut élargir la porte pour rendre l'Évangile séduisant : elle appelle les auditeurs à renoncer à toute propre justice pour entrer par Christ seul, et forme l'Église à évaluer tout enseignant d'après son caractère, sa fidélité doctrinale et ses fruits durables.</p></div></div></section><section class="theme"><h3 class="theme__title">La foi véritable vérifiée par l'obéissance face au jugement final</h3><div class="theme__grid"><div class="theme__part"><p class="theme__label">Dans le texte</p><p>Tous ceux qui disent « Seigneur, Seigneur! » n'entreront pas dans le royaume des cieux, mais seulement « celui qui fait la volonté de mon Père qui est dans les cieux » (7.21); en ce jour-là, Jésus rejettera ouvertement ceux qui invoquent prophéties, exorcismes et miracles tout en commettant l'iniquité (7.22-⁠23), et seule la maison bâtie sur le roc par la mise en pratique de ses paroles résiste à la tempête (7.24-⁠27).</p></div><div class="theme__part"><p class="theme__label">Ancrage doctrinal</p><p>Sotériologie (salut sous la seigneurie de Christ, <i>The Gospel According to Jesus</i>; <i>Biblical Doctrine</i>) et eschatologie (jugement final et séparation éternelle des non-rachetés; 2255, 2256).</p></div><div class="theme__part"><p class="theme__label">Révélation progressive</p><p>Après avoir posé les exigences intérieures du royaume (5.20), Jésus révèle que la conformité extérieure, la confession verbale et même les manifestations extraordinaires ne garantissent pas l'appartenance au royaume; Jacques (1.22; 2.14-⁠26) et Jean (1 Jean 2.3-⁠4) développeront ce même critère d'une foi authentique qui persévère dans l'obéissance.</p></div><div class="theme__part theme__part--app"><p class="theme__label">Pour votre assemblée</p><p>Le croyant n'est pas sauvé par ses œuvres, mais une foi sans obéissance révèle un cœur non transformé : chaque membre de l'assemblée est appelé à s'examiner sérieusement (2 Corinthiens 13.5) afin de vérifier que sa confiance repose sur Christ dans une soumission réelle à sa Parole.</p></div></div></section><section class="theme"><h3 class="theme__title">L'autorité souveraine de Jésus, Législateur et Juge</h3><div class="theme__grid"><div class="theme__part"><p class="theme__label">Dans le texte</p><p>Jésus se présente comme celui que les hommes appellent « Seigneur », devant qui chacun comparaîtra « en ce jour-là » (7.21-⁠23), fait de ses propres paroles le fondement décisif de la destinée éternelle (7.24-⁠27), et laisse la foule frappée « car il enseignait comme ayant autorité, et non pas comme leurs scribes » (7.28-⁠29).</p></div><div class="theme__part"><p class="theme__label">Ancrage doctrinal</p><p>Christologie (pleine divinité, autorité royale et fonction judiciaire du Fils, <i>Biblical Doctrine</i>; 2256).</p></div><div class="theme__part"><p class="theme__label">Révélation progressive</p><p>Alors que les prophètes de l'Ancien Testament parlaient au nom de l'Éternel et que les scribes s'appuyaient sur des chaînes de traditions, Jésus parle de sa propre autorité; les chapitres 8 et 9 confirmeront aussitôt cette autorité verbale par des miracles souverains, jusqu'à la déclaration finale de 28.18 (« Tout pouvoir m'a été donné dans le ciel et sur la terre »).</p></div><div class="theme__part theme__part--app"><p class="theme__label">Pour votre assemblée</p><p>S'émerveiller devant l'intelligence ou la hauteur morale du Sermon sur la montagne ne suffit pas : les foules de 7.28-⁠29 étaient stupéfaites sans être converties. Face à l'autorité de Christ, l'unique réponse cohérente est la repentance, la foi et l'obéissance.</p></div></div></section></div>
+</article>
+<div class="divider" aria-hidden="true"><span>◆</span></div>
+<article class="section section--conclusion reveal" id="reflexion">
+<header class="sec-head"><p class="kicker">Vers la chaire</p><h2 class="sec-title">Pistes de réflexion</h2><p class="ref">Six questions</p></header>
+<p class="lead">Non des réponses toutes faites, mais les tensions que la prédication devra tenir.</p><ol class="questions"><li>Dans votre assemblée, « Ne jugez point » (7.1) sert-il parfois à étouffer toute exhortation biblique ou tout discernement doctrinal? Comment tiendrez-vous ensemble l'humilité de la poutre ôtée (7.5) et la vigilance envers les chiens, les pourceaux et les faux prophètes (7.6, 15)?</li><li>Les promesses de 7.7-⁠8 (« Demandez, et l'on vous donnera ») sont souvent isolées comme un chèque en blanc : comment montrerez-vous leur lien direct avec le discernement de 7.1-⁠6, la bonté sainte du Père (7.9-⁠11) et la générosité de la règle d'or (7.12)?</li><li>La règle d'or (7.12) risque d'être prêchée comme un moralisme accessible à tous : comment ferez-vous entendre qu'elle résume la Loi et exige une vie nouvelle venue de Dieu plutôt que l'effort propre?</li><li>En 7.13-⁠14, Jésus oppose deux chemins religieux qui prétendent tous deux conduire à Dieu : quels traits du « chemin spacieux » séduisent aujourd'hui le plus facilement les auditeurs familiers du vocabulaire évangélique?</li><li>Les rejetés de 7.21-⁠23 confessent « Seigneur, Seigneur » et invoquent prophéties, exorcismes et miracles : comment prêcherez-vous cet avertissement redoutable de façon à éveiller les cœurs auto-illusionnés sans écraser les croyants sincères mais fragiles?</li><li>Au verset 28-⁠29, la foule est frappée par l'autorité de Jésus sans pourtant franchir la porte étroite : qu'est-ce qui distingue, dans votre propre prédication et chez vos auditeurs, l'admiration pour la Parole de Christ de sa mise en pratique sur le roc?</li></ol>
+</article>
+
+</main>
+
+<footer class="footer">
+  <p class="footer__church">André-Guy Bruneau</p>
+  <p class="footer__line">Recherche exégétique · Matthieu 7 · 5 décembre 2026</p>
+  <p class="footer__line">Série «&nbsp;L'Évangile selon Matthieu&nbsp;»</p>
+  <p class="footer__line">Citations bibliques : Nouvelle Édition de Genève 1979 (NEG)</p>
+  <p class="footer__line"><a href="Recherche-MacArthur-Matthieu-7.pdf" target="_blank" rel="noopener">Version PDF&nbsp;↗</a></p>
+  <p class="footer__sdg">Soli Deo Gloria</p>
+</footer>
+
+<script>
+  // Barre de progression de lecture
+  var progress = document.getElementById('progress');
+  var navProgress = document.getElementById('navProgress');
+  var nav = document.getElementById('nav');
+  var hero = document.getElementById('hero');
+
+  function onScroll(){
+    var h = document.documentElement;
+    var max = h.scrollHeight - h.clientHeight;
+    var pct = max > 0 ? (h.scrollTop || document.body.scrollTop) / max * 100 : 0;
+    progress.style.width = pct + '%';
+    if (navProgress) navProgress.style.width = pct + '%';
+  }
+  window.addEventListener('scroll', onScroll, {passive:true});
+  onScroll();
+
+  // Apparition de la navigation après le hero
+  if ('IntersectionObserver' in window){
+    var navObs = new IntersectionObserver(function(entries){
+      entries.forEach(function(e){
+        if (e.isIntersecting) nav.classList.remove('show');
+        else nav.classList.add('show');
+      });
+    }, {rootMargin:'-70px 0px 0px 0px'});
+    navObs.observe(hero);
+
+    // Révélation au défilement
+    var revObs = new IntersectionObserver(function(entries){
+      entries.forEach(function(e){
+        if (e.isIntersecting){ e.target.classList.add('in'); revObs.unobserve(e.target); }
+      });
+    }, {rootMargin:'0px 0px -12% 0px'}); // pas de threshold : une section plus haute que 8 écrans n'atteindrait jamais 12 %
+    document.querySelectorAll('.reveal').forEach(function(el){ revObs.observe(el); });
+
+    // Section en cours : lien de navigation marqué (classe « actif », mise en forme par la page)
+    var liens = {};
+    document.querySelectorAll('.nav__links a').forEach(function(a){ liens[a.getAttribute('href').slice(1)] = a; });
+    var secObs = new IntersectionObserver(function(entries){
+      entries.forEach(function(e){
+        var a = liens[e.target.id];
+        if (!e.isIntersecting || !a) return;
+        Object.keys(liens).forEach(function(k){ liens[k].classList.remove('actif'); liens[k].removeAttribute('aria-current'); });
+        a.classList.add('actif'); a.setAttribute('aria-current', 'location');
+        var barre = a.parentNode;
+        barre.scrollLeft = a.offsetLeft - (barre.clientWidth - a.offsetWidth) / 2;
+      });
+    }, {rootMargin:'-40% 0px -55% 0px'});
+    document.querySelectorAll('main > article[id]').forEach(function(s){ secObs.observe(s); });
+
+    // Intertitre en cours : entrée du sommaire local marquée (classe « actif »)
+    var entrees = {};
+    document.querySelectorAll('.sommaire a').forEach(function(a){ entrees[a.getAttribute('href').slice(1)] = a; });
+    var titObs = new IntersectionObserver(function(entries){
+      entries.forEach(function(e){
+        if (!e.isIntersecting) return;
+        Object.keys(entrees).forEach(function(k){ entrees[k].classList.remove('actif'); });
+        entrees[e.target.id].classList.add('actif');
+      });
+    }, {rootMargin:'0px 0px -70% 0px'});
+    document.querySelectorAll('.intertitre[id]').forEach(function(t){ if (entrees[t.id]) titObs.observe(t); });
+  } else {
+    document.querySelectorAll('.reveal').forEach(function(el){ el.classList.add('in'); });
+  }
+</script>
+</body>
+</html>

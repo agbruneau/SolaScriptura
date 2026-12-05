@@ -1,0 +1,835 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Matthieu 19 · Mariage, célibat, accueil des enfants, salut souverain et récompense de la grâce · Recherche exégétique</title>
+<meta name="description" content="Recherche exégétique de Matthieu 19 dans la perspective de John MacArthur : Mariage, célibat, accueil des enfants, salut souverain et récompense de la grâce.">
+<meta name="author" content="André-Guy Bruneau">
+<style>
+  :root{
+    /* ---- Palette Noir + orange ---- */
+    --nuit:#0a0a0a;        /* fond noir profond */
+    --nuit-1:#121212;
+    --nuit-2:#1b1b1b;      /* panneaux */
+    --encre:#f3f0ec;       /* texte principal, contraste élevé */
+    --encre-doux:#c9c2ba;  /* texte secondaire, demeure lisible */
+    --or:#e8843c;          /* orange chaud (accent principal) */
+    --or-clair:#f6a85c;
+    --feuille:#f0b659;     /* ambre lumineux (accent secondaire) */
+    --feuille-vif:#f7c97a;
+    --filet:rgba(232,132,60,.28);
+    --filet-fort:rgba(232,132,60,.52);
+    /* Largeur de contenu proportionnelle : ~80% de l'écran sur grand écran,
+       plancher 58rem pour que mobile/tablette gardent une lecture confortable */
+    --max:max(58rem,80vw);
+  }
+
+  *{box-sizing:border-box;}
+  html{
+    scroll-behavior:smooth;-webkit-text-size-adjust:100%;
+    scrollbar-color:var(--or) var(--nuit);scrollbar-width:thin;
+  }
+
+  body{
+    margin:0;
+    font-family:"EB Garamond",Georgia,"Times New Roman",serif;
+    /* Lecture confortable pour personnes aînées : grands caractères, interligne aéré */
+    font-size:clamp(1.2rem,.95rem + .85vw,1.45rem);
+    line-height:1.85;
+    color:var(--encre);
+    background:var(--nuit);
+    background-image:
+      radial-gradient(120% 80% at 50% -10%, rgba(240,182,89,.10), transparent 55%),
+      radial-gradient(90% 60% at 85% 8%, rgba(232,132,60,.06), transparent 60%),
+      radial-gradient(100% 70% at 12% 35%, rgba(232,132,60,.05), transparent 58%);
+    background-attachment:fixed;
+    overflow-x:hidden;
+  }
+
+  /* Grain de parchemin, très discret pour ne pas gêner la lecture */
+  .grain{
+    position:fixed;inset:0;z-index:3;pointer-events:none;
+    opacity:.03;mix-blend-mode:overlay;
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+  /* Voile sombre sur les bords, pour la profondeur */
+  .vignette{
+    position:fixed;inset:0;z-index:1;pointer-events:none;
+    background:radial-gradient(135% 105% at 50% 35%, transparent 56%, rgba(0,0,0,.42) 100%);
+  }
+
+  a{color:var(--feuille);text-decoration:none;}
+  a:focus-visible,.nav__links a:focus-visible{outline:2px solid var(--or);outline-offset:3px;border-radius:3px;}
+
+  ::selection{background:rgba(232,132,60,.34);color:#fff;}
+  ::-webkit-scrollbar{width:12px;}
+  ::-webkit-scrollbar-track{background:var(--nuit);}
+  ::-webkit-scrollbar-thumb{background:linear-gradient(var(--or),#7a4218);border:3px solid var(--nuit);border-radius:10px;}
+  ::-webkit-scrollbar-thumb:hover{background:var(--or-clair);}
+
+  /* ---- Barre de progression ---- */
+  .progress{
+    position:fixed;top:0;left:0;height:3px;width:0;z-index:60;
+    background:linear-gradient(90deg,var(--or),var(--or-clair),var(--feuille));
+    box-shadow:0 0 12px rgba(232,132,60,.6);
+    transition:width .1s linear;
+  }
+
+  /* ---- Navigation ---- */
+  .nav{
+    position:fixed;top:0;left:0;right:0;z-index:50;
+    display:flex;align-items:center;gap:1.5rem;
+    padding:.85rem clamp(1rem,4vw,2.5rem);
+    background:rgba(10,10,10,.82);
+    backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);
+    border-bottom:1px solid var(--filet);
+    transform:translateY(-110%);
+    transition:transform .45s cubic-bezier(.2,.7,.2,1);
+  }
+  .nav.show{transform:translateY(0);}
+  /* Barre de progression de lecture, intégrée au bas de la navigation */
+  .nav__progress{
+    position:absolute;left:0;bottom:-1px;height:2px;width:0;
+    background:linear-gradient(90deg,var(--or),var(--or-clair),var(--feuille));
+    box-shadow:0 0 10px rgba(232,132,60,.55);
+    transition:width .1s linear;
+  }
+  .nav__logo{
+    flex:none;display:block;
+  }
+  .nav__logo img{height:clamp(2.2rem,2rem + 1vw,2.9rem);width:auto;display:block;}
+  .nav__brand{
+    font-family:"Cormorant Garamond",serif;font-size:1.55rem;font-weight:600;
+    letter-spacing:.16em;text-transform:uppercase;color:var(--or-clair);
+    white-space:nowrap;
+  }
+  .nav__links{
+    display:flex;gap:.15rem;margin-left:auto;
+    overflow-x:auto;scrollbar-width:none;-ms-overflow-style:none;
+  }
+  .nav__links::-webkit-scrollbar{display:none;}
+  .nav__links a{
+    position:relative;
+    font-size:.86rem;letter-spacing:.14em;text-transform:uppercase;
+    color:var(--encre-doux);padding:.5rem .8rem;border-radius:2px;
+    white-space:nowrap;transition:color .25s;
+  }
+  .nav__links a::after{
+    content:"";position:absolute;left:.8rem;right:.8rem;bottom:.18rem;height:1px;
+    background:var(--or);transform:scaleX(0);transform-origin:left;transition:transform .3s;
+  }
+  .nav__links a:hover{color:var(--or-clair);}
+  .nav__links a:hover::after{transform:scaleX(1);}
+
+  /* ---- Hero / page-titre ---- */
+  .hero{
+    position:relative;min-height:100svh;
+    display:flex;flex-direction:column;align-items:center;justify-content:center;
+    text-align:center;padding:6rem 1.4rem 4rem;
+  }
+  .hero__frame{
+    position:absolute;inset:clamp(.9rem,3.5vw,2.4rem);
+    border:1px solid var(--filet);pointer-events:none;
+    opacity:0;animation:frameIn 1.5s ease .15s forwards;
+  }
+  .hero__frame::before,.hero__frame::after{
+    content:"";position:absolute;width:16px;height:16px;
+  }
+  .hero__frame::before{top:-1px;left:-1px;border-top:2px solid var(--or);border-left:2px solid var(--or);}
+  .hero__frame::after{bottom:-1px;right:-1px;border-bottom:2px solid var(--or);border-right:2px solid var(--or);}
+
+  .hero__kicker{
+    font-size:clamp(.85rem,.65rem + .6vw,1rem);
+    letter-spacing:.42em;text-transform:uppercase;
+    color:var(--or);margin:0 0 .2em .42em;
+  }
+  .hero__title{
+    font-family:"Cormorant Garamond",serif;
+    font-weight:600;
+    font-size:clamp(3.8rem,8vw + 1rem,9rem);
+    line-height:1;letter-spacing:.04em;margin:0;
+    /* Espace bas/côtés pour que les jambages du J et du q ne soient pas rognés par background-clip:text */
+    padding:.06em .08em .2em;
+    background:linear-gradient(176deg,#f9e1bb 0%,var(--or-clair) 45%,var(--or) 100%);
+    -webkit-background-clip:text;background-clip:text;
+    color:transparent;-webkit-text-fill-color:transparent;
+    filter:drop-shadow(0 0 34px rgba(240,182,89,.30)) drop-shadow(0 2px 3px rgba(0,0,0,.5));
+  }
+  .ornament{
+    display:flex;align-items:center;justify-content:center;gap:1rem;
+    margin:1.7rem 0;color:var(--or);width:min(22rem,80%);
+  }
+  .ornament::before,.ornament::after{
+    content:"";height:1px;flex:1;
+    background:linear-gradient(90deg,transparent,var(--filet-fort),transparent);
+  }
+  .ornament span{font-size:.8rem;}
+
+  .hero__verse{
+    font-family:"Cormorant Garamond",serif;font-style:italic;
+    font-weight:500;
+    font-size:clamp(1.5rem,1.1rem + 1.5vw,2.25rem);
+    line-height:1.55;color:var(--encre);
+    max-width:max(46rem,72vw);margin:0 auto;
+    text-wrap:balance;
+  }
+  .hero__verse .q{color:var(--or);font-style:normal;}
+  .hero__ref{
+    margin-top:1.7rem;font-size:.95rem;letter-spacing:.28em;
+    text-transform:uppercase;color:var(--or);
+  }
+  .hero__series{
+    margin-top:2.6rem;font-size:.88rem;letter-spacing:.28em;
+    text-transform:uppercase;color:var(--encre-doux);
+  }
+  .hero__series b{color:var(--feuille);font-weight:600;}
+  .scrollcue{
+    position:absolute;bottom:1.7rem;left:50%;transform:translateX(-50%);
+    color:var(--or);font-size:1.3rem;opacity:.75;
+    animation:bob 2.4s ease-in-out infinite;
+  }
+  @keyframes bob{0%,100%{transform:translate(-50%,0);}50%{transform:translate(-50%,7px);}}
+
+  /* Entrée orchestrée du hero (douce) */
+  @keyframes riseIn{from{opacity:0;transform:translateY(18px);}to{opacity:1;transform:none;}}
+  @keyframes frameIn{from{opacity:0;}to{opacity:1;}}
+  .hero__kicker,.hero__title,.ornament,.hero__verse,.hero__ref,.hero__series,.hero__meta{
+    opacity:0;animation:riseIn .95s cubic-bezier(.2,.7,.2,1) forwards;
+  }
+  .hero__kicker{animation-delay:.15s;}
+  .hero__title{animation-delay:.3s;}
+  .ornament{animation-delay:.6s;}
+  .hero__verse{animation-delay:.75s;}
+  .hero__ref{animation-delay:1s;}
+  .hero__series{animation-delay:1.15s;}
+  .hero__meta{animation-delay:1.3s;}
+
+  /* ---- Sections ---- */
+  main{position:relative;z-index:2;}
+  .section{
+    max-width:var(--max);margin:0 auto;
+    padding:clamp(3.5rem,9vw,7rem) clamp(1.4rem,5vw,2rem);
+    scroll-margin-top:5rem;
+  }
+  .sec-head{text-align:center;margin-bottom:2.8rem;}
+  .sec-num{
+    display:flex;align-items:center;justify-content:center;gap:1rem;
+    font-family:"Cormorant Garamond",serif;font-weight:500;
+    font-size:clamp(2.8rem,2rem + 3vw,4.2rem);line-height:1;
+    color:var(--or);letter-spacing:.05em;margin-bottom:.4rem;
+    filter:drop-shadow(0 0 22px rgba(232,132,60,.28));
+  }
+  .sec-num::before,.sec-num::after{
+    content:"";width:clamp(1.6rem,6vw,3rem);height:1px;
+    background:linear-gradient(90deg,transparent,var(--filet-fort));
+  }
+  .sec-num::after{background:linear-gradient(90deg,var(--filet-fort),transparent);}
+  .kicker{
+    font-size:.95rem;letter-spacing:.3em;text-transform:uppercase;
+    color:var(--or);margin:0 0 .65rem;
+  }
+  .sec-title{
+    font-family:"Cormorant Garamond",serif;font-weight:600;
+    font-size:clamp(2.1rem,1.4rem + 2.6vw,3.2rem);line-height:1.12;
+    color:var(--encre);margin:0;text-wrap:balance;
+  }
+  .sec-head .sec-title::after{
+    content:"";display:block;width:2.6rem;height:1px;
+    background:var(--filet-fort);margin:1.2rem auto 0;
+  }
+  .ref{
+    margin:1rem 0 0;font-size:.92rem;letter-spacing:.2em;
+    text-transform:uppercase;color:var(--encre-doux);
+  }
+
+  .lead{
+    font-size:1.22em;line-height:1.72;color:#faf3ec;
+    font-weight:500;
+    border-left:3px solid var(--or);
+    padding-left:1.3rem;margin:0 0 2.2rem;
+    text-wrap:pretty;
+  }
+  .section p{margin:0 0 1.45rem;text-wrap:pretty;}
+  .section .body p:first-of-type::first-letter{
+    font-family:"Cormorant Garamond",serif;font-weight:600;
+    float:left;font-size:3.6em;line-height:.66;
+    padding:.06em .14em 0 0;margin-top:.04em;
+    color:var(--or-clair);
+    text-shadow:0 0 22px rgba(232,132,60,.32);
+  }
+
+  /* ---- Points de forme structurés (repérage rapide) ---- */
+  .points{list-style:none;margin:0 0 2.2rem;padding:0;}
+  .points li{
+    position:relative;margin:0 0 1.5rem;padding-left:2rem;
+    text-wrap:pretty;
+  }
+  .points li:last-child{margin-bottom:0;}
+  .points li::before{
+    content:"\25C6";position:absolute;left:.2rem;top:.55em;
+    font-size:.6em;color:var(--or);
+    filter:drop-shadow(0 0 8px rgba(232,132,60,.4));
+  }
+  .points b{color:var(--or-clair);font-weight:600;}
+
+  /* ---- Texte souligné (mise en évidence) ; ajouter .italique pour l'italique ---- */
+  .surligne{
+    text-decoration:underline;
+    text-decoration-color:var(--or);
+    text-decoration-thickness:.08em;
+    text-underline-offset:.18em;
+  }
+  .surligne.italique{font-style:italic;}
+
+  /* ---- Texte justifié (lecture confortable, gauche et droite) ----
+     `.section > p` et `.section .body p` visent le corps du texte sans
+     toucher aux titres : les <p> de .sec-head sont des petits-enfants
+     de .section et restent donc centrés. */
+  .lead,.points li,.section > p,.section .body p{
+    text-align:justify;-webkit-hyphens:auto;hyphens:auto;
+  }
+
+  /* ---- Versets ---- */
+  .verses{margin:2.4rem 0;}
+  .verse{
+    position:relative;margin:0 0 1.1rem;
+    padding:1.3rem 1.4rem 1.3rem 1.6rem;
+    background:linear-gradient(180deg,rgba(232,132,60,.07),rgba(232,132,60,.03));
+    border:1px solid var(--filet);border-left:3px solid var(--or);
+    border-radius:0 5px 5px 0;
+    transition:border-left-color .3s,transform .3s,background .3s;
+  }
+  .verse:hover{border-left-color:var(--or-clair);transform:translateX(3px);}
+  .verse__text{
+    font-family:"Cormorant Garamond",serif;font-style:italic;
+    font-size:1.25em;line-height:1.55;color:var(--encre);margin:0;
+  }
+  .verse__text::before{content:"\201C";color:var(--or);font-size:1.1em;}
+  .verse__text::after{content:"\201D";color:var(--or);font-size:1.1em;}
+  .verse__ref{
+    display:block;margin-top:.8rem;
+    font-family:"EB Garamond",serif;font-style:normal;
+    font-size:.82rem;letter-spacing:.2em;text-transform:uppercase;
+    color:var(--or);
+  }
+
+  /* ---- Séparateur ---- */
+  .divider{
+    display:flex;align-items:center;justify-content:center;gap:1.4rem;
+    max-width:var(--max);margin:0 auto;
+    padding:0 2rem;color:var(--or);
+  }
+  .divider::before,.divider::after{
+    content:"";height:1px;width:min(7rem,22%);
+    background:linear-gradient(90deg,transparent,var(--filet-fort),transparent);
+  }
+  .divider span{font-size:.8rem;}
+
+  /* Variantes intro / conclusion */
+  .section--intro .sec-title,.section--conclusion .sec-title{color:var(--or-clair);}
+
+  /* ---- Pied de page ---- */
+  .footer{
+    position:relative;z-index:2;text-align:center;
+    border-top:1px solid var(--filet);
+    margin-top:2rem;padding:3.6rem 1.4rem 3.2rem;
+    background:linear-gradient(180deg,transparent,rgba(16,16,16,.7));
+  }
+  .footer__logo{
+    display:block;width:auto;
+    height:clamp(5rem,12vw,7rem);
+    margin:0 auto 1.6rem;
+  }
+  .footer__church{
+    font-family:"Cormorant Garamond",serif;font-size:1.7rem;font-weight:600;
+    letter-spacing:.04em;color:var(--encre);margin:0 0 .3rem;
+  }
+  .footer__line{font-size:1rem;color:var(--encre-doux);margin:.2rem 0;}
+  .footer__sdg{
+    margin-top:1.8rem;font-size:.86rem;letter-spacing:.36em;
+    text-transform:uppercase;color:var(--or);
+  }
+
+  /* ---- Révélation au défilement (groupes de contenu en cascade douce) ---- */
+  .reveal > *{
+    opacity:0;transform:translateY(16px);
+    transition:opacity .75s ease,transform .75s cubic-bezier(.2,.7,.2,1);
+  }
+  .reveal.in > *{opacity:1;transform:none;}
+  .reveal.in > *:nth-child(1){transition-delay:.04s;}
+  .reveal.in > *:nth-child(2){transition-delay:.13s;}
+  .reveal.in > *:nth-child(3){transition-delay:.22s;}
+  .reveal.in > *:nth-child(4){transition-delay:.31s;}
+  .reveal.in > *:nth-child(5){transition-delay:.40s;}
+  .reveal.in > *:nth-child(6){transition-delay:.49s;}
+
+  @media (max-width:560px){
+    .nav__brand{font-size:1.3rem;}
+    .lead{padding-left:1rem;}
+  }
+  @media (prefers-reduced-motion:reduce){
+    html{scroll-behavior:auto;}
+    .reveal > *{opacity:1;transform:none;transition:none;}
+    .scrollcue{animation:none;}
+    .hero__kicker,.hero__title,.ornament,.hero__verse,.hero__ref,.hero__series,.hero__meta,.hero__frame{
+      opacity:1;animation:none;
+    }
+  }
+
+  /* ============================================================
+     COMPOSANTS PROPRES À LA PAGE DE RECHERCHE
+     (s'ajoutent au gabarit, dans le même langage visuel)
+     ============================================================ */
+
+  /* Titre-héros thématique (plus long) + marque de nav (référence) */
+  .hero__title{font-size:clamp(3rem,5vw + 1.4rem,6rem);text-wrap:balance;}
+  .nav__brand{font-size:clamp(1.05rem,.9rem + .55vw,1.4rem);letter-spacing:.08em;}
+  .hero__meta{
+    margin-top:1.4rem;font-size:.8rem;letter-spacing:.26em;
+    text-transform:uppercase;color:var(--encre-doux);
+  }
+
+  /* ---- Tableau des mots-clés ---- */
+  .table-wrap{
+    margin:2.4rem 0 0;overflow-x:auto;-webkit-overflow-scrolling:touch;
+    border:1px solid var(--filet);border-radius:6px;
+  }
+  .mots{border-collapse:collapse;width:100%;min-width:52rem;}
+  .mots th,.mots td{
+    padding:1rem 1.15rem;text-align:left;vertical-align:top;
+    border-bottom:1px solid var(--filet);
+  }
+  .mots thead th{
+    background:var(--nuit-2);
+    font-family:"Cormorant Garamond",serif;font-weight:600;
+    font-size:.82rem;letter-spacing:.14em;text-transform:uppercase;
+    color:var(--or);border-bottom:1px solid var(--filet-fort);
+    white-space:nowrap;
+  }
+  .mots tbody tr:last-child td{border-bottom:none;}
+  .mots tbody tr:hover{background:rgba(232,132,60,.045);}
+  .mots td{font-size:.98rem;line-height:1.6;color:var(--encre-doux);}
+  .mot-fr{display:block;font-weight:600;color:var(--encre);}
+  .mot-gr{
+    display:block;margin-top:.25rem;
+    font-family:"Cormorant Garamond",serif;font-style:italic;
+    font-size:1.12em;color:var(--or-clair);
+  }
+  .col-sens{min-width:12rem;color:var(--encre);}
+  .trad{display:flex;flex-direction:column;gap:.3rem;font-size:.84rem;white-space:nowrap;}
+  .trad b{color:var(--or-clair);font-weight:600;letter-spacing:.03em;}
+
+  /* ---- Renvois / passages parallèles ---- */
+  .renvois{display:grid;gap:1.1rem;margin:2.4rem 0 0;grid-template-columns:1fr;}
+  @media (min-width:48rem){.renvois{grid-template-columns:1fr 1fr;}}
+  .renvoi{
+    border:1px solid var(--filet);border-left:3px solid var(--or);
+    border-radius:0 6px 6px 0;padding:1.1rem 1.3rem;
+    background:linear-gradient(180deg,rgba(232,132,60,.06),rgba(232,132,60,.015));
+  }
+  .renvoi__head{
+    display:flex;align-items:baseline;justify-content:space-between;
+    gap:.7rem;flex-wrap:wrap;margin-bottom:.55rem;
+  }
+  .renvoi__ref{
+    font-family:"Cormorant Garamond",serif;font-weight:600;
+    font-size:1.2rem;color:var(--or-clair);letter-spacing:.02em;
+  }
+  .renvoi__tag{
+    font-size:.66rem;letter-spacing:.16em;text-transform:uppercase;
+    color:var(--or);border:1px solid var(--filet-fort);
+    border-radius:999px;padding:.22rem .65rem;white-space:nowrap;
+  }
+  .renvoi__desc{margin:0;font-size:.95rem;line-height:1.6;color:var(--encre-doux);text-align:justify;hyphens:auto;}
+
+  /* ---- Thèmes théologiques (deux volets : texte / assemblée) ---- */
+  .theme{
+    margin:0;padding:1.6rem 1.7rem 1.5rem;
+    border:1px solid var(--filet);border-radius:9px;
+    background:linear-gradient(180deg,rgba(27,27,27,.55),rgba(18,18,18,.35));
+  }
+  .theme + .theme{margin-top:1.6rem;}
+  .theme__title{
+    display:flex;align-items:center;gap:.75rem;margin:0 0 1.2rem;
+    font-family:"Cormorant Garamond",serif;font-weight:600;
+    font-size:clamp(1.4rem,1.1rem + .9vw,1.8rem);color:var(--or-clair);
+  }
+  .theme__title::before{
+    content:"\25C6";font-size:.52em;color:var(--or);
+    filter:drop-shadow(0 0 8px rgba(232,132,60,.4));
+  }
+  .theme__grid{display:grid;gap:1.2rem;}
+  @media (min-width:47rem){.theme__grid{grid-template-columns:1fr 1fr;align-items:start;}}
+  .theme__label{
+    display:flex;align-items:center;gap:.6rem;margin:0 0 .55rem;
+    font-size:.74rem;letter-spacing:.2em;text-transform:uppercase;color:var(--or);
+  }
+  .theme__label::after{content:"";flex:1;height:1px;background:var(--filet);}
+  .theme__part p{margin:0;font-size:.95rem;line-height:1.64;color:var(--encre-doux);text-align:justify;hyphens:auto;}
+  .theme__part--app{
+    padding:1.05rem 1.15rem;border:1px solid var(--filet);border-radius:6px;
+    background:linear-gradient(180deg,rgba(232,132,60,.07),transparent);
+  }
+
+  /* ---- Pistes de réflexion (questions numérotées) ---- */
+  .questions{list-style:none;counter-reset:q;margin:2.4rem 0 0;padding:0;display:grid;gap:1.5rem;}
+  .questions li{
+    position:relative;counter-increment:q;padding-left:3.6rem;
+    text-align:justify;-webkit-hyphens:auto;hyphens:auto;
+  }
+  .questions li::before{
+    content:counter(q);position:absolute;left:0;top:-.15rem;
+    width:2.5rem;height:2.5rem;display:flex;align-items:center;justify-content:center;
+    font-family:"Cormorant Garamond",serif;font-weight:600;font-size:1.35rem;
+    color:var(--or);border:1px solid var(--filet-fort);border-radius:50%;
+    background:rgba(232,132,60,.06);
+    filter:drop-shadow(0 0 10px rgba(232,132,60,.18));
+  }
+
+  /* ============================================================
+     PAGE DE RECHERCHE : ERGONOMIE DE LECTURE (body.recherche)
+     Mêmes grands caractères, mais une colonne de texte d'environ
+     70 caractères; cartes, grilles et tableaux gardent plus de
+     largeur. Sans effet sur les autres pages du gabarit.
+     ============================================================ */
+  .recherche{--max:66rem;--colonne:44rem;}
+  .recherche .section > .lead,.recherche .section > .body,.recherche .section > p,
+  .recherche .verses,.recherche .points,.recherche .questions,
+  .recherche .sommaire,.recherche .sources,.recherche .mots-index,.recherche .mots-legende{
+    max-width:var(--colonne);margin-left:auto;margin-right:auto;
+  }
+  .recherche .lead{font-size:1.12em;}
+  .recherche .verse__text::before{content:"\00AB\00A0";}
+  .recherche .verse__text::after{content:"\00A0\00BB";}
+  .recherche .renvoi__desc,.recherche .theme__part p{font-size:1.04rem;line-height:1.7;}
+  .recherche .nav__links a.actif{color:var(--or-clair);}
+  .recherche .nav__links a.actif::after{transform:scaleX(1);}
+
+  /* Intertitres du corps (un par texte étudié) */
+  .intertitre{
+    font-family:"Cormorant Garamond",serif;font-weight:600;
+    font-size:clamp(1.55rem,1.2rem + 1vw,2rem);line-height:1.15;color:var(--or-clair);
+    margin:3.4rem 0 1.2rem;padding-top:1.6rem;border-top:1px solid var(--filet);
+    scroll-margin-top:5.5rem;text-wrap:balance;
+  }
+  .intertitre__ref{
+    display:block;margin-bottom:.45rem;
+    font-family:"EB Garamond",serif;font-weight:500;font-size:.46em;
+    letter-spacing:.24em;text-transform:uppercase;color:var(--or);
+  }
+  .recherche .body p.p-cle{margin-top:2.2rem;}
+  .recherche .body p.p-cle > b:first-child{color:var(--or-clair);}
+
+  /* Sommaire local d'une section */
+  .sommaire{margin-bottom:2.2rem;padding:1.15rem 1.3rem 1.3rem;border:1px solid var(--filet);border-radius:8px;
+    background:linear-gradient(180deg,rgba(27,27,27,.6),rgba(18,18,18,.3));}
+  .sommaire__titre{margin:0 0 .8rem !important;font-size:.74rem;letter-spacing:.24em;text-transform:uppercase;color:var(--or);text-align:left !important;}
+  .sommaire ol{list-style:none;margin:0;padding:0;counter-reset:s;
+    display:grid;gap:.55rem;grid-template-columns:repeat(auto-fill,minmax(12.5rem,1fr));}
+  .sommaire li{counter-increment:s;}
+  .sommaire a{position:relative;display:flex;flex-direction:column;height:100%;
+    padding:.55rem .8rem .6rem 2.3rem;border:1px solid var(--filet);border-radius:6px;
+    color:var(--encre);line-height:1.3;transition:border-color .25s,background .25s;}
+  .sommaire a::before{content:counter(s);position:absolute;left:.8rem;top:.5rem;
+    font-family:"Cormorant Garamond",serif;font-weight:600;font-size:1.15rem;color:var(--or);}
+  .sommaire a:hover{border-color:var(--or);background:rgba(232,132,60,.07);}
+  .sommaire__ref{font-size:.68rem;letter-spacing:.16em;text-transform:uppercase;color:var(--or);}
+  .sommaire__lib{font-size:1.02rem;}
+
+  /* Sources repliables : le niveau reste visible */
+  .sources{margin-bottom:2.6rem;border:1px solid var(--filet);border-radius:8px;background:rgba(18,18,18,.35);}
+  .sources > summary{
+    cursor:pointer;list-style:none;display:flex;align-items:center;gap:.8rem;
+    padding:.85rem 1.2rem;font-size:1rem;color:var(--encre-doux);
+  }
+  .sources > summary::-webkit-details-marker{display:none;}
+  .sources > summary::after{content:"+";margin-left:auto;font-size:1.4rem;line-height:1;color:var(--or);}
+  .sources[open] > summary::after{content:"\2212";}
+  .sources > summary:hover{color:var(--encre);}
+  .sources__niveau{
+    flex:none;padding:.18rem .7rem;border-radius:999px;background:var(--or);color:var(--nuit);
+    font-size:.72rem;font-weight:600;letter-spacing:.16em;text-transform:uppercase;
+  }
+  .sources__corps{padding:0 1.2rem 1.2rem;}
+  .sources__corps p{font-size:1rem;line-height:1.65;color:var(--encre-doux);text-align:justify;hyphens:auto;}
+  .sources .table-wrap{margin-top:1rem;}
+  .sources .mots{min-width:0;}
+
+  /* Mots-clés : une carte par mot (fiche de dictionnaire) */
+  .mots-index{display:flex;flex-wrap:wrap;justify-content:center;gap:.5rem;margin-bottom:1rem;}
+  .mots-index a{padding:.3rem .9rem;border:1px solid var(--filet-fort);border-radius:999px;
+    font-size:.95rem;color:var(--encre);transition:border-color .25s,color .25s;}
+  .mots-index a:hover{border-color:var(--or);color:var(--or-clair);}
+  .mots-legende{margin-bottom:2rem !important;font-size:.92rem;font-style:italic;color:var(--encre-doux);text-align:center !important;}
+  .mots-cartes{display:grid;gap:1.4rem;}
+  .mot{
+    display:grid;gap:1rem 2.2rem;align-content:start;padding:1.5rem 1.6rem;
+    border:1px solid var(--filet);border-left:3px solid var(--or);border-radius:0 8px 8px 0;
+    background:linear-gradient(180deg,rgba(27,27,27,.6),rgba(18,18,18,.35));scroll-margin-top:5.5rem;
+  }
+  @media (min-width:56rem){
+    .mot{grid-template-columns:15rem 1fr;grid-template-rows:auto auto 1fr;}
+    .mot__champ{grid-column:2;grid-row:1 / span 3;}
+  }
+  .mot__fr{margin:0;font-family:"Cormorant Garamond",serif;font-weight:600;font-size:1.75rem;line-height:1.15;color:var(--or-clair);}
+  .mot__translit{margin:.25rem 0 0 !important;font-family:"Cormorant Garamond",serif;font-style:italic;font-size:1.3rem;color:var(--feuille);}
+  .mot__sens{margin:0 !important;font-size:1rem;line-height:1.5;color:var(--encre);}
+  .mot__label{display:block;margin-bottom:.2rem;font-size:.7rem;letter-spacing:.2em;text-transform:uppercase;color:var(--or);}
+  .mot__champ{margin:0 !important;font-size:1.04rem;line-height:1.72;color:var(--encre-doux);text-align:justify;hyphens:auto;}
+  .mot__trad{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:.4rem;align-self:start;}
+  .mot__trad li{padding:.15rem .55rem;border:1px solid var(--filet);border-radius:4px;font-size:.86rem;color:var(--encre-doux);}
+  .mot__trad b{margin-right:.3rem;font-size:.86em;font-weight:600;letter-spacing:.04em;color:var(--or);}
+  .mot__trad li.ecart{border-color:var(--or);background:rgba(232,132,60,.12);color:var(--encre);}
+  @media (max-width:560px){.mot{padding:1.2rem 1.1rem;}}
+
+  /* Texte et marge : une colonne sur petit écran (ordre de lecture du balisage);
+     sur grand écran, texte à gauche (~75 caractères), marge à droite
+     (versets, détails, sommaire), collante quand elle accompagne un long texte. */
+  .recherche .grille{max-width:var(--colonne);margin:0 auto;}
+  .sommaire a.actif{border-color:var(--or);background:rgba(232,132,60,.13);}
+  .marge__titre{
+    margin:0 0 1.2rem !important;font-size:.8rem;letter-spacing:.2em;
+    text-transform:uppercase;color:var(--or);
+  }
+
+  /* État du texte, Structure et grammaire : variantes en fiches (comme .mot), témoins
+     et observations entre filets, plan à gouttière de références. Ces blocs, chargés
+     de translittérations, sont alignés à gauche : pas de rivières. */
+  h3.marge__titre{font-family:inherit;font-weight:500;line-height:1.4;}
+  h3.marge__titre:not(:first-child){margin-top:2.6rem !important;}
+  .critique{max-width:var(--colonne,46rem);margin:0 auto;}  /* sermon-series : section sans grille */
+  .grille--apparat > .grille__texte + .grille__marge{margin-top:2.6rem;}  /* une colonne : la marge suit le texte */
+  .grille--apparat > .grille__texte{padding-top:1.2rem;}
+  .grille--apparat .lead,.critique .lead{text-align:left;}
+  .rangs dd,.temoins li,.encadre p,.section .plan p,.observations dd{
+    margin:0;text-align:left;-webkit-hyphens:auto;hyphens:auto;overflow-wrap:break-word;text-wrap:pretty;
+  }
+  .variante{padding:1.2rem 1.5rem .5rem;border:1px solid var(--filet);border-left:3px solid var(--or);
+    border-radius:0 8px 8px 0;background:linear-gradient(180deg,rgba(27,27,27,.6),rgba(18,18,18,.35));}
+  .variante + .variante{margin-top:1.3rem;}
+  .variante__ref,.observations dt{font-family:"Cormorant Garamond",serif;font-weight:600;line-height:1.2;color:var(--or-clair);}
+  .variante__ref{margin:0 0 .6rem;font-size:1.45rem;}
+  .rangs{margin:0;}
+  .rangs > div{display:grid;grid-template-columns:5.6rem minmax(0,1fr);column-gap:1.2rem;padding:.75rem 0;border-top:1px solid var(--filet);}
+  .rangs dt{padding-top:.3rem;}
+  .rangs dd{font-size:.9em;line-height:1.7;color:var(--encre-doux);}
+  .rangs .rangs__portee{color:var(--encre);}
+  .temoins{list-style:none;margin:0 0 2.2rem;padding:0;border-bottom:1px solid var(--filet);}
+  .temoins li{padding:.75rem 0;border-top:1px solid var(--filet);font-size:.9em;line-height:1.62;color:var(--encre-doux);}
+  .encadre{padding:1.15rem 1.3rem 1.3rem;border:1px solid var(--filet);border-radius:8px;
+    background:linear-gradient(180deg,rgba(27,27,27,.6),rgba(18,18,18,.3));}
+  .encadre .marge__titre{margin-bottom:.7rem !important;}
+  .encadre p{font-size:.9em;line-height:1.65;color:var(--encre-doux);}
+  /* Plan : références en gouttière, un filet et un losange par mouvement, le marqueur sous son titre */
+  .plan{--gouttiere:9.6rem;--ecart:1.3rem;list-style:none;margin:0;padding:0;}
+  .plan li{position:relative;display:grid;grid-template-columns:var(--gouttiere) minmax(0,1fr);column-gap:var(--ecart);}
+  .plan li::before{content:"";position:absolute;left:calc(var(--gouttiere) + var(--ecart) - .22rem);top:.62rem;
+    width:.45rem;height:.45rem;background:var(--or);transform:rotate(45deg);}
+  .section .plan .plan__ref{padding-top:.05rem;text-align:right;font-family:"Cormorant Garamond",serif;font-weight:600;
+    font-size:1.25rem;line-height:1.2;color:var(--or-clair);}
+  .plan__ref span{white-space:nowrap;}
+  .plan__corps{padding:0 0 1.6rem 1.5rem;border-left:1px solid var(--filet-fort);}
+  .plan li:last-child .plan__corps{padding-bottom:.2rem;}
+  .plan li:first-child,.plan li:first-child .plan__corps{border-image:linear-gradient(transparent .7rem,var(--filet-fort) 0) 1;}
+  .section .plan .plan__titre{margin-bottom:.55rem;font-family:"Cormorant Garamond",serif;font-weight:600;
+    font-size:1.3rem;line-height:1.3;color:var(--encre);text-wrap:balance;}
+  .section .plan .plan__marqueur{font-size:.9em;line-height:1.62;color:var(--encre-doux);}
+  .rangs dt,.plan__marqueur .mot__label{font-size:.8rem;}
+  .observations{margin:0;}
+  .observations > div + div{margin-top:1.4rem;padding-top:1.3rem;border-top:1px solid var(--filet);}
+  .observations dt{margin-bottom:.4rem;font-size:1.25rem;}
+  .observations dd{font-size:.9em;line-height:1.72;color:var(--encre-doux);}
+  @media (max-width:35rem){
+    .rangs > div{grid-template-columns:1fr;}
+    .rangs dt{padding-top:0;}
+    .variante{padding:1rem 1.1rem .4rem;}
+    .plan li{display:block;padding:0 0 1.4rem 1.3rem;border-left:1px solid var(--filet-fort);}
+    .plan li:last-child{padding-bottom:.2rem;}
+    .plan li::before{left:-.25rem;top:.45rem;}
+    .section .plan .plan__ref{margin-bottom:.25rem;text-align:left;}
+    .plan__corps,.plan li:last-child .plan__corps{padding:0;border:0;}
+  }
+  @media (min-width:72rem){
+    .recherche{--max:min(96vw,100rem);--large:96rem;}
+    /* Sections à grille : l'exergue, l'index et la légende s'alignent sur la grille */
+    .recherche .section > .lead,.recherche .mots-index,.recherche .mots-legende{max-width:var(--large);}
+    .recherche .mots-index{justify-content:flex-start;}
+    .recherche .mots-legende{text-align:left !important;}
+    .recherche .grille{
+      max-width:var(--large);display:grid;align-items:start;
+      grid-template-columns:minmax(0,48rem) minmax(18rem,1fr);
+      grid-template-rows:auto 1fr;grid-template-areas:"tete marge" "texte marge";
+      column-gap:clamp(2.5rem,4vw,4.5rem);
+    }
+    .recherche .grille--apparat{grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);}
+    .grille--apparat > .grille__texte + .grille__marge{margin-top:0;}
+    .grille__tete{grid-area:tete;}
+    .grille__texte{grid-area:texte;}
+    .grille__marge{grid-area:marge;}
+    .grille__marge > :first-child{margin-top:0;}
+    .grille__marge--collante{
+      position:sticky;top:5.5rem;max-height:calc(100vh - 7rem);
+      overflow-y:auto;scrollbar-width:thin;
+    }
+    .grille__marge .sommaire ol{grid-template-columns:1fr;}
+    .recherche .mots-cartes{max-width:var(--large);margin:0 auto;grid-template-columns:1fr 1fr;}
+    .recherche .mot{grid-template-columns:1fr;grid-template-rows:none;}
+    .recherche .mot__champ{grid-column:auto;grid-row:auto;}
+    .recherche .renvois{max-width:var(--large);margin-left:auto;margin-right:auto;grid-template-columns:repeat(3,1fr);}
+    /* Thèmes : trois fiches par rangée, volets empilés (lignes d'environ 60 caractères) */
+    .recherche .themes{max-width:var(--large);margin:0 auto;display:grid;gap:1.6rem;grid-template-columns:repeat(3,1fr);}
+    .recherche .themes .theme + .theme{margin-top:0;}
+    .recherche .themes .theme__grid{grid-template-columns:1fr;}
+    .recherche .themes .theme__title{align-items:baseline;line-height:1.25;}
+    .recherche .questions{max-width:var(--large);grid-template-columns:1fr 1fr;column-gap:3.5rem;}
+  }
+</style>
+</head>
+<body class="recherche">
+<div class="grain" aria-hidden="true"></div>
+<div class="vignette" aria-hidden="true"></div>
+<div class="progress" id="progress" aria-hidden="true"></div>
+
+<header class="nav" id="nav">
+  <div class="nav__progress" id="navProgress" aria-hidden="true"></div>
+  <a class="nav__brand" href="#hero">Matthieu 19</a>
+  <nav class="nav__links" aria-label="Sections"><a href="#contexte">Contexte</a><a href="#arriere-plan">Arrière-plan</a><a href="#texte">Texte</a><a href="#structure">Structure</a><a href="#mots-cles">Mots-clés</a><a href="#commentateurs">Commentateurs</a><a href="#renvois">Parallèles</a><a href="#themes">Thèmes</a><a href="#reflexion">Réflexion</a></nav>
+</header>
+
+<main>
+  <section class="hero" id="hero">
+    <div class="hero__frame" aria-hidden="true"></div>
+    <p class="hero__kicker">Recherche · <span style="white-space:nowrap">Matthieu 19</span></p>
+    <h1 class="hero__title">Mariage, célibat, accueil des enfants, salut souverain et récompense de la grâce</h1>
+    <div class="ornament" aria-hidden="true"><span>◆</span></div>
+    <p class="hero__verse"><span class="q">«</span>&nbsp;Jésus les regarda, et leur dit: Aux hommes cela est impossible, mais à Dieu tout est possible.&nbsp;<span class="q">»</span></p>
+    <p class="hero__ref">Matthieu 19.26 · NEG</p>
+    <p class="hero__series">Série : <b>L'Évangile selon Matthieu</b></p>
+    <p class="hero__meta">Recherche exégétique · 5 décembre 2026 · André-Guy Bruneau</p>
+    <div class="scrollcue" aria-hidden="true">↓</div>
+  </section>
+
+<article class="section section--intro reveal" id="contexte">
+<header class="sec-head"><p class="kicker">Le passage</p><h2 class="sec-title">Contexte du passage</h2><p class="ref">Matthieu 19</p></header>
+<div class="grille"><div class="grille__tete"><p class="lead">Matthieu 19 marque un tournant géographique et narratif décisif : avec la formule matthéenne de clôture (« Lorsque Jésus eut achevé ces discours », 19.1, parallèle à 7.28, 11.1, 13.53 et 26.1), Jésus achève le quatrième grand discours (ch. 18) et met un terme définitif à son ministère de plus de deux ans en Galilée (amorcé en 4.12). Il franchit le Jourdain vers la Pérée (« au-delà du Jourdain ») pour entamer la montée finale vers Jérusalem, sa passion et sa résurrection, tout en instruisant les foules et les Douze sur les exigences concrètes du royaume : sainteté du mariage, accueil des petits enfants, impossibilité humaine du salut et générosité de la grâce (19.1-⁠30; 2336).</p></div><aside class="grille__marge"><div class="verses"><figure class="verse"><p class="verse__text">Lorsque Jésus eut achevé ces discours, il quitta la Galilée, et alla dans le territoire de la Judée, au-delà du Jourdain.</p><cite class="verse__ref">Matthieu 19.1 · NEG</cite></figure><figure class="verse"><p class="verse__text">Une grande foule le suivit, et là il guérit les malades.</p><cite class="verse__ref">Matthieu 19.2 · NEG</cite></figure><figure class="verse"><p class="verse__text">Les pharisiens l’abordèrent, et dirent, pour l’éprouver: Est-il permis à un homme de répudier sa femme pour un motif quelconque?</p><cite class="verse__ref">Matthieu 19.3 · NEG</cite></figure><figure class="verse"><p class="verse__text">Il répondit: N’avez-vous pas lu que le créateur, au commencement, fit l’homme et la femme</p><cite class="verse__ref">Matthieu 19.4 · NEG</cite></figure><figure class="verse"><p class="verse__text">et qu’il dit: C’est pourquoi l’homme quittera son père et sa mère, et s’attachera à sa femme, et les deux deviendront une seule chair?</p><cite class="verse__ref">Matthieu 19.5 · NEG</cite></figure><figure class="verse"><p class="verse__text">Ainsi ils ne sont plus deux, mais ils sont une seule chair. Que l’homme donc ne sépare pas ce que Dieu a joint.</p><cite class="verse__ref">Matthieu 19.6 · NEG</cite></figure><figure class="verse"><p class="verse__text">Pourquoi donc, lui dirent-ils, Moïse a-t-il prescrit de donner à la femme une lettre de divorce et de la répudier?</p><cite class="verse__ref">Matthieu 19.7 · NEG</cite></figure><figure class="verse"><p class="verse__text">Il leur répondit: C’est à cause de la dureté de votre cœur que Moïse vous a permis de répudier vos femmes; au commencement, il n’en était pas ainsi.</p><cite class="verse__ref">Matthieu 19.8 · NEG</cite></figure><figure class="verse"><p class="verse__text">Mais je vous dis que celui qui répudie sa femme, sauf pour infidélité, et qui en épouse une autre, commet un adultère.</p><cite class="verse__ref">Matthieu 19.9 · NEG</cite></figure><figure class="verse"><p class="verse__text">Ses disciples lui dirent: Si telle est la condition de l’homme à l’égard de la femme, il n’est pas avantageux de se marier.</p><cite class="verse__ref">Matthieu 19.10 · NEG</cite></figure><figure class="verse"><p class="verse__text">Il leur répondit: Tous ne comprennent pas cette parole, mais seulement ceux à qui cela est donné.</p><cite class="verse__ref">Matthieu 19.11 · NEG</cite></figure><figure class="verse"><p class="verse__text">Car il y a des eunuques qui le sont dès le ventre de leur mère; il y en a qui le sont devenus par les hommes; et il y en a qui se sont rendus eux-mêmes eunuques, à cause du royaume des cieux. Que celui qui peut comprendre comprenne.</p><cite class="verse__ref">Matthieu 19.12 · NEG</cite></figure><figure class="verse"><p class="verse__text">Alors on lui amena des petits enfants, afin qu’il leur impose les mains et prie pour eux. Mais les disciples les repoussèrent.</p><cite class="verse__ref">Matthieu 19.13 · NEG</cite></figure><figure class="verse"><p class="verse__text">Et Jésus dit: Laissez les petits enfants, et ne les empêchez pas de venir à moi; car le royaume des cieux est pour ceux qui leur ressemblent.</p><cite class="verse__ref">Matthieu 19.14 · NEG</cite></figure><figure class="verse"><p class="verse__text">Il leur imposa les mains, et il partit de là.</p><cite class="verse__ref">Matthieu 19.15 · NEG</cite></figure><figure class="verse"><p class="verse__text">Et voici, un homme s’approcha, et dit à Jésus: Maître, que dois-je faire de bon pour avoir la vie éternelle?</p><cite class="verse__ref">Matthieu 19.16 · NEG</cite></figure><figure class="verse"><p class="verse__text">Il lui répondit: Pourquoi m’interroges-tu sur ce qui est bon? Un seul est le bon. Si tu veux entrer dans la vie, observe les commandements. Lesquels? lui dit-il.</p><cite class="verse__ref">Matthieu 19.17 · NEG</cite></figure><figure class="verse"><p class="verse__text">Et Jésus répondit: Tu ne tueras point; tu ne commettras point d’adultère; tu ne déroberas point; tu ne diras point de faux témoignage;</p><cite class="verse__ref">Matthieu 19.18 · NEG</cite></figure><figure class="verse"><p class="verse__text">honore ton père et ta mère; et: Tu aimeras ton prochain comme toi-même.</p><cite class="verse__ref">Matthieu 19.19 · NEG</cite></figure><figure class="verse"><p class="verse__text">Le jeune homme lui dit: J’ai observé toutes ces choses; que me manque-t-il encore?</p><cite class="verse__ref">Matthieu 19.20 · NEG</cite></figure><figure class="verse"><p class="verse__text">Jésus lui dit: Si tu veux être parfait, va, vends ce que tu possèdes, donne-le aux pauvres, et tu auras un trésor dans le ciel. Puis viens, et suis-moi.</p><cite class="verse__ref">Matthieu 19.21 · NEG</cite></figure><figure class="verse"><p class="verse__text">Après avoir entendu ces paroles, le jeune homme s’en alla tout triste; car il avait de grands biens.</p><cite class="verse__ref">Matthieu 19.22 · NEG</cite></figure><figure class="verse"><p class="verse__text">Jésus dit à ses disciples: Je vous le dis en vérité, un riche entrera difficilement dans le royaume des cieux.</p><cite class="verse__ref">Matthieu 19.23 · NEG</cite></figure><figure class="verse"><p class="verse__text">Je vous le dis encore, il est plus facile à un chameau de passer par le trou d’une aiguille qu’à un riche d’entrer dans le royaume de Dieu.</p><cite class="verse__ref">Matthieu 19.24 · NEG</cite></figure><figure class="verse"><p class="verse__text">Les disciples, ayant entendu cela, furent très étonnés, et dirent: Qui peut donc être sauvé?</p><cite class="verse__ref">Matthieu 19.25 · NEG</cite></figure><figure class="verse"><p class="verse__text">Jésus les regarda, et leur dit: Aux hommes cela est impossible, mais à Dieu tout est possible.</p><cite class="verse__ref">Matthieu 19.26 · NEG</cite></figure><figure class="verse"><p class="verse__text">Pierre, prenant alors la parole, lui dit: Voici, nous avons tout quitté, et nous t’avons suivi; qu’en sera-t-il pour nous?</p><cite class="verse__ref">Matthieu 19.27 · NEG</cite></figure><figure class="verse"><p class="verse__text">Jésus leur répondit: Je vous le dis en vérité, quand le Fils de l’homme, au renouvellement de toutes choses, sera assis sur le trône de sa gloire, vous qui m’avez suivi, vous serez de même assis sur douze trônes, et vous jugerez les douze tribus d’Israël.</p><cite class="verse__ref">Matthieu 19.28 · NEG</cite></figure><figure class="verse"><p class="verse__text">Et quiconque aura quitté, à cause de mon nom, ses frères, ou ses sœurs, ou son père, ou sa mère, [ou sa femme,] ou ses enfants, ou ses terres, ou ses maisons, recevra le centuple, et héritera la vie éternelle.</p><cite class="verse__ref">Matthieu 19.29 · NEG</cite></figure><figure class="verse"><p class="verse__text">Plusieurs des premiers seront les derniers, et plusieurs des derniers seront les premiers.</p><cite class="verse__ref">Matthieu 19.30 · NEG</cite></figure></div></aside><div class="grille__texte"><div class="body"><p>Écrit par l'apôtre Matthieu avant la destruction de Jérusalem en 70 apr. J.-C. (dès 50 apr. J.-C. selon plusieurs commentateurs cités dans l'introduction de la <i>MacArthur Study Bible</i>) pour des lecteurs juifs hellénistiques, ce premier Évangile présente Jésus comme le Messie promis qui confirme pleinement la révélation vétérotestamentaire. Cela explique la manière dont Jésus renvoie les pharisiens à Genèse 1.27 et 2.24 face à leur lecture déformée de Deutéronome 24.1-⁠4, récite la seconde table du Décalogue au jeune chef juif et promet aux Douze de siéger sur douze trônes pour juger les douze tribus d'Israël au renouvellement de toutes choses (19.4-⁠8, 18-⁠19, 28; 2336, 2338, 2343, 2344).</p><p>Le genre littéraire est celui de l'Évangile narratif à visée catéchétique, enchaînant controverse juridique (19.3-⁠9), entretien privé avec les Douze (19.10-⁠12, 23-⁠30), scène de bénédiction (19.13-⁠15) et dialogue évangélique (19.16-⁠22). Conformément aux règles de ce genre, chaque épisode se lit dans l'enchaînement propre de Matthieu tout en intégrant les précisions complémentaires des parallèles synoptiques de Marc 10.1-⁠31 et Luc 18.15-⁠30 (l'enseignement aux foules en Pérée, l'indignation de Jésus envers les disciples qui écartent les nourrissons, la course et la génuflexion du jeune chef riche, le regard d'amour de Jésus et la précision « présentement dans ce siècle-ci » pour le centuple; 2336, 2342, 2343, 2344).</p><p>Dans le plan de la <i>MacArthur Study Bible</i>, Matthieu 19.1 ouvre la quatrième section narrative (<i>B. Narrative 4: The Jerusalem Ministry</i>, 19.1-⁠23.39) au sein de la cinquième partie (<i>V. The King's Administration</i>, 18.1-⁠23.39), et plus précisément sa première sous-section <i>1. Some kingly lessons</i> (19.1-⁠20.28). Le verset final 19.30 (« Plusieurs des premiers seront les derniers, et plusieurs des derniers seront les premiers ») constitue en outre une charnière directe avec Matthieu 20.1-⁠16 : dans le sermon 2345 (<i>Equality in the Kingdom</i>, 19.30-⁠20.16), MacArthur souligne explicitement que 19.30 aurait dû ouvrir le chapitre 20, puisqu'il forme avec 20.16 le proverbe d'inclusion qui encadre la parabole des ouvriers de la vigne et corrige aussitôt la logique de mérite sous-jacente à la question de Pierre en 19.27 (2345).</p></div></div></div>
+</article>
+<div class="divider" aria-hidden="true"><span>◆</span></div>
+<article class="section reveal" id="arriere-plan">
+<header class="sec-head"><p class="kicker">Monde du texte</p><h2 class="sec-title">Arrière-plan historique et culturel</h2><p class="ref">Matthieu 19</p></header>
+<div class="grille"><div class="grille__texte"><p class="lead">En quittant la Galilée pour descendre vers Jérusalem à l'approche de la dernière Pâque, Jésus emprunte l'itinéraire habituel des pèlerins juifs qui évitaient la Samarie : il traverse le Jourdain vers l'est pour longer la rive orientale appelée <i>Pérée</i> (du grec <i>peran</i>, « au-delà », 19.1; 2336). Cette région densément peuplée de Juifs relevait de la juridiction d'Hérode Antipas, le tétrarque qui avait emprisonné Jean-Baptiste dans la forteresse péréenne de Machéronte puis l'avait fait décapiter parce que le prophète avait condamné son union adultère et incestueuse avec Hérodias, femme de son frère Philippe (Matthieu 14.3-⁠4). Poser à Jésus une question piège sur le divorce en plein territoire d'Hérode visait donc à la fois à le discréditer devant la foule et à provoquer son arrestation ou sa mort (2336, 2337).</p><div class="body"><p>Dans le judaïsme du premier siècle, deux grandes écoles rabbiniques s'opposaient sur l'expression « quelque chose de honteux » (littéralement « la nudité d'une chose ») en Deutéronome 24.1 : l'école stricte de Shammaï restreignait le divorce à l'infidélité grave, tandis que l'école très populaire de Hillel (mort environ vingt ans avant le ministère de Jésus) autorisait un mari à répudier sa femme pour n'importe quel motif trivial, depuis un repas brûlé jusqu'au fait de trouver une femme plus belle (2336, 2338). Des textes talmudiques allaient jusqu'à présenter le divorce d'une « mauvaise femme » comme un devoir religieux, ce qui explique la stupeur des disciples eux-mêmes en 19.10 devant la rigueur de la norme divine (2339). Inversement, l'hébreu désignait le mariage par le terme <i>kiddushin</i> (« consécration, sanctification »), gardant trace de l'idéal originel d'appartenance exclusive devant Dieu (2336).</p><p>Les deux scènes suivantes s'éclairent elles aussi par les usages juifs de l'époque. Amener des nourrissons (<i>brephē</i> en Luc 18.15; <i>paidia</i> en Matthieu 19.13) à un maître vénéré pour qu'il leur impose les mains et prie pour eux était une coutume synagogale courante attestée dans le Talmud, les parents espérant la bénédiction d'un homme proche de Dieu pour que l'enfant devienne fidèle dans la Loi, dans son mariage et dans les bonnes œuvres (2342). De même, la stupeur des disciples en 19.25 face à la sentence sur le chameau et le trou d'une aiguille (proverbe familier d'impossibilité absolue, variante palestinienne d'un dicton talmudique perse sur l'éléphant) tient à la théologie rabbinique courante de la richesse : les rabbis voyaient dans la prospérité un signe de faveur divine, plafonnaient l'aumône à un cinquième des biens et enseignaient que les aumônes expiaient le péché et ouvraient le royaume (2344).</p></div></div><aside class="grille__marge"><p class="marge__titre">Trois détails échappent au lecteur moderne.</p><ul class="points"><li><b>Le double piège pharisien en Pérée (19.3).</b> La question « pour un motif quelconque » reprenait la formule exacte de l'école laxiste de Hillel, majoritaire chez les pharisiens et dans le peuple (2336). Si Jésus condamnait le divorce facile comme il l'avait fait en Matthieu 5.31-⁠32, ses ennemis espéraient non seulement l'aliéner de la foule, mais aussi attirer sur lui la colère d'Hérode Antipas, souverain de la Pérée où Jean-Baptiste venait de payer de sa vie sa dénonciation de l'adultère royal (2336, 2337).</li><li><b>Le proverbe du chameau et du trou d'aiguille (19.24).</b> MacArthur écarte expressément deux tentatives célèbres d'édulcorer cette image : il n'existait aucune « porte de l'Aiguille » étroite dans la muraille de Jérusalem où un chameau déchargé aurait pu passer à genoux, et la conjecture remplaçant <i>kamēlos</i> (« chameau ») par <i>kamilos</i> (« câble ») ne repose pas sur les manuscrits et reste tout aussi impossible (2344). Jésus emploie un dicton courant d'impossibilité absolue, préparant directement la déclaration du verset 26 : « Aux hommes cela est impossible, mais à Dieu tout est possible. » (2344).</li><li><b>Les quatre régimes matrimoniaux romains face à 1 Corinthiens 7 (2340-⁠2341).</b> Pour éclairer comment Paul applique la norme de Matthieu 19.1-⁠12 au monde païen de Corinthe, MacArthur décrit les quatre situations matrimoniales courantes dans l'Empire romain : le <i>contubernium</i> des esclaves (cohabitation sans mariage légal), l'<i>usus</i> (union de fait après un an), la <i>coemptio in manum</i> (mariage par achat) et la <i>confarreatio</i> (cérémonie solennelle des familles nobles). Cette réalité chaotique explique les instructions précises de Paul sur le maintien de l'état où le croyant a été appelé et sur les droits de ceux qui viennent à Christ après un passé brisé (2340, 2341).</li></ul></aside></div>
+</article>
+<div class="divider" aria-hidden="true"><span>◆</span></div>
+<article class="section reveal" id="texte">
+<header class="sec-head"><p class="kicker">Établir le texte</p><h2 class="sec-title">État du texte</h2><p class="ref">Matthieu 19</p></header>
+<div class="grille grille--apparat"><div class="grille__tete"><p class="lead">Les variantes qui touchent le sens, la leçon que suit la NEG79 et leur portée, puis les témoins consultés et la numérotation.</p></div><div class="grille__texte"><h3 class="marge__titre">Variantes</h3><section class="variante"><h4 class="variante__ref">Matthieu 19.4</h4><dl class="rangs"><div><dt class="mot__label">Leçons</dt><dd><i>ho ktisas</i> (« celui qui a créé / le créateur », SBLGNT, Nestle 1904, Westcott-Hort, Tregelles, NA28) ou <i>ho poiēsas</i> (« celui qui a fait », texte byzantin RP 2005, Église orthodoxe grecque 1904, Tischendorf 8e éd., Textus Receptus 1550 et 1894).</dd></div><div><dt class="mot__label">NEG79</dt><dd>« que le créateur, au commencement, fit l’homme et la femme » : suit la leçon critique <i>ho ktisas</i> (comme S21, LSG et NBS), tandis que la Darby (« celui qui les a faits ») suit <i>ho poiēsas</i>.</dd></div><div><dt class="mot__label">Portée</dt><dd class="rangs__portee">Variation lexicale synonyme renvoyant dans les deux cas à l'acte créateur de Dieu en Genèse 1.27; aucune incidence doctrinale (2336).</dd></div></dl></section><section class="variante"><h4 class="variante__ref">Matthieu 19.9</h4><dl class="rangs"><div><dt class="mot__label">Leçons</dt><dd>Clause finale <i>kai ho apolelymenēn gamēsas moichatai</i> (« et celui qui épouse une femme répudiée commet un adultère ») présente dans SBLGNT, Tregelles, texte byzantin RP 2005, Église orthodoxe grecque 1904 et Textus Receptus 1550 et 1894 (qui lit en outre <i>ei mē epi porneia</i> au lieu de <i>mē epi porneia</i>), mais omise de Nestle 1904, Westcott-Hort 1881, Westcott-Hort / NA27, NA28 et Tischendorf 8e éd.</dd></div><div><dt class="mot__label">NEG79</dt><dd>« celui qui répudie sa femme, sauf pour infidélité, et qui en épouse une autre, commet un adultère. » La NEG79 suit la leçon courte (comme LSG et NBS); la S21 encadre la clause finale entre crochets et la Darby l'imprime sans crochets.</dd></div><div><dt class="mot__label">Portée</dt><dd class="rangs__portee">La clause finale a pu être harmonisée d'après Matthieu 5.32 où elle est solidement attestée sans variante majeure : sur le fond, les deux leçons maintiennent intégralement l'enseignement de Jésus interdisant le remariage après un divorce illégitime (2338).</dd></div></dl></section><section class="variante"><h4 class="variante__ref">Matthieu 19.16-⁠17</h4><dl class="rangs"><div><dt class="mot__label">Leçons</dt><dd>En 19.16, <i>Didaskale</i> sans épithète et <i>hina schō</i> (SBLGNT, Nestle 1904, Westcott-Hort, Tregelles, NA28, Tischendorf) ou <i>Didaskale agathe</i> (« Bon Maître ») et <i>hina echō</i> (texte byzantin RP 2005, Église orthodoxe 1904, Textus Receptus 1550 et 1894). En 19.17, <i>Ti me erōtas peri tou agathou; heis estin ho agathos</i> (« Pourquoi m'interroges-tu sur ce qui est bon? Un seul est le bon », SBLGNT, Nestle 1904, Westcott-Hort, Tregelles, NA28, Tischendorf) ou <i>Ti me legeis agathon; oudeis agathos ei mē heis ho theos</i> (« Pourquoi m'appelles-tu bon? Personne n'est bon, sinon un seul, Dieu », RP 2005, Église orthodoxe 1904, Textus Receptus 1550 et 1894).</dd></div><div><dt class="mot__label">NEG79</dt><dd>« Maître, que dois-je faire de bon [...] Pourquoi m’interroges-tu sur ce qui est bon? Un seul est le bon. » La NEG79 (avec LSG, Darby et NBS) suit la leçon critique aux deux versets, tandis que la S21 insère « [Bon] Maître » entre crochets en 19.16 et adopte la leçon byzantine en 19.17.</dd></div><div><dt class="mot__label">Portée</dt><dd class="rangs__portee">Variante majeure : la tradition byzantine harmonise probablement Matthieu avec Marc 10.17-⁠18 et Luc 18.18-⁠19. MacArthur note explicitement en 2343 que « bon » manque dans les meilleurs manuscrits de Matthieu 19.16 et commente directement la forme critique de 19.17 : Dieu seul est le bien absolu et il a déjà révélé ce qui est bon dans sa Loi (2343).</dd></div></dl></section><section class="variante"><h4 class="variante__ref">Matthieu 19.20</h4><dl class="rangs"><div><dt class="mot__label">Leçons</dt><dd><i>Panta tauta ephylaxa</i> (ou <i>Tauta panta ephylaxa</i>, sans complément temporel, SBLGNT, Nestle 1904, Westcott-Hort, Tregelles, NA28, Tischendorf) ou <i>Panta tauta ephylaxamēn ek neotētos mou</i> (« dès ma jeunesse », texte byzantin RP 2005, Église orthodoxe 1904, Textus Receptus 1550 et 1894).</dd></div><div><dt class="mot__label">NEG79</dt><dd>« J’ai observé toutes ces choses; que me manque-t-il encore? » La NEG79 suit la leçon courte (comme LSG, Darby et NBS), tandis que la S21 insère « [dès ma jeunesse] » entre crochets.</dd></div><div><dt class="mot__label">Portée</dt><dd class="rangs__portee">Probable harmonisation avec Marc 10.20 et Luc 18.21, sans modifier l'aveuglement de l'homme sur la portée intérieure de la Loi (2343).</dd></div></dl></section><section class="variante"><h4 class="variante__ref">Matthieu 19.24</h4><dl class="rangs"><div><dt class="mot__label">Leçons</dt><dd><i>trypēmatos ... eiselthein ... eis tēn basileian tou theou</i> (SBLGNT; Nestle 1904 et Westcott-Hort lisent <i>trēmatos</i>; NA28, RP 2005, Église orthodoxe 1904 et Textus Receptus lisent <i>dielthein</i> et ajoutent <i>eiselthein</i> pour le riche; Tischendorf 8e éd. et Tregelles lisent <i>tōn ouranōn</i> au lieu de <i>tou theou</i>).</dd></div><div><dt class="mot__label">NEG79</dt><dd>« par le trou d’une aiguille qu’à un riche d’entrer dans le royaume de Dieu. » Les cinq versions françaises maintiennent « royaume de Dieu ».</dd></div><div><dt class="mot__label">Portée</dt><dd class="rangs__portee">La juxtaposition immédiate de « royaume des cieux » (19.23) et « royaume de Dieu » (19.24) confirme la parfaite synonymie des deux locutions dans Matthieu (2344).</dd></div></dl></section><section class="variante"><h4 class="variante__ref">Matthieu 19.29</h4><dl class="rangs"><div><dt class="mot__label">Leçons</dt><dd><i>ē gynaika</i> (« ou sa femme ») présent dans SBLGNT, texte byzantin RP 2005, Église orthodoxe 1904 et Textus Receptus 1550 et 1894, mais omis de Nestle 1904, Westcott-Hort 1881, Westcott-Hort / NA27, Tregelles, NA28 et Tischendorf 8e éd.; plus loin, <i>hekatontaplasiona</i> (« le centuple », SBLGNT, NA28, RP 2005, Église orthodoxe 1904, Textus Receptus) ou <i>pollaplasiona</i> (« plusieurs fois autant », Nestle 1904, Westcott-Hort 1881, Tregelles, Tischendorf 8e éd.).</dd></div><div><dt class="mot__label">NEG79</dt><dd>« [ou sa femme,] [...] recevra le centuple » : la NEG79 place « ou sa femme » entre crochets et retient « le centuple »; S21, Darby et LSG conservent « femme » sans crochets; la NBS omet « femme » et traduit « cent fois plus ».</dd></div><div><dt class="mot__label">Portée</dt><dd class="rangs__portee">Même avec « ou sa femme », MacArthur précise en 2344 que Jésus n'autorise jamais le divorce pour le suivre (19.6-⁠9; cf. 1 Corinthiens 7.12-⁠13 en 2341), mais évoque l'aliénation familiale que la fidélité à Christ peut occasionner; quant au « centuple », il s'agit d'une hyperbole désignant la compensation surabondante dans la famille spirituelle de Christ dès cette vie (Marc 10.30; 2344).</dd></div></dl></section></div><div class="grille__marge"><h3 class="marge__titre">Témoins consultés</h3><ul class="temoins" role="list"><li>grec : SBLGNT (bible.audio) et son apparat critique (LogosBible/SBLGNT), vérifiés sur les 30 versets du chapitre 19</li><li>éditions grecques comparées (Bible Hub : Nestle 1904, Westcott-Hort 1881, Westcott-Hort / NA27, texte byzantin RP 2005, Église orthodoxe grecque 1904, Tischendorf 8e éd., Textus Receptus de Scrivener 1894 et Stephanus 1550)</li><li>versions françaises NEG79, LSG, S21, Darby et NBS vérifiées verset par verset</li></ul><div class="encadre"><h3 class="marge__titre">Numérotation</h3><p>Toutes les éditions grecques et françaises comptent 30 versets (19.1 à 19.30), avec quelques micro-frontières internes : en 19.4-⁠5, l'Église orthodoxe 1904 rattache <i>kai eipen</i> à la fin de 19.4; en 19.17-⁠18, la NEG79, la S21, la LSG et la NBS placent « Lesquels? lui dit-il. » à la fin de 19.17 alors que la Darby et toutes les éditions grecques ouvrent 19.18 par <i>legei autō · Poias;</i>; en 19.18-⁠19, seule la LSG rattache « honore ton père et ta mère ; » à la fin de 19.18 (et la NBS place le faux témoignage avant le vol en 19.18); en 19.23-⁠24, seule la Darby rattache « et je vous le dis encore : » à la fin de 19.23. Surtout, MacArthur note en 2345 que la coupure moderne entre 19.30 et 20.1 scinde artificiellement le proverbe d'inclusion (19.30 / 20.16) qui introduit la parabole de Matthieu 20.1-⁠16.</p></div></div></div>
+</article>
+<div class="divider" aria-hidden="true"><span>◆</span></div>
+<article class="section reveal" id="structure">
+<header class="sec-head"><p class="kicker">Lire le texte</p><h2 class="sec-title">Structure et grammaire</h2><p class="ref">Matthieu 19</p></header>
+<div class="grille grille--apparat"><div class="grille__tete"><p class="lead">Le plan de la péricope, appuyé sur les marqueurs du texte, puis les observations grammaticales qui portent le sens.</p></div><div class="grille__texte"><h3 class="marge__titre">Plan de la péricope</h3><ol class="plan" role="list"><li><p class="plan__ref"><span>Matthieu</span> <span>19.1-⁠2</span></p><div class="plan__corps"><p class="plan__titre">Clôture du quatrième discours, départ définitif de Galilée et début du ministère en Pérée</p><p class="plan__marqueur"><span class="mot__label">Marqueur</span> formule matthéenne de transition <i>Kai egeneto hote etelesen ho Iēsous tous logous toutous</i> (19.1), déplacement géographique <i>peran tou Iordanou</i> et ministère sommaire de guérison auprès des grandes foules (19.2).</p></div></li><li><p class="plan__ref"><span>Matthieu</span> <span>19.3-⁠9</span></p><div class="plan__corps"><p class="plan__titre">Controverse avec les pharisiens sur le divorce : idéal créationnel de Genèse 1-⁠2 et concession mosaïque face à la dureté du cœur</p><p class="plan__marqueur"><span class="mot__label">Marqueur</span> attaque piégée <i>peirazontes auton</i> (19.3), appel aux Écritures <i>Ouk anegnōte</i> (19.4), conclusion impérative <i>ho oun ho theos synezeuxen</i> (19.6), objection sur Moïse (19.7) et sentence solennelle <i>legō de hymin</i> (19.9).</p></div></li><li><p class="plan__ref"><span>Matthieu</span> <span>19.10-⁠12</span></p><div class="plan__corps"><p class="plan__titre">Réaction des disciples et enseignement de Jésus sur le don du célibat pour le royaume des cieux</p><p class="plan__marqueur"><span class="mot__label">Marqueur</span> intervention privée <i>Legousin autō hoi mathētai</i> (19.10), triple classification anaphorique <i>eisin gar eunouchoi ... kai eisin eunouchoi ... kai eisin eunouchoi</i> et appel final <i>ho dynamenos chōrein chōreitō</i> (19.12).</p></div></li><li><p class="plan__ref"><span>Matthieu</span> <span>19.13-⁠15</span></p><div class="plan__corps"><p class="plan__titre">Accueil et bénédiction des petits enfants : le royaume des cieux appartient à ceux qui leur ressemblent</p><p class="plan__marqueur"><span class="mot__label">Marqueur</span> changement de scène <i>Tote prosēnechthēsan autō paidia</i> (19.13), contraste entre la réprimande des disciples et l'ordre de Jésus <i>Aphete ta paidia</i> (19.14), et départ final <i>eporeuthē ekeithen</i> (19.15).</p></div></li><li><p class="plan__ref"><span>Matthieu</span> <span>19.16-⁠22</span></p><div class="plan__corps"><p class="plan__titre">Le jeune homme riche : la Loi comme miroir du péché, le test de la soumission à Christ et le départ attristé</p><p class="plan__marqueur"><span class="mot__label">Marqueur</span> interpellation vive <i>Kai idou heis proselthōn</i> (19.16), dialogue en quatre répliques culminant sur l'exigence de tout quitter et suivre Jésus (19.21), et issue tragique <i>apēlthen lypoumenos</i> (19.22).</p></div></li><li><p class="plan__ref"><span>Matthieu</span> <span>19.23-⁠26</span></p><div class="plan__corps"><p class="plan__titre">Enseignement sur l'obstacle des richesses : impossibilité humaine du salut et toute-puissance de Dieu</p><p class="plan__marqueur"><span class="mot__label">Marqueur</span> double formule d'autorité <i>Amēn legō hymin</i> (19.23) et <i>palin de legō hymin</i> (19.24), stupeur des disciples (19.25) et antithèse souveraine <i>Para anthrōpois ... para de theō</i> (19.26).</p></div></li><li><p class="plan__ref"><span>Matthieu</span> <span>19.27-⁠30</span></p><div class="plan__corps"><p class="plan__titre">La question de Pierre, les récompenses de la grâce au renouvellement de toutes choses et le proverbe charnière vers Matthieu 20</p><p class="plan__marqueur"><span class="mot__label">Marqueur</span> prise de parole <i>Tote apokritheis ho Petros</i> (19.27), promesse solennelle <i>Amēn legō hymin ... en tē palingenesia</i> (19.28-⁠29) et maxime d'inclusion <i>polloi de esontai prōtoi eschatoi kai eschatoi prōtoi</i> ouvrant la parabole de 20.1-⁠16 (19.30; 2345).</p></div></li></ol></div><div class="grille__marge"><h3 class="marge__titre">Observations grammaticales</h3><dl class="observations"><div><dt>Matthieu 19.1-⁠2</dt><dd>La clause <i>Kai egeneto hote etelesen ho Iēsous tous logous toutous</i> (aoristes indicatifs <i>egeneto</i> et <i>etelesen</i>) reproduit la formule stéréotypée par laquelle Matthieu clôt chacun des cinq grands discours (7.28; 11.1; 13.53; 19.1; 26.1; 2336). Les aoristes suivants <i>metēren</i> (« quitta ») et <i>ēlthen</i> (« alla ») avec <i>peran tou Iordanou</i> (« au-delà du Jourdain ») actent la fin définitive du ministère galiléen.</dd></div><div><dt>Matthieu 19.4-⁠8</dt><dd>Au verset 4, la question négative avec <i>Ouk</i> (<i>Ouk anegnōte</i>, aoriste actif) attend un « oui » évident et expose l'ignorance scripturaire des pharisiens (2336). Au verset 6, l'aoriste actif <i>synezeuxen</i> (« Dieu a uni sous un même joug ») s'oppose à l'impératif présent actif prohibitif <i>mē chōrizetō</i> (« que l'homme ne sépare pas »). Aux versets 7-⁠8, Jésus corrige le verbe des pharisiens <i>eneteilato</i> (« a prescrit / commandé », aoriste moyen) par <i>epetrepsen</i> (« a permis », aoriste actif) et ferme le débat par le parfait indicatif actif <i>ap' archēs de ou gegonen houtōs</i> (« depuis le commencement, il n'en a jamais été ainsi »).</dd></div><div><dt>Matthieu 19.11-⁠12</dt><dd>Au verset 11, le parfait indicatif passif <i>hois dedotai</i> (« à qui cela a été donné », de <i>didōmi</i>) présente la capacité de vivre le célibat comme un don durable octroyé par Dieu (2339). Au verset 12, la triple classification fait contraster deux aoristes passifs (<i>egennēthēsan</i>, « sont nés ainsi »; <i>eunouchisthēsan</i>, « ont été rendus eunuques par les hommes ») avec un aoriste actif réfléchi (<i>eunouchisan heautous</i>, « se sont faits eux-mêmes eunuques »), suivi de l'impératif présent actif <i>chōreitō</i> (« qu'il reçoive / fasse place à cette parole »).</dd></div><div><dt>Matthieu 19.13-⁠14</dt><dd>En 19.13, le pronom au datif <i>autois</i> dans <i>epetimēsan autois</i> (forme grecque identique au masculin et au neutre pluriel, analysée comme neutre dans l'interlinéaire Bible Hub) est lu par MacArthur comme un masculin pluriel visant les parents, y compris les pères, qui amenaient les <i>paidia</i> (neutre pluriel; 2342). En 19.14, Jésus associe l'impératif aoriste actif <i>Aphete</i> (« laissez » venir ces enfants) à l'impératif présent négatif <i>mē kōlyete</i> (rendu par MacArthur comme un ordre de cesser de les empêcher), justifié par le génitif possessif qualitatif <i>tōn gar toioutōn</i> (« car à de tels appartient le royaume des cieux », 2342).</dd></div><div><dt>Matthieu 19.16-⁠22</dt><dd>En 19.16, les deux subjonctifs aoristes actifs <i>ti agathon poiēsō hina schō</i> (« que ferai-je de bon afin d'obtenir ») traduisent la recherche d'un acte unique garantissant la vie éternelle. En 19.21, Jésus enchaîne l'impératif présent <i>hypage</i> (« va »), deux impératifs aoristes décisifs (<i>pōlēson</i>, « vends »; <i>dos</i>, « donne ») et l'impératif présent <i>akolouthei moi</i> (« suis-moi », où le contexte de l'appel à tout quitter fonde la suite persévérante soulignée par MacArthur en 2343). En 19.22, la tournure périphrastique <i>ēn gar echōn</i> (imparfait de <i>eimi</i> + participe présent actif) accentue l'attachement durable du jeune homme à ses grands biens tandis qu'il repart <i>lypoumenos</i> (participe présent, « affligé »).</dd></div><div><dt>Matthieu 19.25-⁠30</dt><dd>En 19.25, l'imparfait <i>exeplēssonto sphodra</i> (« étaient vivement frappés de stupeur ») exprime le choc prolongé des disciples, suivi en 19.26 de l'antithèse symétrique <i>Para anthrōpois touto adynaton estin, para de theō panta dynata</i>. En 19.28, la temporelle <i>hotan kathisē</i> (subjonctif aoriste actif) introduit le futur moyen <i>kathēsesthe</i> (« vous siégerez ») accompagné du participe présent <i>krinontes</i> (« gouvernant / jugeant »), avant le chiasme rythmique de 19.30 (<i>prōtoi eschatoi kai eschatoi prōtoi</i>) qui prépare 20.1-⁠16 (2345).</dd></div></dl></div></div>
+</article>
+<div class="divider" aria-hidden="true"><span>◆</span></div>
+<article class="section reveal" id="mots-cles">
+<header class="sec-head"><p class="kicker">Vocabulaire</p><h2 class="sec-title">Étude des mots-clés</h2><p class="ref">Cinq mots-clés</p></header>
+<p class="lead">Cinq mots portent le poids théologique du passage. Le sens vient du lexique; les versions montrent des rendus, non le sens.</p><nav class="mots-index" aria-label="Mots étudiés"><a href="#mot-1">lettre de divorce</a><a href="#mot-2">infidélité</a><a href="#mot-3">eunuques</a><a href="#mot-4">parfait</a><a href="#mot-5">renouvellement de toutes choses</a></nav><p class="mots-legende">Traductions comparées : en relief, les versions qui s'écartent de la NEG79.</p><div class="mots-cartes"><article class="mot" id="mot-1"><header class="mot__tete"><h3 class="mot__fr">lettre de divorce</h3><p class="mot__translit">apostasiou (apostasion)</p></header><p class="mot__sens"><span class="mot__label">Sens littéral</span>renvoi, séparation, acte de répudiation</p><p class="mot__champ"><span class="mot__label">Lexique · Thayer</span>Thayer indique que <i>apostasion</i> est très rare en grec classique (où il désigne la défection d'un affranchi envers son patron chez Démosthène) et qu'il revêt dans la Bible deux sens précis : (1) divorce, répudiation, dans la locution <i>biblion apostasiou</i> en Matthieu 19.7 et Marc 10.4, correspondant à l'hébreu <i>sēpher kərîtût</i> (« livre / acte de rupture ») de Deutéronome 24.1, 3, Ésaïe 50.1 et Jérémie 3.8; (2) par métonymie, l'acte de divorce lui-même en Matthieu 5.31.<span class="mot__label" style="margin-top:.9rem">Lecture retenue</span>MacArthur montre que les pharisiens détournaient Deutéronome 24.1-⁠4 en transformant cet acte écrit de répudiation en prétendu « commandement » de divorcer (19.7), alors que le texte mosaïque ne prescrit jamais le divorce mais interdit à un mari de reprendre sa première femme après qu'un renvoi illégitime et un remariage l'eurent souillée (2338). La NBS (« attestation de rupture ») rend avec netteté la nuance légale du document.</p><ul class="mot__trad" aria-label="Traductions comparées"><li><b>S21</b> divorce</li><li><b>NEG79</b> divorce</li><li><b>Darby</b> divorce</li><li><b>LSG</b> divorce</li><li class="ecart"><b>NBS</b> rupture</li></ul></article><article class="mot" id="mot-2"><header class="mot__tete"><h3 class="mot__fr">infidélité</h3><p class="mot__translit">porneia</p></header><p class="mot__sens"><span class="mot__label">Sens littéral</span>immoralité sexuelle, inconduite sexuelle illicite</p><p class="mot__champ"><span class="mot__label">Lexique · Thayer</span>Thayer définit <i>porneia</i> (traduisant l'hébreu <i>zənût</i> / <i>taznût</i> dans la Septante) comme (a) toute relation sexuelle illicite en général (Actes 15.20; 1 Corinthiens 5.1; 6.13, 18; 7.2); bien que distinct de <i>moicheia</i> dans certaines listes (Matthieu 15.19; Marc 7.21), Thayer relève expressément que <i>porneia</i> s'emploie pour l'adultère en Matthieu 5.32 et Matthieu 19.9 (cf. Osée 2.4 [2.2 angl.]); (b) métaphoriquement, l'idolâtrie comme infidélité spirituelle envers l'Éternel (Apocalypse 14.8; 17.2, 4).<span class="mot__label" style="margin-top:.9rem">Lecture retenue</span>MacArthur s'appuie sur cet emploi englobant de <i>porneia</i> (cf. 1 Corinthiens 10.8) pour établir l'unique exception concédée par Jésus en 19.9 : toute forme d'immoralité sexuelle brisant l'alliance conjugale, en particulier un adultère persistant et impénitent, puisque la grâce divine n'applique plus la peine de mort de Lévitique 20.10 et n'enferme pas le conjoint innocent (2338). La NBS (« inconduite sexuelle ») et Darby (« fornication ») reflètent l'ampleur du terme grec.</p><ul class="mot__trad" aria-label="Traductions comparées"><li><b>S21</b> infidélité</li><li><b>NEG79</b> infidélité</li><li class="ecart"><b>Darby</b> fornication</li><li><b>LSG</b> infidélité</li><li class="ecart"><b>NBS</b> inconduite sexuelle</li></ul></article><article class="mot" id="mot-3"><header class="mot__tete"><h3 class="mot__fr">eunuques</h3><p class="mot__translit">eunouchoi (eunouchos)</p></header><p class="mot__sens"><span class="mot__label">Sens littéral</span>gardien de couche, homme castré ou abstinent du mariage</p><p class="mot__champ"><span class="mot__label">Lexique · Thayer</span>Thayer note que <i>eunouchos</i> (traduisant l'hébreu <i>sārîs</i> dans la Septante) désigne proprement le gardien de la chambre ou du harem dans les cours orientales, d'où trois acceptions exactement reflétées en Matthieu 19.12 : (a) un homme castré (Matthieu 19.12b; Actes 8.27, où le titre couvre de hautes charges de cour); (b) un homme naturellement inapte au mariage dès la naissance (Matthieu 19.12a); (c) un homme qui s'abstient volontairement du mariage (Matthieu 19.12c).<span class="mot__label" style="margin-top:.9rem">Lecture retenue</span>MacArthur suit cette triple partition exacte (incapacité congénitale, mutilation subie par le fait des hommes, et célibat volontaire non chirurgical embrassé par consécration pour le royaume des cieux) afin de corriger le cynisme des disciples en 19.10 : on ne reste pas célibataire pour fuir l'engagement du mariage, mais uniquement si Dieu accorde le don du célibat pour le service sans partage du Seigneur (cf. 1 Corinthiens 7.7, 32-⁠34; 2339, 2340).</p><ul class="mot__trad" aria-label="Traductions comparées"><li><b>S21</b> eunuques</li><li><b>NEG79</b> eunuques</li><li><b>Darby</b> eunuques</li><li><b>LSG</b> eunuques</li><li><b>NBS</b> eunuques</li></ul></article><article class="mot" id="mot-4"><header class="mot__tete"><h3 class="mot__fr">parfait</h3><p class="mot__translit">teleios</p></header><p class="mot__sens"><span class="mot__label">Sens littéral</span>mené à son terme, complet, achevé, sans défaut</p><p class="mot__champ"><span class="mot__label">Lexique · Thayer</span>Thayer définit <i>teleios</i> (apparenté à <i>telos</i>, terme/achèvement; rendant l'hébreu <i>šālēm</i> et <i>tāmîm</i> dans la Septante) par « mené à sa fin, achevé, à qui rien ne manque pour être complet, parfait ». Il s'applique aux choses (Jacques 1.4, 25; 1 Corinthiens 13.10), aux adultes mûrs par opposition aux enfants (1 Corinthiens 14.20; Éphésiens 4.13; Hébreux 5.14), et, sur le plan moral et spirituel, à celui qui atteint la plénitude de droiture requise devant Dieu : Thayer cite expressément Matthieu 5.48 et Matthieu 19.21.<span class="mot__label" style="margin-top:.9rem">Lecture retenue</span>MacArthur souligne que Jésus n'oppose pas ici une vie chrétienne « de second rang » à un idéal supérieur réservé à quelques ascètes : en 19.21, « être parfait » (comme souvent en Hébreux) équivaut à posséder la vie éternelle et le salut complet que le jeune homme réclamait (« que me manque-t-il encore? », 19.16, 20; 2343). L'ordre de tout vendre et de suivre Christ met à nu son idole matérielle et son refus de se soumettre au Seigneur (2343).</p><ul class="mot__trad" aria-label="Traductions comparées"><li><b>S21</b> parfait</li><li><b>NEG79</b> parfait</li><li><b>Darby</b> parfait</li><li><b>LSG</b> parfait</li><li><b>NBS</b> parfait</li></ul></article><article class="mot" id="mot-5"><header class="mot__tete"><h3 class="mot__fr">renouvellement de toutes choses</h3><p class="mot__translit">palingenesia</p></header><p class="mot__sens"><span class="mot__label">Sens littéral</span>nouvelle naissance, recréation, renouvellement</p><p class="mot__champ"><span class="mot__label">Lexique · Thayer</span>Thayer définit <i>palingenesia</i> (composé de <i>palin</i> et <i>genesis</i>; Vulgate <i>regeneratio</i>) par « nouvelle naissance, reproduction, renouvellement, recréation ». Il distingue les deux seules occurrences du Nouveau Testament : (1) la rénovation morale et la production d'une vie nouvelle consacrée à Dieu en Tite 3.5; (2) l'usage le plus courant dans l'Antiquité (restauration d'une réalité à son état premier, renouveau de la terre après le déluge chez Philon, restauration nationale chez Josèphe) et spécifiquement en Matthieu 19.28 : « ce changement glorieux de toutes choses (au ciel et sur la terre) pour le mieux, cette restauration de la condition première et parfaite d'avant la chute », attendue avec la venue du Messie et le retour visible de Jésus.<span class="mot__label" style="margin-top:.9rem">Lecture retenue</span>MacArthur rattache directement cette <i>palingenesia</i> cosmique au royaume millénaire annoncé par les prophètes (les « temps de rafraîchissement » et de « rétablissement » d'Actes 3.19-⁠21, où la malédiction est levée sur la terre avant le nouveau ciel et la nouvelle terre de l'état éternel) : comme le croyant connaît d'abord la nouvelle naissance individuelle (Tite 3.5) avant sa glorification finale, la terre connaîtra sa renaissance millénaire lorsque le Fils de l'homme siégera sur le trône de sa gloire et que les Douze (Matthias remplaçant Judas) gouverneront littéralement les douze tribus d'Israël restauré (2344).</p><ul class="mot__trad" aria-label="Traductions comparées"><li><b>S21</b> renouvellement de toutes choses</li><li><b>NEG79</b> renouvellement de toutes choses</li><li class="ecart"><b>Darby</b> régénération</li><li><b>LSG</b> renouvellement de toutes choses</li><li class="ecart"><b>NBS</b> Nouvelle Naissance</li></ul></article></div>
+</article>
+<div class="divider" aria-hidden="true"><span>◆</span></div>
+<article class="section reveal" id="commentateurs">
+<header class="sec-head"><p class="kicker">Perspective MacArthur</p><h2 class="sec-title">Apports des commentateurs</h2><p class="ref">Matthieu 19</p></header>
+<div class="grille"><div class="grille__tete"><p class="lead">En entrant dans son ministère de Pérée (19.1-⁠2), Jésus affronte d'emblée les illusions religieuses de son époque dans quatre domaines vitaux : la sainteté indissoluble du mariage (19.3-⁠12), la valeur des petits enfants dans le royaume (19.13-⁠15), l'exigence totale de repentance et de soumission pour recevoir la vie éternelle (19.16-⁠26) et la générosité souveraine de la grâce qui récompense sans jamais se laisser acheter par le mérite humain (19.27-⁠30, charnière directe vers 20.1-⁠16; 2336 à 2345).</p></div><aside class="grille__marge grille__marge--collante"><nav class="sommaire" aria-label="Dans cette section"><p class="sommaire__titre">Dans cette section</p><ol><li><a href="#t1-matthieu-19-1-12-mariage-divorce-et-celibat-l-ideal-divin-2336-a-2341"><span class="sommaire__ref">Matthieu 19.1-⁠12</span><span class="sommaire__lib">Mariage, divorce et célibat : l'idéal divin (2336 à 2341)</span></a></li><li><a href="#t2-matthieu-19-13-15-jesus-benit-les-petits-enfants-accueil-et-devoir-parental-2342"><span class="sommaire__ref">Matthieu 19.13-⁠15</span><span class="sommaire__lib">Jésus bénit les petits enfants : accueil et devoir parental (2342)</span></a></li><li><a href="#t3-matthieu-19-16-22-le-jeune-homme-riche-loi-grace-et-seigneurie-2343"><span class="sommaire__ref">Matthieu 19.16-⁠22</span><span class="sommaire__lib">Le jeune homme riche : Loi, grâce et seigneurie (2343)</span></a></li><li><a href="#t4-matthieu-19-23-29-la-pauvrete-des-richesses-et-les-richesses-de-la-pauvrete-2344"><span class="sommaire__ref">Matthieu 19.23-⁠29</span><span class="sommaire__lib">La pauvreté des richesses et les richesses de la pauvreté (2344)</span></a></li><li><a href="#t5-matthieu-19-30-charniere-2345-19-30-20-16-l-egalite-souveraine-dans-la-grace"><span class="sommaire__ref">Matthieu 19.30</span><span class="sommaire__lib">Charnière 2345 (19.30-⁠20.16) : l'égalité souveraine dans la grâce</span></a></li></ol></nav><details class="sources"><summary><span class="sources__niveau">Niveau 1</span>Sources de l'exposition : dix sermons Grace to You</summary><div class="sources__corps"><p>Niveau 1 : sermons Grace to You sur Matthieu 19 (2336 à 2345) et introduction de la MacArthur Study Bible</p><div class="table-wrap"><table class="mots"><thead><tr><th scope="col">Code</th><th scope="col">Sermon</th><th scope="col">Passage</th></tr></thead><tbody><tr><th scope="row"><span class="mot-fr">2336</span></th><td><a href="https://www.gty.org/sermons/2336" target="_blank" rel="noopener">Jesus' Teaching on Divorce, Part 1</a></td><td>Mt 19.1-⁠6</td></tr><tr><th scope="row"><span class="mot-fr">2337</span></th><td><a href="https://www.gty.org/sermons/2337" target="_blank" rel="noopener">Jesus' Teaching on Divorce, Part 2</a></td><td>Mt 19.1-⁠6</td></tr><tr><th scope="row"><span class="mot-fr">2338</span></th><td><a href="https://www.gty.org/sermons/2338" target="_blank" rel="noopener">Jesus' Teaching on Divorce, Part 3</a></td><td>Mt 19.7-⁠9</td></tr><tr><th scope="row"><span class="mot-fr">2339</span></th><td><a href="https://www.gty.org/sermons/2339" target="_blank" rel="noopener">Jesus' Teaching on Divorce, Part 4</a></td><td>Mt 19.10-⁠12</td></tr><tr><th scope="row"><span class="mot-fr">2340</span></th><td><a href="https://www.gty.org/sermons/2340" target="_blank" rel="noopener">Jesus' Teaching on Divorce, Part 5</a></td><td>Mt 19.1-⁠12; 1 Co 7.1-⁠7</td></tr><tr><th scope="row"><span class="mot-fr">2341</span></th><td><a href="https://www.gty.org/sermons/2341" target="_blank" rel="noopener">Jesus' Teaching on Divorce, Part 6</a></td><td>Mt 19.1-⁠12; 1 Co 7.8-⁠40</td></tr><tr><th scope="row"><span class="mot-fr">2342</span></th><td><a href="https://www.gty.org/sermons/2342" target="_blank" rel="noopener">Jesus Loves the Little Children</a></td><td>Mt 19.13-⁠15</td></tr><tr><th scope="row"><span class="mot-fr">2343</span></th><td><a href="https://www.gty.org/sermons/2343" target="_blank" rel="noopener">How to Obtain Eternal Life</a></td><td>Mt 19.16-⁠22</td></tr><tr><th scope="row"><span class="mot-fr">2344</span></th><td><a href="https://www.gty.org/sermons/2344" target="_blank" rel="noopener">The Poverty of Riches/ The Riches of Poverty</a></td><td>Mt 19.23-⁠29</td></tr><tr><th scope="row"><span class="mot-fr">2345</span></th><td><a href="https://www.gty.org/sermons/2345" target="_blank" rel="noopener">Equality in the Kingdom</a></td><td>Mt 19.30-⁠20.16</td></tr></tbody></table></div></div></details></aside><div class="grille__texte"><div class="body"><h3 class="intertitre" id="t1-matthieu-19-1-12-mariage-divorce-et-celibat-l-ideal-divin-2336-a-2341"><span class="intertitre__ref">Matthieu 19.1-⁠12</span>Mariage, divorce et célibat : l'idéal divin (2336 à 2341)</h3><p>Dans sa série en six volets, MacArthur organise 19.1-⁠12 en cinq étapes : l'attaque des pharisiens en Pérée (19.3; 2336), la réponse scripturaire de Jésus (19.4-⁠6; 2336, 2337), l'objection sur Moïse (19.7; 2338), l'affirmation de la norme divine (19.8-⁠9; 2338) et l'appropriation des disciples sur le célibat (19.10-⁠12; 2339), suivies du commentaire apostolique de Paul en 1 Corinthiens 7 (2340, 2341). Pour réfuter l'école laxiste de Hillel sans tomber dans le piège politique d'Hérode Antipas, Jésus renvoie directement à Genèse 1.27 et 2.24 et pose quatre fondements contre le divorce : un homme créé pour une femme sans « rechange », un lien indissoluble (« s'attacher », littéralement collé, reflété par l'hébreu <i>kiddushin</i>, consécration), l'unité indivisible d'une seule chair et le fait que tout mariage, païen comme chrétien, est une œuvre de Dieu que l'homme ne doit pas séparer (2336). En 2337, MacArthur retrace la permanence de ce standard à travers le Décalogue, la chute de Genèse 3.16 (lutte entre domination abusive de l'homme et désir de contrôle de la femme, renversée par la plénitude de l'Esprit en Éphésiens 5.18-⁠33), Malachie 2.14-⁠16 (« Car je hais la répudiation », 2.16) et l'amour fidèle d'Osée envers Gomer. En 2338, il démontre que c'est l'alliance (et non l'acte sexuel seul) qui fait le mariage, que Deutéronome 24.1-⁠4 ne commande jamais le divorce mais interdit le remariage avec une femme souillée par une répudiation illégitime, et que Moïse n'a toléré le divorce qu'en raison de la dureté du cœur dans l'unique cas d'une infidélité sexuelle (<i>porneia</i>, 19.9) persistante et impénitente (concession de grâce remplaçant la peine de mort de Lévitique 20.10, cf. Jérémie 3.8), laissant alors le conjoint innocent libre de se remarier dans le Seigneur. Devant la conclusion cynique des disciples en 19.10 (« il n’est pas avantageux de se marier »), Jésus affirme que le mariage reste la norme bénie (procréation, plaisir, pureté, provision, partenariat et image de Christ et de l'Église) et que le célibat volontaire est un don spécial pour le service du royaume (19.11-⁠12; 2339). Enfin, 2340 et 2341 montrent comment Paul applique cet idéal aux situations chaotiques des convertis de Corinthe (1 Corinthiens 7.1-⁠40) : l'intimité conjugale est sainte et due mutuellement (7.1-⁠7), les croyants mariés restent mariés, les convertis déjà divorcés ou veufs avant leur conversion peuvent se remarier dans le Seigneur s'ils n'ont pas le don du célibat (7.8-⁠9, 27-⁠28, 39), et si un conjoint incroyant choisit de partir, le croyant n'est plus lié (7.12-⁠16; 2340, 2341).</p><h3 class="intertitre" id="t2-matthieu-19-13-15-jesus-benit-les-petits-enfants-accueil-et-devoir-parental-2342"><span class="intertitre__ref">Matthieu 19.13-⁠15</span>Jésus bénit les petits enfants : accueil et devoir parental (2342)</h3><p>Dans le sermon 2342, MacArthur souligne que les parents apportaient des nourrissons (<i>brephē</i> en Luc 18.15) pour que Jésus leur impose les mains et prie intensément sur eux (<i>kateulogei</i> en Marc 10.16), provoquant la seule mention d'indignation vive de Jésus contre ses propres disciples (Marc 10.14). Sans sentimentalisme naïf (les enfants naissent avec une nature pécheresse, Psaume 51.7 [51.5 angl.]; Matthieu 11.16-⁠17) et sans aucun rite de baptême infantile ni promesse limitée aux enfants de parents croyants, Jésus déclare que le royaume appartient à « ceux qui leur ressemblent » (<i>tōn gar toioutōn</i>) : MacArthur y voit à la fois l'assurance que tout petit enfant qui meurt avant l'âge de responsabilité est recueilli par la grâce souveraine de Christ (cf. 2 Samuel 12.23) et le rappel (Luc 18.17) que tout adulte n'entre dans le royaume que dans la dépendance humble d'un petit enfant. Il résume la responsabilité parentale en cinq verbes : se souvenir que l'enfant appartient à Dieu, l'enseigner dans le fil de la vie (Deutéronome 6.4-⁠12), être un modèle intègre, l'aimer et faire confiance à Dieu dans la prière (2342).</p><h3 class="intertitre" id="t3-matthieu-19-16-22-le-jeune-homme-riche-loi-grace-et-seigneurie-2343"><span class="intertitre__ref">Matthieu 19.16-⁠22</span>Le jeune homme riche : Loi, grâce et seigneurie (2343)</h3><p>MacArthur présente cet épisode en 2343 comme l'illustration concrète de Luc 14.33 (« quiconque d’entre vous ne renonce pas à tout ce qu’il possède ne peut être mon disciple ») et un correctif majeur contre l'évangélisation superficielle centrée sur les seuls besoins psychologiques. Le jeune chef (<i>archōn</i>, probablement chef de synagogue, Luc 18.18) réunit cinq dispositions prometteuses : il sait qu'il lui manque la vie éternelle (qualité d'existence vivante pour Dieu), il en ressent profondément le vide, il cherche avec empressement (courant et s'agenouillant, Marc 10.17), il vient à la bonne source et pose une question honnête (19.16). Pourtant, Jésus dresse délibérément un mur devant lui : on ne prêche pas la grâce avant que la Loi n'ait mis le péché à nu (19.17-⁠19). Convaincu d'avoir respecté l'aspect extérieur du Décalogue (« J’ai observé toutes ces choses », 19.20), le jeune homme refuse de reconnaître sa culpabilité intérieure. Jésus expose alors son idole (la convoitise et ses grands biens) en lui imposant le test de la seigneurie absolue : tout vendre, donner aux pauvres et le suivre (19.21). Bien que Jésus l'aime (Marc 10.21), il refuse de le recevoir à ses propres conditions; le jeune homme repart triste, contraste saisissant avec Zachée qui donne joyeusement ses biens en Luc 19 (19.22; 2343).</p><h3 class="intertitre" id="t4-matthieu-19-23-29-la-pauvrete-des-richesses-et-les-richesses-de-la-pauvrete-2344"><span class="intertitre__ref">Matthieu 19.23-⁠29</span>La pauvreté des richesses et les richesses de la pauvreté (2344)</h3><p>En 2344, MacArthur expose l'antithèse de Proverbes 13.7 en deux volets. D'abord, la pauvreté des richesses (19.23-⁠26) : l'image du chameau et du trou d'aiguille ne signifie pas que le salut est simplement ardu, mais qu'il est humainement impossible (19.24, 26), car les richesses enferment le cœur dans une fausse sécurité (1 Timothée 6.17; Laodicée en Apocalypse 3.17), un attachement à ce monde (Luc 12.16-⁠21) et un égoïsme consommateur (Luc 16.19-⁠31). Contre la théologie rabbinique qui voyait dans la richesse et les aumônes un passeport vers le royaume, Jésus pulvérise tout salut par les œuvres et renvoie au miracle souverain de Dieu seul, qui accorde la repentance et change le cœur (« à Dieu tout est possible », 19.26; Jean 1.12-⁠13; 2 Timothée 2.25). Ensuite, les richesses de la pauvreté (19.27-⁠29) : à Pierre qui demande « qu’en sera-t-il pour nous? », Jésus répond par une triple promesse pour ceux qui ont tout quitté par amour de son nom : (1) partager son triomphe dans la <i>palingenesia</i> millénaire en siégeant sur douze trônes pour juger littéralement les douze tribus d'Israël restauré (19.28); (2) recevoir dès cette vie « le centuple » dans la communion de la grande famille des rachetés (19.29a; Marc 10.30); (3) hériter la plénitude de la vie éternelle dans les siècles à venir (19.29b; 2344).</p><h3 class="intertitre" id="t5-matthieu-19-30-charniere-2345-19-30-20-16-l-egalite-souveraine-dans-la-grace"><span class="intertitre__ref">Matthieu 19.30</span>Charnière 2345 (19.30-⁠20.16) : l'égalité souveraine dans la grâce</h3><p>Dans le sermon charnière 2345 (<i>Equality in the Kingdom</i>), MacArthur rattache directement le verset 19.30 à la parabole de Matthieu 20.1-⁠16 : encadrée par le même proverbe en 19.30 et 20.16 (« Plusieurs des premiers seront les derniers, et plusieurs des derniers seront les premiers »), cette maxime, que MacArthur appelle le « proverbe de l'arrivée ex æquo » (<i>the dead heat proverb</i>), corrige aussitôt la tentation mercantile perceptible dans la question de Pierre en 19.27 (« Voici, nous avons tout quitté [...] qu’en sera-t-il pour nous? »). Si les Douze sont le « groupe de 6 heures du matin », ils n'achètent pas la vie éternelle au mérite : dans l'économie de la grâce, tous les appelés, du premier au dernier venu, héritent également de la même vie éternelle souverainement offerte par le Maître (2345).</p></div><p class="marge__titre">Indices du texte</p><ul class="points"><li><b>Matthieu 19.1.</b> La formule solennelle « Lorsque Jésus eut achevé ces discours, il quitta la Galilée, et alla dans le territoire de la Judée, au-delà du Jourdain » clôt le quatrième discours (ch. 18) et ouvre la dernière étape du ministère en Pérée vers Jérusalem.</li><li><b>Matthieu 19.4-⁠9.</b> Jésus fonde l'indissolubilité du mariage sur le texte même de la création (Genèse 1.27 et 2.24), corrige « prescrit » par « permis » au sujet de Moïse (19.7-⁠8) et n'admet qu'une seule exception explicite (« sauf pour infidélité », 19.9).</li><li><b>Matthieu 19.11-⁠12.</b> L'affirmation « seulement ceux à qui cela est donné » (parfait passif <i>dedotai</i>) et la mention des eunuques « à cause du royaume des cieux » définissent le célibat volontaire comme un don de service, et non comme une fuite devant l'engagement.</li><li><b>Matthieu 19.14.</b> La déclaration « Laissez les petits enfants, et ne les empêchez pas de venir à moi; car le royaume des cieux est pour ceux qui leur ressemblent » unit la protection accordée aux petits enfants et l'humilité requise de tout croyant.</li><li><b>Matthieu 19.20-⁠22 et 19.26.</b> Le départ attristé du jeune homme riche malgré sa sincérité religieuse (« car il avait de grands biens », 19.22) illustre concrètement la sentence du verset 26 : « Aux hommes cela est impossible, mais à Dieu tout est possible. »</li><li><b>Matthieu 19.27-⁠30.</b> À la question de Pierre (« Voici, nous avons tout quitté [...] qu’en sera-t-il pour nous? »), Jésus promet la récompense au renouvellement de toutes choses (19.28) et le centuple (19.29), mais clôt aussitôt par l'avertissement égalitaire du verset 30 qui lance la parabole des ouvriers en 20.1-⁠16.</li></ul></div></div>
+</article>
+<div class="divider" aria-hidden="true"><span>◆</span></div>
+<article class="section reveal" id="renvois">
+<header class="sec-head"><p class="kicker">Échos bibliques</p><h2 class="sec-title">Renvois et passages parallèles</h2><p class="ref">Sept passages</p></header>
+<p class="lead">Sept passages éclairent le texte.</p><div class="renvois"><article class="renvoi"><div class="renvoi__head"><span class="renvoi__ref">Marc 10.1-⁠31 et Luc 18.15-⁠30</span><span class="renvoi__tag">Parallèle direct</span></div><p class="renvoi__desc">Les synoptiques complètent chaque péricope de Matthieu 19 : Marc mentionne l'enseignement aux foules en Pérée (10.1), l'indignation de Jésus envers les disciples et sa bénédiction intense des enfants (10.14-⁠16), le jeune homme qui accourt, s'agenouille et suscite l'amour de Jésus (10.17, 21) et le centuple reçu « présentement dans ce siècle-ci » (10.30); Luc précise que les enfants étaient des nourrissons (<i>brephē</i>, 18.15) et le jeune homme un chef (<i>archōn</i>, 18.18; 2336, 2342, 2343, 2344).</p></article><article class="renvoi"><div class="renvoi__head"><span class="renvoi__ref">Genèse 1.27 et 2.24</span><span class="renvoi__tag">Citation ou allusion</span></div><p class="renvoi__desc">Aux versets 19.4-⁠5, Jésus cite conjointement Genèse 1.27 (« mâle et femelle ») et Genèse 2.24 sous une forme très proche de la Septante grecque (<i>heneka toutou kataleipsei anthrōpos ton patera kai tēn mētera ... kai esontai hoi dyo eis sarka mian</i>, où « les deux », <i>hoi dyo</i>, rend explicite ce qui est implicite dans le texte hébreu massorétique), fondant ainsi la monogamie indissoluble dans l'ordre créationnel (2336).</p></article><article class="renvoi"><div class="renvoi__head"><span class="renvoi__ref">Deutéronome 24.1-⁠4 et Malachie 2.14-⁠16</span><span class="renvoi__tag">Arrière-plan AT</span></div><p class="renvoi__desc">Deutéronome 24.1-⁠4 est le texte que les pharisiens invoquaient à tort comme un ordre de divorcer (19.7), alors qu'il réglemente uniquement l'interdiction de reprendre une femme souillée par un remariage; Malachie 2.14-⁠16 confirme jusqu'à la fin de l'Ancien Testament que le mariage est une alliance devant Dieu et que l'Éternel hait la répudiation (2337, 2338).</p></article><article class="renvoi"><div class="renvoi__head"><span class="renvoi__ref">Matthieu 5.31-⁠32 et 14.3-⁠4</span><span class="renvoi__tag">Lien thématique</span></div><p class="renvoi__desc">Matthieu 5.32 énonçait déjà la norme réaffirmée en 19.9 : « Mais moi, je vous dis que celui qui répudie sa femme, sauf pour cause d’infidélité, l’expose à devenir adultère, et que celui qui épouse une femme répudiée commet un adultère. » Et Matthieu 14.3-⁠4 rappelle pourquoi cette question posée en Pérée était mortellement piégée face à Hérode Antipas et Hérodias (2336, 2338).</p></article><article class="renvoi"><div class="renvoi__head"><span class="renvoi__ref">1 Corinthiens 7.1-⁠40</span><span class="renvoi__tag">Lien thématique</span></div><p class="renvoi__desc">Commentaire apostolique direct sur Matthieu 19.1-⁠12 (exposé dans les sermons 2340 et 2341) : Paul reprend le commandement du Seigneur interdisant le divorce entre croyants (7.10-⁠11), valorise la sainteté de l'intimité conjugale et le don du célibat (7.1-⁠9, 25-⁠35) et précise la liberté du croyant abandonné par un conjoint incroyant (7.12-⁠16; 2340, 2341).</p></article><article class="renvoi"><div class="renvoi__head"><span class="renvoi__ref">Exode 20.12-⁠16 et Lévitique 19.18</span><span class="renvoi__tag">Citation ou allusion</span></div><p class="renvoi__desc">Aux versets 19.18-⁠19, Jésus cite cinq commandements de la seconde table du Décalogue (dans la formulation au futur de la Septante grecque traduisant l'hébreu massorétique d'Exode 20.12-⁠16 / Deutéronome 5.16-⁠20) et les couronne par le sommaire de Lévitique 19.18 (« Tu aimeras ton prochain comme toi-même ») pour exposer le cœur convoiteux du jeune homme riche (2343).</p></article><article class="renvoi"><div class="renvoi__head"><span class="renvoi__ref">Matthieu 20.1-⁠16 et Actes 3.19-⁠21</span><span class="renvoi__tag">Lien thématique</span></div><p class="renvoi__desc">Matthieu 20.1-⁠16 développe immédiatement la sentence charnière de 19.30 et la referme en 20.16 (« Ainsi les derniers seront les premiers, et les premiers seront les derniers. », sermon 2345), tandis qu'Actes 3.19-⁠21 (« temps de rafraîchissement » et « rétablissement de toutes choses ») éclaire la <i>palingenesia</i> millénaire promise en 19.28 (2344, 2345).</p></article></div>
+</article>
+<div class="divider" aria-hidden="true"><span>◆</span></div>
+<article class="section reveal" id="themes">
+<header class="sec-head"><p class="kicker">Doctrine</p><h2 class="sec-title">Thèmes théologiques</h2><p class="ref">Quatre axes</p></header>
+<p class="lead">Pour chaque thème, ce que le texte affirme, puis ce qu'il demande à l'assemblée.</p><div class="themes"><section class="theme"><h3 class="theme__title">La sainteté créationnelle du mariage et le don du célibat</h3><div class="theme__grid"><div class="theme__part"><p class="theme__label">Dans le texte</p><p>Jésus fonde le mariage sur l'acte du Créateur qui « au commencement, fit l’homme et la femme » pour qu'ils deviennent « une seule chair » et ordonne : « Que l’homme donc ne sépare pas ce que Dieu a joint » (19.4-⁠6), ne concédant la répudiation que « pour infidélité » (19.9) et présentant le célibat volontaire pour le royaume comme réservé à « ceux à qui cela est donné » (19.11-⁠12).</p></div><div class="theme__part"><p class="theme__label">Ancrage doctrinal</p><p>Anthropologie biblique et éthique conjugale : institution divine du mariage monogame et indissoluble comme alliance devant Dieu, exception unique de <i>porneia</i> (avec abandon d'un conjoint incroyant en 1 Corinthiens 7.15) et vocation particulière du célibat pour le service du royaume (<i>Biblical Doctrine</i>; 2336 à 2341).</p></div><div class="theme__part"><p class="theme__label">Révélation progressive</p><p>Enracinée dans Genèse 1-⁠2 avant la chute, maintenue malgré le désordre du péché (Genèse 3.16; Malachie 2.14-⁠16; Osée 1-⁠3) et réaffirmée par Jésus, l'alliance conjugale trouve son achèvement typologique dans l'amour sacrificiel de Christ pour son Église (Éphésiens 5.22-⁠33) et ses applications pastorales en 1 Corinthiens 7.</p></div><div class="theme__part theme__part--app"><p class="theme__label">Pour votre assemblée</p><p>L'Église ne peut ni durcir l'Écriture au-delà des concessions bibliques ni l'abaisser au niveau d'une culture de divorce facile : elle doit honorer l'alliance conjugale comme un engagement à vie, soutenir les célibataires consacrés et offrir grâce et restauration aux pécheurs repentants (2336, 2339, 2341).</p></div></div></section><section class="theme"><h3 class="theme__title">La grâce du Roi envers les petits enfants et la foi sans prétention</h3><div class="theme__grid"><div class="theme__part"><p class="theme__label">Dans le texte</p><p>Contre les disciples qui repoussent les familles, Jésus déclare : « Laissez les petits enfants, et ne les empêchez pas de venir à moi; car le royaume des cieux est pour ceux qui leur ressemblent » (19.14), puis leur impose les mains (19.15).</p></div><div class="theme__part"><p class="theme__label">Ancrage doctrinal</p><p>Sotériologie et grâce souveraine : sauvegarde des petits enfants mourant avant l'âge de responsabilité sous la grâce de Christ (sans lien avec un rite baptismal infantile) et nécessité universelle d'entrer dans le royaume avec la dépendance humble d'un enfant (<i>Biblical Doctrine</i>; 2342).</p></div><div class="theme__part"><p class="theme__label">Révélation progressive</p><p>En continuité directe avec Matthieu 18.2-⁠4 et l'espérance de David en 2 Samuel 12.23, cet épisode confirme l'enseignement de Deutéronome 6.4-⁠12 et d'Éphésiens 6.4 sur la charge confiée aux parents d'élever leurs enfants dans la connaissance du Seigneur.</p></div><div class="theme__part theme__part--app"><p class="theme__label">Pour votre assemblée</p><p>Les parents croyants portent une double certitude : un réconfort immense dans le deuil d'un tout-petit, et une responsabilité urgente d'enseigner et de modéliser la vérité dès le plus jeune âge pour conduire leurs enfants à une foi personnelle en Christ (2342).</p></div></div></section><section class="theme"><h3 class="theme__title">L'impossibilité humaine du salut, le rôle de la Loi et la puissance souveraine de Dieu</h3><div class="theme__grid"><div class="theme__part"><p class="theme__label">Dans le texte</p><p>Au jeune homme riche demandant quoi faire de bon pour obtenir la vie éternelle, Jésus oppose les commandements (19.17-⁠19) puis l'appel radical : « vends ce que tu possèdes, donne-le aux pauvres [...] Puis viens, et suis-moi » (19.21); après son départ attristé (19.22), Jésus conclut devant les disciples stupéfaits : « Aux hommes cela est impossible, mais à Dieu tout est possible. » (19.26).</p></div><div class="theme__part"><p class="theme__label">Ancrage doctrinal</p><p>Sotériologie : usage évangélique de la Loi pour exposer le péché, nécessité indissociable de la repentance et de la soumission à la seigneurie de Christ (<i>lordship salvation</i>), incapacité radicale de l'homme déchu à se sauver et monergisme de la grâce souveraine qui opère la nouvelle naissance (<i>Biblical Doctrine</i>; 2343, 2344).</p></div><div class="theme__part"><p class="theme__label">Révélation progressive</p><p>L'échec du jeune chef riche confirme que la Loi conduit à Christ en révélant la culpabilité (Romains 3.20; 7.7-⁠13; Galates 3.24) et annonce la doctrine apostolique du salut entièrement issu de la volonté et de la puissance de Dieu (Jean 1.12-⁠13; Éphésiens 2.1-⁠9; 2 Timothée 2.25).</p></div><div class="theme__part theme__part--app"><p class="theme__label">Pour votre assemblée</p><p>Une évangélisation fidèle ne réduit jamais l'Évangile à un remède psychologique sans repentance : elle confronte le pécheur à la sainteté de la Loi et aux exigences de Christ, tout en priant humblement que Dieu accomplisse ce qui est impossible aux hommes (2343, 2344).</p></div></div></section><section class="theme"><h3 class="theme__title">La générosité de la grâce au renouvellement de toutes choses et l'égalité des héritiers</h3><div class="theme__grid"><div class="theme__part"><p class="theme__label">Dans le texte</p><p>Jésus promet aux disciples qui ont tout quitté qu'« au renouvellement de toutes choses » ils siégeront sur douze trônes pour juger les douze tribus d'Israël (19.28), que quiconque quitte famille ou biens pour son nom « recevra le centuple, et héritera la vie éternelle » (19.29), mais avertit aussitôt : « Plusieurs des premiers seront les derniers, et plusieurs des derniers seront les premiers. » (19.30).</p></div><div class="theme__part"><p class="theme__label">Ancrage doctrinal</p><p>Eschatologie prémillénaire et grâce souveraine : règne millénaire littéral de Christ et restauration nationale d'Israël sous la gouvernance apostolique, provision présente de l'Église et égalité de la vie éternelle accordée par pure grâce (<i>Biblical Doctrine</i>; 2344, 2345).</p></div><div class="theme__part"><p class="theme__label">Révélation progressive</p><p>Prolongeant les promesses prophétiques de la restauration d'Israël et de la création (Ésaïe 11; 65; Actes 3.19-⁠21; Apocalypse 20), le verset 19.30 enchaîne directement sur Matthieu 20.1-⁠16 pour dissiper tout esprit de rivalité ou de calcul méritoire au sein du peuple racheté.</p></div><div class="theme__part theme__part--app"><p class="theme__label">Pour votre assemblée</p><p>Le disciple qui se sait simple intendant de ce que Dieu lui confie peut tout abandonner sans regret pour Christ : il reçoit déjà une famille spirituelle au centuple et attend dans l'humilité reconnaissante l'héritage de grâce promis à tous les rachetés (2344, 2345).</p></div></div></section></div>
+</article>
+<div class="divider" aria-hidden="true"><span>◆</span></div>
+<article class="section section--conclusion reveal" id="reflexion">
+<header class="sec-head"><p class="kicker">Vers la chaire</p><h2 class="sec-title">Pistes de réflexion</h2><p class="ref">Six questions</p></header>
+<p class="lead">Non des réponses toutes faites, mais les tensions que la prédication devra tenir.</p><ol class="questions"><li>En 19.3-⁠9, Jésus renvoie les pharisiens de la tolérance mosaïque (Deutéronome 24) vers l'intention créationnelle de Dieu (Genèse 1-⁠2) : comment présenterez-vous dans votre Église la haute norme biblique du mariage sans tomber ni dans le rigorisme qui nie les exceptions scripturaires ni dans le laxisme culturel?</li><li>MacArthur consacre deux sermons entiers (2340-⁠2341) à 1 Corinthiens 7 pour répondre aux cas concrets que Matthieu 19.1-⁠12 n'aborde pas (conversion après divorce, conjoint incroyant qui part, remariage) : quels repères pastoraux clairs offrirez-vous à ceux qui portent déjà les cicatrices d'un divorce passé?</li><li>En 19.13-⁠15, MacArthur montre que Jésus bénit les nourrissons sans instituer de baptême infantile, tout en affirmant la sauvegarde gracieuse des tout-petits et le devoir exigeant des parents : comment tiendrez-vous ensemble cette espérance consolatrice et l'urgence d'instruire les enfants selon Deutéronome 6?</li><li>Face au jeune homme riche (19.16-⁠22), Jésus refuse de conclure une « décision » rapide et brandit d'abord les commandements pour exposer sa convoitise : qu'est-ce que cette méthode d'évangélisation remet en cause dans nos présentations habituelles de l'Évangile?</li><li>En 19.24-⁠26, Jésus déclare le salut non seulement difficile mais humainement impossible avant d'ajouter « mais à Dieu tout est possible » : comment cette vérité doit-elle transformer votre confiance dans la prière pour les proches qui semblent les plus attachés au confort matériel?</li><li>La promesse du verset 19.28 (« au renouvellement de toutes choses [...] les douze tribus d’Israël ») est immédiatement tempérée par la sentence charnière de 19.30 (qui ouvre la parabole de 20.1-⁠16) : comment prêcherez-vous l'espérance tangible de la récompense sans nourrir l'esprit de comparaison ou de calcul méritoire?</li></ol>
+</article>
+
+</main>
+
+<footer class="footer">
+  <p class="footer__church">André-Guy Bruneau</p>
+  <p class="footer__line">Recherche exégétique · Matthieu 19 · 5 décembre 2026</p>
+  <p class="footer__line">Série «&nbsp;L'Évangile selon Matthieu&nbsp;»</p>
+  <p class="footer__line">Citations bibliques : Nouvelle Édition de Genève 1979 (NEG)</p>
+  <p class="footer__line"><a href="Recherche-MacArthur-Matthieu-19.pdf" target="_blank" rel="noopener">Version PDF&nbsp;↗</a></p>
+  <p class="footer__sdg">Soli Deo Gloria</p>
+</footer>
+
+<script>
+  // Barre de progression de lecture
+  var progress = document.getElementById('progress');
+  var navProgress = document.getElementById('navProgress');
+  var nav = document.getElementById('nav');
+  var hero = document.getElementById('hero');
+
+  function onScroll(){
+    var h = document.documentElement;
+    var max = h.scrollHeight - h.clientHeight;
+    var pct = max > 0 ? (h.scrollTop || document.body.scrollTop) / max * 100 : 0;
+    progress.style.width = pct + '%';
+    if (navProgress) navProgress.style.width = pct + '%';
+  }
+  window.addEventListener('scroll', onScroll, {passive:true});
+  onScroll();
+
+  // Apparition de la navigation après le hero
+  if ('IntersectionObserver' in window){
+    var navObs = new IntersectionObserver(function(entries){
+      entries.forEach(function(e){
+        if (e.isIntersecting) nav.classList.remove('show');
+        else nav.classList.add('show');
+      });
+    }, {rootMargin:'-70px 0px 0px 0px'});
+    navObs.observe(hero);
+
+    // Révélation au défilement
+    var revObs = new IntersectionObserver(function(entries){
+      entries.forEach(function(e){
+        if (e.isIntersecting){ e.target.classList.add('in'); revObs.unobserve(e.target); }
+      });
+    }, {rootMargin:'0px 0px -12% 0px'}); // pas de threshold : une section plus haute que 8 écrans n'atteindrait jamais 12 %
+    document.querySelectorAll('.reveal').forEach(function(el){ revObs.observe(el); });
+
+    // Section en cours : lien de navigation marqué (classe « actif », mise en forme par la page)
+    var liens = {};
+    document.querySelectorAll('.nav__links a').forEach(function(a){ liens[a.getAttribute('href').slice(1)] = a; });
+    var secObs = new IntersectionObserver(function(entries){
+      entries.forEach(function(e){
+        var a = liens[e.target.id];
+        if (!e.isIntersecting || !a) return;
+        Object.keys(liens).forEach(function(k){ liens[k].classList.remove('actif'); liens[k].removeAttribute('aria-current'); });
+        a.classList.add('actif'); a.setAttribute('aria-current', 'location');
+        var barre = a.parentNode;
+        barre.scrollLeft = a.offsetLeft - (barre.clientWidth - a.offsetWidth) / 2;
+      });
+    }, {rootMargin:'-40% 0px -55% 0px'});
+    document.querySelectorAll('main > article[id]').forEach(function(s){ secObs.observe(s); });
+
+    // Intertitre en cours : entrée du sommaire local marquée (classe « actif »)
+    var entrees = {};
+    document.querySelectorAll('.sommaire a').forEach(function(a){ entrees[a.getAttribute('href').slice(1)] = a; });
+    var titObs = new IntersectionObserver(function(entries){
+      entries.forEach(function(e){
+        if (!e.isIntersecting) return;
+        Object.keys(entrees).forEach(function(k){ entrees[k].classList.remove('actif'); });
+        entrees[e.target.id].classList.add('actif');
+      });
+    }, {rootMargin:'0px 0px -70% 0px'});
+    document.querySelectorAll('.intertitre[id]').forEach(function(t){ if (entrees[t.id]) titObs.observe(t); });
+  } else {
+    document.querySelectorAll('.reveal').forEach(function(el){ el.classList.add('in'); });
+  }
+</script>
+</body>
+</html>
