@@ -1,0 +1,833 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>2 Jean 1 · Vivre, aimer et veiller dans la vérité · Recherche exégétique</title>
+<meta name="description" content="Recherche exégétique de 2 Jean 1 dans la perspective de John MacArthur : Vivre, aimer et veiller dans la vérité.">
+<meta name="author" content="André-Guy Bruneau">
+<style>
+  :root{
+    /* ---- Palette Noir + orange ---- */
+    --nuit:#0a0a0a;        /* fond noir profond */
+    --nuit-1:#121212;
+    --nuit-2:#1b1b1b;      /* panneaux */
+    --encre:#f3f0ec;       /* texte principal, contraste élevé */
+    --encre-doux:#c9c2ba;  /* texte secondaire, demeure lisible */
+    --or:#e8843c;          /* orange chaud (accent principal) */
+    --or-clair:#f6a85c;
+    --feuille:#f0b659;     /* ambre lumineux (accent secondaire) */
+    --feuille-vif:#f7c97a;
+    --filet:rgba(232,132,60,.28);
+    --filet-fort:rgba(232,132,60,.52);
+    /* Largeur de contenu proportionnelle : ~80% de l'écran sur grand écran,
+       plancher 58rem pour que mobile/tablette gardent une lecture confortable */
+    --max:max(58rem,80vw);
+  }
+
+  *{box-sizing:border-box;}
+  html{
+    scroll-behavior:smooth;-webkit-text-size-adjust:100%;
+    scrollbar-color:var(--or) var(--nuit);scrollbar-width:thin;
+  }
+
+  body{
+    margin:0;
+    font-family:"EB Garamond",Georgia,"Times New Roman",serif;
+    /* Lecture confortable pour personnes aînées : grands caractères, interligne aéré */
+    font-size:clamp(1.2rem,.95rem + .85vw,1.45rem);
+    line-height:1.85;
+    color:var(--encre);
+    background:var(--nuit);
+    background-image:
+      radial-gradient(120% 80% at 50% -10%, rgba(240,182,89,.10), transparent 55%),
+      radial-gradient(90% 60% at 85% 8%, rgba(232,132,60,.06), transparent 60%),
+      radial-gradient(100% 70% at 12% 35%, rgba(232,132,60,.05), transparent 58%);
+    background-attachment:fixed;
+    overflow-x:hidden;
+  }
+
+  /* Grain de parchemin, très discret pour ne pas gêner la lecture */
+  .grain{
+    position:fixed;inset:0;z-index:3;pointer-events:none;
+    opacity:.03;mix-blend-mode:overlay;
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+  /* Voile sombre sur les bords, pour la profondeur */
+  .vignette{
+    position:fixed;inset:0;z-index:1;pointer-events:none;
+    background:radial-gradient(135% 105% at 50% 35%, transparent 56%, rgba(0,0,0,.42) 100%);
+  }
+
+  a{color:var(--feuille);text-decoration:none;}
+  a:focus-visible,.nav__links a:focus-visible{outline:2px solid var(--or);outline-offset:3px;border-radius:3px;}
+
+  ::selection{background:rgba(232,132,60,.34);color:#fff;}
+  ::-webkit-scrollbar{width:12px;}
+  ::-webkit-scrollbar-track{background:var(--nuit);}
+  ::-webkit-scrollbar-thumb{background:linear-gradient(var(--or),#7a4218);border:3px solid var(--nuit);border-radius:10px;}
+  ::-webkit-scrollbar-thumb:hover{background:var(--or-clair);}
+
+  /* ---- Barre de progression ---- */
+  .progress{
+    position:fixed;top:0;left:0;height:3px;width:0;z-index:60;
+    background:linear-gradient(90deg,var(--or),var(--or-clair),var(--feuille));
+    box-shadow:0 0 12px rgba(232,132,60,.6);
+    transition:width .1s linear;
+  }
+
+  /* ---- Navigation ---- */
+  .nav{
+    position:fixed;top:0;left:0;right:0;z-index:50;
+    display:flex;align-items:center;gap:1.5rem;
+    padding:.85rem clamp(1rem,4vw,2.5rem);
+    background:rgba(10,10,10,.82);
+    backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);
+    border-bottom:1px solid var(--filet);
+    transform:translateY(-110%);
+    transition:transform .45s cubic-bezier(.2,.7,.2,1);
+  }
+  .nav.show{transform:translateY(0);}
+  /* Barre de progression de lecture, intégrée au bas de la navigation */
+  .nav__progress{
+    position:absolute;left:0;bottom:-1px;height:2px;width:0;
+    background:linear-gradient(90deg,var(--or),var(--or-clair),var(--feuille));
+    box-shadow:0 0 10px rgba(232,132,60,.55);
+    transition:width .1s linear;
+  }
+  .nav__logo{
+    flex:none;display:block;
+  }
+  .nav__logo img{height:clamp(2.2rem,2rem + 1vw,2.9rem);width:auto;display:block;}
+  .nav__brand{
+    font-family:"Cormorant Garamond",serif;font-size:1.55rem;font-weight:600;
+    letter-spacing:.16em;text-transform:uppercase;color:var(--or-clair);
+    white-space:nowrap;
+  }
+  .nav__links{
+    display:flex;gap:.15rem;margin-left:auto;
+    overflow-x:auto;scrollbar-width:none;-ms-overflow-style:none;
+  }
+  .nav__links::-webkit-scrollbar{display:none;}
+  .nav__links a{
+    position:relative;
+    font-size:.86rem;letter-spacing:.14em;text-transform:uppercase;
+    color:var(--encre-doux);padding:.5rem .8rem;border-radius:2px;
+    white-space:nowrap;transition:color .25s;
+  }
+  .nav__links a::after{
+    content:"";position:absolute;left:.8rem;right:.8rem;bottom:.18rem;height:1px;
+    background:var(--or);transform:scaleX(0);transform-origin:left;transition:transform .3s;
+  }
+  .nav__links a:hover{color:var(--or-clair);}
+  .nav__links a:hover::after{transform:scaleX(1);}
+
+  /* ---- Hero / page-titre ---- */
+  .hero{
+    position:relative;min-height:100svh;
+    display:flex;flex-direction:column;align-items:center;justify-content:center;
+    text-align:center;padding:6rem 1.4rem 4rem;
+  }
+  .hero__frame{
+    position:absolute;inset:clamp(.9rem,3.5vw,2.4rem);
+    border:1px solid var(--filet);pointer-events:none;
+    opacity:0;animation:frameIn 1.5s ease .15s forwards;
+  }
+  .hero__frame::before,.hero__frame::after{
+    content:"";position:absolute;width:16px;height:16px;
+  }
+  .hero__frame::before{top:-1px;left:-1px;border-top:2px solid var(--or);border-left:2px solid var(--or);}
+  .hero__frame::after{bottom:-1px;right:-1px;border-bottom:2px solid var(--or);border-right:2px solid var(--or);}
+
+  .hero__kicker{
+    font-size:clamp(.85rem,.65rem + .6vw,1rem);
+    letter-spacing:.42em;text-transform:uppercase;
+    color:var(--or);margin:0 0 .2em .42em;
+  }
+  .hero__title{
+    font-family:"Cormorant Garamond",serif;
+    font-weight:600;
+    font-size:clamp(3.8rem,8vw + 1rem,9rem);
+    line-height:1;letter-spacing:.04em;margin:0;
+    /* Espace bas/côtés pour que les jambages du J et du q ne soient pas rognés par background-clip:text */
+    padding:.06em .08em .2em;
+    background:linear-gradient(176deg,#f9e1bb 0%,var(--or-clair) 45%,var(--or) 100%);
+    -webkit-background-clip:text;background-clip:text;
+    color:transparent;-webkit-text-fill-color:transparent;
+    filter:drop-shadow(0 0 34px rgba(240,182,89,.30)) drop-shadow(0 2px 3px rgba(0,0,0,.5));
+  }
+  .ornament{
+    display:flex;align-items:center;justify-content:center;gap:1rem;
+    margin:1.7rem 0;color:var(--or);width:min(22rem,80%);
+  }
+  .ornament::before,.ornament::after{
+    content:"";height:1px;flex:1;
+    background:linear-gradient(90deg,transparent,var(--filet-fort),transparent);
+  }
+  .ornament span{font-size:.8rem;}
+
+  .hero__verse{
+    font-family:"Cormorant Garamond",serif;font-style:italic;
+    font-weight:500;
+    font-size:clamp(1.5rem,1.1rem + 1.5vw,2.25rem);
+    line-height:1.55;color:var(--encre);
+    max-width:max(46rem,72vw);margin:0 auto;
+    text-wrap:balance;
+  }
+  .hero__verse .q{color:var(--or);font-style:normal;}
+  .hero__ref{
+    margin-top:1.7rem;font-size:.95rem;letter-spacing:.28em;
+    text-transform:uppercase;color:var(--or);
+  }
+  .hero__series{
+    margin-top:2.6rem;font-size:.88rem;letter-spacing:.28em;
+    text-transform:uppercase;color:var(--encre-doux);
+  }
+  .hero__series b{color:var(--feuille);font-weight:600;}
+  .scrollcue{
+    position:absolute;bottom:1.7rem;left:50%;transform:translateX(-50%);
+    color:var(--or);font-size:1.3rem;opacity:.75;
+    animation:bob 2.4s ease-in-out infinite;
+  }
+  @keyframes bob{0%,100%{transform:translate(-50%,0);}50%{transform:translate(-50%,7px);}}
+
+  /* Entrée orchestrée du hero (douce) */
+  @keyframes riseIn{from{opacity:0;transform:translateY(18px);}to{opacity:1;transform:none;}}
+  @keyframes frameIn{from{opacity:0;}to{opacity:1;}}
+  .hero__kicker,.hero__title,.ornament,.hero__verse,.hero__ref,.hero__series,.hero__meta{
+    opacity:0;animation:riseIn .95s cubic-bezier(.2,.7,.2,1) forwards;
+  }
+  .hero__kicker{animation-delay:.15s;}
+  .hero__title{animation-delay:.3s;}
+  .ornament{animation-delay:.6s;}
+  .hero__verse{animation-delay:.75s;}
+  .hero__ref{animation-delay:1s;}
+  .hero__series{animation-delay:1.15s;}
+  .hero__meta{animation-delay:1.3s;}
+
+  /* ---- Sections ---- */
+  main{position:relative;z-index:2;}
+  .section{
+    max-width:var(--max);margin:0 auto;
+    padding:clamp(3.5rem,9vw,7rem) clamp(1.4rem,5vw,2rem);
+    scroll-margin-top:5rem;
+  }
+  .sec-head{text-align:center;margin-bottom:2.8rem;}
+  .sec-num{
+    display:flex;align-items:center;justify-content:center;gap:1rem;
+    font-family:"Cormorant Garamond",serif;font-weight:500;
+    font-size:clamp(2.8rem,2rem + 3vw,4.2rem);line-height:1;
+    color:var(--or);letter-spacing:.05em;margin-bottom:.4rem;
+    filter:drop-shadow(0 0 22px rgba(232,132,60,.28));
+  }
+  .sec-num::before,.sec-num::after{
+    content:"";width:clamp(1.6rem,6vw,3rem);height:1px;
+    background:linear-gradient(90deg,transparent,var(--filet-fort));
+  }
+  .sec-num::after{background:linear-gradient(90deg,var(--filet-fort),transparent);}
+  .kicker{
+    font-size:.95rem;letter-spacing:.3em;text-transform:uppercase;
+    color:var(--or);margin:0 0 .65rem;
+  }
+  .sec-title{
+    font-family:"Cormorant Garamond",serif;font-weight:600;
+    font-size:clamp(2.1rem,1.4rem + 2.6vw,3.2rem);line-height:1.12;
+    color:var(--encre);margin:0;text-wrap:balance;
+  }
+  .sec-head .sec-title::after{
+    content:"";display:block;width:2.6rem;height:1px;
+    background:var(--filet-fort);margin:1.2rem auto 0;
+  }
+  .ref{
+    margin:1rem 0 0;font-size:.92rem;letter-spacing:.2em;
+    text-transform:uppercase;color:var(--encre-doux);
+  }
+
+  .lead{
+    font-size:1.22em;line-height:1.72;color:#faf3ec;
+    font-weight:500;
+    border-left:3px solid var(--or);
+    padding-left:1.3rem;margin:0 0 2.2rem;
+    text-wrap:pretty;
+  }
+  .section p{margin:0 0 1.45rem;text-wrap:pretty;}
+  .section .body p:first-of-type::first-letter{
+    font-family:"Cormorant Garamond",serif;font-weight:600;
+    float:left;font-size:3.6em;line-height:.66;
+    padding:.06em .14em 0 0;margin-top:.04em;
+    color:var(--or-clair);
+    text-shadow:0 0 22px rgba(232,132,60,.32);
+  }
+
+  /* ---- Points de forme structurés (repérage rapide) ---- */
+  .points{list-style:none;margin:0 0 2.2rem;padding:0;}
+  .points li{
+    position:relative;margin:0 0 1.5rem;padding-left:2rem;
+    text-wrap:pretty;
+  }
+  .points li:last-child{margin-bottom:0;}
+  .points li::before{
+    content:"\25C6";position:absolute;left:.2rem;top:.55em;
+    font-size:.6em;color:var(--or);
+    filter:drop-shadow(0 0 8px rgba(232,132,60,.4));
+  }
+  .points b{color:var(--or-clair);font-weight:600;}
+
+  /* ---- Texte souligné (mise en évidence) ; ajouter .italique pour l'italique ---- */
+  .surligne{
+    text-decoration:underline;
+    text-decoration-color:var(--or);
+    text-decoration-thickness:.08em;
+    text-underline-offset:.18em;
+  }
+  .surligne.italique{font-style:italic;}
+
+  /* ---- Texte justifié (lecture confortable, gauche et droite) ----
+     `.section > p` et `.section .body p` visent le corps du texte sans
+     toucher aux titres : les <p> de .sec-head sont des petits-enfants
+     de .section et restent donc centrés. */
+  .lead,.points li,.section > p,.section .body p{
+    text-align:justify;-webkit-hyphens:auto;hyphens:auto;
+  }
+
+  /* ---- Versets ---- */
+  .verses{margin:2.4rem 0;}
+  .verse{
+    position:relative;margin:0 0 1.1rem;
+    padding:1.3rem 1.4rem 1.3rem 1.6rem;
+    background:linear-gradient(180deg,rgba(232,132,60,.07),rgba(232,132,60,.03));
+    border:1px solid var(--filet);border-left:3px solid var(--or);
+    border-radius:0 5px 5px 0;
+    transition:border-left-color .3s,transform .3s,background .3s;
+  }
+  .verse:hover{border-left-color:var(--or-clair);transform:translateX(3px);}
+  .verse__text{
+    font-family:"Cormorant Garamond",serif;font-style:italic;
+    font-size:1.25em;line-height:1.55;color:var(--encre);margin:0;
+  }
+  .verse__text::before{content:"\201C";color:var(--or);font-size:1.1em;}
+  .verse__text::after{content:"\201D";color:var(--or);font-size:1.1em;}
+  .verse__ref{
+    display:block;margin-top:.8rem;
+    font-family:"EB Garamond",serif;font-style:normal;
+    font-size:.82rem;letter-spacing:.2em;text-transform:uppercase;
+    color:var(--or);
+  }
+
+  /* ---- Séparateur ---- */
+  .divider{
+    display:flex;align-items:center;justify-content:center;gap:1.4rem;
+    max-width:var(--max);margin:0 auto;
+    padding:0 2rem;color:var(--or);
+  }
+  .divider::before,.divider::after{
+    content:"";height:1px;width:min(7rem,22%);
+    background:linear-gradient(90deg,transparent,var(--filet-fort),transparent);
+  }
+  .divider span{font-size:.8rem;}
+
+  /* Variantes intro / conclusion */
+  .section--intro .sec-title,.section--conclusion .sec-title{color:var(--or-clair);}
+
+  /* ---- Pied de page ---- */
+  .footer{
+    position:relative;z-index:2;text-align:center;
+    border-top:1px solid var(--filet);
+    margin-top:2rem;padding:3.6rem 1.4rem 3.2rem;
+    background:linear-gradient(180deg,transparent,rgba(16,16,16,.7));
+  }
+  .footer__logo{
+    display:block;width:auto;
+    height:clamp(5rem,12vw,7rem);
+    margin:0 auto 1.6rem;
+  }
+  .footer__church{
+    font-family:"Cormorant Garamond",serif;font-size:1.7rem;font-weight:600;
+    letter-spacing:.04em;color:var(--encre);margin:0 0 .3rem;
+  }
+  .footer__line{font-size:1rem;color:var(--encre-doux);margin:.2rem 0;}
+  .footer__sdg{
+    margin-top:1.8rem;font-size:.86rem;letter-spacing:.36em;
+    text-transform:uppercase;color:var(--or);
+  }
+
+  /* ---- Révélation au défilement (groupes de contenu en cascade douce) ---- */
+  .reveal > *{
+    opacity:0;transform:translateY(16px);
+    transition:opacity .75s ease,transform .75s cubic-bezier(.2,.7,.2,1);
+  }
+  .reveal.in > *{opacity:1;transform:none;}
+  .reveal.in > *:nth-child(1){transition-delay:.04s;}
+  .reveal.in > *:nth-child(2){transition-delay:.13s;}
+  .reveal.in > *:nth-child(3){transition-delay:.22s;}
+  .reveal.in > *:nth-child(4){transition-delay:.31s;}
+  .reveal.in > *:nth-child(5){transition-delay:.40s;}
+  .reveal.in > *:nth-child(6){transition-delay:.49s;}
+
+  @media (max-width:560px){
+    .nav__brand{font-size:1.3rem;}
+    .lead{padding-left:1rem;}
+  }
+  @media (prefers-reduced-motion:reduce){
+    html{scroll-behavior:auto;}
+    .reveal > *{opacity:1;transform:none;transition:none;}
+    .scrollcue{animation:none;}
+    .hero__kicker,.hero__title,.ornament,.hero__verse,.hero__ref,.hero__series,.hero__meta,.hero__frame{
+      opacity:1;animation:none;
+    }
+  }
+
+  /* ============================================================
+     COMPOSANTS PROPRES À LA PAGE DE RECHERCHE
+     (s'ajoutent au gabarit, dans le même langage visuel)
+     ============================================================ */
+
+  /* Titre-héros thématique (plus long) + marque de nav (référence) */
+  .hero__title{font-size:clamp(3rem,5vw + 1.4rem,6rem);text-wrap:balance;}
+  .nav__brand{font-size:clamp(1.05rem,.9rem + .55vw,1.4rem);letter-spacing:.08em;}
+  .hero__meta{
+    margin-top:1.4rem;font-size:.8rem;letter-spacing:.26em;
+    text-transform:uppercase;color:var(--encre-doux);
+  }
+
+  /* ---- Tableau des mots-clés ---- */
+  .table-wrap{
+    margin:2.4rem 0 0;overflow-x:auto;-webkit-overflow-scrolling:touch;
+    border:1px solid var(--filet);border-radius:6px;
+  }
+  .mots{border-collapse:collapse;width:100%;min-width:52rem;}
+  .mots th,.mots td{
+    padding:1rem 1.15rem;text-align:left;vertical-align:top;
+    border-bottom:1px solid var(--filet);
+  }
+  .mots thead th{
+    background:var(--nuit-2);
+    font-family:"Cormorant Garamond",serif;font-weight:600;
+    font-size:.82rem;letter-spacing:.14em;text-transform:uppercase;
+    color:var(--or);border-bottom:1px solid var(--filet-fort);
+    white-space:nowrap;
+  }
+  .mots tbody tr:last-child td{border-bottom:none;}
+  .mots tbody tr:hover{background:rgba(232,132,60,.045);}
+  .mots td{font-size:.98rem;line-height:1.6;color:var(--encre-doux);}
+  .mot-fr{display:block;font-weight:600;color:var(--encre);}
+  .mot-gr{
+    display:block;margin-top:.25rem;
+    font-family:"Cormorant Garamond",serif;font-style:italic;
+    font-size:1.12em;color:var(--or-clair);
+  }
+  .col-sens{min-width:12rem;color:var(--encre);}
+  .trad{display:flex;flex-direction:column;gap:.3rem;font-size:.84rem;white-space:nowrap;}
+  .trad b{color:var(--or-clair);font-weight:600;letter-spacing:.03em;}
+
+  /* ---- Renvois / passages parallèles ---- */
+  .renvois{display:grid;gap:1.1rem;margin:2.4rem 0 0;grid-template-columns:1fr;}
+  @media (min-width:48rem){.renvois{grid-template-columns:1fr 1fr;}}
+  .renvoi{
+    border:1px solid var(--filet);border-left:3px solid var(--or);
+    border-radius:0 6px 6px 0;padding:1.1rem 1.3rem;
+    background:linear-gradient(180deg,rgba(232,132,60,.06),rgba(232,132,60,.015));
+  }
+  .renvoi__head{
+    display:flex;align-items:baseline;justify-content:space-between;
+    gap:.7rem;flex-wrap:wrap;margin-bottom:.55rem;
+  }
+  .renvoi__ref{
+    font-family:"Cormorant Garamond",serif;font-weight:600;
+    font-size:1.2rem;color:var(--or-clair);letter-spacing:.02em;
+  }
+  .renvoi__tag{
+    font-size:.66rem;letter-spacing:.16em;text-transform:uppercase;
+    color:var(--or);border:1px solid var(--filet-fort);
+    border-radius:999px;padding:.22rem .65rem;white-space:nowrap;
+  }
+  .renvoi__desc{margin:0;font-size:.95rem;line-height:1.6;color:var(--encre-doux);text-align:justify;hyphens:auto;}
+
+  /* ---- Thèmes théologiques (deux volets : texte / assemblée) ---- */
+  .theme{
+    margin:0;padding:1.6rem 1.7rem 1.5rem;
+    border:1px solid var(--filet);border-radius:9px;
+    background:linear-gradient(180deg,rgba(27,27,27,.55),rgba(18,18,18,.35));
+  }
+  .theme + .theme{margin-top:1.6rem;}
+  .theme__title{
+    display:flex;align-items:center;gap:.75rem;margin:0 0 1.2rem;
+    font-family:"Cormorant Garamond",serif;font-weight:600;
+    font-size:clamp(1.4rem,1.1rem + .9vw,1.8rem);color:var(--or-clair);
+  }
+  .theme__title::before{
+    content:"\25C6";font-size:.52em;color:var(--or);
+    filter:drop-shadow(0 0 8px rgba(232,132,60,.4));
+  }
+  .theme__grid{display:grid;gap:1.2rem;}
+  @media (min-width:47rem){.theme__grid{grid-template-columns:1fr 1fr;align-items:start;}}
+  .theme__label{
+    display:flex;align-items:center;gap:.6rem;margin:0 0 .55rem;
+    font-size:.74rem;letter-spacing:.2em;text-transform:uppercase;color:var(--or);
+  }
+  .theme__label::after{content:"";flex:1;height:1px;background:var(--filet);}
+  .theme__part p{margin:0;font-size:.95rem;line-height:1.64;color:var(--encre-doux);text-align:justify;hyphens:auto;}
+  .theme__part--app{
+    padding:1.05rem 1.15rem;border:1px solid var(--filet);border-radius:6px;
+    background:linear-gradient(180deg,rgba(232,132,60,.07),transparent);
+  }
+
+  /* ---- Pistes de réflexion (questions numérotées) ---- */
+  .questions{list-style:none;counter-reset:q;margin:2.4rem 0 0;padding:0;display:grid;gap:1.5rem;}
+  .questions li{
+    position:relative;counter-increment:q;padding-left:3.6rem;
+    text-align:justify;-webkit-hyphens:auto;hyphens:auto;
+  }
+  .questions li::before{
+    content:counter(q);position:absolute;left:0;top:-.15rem;
+    width:2.5rem;height:2.5rem;display:flex;align-items:center;justify-content:center;
+    font-family:"Cormorant Garamond",serif;font-weight:600;font-size:1.35rem;
+    color:var(--or);border:1px solid var(--filet-fort);border-radius:50%;
+    background:rgba(232,132,60,.06);
+    filter:drop-shadow(0 0 10px rgba(232,132,60,.18));
+  }
+
+  /* ============================================================
+     PAGE DE RECHERCHE : ERGONOMIE DE LECTURE (body.recherche)
+     Mêmes grands caractères, mais une colonne de texte d'environ
+     70 caractères; cartes, grilles et tableaux gardent plus de
+     largeur. Sans effet sur les autres pages du gabarit.
+     ============================================================ */
+  .recherche{--max:66rem;--colonne:44rem;}
+  .recherche .section > .lead,.recherche .section > .body,.recherche .section > p,
+  .recherche .verses,.recherche .points,.recherche .questions,
+  .recherche .sommaire,.recherche .sources,.recherche .mots-index,.recherche .mots-legende{
+    max-width:var(--colonne);margin-left:auto;margin-right:auto;
+  }
+  .recherche .lead{font-size:1.12em;}
+  .recherche .verse__text::before{content:"\00AB\00A0";}
+  .recherche .verse__text::after{content:"\00A0\00BB";}
+  .recherche .renvoi__desc,.recherche .theme__part p{font-size:1.04rem;line-height:1.7;}
+  .recherche .nav__links a.actif{color:var(--or-clair);}
+  .recherche .nav__links a.actif::after{transform:scaleX(1);}
+
+  /* Intertitres du corps (un par texte étudié) */
+  .intertitre{
+    font-family:"Cormorant Garamond",serif;font-weight:600;
+    font-size:clamp(1.55rem,1.2rem + 1vw,2rem);line-height:1.15;color:var(--or-clair);
+    margin:3.4rem 0 1.2rem;padding-top:1.6rem;border-top:1px solid var(--filet);
+    scroll-margin-top:5.5rem;text-wrap:balance;
+  }
+  .intertitre__ref{
+    display:block;margin-bottom:.45rem;
+    font-family:"EB Garamond",serif;font-weight:500;font-size:.46em;
+    letter-spacing:.24em;text-transform:uppercase;color:var(--or);
+  }
+  .recherche .body p.p-cle{margin-top:2.2rem;}
+  .recherche .body p.p-cle > b:first-child{color:var(--or-clair);}
+
+  /* Sommaire local d'une section */
+  .sommaire{margin-bottom:2.2rem;padding:1.15rem 1.3rem 1.3rem;border:1px solid var(--filet);border-radius:8px;
+    background:linear-gradient(180deg,rgba(27,27,27,.6),rgba(18,18,18,.3));}
+  .sommaire__titre{margin:0 0 .8rem !important;font-size:.74rem;letter-spacing:.24em;text-transform:uppercase;color:var(--or);text-align:left !important;}
+  .sommaire ol{list-style:none;margin:0;padding:0;counter-reset:s;
+    display:grid;gap:.55rem;grid-template-columns:repeat(auto-fill,minmax(12.5rem,1fr));}
+  .sommaire li{counter-increment:s;}
+  .sommaire a{position:relative;display:flex;flex-direction:column;height:100%;
+    padding:.55rem .8rem .6rem 2.3rem;border:1px solid var(--filet);border-radius:6px;
+    color:var(--encre);line-height:1.3;transition:border-color .25s,background .25s;}
+  .sommaire a::before{content:counter(s);position:absolute;left:.8rem;top:.5rem;
+    font-family:"Cormorant Garamond",serif;font-weight:600;font-size:1.15rem;color:var(--or);}
+  .sommaire a:hover{border-color:var(--or);background:rgba(232,132,60,.07);}
+  .sommaire__ref{font-size:.68rem;letter-spacing:.16em;text-transform:uppercase;color:var(--or);}
+  .sommaire__lib{font-size:1.02rem;}
+
+  /* Sources repliables : le niveau reste visible */
+  .sources{margin-bottom:2.6rem;border:1px solid var(--filet);border-radius:8px;background:rgba(18,18,18,.35);}
+  .sources > summary{
+    cursor:pointer;list-style:none;display:flex;align-items:center;gap:.8rem;
+    padding:.85rem 1.2rem;font-size:1rem;color:var(--encre-doux);
+  }
+  .sources > summary::-webkit-details-marker{display:none;}
+  .sources > summary::after{content:"+";margin-left:auto;font-size:1.4rem;line-height:1;color:var(--or);}
+  .sources[open] > summary::after{content:"\2212";}
+  .sources > summary:hover{color:var(--encre);}
+  .sources__niveau{
+    flex:none;padding:.18rem .7rem;border-radius:999px;background:var(--or);color:var(--nuit);
+    font-size:.72rem;font-weight:600;letter-spacing:.16em;text-transform:uppercase;
+  }
+  .sources__corps{padding:0 1.2rem 1.2rem;}
+  .sources__corps p{font-size:1rem;line-height:1.65;color:var(--encre-doux);text-align:justify;hyphens:auto;}
+  .sources .table-wrap{margin-top:1rem;}
+  .sources .mots{min-width:0;}
+
+  /* Mots-clés : une carte par mot (fiche de dictionnaire) */
+  .mots-index{display:flex;flex-wrap:wrap;justify-content:center;gap:.5rem;margin-bottom:1rem;}
+  .mots-index a{padding:.3rem .9rem;border:1px solid var(--filet-fort);border-radius:999px;
+    font-size:.95rem;color:var(--encre);transition:border-color .25s,color .25s;}
+  .mots-index a:hover{border-color:var(--or);color:var(--or-clair);}
+  .mots-legende{margin-bottom:2rem !important;font-size:.92rem;font-style:italic;color:var(--encre-doux);text-align:center !important;}
+  .mots-cartes{display:grid;gap:1.4rem;}
+  .mot{
+    display:grid;gap:1rem 2.2rem;align-content:start;padding:1.5rem 1.6rem;
+    border:1px solid var(--filet);border-left:3px solid var(--or);border-radius:0 8px 8px 0;
+    background:linear-gradient(180deg,rgba(27,27,27,.6),rgba(18,18,18,.35));scroll-margin-top:5.5rem;
+  }
+  @media (min-width:56rem){
+    .mot{grid-template-columns:15rem 1fr;grid-template-rows:auto auto 1fr;}
+    .mot__champ{grid-column:2;grid-row:1 / span 3;}
+  }
+  .mot__fr{margin:0;font-family:"Cormorant Garamond",serif;font-weight:600;font-size:1.75rem;line-height:1.15;color:var(--or-clair);}
+  .mot__translit{margin:.25rem 0 0 !important;font-family:"Cormorant Garamond",serif;font-style:italic;font-size:1.3rem;color:var(--feuille);}
+  .mot__sens{margin:0 !important;font-size:1rem;line-height:1.5;color:var(--encre);}
+  .mot__label{display:block;margin-bottom:.2rem;font-size:.7rem;letter-spacing:.2em;text-transform:uppercase;color:var(--or);}
+  .mot__champ{margin:0 !important;font-size:1.04rem;line-height:1.72;color:var(--encre-doux);text-align:justify;hyphens:auto;}
+  .mot__trad{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:.4rem;align-self:start;}
+  .mot__trad li{padding:.15rem .55rem;border:1px solid var(--filet);border-radius:4px;font-size:.86rem;color:var(--encre-doux);}
+  .mot__trad b{margin-right:.3rem;font-size:.86em;font-weight:600;letter-spacing:.04em;color:var(--or);}
+  .mot__trad li.ecart{border-color:var(--or);background:rgba(232,132,60,.12);color:var(--encre);}
+  @media (max-width:560px){.mot{padding:1.2rem 1.1rem;}}
+
+  /* Texte et marge : une colonne sur petit écran (ordre de lecture du balisage);
+     sur grand écran, texte à gauche (~75 caractères), marge à droite
+     (versets, détails, sommaire), collante quand elle accompagne un long texte. */
+  .recherche .grille{max-width:var(--colonne);margin:0 auto;}
+  .sommaire a.actif{border-color:var(--or);background:rgba(232,132,60,.13);}
+  .marge__titre{
+    margin:0 0 1.2rem !important;font-size:.8rem;letter-spacing:.2em;
+    text-transform:uppercase;color:var(--or);
+  }
+
+  /* État du texte, Structure et grammaire : variantes en fiches (comme .mot), témoins
+     et observations entre filets, plan à gouttière de références. Ces blocs, chargés
+     de translittérations, sont alignés à gauche : pas de rivières. */
+  h3.marge__titre{font-family:inherit;font-weight:500;line-height:1.4;}
+  h3.marge__titre:not(:first-child){margin-top:2.6rem !important;}
+  .critique{max-width:var(--colonne,46rem);margin:0 auto;}  /* sermon-series : section sans grille */
+  .grille--apparat > .grille__texte + .grille__marge{margin-top:2.6rem;}  /* une colonne : la marge suit le texte */
+  .grille--apparat > .grille__texte{padding-top:1.2rem;}
+  .grille--apparat .lead,.critique .lead{text-align:left;}
+  .rangs dd,.temoins li,.encadre p,.section .plan p,.observations dd{
+    margin:0;text-align:left;-webkit-hyphens:auto;hyphens:auto;overflow-wrap:break-word;text-wrap:pretty;
+  }
+  .variante{padding:1.2rem 1.5rem .5rem;border:1px solid var(--filet);border-left:3px solid var(--or);
+    border-radius:0 8px 8px 0;background:linear-gradient(180deg,rgba(27,27,27,.6),rgba(18,18,18,.35));}
+  .variante + .variante{margin-top:1.3rem;}
+  .variante__ref,.observations dt{font-family:"Cormorant Garamond",serif;font-weight:600;line-height:1.2;color:var(--or-clair);}
+  .variante__ref{margin:0 0 .6rem;font-size:1.45rem;}
+  .rangs{margin:0;}
+  .rangs > div{display:grid;grid-template-columns:5.6rem minmax(0,1fr);column-gap:1.2rem;padding:.75rem 0;border-top:1px solid var(--filet);}
+  .rangs dt{padding-top:.3rem;}
+  .rangs dd{font-size:.9em;line-height:1.7;color:var(--encre-doux);}
+  .rangs .rangs__portee{color:var(--encre);}
+  .temoins{list-style:none;margin:0 0 2.2rem;padding:0;border-bottom:1px solid var(--filet);}
+  .temoins li{padding:.75rem 0;border-top:1px solid var(--filet);font-size:.9em;line-height:1.62;color:var(--encre-doux);}
+  .encadre{padding:1.15rem 1.3rem 1.3rem;border:1px solid var(--filet);border-radius:8px;
+    background:linear-gradient(180deg,rgba(27,27,27,.6),rgba(18,18,18,.3));}
+  .encadre .marge__titre{margin-bottom:.7rem !important;}
+  .encadre p{font-size:.9em;line-height:1.65;color:var(--encre-doux);}
+  /* Plan : références en gouttière, un filet et un losange par mouvement, le marqueur sous son titre */
+  .plan{--gouttiere:9.6rem;--ecart:1.3rem;list-style:none;margin:0;padding:0;}
+  .plan li{position:relative;display:grid;grid-template-columns:var(--gouttiere) minmax(0,1fr);column-gap:var(--ecart);}
+  .plan li::before{content:"";position:absolute;left:calc(var(--gouttiere) + var(--ecart) - .22rem);top:.62rem;
+    width:.45rem;height:.45rem;background:var(--or);transform:rotate(45deg);}
+  .section .plan .plan__ref{padding-top:.05rem;text-align:right;font-family:"Cormorant Garamond",serif;font-weight:600;
+    font-size:1.25rem;line-height:1.2;color:var(--or-clair);}
+  .plan__ref span{white-space:nowrap;}
+  .plan__corps{padding:0 0 1.6rem 1.5rem;border-left:1px solid var(--filet-fort);}
+  .plan li:last-child .plan__corps{padding-bottom:.2rem;}
+  .plan li:first-child,.plan li:first-child .plan__corps{border-image:linear-gradient(transparent .7rem,var(--filet-fort) 0) 1;}
+  .section .plan .plan__titre{margin-bottom:.55rem;font-family:"Cormorant Garamond",serif;font-weight:600;
+    font-size:1.3rem;line-height:1.3;color:var(--encre);text-wrap:balance;}
+  .section .plan .plan__marqueur{font-size:.9em;line-height:1.62;color:var(--encre-doux);}
+  .rangs dt,.plan__marqueur .mot__label{font-size:.8rem;}
+  .observations{margin:0;}
+  .observations > div + div{margin-top:1.4rem;padding-top:1.3rem;border-top:1px solid var(--filet);}
+  .observations dt{margin-bottom:.4rem;font-size:1.25rem;}
+  .observations dd{font-size:.9em;line-height:1.72;color:var(--encre-doux);}
+  @media (max-width:35rem){
+    .rangs > div{grid-template-columns:1fr;}
+    .rangs dt{padding-top:0;}
+    .variante{padding:1rem 1.1rem .4rem;}
+    .plan li{display:block;padding:0 0 1.4rem 1.3rem;border-left:1px solid var(--filet-fort);}
+    .plan li:last-child{padding-bottom:.2rem;}
+    .plan li::before{left:-.25rem;top:.45rem;}
+    .section .plan .plan__ref{margin-bottom:.25rem;text-align:left;}
+    .plan__corps,.plan li:last-child .plan__corps{padding:0;border:0;}
+  }
+  @media (min-width:72rem){
+    .recherche{--max:min(96vw,100rem);--large:96rem;}
+    /* Sections à grille : l'exergue, l'index et la légende s'alignent sur la grille */
+    .recherche .section > .lead,.recherche .mots-index,.recherche .mots-legende{max-width:var(--large);}
+    .recherche .mots-index{justify-content:flex-start;}
+    .recherche .mots-legende{text-align:left !important;}
+    .recherche .grille{
+      max-width:var(--large);display:grid;align-items:start;
+      grid-template-columns:minmax(0,48rem) minmax(18rem,1fr);
+      grid-template-rows:auto 1fr;grid-template-areas:"tete marge" "texte marge";
+      column-gap:clamp(2.5rem,4vw,4.5rem);
+    }
+    .recherche .grille--apparat{grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);}
+    .grille--apparat > .grille__texte + .grille__marge{margin-top:0;}
+    .grille__tete{grid-area:tete;}
+    .grille__texte{grid-area:texte;}
+    .grille__marge{grid-area:marge;}
+    .grille__marge > :first-child{margin-top:0;}
+    .grille__marge--collante{
+      position:sticky;top:5.5rem;max-height:calc(100vh - 7rem);
+      overflow-y:auto;scrollbar-width:thin;
+    }
+    .grille__marge .sommaire ol{grid-template-columns:1fr;}
+    .recherche .mots-cartes{max-width:var(--large);margin:0 auto;grid-template-columns:1fr 1fr;}
+    .recherche .mot{grid-template-columns:1fr;grid-template-rows:none;}
+    .recherche .mot__champ{grid-column:auto;grid-row:auto;}
+    .recherche .renvois{max-width:var(--large);margin-left:auto;margin-right:auto;grid-template-columns:repeat(3,1fr);}
+    /* Thèmes : trois fiches par rangée, volets empilés (lignes d'environ 60 caractères) */
+    .recherche .themes{max-width:var(--large);margin:0 auto;display:grid;gap:1.6rem;grid-template-columns:repeat(3,1fr);}
+    .recherche .themes .theme + .theme{margin-top:0;}
+    .recherche .themes .theme__grid{grid-template-columns:1fr;}
+    .recherche .themes .theme__title{align-items:baseline;line-height:1.25;}
+    .recherche .questions{max-width:var(--large);grid-template-columns:1fr 1fr;column-gap:3.5rem;}
+  }
+</style>
+</head>
+<body class="recherche">
+<div class="grain" aria-hidden="true"></div>
+<div class="vignette" aria-hidden="true"></div>
+<div class="progress" id="progress" aria-hidden="true"></div>
+
+<header class="nav" id="nav">
+  <div class="nav__progress" id="navProgress" aria-hidden="true"></div>
+  <a class="nav__brand" href="#hero">2 Jean 1</a>
+  <nav class="nav__links" aria-label="Sections"><a href="#contexte">Contexte</a><a href="#arriere-plan">Arrière-plan</a><a href="#texte">Texte</a><a href="#structure">Structure</a><a href="#mots-cles">Mots-clés</a><a href="#commentateurs">Commentateurs</a><a href="#renvois">Parallèles</a><a href="#themes">Thèmes</a><a href="#reflexion">Réflexion</a></nav>
+</header>
+
+<main>
+  <section class="hero" id="hero">
+    <div class="hero__frame" aria-hidden="true"></div>
+    <p class="hero__kicker">Recherche · <span style="white-space:nowrap">2 Jean 1</span></p>
+    <h1 class="hero__title">Vivre, aimer et veiller dans la vérité</h1>
+    <div class="ornament" aria-hidden="true"><span>◆</span></div>
+    <p class="hero__verse"><span class="q">«</span>&nbsp;Quiconque va plus loin et ne demeure pas dans la doctrine de Christ n’a point Dieu; celui qui demeure dans cette doctrine a le Père et le Fils. Si quelqu’un vient à vous et n’apporte pas cette doctrine, ne le recevez pas dans votre maison, et ne lui dites pas: Salut!&nbsp;<span class="q">»</span></p>
+    <p class="hero__ref">2 Jean 1.9-⁠10 · NEG</p>
+    <p class="hero__meta">Recherche exégétique · 5 décembre 2026 · André-Guy Bruneau</p>
+    <div class="scrollcue" aria-hidden="true">↓</div>
+  </section>
+
+<article class="section section--intro reveal" id="contexte">
+<header class="sec-head"><p class="kicker">Le passage</p><h2 class="sec-title">Contexte du passage</h2><p class="ref">2 Jean 1</p></header>
+<div class="grille"><div class="grille__tete"><p class="lead">Écrite depuis Éphèse vers 90-⁠95 apr. J.-C. par l'apôtre Jean, dernier survivant des Douze, en même temps ou peu après 1 Jean (63-⁠1; introduction de la <i>MacArthur Study Bible</i>), la deuxième épître de Jean s'adresse à une chrétienne et à sa famille (« à la dame élue et à ses enfants », 1.1; « Kyria l’élue » dans la NEG79). Alors que 1 Jean exposait à l'ensemble des croyants les tests doctrinaux et moraux de la foi authentique face aux faux docteurs, 2 Jean applique cette exigence de vérité à la vie concrète d'un foyer chrétien exposé aux prédicateurs itinérants (63-⁠1).</p></div><aside class="grille__marge"><div class="verses"><figure class="verse"><p class="verse__text">L’ancien, à Kyria l’élue et à ses enfants, que j’aime dans la vérité – et ce n’est pas moi seul qui les aime, mais aussi tous ceux qui ont connu la vérité –</p><cite class="verse__ref">2 Jean 1.1 · NEG</cite></figure><figure class="verse"><p class="verse__text">à cause de la vérité qui demeure en nous, et qui sera avec nous pour l’éternité:</p><cite class="verse__ref">2 Jean 1.2 · NEG</cite></figure><figure class="verse"><p class="verse__text">Que la grâce, la miséricorde et la paix soient avec vous de la part de Dieu le Père et de la part de Jésus-Christ, le Fils du Père, dans la vérité et l’amour!</p><cite class="verse__ref">2 Jean 1.3 · NEG</cite></figure><figure class="verse"><p class="verse__text">J’ai été fort réjoui de trouver quelques-uns de tes enfants qui marchent dans la vérité, selon le commandement que nous avons reçu du Père.</p><cite class="verse__ref">2 Jean 1.4 · NEG</cite></figure><figure class="verse"><p class="verse__text">Et maintenant, ce que je te demande, Kyria – non comme te prescrivant un commandement nouveau, mais celui que nous avons eu dès le commencement – c’est que nous nous aimions les uns les autres.</p><cite class="verse__ref">2 Jean 1.5 · NEG</cite></figure><figure class="verse"><p class="verse__text">Et l’amour consiste à marcher selon ses commandements. C’est là le commandement dans lequel vous devez marcher, comme vous l’avez appris dès le commencement.</p><cite class="verse__ref">2 Jean 1.6 · NEG</cite></figure><figure class="verse"><p class="verse__text">Car plusieurs séducteurs sont entrés dans le monde, et ne déclarent pas publiquement que Jésus-Christ est venu en chair. Celui qui est tel, c’est le séducteur et l’Antéchrist.</p><cite class="verse__ref">2 Jean 1.7 · NEG</cite></figure><figure class="verse"><p class="verse__text">Prenez garde à vous-mêmes, afin que vous ne perdiez pas le fruit de votre travail, mais que vous receviez une pleine récompense.</p><cite class="verse__ref">2 Jean 1.8 · NEG</cite></figure><figure class="verse"><p class="verse__text">Quiconque va plus loin et ne demeure pas dans la doctrine de Christ n’a point Dieu; celui qui demeure dans cette doctrine a le Père et le Fils.</p><cite class="verse__ref">2 Jean 1.9 · NEG</cite></figure><figure class="verse"><p class="verse__text">Si quelqu’un vient à vous et n’apporte pas cette doctrine, ne le recevez pas dans votre maison, et ne lui dites pas: Salut!</p><cite class="verse__ref">2 Jean 1.10 · NEG</cite></figure><figure class="verse"><p class="verse__text">car celui qui lui dit: Salut! participe à ses mauvaises œuvres.</p><cite class="verse__ref">2 Jean 1.11 · NEG</cite></figure><figure class="verse"><p class="verse__text">Quoique j’aie beaucoup de choses à vous écrire, je n’ai pas voulu le faire avec le papier et l’encre; mais j’espère aller chez vous, et vous parler de vive voix, afin que notre joie soit parfaite.</p><cite class="verse__ref">2 Jean 1.12 · NEG</cite></figure><figure class="verse"><p class="verse__text">Les enfants de ta sœur l’élue te saluent.</p><cite class="verse__ref">2 Jean 1.13 · NEG</cite></figure></div></aside><div class="grille__texte"><div class="body"><p>Le genre littéraire est celui de la lettre personnelle antique de style gréco-romain, tenant sur une seule feuille de papyrus (1.12; 63-⁠1, 63-⁠2). Ce genre impose une lecture attentive aux formules épistolaires (suscription, bénédiction, motif d'écriture, espérance de visite, salutations finales), au lien logique entre les connecteurs (<i>Kai nun</i>, 1.5; <i>Hoti</i>, 1.7; <i>Ei tis</i>, 1.10) et à l'occasion précise de la lettre : avertir une croyante hospitalière de ne pas accueillir ni cautionner les séducteurs qui nient l'incarnation de Christ. Conformément à ce genre personnel, MacArthur lit la « dame élue », ses enfants, sa maison (1.10) et sa « sœur élue » (1.13) au sens littéral de personnes réelles que Jean connaît dans son ministère (63-⁠2; introduction de la <i>MacArthur Study Bible</i>).</p><p>Le passage étudié couvre l'épître entière, de la suscription de « l'ancien » (1.1) aux salutations finales des neveux et nièces (1.13). MacArthur y déroule cinq axes pratiques centrés sur la vérité : vivre dans la vérité (1.1-⁠4), aimer dans la vérité (1.5-⁠6), être loyal à la vérité (1.7-⁠8), rechercher la vérité avec discernement (1.9-⁠11) et continuer d'apprendre la vérité (1.12-⁠13) (63-⁠1 à 63-⁠4). Avec 3 Jean, écrite à la même période à Gaïus, 2 Jean forme un diptyque sur l'hospitalité : 2 Jean indique à qui fermer la porte (les faux docteurs), tandis que 3 Jean prescrit de soutenir les ouvriers fidèles de la vérité (63-⁠1).</p></div></div></div>
+</article>
+<div class="divider" aria-hidden="true"><span>◆</span></div>
+<article class="section reveal" id="arriere-plan">
+<header class="sec-head"><p class="kicker">Monde du texte</p><h2 class="sec-title">Arrière-plan historique et culturel</h2><p class="ref">2 Jean 1</p></header>
+<div class="grille"><div class="grille__texte"><p class="lead">Dans l'Église du premier siècle, les missionnaires ou enseignants itinérants qui parcouraient les routes de la <i>Pax Romana</i> logeaient chez les croyants pour éviter les auberges antiques, lieux de débauche, de maladie et d'insécurité (63-⁠1, 63-⁠4). L'hospitalité envers les étrangers (<i>philoxenia</i>) constituait un devoir moral majeur, hérité du judaïsme et vivement recommandé par les apôtres (Romains 12.13; Hébreux 13.2; 1 Pierre 4.9; 1 Timothée 3.2; 5.10) (63-⁠1). MacArthur observe que la destinataire, dont l'époux n'est pas nommé, était peut-être veuve et soucieuse de pratiquer l'hospitalité recommandée par l'Écriture (63-⁠1, 63-⁠2).</p><div class="body"><p>Les faux docteurs exploitaient délibérément ce réseau d'accueil. Comme les anciens qualifiés des Églises locales avaient pour charge de garder la chaire et de réfuter les contradicteurs (1 Timothée 3.2; Tite 1.9), ces imposteurs itinérants cherchaient d'abord à s'introduire dans les maisons hospitalières (cf. 2 Timothée 3.6) pour s'y faire entretenir, gagner la confiance de la famille et répandre ensuite leurs erreurs comme une gangrène dans l'assemblée (63-⁠1, 63-⁠4). Jean avait sans doute appris par les enfants de la sœur de la dame (1.13) qu'elle avait déjà hébergé de tels hommes ou qu'elle risquait de le faire sans discernement (63-⁠2, 63-⁠4).</p><p>Sur le plan doctrinal, ces séducteurs propageaient un proto-gnosticisme docète et cérinthien fondé sur un dualisme philosophique : la matière étant tenue pour mauvaise et l'esprit pour bon, ils affirmaient que le Christ divin n'avait jamais réellement pris chair humaine, mais avait seulement semblé (<i>dokeō</i>) être un homme, ou que l'Esprit divin ne s'était posé sur Jésus qu'entre son baptême et la croix (63-⁠3). MacArthur rappelle que ce dualisme fournissait en outre une excuse commode à l'antinomisme, en prétendant que les actes du corps matériel n'entachaient pas l'esprit (63-⁠3).</p></div></div><aside class="grille__marge"><p class="marge__titre">Trois détails échappent au lecteur moderne.</p><ul class="points"><li><b>Le mot grec « eureka » au verset 4.</b> Au verset 4, « j'ai trouvé » traduit le parfait <i>heurēka</i> (« j'ai trouvé », d'où le mot français « eurêka »), que MacArthur relève pour exprimer la joie vive et personnelle de l'apôtre ayant rencontré certains enfants de la dame, peut-être par l'entremise de la sœur mentionnée au verset 13 (63-⁠2). La tournure partitive <i>ek tōn teknōn sou</i> (« quelques-uns de tes enfants ») n'implique pas nécessairement que les autres soient incroyants : Jean témoigne simplement de ceux qu'il a personnellement croisés (63-⁠2).</li><li><b>Le docétisme et la négation de l'incarnation (1.7).</b> MacArthur rattache l'erreur combattue au verset 7 au docétisme (du grec <i>dokeō</i>, « paraître ») et à la pensée cérinthienne : prétendre que Jésus n'est pas réellement venu en chair rendait illusoires sa naissance virginale, sa vie sans péché, sa mort substitutive sur la croix et sa résurrection corporelle (63-⁠3).</li><li><b>Parler « bouche à bouche » plutôt que par le papier et l'encre (1.12).</b> L'expression rendue par « de vive voix » dans la NEG79 est littéralement <i>stoma pros stoma</i> (« bouche à bouche », conservé par la LSG et la Darby), idiome grec comparable à Nombres 12.8 où Dieu parle à Moïse face à face (63-⁠4). L'apôtre préfère cette rencontre directe au papier (<i>chartēs</i>, rendu « papier » chez Thayer; feuille de papyrus selon MacArthur, 63-⁠1) et à l'encre noire (<i>melas</i>, faite d'eau, de charbon et de gomme résine selon MacArthur) afin de discerner les besoins précis de la famille et de porter sa joie à sa plénitude (63-⁠4).</li></ul></aside></div>
+</article>
+<div class="divider" aria-hidden="true"><span>◆</span></div>
+<article class="section reveal" id="texte">
+<header class="sec-head"><p class="kicker">Établir le texte</p><h2 class="sec-title">État du texte</h2><p class="ref">2 Jean 1</p></header>
+<div class="grille grille--apparat"><div class="grille__tete"><p class="lead">Les variantes qui touchent le sens, la leçon que suit la NEG79 et leur portée, puis les témoins consultés et la numérotation.</p></div><div class="grille__texte"><h3 class="marge__titre">Variantes</h3><section class="variante"><h4 class="variante__ref">2 Jean 1.3</h4><dl class="rangs"><div><dt class="mot__label">Leçons</dt><dd><i>meth' hēmōn</i>, « avec nous » (SBLGNT, Nestle 1904, Westcott et Hort, texte byzantin, Tischendorf, Stephanus 1550), ou <i>meth' humōn</i>, « avec vous » (Église orthodoxe grecque 1904, Scrivener 1894); <i>para Iēsou Christou</i> (SBLGNT, Nestle 1904, Westcott et Hort, Tregelles, NA28), ou ajout de <i>kuriou</i>, « du Seigneur Jésus-Christ » (texte byzantin, Église orthodoxe grecque, Textus Receptus).</dd></div><div><dt class="mot__label">NEG79</dt><dd>« soient avec vous ... de la part de Jésus-Christ » (NEG79 et LSG); la Darby porte « avec vous » et « du seigneur »; la S21 porte « avec nous » et « [du Seigneur] »; la NBS porte « avec nous » sans « Seigneur ».</dd></div><div><dt class="mot__label">Portée</dt><dd class="rangs__portee">MacArthur suit « with us ... from Jesus Christ » (63-⁠2). La double préposition <i>para</i> demeure identique dans tous les témoins et fonde l'égalité divine du Père et du Fils.</dd></div></dl></section><section class="variante"><h4 class="variante__ref">2 Jean 1.7</h4><dl class="rangs"><div><dt class="mot__label">Leçons</dt><dd><i>exēlthon</i> ou <i>exēlthan</i>, « sont sortis » (SBLGNT, Nestle 1904, Westcott et Hort, Tregelles, NA28, Tischendorf), ou <i>eisēlthon</i>, « sont entrés » (texte byzantin, Église orthodoxe grecque, Textus Receptus).</dd></div><div><dt class="mot__label">NEG79</dt><dd>« sont entrés dans le monde » (NEG79, LSG); la S21 porte « sont venus »; la Darby et la NBS portent « sont sortis ».</dd></div><div><dt class="mot__label">Portée</dt><dd class="rangs__portee">MacArthur lit « have gone out into the world » (63-⁠3), en parallèle avec 1 Jean 4.1. Dans les deux leçons, les faux docteurs se répandent partout dans le monde humain.</dd></div></dl></section><section class="variante"><h4 class="variante__ref">2 Jean 1.8</h4><dl class="rangs"><div><dt class="mot__label">Leçons</dt><dd><i>apolesēte ha eirgasametha ... apolabēte</i> (SBLGNT et NA28; Nestle 1904 et Westcott et Hort avec <i>ērgasametha</i> : « que vous ne perdiez pas ce que nous avons accompli ... mais que vous receviez »); <i>eirgasasthe</i> à la 2e pers. (Tregelles); ou tout à la 1re pers. pl., <i>apolesōmen ... eirgasametha ... apolabōmen</i> (texte byzantin, Église orthodoxe grecque, Textus Receptus).</dd></div><div><dt class="mot__label">NEG79</dt><dd>« afin que vous ne perdiez pas le fruit de votre travail, mais que vous receviez » (NEG79, LSG, 2e pers. partout); S21 et Darby suivent la 1re pers. partout (« nous ... notre »); NBS suit le texte critique (« de ne pas perdre le fruit de notre travail, mais de recevoir »).</dd></div><div><dt class="mot__label">Portée</dt><dd class="rangs__portee">MacArthur prêche sur la leçon mixte du texte critique (« you might not lose what we have accomplished, but that you may receive a full reward », 63-⁠3) : il souligne à la fois le labeur pastoral investi par les apôtres dans la vie de la dame et le risque qu'elle perde une part de sa pleine récompense éternelle. La leçon suivie par la NEG79 concentre l'avertissement sur le travail propre des destinataires, sans changer la portée sur la perte de récompense.</dd></div></dl></section><section class="variante"><h4 class="variante__ref">2 Jean 1.9</h4><dl class="rangs"><div><dt class="mot__label">Leçons</dt><dd><i>ho proagōn</i>, « celui qui va plus loin / devance » (SBLGNT, Nestle 1904, Westcott et Hort, Tregelles, NA28, Tischendorf), ou <i>ho parabainōn</i>, « celui qui transgresse » (texte byzantin, Église orthodoxe grecque, Textus Receptus); dans la seconde moitié, <i>en tē didachē</i> (éditions critiques) ou ajout de <i>tou Christou</i> (texte byzantin, Église orthodoxe grecque, Textus Receptus).</dd></div><div><dt class="mot__label">NEG79</dt><dd>« Quiconque va plus loin ... dans cette doctrine » (NEG79, LSG, NBS); Darby « [vous] mène en avant ... dans la doctrine »; S21 « s'écarte de ce chemin ... dans l'enseignement [de Christ] ».</dd></div><div><dt class="mot__label">Portée</dt><dd class="rangs__portee">MacArthur retient <i>proagō</i> (« dépasser ce qui est écrit », 63-⁠4), tandis que <i>parabainō</i> (« franchir une limite, transgresser », Thayer) exprime l'écart doctrinal sous un angle voisin; dans les deux leçons, ne pas demeurer dans la doctrine de Christ exclut de la possession de Dieu.</dd></div></dl></section><section class="variante"><h4 class="variante__ref">2 Jean 1.12 et 1.13</h4><dl class="rangs"><div><dt class="mot__label">Leçons</dt><dd>En 1.12 : <i>genesthai</i> (éditions critiques) ou <i>elthein</i> (texte byzantin, Textus Receptus); <i>hē chara humōn</i>, « votre joie » (SBLGNT, Westcott et Hort, Tregelles), ou <i>hē chara hēmōn</i>, « notre joie » (Nestle 1904, NA28, texte byzantin, Église orthodoxe grecque, Tischendorf, Textus Receptus); ordre <i>peplērōmenē ē</i> ou <i>ē peplērōmenē</i>. En 1.13 : absence ou ajout final d'<i>Amēn</i> (texte byzantin, Église orthodoxe grecque, Textus Receptus).</dd></div><div><dt class="mot__label">NEG79</dt><dd>« notre joie » en 1.12 (avec LSG, S21, Darby et NBS) et aucun « Amen » final en 1.13 (comme les quatre autres versions).</dd></div><div><dt class="mot__label">Portée</dt><dd class="rangs__portee">MacArthur prêche sur « your joy may be made full » (63-⁠4); « notre joie » exprime la joie mutuelle de l'apôtre et de la famille réunis autour de la vérité, sans incidence doctrinale.</dd></div></dl></section><section class="variante"><h4 class="variante__ref">2 Jean 1.5, 6 et 11</h4><dl class="rangs"><div><dt class="mot__label">Leçons</dt><dd>Variantes mineures d'ordre des mots et de morphologie : <i>kainēn graphōn soi</i> (SBLGNT, Tregelles, NA27) ou <i>graphōn soi kainēn</i> (Nestle 1904, Westcott et Hort, NA28, texte byzantin, Textus Receptus) et imparfait <i>eichomen</i> ou <i>eichamen</i> (Nestle 1904, Westcott et Hort) en 1.5; <i>hē entolē estin</i> ou <i>estin hē entolē</i> (texte byzantin, Textus Receptus) en 1.6; <i>legōn gar</i> ou <i>gar legōn</i> (texte byzantin, Textus Receptus) en 1.11.</dd></div><div><dt class="mot__label">NEG79</dt><dd>Aucune de ces variantes ne modifie la traduction française.</dd></div><div><dt class="mot__label">Portée</dt><dd class="rangs__portee">Différences purement stylistiques ou d'ordre des mots, sans effet sur le sens.</dd></div></dl></section></div><div class="grille__marge"><h3 class="marge__titre">Témoins consultés</h3><ul class="temoins" role="list"><li>grec : SBLGNT (bible.audio) et son apparat critique (sblgntapp de 2 Jean, LogosBible), lus aux treize versets</li><li>grec : Nestle 1904, Westcott et Hort 1881, texte byzantin de Robinson-Pierpont 2005, Église orthodoxe grecque 1904, Tischendorf 8e édition, Textus Receptus de Scrivener 1894 et de Stephanus 1550 (Bible Hub), lus aux versets où l'apparat marque une variante (1.3, 5, 6, 7, 8, 9, 11, 12, 13)</li><li>analyse morphologique : interlinéaire de Bible Hub</li><li>versions françaises : NEG79 (BibleGateway et bible.audio), LSG, S21 et Darby (bible.audio), NBS (bible.com), lues sur tout le chapitre</li></ul><div class="encadre"><h3 class="marge__titre">Numérotation</h3><p>Aucun écart de numérotation entre les éditions grecques, la NEG79, les autres versions françaises et le texte anglais commenté par MacArthur : treize versets dans tous les témoins.</p></div></div></div>
+</article>
+<div class="divider" aria-hidden="true"><span>◆</span></div>
+<article class="section reveal" id="structure">
+<header class="sec-head"><p class="kicker">Lire le texte</p><h2 class="sec-title">Structure et grammaire</h2><p class="ref">2 Jean 1</p></header>
+<div class="grille grille--apparat"><div class="grille__tete"><p class="lead">Le plan de la péricope, appuyé sur les marqueurs du texte, puis les observations grammaticales qui portent le sens.</p></div><div class="grille__texte"><h3 class="marge__titre">Plan de la péricope</h3><ol class="plan" role="list"><li><p class="plan__ref"><span>2 Jean</span> <span>1.1-⁠3</span></p><div class="plan__corps"><p class="plan__titre">Salutation et bénédiction : l'ancien s'adresse à la dame élue et à ses enfants, unis, habités et bénis dans la vérité</p><p class="plan__marqueur"><span class="mot__label">Marqueur</span> Suscription <i>Ho presbuteros eklektē kuria</i> (1.1), motif <i>dia tēn alētheian</i> (1.2) et promesse trinitaire au futur <i>estai meth' hēmōn charis eleos eirēnē ... en alētheia kai agapē</i> (1.3).</p></div></li><li><p class="plan__ref"><span>2 Jean</span> <span>1.4</span></p><div class="plan__corps"><p class="plan__titre">Réjouissance apostolique : la joie de trouver des enfants de la dame qui marchent dans la vérité selon le commandement du Père</p><p class="plan__marqueur"><span class="mot__label">Marqueur</span> Aoriste d'ouverture du corps de lettre <i>Echarēn lian hoti heurēka</i>, suivi du participe <i>peripatountas en alētheia</i> et de la cinquième mention d'<i>alētheia</i>.</p></div></li><li><p class="plan__ref"><span>2 Jean</span> <span>1.5-⁠6</span></p><div class="plan__corps"><p class="plan__titre">Exhortation à l'amour fraternel défini par l'obéissance aux commandements reçus dès le commencement</p><p class="plan__marqueur"><span class="mot__label">Marqueur</span> Transition <i>Kai nun erōtō se, kuria</i> (1.5), contraste <i>ouch hōs entolēn kainēn ... alla hēn eichomen ap' archēs</i> et double définition <i>hautē estin hē agapē ... hautē hē entolē estin</i> (1.6).</p></div></li><li><p class="plan__ref"><span>2 Jean</span> <span>1.7-⁠8</span></p><div class="plan__corps"><p class="plan__titre">Avertissement contre les séducteurs docètes et appel à la vigilance pour conserver une pleine récompense</p><p class="plan__marqueur"><span class="mot__label">Marqueur</span> Proposition causale <i>Hoti polloi planoi exēlthon</i> (1.7), identification <i>houtos estin ho planos kai ho antichristos</i> et impératif présent <i>blepete heautous</i> (1.8).</p></div></li><li><p class="plan__ref"><span>2 Jean</span> <span>1.9</span></p><div class="plan__corps"><p class="plan__titre">Critère doctrinal absolu : la persévérance dans la doctrine de Christ tranche qui a le Père et le Fils et qui n'a point Dieu</p><p class="plan__marqueur"><span class="mot__label">Marqueur</span> Sentence universelle antithétique <i>Pas ho proagōn kai mē menōn ... Theon ouk echei</i> opposée à <i>ho menōn ... houtos kai ton Patera kai ton Huion echei</i>.</p></div></li><li><p class="plan__ref"><span>2 Jean</span> <span>1.10-⁠11</span></p><div class="plan__corps"><p class="plan__titre">Frontière pratique de l'hospitalité : refus d'accueillir et de saluer quiconque n'apporte pas cette doctrine</p><p class="plan__marqueur"><span class="mot__label">Marqueur</span> Conditionnelle <i>Ei tis erchetai ... kai tautēn tēn didachēn ou pherei</i>, double impératif négatif <i>mē lambanete ... mē legete</i> (1.10) et motif <i>ho legōn gar ... koinōnei</i> (1.11).</p></div></li><li><p class="plan__ref"><span>2 Jean</span> <span>1.12-⁠13</span></p><div class="plan__corps"><p class="plan__titre">Clôture personnelle : espérance d'une visite de vive voix pour une joie complète et salutations de la famille de la sœur élue</p><p class="plan__marqueur"><span class="mot__label">Marqueur</span> Participe concessif <i>Polla echōn humin graphein</i>, contraste <i>dia chartou kai melanos</i> / <i>stoma pros stoma</i> (1.12) et salutation finale <i>Aspazetai se</i> (1.13).</p></div></li></ol></div><div class="grille__marge"><h3 class="marge__titre">Observations grammaticales</h3><dl class="observations"><div><dt>2 Jean 1.1-⁠2</dt><dd>Au verset 1, le relatif masculin pluriel <i>hous</i> (« que j'aime ») accorde le pronom au genre englobant la dame (féminin singulier <i>kuria</i>) et ses enfants (neutre pluriel <i>teknois</i>), et le pronom <i>egō</i> est emphatique (63-⁠2). Le participe parfait actif <i>egnōkotes</i> (« qui ont connu ») présente la connaissance de la vérité comme un état durable, et le participe présent <i>menousan</i> (1.2) comme une présence continuelle qui se prolonge dans le futur <i>estai ... eis ton aiōna</i>.</dd></div><div><dt>2 Jean 1.3-⁠4</dt><dd>Au verset 3, l'indicatif futur <i>estai</i> (« sera avec nous ») énonce une certitude plutôt qu'un simple vœu (63-⁠2), et la répétition de <i>para</i> (« de la part de ») coordonne Dieu le Père et Jésus-Christ sur un pied d'égalité sans les confondre (63-⁠2). Au verset 4, l'aoriste passif à sens actif <i>Echarēn</i> (« j'ai été fort réjoui ») est suivi du parfait actif <i>heurēka</i> (« j'ai trouvé ») et du participe présent masculin pluriel <i>peripatountas</i> (accord selon le sens avec le neutre <i>teknōn</i>) : l'action de marcher dans la vérité est vue dans son cours habituel (texte seul).</dd></div><div><dt>2 Jean 1.5-⁠6</dt><dd>Au verset 5, le verbe <i>erōtō</i> (« je te demande ») gouverne la proposition complétive <i>hina agapōmen allēlous</i> (subjonctif présent actif, aimer continuellement les uns les autres). Au verset 6, le pronom féminin <i>en autē</i> (« dans lequel vous devez marcher ») renvoie probablement à l'antécédent <i>hē entolē</i> (« le commandement », comme la NEG79 le rend), ou possiblement à <i>hē agapē</i> (« l'amour ») : les deux se recouvrent puisque le commandement est précisément d'aimer en obéissant (texte seul). Le passage du singulier (<i>se</i>, 1.5) au pluriel (<i>ēkousate</i>, <i>peripatēte</i>, 1.6) englobe la mère et sa maisonnée.</dd></div><div><dt>2 Jean 1.7-⁠8</dt><dd>Au verset 7, le participe présent <i>erchomenon en sarki</i> (« venant en chair ») accompagne <i>mē homologountes</i> (participe présent avec négation <i>mē</i>, caractérisant une classe entière de personnes : ceux qui refusent de confesser). Au verset 8, l'impératif présent actif <i>blepete heautous</i> (« Prenez garde à vous-mêmes ») appelle une vigilance constante, suivie de deux subjonctifs aoristes (<i>apolesēte</i>, <i>apolabēte</i>) qui opposent la perte du fruit du travail à la réception d'une pleine récompense (<i>misthon plērē</i>).</dd></div><div><dt>2 Jean 1.9-⁠11</dt><dd>Au verset 9, les deux participes présents <i>ho proagōn kai mē menōn</i> sous un article unique décrivent une même personne : celui qui s'avance hors des bornes ne demeure pas dans la doctrine de Christ. Au verset 10, la conditionnelle <i>ei tis erchetai ... kai ... ou pherei</i> (indicatif présent avec négation factuelle <i>ou</i>) suppose un fait réel (63-⁠4), suivi de deux impératifs présents négatifs (<i>mē lambanete</i>, <i>mē legete</i>). Au verset 11, le présent <i>koinōnei</i> avec le datif <i>tois ergois autou tois ponērois</i> énonce une participation morale immédiate à l'œuvre mauvaise.</dd></div><div><dt>2 Jean 1.12-⁠13</dt><dd>Au verset 12, le participe présent <i>echōn</i> a une valeur concessive (« Quoique j'aie », NEG79), l'aoriste <i>ouk eboulēthēn</i> est probablement épistolaire (du point de vue de la lectrice), et la périphrase au parfait passif avec subjonctif <i>peplērōmenē ē</i> exprime l'état durable d'une joie portée à son comble. Au verset 13, le verbe singulier <i>Aspazetai</i> s'accorde régulièrement en grec avec son sujet neutre pluriel <i>ta tekna</i> (texte seul).</dd></div></dl></div></div>
+</article>
+<div class="divider" aria-hidden="true"><span>◆</span></div>
+<article class="section reveal" id="mots-cles">
+<header class="sec-head"><p class="kicker">Vocabulaire</p><h2 class="sec-title">Étude des mots-clés</h2><p class="ref">Cinq mots-clés</p></header>
+<p class="lead">Cinq mots portent le poids théologique du passage. Le sens vient du lexique; les versions montrent des rendus, non le sens.</p><nav class="mots-index" aria-label="Mots étudiés"><a href="#mot-1">élue</a><a href="#mot-2">marchent, marcher</a><a href="#mot-3">va plus loin</a><a href="#mot-4">Salut!</a><a href="#mot-5">participe</a></nav><p class="mots-legende">Traductions comparées : en relief, les versions qui s'écartent de la NEG79.</p><div class="mots-cartes"><article class="mot" id="mot-1"><header class="mot__tete"><h3 class="mot__fr">élue</h3><p class="mot__translit">eklektē, eklektēs (eklektos)</p></header><p class="mot__sens"><span class="mot__label">Sens littéral</span>choisi, élu, mis à part</p><p class="mot__champ"><span class="mot__label">Lexique · Thayer</span>Thayer distingue deux emplois principaux dans le Nouveau Testament : (1) choisi par Dieu pour obtenir le salut par Christ (Luc 18.7; Romains 8.33; Colossiens 3.12; Tite 1.1; 1 Pierre 1.1); (2) choisi au sens d'excellent, distingué dans sa classe, catégorie sous laquelle Thayer place 2 Jean 1.1 et 1.13 ainsi que Romains 16.13.<span class="mot__label" style="margin-top:.9rem">Lecture retenue</span>MacArthur retient le premier sens : l'élection souveraine et individuelle au salut avant la fondation du monde (Éphésiens 1.4-⁠5; 1 Thessaloniciens 1.4; Tite 1.1; 1 Pierre 1.1; Matthieu 24.22) (63-⁠2). Il relève que Jean appelle cette femme « élue » sans embarras ni explication, comme une désignation toute simple du croyant appartenant à Dieu, et montre que cet emploi au singulier pour une femme précise confirme le caractère individuel de l'élection (63-⁠2). Préférer le sens sotériologique au sens d'excellence retenu par Thayer pour 2 Jean 1.1 et 1.13 constitue une décision d'interprétation de MacArthur, appuyée sur l'usage habituel du terme dans les épîtres du Nouveau Testament.</p><ul class="mot__trad" aria-label="Traductions comparées"><li class="ecart"><b>S21</b> qui a été choisie (1.1); choisie elle aussi (1.13)</li><li><b>NEG79</b> l’élue (1.1, 13)</li><li class="ecart"><b>Darby</b> élue (1.1, 13)</li><li><b>LSG</b> l’élue (1.1, 13)</li><li class="ecart"><b>NBS</b> choisie (1.1, 13)</li></ul></article><article class="mot" id="mot-2"><header class="mot__tete"><h3 class="mot__fr">marchent, marcher</h3><p class="mot__translit">peripatountas, peripatōmen, peripatēte (peripateō)</p></header><p class="mot__sens"><span class="mot__label">Sens littéral</span>marcher autour, avancer, se conduire</p><p class="mot__champ"><span class="mot__label">Lexique · Thayer</span>Au sens propre, « marcher »; par hébraïsme (équivalent de l'hébreu <i>hālak</i> dans la Septante, fréquent chez Paul et Jean), Thayer définit le verbe comme « vivre, régler sa vie, se conduire », suivi de <i>en</i> avec le datif de la sphère ou de la vertu qui gouverne la vie (2 Jean 1.4, 6; 3 Jean 1.3-⁠4) ou de <i>kata</i> avec la règle de vie (<i>kata tas entolas autou</i>, 2 Jean 1.6).<span class="mot__label" style="margin-top:.9rem">Lecture retenue</span>MacArthur reprend l'image concrète du verbe (« se déplacer dans la vie ») pour montrer que la vérité n'est pas une simple théorie à professer, mais le cadre qui gouverne les pensées, les paroles et les actes : « Ils étaient littéralement contrôlés par la vérité » (63-⁠2). Au verset 6, marcher selon les commandements définit l'amour authentique et exclut tout antinomisme (63-⁠3). La lecture suit pleinement le sens éthique établi par Thayer.</p><ul class="mot__trad" aria-label="Traductions comparées"><li class="ecart"><b>S21</b> marchent (1.4); vivre / marcher (1.6)</li><li><b>NEG79</b> marchent (1.4); marcher (1.6)</li><li class="ecart"><b>Darby</b> marchant (1.4); marchions / marchiez (1.6)</li><li><b>LSG</b> marchent (1.4); marcher (1.6)</li><li class="ecart"><b>NBS</b> vivant (1.4); vivre (1.6)</li></ul></article><article class="mot" id="mot-3"><header class="mot__tete"><h3 class="mot__fr">va plus loin</h3><p class="mot__translit">proagōn (proagō)</p></header><p class="mot__sens"><span class="mot__label">Sens littéral</span>aller devant, s'avancer au-delà</p><p class="mot__champ"><span class="mot__label">Lexique · Thayer</span>Thayer donne au sens transitif « conduire en avant, faire sortir » (Actes 16.30) et au sens intransitif « précéder, aller devant » (Matthieu 21.9; 26.32), puis, en mauvaise part, « aller plus loin qu'il ne convient », équivalent de ne pas demeurer dans la doctrine, c'est-à-dire dépasser les limites de la vraie doctrine (en mentionnant le sens péjoratif de vues prétendument « avancées ») : il cite précisément 2 Jean 1.9. La variante byzantine porte <i>parabainōn</i> (« celui qui transgresse, franchit la borne », Thayer).<span class="mot__label" style="margin-top:.9rem">Lecture retenue</span>MacArthur rend <i>proagō</i> par « courir en avant, aller au-delà » et pose la question : « au-delà de quoi? » avant de répondre par 1 Corinthiens 4.6 : ne pas dépasser ce qui est écrit (63-⁠4). Quiconque ajoute à la révélation biblique sur Christ, la modifie ou prétend la dépasser ne demeure pas dans la doctrine de Christ et n'a pas Dieu (63-⁠4). La lecture concorde exactement avec Thayer.</p><ul class="mot__trad" aria-label="Traductions comparées"><li class="ecart"><b>S21</b> s'écarte de ce chemin</li><li><b>NEG79</b> va plus loin</li><li class="ecart"><b>Darby</b> [vous] mène en avant</li><li><b>LSG</b> va plus loin</li><li><b>NBS</b> va plus loin</li></ul></article><article class="mot" id="mot-4"><header class="mot__tete"><h3 class="mot__fr">Salut!</h3><p class="mot__translit">chairein (chairō)</p></header><p class="mot__sens"><span class="mot__label">Sens littéral</span>se réjouir (infinitif employé en salutation)</p><p class="mot__champ"><span class="mot__label">Lexique · Thayer</span>Au sens strict, « se réjouir, être dans la joie » (comme <i>Echarēn</i> au verset 4); dans un sens plus large de salutation, Thayer relève l'impératif <i>chaire</i> (« Salut! », Matthieu 28.9; Luc 1.28) et l'infinitif épistolaire <i>chairein</i> (Actes 15.23; Jacques 1.1), avec la tournure complète <i>chairein legō</i>, « adresser une salutation, souhaiter la bienvenue », précisément en 2 Jean 1.10-⁠11.<span class="mot__label" style="margin-top:.9rem">Lecture retenue</span>MacArthur insiste sur le poids de ce terme : <i>chairein</i> signifie littéralement « réjouis-toi » et représentait la salutation chrétienne habituelle exprimant la joie de la présence d'un frère et l'affirmation d'une solidarité spirituelle (63-⁠4). Il l'oppose à <i>aspazomai</i> au verset 13, salutation épistolaire courante (63-⁠4). Ce que Jean interdit n'est pas la courtoisie évangélique envers un incroyant ordinaire, mais tout accueil chaleureux qui reconnaîtrait un faux docteur comme frère et serviteur de Christ (63-⁠4). L'accent sur la solidarité fraternelle précise le sens de salutation de Thayer à partir du contexte des versets 10 et 11.</p><ul class="mot__trad" aria-label="Traductions comparées"><li class="ecart"><b>S21</b> ne le saluez pas (1.10); le salue (1.11)</li><li><b>NEG79</b> ne lui dites pas: Salut! (1.10); lui dit: Salut! (1.11)</li><li class="ecart"><b>Darby</b> ne le saluez pas (1.10); le salue (1.11)</li><li><b>LSG</b> ne lui dites pas: Salut! (1.10); lui dit: Salut! (1.11)</li><li class="ecart"><b>NBS</b> ne lui dites même pas bonjour (1.10); lui dit bonjour (1.11)</li></ul></article><article class="mot" id="mot-5"><header class="mot__tete"><h3 class="mot__fr">participe</h3><p class="mot__translit">koinōnei (koinōneō)</p></header><p class="mot__sens"><span class="mot__label">Sens littéral</span>entrer en communion, devenir partenaire, prendre part à</p><p class="mot__champ"><span class="mot__label">Lexique · Thayer</span>Thayer définit le verbe (apparenté à <i>koinōnos</i>) comme « entrer en communion ou en partenariat, devenir participant », soit en bien (partager les besoins des saints, Romains 12.13; Philippiens 4.15; partager les souffrances de Christ, 1 Pierre 4.13), soit en mal avec le datif de la chose : « se rendre associé ou complice », précisément en 1 Timothée 5.22 et 2 Jean 1.11.<span class="mot__label" style="margin-top:.9rem">Lecture retenue</span>MacArthur souligne la gravité de ce verbe, même pour une simple salutation approbatrice : celui qui salue ainsi un faux docteur « entre en communion, partage, participe littéralement aux œuvres mauvaises de cet homme » (63-⁠4). Soutenir, héberger ou légitimer un faux docteur revient à prêter la main à un criminel spirituel qui détruit les âmes : l'Église ne doit jamais favoriser ni encourager de quelque manière que ce soit ceux qui falsifient l'Évangile (63-⁠4). La lecture concorde pleinement avec Thayer.</p><ul class="mot__trad" aria-label="Traductions comparées"><li class="ecart"><b>S21</b> s'associe</li><li><b>NEG79</b> participe</li><li><b>Darby</b> participe</li><li><b>LSG</b> Participe</li><li class="ecart"><b>NBS</b> se rend complice</li></ul></article></div>
+</article>
+<div class="divider" aria-hidden="true"><span>◆</span></div>
+<article class="section reveal" id="commentateurs">
+<header class="sec-head"><p class="kicker">Perspective MacArthur</p><h2 class="sec-title">Apports des commentateurs</h2><p class="ref">2 Jean 1</p></header>
+<div class="grille"><div class="grille__tete"><p class="lead">Dans ses quatre sermons sur 2 Jean (GTY 63-⁠1 à 63-⁠4, octobre et novembre 2003), John MacArthur expose les treize versets comme un appel vibrant à « vivre dans la vérité » au milieu d'un monde dominé par le mensonge. Il rattache le livre à la vocation même de l'Église, « colonne et appui de la vérité » (1 Timothée 3.15), et organise son exposition verset par verset en cinq mouvements pratiques autour de la vérité (63-⁠1).</p></div><aside class="grille__marge grille__marge--collante"><nav class="sommaire" aria-label="Dans cette section"><p class="sommaire__titre">Dans cette section</p><ol><li><a href="#t1-2-jean-1-1-4-vivre-dans-la-verite-la-sphere-de-notre-existence"><span class="sommaire__ref">2 Jean 1.1-⁠4</span><span class="sommaire__lib">Vivre dans la vérité : la sphère de notre existence</span></a></li><li><a href="#t2-2-jean-1-5-6-aimer-dans-la-verite-l-equilibre-de-l-obeissance"><span class="sommaire__ref">2 Jean 1.5-⁠6</span><span class="sommaire__lib">Aimer dans la vérité : l'équilibre de l'obéissance</span></a></li><li><a href="#t3-2-jean-1-7-8-demeurer-loyal-a-la-verite-face-aux-seducteurs"><span class="sommaire__ref">2 Jean 1.7-⁠8</span><span class="sommaire__lib">Demeurer loyal à la vérité face aux séducteurs</span></a></li><li><a href="#t4-2-jean-1-12-13-continuer-d-apprendre-la-verite-dans-la-communion-personnelle"><span class="sommaire__ref">2 Jean 1.12-⁠13</span><span class="sommaire__lib">Continuer d'apprendre la vérité dans la communion personnelle</span></a></li></ol></nav><details class="sources"><summary><span class="sources__niveau">Niveau 1</span>Sources de l'exposition : quatre sermons Grace to You</summary><div class="sources__corps"><p>Niveau 1 : quatre sermons Grace to You sur 2 Jean 1.1 à 1.13 (63-⁠1 à 63-⁠4, série « Living in the Truth », octobre et novembre 2003) et introduction de la MacArthur Study Bible</p><div class="table-wrap"><table class="mots"><thead><tr><th scope="col">Code</th><th scope="col">Sermon</th><th scope="col">Passage</th></tr></thead><tbody><tr><th scope="row"><span class="mot-fr">63-1</span></th><td><a href="https://www.gty.org/sermons/63-1" target="_blank" rel="noopener">The Primacy of Truth</a></td><td>2 Jn 1.1-⁠4</td></tr><tr><th scope="row"><span class="mot-fr">63-2</span></th><td><a href="https://www.gty.org/sermons/63-2" target="_blank" rel="noopener">Truth: The Sphere of Existence</a></td><td>2 Jn 1.1-⁠4</td></tr><tr><th scope="row"><span class="mot-fr">63-3</span></th><td><a href="https://www.gty.org/sermons/63-3" target="_blank" rel="noopener">Truth: The Boundary of Love and the Test of Loyalty</a></td><td>2 Jn 1.5-⁠8</td></tr><tr><th scope="row"><span class="mot-fr">63-4</span></th><td><a href="https://www.gty.org/sermons/63-4" target="_blank" rel="noopener">Truth: The Test of Christian Hospitality</a></td><td>2 Jn 1.9-⁠13</td></tr></tbody></table></div></div></details></aside><div class="grille__texte"><div class="body"><h3 class="intertitre" id="t1-2-jean-1-1-4-vivre-dans-la-verite-la-sphere-de-notre-existence"><span class="intertitre__ref">2 Jean 1.1-⁠4</span>Vivre dans la vérité : la sphère de notre existence</h3><p>MacArthur observe que le mot <i>alētheia</i> revient cinq fois en quatre versets et dégage quatre effets de la vérité (63-⁠2). Premièrement, la vérité nous unit (1.1) : les chrétiens ne sont pas reliés par une organisation ni par un sentiment vague, mais par la connaissance commune de la vérité de l'Évangile (le Dieu trinitaire, Christ Dieu incarné, sa vie sans péché, sa mort substitutive, sa résurrection corporelle, son ascension, son intercession et son retour). Jean écrit comme « l'ancien », titre de charge patriarcale, à une vraie croyante appelée « élue », preuve que l'élection souveraine et individuelle était une réalité familière aux premiers chrétiens (63-⁠2). Deuxièmement, la vérité demeure en nous (1.2) : par l'onction de l'Esprit (1 Jean 2.20, 27), tout vrai croyant connaît la vérité de l'Évangile, qui demeure avec lui pour l'éternité; ainsi « l'amour véritable ne s'accroît jamais en diminuant la vérité » (63-⁠2). Troisièmement, la vérité nous bénit (1.3) : la grâce (pour notre péché), la miséricorde (pour notre misère) et la paix (pour notre séparation d'avec Dieu) découlent à égalité du Père et du Fils (répétition de <i>para</i>) uniquement dans la vérité et l'amour (63-⁠2). Quatrièmement, la vérité nous gouverne (1.4) : Jean exulte d'avoir trouvé (<i>heurēka</i>) certains enfants de la dame marchant (<i>peripateō</i>) dans la vérité, selon le commandement d'ensemble de l'Écriture reçu du Père (63-⁠2).</p><h3 class="intertitre" id="t2-2-jean-1-5-6-aimer-dans-la-verite-l-equilibre-de-l-obeissance"><span class="intertitre__ref">2 Jean 1.5-⁠6</span>Aimer dans la vérité : l'équilibre de l'obéissance</h3><p>Avant d'imposer la fermeté doctrinale, Jean prévient toute dureté sans amour : « On ne se sert pas de la vérité comme prétexte pour manquer d'amour, d'hospitalité, de bonté ou de grâce » (63-⁠3). L'appel à s'aimer les uns les autres (1.5) n'est pas un commandement nouveau en nature (<i>kainos</i>), mais le commandement reçu dès la conversion et enraciné dans la loi de l'Ancien Testament (Deutéronome 6.5; Lévitique 19.18), renouvelé toutefois par le modèle parfait de Christ, l'Esprit répandu dans nos cœurs et la lumière du Royaume déjà à l'œuvre (1 Jean 2.7-⁠8) (63-⁠3). Le verset 6 tranche toute confusion sentimentale : l'amour consiste à marcher selon les commandements de Dieu, sans antinomisme; aimer vraiment son frère, c'est agir envers lui dans l'obéissance que prescrit l'Écriture, en le relevant, en le consolant, en l'instruisant et même en le reprenant quand il pèche (63-⁠3).</p><h3 class="intertitre" id="t3-2-jean-1-7-8-demeurer-loyal-a-la-verite-face-aux-seducteurs"><span class="intertitre__ref">2 Jean 1.7-⁠8</span>Demeurer loyal à la vérité face aux séducteurs</h3><p>Parce que l'amour est borné par la vérité, on ne peut pas embrasser les faux docteurs (63-⁠3). Partout où va l'Évangile, Satan envoie de « nombreux séducteurs » (<i>planoi</i>) qui se réclament de Christ tout en détruisant la christologie : ici l'hérésie docète et cérinthienne niant que Jésus-Christ est venu en chair (1.7). MacArthur montre que faire de l'humanité de Christ une illusion ruine toute l'expiation : « Il devait être Dieu pour vaincre la mort et le péché; il devait être homme pour se substituer au pécheur » (63-⁠3). Un tel enseignant est « séducteur par rapport aux hommes; antéchrist par rapport au Seigneur » (63-⁠3). L'ordre « Prenez garde à vous-mêmes » (1.8) avertit les croyants d'un double coût : reculer spirituellement en défaisant le travail des bergers fidèles, et perdre une part de leur pleine récompense éternelle (<i>misthos</i>, cf. Colossiens 2.18; 3.24) (63-⁠3). MacArthur ajoute que quiconque exige d'être aimé sans être examiné porte la marque d'un faux prophète : aimer la vérité implique de haïr toute voie fausse (Psaume 119.104, 128) (63-⁠3).</p><p class="p-cle"><b>2 Jean 1.9-⁠11 · Rechercher la vérité : l'exclusivité de Christ et les limites de l'hospitalité</b></p><p>MacArthur consacre l'ouverture de son quatrième sermon à démontrer par Romains 1, 1 Corinthiens 1-⁠2, Actes 17, 1 Corinthiens 10, Romains 3 et 2 Thessaloniciens 1 que nul ne peut connaître Dieu ni être sauvé par la raison naturelle ou par une fausse religion en dehors du message de la croix, puis présente 2 Jean 1.9 comme le sceau définitif : « C'est la déclaration la plus forte qui soit sur l'exclusivité de l'Évangile » (63-⁠4). Aller trop loin (<i>proagō</i>), c'est dépasser ce qui est écrit (1 Corinthiens 4.6); ne pas demeurer (<i>menō</i>) dans la doctrine de Christ (à la fois son enseignement et l'enseignement qui le concerne), c'est ne pas avoir Dieu, car le Père et le Fils sont indissociables (63-⁠4). L'application pratique des versets 10 et 11 est catégorique : si un faux docteur itinérant se présente sans cette doctrine, il ne faut ni le recevoir dans sa maison ni lui adresser la salutation fraternelle (<i>chairein</i>), qui le reconnaîtrait comme frère, car même cette salutation rend participant (<i>koinōnei</i>) à ses œuvres mauvaises (63-⁠4). MacArthur précise la limite exacte de cet ordre : cela ne vise pas l'incroyant ignorant qui vient poser des questions ou entendre l'Évangile, mais l'enseignant apostat qui cherche un foyer comme plateforme de séduction (63-⁠4).</p><h3 class="intertitre" id="t4-2-jean-1-12-13-continuer-d-apprendre-la-verite-dans-la-communion-personnelle"><span class="intertitre__ref">2 Jean 1.12-⁠13</span>Continuer d'apprendre la vérité dans la communion personnelle</h3><p>Les deux derniers versets rappellent qu'un croyant n'a jamais fini d'apprendre la vérité : Jean a encore « beaucoup de choses » à transmettre, mais préfère venir parler « bouche à bouche » (<i>stoma pros stoma</i>) plutôt que par le papier et l'encre, afin que la joie soit parfaite (1.12) (63-⁠4). MacArthur lie cette plénitude de joie à la connaissance grandissante de la Parole (1 Jean 1.4; Luc 24.32; Jérémie 15.16) : l'apôtre veut discerner personnellement les besoins de la dame et de ses enfants pour leur communiquer davantage de vérité (63-⁠4). La salutation finale des enfants de la sœur élue (<i>aspazetai</i>, terme épistolaire distinct de <i>chairein</i>) scelle la chaleur familiale d'une lettre qui combat pour protéger l'amour vécu dans la vérité (63-⁠4).</p></div><p class="marge__titre">Indices du texte</p><ul class="points"><li><b>2 Jean 1.1-⁠4.</b> La concentration de cinq occurrences d'<i>alētheia</i>, l'adjectif singulier <i>eklektē</i>, la répétition de <i>para</i> au verset 3 et le parfait <i>heurēka</i> au verset 4 appuient les quatre points de MacArthur sur la vie dans la vérité (63-⁠2).</li><li><b>2 Jean 1.5-⁠6.</b> La requête <i>erōtō se</i> suivie de la définition explicite <i>hautē estin hē agapē, hina peripatōmen kata tas entolas autou</i> établit l'équilibre entre amour fraternel et obéissance aux commandements (63-⁠3).</li><li><b>2 Jean 1.7.</b> Le participe présent <i>mē homologountes Iēsoun Christon erchomenon en sarki</i> et les deux titres avec article <i>ho planos kai ho antichristos</i> fondent l'identification précise de la menace christologique (63-⁠3).</li><li><b>2 Jean 1.8.</b> L'impératif présent <i>blepete heautous</i> et la finale opposant la perte du travail accompli à <i>misthon plērē</i> (« une pleine récompense ») soutiennent l'avertissement sur la perte de récompense éternelle (63-⁠3).</li><li><b>2 Jean 1.9.</b> L'antithèse <i>ho proagōn kai mē menōn ... Theon ouk echei</i> contre <i>ho menōn ... kai ton Patera kai ton Huion echei</i> porte la thèse de l'exclusivité de la doctrine de Christ (63-⁠4).</li><li><b>2 Jean 1.10-⁠12.</b> La conditionnelle <i>ei tis erchetai</i>, les deux impératifs négatifs sur l'accueil et <i>chairein</i>, le motif <i>koinōnei</i> (1.11) et le contraste <i>dia chartou kai melanos</i> / <i>stoma pros stoma</i> (1.12) appuient la discipline d'hospitalité et la valeur irremplaçable de l'instruction face à face (63-⁠4).</li></ul></div></div>
+</article>
+<div class="divider" aria-hidden="true"><span>◆</span></div>
+<article class="section reveal" id="renvois">
+<header class="sec-head"><p class="kicker">Échos bibliques</p><h2 class="sec-title">Renvois et passages parallèles</h2><p class="ref">Huit passages</p></header>
+<p class="lead">Huit passages éclairent le texte.</p><div class="renvois"><article class="renvoi"><div class="renvoi__head"><span class="renvoi__ref">3 Jean 1.1-⁠15</span><span class="renvoi__tag">Parallèle direct</span></div><p class="renvoi__desc">Lettre jumelle adressée à Gaïus par « l'ancien » avec les mêmes motifs (« aimer dans la vérité », « marcher dans la vérité », « encre » et « bouche à bouche ») : elle complète 2 Jean en montrant qui recevoir et soutenir pour devenir ouvrier avec la vérité (63-⁠1).</p></article><article class="renvoi"><div class="renvoi__head"><span class="renvoi__ref">1 Jean 2.18-⁠26 et 4.1-⁠3</span><span class="renvoi__tag">Parallèle direct</span></div><p class="renvoi__desc">Exposition plus étendue de la même crise : les « plusieurs antéchrists » et « faux prophètes » qui nient l'incarnation de Jésus-Christ et perdent ainsi le Père avec le Fils (63-⁠1, 63-⁠3, 63-⁠4).</p></article><article class="renvoi"><div class="renvoi__head"><span class="renvoi__ref">1 Jean 2.7-⁠8 et 5.1-⁠3</span><span class="renvoi__tag">Parallèle direct</span></div><p class="renvoi__desc">MacArthur renvoie directement à ces textes pour expliquer le commandement à la fois ancien et nouveau (1.5) et le lien entre l'amour pour les enfants de Dieu et l'observation de ses commandements (1.6) (63-⁠2, 63-⁠3).</p></article><article class="renvoi"><div class="renvoi__head"><span class="renvoi__ref">1 Corinthiens 4.6</span><span class="renvoi__tag">Lien thématique</span></div><p class="renvoi__desc">« Ne pas aller au-delà de ce qui est écrit » : verset clé cité par MacArthur pour définir le verbe <i>proagō</i> en 2 Jean 1.9 et fixer la borne de la révélation scripturaire (63-⁠4).</p></article><article class="renvoi"><div class="renvoi__head"><span class="renvoi__ref">2 Timothée 3.5-⁠6 et Tite 1.9</span><span class="renvoi__tag">Lien thématique</span></div><p class="renvoi__desc">Les anciens gardent l'Église par la saine doctrine (Tite 1.9), ce qui pousse les faux docteurs à s'introduire dans les maisons (2 Timothée 3.6) : MacArthur relie ces deux textes à l'avertissement de 2 Jean 1.10 (63-⁠4).</p></article><article class="renvoi"><div class="renvoi__head"><span class="renvoi__ref">Colossiens 2.18 et 3.24</span><span class="renvoi__tag">Lien thématique</span></div><p class="renvoi__desc">Paul met en garde contre ceux qui ravissent le prix et promet « l'héritage pour récompense » : MacArthur les rapproche de 2 Jean 1.8 pour éclairer la perte de récompense liée à la séduction doctrinale (63-⁠3).</p></article><article class="renvoi"><div class="renvoi__head"><span class="renvoi__ref">Psaume 119.104, 128</span><span class="renvoi__tag">Arrière-plan AT</span></div><p class="renvoi__desc">« Par tes ordonnances je deviens intelligent, aussi je hais toute voie de mensonge » : cité par MacArthur en 63-⁠3 pour montrer que la loyauté envers la vérité implique une sainte aversion pour l'erreur.</p></article><article class="renvoi"><div class="renvoi__head"><span class="renvoi__ref">Nombres 12.8</span><span class="renvoi__tag">Arrière-plan AT</span></div><p class="renvoi__desc">« Je lui parle bouche à bouche » : MacArthur rapproche l'expression biblique de <i>stoma pros stoma</i> en 2 Jean 1.12 pour souligner la richesse de l'instruction personnelle face à face (63-⁠4).</p></article></div>
+</article>
+<div class="divider" aria-hidden="true"><span>◆</span></div>
+<article class="section reveal" id="themes">
+<header class="sec-head"><p class="kicker">Doctrine</p><h2 class="sec-title">Thèmes théologiques</h2><p class="ref">Cinq axes</p></header>
+<p class="lead">Pour chaque thème, ce que le texte affirme, puis ce qu'il demande à l'assemblée.</p><div class="themes"><section class="theme"><h3 class="theme__title">La vérité qui unit, habite, bénit et gouverne le croyant</h3><div class="theme__grid"><div class="theme__part"><p class="theme__label">Dans le texte</p><p>Jean et tous ceux qui ont connu la vérité aiment la dame et ses enfants « dans la vérité », « à cause de la vérité qui demeure en nous, et qui sera avec nous pour l’éternité »; la grâce, la miséricorde et la paix viennent du Père et du Fils « dans la vérité et l’amour », et les enfants fidèles « marchent dans la vérité » (1.1-⁠4).</p></div><div class="theme__part"><p class="theme__label">Ancrage doctrinal</p><p>MacArthur expose ces quatre versets comme la charte de la vie chrétienne dans la sphère de la vérité révélée : unité véritable, habitation permanente par l'Esprit, bénédictions trinitaires et obéissance quotidienne (63-⁠2). Rattachement : bibliologie (autorité et permanence de la Parole) et pneumatologie (illumination de l'Esprit, 1 Jean 2.20, 27), dans <i>Biblical Doctrine</i>.</p></div><div class="theme__part"><p class="theme__label">Révélation progressive</p><p>Enracinée dans le Dieu de vérité de l'Ancien Testament et incarnée en Jésus-Christ (Jean 1.14; 14.6), la vérité devient après la Pentecôte le lien vivant et permanent qui unit des croyants même étrangers les uns aux autres.</p></div><div class="theme__part theme__part--app"><p class="theme__label">Pour votre assemblée</p><p>La communion fraternelle authentique repose sur la foi commune dans l'Évangile révélé, et non sur des affinités humaines ou institutionnelles; elle se vérifie dans une marche quotidienne réglée par l'Écriture (63-⁠2).</p></div></div></section><section class="theme"><h3 class="theme__title">L'élection personnelle et la pleine divinité du Fils dans la salutation</h3><div class="theme__grid"><div class="theme__part"><p class="theme__label">Dans le texte</p><p>Jean s'adresse à « Kyria l’élue » (1.1) et transmet les salutations de « ta sœur l’élue » (1.13); il place la source de la grâce, de la miséricorde et de la paix « de la part de Dieu le Père et de la part de Jésus-Christ, le Fils du Père » (1.3).</p></div><div class="theme__part"><p class="theme__label">Ancrage doctrinal</p><p>MacArthur voit dans l'usage naturel et singulier d'<i>eklektē</i> l'affirmation sans gêne de l'élection souveraine et personnelle au salut, et dans la répétition de <i>para</i> devant le Père et le Fils une confession trinitaire de la pleine divinité de Jésus-Christ sans confusion des personnes (63-⁠2). Rattachement : sotériologie (élection inconditionnelle) et théologie propre / christologie (Trinité et déité du Fils), dans <i>Biblical Doctrine</i>.</p></div><div class="theme__part"><p class="theme__label">Révélation progressive</p><p>La désignation d'Israël comme peuple élu et la révélation néotestamentaire des élus choisis en Christ avant la fondation du monde (Éphésiens 1.4; Tite 1.1; 1 Pierre 1.1) se reflètent ici dans une simple salutation épistolaire.</p></div><div class="theme__part theme__part--app"><p class="theme__label">Pour votre assemblée</p><p>Les doctrines de l'élection et de la divinité de Christ ne sont pas des abstractions de manuel : elles nourrissent l'assurance, l'humilité et la louange jusque dans les salutations ordinaires entre chrétiens (63-⁠2).</p></div></div></section><section class="theme"><h3 class="theme__title">L'amour biblique défini par l'obéissance aux commandements</h3><div class="theme__grid"><div class="theme__part"><p class="theme__label">Dans le texte</p><p>Jean prie la dame « que nous nous aimions les uns les autres », puis définit aussitôt cet amour : « Et l’amour consiste à marcher selon ses commandements » (1.5-⁠6).</p></div><div class="theme__part"><p class="theme__label">Ancrage doctrinal</p><p>MacArthur rappelle que les commandements de Dieu sont la définition même de l'amour envers Dieu et envers le prochain : il n'existe aucun antinomisme dans l'amour chrétien, et la vérité ne sert jamais de prétexte à la dureté (63-⁠3). Rattachement : sanctification progressive (l'obéissance engendrée par l'Esprit, Romains 5.5; 13.8-⁠10), dans <i>Biblical Doctrine</i>.</p></div><div class="theme__part"><p class="theme__label">Révélation progressive</p><p>Le commandement ancien de la loi (Deutéronome 6.5; Lévitique 19.18), accompli et illustré en Christ (Jean 13.34), est désormais vécu dans la lumière du Royaume inauguré et par la puissance du Saint-Esprit (63-⁠3).</p></div><div class="theme__part theme__part--app"><p class="theme__label">Pour votre assemblée</p><p>Aimer ses frères ne consiste pas à flatter ou à fermer les yeux sur le péché, mais à obéir aux commandements mutuels de l'Écriture : soutenir, consoler, enseigner et reprendre avec grâce (63-⁠3).</p></div></div></section><section class="theme"><h3 class="theme__title">La christologie incarnée comme ligne de partage du salut et de la récompense</h3><div class="theme__grid"><div class="theme__part"><p class="theme__label">Dans le texte</p><p>Les séducteurs « ne déclarent pas publiquement que Jésus-Christ est venu en chair » (1.7); les croyants doivent veiller afin de recevoir « une pleine récompense » (1.8); « Quiconque va plus loin et ne demeure pas dans la doctrine de Christ n’a point Dieu; celui qui demeure dans cette doctrine a le Père et le Fils » (1.9).</p></div><div class="theme__part"><p class="theme__label">Ancrage doctrinal</p><p>MacArthur souligne que l'humanité véritable et la divinité pleine de Jésus-Christ sont indispensables à son œuvre substitutive, et que demeurer dans la doctrine biblique de Christ est la condition exclusive pour posséder Dieu (63-⁠3, 63-⁠4). Il distingue nettement la perte de récompense éternelle pour un croyant séduit (1.8) de l'absence totale de salut chez le faux docteur apostat (1.9) (63-⁠3, 63-⁠4). Rattachement : christologie (incarnation et expiation pénale substitutive), sotériologie (exclusivité de Christ) et eschatologie (récompenses des croyants), dans <i>Biblical Doctrine</i>.</p></div><div class="theme__part"><p class="theme__label">Révélation progressive</p><p>En continuité directe avec Jean 14.6, Actes 4.12 et 1 Jean 2.22-⁠23, le verset 9 ferme la porte à toute prétention de connaître Dieu en dehors du Christ historique et biblique.</p></div><div class="theme__part theme__part--app"><p class="theme__label">Pour votre assemblée</p><p>La vigilance doctrinale protège à la fois la pureté de l'Évangile dans l'Église et la fidélité qui conduira le croyant à recevoir une pleine récompense devant Christ (63-⁠3, 63-⁠4).</p></div></div></section><section class="theme"><h3 class="theme__title">Les frontières de l'hospitalité chrétienne et la croissance dans la vérité</h3><div class="theme__grid"><div class="theme__part"><p class="theme__label">Dans le texte</p><p>Ne pas recevoir dans sa maison ni saluer celui qui n'apporte pas la doctrine de Christ, car le saluer rend participant à ses mauvaises œuvres (1.10-⁠11); espérer venir parler de vive voix pour que la joie soit parfaite (1.12).</p></div><div class="theme__part"><p class="theme__label">Ancrage doctrinal</p><p>MacArthur établit que la saine doctrine est la mesure de l'hospitalité : aucune caution ni plateforme ne doit être offerte aux faux enseignants, alors que l'accueil évangélique des incroyants demeure entier (63-⁠4). La lettre s'achève sur la nécessité de continuer d'apprendre la vérité dans la communion personnelle pour connaître la plénitude de joie (63-⁠4). Rattachement : ecclésiologie (séparation doctrinale et édification mutuelle) dans <i>Biblical Doctrine</i>.</p></div><div class="theme__part"><p class="theme__label">Révélation progressive</p><p>2 Jean pose la borne négative de l'hospitalité face aux loups déguisés (Actes 20.29; Tite 3.10), que 3 Jean équilibre en prescrivant le soutien généreux des ouvriers fidèles partis pour le Nom (63-⁠1).</p></div><div class="theme__part theme__part--app"><p class="theme__label">Pour votre assemblée</p><p>Protéger son foyer contre les faux docteurs (visites, livres, médias) tout en cultivant une communion locale centrée sur l'apprentissage de l'Écriture garde intactes la joie et la pureté de l'assemblée (63-⁠2, 63-⁠4).</p></div></div></section></div>
+</article>
+<div class="divider" aria-hidden="true"><span>◆</span></div>
+<article class="section section--conclusion reveal" id="reflexion">
+<header class="sec-head"><p class="kicker">Vers la chaire</p><h2 class="sec-title">Pistes de réflexion</h2><p class="ref">Sept questions</p></header>
+<p class="lead">Non des réponses toutes faites, mais les tensions que la prédication devra tenir.</p><ol class="questions"><li>En 1.1, Jean nomme naturellement une croyante « élue » sans longue explication (63-⁠2) : pourquoi la doctrine biblique de l'élection suscite-t-elle tant de gêne aujourd'hui, et comment la présenter comme une source d'humilité et d'assurance?</li><li>Au verset 3, la grâce, la miséricorde et la paix viennent conjointement du Père et du Fils « dans la vérité et l'amour » : comment votre assemblée garde-t-elle unis ces deux pôles sans sacrifier l'amour au zèle doctrinal ni la vérité au sentimentalisme?</li><li>Les versets 5 et 6 définissent l'amour fraternel par la marche selon les commandements : quels commandements précis de l'Écriture envers les frères (consoler, reprendre, instruire, secourir) sont les plus négligés dans votre Église locale?</li><li>Au verset 7, nier que Jésus-Christ est venu en chair détruit la possibilité même de la croix substitutive (63-⁠3) : quels enseignements contemporains se réclamant du nom de Jésus altèrent aujourd'hui sa personne ou son œuvre de manière tout aussi fatale?</li><li>Au verset 8, comment distinguer clairement devant l'assemblée la perte du fruit du travail et d'une part de récompense éternelle d'une perte du salut, tout en conservant le sérieux solennel de l'avertissement de Jean?</li><li>Au verset 9, <i>proagō</i> vise ceux qui « vont plus loin » que ce qui est écrit (1 Corinthiens 4.6; 63-⁠4) : quelles modes théologiques ou prétendues « nouvelles révélations » menacent aujourd'hui de pousser des croyants au-delà de l'Écriture?</li><li>Comment appliquer concrètement les versets 10 et 11 à l'ère d'Internet et des médias chrétiens, en fermant fermement la porte aux faux docteurs sans jamais la fermer aux incroyants qui cherchent sincèrement à comprendre l'Évangile (63-⁠4)?</li></ol>
+</article>
+
+</main>
+
+<footer class="footer">
+  <p class="footer__church">André-Guy Bruneau</p>
+  <p class="footer__line">Recherche exégétique · 2 Jean 1 · 5 décembre 2026</p>
+  <p class="footer__line">Citations bibliques : Nouvelle Édition de Genève 1979 (NEG)</p>
+  <p class="footer__line"><a href="Recherche-MacArthur-2-Jean-1.pdf" target="_blank" rel="noopener">Version PDF&nbsp;↗</a></p>
+  <p class="footer__sdg">Soli Deo Gloria</p>
+</footer>
+
+<script>
+  // Barre de progression de lecture
+  var progress = document.getElementById('progress');
+  var navProgress = document.getElementById('navProgress');
+  var nav = document.getElementById('nav');
+  var hero = document.getElementById('hero');
+
+  function onScroll(){
+    var h = document.documentElement;
+    var max = h.scrollHeight - h.clientHeight;
+    var pct = max > 0 ? (h.scrollTop || document.body.scrollTop) / max * 100 : 0;
+    progress.style.width = pct + '%';
+    if (navProgress) navProgress.style.width = pct + '%';
+  }
+  window.addEventListener('scroll', onScroll, {passive:true});
+  onScroll();
+
+  // Apparition de la navigation après le hero
+  if ('IntersectionObserver' in window){
+    var navObs = new IntersectionObserver(function(entries){
+      entries.forEach(function(e){
+        if (e.isIntersecting) nav.classList.remove('show');
+        else nav.classList.add('show');
+      });
+    }, {rootMargin:'-70px 0px 0px 0px'});
+    navObs.observe(hero);
+
+    // Révélation au défilement
+    var revObs = new IntersectionObserver(function(entries){
+      entries.forEach(function(e){
+        if (e.isIntersecting){ e.target.classList.add('in'); revObs.unobserve(e.target); }
+      });
+    }, {rootMargin:'0px 0px -12% 0px'}); // pas de threshold : une section plus haute que 8 écrans n'atteindrait jamais 12 %
+    document.querySelectorAll('.reveal').forEach(function(el){ revObs.observe(el); });
+
+    // Section en cours : lien de navigation marqué (classe « actif », mise en forme par la page)
+    var liens = {};
+    document.querySelectorAll('.nav__links a').forEach(function(a){ liens[a.getAttribute('href').slice(1)] = a; });
+    var secObs = new IntersectionObserver(function(entries){
+      entries.forEach(function(e){
+        var a = liens[e.target.id];
+        if (!e.isIntersecting || !a) return;
+        Object.keys(liens).forEach(function(k){ liens[k].classList.remove('actif'); liens[k].removeAttribute('aria-current'); });
+        a.classList.add('actif'); a.setAttribute('aria-current', 'location');
+        var barre = a.parentNode;
+        barre.scrollLeft = a.offsetLeft - (barre.clientWidth - a.offsetWidth) / 2;
+      });
+    }, {rootMargin:'-40% 0px -55% 0px'});
+    document.querySelectorAll('main > article[id]').forEach(function(s){ secObs.observe(s); });
+
+    // Intertitre en cours : entrée du sommaire local marquée (classe « actif »)
+    var entrees = {};
+    document.querySelectorAll('.sommaire a').forEach(function(a){ entrees[a.getAttribute('href').slice(1)] = a; });
+    var titObs = new IntersectionObserver(function(entries){
+      entries.forEach(function(e){
+        if (!e.isIntersecting) return;
+        Object.keys(entrees).forEach(function(k){ entrees[k].classList.remove('actif'); });
+        entrees[e.target.id].classList.add('actif');
+      });
+    }, {rootMargin:'0px 0px -70% 0px'});
+    document.querySelectorAll('.intertitre[id]').forEach(function(t){ if (entrees[t.id]) titObs.observe(t); });
+  } else {
+    document.querySelectorAll('.reveal').forEach(function(el){ el.classList.add('in'); });
+  }
+</script>
+</body>
+</html>
