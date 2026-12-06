@@ -1,0 +1,835 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Apocalypse 19 · Les Alléluia célestes, les noces de l&#x27;Agneau et le retour glorieux du Roi · Recherche exégétique</title>
+<meta name="description" content="Recherche exégétique de Apocalypse 19 dans la perspective de John MacArthur : Les Alléluia célestes, les noces de l&#x27;Agneau et le retour glorieux du Roi.">
+<meta name="author" content="André-Guy Bruneau">
+<style>
+  :root{
+    /* ---- Palette Noir + orange ---- */
+    --nuit:#0a0a0a;        /* fond noir profond */
+    --nuit-1:#121212;
+    --nuit-2:#1b1b1b;      /* panneaux */
+    --encre:#f3f0ec;       /* texte principal, contraste élevé */
+    --encre-doux:#c9c2ba;  /* texte secondaire, demeure lisible */
+    --or:#e8843c;          /* orange chaud (accent principal) */
+    --or-clair:#f6a85c;
+    --feuille:#f0b659;     /* ambre lumineux (accent secondaire) */
+    --feuille-vif:#f7c97a;
+    --filet:rgba(232,132,60,.28);
+    --filet-fort:rgba(232,132,60,.52);
+    /* Largeur de contenu proportionnelle : ~80% de l'écran sur grand écran,
+       plancher 58rem pour que mobile/tablette gardent une lecture confortable */
+    --max:max(58rem,80vw);
+  }
+
+  *{box-sizing:border-box;}
+  html{
+    scroll-behavior:smooth;-webkit-text-size-adjust:100%;
+    scrollbar-color:var(--or) var(--nuit);scrollbar-width:thin;
+  }
+
+  body{
+    margin:0;
+    font-family:"EB Garamond",Georgia,"Times New Roman",serif;
+    /* Lecture confortable pour personnes aînées : grands caractères, interligne aéré */
+    font-size:clamp(1.2rem,.95rem + .85vw,1.45rem);
+    line-height:1.85;
+    color:var(--encre);
+    background:var(--nuit);
+    background-image:
+      radial-gradient(120% 80% at 50% -10%, rgba(240,182,89,.10), transparent 55%),
+      radial-gradient(90% 60% at 85% 8%, rgba(232,132,60,.06), transparent 60%),
+      radial-gradient(100% 70% at 12% 35%, rgba(232,132,60,.05), transparent 58%);
+    background-attachment:fixed;
+    overflow-x:hidden;
+  }
+
+  /* Grain de parchemin, très discret pour ne pas gêner la lecture */
+  .grain{
+    position:fixed;inset:0;z-index:3;pointer-events:none;
+    opacity:.03;mix-blend-mode:overlay;
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+  /* Voile sombre sur les bords, pour la profondeur */
+  .vignette{
+    position:fixed;inset:0;z-index:1;pointer-events:none;
+    background:radial-gradient(135% 105% at 50% 35%, transparent 56%, rgba(0,0,0,.42) 100%);
+  }
+
+  a{color:var(--feuille);text-decoration:none;}
+  a:focus-visible,.nav__links a:focus-visible{outline:2px solid var(--or);outline-offset:3px;border-radius:3px;}
+
+  ::selection{background:rgba(232,132,60,.34);color:#fff;}
+  ::-webkit-scrollbar{width:12px;}
+  ::-webkit-scrollbar-track{background:var(--nuit);}
+  ::-webkit-scrollbar-thumb{background:linear-gradient(var(--or),#7a4218);border:3px solid var(--nuit);border-radius:10px;}
+  ::-webkit-scrollbar-thumb:hover{background:var(--or-clair);}
+
+  /* ---- Barre de progression ---- */
+  .progress{
+    position:fixed;top:0;left:0;height:3px;width:0;z-index:60;
+    background:linear-gradient(90deg,var(--or),var(--or-clair),var(--feuille));
+    box-shadow:0 0 12px rgba(232,132,60,.6);
+    transition:width .1s linear;
+  }
+
+  /* ---- Navigation ---- */
+  .nav{
+    position:fixed;top:0;left:0;right:0;z-index:50;
+    display:flex;align-items:center;gap:1.5rem;
+    padding:.85rem clamp(1rem,4vw,2.5rem);
+    background:rgba(10,10,10,.82);
+    backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);
+    border-bottom:1px solid var(--filet);
+    transform:translateY(-110%);
+    transition:transform .45s cubic-bezier(.2,.7,.2,1);
+  }
+  .nav.show{transform:translateY(0);}
+  /* Barre de progression de lecture, intégrée au bas de la navigation */
+  .nav__progress{
+    position:absolute;left:0;bottom:-1px;height:2px;width:0;
+    background:linear-gradient(90deg,var(--or),var(--or-clair),var(--feuille));
+    box-shadow:0 0 10px rgba(232,132,60,.55);
+    transition:width .1s linear;
+  }
+  .nav__logo{
+    flex:none;display:block;
+  }
+  .nav__logo img{height:clamp(2.2rem,2rem + 1vw,2.9rem);width:auto;display:block;}
+  .nav__brand{
+    font-family:"Cormorant Garamond",serif;font-size:1.55rem;font-weight:600;
+    letter-spacing:.16em;text-transform:uppercase;color:var(--or-clair);
+    white-space:nowrap;
+  }
+  .nav__links{
+    display:flex;gap:.15rem;margin-left:auto;
+    overflow-x:auto;scrollbar-width:none;-ms-overflow-style:none;
+  }
+  .nav__links::-webkit-scrollbar{display:none;}
+  .nav__links a{
+    position:relative;
+    font-size:.86rem;letter-spacing:.14em;text-transform:uppercase;
+    color:var(--encre-doux);padding:.5rem .8rem;border-radius:2px;
+    white-space:nowrap;transition:color .25s;
+  }
+  .nav__links a::after{
+    content:"";position:absolute;left:.8rem;right:.8rem;bottom:.18rem;height:1px;
+    background:var(--or);transform:scaleX(0);transform-origin:left;transition:transform .3s;
+  }
+  .nav__links a:hover{color:var(--or-clair);}
+  .nav__links a:hover::after{transform:scaleX(1);}
+
+  /* ---- Hero / page-titre ---- */
+  .hero{
+    position:relative;min-height:100svh;
+    display:flex;flex-direction:column;align-items:center;justify-content:center;
+    text-align:center;padding:6rem 1.4rem 4rem;
+  }
+  .hero__frame{
+    position:absolute;inset:clamp(.9rem,3.5vw,2.4rem);
+    border:1px solid var(--filet);pointer-events:none;
+    opacity:0;animation:frameIn 1.5s ease .15s forwards;
+  }
+  .hero__frame::before,.hero__frame::after{
+    content:"";position:absolute;width:16px;height:16px;
+  }
+  .hero__frame::before{top:-1px;left:-1px;border-top:2px solid var(--or);border-left:2px solid var(--or);}
+  .hero__frame::after{bottom:-1px;right:-1px;border-bottom:2px solid var(--or);border-right:2px solid var(--or);}
+
+  .hero__kicker{
+    font-size:clamp(.85rem,.65rem + .6vw,1rem);
+    letter-spacing:.42em;text-transform:uppercase;
+    color:var(--or);margin:0 0 .2em .42em;
+  }
+  .hero__title{
+    font-family:"Cormorant Garamond",serif;
+    font-weight:600;
+    font-size:clamp(3.8rem,8vw + 1rem,9rem);
+    line-height:1;letter-spacing:.04em;margin:0;
+    /* Espace bas/côtés pour que les jambages du J et du q ne soient pas rognés par background-clip:text */
+    padding:.06em .08em .2em;
+    background:linear-gradient(176deg,#f9e1bb 0%,var(--or-clair) 45%,var(--or) 100%);
+    -webkit-background-clip:text;background-clip:text;
+    color:transparent;-webkit-text-fill-color:transparent;
+    filter:drop-shadow(0 0 34px rgba(240,182,89,.30)) drop-shadow(0 2px 3px rgba(0,0,0,.5));
+  }
+  .ornament{
+    display:flex;align-items:center;justify-content:center;gap:1rem;
+    margin:1.7rem 0;color:var(--or);width:min(22rem,80%);
+  }
+  .ornament::before,.ornament::after{
+    content:"";height:1px;flex:1;
+    background:linear-gradient(90deg,transparent,var(--filet-fort),transparent);
+  }
+  .ornament span{font-size:.8rem;}
+
+  .hero__verse{
+    font-family:"Cormorant Garamond",serif;font-style:italic;
+    font-weight:500;
+    font-size:clamp(1.5rem,1.1rem + 1.5vw,2.25rem);
+    line-height:1.55;color:var(--encre);
+    max-width:max(46rem,72vw);margin:0 auto;
+    text-wrap:balance;
+  }
+  .hero__verse .q{color:var(--or);font-style:normal;}
+  .hero__ref{
+    margin-top:1.7rem;font-size:.95rem;letter-spacing:.28em;
+    text-transform:uppercase;color:var(--or);
+  }
+  .hero__series{
+    margin-top:2.6rem;font-size:.88rem;letter-spacing:.28em;
+    text-transform:uppercase;color:var(--encre-doux);
+  }
+  .hero__series b{color:var(--feuille);font-weight:600;}
+  .scrollcue{
+    position:absolute;bottom:1.7rem;left:50%;transform:translateX(-50%);
+    color:var(--or);font-size:1.3rem;opacity:.75;
+    animation:bob 2.4s ease-in-out infinite;
+  }
+  @keyframes bob{0%,100%{transform:translate(-50%,0);}50%{transform:translate(-50%,7px);}}
+
+  /* Entrée orchestrée du hero (douce) */
+  @keyframes riseIn{from{opacity:0;transform:translateY(18px);}to{opacity:1;transform:none;}}
+  @keyframes frameIn{from{opacity:0;}to{opacity:1;}}
+  .hero__kicker,.hero__title,.ornament,.hero__verse,.hero__ref,.hero__series,.hero__meta{
+    opacity:0;animation:riseIn .95s cubic-bezier(.2,.7,.2,1) forwards;
+  }
+  .hero__kicker{animation-delay:.15s;}
+  .hero__title{animation-delay:.3s;}
+  .ornament{animation-delay:.6s;}
+  .hero__verse{animation-delay:.75s;}
+  .hero__ref{animation-delay:1s;}
+  .hero__series{animation-delay:1.15s;}
+  .hero__meta{animation-delay:1.3s;}
+
+  /* ---- Sections ---- */
+  main{position:relative;z-index:2;}
+  .section{
+    max-width:var(--max);margin:0 auto;
+    padding:clamp(3.5rem,9vw,7rem) clamp(1.4rem,5vw,2rem);
+    scroll-margin-top:5rem;
+  }
+  .sec-head{text-align:center;margin-bottom:2.8rem;}
+  .sec-num{
+    display:flex;align-items:center;justify-content:center;gap:1rem;
+    font-family:"Cormorant Garamond",serif;font-weight:500;
+    font-size:clamp(2.8rem,2rem + 3vw,4.2rem);line-height:1;
+    color:var(--or);letter-spacing:.05em;margin-bottom:.4rem;
+    filter:drop-shadow(0 0 22px rgba(232,132,60,.28));
+  }
+  .sec-num::before,.sec-num::after{
+    content:"";width:clamp(1.6rem,6vw,3rem);height:1px;
+    background:linear-gradient(90deg,transparent,var(--filet-fort));
+  }
+  .sec-num::after{background:linear-gradient(90deg,var(--filet-fort),transparent);}
+  .kicker{
+    font-size:.95rem;letter-spacing:.3em;text-transform:uppercase;
+    color:var(--or);margin:0 0 .65rem;
+  }
+  .sec-title{
+    font-family:"Cormorant Garamond",serif;font-weight:600;
+    font-size:clamp(2.1rem,1.4rem + 2.6vw,3.2rem);line-height:1.12;
+    color:var(--encre);margin:0;text-wrap:balance;
+  }
+  .sec-head .sec-title::after{
+    content:"";display:block;width:2.6rem;height:1px;
+    background:var(--filet-fort);margin:1.2rem auto 0;
+  }
+  .ref{
+    margin:1rem 0 0;font-size:.92rem;letter-spacing:.2em;
+    text-transform:uppercase;color:var(--encre-doux);
+  }
+
+  .lead{
+    font-size:1.22em;line-height:1.72;color:#faf3ec;
+    font-weight:500;
+    border-left:3px solid var(--or);
+    padding-left:1.3rem;margin:0 0 2.2rem;
+    text-wrap:pretty;
+  }
+  .section p{margin:0 0 1.45rem;text-wrap:pretty;}
+  .section .body p:first-of-type::first-letter{
+    font-family:"Cormorant Garamond",serif;font-weight:600;
+    float:left;font-size:3.6em;line-height:.66;
+    padding:.06em .14em 0 0;margin-top:.04em;
+    color:var(--or-clair);
+    text-shadow:0 0 22px rgba(232,132,60,.32);
+  }
+
+  /* ---- Points de forme structurés (repérage rapide) ---- */
+  .points{list-style:none;margin:0 0 2.2rem;padding:0;}
+  .points li{
+    position:relative;margin:0 0 1.5rem;padding-left:2rem;
+    text-wrap:pretty;
+  }
+  .points li:last-child{margin-bottom:0;}
+  .points li::before{
+    content:"\25C6";position:absolute;left:.2rem;top:.55em;
+    font-size:.6em;color:var(--or);
+    filter:drop-shadow(0 0 8px rgba(232,132,60,.4));
+  }
+  .points b{color:var(--or-clair);font-weight:600;}
+
+  /* ---- Texte souligné (mise en évidence) ; ajouter .italique pour l'italique ---- */
+  .surligne{
+    text-decoration:underline;
+    text-decoration-color:var(--or);
+    text-decoration-thickness:.08em;
+    text-underline-offset:.18em;
+  }
+  .surligne.italique{font-style:italic;}
+
+  /* ---- Texte justifié (lecture confortable, gauche et droite) ----
+     `.section > p` et `.section .body p` visent le corps du texte sans
+     toucher aux titres : les <p> de .sec-head sont des petits-enfants
+     de .section et restent donc centrés. */
+  .lead,.points li,.section > p,.section .body p{
+    text-align:justify;-webkit-hyphens:auto;hyphens:auto;
+  }
+
+  /* ---- Versets ---- */
+  .verses{margin:2.4rem 0;}
+  .verse{
+    position:relative;margin:0 0 1.1rem;
+    padding:1.3rem 1.4rem 1.3rem 1.6rem;
+    background:linear-gradient(180deg,rgba(232,132,60,.07),rgba(232,132,60,.03));
+    border:1px solid var(--filet);border-left:3px solid var(--or);
+    border-radius:0 5px 5px 0;
+    transition:border-left-color .3s,transform .3s,background .3s;
+  }
+  .verse:hover{border-left-color:var(--or-clair);transform:translateX(3px);}
+  .verse__text{
+    font-family:"Cormorant Garamond",serif;font-style:italic;
+    font-size:1.25em;line-height:1.55;color:var(--encre);margin:0;
+  }
+  .verse__text::before{content:"\201C";color:var(--or);font-size:1.1em;}
+  .verse__text::after{content:"\201D";color:var(--or);font-size:1.1em;}
+  .verse__ref{
+    display:block;margin-top:.8rem;
+    font-family:"EB Garamond",serif;font-style:normal;
+    font-size:.82rem;letter-spacing:.2em;text-transform:uppercase;
+    color:var(--or);
+  }
+
+  /* ---- Séparateur ---- */
+  .divider{
+    display:flex;align-items:center;justify-content:center;gap:1.4rem;
+    max-width:var(--max);margin:0 auto;
+    padding:0 2rem;color:var(--or);
+  }
+  .divider::before,.divider::after{
+    content:"";height:1px;width:min(7rem,22%);
+    background:linear-gradient(90deg,transparent,var(--filet-fort),transparent);
+  }
+  .divider span{font-size:.8rem;}
+
+  /* Variantes intro / conclusion */
+  .section--intro .sec-title,.section--conclusion .sec-title{color:var(--or-clair);}
+
+  /* ---- Pied de page ---- */
+  .footer{
+    position:relative;z-index:2;text-align:center;
+    border-top:1px solid var(--filet);
+    margin-top:2rem;padding:3.6rem 1.4rem 3.2rem;
+    background:linear-gradient(180deg,transparent,rgba(16,16,16,.7));
+  }
+  .footer__logo{
+    display:block;width:auto;
+    height:clamp(5rem,12vw,7rem);
+    margin:0 auto 1.6rem;
+  }
+  .footer__church{
+    font-family:"Cormorant Garamond",serif;font-size:1.7rem;font-weight:600;
+    letter-spacing:.04em;color:var(--encre);margin:0 0 .3rem;
+  }
+  .footer__line{font-size:1rem;color:var(--encre-doux);margin:.2rem 0;}
+  .footer__sdg{
+    margin-top:1.8rem;font-size:.86rem;letter-spacing:.36em;
+    text-transform:uppercase;color:var(--or);
+  }
+
+  /* ---- Révélation au défilement (groupes de contenu en cascade douce) ---- */
+  .reveal > *{
+    opacity:0;transform:translateY(16px);
+    transition:opacity .75s ease,transform .75s cubic-bezier(.2,.7,.2,1);
+  }
+  .reveal.in > *{opacity:1;transform:none;}
+  .reveal.in > *:nth-child(1){transition-delay:.04s;}
+  .reveal.in > *:nth-child(2){transition-delay:.13s;}
+  .reveal.in > *:nth-child(3){transition-delay:.22s;}
+  .reveal.in > *:nth-child(4){transition-delay:.31s;}
+  .reveal.in > *:nth-child(5){transition-delay:.40s;}
+  .reveal.in > *:nth-child(6){transition-delay:.49s;}
+
+  @media (max-width:560px){
+    .nav__brand{font-size:1.3rem;}
+    .lead{padding-left:1rem;}
+  }
+  @media (prefers-reduced-motion:reduce){
+    html{scroll-behavior:auto;}
+    .reveal > *{opacity:1;transform:none;transition:none;}
+    .scrollcue{animation:none;}
+    .hero__kicker,.hero__title,.ornament,.hero__verse,.hero__ref,.hero__series,.hero__meta,.hero__frame{
+      opacity:1;animation:none;
+    }
+  }
+
+  /* ============================================================
+     COMPOSANTS PROPRES À LA PAGE DE RECHERCHE
+     (s'ajoutent au gabarit, dans le même langage visuel)
+     ============================================================ */
+
+  /* Titre-héros thématique (plus long) + marque de nav (référence) */
+  .hero__title{font-size:clamp(3rem,5vw + 1.4rem,6rem);text-wrap:balance;}
+  .nav__brand{font-size:clamp(1.05rem,.9rem + .55vw,1.4rem);letter-spacing:.08em;}
+  .hero__meta{
+    margin-top:1.4rem;font-size:.8rem;letter-spacing:.26em;
+    text-transform:uppercase;color:var(--encre-doux);
+  }
+
+  /* ---- Tableau des mots-clés ---- */
+  .table-wrap{
+    margin:2.4rem 0 0;overflow-x:auto;-webkit-overflow-scrolling:touch;
+    border:1px solid var(--filet);border-radius:6px;
+  }
+  .mots{border-collapse:collapse;width:100%;min-width:52rem;}
+  .mots th,.mots td{
+    padding:1rem 1.15rem;text-align:left;vertical-align:top;
+    border-bottom:1px solid var(--filet);
+  }
+  .mots thead th{
+    background:var(--nuit-2);
+    font-family:"Cormorant Garamond",serif;font-weight:600;
+    font-size:.82rem;letter-spacing:.14em;text-transform:uppercase;
+    color:var(--or);border-bottom:1px solid var(--filet-fort);
+    white-space:nowrap;
+  }
+  .mots tbody tr:last-child td{border-bottom:none;}
+  .mots tbody tr:hover{background:rgba(232,132,60,.045);}
+  .mots td{font-size:.98rem;line-height:1.6;color:var(--encre-doux);}
+  .mot-fr{display:block;font-weight:600;color:var(--encre);}
+  .mot-gr{
+    display:block;margin-top:.25rem;
+    font-family:"Cormorant Garamond",serif;font-style:italic;
+    font-size:1.12em;color:var(--or-clair);
+  }
+  .col-sens{min-width:12rem;color:var(--encre);}
+  .trad{display:flex;flex-direction:column;gap:.3rem;font-size:.84rem;white-space:nowrap;}
+  .trad b{color:var(--or-clair);font-weight:600;letter-spacing:.03em;}
+
+  /* ---- Renvois / passages parallèles ---- */
+  .renvois{display:grid;gap:1.1rem;margin:2.4rem 0 0;grid-template-columns:1fr;}
+  @media (min-width:48rem){.renvois{grid-template-columns:1fr 1fr;}}
+  .renvoi{
+    border:1px solid var(--filet);border-left:3px solid var(--or);
+    border-radius:0 6px 6px 0;padding:1.1rem 1.3rem;
+    background:linear-gradient(180deg,rgba(232,132,60,.06),rgba(232,132,60,.015));
+  }
+  .renvoi__head{
+    display:flex;align-items:baseline;justify-content:space-between;
+    gap:.7rem;flex-wrap:wrap;margin-bottom:.55rem;
+  }
+  .renvoi__ref{
+    font-family:"Cormorant Garamond",serif;font-weight:600;
+    font-size:1.2rem;color:var(--or-clair);letter-spacing:.02em;
+  }
+  .renvoi__tag{
+    font-size:.66rem;letter-spacing:.16em;text-transform:uppercase;
+    color:var(--or);border:1px solid var(--filet-fort);
+    border-radius:999px;padding:.22rem .65rem;white-space:nowrap;
+  }
+  .renvoi__desc{margin:0;font-size:.95rem;line-height:1.6;color:var(--encre-doux);text-align:justify;hyphens:auto;}
+
+  /* ---- Thèmes théologiques (deux volets : texte / assemblée) ---- */
+  .theme{
+    margin:0;padding:1.6rem 1.7rem 1.5rem;
+    border:1px solid var(--filet);border-radius:9px;
+    background:linear-gradient(180deg,rgba(27,27,27,.55),rgba(18,18,18,.35));
+  }
+  .theme + .theme{margin-top:1.6rem;}
+  .theme__title{
+    display:flex;align-items:center;gap:.75rem;margin:0 0 1.2rem;
+    font-family:"Cormorant Garamond",serif;font-weight:600;
+    font-size:clamp(1.4rem,1.1rem + .9vw,1.8rem);color:var(--or-clair);
+  }
+  .theme__title::before{
+    content:"\25C6";font-size:.52em;color:var(--or);
+    filter:drop-shadow(0 0 8px rgba(232,132,60,.4));
+  }
+  .theme__grid{display:grid;gap:1.2rem;}
+  @media (min-width:47rem){.theme__grid{grid-template-columns:1fr 1fr;align-items:start;}}
+  .theme__label{
+    display:flex;align-items:center;gap:.6rem;margin:0 0 .55rem;
+    font-size:.74rem;letter-spacing:.2em;text-transform:uppercase;color:var(--or);
+  }
+  .theme__label::after{content:"";flex:1;height:1px;background:var(--filet);}
+  .theme__part p{margin:0;font-size:.95rem;line-height:1.64;color:var(--encre-doux);text-align:justify;hyphens:auto;}
+  .theme__part--app{
+    padding:1.05rem 1.15rem;border:1px solid var(--filet);border-radius:6px;
+    background:linear-gradient(180deg,rgba(232,132,60,.07),transparent);
+  }
+
+  /* ---- Pistes de réflexion (questions numérotées) ---- */
+  .questions{list-style:none;counter-reset:q;margin:2.4rem 0 0;padding:0;display:grid;gap:1.5rem;}
+  .questions li{
+    position:relative;counter-increment:q;padding-left:3.6rem;
+    text-align:justify;-webkit-hyphens:auto;hyphens:auto;
+  }
+  .questions li::before{
+    content:counter(q);position:absolute;left:0;top:-.15rem;
+    width:2.5rem;height:2.5rem;display:flex;align-items:center;justify-content:center;
+    font-family:"Cormorant Garamond",serif;font-weight:600;font-size:1.35rem;
+    color:var(--or);border:1px solid var(--filet-fort);border-radius:50%;
+    background:rgba(232,132,60,.06);
+    filter:drop-shadow(0 0 10px rgba(232,132,60,.18));
+  }
+
+  /* ============================================================
+     PAGE DE RECHERCHE : ERGONOMIE DE LECTURE (body.recherche)
+     Mêmes grands caractères, mais une colonne de texte d'environ
+     70 caractères; cartes, grilles et tableaux gardent plus de
+     largeur. Sans effet sur les autres pages du gabarit.
+     ============================================================ */
+  .recherche{--max:66rem;--colonne:44rem;}
+  .recherche .section > .lead,.recherche .section > .body,.recherche .section > p,
+  .recherche .verses,.recherche .points,.recherche .questions,
+  .recherche .sommaire,.recherche .sources,.recherche .mots-index,.recherche .mots-legende{
+    max-width:var(--colonne);margin-left:auto;margin-right:auto;
+  }
+  .recherche .lead{font-size:1.12em;}
+  .recherche .verse__text::before{content:"\00AB\00A0";}
+  .recherche .verse__text::after{content:"\00A0\00BB";}
+  .recherche .renvoi__desc,.recherche .theme__part p{font-size:1.04rem;line-height:1.7;}
+  .recherche .nav__links a.actif{color:var(--or-clair);}
+  .recherche .nav__links a.actif::after{transform:scaleX(1);}
+
+  /* Intertitres du corps (un par texte étudié) */
+  .intertitre{
+    font-family:"Cormorant Garamond",serif;font-weight:600;
+    font-size:clamp(1.55rem,1.2rem + 1vw,2rem);line-height:1.15;color:var(--or-clair);
+    margin:3.4rem 0 1.2rem;padding-top:1.6rem;border-top:1px solid var(--filet);
+    scroll-margin-top:5.5rem;text-wrap:balance;
+  }
+  .intertitre__ref{
+    display:block;margin-bottom:.45rem;
+    font-family:"EB Garamond",serif;font-weight:500;font-size:.46em;
+    letter-spacing:.24em;text-transform:uppercase;color:var(--or);
+  }
+  .recherche .body p.p-cle{margin-top:2.2rem;}
+  .recherche .body p.p-cle > b:first-child{color:var(--or-clair);}
+
+  /* Sommaire local d'une section */
+  .sommaire{margin-bottom:2.2rem;padding:1.15rem 1.3rem 1.3rem;border:1px solid var(--filet);border-radius:8px;
+    background:linear-gradient(180deg,rgba(27,27,27,.6),rgba(18,18,18,.3));}
+  .sommaire__titre{margin:0 0 .8rem !important;font-size:.74rem;letter-spacing:.24em;text-transform:uppercase;color:var(--or);text-align:left !important;}
+  .sommaire ol{list-style:none;margin:0;padding:0;counter-reset:s;
+    display:grid;gap:.55rem;grid-template-columns:repeat(auto-fill,minmax(12.5rem,1fr));}
+  .sommaire li{counter-increment:s;}
+  .sommaire a{position:relative;display:flex;flex-direction:column;height:100%;
+    padding:.55rem .8rem .6rem 2.3rem;border:1px solid var(--filet);border-radius:6px;
+    color:var(--encre);line-height:1.3;transition:border-color .25s,background .25s;}
+  .sommaire a::before{content:counter(s);position:absolute;left:.8rem;top:.5rem;
+    font-family:"Cormorant Garamond",serif;font-weight:600;font-size:1.15rem;color:var(--or);}
+  .sommaire a:hover{border-color:var(--or);background:rgba(232,132,60,.07);}
+  .sommaire__ref{font-size:.68rem;letter-spacing:.16em;text-transform:uppercase;color:var(--or);}
+  .sommaire__lib{font-size:1.02rem;}
+
+  /* Sources repliables : le niveau reste visible */
+  .sources{margin-bottom:2.6rem;border:1px solid var(--filet);border-radius:8px;background:rgba(18,18,18,.35);}
+  .sources > summary{
+    cursor:pointer;list-style:none;display:flex;align-items:center;gap:.8rem;
+    padding:.85rem 1.2rem;font-size:1rem;color:var(--encre-doux);
+  }
+  .sources > summary::-webkit-details-marker{display:none;}
+  .sources > summary::after{content:"+";margin-left:auto;font-size:1.4rem;line-height:1;color:var(--or);}
+  .sources[open] > summary::after{content:"\2212";}
+  .sources > summary:hover{color:var(--encre);}
+  .sources__niveau{
+    flex:none;padding:.18rem .7rem;border-radius:999px;background:var(--or);color:var(--nuit);
+    font-size:.72rem;font-weight:600;letter-spacing:.16em;text-transform:uppercase;
+  }
+  .sources__corps{padding:0 1.2rem 1.2rem;}
+  .sources__corps p{font-size:1rem;line-height:1.65;color:var(--encre-doux);text-align:justify;hyphens:auto;}
+  .sources .table-wrap{margin-top:1rem;}
+  .sources .mots{min-width:0;}
+
+  /* Mots-clés : une carte par mot (fiche de dictionnaire) */
+  .mots-index{display:flex;flex-wrap:wrap;justify-content:center;gap:.5rem;margin-bottom:1rem;}
+  .mots-index a{padding:.3rem .9rem;border:1px solid var(--filet-fort);border-radius:999px;
+    font-size:.95rem;color:var(--encre);transition:border-color .25s,color .25s;}
+  .mots-index a:hover{border-color:var(--or);color:var(--or-clair);}
+  .mots-legende{margin-bottom:2rem !important;font-size:.92rem;font-style:italic;color:var(--encre-doux);text-align:center !important;}
+  .mots-cartes{display:grid;gap:1.4rem;}
+  .mot{
+    display:grid;gap:1rem 2.2rem;align-content:start;padding:1.5rem 1.6rem;
+    border:1px solid var(--filet);border-left:3px solid var(--or);border-radius:0 8px 8px 0;
+    background:linear-gradient(180deg,rgba(27,27,27,.6),rgba(18,18,18,.35));scroll-margin-top:5.5rem;
+  }
+  @media (min-width:56rem){
+    .mot{grid-template-columns:15rem 1fr;grid-template-rows:auto auto 1fr;}
+    .mot__champ{grid-column:2;grid-row:1 / span 3;}
+  }
+  .mot__fr{margin:0;font-family:"Cormorant Garamond",serif;font-weight:600;font-size:1.75rem;line-height:1.15;color:var(--or-clair);}
+  .mot__translit{margin:.25rem 0 0 !important;font-family:"Cormorant Garamond",serif;font-style:italic;font-size:1.3rem;color:var(--feuille);}
+  .mot__sens{margin:0 !important;font-size:1rem;line-height:1.5;color:var(--encre);}
+  .mot__label{display:block;margin-bottom:.2rem;font-size:.7rem;letter-spacing:.2em;text-transform:uppercase;color:var(--or);}
+  .mot__champ{margin:0 !important;font-size:1.04rem;line-height:1.72;color:var(--encre-doux);text-align:justify;hyphens:auto;}
+  .mot__trad{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:.4rem;align-self:start;}
+  .mot__trad li{padding:.15rem .55rem;border:1px solid var(--filet);border-radius:4px;font-size:.86rem;color:var(--encre-doux);}
+  .mot__trad b{margin-right:.3rem;font-size:.86em;font-weight:600;letter-spacing:.04em;color:var(--or);}
+  .mot__trad li.ecart{border-color:var(--or);background:rgba(232,132,60,.12);color:var(--encre);}
+  @media (max-width:560px){.mot{padding:1.2rem 1.1rem;}}
+
+  /* Texte et marge : une colonne sur petit écran (ordre de lecture du balisage);
+     sur grand écran, texte à gauche (~75 caractères), marge à droite
+     (versets, détails, sommaire), collante quand elle accompagne un long texte. */
+  .recherche .grille{max-width:var(--colonne);margin:0 auto;}
+  .sommaire a.actif{border-color:var(--or);background:rgba(232,132,60,.13);}
+  .marge__titre{
+    margin:0 0 1.2rem !important;font-size:.8rem;letter-spacing:.2em;
+    text-transform:uppercase;color:var(--or);
+  }
+
+  /* État du texte, Structure et grammaire : variantes en fiches (comme .mot), témoins
+     et observations entre filets, plan à gouttière de références. Ces blocs, chargés
+     de translittérations, sont alignés à gauche : pas de rivières. */
+  h3.marge__titre{font-family:inherit;font-weight:500;line-height:1.4;}
+  h3.marge__titre:not(:first-child){margin-top:2.6rem !important;}
+  .critique{max-width:var(--colonne,46rem);margin:0 auto;}  /* sermon-series : section sans grille */
+  .grille--apparat > .grille__texte + .grille__marge{margin-top:2.6rem;}  /* une colonne : la marge suit le texte */
+  .grille--apparat > .grille__texte{padding-top:1.2rem;}
+  .grille--apparat .lead,.critique .lead{text-align:left;}
+  .rangs dd,.temoins li,.encadre p,.section .plan p,.observations dd{
+    margin:0;text-align:left;-webkit-hyphens:auto;hyphens:auto;overflow-wrap:break-word;text-wrap:pretty;
+  }
+  .variante{padding:1.2rem 1.5rem .5rem;border:1px solid var(--filet);border-left:3px solid var(--or);
+    border-radius:0 8px 8px 0;background:linear-gradient(180deg,rgba(27,27,27,.6),rgba(18,18,18,.35));}
+  .variante + .variante{margin-top:1.3rem;}
+  .variante__ref,.observations dt{font-family:"Cormorant Garamond",serif;font-weight:600;line-height:1.2;color:var(--or-clair);}
+  .variante__ref{margin:0 0 .6rem;font-size:1.45rem;}
+  .rangs{margin:0;}
+  .rangs > div{display:grid;grid-template-columns:5.6rem minmax(0,1fr);column-gap:1.2rem;padding:.75rem 0;border-top:1px solid var(--filet);}
+  .rangs dt{padding-top:.3rem;}
+  .rangs dd{font-size:.9em;line-height:1.7;color:var(--encre-doux);}
+  .rangs .rangs__portee{color:var(--encre);}
+  .temoins{list-style:none;margin:0 0 2.2rem;padding:0;border-bottom:1px solid var(--filet);}
+  .temoins li{padding:.75rem 0;border-top:1px solid var(--filet);font-size:.9em;line-height:1.62;color:var(--encre-doux);}
+  .encadre{padding:1.15rem 1.3rem 1.3rem;border:1px solid var(--filet);border-radius:8px;
+    background:linear-gradient(180deg,rgba(27,27,27,.6),rgba(18,18,18,.3));}
+  .encadre .marge__titre{margin-bottom:.7rem !important;}
+  .encadre p{font-size:.9em;line-height:1.65;color:var(--encre-doux);}
+  /* Plan : références en gouttière, un filet et un losange par mouvement, le marqueur sous son titre */
+  .plan{--gouttiere:9.6rem;--ecart:1.3rem;list-style:none;margin:0;padding:0;}
+  .plan li{position:relative;display:grid;grid-template-columns:var(--gouttiere) minmax(0,1fr);column-gap:var(--ecart);}
+  .plan li::before{content:"";position:absolute;left:calc(var(--gouttiere) + var(--ecart) - .22rem);top:.62rem;
+    width:.45rem;height:.45rem;background:var(--or);transform:rotate(45deg);}
+  .section .plan .plan__ref{padding-top:.05rem;text-align:right;font-family:"Cormorant Garamond",serif;font-weight:600;
+    font-size:1.25rem;line-height:1.2;color:var(--or-clair);}
+  .plan__ref span{white-space:nowrap;}
+  .plan__corps{padding:0 0 1.6rem 1.5rem;border-left:1px solid var(--filet-fort);}
+  .plan li:last-child .plan__corps{padding-bottom:.2rem;}
+  .plan li:first-child,.plan li:first-child .plan__corps{border-image:linear-gradient(transparent .7rem,var(--filet-fort) 0) 1;}
+  .section .plan .plan__titre{margin-bottom:.55rem;font-family:"Cormorant Garamond",serif;font-weight:600;
+    font-size:1.3rem;line-height:1.3;color:var(--encre);text-wrap:balance;}
+  .section .plan .plan__marqueur{font-size:.9em;line-height:1.62;color:var(--encre-doux);}
+  .rangs dt,.plan__marqueur .mot__label{font-size:.8rem;}
+  .observations{margin:0;}
+  .observations > div + div{margin-top:1.4rem;padding-top:1.3rem;border-top:1px solid var(--filet);}
+  .observations dt{margin-bottom:.4rem;font-size:1.25rem;}
+  .observations dd{font-size:.9em;line-height:1.72;color:var(--encre-doux);}
+  @media (max-width:35rem){
+    .rangs > div{grid-template-columns:1fr;}
+    .rangs dt{padding-top:0;}
+    .variante{padding:1rem 1.1rem .4rem;}
+    .plan li{display:block;padding:0 0 1.4rem 1.3rem;border-left:1px solid var(--filet-fort);}
+    .plan li:last-child{padding-bottom:.2rem;}
+    .plan li::before{left:-.25rem;top:.45rem;}
+    .section .plan .plan__ref{margin-bottom:.25rem;text-align:left;}
+    .plan__corps,.plan li:last-child .plan__corps{padding:0;border:0;}
+  }
+  @media (min-width:72rem){
+    .recherche{--max:min(96vw,100rem);--large:96rem;}
+    /* Sections à grille : l'exergue, l'index et la légende s'alignent sur la grille */
+    .recherche .section > .lead,.recherche .mots-index,.recherche .mots-legende{max-width:var(--large);}
+    .recherche .mots-index{justify-content:flex-start;}
+    .recherche .mots-legende{text-align:left !important;}
+    .recherche .grille{
+      max-width:var(--large);display:grid;align-items:start;
+      grid-template-columns:minmax(0,48rem) minmax(18rem,1fr);
+      grid-template-rows:auto 1fr;grid-template-areas:"tete marge" "texte marge";
+      column-gap:clamp(2.5rem,4vw,4.5rem);
+    }
+    .recherche .grille--apparat{grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);}
+    .grille--apparat > .grille__texte + .grille__marge{margin-top:0;}
+    .grille__tete{grid-area:tete;}
+    .grille__texte{grid-area:texte;}
+    .grille__marge{grid-area:marge;}
+    .grille__marge > :first-child{margin-top:0;}
+    .grille__marge--collante{
+      position:sticky;top:5.5rem;max-height:calc(100vh - 7rem);
+      overflow-y:auto;scrollbar-width:thin;
+    }
+    .grille__marge .sommaire ol{grid-template-columns:1fr;}
+    .recherche .mots-cartes{max-width:var(--large);margin:0 auto;grid-template-columns:1fr 1fr;}
+    .recherche .mot{grid-template-columns:1fr;grid-template-rows:none;}
+    .recherche .mot__champ{grid-column:auto;grid-row:auto;}
+    .recherche .renvois{max-width:var(--large);margin-left:auto;margin-right:auto;grid-template-columns:repeat(3,1fr);}
+    /* Thèmes : trois fiches par rangée, volets empilés (lignes d'environ 60 caractères) */
+    .recherche .themes{max-width:var(--large);margin:0 auto;display:grid;gap:1.6rem;grid-template-columns:repeat(3,1fr);}
+    .recherche .themes .theme + .theme{margin-top:0;}
+    .recherche .themes .theme__grid{grid-template-columns:1fr;}
+    .recherche .themes .theme__title{align-items:baseline;line-height:1.25;}
+    .recherche .questions{max-width:var(--large);grid-template-columns:1fr 1fr;column-gap:3.5rem;}
+  }
+</style>
+</head>
+<body class="recherche">
+<div class="grain" aria-hidden="true"></div>
+<div class="vignette" aria-hidden="true"></div>
+<div class="progress" id="progress" aria-hidden="true"></div>
+
+<header class="nav" id="nav">
+  <div class="nav__progress" id="navProgress" aria-hidden="true"></div>
+  <a class="nav__brand" href="#hero">Apocalypse 19</a>
+  <nav class="nav__links" aria-label="Sections"><a href="#contexte">Contexte</a><a href="#arriere-plan">Arrière-plan</a><a href="#texte">Texte</a><a href="#structure">Structure</a><a href="#mots-cles">Mots-clés</a><a href="#commentateurs">Commentateurs</a><a href="#renvois">Parallèles</a><a href="#themes">Thèmes</a><a href="#reflexion">Réflexion</a></nav>
+</header>
+
+<main>
+  <section class="hero" id="hero">
+    <div class="hero__frame" aria-hidden="true"></div>
+    <p class="hero__kicker">Recherche · <span style="white-space:nowrap">Apocalypse 19</span></p>
+    <h1 class="hero__title">Les Alléluia célestes, les noces de l'Agneau et le retour glorieux du Roi</h1>
+    <div class="ornament" aria-hidden="true"><span>◆</span></div>
+    <p class="hero__verse"><span class="q">«</span>&nbsp;Puis je vis le ciel ouvert, et voici, parut un cheval blanc. Celui qui le montait s’appelle Fidèle et Véritable, et il juge et combat avec justice.&nbsp;<span class="q">»</span></p>
+    <p class="hero__ref">Apocalypse 19.11 · NEG</p>
+    <p class="hero__series">Série : <b>L'Apocalypse</b></p>
+    <p class="hero__meta">Recherche exégétique · 5 décembre 2026 · André-Guy Bruneau</p>
+    <div class="scrollcue" aria-hidden="true">↓</div>
+  </section>
+
+<article class="section section--intro reveal" id="contexte">
+<header class="sec-head"><p class="kicker">Le passage</p><h2 class="sec-title">Contexte du passage</h2><p class="ref">Apocalypse 19</p></header>
+<div class="grille"><div class="grille__tete"><p class="lead">Apocalypse 19 constitue le sommet dramatique vers lequel converge tout le livre depuis le premier chapitre : après treize chapitres consacrés aux jugements de la grande tribulation (6.1 à 18.24) et aux lamentations terrestres sur la chute de Babylone (18.9-⁠19), le ciel éclate en quatre « Alléluia! » qui annoncent les noces de l'Agneau (19.1-⁠10), puis s'ouvre pour laisser paraître Jésus-Christ, Roi des rois et Seigneur des seigneurs, revenant détruire la coalition de la bête et inaugurer son règne terrestre (19.11-⁠21; 66-⁠66, 66-⁠67, 66-⁠70).</p></div><aside class="grille__marge"><div class="verses"><figure class="verse"><p class="verse__text">Après cela, j’entendis dans le ciel comme la voix forte d’une foule nombreuse qui disait: Alléluia! Le salut, la gloire, et la puissance sont à notre Dieu,</p><cite class="verse__ref">Apocalypse 19.1 · NEG</cite></figure><figure class="verse"><p class="verse__text">parce que ses jugements sont véritables et justes; car il a jugé la grande prostituée qui corrompait la terre par sa débauche, et il a vengé le sang de ses serviteurs en le redemandant de sa main.</p><cite class="verse__ref">Apocalypse 19.2 · NEG</cite></figure><figure class="verse"><p class="verse__text">Et ils dirent une seconde fois: Alléluia! Et sa fumée monte aux siècles des siècles.</p><cite class="verse__ref">Apocalypse 19.3 · NEG</cite></figure><figure class="verse"><p class="verse__text">Et les vingt-quatre vieillards et les quatre êtres vivants se prosternèrent et adorèrent Dieu assis sur le trône, en disant: Amen! Alléluia!</p><cite class="verse__ref">Apocalypse 19.4 · NEG</cite></figure><figure class="verse"><p class="verse__text">Et une voix sortit du trône, disant: Louez notre Dieu, vous tous ses serviteurs, vous qui le craignez, petits et grands!</p><cite class="verse__ref">Apocalypse 19.5 · NEG</cite></figure><figure class="verse"><p class="verse__text">Et j’entendis comme la voix d’une foule nombreuse, comme un bruit de grosses eaux, et comme un bruit de forts coups de tonnerre, disant: Alléluia! Car le Seigneur, notre Dieu tout-puissant, est entré dans son règne.</p><cite class="verse__ref">Apocalypse 19.6 · NEG</cite></figure><figure class="verse"><p class="verse__text">Réjouissons-nous, soyons dans l’allégresse, et donnons-lui gloire; car les noces de l’Agneau sont venues, son épouse s’est préparée,</p><cite class="verse__ref">Apocalypse 19.7 · NEG</cite></figure><figure class="verse"><p class="verse__text">et il lui a été donné de se revêtir d’un fin lin, éclatant, pur; car le fin lin, ce sont les œuvres justes des saints.</p><cite class="verse__ref">Apocalypse 19.8 · NEG</cite></figure><figure class="verse"><p class="verse__text">L’ange me dit: Ecris: Heureux ceux qui sont appelés au festin des noces de l’Agneau! Puis il me dit: Ces paroles sont les véritables paroles de Dieu.</p><cite class="verse__ref">Apocalypse 19.9 · NEG</cite></figure><figure class="verse"><p class="verse__text">Je tombai à ses pieds pour l’adorer; mais il me dit: Garde-toi de le faire! Je suis ton compagnon de service, et celui de tes frères qui ont le témoignage de Jésus. Adore Dieu. Car le témoignage de Jésus est l’esprit de la prophétie.</p><cite class="verse__ref">Apocalypse 19.10 · NEG</cite></figure><figure class="verse"><p class="verse__text">Puis je vis le ciel ouvert, et voici, parut un cheval blanc. Celui qui le montait s’appelle Fidèle et Véritable, et il juge et combat avec justice.</p><cite class="verse__ref">Apocalypse 19.11 · NEG</cite></figure><figure class="verse"><p class="verse__text">Ses yeux étaient comme une flamme de feu; sur sa tête étaient plusieurs diadèmes; il avait un nom écrit, que personne ne connaît, si ce n’est lui-même;</p><cite class="verse__ref">Apocalypse 19.12 · NEG</cite></figure><figure class="verse"><p class="verse__text">et il était revêtu d’un vêtement teint de sang. Son nom est la Parole de Dieu.</p><cite class="verse__ref">Apocalypse 19.13 · NEG</cite></figure><figure class="verse"><p class="verse__text">Les armées qui sont dans le ciel le suivaient sur des chevaux blancs, revêtues d’un fin lin, blanc, pur.</p><cite class="verse__ref">Apocalypse 19.14 · NEG</cite></figure><figure class="verse"><p class="verse__text">De sa bouche sortait une épée aiguë, pour frapper les nations; il les paîtra avec une verge de fer; et il foulera la cuve du vin de l’ardente colère du Dieu tout-puissant.</p><cite class="verse__ref">Apocalypse 19.15 · NEG</cite></figure><figure class="verse"><p class="verse__text">Il avait sur son vêtement et sur sa cuisse un nom écrit: Roi des rois et Seigneur des seigneurs.</p><cite class="verse__ref">Apocalypse 19.16 · NEG</cite></figure><figure class="verse"><p class="verse__text">Et je vis un ange qui se tenait dans le soleil. Il cria d’une voix forte, disant à tous les oiseaux qui volaient au milieu du ciel: Venez, rassemblez-vous pour le grand festin de Dieu,</p><cite class="verse__ref">Apocalypse 19.17 · NEG</cite></figure><figure class="verse"><p class="verse__text">afin de manger la chair des rois, la chair des chefs militaires, la chair des puissants, la chair des chevaux et de ceux qui les montent, la chair de tous, libres et esclaves, petits et grands.</p><cite class="verse__ref">Apocalypse 19.18 · NEG</cite></figure><figure class="verse"><p class="verse__text">Et je vis la bête, les rois de la terre et leurs armées, rassemblés pour faire la guerre à celui qui était assis sur le cheval et à son armée.</p><cite class="verse__ref">Apocalypse 19.19 · NEG</cite></figure><figure class="verse"><p class="verse__text">Et la bête fut prise, et avec elle le faux prophète, qui avait fait devant elle les prodiges par lesquels il avait séduit ceux qui avaient pris la marque de la bête et adoré son image. Ils furent tous les deux jetés vivants dans l’étang ardent de feu et de soufre.</p><cite class="verse__ref">Apocalypse 19.20 · NEG</cite></figure><figure class="verse"><p class="verse__text">Et les autres furent tués par l’épée qui sortait de la bouche de celui qui était assis sur le cheval; et tous les oiseaux se rassasièrent de leur chair.</p><cite class="verse__ref">Apocalypse 19.21 · NEG</cite></figure></div></aside><div class="grille__texte"><div class="body"><p>Rédigé par l'apôtre Jean lors de son exil sur l'île aride de Patmos vers 94-⁠96 apr. J.-C., vers la fin du règne de l'empereur Domitien, le livre s'adresse aux sept Églises historiques d'Asie Mineure déjà éprouvées par la persécution (1.9; 2.10, 13; <i>MacArthur Study Bible</i>). À des croyants tentés de croire que l'injustice impériale et l'hostilité au témoignage de Jésus triomphent (66-⁠68), Apocalypse 19 oppose la certitude absolue de la vindicte divine, de la joie nuptiale des saints et du triomphe immédiat du Christ revenant en gloire.</p><p>Le genre littéraire est prophétique et apocalyptique : les visions de Jean associent des réalités historiques futures à des images hautement symboliques (cheval blanc, multiples diadèmes, épée sortant de la bouche, cuve du vin de la colère) qui s'éclairent d'abord par le texte lui-même, puis par l'Ancien Testament (66-⁠71). Selon la méthode grammatico-historique appliquée dans son sens normal, figures comprises, ces symboles ne dissolvent pas la réalité de l'événement : ils dépeignent le retour personnel, visible, soudain et glorieux du Christ à la fin de la tribulation.</p><p>Dans le plan d'ensemble de la <i>MacArthur Study Bible</i> fondé sur Apocalypse 1.19, le chapitre 19 ouvre la division III.C (<i>The Return of the King</i>, 19.1-⁠21), immédiatement après la chute de Babylone (III.B, 6.1-⁠18.24) et juste avant le millénium (III.D, 20.1-⁠10). Ses bornes sont nettes : la formule temporelle « Après cela » (<i>Meta tauta</i>, 19.1) relie les louanges célestes à la ruine définitive de la prostituée au chapitre 18, tandis que la capture de la bête et du faux prophète (19.20) ainsi que l'exécution de leurs armées (19.21) préparent directement l'enchaînement de Satan au verset 20.1, unité de séquence soulignée par le sermon charnière 66-⁠69 couvrant 19.11-⁠20.15.</p></div></div></div>
+</article>
+<div class="divider" aria-hidden="true"><span>◆</span></div>
+<article class="section reveal" id="arriere-plan">
+<header class="sec-head"><p class="kicker">Monde du texte</p><h2 class="sec-title">Arrière-plan historique et culturel</h2><p class="ref">Apocalypse 19</p></header>
+<div class="grille"><div class="grille__texte"><p class="lead">Dans le monde juif et proche-oriental antique, le mariage constituait la plus grandiose célébration de la vie sociale et s'articulait en trois phases distinctes que les premiers lecteurs reconnaissaient spontanément (66-⁠67, 66-⁠68). Venait d'abord l'engagement légal des fiançailles (<i>betrothal</i>), contrat contraignant conclu entre les familles, durant lequel les futurs époux demeuraient séparés; suivait la présentation, période de festivités pouvant durer une semaine entière, lorsque l'époux allait chercher sa fiancée à la maison paternelle pour la conduire chez lui et la présenter aux invités; venait enfin le repas solennel culminant dans l'échange des vœux et la consommation du mariage (66-⁠67, 66-⁠68). C'est cet horizon culturel qui donne sa force au contraste de 19.7-⁠9 entre l'épouse revêtue de fin lin (<i>byssinon</i>, étoffe la plus fine et la plus coûteuse de l'Antiquité, 66-⁠68) et les convives invités au festin des noces.</p><div class="body"><p>Pour la scène de 19.11-⁠16, l'auditoire d'Asie Mineure vivant sous domination romaine saisissait aussitôt l'écho du triomphe impérial : un général victorieux montait un cheval de guerre blanc pour conduire ses troupes en procession sur la <i>Via Sacra</i> jusqu'au temple de Jupiter sur le Capitole (66-⁠71). Le port simultané de plusieurs diadèmes royaux (19.12) évoquait une coutume souveraine connue du monde hellénistique, illustrée par Ptolémée posant sur sa tête deux diadèmes, celui d'Asie et celui d'Égypte, après sa conquête d'Antioche (66-⁠71). Par contraste direct avec l'entrée humble de Jésus sur un ânon à Jérusalem (Zacharie 9.9), le cheval blanc, les nombreux diadèmes et l'inscription royale placée sur le vêtement et sur la cuisse (19.16) proclament une souveraineté universelle absolue.</p><p>Enfin, le théâtre terrestre présupposé par 19.17-⁠21 renvoie à la plaine de Meguiddo (Harmaguédon, 16.16) et s'étend jusqu'au sud près de Jérusalem et d'Édom (66-⁠70, 66-⁠72) : carrefour militaire célèbre dès les batailles de Barak et Débora, de Gédéon, de Saül et de Josias (66-⁠70). La convocation adressée aux oiseaux volant au milieu du ciel (19.17) rejoint une réalité géographique remarquable : la bande étroite de la terre d'Israël, encadrée par la Méditerranée à l'ouest et le désert aride à l'est, forme le couloir migratoire naturel de millions d'oiseaux venus d'Europe et d'Asie vers l'Afrique (66-⁠69, 66-⁠72).</p></div></div><aside class="grille__marge"><p class="marge__titre">Trois détails échappent au lecteur moderne.</p><ul class="points"><li><b>Les trois étapes du mariage antique (19.7-⁠9).</b> Contrairement aux mariages modernes concentrés en une seule journée, le mariage biblique distinguait un contrat légal de fiançailles, une période prolongée de présentation et de réjouissances, puis le banquet final et la consommation. Dans cette coutume, l'épouse ne reçoit jamais d'invitation aux noces : ce sont les amis et les hôtes qui sont conviés au festin (66-⁠67, 66-⁠68).</li><li><b>Le diadème royal face au triomphe impérial (19.11-⁠12).</b> En 19.12, Jean emploie <i>diadēmata</i>, le bandeau royal des monarques orientaux (Thayer), déjà porté par le dragon (sept diadèmes, 12.3) et la bête (dix diadèmes, 13.1). Sur la tête du Cavalier au cheval blanc s'accumulent « plusieurs diadèmes » sans limite numérique, signifiant que toutes les couronnes usurpées lui reviennent de droit (66-⁠71).</li><li><b>La symétrie des deux festins (19.9 et 19.17).</b> Le même nom grec <i>deipnon</i> (« repas principal du soir, festin ») unit et oppose les deux moitiés du chapitre : en 19.9, les rachetés sont proclamés heureux d'être appelés au « festin des noces de l’Agneau »; en 19.17, les charognards du ciel sont convoqués au « grand festin de Dieu » sur les corps des rois et des armées rebelles, scène qui inverse l'honneur antique de la sépulture royale (66-⁠72).</li></ul></aside></div>
+</article>
+<div class="divider" aria-hidden="true"><span>◆</span></div>
+<article class="section reveal" id="texte">
+<header class="sec-head"><p class="kicker">Établir le texte</p><h2 class="sec-title">État du texte</h2><p class="ref">Apocalypse 19</p></header>
+<div class="grille grille--apparat"><div class="grille__tete"><p class="lead">Les variantes qui touchent le sens, la leçon que suit la NEG79 et leur portée, puis les témoins consultés et la numérotation.</p></div><div class="grille__texte"><h3 class="marge__titre">Variantes</h3><section class="variante"><h4 class="variante__ref">Apocalypse 19.13</h4><dl class="rangs"><div><dt class="mot__label">Leçons</dt><dd><i>himation bebammenon haimati</i> (« vêtement trempé de sang » ou « vêtement teint de sang » : SBLGNT, Tregelles, NA28, Nestle 1904, texte byzantin RP 2005, Textus Receptus 1550 et 1894) contre <i>himation rherantismenon haimati</i> (« vêtement aspergé de sang » : Westcott-Hort 1881). Dans la seconde proposition, <i>keklētai</i> (parfait : SBLGNT, WH, Tregelles, NA28) alterne avec <i>kaleitai</i> (présent : RP 2005, Textus Receptus).</dd></div><div><dt class="mot__label">NEG79</dt><dd>La NEG79 suit la leçon majoritaire et SBLGNT <i>bebammenon</i> (« teint de sang », comme LSG et Darby « teint dans le sang »; Segond 21 et NBS rendent « trempé de sang ») et traduit le nom par « Son nom est la Parole de Dieu ».</dd></div><div><dt class="mot__label">Portée</dt><dd class="rangs__portee">Les deux participes parfaits s'harmonisent avec l'arrière-plan d'Ésaïe 63.1-⁠3 (vêtements rouges de celui qui foule au pressoir). La leçon <i>bebammenon</i> accentue l'imprégnation complète du manteau par le sang du jugement, sans déplacer la portée christologique ni le sens du passage.</dd></div></dl></section><section class="variante"><h4 class="variante__ref">Apocalypse 19.6 et 19.7</h4><dl class="rangs"><div><dt class="mot__label">Leçons</dt><dd>En 19.6, <i>Kyrios ho Theos ho Pantokratōr</i> sans pronom (SBLGNT, marge WH, Textus Receptus) alterne avec <i>Kyrios ho Theos hēmōn ho Pantokratōr</i> (« notre Dieu » : Nestle 1904, Westcott-Hort 1881, Tregelles, NA28, RP 2005). En 19.7, le troisième verbe varie entre le futur indicatif <i>dōsomen</i> (SBLGNT, WH, Nestle 1904), le subjonctif aoriste <i>dōsōmen</i> (NA28) et le subjonctif aoriste court <i>dōmen</i> (Tregelles, RP 2005, Textus Receptus).</dd></div><div><dt class="mot__label">NEG79</dt><dd>En 19.6, la NEG79 porte « notre Dieu » (comme LSG, Segond 21, Darby et NBS; la NASB lue par MacArthur suit aussi « our God »). En 19.7, la NEG79 rend par l'impératif hortatif « donnons-lui gloire », à l'unisson des quatre autres versions françaises.</dd></div><div><dt class="mot__label">Portée</dt><dd class="rangs__portee">Le pronom « notre » explicite l'appartenance d'alliance des rachetés déjà exprimée en 19.1 et 19.5; en 19.7, le futur <i>dōsomen</i> coordonné à deux subjonctifs hortatifs porte la même valeur d'exhortation à rendre gloire à Dieu.</dd></div></dl></section><section class="variante"><h4 class="variante__ref">Apocalypse 19.1, 19.12, 19.15 et 19.17</h4><dl class="rangs"><div><dt class="mot__label">Leçons</dt><dd>En 19.1, le Textus Receptus ajoute <i>kai hē timē</i> (« et l’honneur ») et met <i>Kyriō tō Theō hēmōn</i> au datif (absents de SBLGNT, WH, Tregelles, NA28 et RP 2005, ce dernier inversant <i>dynamis</i> et <i>doxa</i>). En 19.12, le texte byzantin RP 2005 ajoute <i>onomata gegrammena kai</i> avant <i>onoma gegrammenon</i> (absent de SBLGNT, WH, Tregelles, NA28 et TR). En 19.15, RP 2005 ajoute <i>distomos</i> (« à deux tranchants ») après <i>rhomphaia</i> (absent de SBLGNT, WH, Tregelles, NA28 et TR). En 19.17, <i>hena angelon</i> (SBLGNT, WH, Tregelles, NA28, TR) perd <i>hena</i> dans RP 2005, et <i>eis to deipnon to mega tou Theou</i> (« le grand festin de Dieu » : SBLGNT, WH, Tregelles, NA28, RP 2005) s'oppose à <i>eis to deipnon tou megalou Theou</i> (« le festin du grand Dieu » : TR).</dd></div><div><dt class="mot__label">NEG79</dt><dd>La NEG79 suit partout le texte critique SBLGNT/NA28 : pas d'ajout en 19.1 ni en 19.12, pas de « à deux tranchants » en 19.15 (contrairement à Darby et aux crochets de Segond 21 « [à deux tranchants] »), et « le grand festin de Dieu » en 19.17 (comme les quatre autres versions; Segond 21 ajoute « [autre] » devant « ange »).</dd></div><div><dt class="mot__label">Portée</dt><dd class="rangs__portee">Ces variantes d'harmonisation (notamment <i>distomos</i> repris de 1.16 et 2.12) n'affectent ni l'identité du Cavalier ni l'issue de la bataille finale.</dd></div></dl></section></div><div class="grille__marge"><h3 class="marge__titre">Témoins consultés</h3><ul class="temoins" role="list"><li>grec : SBLGNT (2010) et son apparat critique sur les 21 versets d'Apocalypse 19</li><li>éditions grecques comparées sur Bible Hub (Nestle 1904, Westcott-Hort 1881, texte byzantin Robinson-Pierpont 2005, Église orthodoxe grecque 1904, Textus Receptus de Scrivener 1894 et de Stephanus 1550)</li><li>versions françaises NEG79, LSG, Segond 21, Darby et NBS vérifiées verset par verset</li></ul><div class="encadre"><h3 class="marge__titre">Numérotation</h3><p>Aucun écart entre la NEG79, le SBLGNT et les sermons de MacArthur sur les 21 versets d'Apocalypse 19. Pour les psaumes de l'Ancien Testament cités par MacArthur, tenir compte du décalage habituel lié aux suscriptions hébraïques : Psaume 45.4 NEG79 correspond à Psaume 45.3 en anglais (66-⁠71), et Psaume 83.2-⁠6 NEG79 correspond à Psaume 83.1-⁠5 en anglais (66-⁠70).</p></div></div></div>
+</article>
+<div class="divider" aria-hidden="true"><span>◆</span></div>
+<article class="section reveal" id="structure">
+<header class="sec-head"><p class="kicker">Lire le texte</p><h2 class="sec-title">Structure et grammaire</h2><p class="ref">Apocalypse 19</p></header>
+<div class="grille grille--apparat"><div class="grille__tete"><p class="lead">Le plan de la péricope, appuyé sur les marqueurs du texte, puis les observations grammaticales qui portent le sens.</p></div><div class="grille__texte"><h3 class="marge__titre">Plan de la péricope</h3><ol class="plan" role="list"><li><p class="plan__ref"><span>Apocalypse</span> <span>19.1-⁠4</span></p><div class="plan__corps"><p class="plan__titre">Trois Alléluia célestes pour le salut, la justice de Dieu et la ruine définitive de Babylone</p><p class="plan__marqueur"><span class="mot__label">Marqueur</span> formule de transition <i>Meta tauta ēkousa</i> (19.1), double <i>Hallēlouia</i> de la grande foule (19.1, 3) et réponse prosternée des vingt-quatre vieillards et des quatre êtres vivants (<i>Amēn, Hallēlouia</i>, 19.4).</p></div></li><li><p class="plan__ref"><span>Apocalypse</span> <span>19.5-⁠6</span></p><div class="plan__corps"><p class="plan__titre">Invitation issue du trône et quatrième Alléluia célébrant l'entrée en règne du Tout-Puissant</p><p class="plan__marqueur"><span class="mot__label">Marqueur</span> changement d'interlocuteur avec la voix venue du trône (<i>phōnē apo tou thronou</i>) et l'impératif <i>Aineite</i> (19.5), déclenchant la quadruple acclamation sonore conclue par <i>Hallēlouia, hoti ebasileusen</i> (19.6).</p></div></li><li><p class="plan__ref"><span>Apocalypse</span> <span>19.7-⁠10</span></p><div class="plan__corps"><p class="plan__titre">Annonce des noces de l'Agneau, parure de l'épouse, quatrième béatitude et refus de l'adoration d'un ange</p><p class="plan__marqueur"><span class="mot__label">Marqueur</span> triade hortative <i>chairōmen kai agalliōmen kai dōsomen</i> (19.7), glose explicative introduite par <i>gar</i> sur le fin lin (19.8), ordre d'écrire la béatitude <i>Grapson: Makarioi</i> (19.9) et dialogue correctif <i>Hora mē [...] tō Theō proskynēson</i> (19.10).</p></div></li><li><p class="plan__ref"><span>Apocalypse</span> <span>19.11-⁠13</span></p><div class="plan__corps"><p class="plan__titre">Ouverture du ciel et portrait du Cavalier Fidèle et Véritable, la Parole de Dieu</p><p class="plan__marqueur"><span class="mot__label">Marqueur</span> nouvelle vision introduite par <i>Kai eidon ton ouranon ēneōgmenon, kai idou</i> (19.11), enchaînant les attributs et titres du Cavalier jusqu'à <i>ho Logos tou Theou</i> (19.13).</p></div></li><li><p class="plan__ref"><span>Apocalypse</span> <span>19.14-⁠16</span></p><div class="plan__corps"><p class="plan__titre">Cortège des armées célestes, jugement exercé par le Roi seul et titre royal suprême</p><p class="plan__marqueur"><span class="mot__label">Marqueur</span> entrée des armées célestes (<i>ta strateumata ta en tō ouranō</i>, 19.14), reprise emphatique du pronom <i>autos</i> deux fois en 19.15 (<i>kai autos poimanei [...] kai autos patei</i>) et inscription sommitale <i>Basileus basileōn kai Kyrios kyriōn</i> (19.16).</p></div></li><li><p class="plan__ref"><span>Apocalypse</span> <span>19.17-⁠21</span></p><div class="plan__corps"><p class="plan__titre">Convocation des oiseaux au grand festin de Dieu, capture de la bête et du faux prophète et défaite totale</p><p class="plan__marqueur"><span class="mot__label">Marqueur</span> trois formules visionnaires en cascade : <i>Kai eidon hena angelon</i> (19.17), <i>Kai eidon to thērion</i> (19.19), suivies de la série d'aoristes passifs d'exécution (<i>epiasthē</i>, <i>eblēthēsan</i>, <i>apektanthēsan</i>, <i>echortasthēsan</i>, 19.20-⁠21).</p></div></li></ol></div><div class="grille__marge"><h3 class="marge__titre">Observations grammaticales</h3><dl class="observations"><div><dt>Apocalypse 19.1-⁠3</dt><dd>En 19.1, le participe génitif pluriel <i>legontōn</i> (« disant ») s'accorde selon le sens avec le collectif singulier <i>ochlou pollou</i> (« une foule nombreuse »), mettant en relief la multiplicité des voix réunies. En 19.2, l'imparfait <i>ephtheiren</i> (« corrompait ») dépeint l'action corruptrice durable de la prostituée, par opposition aux deux aoristes <i>ekrinen</i> (« il a jugé ») et <i>exedikēsen</i> (« il a vengé ») qui présentent globalement la sentence accomplie; en 19.3, le présent <i>anabainei</i> (« monte ») joint à <i>eis tous aiōnas tōn aiōnōn</i> exprime le caractère définitif de sa ruine.</dd></div><div><dt>Apocalypse 19.5-⁠6</dt><dd>En 19.5, <i>Aineite</i> est un impératif présent actif (2e pers. plur.) appelant tous les serviteurs de Dieu à la louange, suivi de l'adjectif <i>pantes</i> et des vocatifs <i>hoi douloi autou [...] hoi phoboumenoi auton</i>. En 19.6, <i>ebasileusen</i> est un aoriste indicatif actif de <i>basileuō</i> : conformément à l'usage de la Septante relevé par Thayer, sa valeur la plus probable ici est l'aoriste ingressif marquant l'entrée effective dans l'exercice manifeste du règne (« est entré dans son règne », NEG79, LSG, Darby).</dd></div><div><dt>Apocalypse 19.7-⁠8</dt><dd>Au verset 7, les deux subjonctifs présents hortatifs <i>chairōmen kai agalliōmen</i> (« réjouissons-nous, soyons dans l’allégresse ») et le futur <i>dōsomen</i> (« donnons-lui gloire ») sont fondés par <i>hoti</i> sur deux aoristes accomplis : <i>ēlthen</i> (« sont venues ») et <i>hētoimasen heautēn</i> (« s’est préparée »). Le verset 8 équilibre aussitôt cette responsabilité par le passif divin aoriste <i>edothē autē</i> (« il lui a été donné ») suivi de <i>hina peribalētai</i> (subjonctif aoriste moyen) : la parure de l'épouse est à la fois œuvre de préparation et don souverain de grâce.</dd></div><div><dt>Apocalypse 19.10</dt><dd>L'impératif présent elliptique <i>Hora mē</i> (« Garde-toi de le faire! », litt. « Vois que non ») coupe net la prosternation de Jean (<i>epesa [...] proskynēsai</i>, infinitif aoriste de but) et cède aussitôt la place à l'impératif aoriste positif <i>tō Theō proskynēson</i> (« Adore Dieu »), où <i>tō Theō</i> en tête de proposition porte l'emphase exclusive. La valeur du génitif <i>tēn martyrian Iēsou</i> (« le témoignage de Jésus ») est discutée entre génitif objectif (« le témoignage rendu au sujet de Jésus », retenu par MacArthur en 66-⁠68) et génitif subjectif (« le témoignage rendu par Jésus »); le sens objectif est probable dans le contexte de la proclamation prophétique, mais constitue une décision d'interprétation.</dd></div><div><dt>Apocalypse 19.11-⁠13</dt><dd>Jean accumule les formes au parfait passif pour dresser le tableau de l'apparition céleste : <i>ēneōgmenon</i> (« ouvert », 19.11), <i>gegrammenon</i> (« écrit », 19.12, repris en 19.16), <i>peribeblēmenos</i> (« revêtu », 19.13), <i>bebammenon</i> (« teint » ou « trempé », 19.13) et <i>keklētai</i> (« est appelé », 19.13). Chacune met l'accent sur un état déjà acquis et durable au moment où le ciel s'ouvre, tandis que les deux présents actifs <i>krinei kai polemei</i> (« il juge et combat », 19.11) caractérisent l'action même du Cavalier.</dd></div><div><dt>Apocalypse 19.15 et 19.19-⁠21</dt><dd>En 19.15, le pronom personnel sujet <i>autos</i> (« lui-même ») est exprimé deux fois avec emphase (<i>kai autos poimanei [...] kai autos patei</i>), soulignant que le Roi exerce seul le jugement et le règne, alors que les armées célestes de 19.14 ne portent aucune arme. Aux versets 20 et 21, l'enchaînement des quatre aoristes indicatifs passifs (<i>epiasthē</i> « fut prise », <i>eblēthēsan</i> « furent jetés », <i>apektanthēsan</i> « furent tués », <i>echortasthēsan</i> « se rassasièrent ») présente globalement la défaite instantanée des ennemis sans récit de combat prolongé; le participe présent <i>zōntes</i> (« vivants », 19.20) précise la condition de la bête et du faux prophète lors de leur chute dans l'étang de feu.</dd></div></dl></div></div>
+</article>
+<div class="divider" aria-hidden="true"><span>◆</span></div>
+<article class="section reveal" id="mots-cles">
+<header class="sec-head"><p class="kicker">Vocabulaire</p><h2 class="sec-title">Étude des mots-clés</h2><p class="ref">Cinq mots-clés</p></header>
+<p class="lead">Cinq mots portent le poids théologique du passage. Le sens vient du lexique; les versions montrent des rendus, non le sens.</p><nav class="mots-index" aria-label="Mots étudiés"><a href="#mot-1">Alléluia</a><a href="#mot-2">est entré dans son règne</a><a href="#mot-3">œuvres justes</a><a href="#mot-4">diadèmes</a><a href="#mot-5">festin</a></nav><p class="mots-legende">Traductions comparées : en relief, les versions qui s'écartent de la NEG79.</p><div class="mots-cartes"><article class="mot" id="mot-1"><header class="mot__tete"><h3 class="mot__fr">Alléluia</h3><p class="mot__translit">Hallēlouia</p></header><p class="mot__sens"><span class="mot__label">Sens littéral</span>louez Yah (l'Éternel)</p><p class="mot__champ"><span class="mot__label">Lexique · Thayer</span>Thayer définit <i>Hallēlouia</i> comme la translittération grecque de l'impératif hébreu signifiant « louez l’Éternel », employé fréquemment dans les Psaumes de la Septante et cité par Thayer en Apocalypse 19.1, 3 et 6; dans l'ensemble du Nouveau Testament, l'acclamation se concentre exclusivement en quatre occurrences d'Apocalypse 19 (versets 1, 3, 4 et 6).<span class="mot__label" style="margin-top:.9rem">Lecture retenue</span>MacArthur souligne que cette acclamation n'apparaît nulle part ailleurs dans le Nouveau Testament et rappelle que sa première occurrence vétérotestamentaire, au Psaume 104.35, accompagne le souhait que les méchants disparaissent de la terre, tout comme les psaumes du Hallel (Psaumes 104 à 109, 113 à 118 et 146 à 150) célèbrent la délivrance du peuple de Dieu et le jugement de ses oppresseurs (66-⁠66). Le lexique confirme l'origine psalmique; l'insistance sur la réserve quasi exclusive du terme pour la louange liée au jugement libérateur relève d'une observation contextuelle propre à MacArthur. Les cinq versions françaises conservent toutes « Alléluia ».</p><ul class="mot__trad" aria-label="Traductions comparées"><li><b>S21</b> Alléluia</li><li><b>NEG79</b> Alléluia</li><li><b>Darby</b> Alléluia</li><li><b>LSG</b> Alléluia</li><li><b>NBS</b> Alléluia</li></ul></article><article class="mot" id="mot-2"><header class="mot__tete"><h3 class="mot__fr">est entré dans son règne</h3><p class="mot__translit">ebasileusen (basileuō)</p></header><p class="mot__sens"><span class="mot__label">Sens littéral</span>être roi, exercer la royauté; à l'aoriste : entrer dans le règne</p><p class="mot__champ"><span class="mot__label">Lexique · Thayer</span>Thayer définit <i>basileuō</i> par « être roi, exercer le pouvoir royal, régner », appliqué à Dieu en Apocalypse 11.15, 17 et 19.6. Il précise expressément que l'aoriste <i>ebasileusa</i> dénote l'entrée dans un état (« j’ai obtenu la puissance royale, je suis devenu roi, je suis entré dans mon règne »), citant Apocalypse 11.17 et 19.6 comme exemples types de cet usage hérité de la Septante.<span class="mot__label" style="margin-top:.9rem">Lecture retenue</span>MacArthur explique cette acclamation du verset 6 comme le moment où le Seigneur Dieu tout-puissant prend effectivement en main la souveraineté visible sur la terre après l'usurpation de Satan et de l'Antéchrist, inaugurant son royaume promis (66-⁠66). Le lexique et l'exposition concordent pleinement sur la valeur ingressive de l'aoriste, que reflètent toutes les versions françaises (« est entré dans son règne » en NEG79, LSG et Darby; « a établi son règne » en S21; « a instauré son règne » en NBS).</p><ul class="mot__trad" aria-label="Traductions comparées"><li class="ecart"><b>S21</b> a établi son règne</li><li><b>NEG79</b> est entré dans son règne</li><li><b>Darby</b> est entré dans son règne</li><li><b>LSG</b> est entré dans son règne</li><li class="ecart"><b>NBS</b> a instauré son règne</li></ul></article><article class="mot" id="mot-3"><header class="mot__tete"><h3 class="mot__fr">œuvres justes</h3><p class="mot__translit">dikaiōmata (dikaiōma)</p></header><p class="mot__sens"><span class="mot__label">Sens littéral</span>acte juste, conduite conforme à la justice</p><p class="mot__champ"><span class="mot__label">Lexique · Thayer</span>Thayer distingue deux sens principaux pour <i>dikaiōma</i> : (1) ce qui a été établi comme droit ou décision judiciaire (précepte de la loi en Luc 1.6, Romains 2.26; verdict d'acquittement en Romains 5.16 ou de condamnation en Apocalypse 15.4); (2) un acte ou une action juste, sens sous lequel il range explicitement <i>ta dikaiōmata tōn hagiōn</i> en Apocalypse 19.8.<span class="mot__label" style="margin-top:.9rem">Lecture retenue</span>MacArthur retient exactement ce second sens pluriel : l'épouse glorifiée, jadis justifiée par la justice imputée de Christ, paraît désormais parée d'actes justes authentiques, purifiée et récompensée au tribunal de Christ (2 Corinthiens 5.10; 1 Corinthiens 3.12-⁠15), fruit de la grâce de Dieu agissant en elle (Philippiens 2.12-⁠13; 66-⁠67, 66-⁠68). Le rattachement au tribunal de Christ constitue une décision d'interprétation fondée sur la synthèse paulinienne. NEG79, LSG et S21 traduisent « œuvres justes », Darby rend par le pluriel « justices » et la NBS opte pour le collectif singulier « justice ».</p><ul class="mot__trad" aria-label="Traductions comparées"><li><b>S21</b> œuvres justes</li><li><b>NEG79</b> œuvres justes</li><li class="ecart"><b>Darby</b> justices</li><li><b>LSG</b> œuvres justes</li><li class="ecart"><b>NBS</b> justice</li></ul></article><article class="mot" id="mot-4"><header class="mot__tete"><h3 class="mot__fr">diadèmes</h3><p class="mot__translit">diadēmata (diadēma)</p></header><p class="mot__sens"><span class="mot__label">Sens littéral</span>bandeau royal ceignant la tête d'un souverain</p><p class="mot__champ"><span class="mot__label">Lexique · Thayer</span>Thayer définit <i>diadēma</i> comme le bandeau bleu mêlé de blanc que les rois perses nouaient autour de leur tiare, c'est-à-dire l'insigne royal de tête (Apocalypse 12.3; 13.1; 19.12). Dans sa note sur les synonymes, Thayer distingue <i>diadēma</i> (marque de royauté) de <i>stephanos</i> (couronne ou guirlande de victoire ou d'honneur), tout en renvoyant à son article <i>stephanos</i> où des emplois de la Septante montrent que la frontière n'était pas toujours absolue en grec hellénistique.<span class="mot__label" style="margin-top:.9rem">Lecture retenue</span>MacArthur souligne qu'en 19.12 les « plusieurs diadèmes » proclament la royauté souveraine et inattaquable du Christ qui reprend tous les sceptres usurpés par le dragon (12.3), la bête (13.1) et les rois de la terre, en contraste saisissant avec la couronne d'épines de sa première venue (66-⁠71). Le lexique et l'exposition s'accordent sur le caractère royal du terme dans le contexte immédiat de 19.16 (« Roi des rois »). Quatre versions françaises conservent « diadèmes », tandis que la Segond 21 généralise par « couronnes ».</p><ul class="mot__trad" aria-label="Traductions comparées"><li class="ecart"><b>S21</b> couronnes</li><li><b>NEG79</b> diadèmes</li><li><b>Darby</b> diadèmes</li><li><b>LSG</b> diadèmes</li><li><b>NBS</b> diadèmes</li></ul></article><article class="mot" id="mot-5"><header class="mot__tete"><h3 class="mot__fr">festin</h3><p class="mot__translit">deipnon</p></header><p class="mot__sens"><span class="mot__label">Sens littéral</span>repas principal du soir, banquet solennel</p><p class="mot__champ"><span class="mot__label">Lexique · Thayer</span>Thayer définit <i>deipnon</i> comme le souper, spécialement un repas formel tenu en soirée (Luc 14.17; Jean 13.2; 1 Corinthiens 11.20), et mentionne son emploi pour le banquet messianique symbolisant le salut dans le royaume en regroupant Apocalypse 19.9 et 19.17; dans le contexte propre d'Apocalypse 19, le verset 17 retourne toutefois cette image en festin de jugement contre les armées rebelles (66-⁠72).<span class="mot__label" style="margin-top:.9rem">Lecture retenue</span>MacArthur met fortement en relief le contraste voulu par le texte entre les deux <i>deipna</i> du chapitre : le « festin des noces de l’Agneau » (19.9), célébration de joie et de récompense pour l'épouse et les rachetés invités dans le royaume millénaire (66-⁠68), et le « grand festin de Dieu » (19.17), repas macabre offert aux oiseaux de proie sur la chair des rebelles qui ont rejeté l'invitation de la grâce (66-⁠72). Le lexique confirme l'identité du mot grec; la lecture du festin des noces comme englobant la célébration du royaume millénaire relève d'une décision d'interprétation. NEG79, LSG et S21 maintiennent « festin » aux deux versets, la NBS rend uniformément par « dîner », tandis que Darby varie entre « banquet » (19.9) et « souper » (19.17).</p><ul class="mot__trad" aria-label="Traductions comparées"><li><b>S21</b> festin</li><li><b>NEG79</b> festin</li><li class="ecart"><b>Darby</b> banquet / souper</li><li><b>LSG</b> festin</li><li class="ecart"><b>NBS</b> dîner</li></ul></article></div>
+</article>
+<div class="divider" aria-hidden="true"><span>◆</span></div>
+<article class="section reveal" id="commentateurs">
+<header class="sec-head"><p class="kicker">Perspective MacArthur</p><h2 class="sec-title">Apports des commentateurs</h2><p class="ref">Apocalypse 19</p></header>
+<div class="grille"><div class="grille__tete"><p class="lead">La question interprétative centrale d'Apocalypse 19 est de comprendre comment s'articulent la célébration céleste des noces de l'Agneau (19.1-⁠10) et le retour guerrier du Christ (19.11-⁠21) au tournant de l'histoire rédemptrice. MacArthur lit le chapitre selon la séquence chronologique littérale du livre : après la ruine de Babylone (ch. 17-⁠18), le ciel acclame l'heure du salut, de la justice, du règne et des noces (66-⁠66 à 66-⁠68), puis le Roi guerrier intervient personnellement et soudainement pour écraser la coalition d'Harmaguédon, capturer l'Antéchrist et le faux prophète, et inaugurer son royaume millénaire terrestre sur la terre (66-⁠69 à 66-⁠72).</p></div><aside class="grille__marge grille__marge--collante"><nav class="sommaire" aria-label="Dans cette section"><p class="sommaire__titre">Dans cette section</p><ol><li><a href="#t1-apocalypse-19-1-6-les-quatre-alleluia-et-le-regne-de-dieu"><span class="sommaire__ref">Apocalypse 19.1-⁠6</span><span class="sommaire__lib">Les quatre Alléluia et le règne de Dieu</span></a></li><li><a href="#t2-apocalypse-19-7-10-noces-de-l-agneau-et-adoration-due-a-dieu-seul"><span class="sommaire__ref">Apocalypse 19.7-⁠10</span><span class="sommaire__lib">Noces de l'Agneau et adoration due à Dieu seul</span></a></li><li><a href="#t3-apocalypse-19-11-16-retour-armees-et-souverainete-du-conquerant"><span class="sommaire__ref">Apocalypse 19.11-⁠16</span><span class="sommaire__lib">Retour, armées et souveraineté du Conquérant</span></a></li><li><a href="#t4-apocalypse-19-17-21-grand-festin-de-dieu-et-issue-immediate"><span class="sommaire__ref">Apocalypse 19.17-⁠21</span><span class="sommaire__lib">Grand festin de Dieu et issue immédiate</span></a></li></ol></nav><details class="sources"><summary><span class="sources__niveau">Niveau 1</span>Sources de l'exposition : sept sermons Grace to You</summary><div class="sources__corps"><p>Niveau 1 : sermons Grace to You sur Apocalypse 19 (66-⁠66 à 66-⁠72) et introduction de la MacArthur Study Bible</p><div class="table-wrap"><table class="mots"><thead><tr><th scope="col">Code</th><th scope="col">Sermon</th><th scope="col">Passage</th></tr></thead><tbody><tr><th scope="row"><span class="mot-fr">66-66</span></th><td><a href="https://www.gty.org/sermons/66-66" target="_blank" rel="noopener">Heavenly Hallelujahs, Part 1</a></td><td>Ap 19.1-⁠6</td></tr><tr><th scope="row"><span class="mot-fr">66-67</span></th><td><a href="https://www.gty.org/sermons/66-67" target="_blank" rel="noopener">Heavenly Hallelujahs, Part 2</a></td><td>Ap 19.7-⁠10</td></tr><tr><th scope="row"><span class="mot-fr">66-68</span></th><td><a href="https://www.gty.org/sermons/66-68" target="_blank" rel="noopener">Heavenly Hallelujahs, Part 3</a></td><td>Ap 19.7-⁠10</td></tr><tr><th scope="row"><span class="mot-fr">66-69</span></th><td><a href="https://www.gty.org/sermons/66-69" target="_blank" rel="noopener">The Coming Earthly Kingdom of the Lord Jesus Christ</a></td><td>Ap 19.11-⁠20.15</td></tr><tr><th scope="row"><span class="mot-fr">66-70</span></th><td><a href="https://www.gty.org/sermons/66-70" target="_blank" rel="noopener">The Glorious Return of Jesus Christ, Part 1</a></td><td>Ap 19.11-⁠16</td></tr><tr><th scope="row"><span class="mot-fr">66-71</span></th><td><a href="https://www.gty.org/sermons/66-71" target="_blank" rel="noopener">The Glorious Return of Jesus Christ, Part 2</a></td><td>Ap 19.11-⁠16</td></tr><tr><th scope="row"><span class="mot-fr">66-72</span></th><td><a href="https://www.gty.org/sermons/66-72" target="_blank" rel="noopener">The Glorious Return of Jesus Christ, Part 3</a></td><td>Ap 19.17-⁠21</td></tr></tbody></table></div></div></details></aside><div class="grille__texte"><div class="body"><h3 class="intertitre" id="t1-apocalypse-19-1-6-les-quatre-alleluia-et-le-regne-de-dieu"><span class="intertitre__ref">Apocalypse 19.1-⁠6</span>Les quatre Alléluia et le règne de Dieu</h3><p>MacArthur relève que 19.1-⁠10 offre la septième et dernière vision céleste du livre avant le retour de Christ : au deuil des rois, des marchands et des marins au chapitre 18 répond l'allégresse du ciel, qui ne se réjouit pas de la perdition en soi, mais de la gloire juste de Dieu qui met fin à la rébellion endurcie (66-⁠66). Il dégage cinq motifs aux <i>Alléluia</i> (quatre dans 66-⁠66, le cinquième dans 66-⁠67 et 66-⁠68) : (1) le salut plénier est arrivé, manifestant la gloire et la puissance de Dieu (19.1); (2) la justice véritable est rendue contre la grande prostituée et le sang des serviteurs est vengé (19.2); (3) la rébellion prend fin de façon permanente, ce que signifie l'image de la fumée qui monte aux siècles des siècles, en écho à Sodome et Édom et à la peine éternelle des rebelles (19.3); (4) Dieu prend pleinement possession de son règne (19.4-⁠6; 66-⁠66). Par décision d'interprétation, MacArthur identifie la foule de 19.1 aux myriades d'anges saints, les vingt-quatre vieillards de 19.4 aux représentants de l'Église (tout en reconnaissant que la question reste difficile) et la grande foule de 19.6 aux saints rachetés appelés au verset 5 à se joindre à la louange cosmique (66-⁠66).</p><h3 class="intertitre" id="t2-apocalypse-19-7-10-noces-de-l-agneau-et-adoration-due-a-dieu-seul"><span class="intertitre__ref">Apocalypse 19.7-⁠10</span>Noces de l'Agneau et adoration due à Dieu seul</h3><p>Dans 66-⁠67 (qui s'arrête à 19.7) puis 66-⁠68 (qui expose 19.8-⁠10), MacArthur met d'abord en garde contre la confusion des paraboles : on ne doit pas fusionner mécaniquement Matthieu 22 et Matthieu 25 avec Apocalypse 19, chaque texte illustrant un aspect propre (66-⁠67). Appuyé sur 2 Corinthiens 11.2 et Éphésiens 5.22-⁠32, il identifie l'épouse d'abord et distinctivement à l'Église, fiancée dans le dessein éternel de Dieu, présentée au ciel lors de l'enlèvement puis purifiée et récompensée au tribunal de Christ (2 Corinthiens 5.10; 1 Corinthiens 3.12-⁠15), revêtue par grâce d'un fin lin éclatant représentant les œuvres justes des saints (19.7-⁠8; 66-⁠67, 66-⁠68). Par décision d'interprétation, il distingue les « appelés au festin des noces » (quatrième béatitude, 19.9) de l'épouse elle-même : il s'agit des saints de l'Ancien Testament (Israël fidèle et croyants d'avant la croix, à l'image de Jean-Baptiste se disant ami de l'époux en Jean 3.29) et des saints de la tribulation; le festin nuptial se déploie à travers le royaume millénaire avant que tous les rachetés ne soient réunis dans la cité épouse, la Nouvelle Jérusalem (21.2, 9; 66-⁠67, 66-⁠68). Enfin, face à Jean bouleversé qui tombe aux pieds de l'ange (19.10), la réprimande immédiate interdit toute adoration ou vénération religieuse des anges : l'ange n'est qu'un compagnon de service (<i>syndoulos</i>) envoyé pour soutenir ceux qui proclament le témoignage au sujet de Jésus, lequel forme le cœur et le souffle même de toute prédication prophétique (66-⁠68).</p><h3 class="intertitre" id="t3-apocalypse-19-11-16-retour-armees-et-souverainete-du-conquerant"><span class="intertitre__ref">Apocalypse 19.11-⁠16</span>Retour, armées et souveraineté du Conquérant</h3><p>Dans le sermon charnière 66-⁠69 (qui survole 19.11-⁠20.15 en six étapes : règne du Fils, mise à l'écart du serpent, règne des saints, retour de Satan, révolte finale et résurrection des pécheurs), puis dans 66-⁠70 (introduction vétérotestamentaire) et 66-⁠71 (exposition suivie de 19.11-⁠16), MacArthur insiste sur le contraste radical entre l'enlèvement de l'Église (Jean 14.1-⁠3; 1 Thessaloniciens 4.13-⁠18, rencontre dans les airs sans jugement) et la seconde venue en gloire décrite ici : le ciel s'ouvre non pour faire entrer Jean comme en 4.1, mais pour laisser descendre le Roi qui vient sur la terre juger et régner d'un coup, par intervention divine cataclysmique (66-⁠70, 66-⁠71). Il structure 19.11-⁠16 en trois volets : le retour du Conquérant (19.11-⁠13), les régiments du Conquérant (19.14) et le règne du Conquérant (19.15-⁠16; 66-⁠71). Tout en reconnaissant le caractère symbolique du cheval blanc, des diadèmes accumulés et de l'épée buccale, il affirme la réalité littérale du retour de Christ : « Fidèle et Véritable » (19.11) garantit l'accomplissement de toutes les promesses de salut et de jugement; les yeux de feu sondent les cœurs (19.12); le nom inconnu atteste l'incompréhensibilité de sa déité essentielle, « la Parole de Dieu » sa déité incarnée et révélatrice, et « Roi des rois et Seigneur des seigneurs » sa déité souveraine (19.12-⁠13, 16; 66-⁠71). Par décision d'interprétation appuyée sur Ésaïe 63.1-⁠6, il lit le vêtement teint de sang (19.13) comme le sang des ennemis foulés au pressoir du jugement (non le sang rédempteur de la croix), et voit dans les armées vêtues de fin lin blanc (19.14) les saints glorifiés accompagnés des anges (Matthieu 25.31; Jude 14), qui descendent sans armes car Christ seul exécute la sentence par l'épée de sa parole avant de gouverner les nations d'une verge de fer, image d'une justice immédiate et sans faille (19.15; 66-⁠71).</p><h3 class="intertitre" id="t4-apocalypse-19-17-21-grand-festin-de-dieu-et-issue-immediate"><span class="intertitre__ref">Apocalypse 19.17-⁠21</span>Grand festin de Dieu et issue immédiate</h3><p>MacArthur expose 19.17-⁠21 en deux temps : la conquête annoncée (19.17-⁠18) et la conquête accomplie (19.19-⁠21; 66-⁠72). Avant même l'affrontement, l'ange debout dans le soleil (en position souveraine et éclatante avant l'obscurcissement cosmique de Matthieu 24.29) convoque les oiseaux de proie au « grand festin de Dieu », antithèse tragique du festin des noces de 19.9 : ceux qui ont méprisé l'invitation de la grâce deviennent la proie d'un jugement universel qui n'épargne ni les rois ni les esclaves (19.17-⁠18; 66-⁠72). MacArthur précise que cette scène correspond à l'exécution des impies lors du retour de Christ (qu'il associe au jugement de séparation des brebis et des boucs en Matthieu 25.31-⁠46, décision d'interprétation), et non encore au jugement final du Grand Trône Blanc de 20.11-⁠15 (66-⁠72). Lorsque la bête, les rois de la terre et leurs armées s'assemblent (19.19), aucun combat prolongé n'a lieu : l'Antéchrist et le faux prophète, deux hommes réels habités par la puissance satanique, sont saisis d'emblée et jetés vivants dans l'étang de feu et de soufre, forme finale de l'enfer où ils demeurent encore mille ans plus tard en 20.10, preuve de la permanence consciente du châtiment (19.20; 66-⁠72). D'une seule parole (l'épée de sa bouche), le Roi exécute le reste des rebelles et les oiseaux se rassasient de leur chair (19.21; 66-⁠72).</p></div><p class="marge__titre">Indices du texte</p><ul class="points"><li><b>Apocalypse 19.1-⁠6.</b> Les quatre occurrences d'<i>Hallēlouia</i> (uniques dans tout le Nouveau Testament) encadrent explicitement la chute de la prostituée, la vengeance du sang des serviteurs et l'entrée en règne du Tout-Puissant (<i>ebasileusen</i>).</li><li><b>Apocalypse 19.7-⁠9.</b> Le texte distingue grammaticalement « son épouse » (<i>hē gynē autou</i>, 19.7-⁠8) de « ceux qui sont appelés au festin des noces de l’Agneau » (<i>hoi [...] keklēmenoi</i>, 19.9), et relie directement le fin lin aux « œuvres justes des saints ».</li><li><b>Apocalypse 19.10.</b> Le refus net de l'ange (<i>Hora mē [...] syndoulos sou eimi [...] tō Theō proskynēson</i>) établit sans équivoque que toute créature angélique est exclue de l'adoration et subordonnée au témoignage de Jésus.</li><li><b>Apocalypse 19.11-⁠16.</b> L'accumulation des titres christologiques (« Fidèle et Véritable », nom inconnu, « la Parole de Dieu », « Roi des rois et Seigneur des seigneurs ») et le double pronom emphatique <i>autos</i> en 19.15 placent l'intégralité du jugement et du règne entre les mains du seul Christ.</li><li><b>Apocalypse 19.14-⁠15.</b> Les armées célestes portent le fin lin blanc et pur (écho verbal direct de 19.8) mais ne tiennent aucune arme, confirmant que seul le Cavalier frappe les nations par l'épée qui sort de sa bouche.</li><li><b>Apocalypse 19.20-⁠21.</b> L'absence totale de récit de bataille entre le rassemblement (19.19) et les quatre verbes passifs d'exécution (<i>epiasthē</i>, <i>eblēthēsan</i>, <i>apektanthēsan</i>, <i>echortasthēsan</i>) montre une victoire instantanée et absolue, prélude direct à 20.1-⁠3 et 20.10.</li></ul></div></div>
+</article>
+<div class="divider" aria-hidden="true"><span>◆</span></div>
+<article class="section reveal" id="renvois">
+<header class="sec-head"><p class="kicker">Échos bibliques</p><h2 class="sec-title">Renvois et passages parallèles</h2><p class="ref">Huit passages</p></header>
+<p class="lead">Huit passages éclairent le texte.</p><div class="renvois"><article class="renvoi"><div class="renvoi__head"><span class="renvoi__ref">Psaumes 104.35 et 106.48</span><span class="renvoi__tag">Arrière-plan AT</span></div><p class="renvoi__desc">Le Psaume 104.35 inaugure l'emploi vétérotestamentaire de « Louez l’Eternel! » (<i>Hallēlouia</i>) en l'associant à la disparition des méchants de la terre, et le Psaume 106.48 scelle le quatrième livre du Psautier par « Amen! Louez l’Eternel! », modèle direct d'Apocalypse 19.1-⁠4 (66-⁠66).</p></article><article class="renvoi"><div class="renvoi__head"><span class="renvoi__ref">Deutéronome 32.43</span><span class="renvoi__tag">Citation ou allusion</span></div><p class="renvoi__desc">Apocalypse 19.2 (« il a vengé le sang de ses serviteurs ») reprend le texte hébreu massorétique (« Car l’Eternel venge le sang de ses serviteurs », là où la Septante lit « ses fils ») dans une forme propre à Jean, accomplissant la promesse du cantique de Moïse au terme de la grande tribulation (66-⁠66); sur la vengeance du sang des serviteurs, voir aussi 2 Rois 9.7.</p></article><article class="renvoi"><div class="renvoi__head"><span class="renvoi__ref">Ésaïe 25.6-⁠8 et Éphésiens 5.25-⁠27</span><span class="renvoi__tag">Lien thématique</span></div><p class="renvoi__desc">Ésaïe 25.6-⁠8 annonce le festin que l'Éternel prépare sur sa montagne en essuyant les larmes et en engloutissant la mort, tandis qu'Éphésiens 5.25-⁠27 développe la purification de l'Église afin que Christ se la présente glorieuse, sans tache ni ride : deux lignes convergentes vers le festin des noces de l'Agneau en 19.7-⁠9 (66-⁠67, 66-⁠68).</p></article><article class="renvoi"><div class="renvoi__head"><span class="renvoi__ref">Ésaïe 11.4-⁠5</span><span class="renvoi__tag">Arrière-plan AT</span></div><p class="renvoi__desc">Le rejeton de la souche d'Isaï juge avec équité, porte la justice et la fidélité comme ceinture et « frappera la terre de sa parole comme d’une verge, et du souffle de ses lèvres il fera mourir le méchant » (NEG79), préfiguration directe du Cavalier Fidèle et Véritable à l'épée buccale en 19.11, 15 (66-⁠70, 66-⁠71).</p></article><article class="renvoi"><div class="renvoi__head"><span class="renvoi__ref">Ésaïe 63.1-⁠4</span><span class="renvoi__tag">Citation ou allusion</span></div><p class="renvoi__desc">Apocalypse 19.13 et 19.15 transposent dans une forme propre à Jean, nourrie à la fois du texte hébreu massorétique et de la Septante (<i>hōs apo patētou lēnou</i>), la vision du guerrier venant d'Édom en vêtements rougis de sang pour avoir foulé seul au pressoir au jour de sa vengeance, que Jean applique explicitement au retour du Christ (66-⁠70, 66-⁠71).</p></article><article class="renvoi"><div class="renvoi__head"><span class="renvoi__ref">Psaume 2.8-⁠9</span><span class="renvoi__tag">Citation ou allusion</span></div><p class="renvoi__desc">Apocalypse 19.15 (« il les paîtra avec une verge de fer », <i>poimanei autous en rhabdō sidēra</i>) cite la forme de la Septante (<i>poimaneis autous en rhabdō sidēra</i>, vocalisant la racine hébraïque comme « paître » là où le texte hébreu massorétique porte « Tu les briseras »), transférant au retour du Roi l'investiture messianique promise au Fils (66-⁠71, 66-⁠72).</p></article><article class="renvoi"><div class="renvoi__head"><span class="renvoi__ref">Ézéchiel 39.17-⁠20</span><span class="renvoi__tag">Citation ou allusion</span></div><p class="renvoi__desc">Apocalypse 19.17-⁠18 reprend dans une forme propre à Jean, avec des termes communs à la Septante (<i>orneō</i>, du lemme <i>orneon</i>, et <i>synachthēte</i>), la convocation prophétique adressée aux oiseaux pour se rassasier de la chair des héros, des princes et des chevaux, en transformant le « grand sacrifice » d'Ézéchiel en « grand festin de Dieu » opposé aux noces de 19.9 (66-⁠72).</p></article><article class="renvoi"><div class="renvoi__head"><span class="renvoi__ref">Zacharie 14.3-⁠5 et Matthieu 24.29-⁠31</span><span class="renvoi__tag">Parallèle direct</span></div><p class="renvoi__desc">Zacharie 14.3-⁠5 décrit la venue de l'Éternel « et tous ses saints avec lui » pour combattre les nations et poser ses pieds sur le mont des Oliviers, et Matthieu 24.29-⁠31 situe l'apparition glorieuse du Fils de l'homme immédiatement après la tribulation : deux descriptions parallèles de l'événement d'Apocalypse 19.11-⁠21 (66-⁠70, 66-⁠72).</p></article></div>
+</article>
+<div class="divider" aria-hidden="true"><span>◆</span></div>
+<article class="section reveal" id="themes">
+<header class="sec-head"><p class="kicker">Doctrine</p><h2 class="sec-title">Thèmes théologiques</h2><p class="ref">Cinq axes</p></header>
+<p class="lead">Pour chaque thème, ce que le texte affirme, puis ce qu'il demande à l'assemblée.</p><div class="themes"><section class="theme"><h3 class="theme__title">La justice vengeresse et la souveraineté de Dieu</h3><div class="theme__grid"><div class="theme__part"><p class="theme__label">Dans le texte</p><p>La foule céleste proclame que « Le salut, la gloire, et la puissance sont à notre Dieu, parce que ses jugements sont véritables et justes » (19.1-⁠2), qu'il a vengé le sang de ses serviteurs (19.2) et que « le Seigneur, notre Dieu tout-puissant, est entré dans son règne » (19.6).</p></div><div class="theme__part"><p class="theme__label">Ancrage doctrinal</p><p>Théologie propre (sainteté, justice et souveraineté de Dieu) et eschatologie dans <i>Biblical Doctrine</i> : MacArthur souligne que la joie du ciel glorifie l'honneur juste de Dieu lorsque prend fin l'usurpation humaine et satanique (66-⁠66).</p></div><div class="theme__part"><p class="theme__label">Révélation progressive</p><p>L'attente des Psaumes du Hallel (Psaumes 104.35; 106.48), du cantique de Moïse (Deutéronome 32.43) et du cri des martyrs sous l'autel (Apocalypse 6.10) trouve ici son exaucement visible avant l'installation effective du règne en Apocalypse 20.</p></div><div class="theme__part theme__part--app"><p class="theme__label">Pour votre assemblée</p><p>Dans un monde marqué par l'injustice et l'hostilité envers la foi, les croyants n'ont pas à se faire justice eux-mêmes ni à céder au cynisme : la certitude du jugement juste de Dieu fonde l'endurance fidèle et l'adoration.</p></div></div></section><section class="theme"><h3 class="theme__title">Les noces de l'Agneau et la pureté donnée à l'épouse</h3><div class="theme__grid"><div class="theme__part"><p class="theme__label">Dans le texte</p><p>« Les noces de l’Agneau sont venues, son épouse s’est préparée, et il lui a été donné de se revêtir d’un fin lin, éclatant, pur; car le fin lin, ce sont les œuvres justes des saints » (19.7-⁠8), et ceux qui sont appelés au festin des noces sont proclamés heureux (19.9).</p></div><div class="theme__part"><p class="theme__label">Ancrage doctrinal</p><p>Ecclésiologie et sotériologie (sanctification progressive et glorification finale de l'Église, épouse de Christ) dans <i>Biblical Doctrine</i> : MacArthur relie la préparation de l'épouse à la grâce agissante de Dieu (Philippiens 2.12-⁠13) et à la purification au tribunal de Christ (66-⁠67, 66-⁠68).</p></div><div class="theme__part"><p class="theme__label">Révélation progressive</p><p>L'image nuptiale de l'alliance en Osée et Ésaïe, appliquée à Christ et à son Église en 2 Corinthiens 11.2 et Éphésiens 5.25-⁠27, atteint sa célébration visible en Apocalypse 19.7-⁠9 avant son achèvement éternel dans la Nouvelle Jérusalem (21.2, 9).</p></div><div class="theme__part theme__part--app"><p class="theme__label">Pour votre assemblée</p><p>L'attente des noces de l'Agneau ne produit ni passivité ni moralisme autonome : sachant que le fin lin lui est donné par grâce, le croyant poursuit dès aujourd'hui des œuvres justes par l'œuvre de l'Esprit, aimant l'avènement du Seigneur (2 Timothée 4.8).</p></div></div></section><section class="theme"><h3 class="theme__title">L'adoration réservée à Dieu seul et le témoignage de Jésus</h3><div class="theme__grid"><div class="theme__part"><p class="theme__label">Dans le texte</p><p>Lorsque Jean tombe aux pieds de l'ange, celui-ci l'arrête : « Garde-toi de le faire! Je suis ton compagnon de service, et celui de tes frères qui ont le témoignage de Jésus. Adore Dieu. Car le témoignage de Jésus est l’esprit de la prophétie » (19.10).</p></div><div class="theme__part"><p class="theme__label">Ancrage doctrinal</p><p>Théologie propre (adoration exclusive de Dieu), angélologie (les anges comme esprits au service des héritiers du salut, Hébreux 1.14) et bibliologie (centralité christologique de la prophétie) dans <i>Biblical Doctrine</i> (66-⁠68).</p></div><div class="theme__part"><p class="theme__label">Révélation progressive</p><p>Le premier commandement du Sinaï (Exode 20.3) et le refus des apôtres de recevoir un culte (Actes 10.25-⁠26; 14.14-⁠15) sont confirmés jusque dans la gloire céleste (et répétés en Apocalypse 22.8-⁠9), toute parole prophétique trouvant son centre dans le témoignage rendu à Jésus.</p></div><div class="theme__part theme__part--app"><p class="theme__label">Pour votre assemblée</p><p>Toute dévotion dirigée vers des anges, des messagers ou des instruments humains détourne la gloire due à Dieu seul; une prédication fidèle se reconnaît à ce qu'elle demeure centrée sur le témoignage de Jésus-Christ.</p></div></div></section><section class="theme"><h3 class="theme__title">La gloire et la souveraineté absolue du Christ qui revient</h3><div class="theme__grid"><div class="theme__part"><p class="theme__label">Dans le texte</p><p>Le Cavalier sur le cheval blanc s'appelle « Fidèle et Véritable » (19.11), porte un nom connu de lui seul (19.12), se nomme « la Parole de Dieu » (19.13) et porte sur son vêtement et sur sa cuisse l'inscription « Roi des rois et Seigneur des seigneurs » (19.16).</p></div><div class="theme__part"><p class="theme__label">Ancrage doctrinal</p><p>Christologie (pleine déité, souveraineté royale et retour corporel en gloire) dans <i>Biblical Doctrine</i> : MacArthur rassemble ces titres comme l'expression de sa déité essentielle, incarnée et souveraine (66-⁠71).</p></div><div class="theme__part"><p class="theme__label">Révélation progressive</p><p>Le Fils humilié de la première venue, identifié comme « la Parole » dès Jean 1.1, 14 et couronné d'épines, reparaît dans l'accomplissement des oracles d'Ésaïe 11, Ésaïe 63, Psaume 2 et Zacharie 14 pour exercer seul le jugement et inaugurer son règne.</p></div><div class="theme__part theme__part--app"><p class="theme__label">Pour votre assemblée</p><p>L'assemblée est appelée à ne pas réduire Jésus à un modèle bienveillant façonné à sa mesure : il est le Seigneur fidèle et véritable dont la grâce offerte aujourd'hui exige la soumission joyeuse avant le jour où il paraîtra comme Juge.</p></div></div></section><section class="theme"><h3 class="theme__title">Le jugement irrésistible des rebelles et la réalité de l'étang de feu</h3><div class="theme__grid"><div class="theme__part"><p class="theme__label">Dans le texte</p><p>La bête et le faux prophète sont saisis et « jetés vivants dans l’étang ardent de feu et de soufre » (19.20), tandis que leurs armées sont tuées par l'épée qui sort de la bouche du Cavalier et deviennent la pâture des oiseaux (19.17-⁠18, 21).</p></div><div class="theme__part"><p class="theme__label">Ancrage doctrinal</p><p>Eschatologie (retour prémillénaire de Christ, destruction des impies et châtiment conscient éternel dans l'étang de feu) dans <i>Biblical Doctrine</i> : MacArthur souligne que le retour en 20.10 atteste que les deux captifs demeurent dans cet étang mille ans plus tard (66-⁠72).</p></div><div class="theme__part"><p class="theme__label">Révélation progressive</p><p>Le « grand festin de Dieu » accomplit la parole de Jésus en Matthieu 24.28 et Ézéchiel 39.17-⁠20, marquant l'exécution historique des rebelles à la fin de la tribulation et ouvrant la première mention de l'étang de feu qui réapparaîtra pour le diable et les morts jugés en 20.10, 14-⁠15.</p></div><div class="theme__part theme__part--app"><p class="theme__label">Pour votre assemblée</p><p>La gravité du « grand festin de Dieu » interdit toute complaisance indifférente : à l'exemple de Paul qui, connaissant la crainte du Seigneur, cherchait à persuader les hommes (2 Corinthiens 5.11; 66-⁠71, 66-⁠72), l'Église doit annoncer avec urgence l'appel à être réconcilié avec Dieu tandis que le jour de la grâce dure encore.</p></div></div></section></div>
+</article>
+<div class="divider" aria-hidden="true"><span>◆</span></div>
+<article class="section section--conclusion reveal" id="reflexion">
+<header class="sec-head"><p class="kicker">Vers la chaire</p><h2 class="sec-title">Pistes de réflexion</h2><p class="ref">Six questions</p></header>
+<p class="lead">Non des réponses toutes faites, mais les tensions que la prédication devra tenir.</p><ol class="questions"><li>Votre assemblée perçoit-elle les quatre « Alléluia! » d'Apocalypse 19.1-⁠6 comme un chant triomphaliste sans gravité, ou savez-vous montrer, d'après le texte, que la joie du ciel célèbre la justice de Dieu et la fin de l'oppression sans jamais se complaire dans la mort du méchant?</li><li>En 19.7-⁠8, l'épouse « s’est préparée » et, dans la même phrase, « il lui a été donné de se revêtir d’un fin lin » : comment tiendrez-vous ensemble, dans votre prédication, la grâce souveraine qui donne le vêtement et la responsabilité des « œuvres justes des saints » sans tomber ni dans le moralisme ni dans la passivité?</li><li>Lorsque vous distinguez l'épouse (19.7-⁠8) des invités au festin des noces (19.9) et que vous reliez le sang du manteau (19.13) au jugement d'Ésaïe 63, aurez-vous soin de montrer à vos auditeurs les appuis précis du texte tout en demeurant humble là où il s'agit d'une décision d'interprétation?</li><li>Comment le refus catégorique de l'ange en 19.10 (« Garde-toi de le faire! [...] Adore Dieu ») interroge-t-il les formes subtiles d'attachement excessif aux messagers, aux figures spirituelles ou aux expériences extraordinaires dans votre propre milieu ecclésial?</li><li>Vos auditeurs chérissent-ils seulement le Jésus compatissant de la première venue, ou sont-ils prêts à recevoir le portrait complet d'Apocalypse 19.11-⁠16, où la Parole de Dieu revient avec des yeux de feu, une épée aiguë et une verge de fer?</li><li>Face à l'antithèse saisissante entre le « festin des noces de l’Agneau » (19.9) et le « grand festin de Dieu » (19.17), comment votre prédication transformera-t-elle l'espérance du retour de Christ en zèle humble et pressant pour annoncer l'Évangile aux perdus?</li></ol>
+</article>
+
+</main>
+
+<footer class="footer">
+  <p class="footer__church">André-Guy Bruneau</p>
+  <p class="footer__line">Recherche exégétique · Apocalypse 19 · 5 décembre 2026</p>
+  <p class="footer__line">Série «&nbsp;L'Apocalypse&nbsp;»</p>
+  <p class="footer__line">Citations bibliques : Nouvelle Édition de Genève 1979 (NEG)</p>
+  <p class="footer__line"><a href="Recherche-MacArthur-Apocalypse-19.pdf" target="_blank" rel="noopener">Version PDF&nbsp;↗</a></p>
+  <p class="footer__sdg">Soli Deo Gloria</p>
+</footer>
+
+<script>
+  // Barre de progression de lecture
+  var progress = document.getElementById('progress');
+  var navProgress = document.getElementById('navProgress');
+  var nav = document.getElementById('nav');
+  var hero = document.getElementById('hero');
+
+  function onScroll(){
+    var h = document.documentElement;
+    var max = h.scrollHeight - h.clientHeight;
+    var pct = max > 0 ? (h.scrollTop || document.body.scrollTop) / max * 100 : 0;
+    progress.style.width = pct + '%';
+    if (navProgress) navProgress.style.width = pct + '%';
+  }
+  window.addEventListener('scroll', onScroll, {passive:true});
+  onScroll();
+
+  // Apparition de la navigation après le hero
+  if ('IntersectionObserver' in window){
+    var navObs = new IntersectionObserver(function(entries){
+      entries.forEach(function(e){
+        if (e.isIntersecting) nav.classList.remove('show');
+        else nav.classList.add('show');
+      });
+    }, {rootMargin:'-70px 0px 0px 0px'});
+    navObs.observe(hero);
+
+    // Révélation au défilement
+    var revObs = new IntersectionObserver(function(entries){
+      entries.forEach(function(e){
+        if (e.isIntersecting){ e.target.classList.add('in'); revObs.unobserve(e.target); }
+      });
+    }, {rootMargin:'0px 0px -12% 0px'}); // pas de threshold : une section plus haute que 8 écrans n'atteindrait jamais 12 %
+    document.querySelectorAll('.reveal').forEach(function(el){ revObs.observe(el); });
+
+    // Section en cours : lien de navigation marqué (classe « actif », mise en forme par la page)
+    var liens = {};
+    document.querySelectorAll('.nav__links a').forEach(function(a){ liens[a.getAttribute('href').slice(1)] = a; });
+    var secObs = new IntersectionObserver(function(entries){
+      entries.forEach(function(e){
+        var a = liens[e.target.id];
+        if (!e.isIntersecting || !a) return;
+        Object.keys(liens).forEach(function(k){ liens[k].classList.remove('actif'); liens[k].removeAttribute('aria-current'); });
+        a.classList.add('actif'); a.setAttribute('aria-current', 'location');
+        var barre = a.parentNode;
+        barre.scrollLeft = a.offsetLeft - (barre.clientWidth - a.offsetWidth) / 2;
+      });
+    }, {rootMargin:'-40% 0px -55% 0px'});
+    document.querySelectorAll('main > article[id]').forEach(function(s){ secObs.observe(s); });
+
+    // Intertitre en cours : entrée du sommaire local marquée (classe « actif »)
+    var entrees = {};
+    document.querySelectorAll('.sommaire a').forEach(function(a){ entrees[a.getAttribute('href').slice(1)] = a; });
+    var titObs = new IntersectionObserver(function(entries){
+      entries.forEach(function(e){
+        if (!e.isIntersecting) return;
+        Object.keys(entrees).forEach(function(k){ entrees[k].classList.remove('actif'); });
+        entrees[e.target.id].classList.add('actif');
+      });
+    }, {rootMargin:'0px 0px -70% 0px'});
+    document.querySelectorAll('.intertitre[id]').forEach(function(t){ if (entrees[t.id]) titObs.observe(t); });
+  } else {
+    document.querySelectorAll('.reveal').forEach(function(el){ el.classList.add('in'); });
+  }
+</script>
+</body>
+</html>

@@ -1,0 +1,835 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Apocalypse 18 · La chute de Babylone commerciale et le deuil des nations · Recherche exégétique</title>
+<meta name="description" content="Recherche exégétique de Apocalypse 18 dans la perspective de John MacArthur : La chute de Babylone commerciale et le deuil des nations.">
+<meta name="author" content="André-Guy Bruneau">
+<style>
+  :root{
+    /* ---- Palette Noir + orange ---- */
+    --nuit:#0a0a0a;        /* fond noir profond */
+    --nuit-1:#121212;
+    --nuit-2:#1b1b1b;      /* panneaux */
+    --encre:#f3f0ec;       /* texte principal, contraste élevé */
+    --encre-doux:#c9c2ba;  /* texte secondaire, demeure lisible */
+    --or:#e8843c;          /* orange chaud (accent principal) */
+    --or-clair:#f6a85c;
+    --feuille:#f0b659;     /* ambre lumineux (accent secondaire) */
+    --feuille-vif:#f7c97a;
+    --filet:rgba(232,132,60,.28);
+    --filet-fort:rgba(232,132,60,.52);
+    /* Largeur de contenu proportionnelle : ~80% de l'écran sur grand écran,
+       plancher 58rem pour que mobile/tablette gardent une lecture confortable */
+    --max:max(58rem,80vw);
+  }
+
+  *{box-sizing:border-box;}
+  html{
+    scroll-behavior:smooth;-webkit-text-size-adjust:100%;
+    scrollbar-color:var(--or) var(--nuit);scrollbar-width:thin;
+  }
+
+  body{
+    margin:0;
+    font-family:"EB Garamond",Georgia,"Times New Roman",serif;
+    /* Lecture confortable pour personnes aînées : grands caractères, interligne aéré */
+    font-size:clamp(1.2rem,.95rem + .85vw,1.45rem);
+    line-height:1.85;
+    color:var(--encre);
+    background:var(--nuit);
+    background-image:
+      radial-gradient(120% 80% at 50% -10%, rgba(240,182,89,.10), transparent 55%),
+      radial-gradient(90% 60% at 85% 8%, rgba(232,132,60,.06), transparent 60%),
+      radial-gradient(100% 70% at 12% 35%, rgba(232,132,60,.05), transparent 58%);
+    background-attachment:fixed;
+    overflow-x:hidden;
+  }
+
+  /* Grain de parchemin, très discret pour ne pas gêner la lecture */
+  .grain{
+    position:fixed;inset:0;z-index:3;pointer-events:none;
+    opacity:.03;mix-blend-mode:overlay;
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+  /* Voile sombre sur les bords, pour la profondeur */
+  .vignette{
+    position:fixed;inset:0;z-index:1;pointer-events:none;
+    background:radial-gradient(135% 105% at 50% 35%, transparent 56%, rgba(0,0,0,.42) 100%);
+  }
+
+  a{color:var(--feuille);text-decoration:none;}
+  a:focus-visible,.nav__links a:focus-visible{outline:2px solid var(--or);outline-offset:3px;border-radius:3px;}
+
+  ::selection{background:rgba(232,132,60,.34);color:#fff;}
+  ::-webkit-scrollbar{width:12px;}
+  ::-webkit-scrollbar-track{background:var(--nuit);}
+  ::-webkit-scrollbar-thumb{background:linear-gradient(var(--or),#7a4218);border:3px solid var(--nuit);border-radius:10px;}
+  ::-webkit-scrollbar-thumb:hover{background:var(--or-clair);}
+
+  /* ---- Barre de progression ---- */
+  .progress{
+    position:fixed;top:0;left:0;height:3px;width:0;z-index:60;
+    background:linear-gradient(90deg,var(--or),var(--or-clair),var(--feuille));
+    box-shadow:0 0 12px rgba(232,132,60,.6);
+    transition:width .1s linear;
+  }
+
+  /* ---- Navigation ---- */
+  .nav{
+    position:fixed;top:0;left:0;right:0;z-index:50;
+    display:flex;align-items:center;gap:1.5rem;
+    padding:.85rem clamp(1rem,4vw,2.5rem);
+    background:rgba(10,10,10,.82);
+    backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);
+    border-bottom:1px solid var(--filet);
+    transform:translateY(-110%);
+    transition:transform .45s cubic-bezier(.2,.7,.2,1);
+  }
+  .nav.show{transform:translateY(0);}
+  /* Barre de progression de lecture, intégrée au bas de la navigation */
+  .nav__progress{
+    position:absolute;left:0;bottom:-1px;height:2px;width:0;
+    background:linear-gradient(90deg,var(--or),var(--or-clair),var(--feuille));
+    box-shadow:0 0 10px rgba(232,132,60,.55);
+    transition:width .1s linear;
+  }
+  .nav__logo{
+    flex:none;display:block;
+  }
+  .nav__logo img{height:clamp(2.2rem,2rem + 1vw,2.9rem);width:auto;display:block;}
+  .nav__brand{
+    font-family:"Cormorant Garamond",serif;font-size:1.55rem;font-weight:600;
+    letter-spacing:.16em;text-transform:uppercase;color:var(--or-clair);
+    white-space:nowrap;
+  }
+  .nav__links{
+    display:flex;gap:.15rem;margin-left:auto;
+    overflow-x:auto;scrollbar-width:none;-ms-overflow-style:none;
+  }
+  .nav__links::-webkit-scrollbar{display:none;}
+  .nav__links a{
+    position:relative;
+    font-size:.86rem;letter-spacing:.14em;text-transform:uppercase;
+    color:var(--encre-doux);padding:.5rem .8rem;border-radius:2px;
+    white-space:nowrap;transition:color .25s;
+  }
+  .nav__links a::after{
+    content:"";position:absolute;left:.8rem;right:.8rem;bottom:.18rem;height:1px;
+    background:var(--or);transform:scaleX(0);transform-origin:left;transition:transform .3s;
+  }
+  .nav__links a:hover{color:var(--or-clair);}
+  .nav__links a:hover::after{transform:scaleX(1);}
+
+  /* ---- Hero / page-titre ---- */
+  .hero{
+    position:relative;min-height:100svh;
+    display:flex;flex-direction:column;align-items:center;justify-content:center;
+    text-align:center;padding:6rem 1.4rem 4rem;
+  }
+  .hero__frame{
+    position:absolute;inset:clamp(.9rem,3.5vw,2.4rem);
+    border:1px solid var(--filet);pointer-events:none;
+    opacity:0;animation:frameIn 1.5s ease .15s forwards;
+  }
+  .hero__frame::before,.hero__frame::after{
+    content:"";position:absolute;width:16px;height:16px;
+  }
+  .hero__frame::before{top:-1px;left:-1px;border-top:2px solid var(--or);border-left:2px solid var(--or);}
+  .hero__frame::after{bottom:-1px;right:-1px;border-bottom:2px solid var(--or);border-right:2px solid var(--or);}
+
+  .hero__kicker{
+    font-size:clamp(.85rem,.65rem + .6vw,1rem);
+    letter-spacing:.42em;text-transform:uppercase;
+    color:var(--or);margin:0 0 .2em .42em;
+  }
+  .hero__title{
+    font-family:"Cormorant Garamond",serif;
+    font-weight:600;
+    font-size:clamp(3.8rem,8vw + 1rem,9rem);
+    line-height:1;letter-spacing:.04em;margin:0;
+    /* Espace bas/côtés pour que les jambages du J et du q ne soient pas rognés par background-clip:text */
+    padding:.06em .08em .2em;
+    background:linear-gradient(176deg,#f9e1bb 0%,var(--or-clair) 45%,var(--or) 100%);
+    -webkit-background-clip:text;background-clip:text;
+    color:transparent;-webkit-text-fill-color:transparent;
+    filter:drop-shadow(0 0 34px rgba(240,182,89,.30)) drop-shadow(0 2px 3px rgba(0,0,0,.5));
+  }
+  .ornament{
+    display:flex;align-items:center;justify-content:center;gap:1rem;
+    margin:1.7rem 0;color:var(--or);width:min(22rem,80%);
+  }
+  .ornament::before,.ornament::after{
+    content:"";height:1px;flex:1;
+    background:linear-gradient(90deg,transparent,var(--filet-fort),transparent);
+  }
+  .ornament span{font-size:.8rem;}
+
+  .hero__verse{
+    font-family:"Cormorant Garamond",serif;font-style:italic;
+    font-weight:500;
+    font-size:clamp(1.5rem,1.1rem + 1.5vw,2.25rem);
+    line-height:1.55;color:var(--encre);
+    max-width:max(46rem,72vw);margin:0 auto;
+    text-wrap:balance;
+  }
+  .hero__verse .q{color:var(--or);font-style:normal;}
+  .hero__ref{
+    margin-top:1.7rem;font-size:.95rem;letter-spacing:.28em;
+    text-transform:uppercase;color:var(--or);
+  }
+  .hero__series{
+    margin-top:2.6rem;font-size:.88rem;letter-spacing:.28em;
+    text-transform:uppercase;color:var(--encre-doux);
+  }
+  .hero__series b{color:var(--feuille);font-weight:600;}
+  .scrollcue{
+    position:absolute;bottom:1.7rem;left:50%;transform:translateX(-50%);
+    color:var(--or);font-size:1.3rem;opacity:.75;
+    animation:bob 2.4s ease-in-out infinite;
+  }
+  @keyframes bob{0%,100%{transform:translate(-50%,0);}50%{transform:translate(-50%,7px);}}
+
+  /* Entrée orchestrée du hero (douce) */
+  @keyframes riseIn{from{opacity:0;transform:translateY(18px);}to{opacity:1;transform:none;}}
+  @keyframes frameIn{from{opacity:0;}to{opacity:1;}}
+  .hero__kicker,.hero__title,.ornament,.hero__verse,.hero__ref,.hero__series,.hero__meta{
+    opacity:0;animation:riseIn .95s cubic-bezier(.2,.7,.2,1) forwards;
+  }
+  .hero__kicker{animation-delay:.15s;}
+  .hero__title{animation-delay:.3s;}
+  .ornament{animation-delay:.6s;}
+  .hero__verse{animation-delay:.75s;}
+  .hero__ref{animation-delay:1s;}
+  .hero__series{animation-delay:1.15s;}
+  .hero__meta{animation-delay:1.3s;}
+
+  /* ---- Sections ---- */
+  main{position:relative;z-index:2;}
+  .section{
+    max-width:var(--max);margin:0 auto;
+    padding:clamp(3.5rem,9vw,7rem) clamp(1.4rem,5vw,2rem);
+    scroll-margin-top:5rem;
+  }
+  .sec-head{text-align:center;margin-bottom:2.8rem;}
+  .sec-num{
+    display:flex;align-items:center;justify-content:center;gap:1rem;
+    font-family:"Cormorant Garamond",serif;font-weight:500;
+    font-size:clamp(2.8rem,2rem + 3vw,4.2rem);line-height:1;
+    color:var(--or);letter-spacing:.05em;margin-bottom:.4rem;
+    filter:drop-shadow(0 0 22px rgba(232,132,60,.28));
+  }
+  .sec-num::before,.sec-num::after{
+    content:"";width:clamp(1.6rem,6vw,3rem);height:1px;
+    background:linear-gradient(90deg,transparent,var(--filet-fort));
+  }
+  .sec-num::after{background:linear-gradient(90deg,var(--filet-fort),transparent);}
+  .kicker{
+    font-size:.95rem;letter-spacing:.3em;text-transform:uppercase;
+    color:var(--or);margin:0 0 .65rem;
+  }
+  .sec-title{
+    font-family:"Cormorant Garamond",serif;font-weight:600;
+    font-size:clamp(2.1rem,1.4rem + 2.6vw,3.2rem);line-height:1.12;
+    color:var(--encre);margin:0;text-wrap:balance;
+  }
+  .sec-head .sec-title::after{
+    content:"";display:block;width:2.6rem;height:1px;
+    background:var(--filet-fort);margin:1.2rem auto 0;
+  }
+  .ref{
+    margin:1rem 0 0;font-size:.92rem;letter-spacing:.2em;
+    text-transform:uppercase;color:var(--encre-doux);
+  }
+
+  .lead{
+    font-size:1.22em;line-height:1.72;color:#faf3ec;
+    font-weight:500;
+    border-left:3px solid var(--or);
+    padding-left:1.3rem;margin:0 0 2.2rem;
+    text-wrap:pretty;
+  }
+  .section p{margin:0 0 1.45rem;text-wrap:pretty;}
+  .section .body p:first-of-type::first-letter{
+    font-family:"Cormorant Garamond",serif;font-weight:600;
+    float:left;font-size:3.6em;line-height:.66;
+    padding:.06em .14em 0 0;margin-top:.04em;
+    color:var(--or-clair);
+    text-shadow:0 0 22px rgba(232,132,60,.32);
+  }
+
+  /* ---- Points de forme structurés (repérage rapide) ---- */
+  .points{list-style:none;margin:0 0 2.2rem;padding:0;}
+  .points li{
+    position:relative;margin:0 0 1.5rem;padding-left:2rem;
+    text-wrap:pretty;
+  }
+  .points li:last-child{margin-bottom:0;}
+  .points li::before{
+    content:"\25C6";position:absolute;left:.2rem;top:.55em;
+    font-size:.6em;color:var(--or);
+    filter:drop-shadow(0 0 8px rgba(232,132,60,.4));
+  }
+  .points b{color:var(--or-clair);font-weight:600;}
+
+  /* ---- Texte souligné (mise en évidence) ; ajouter .italique pour l'italique ---- */
+  .surligne{
+    text-decoration:underline;
+    text-decoration-color:var(--or);
+    text-decoration-thickness:.08em;
+    text-underline-offset:.18em;
+  }
+  .surligne.italique{font-style:italic;}
+
+  /* ---- Texte justifié (lecture confortable, gauche et droite) ----
+     `.section > p` et `.section .body p` visent le corps du texte sans
+     toucher aux titres : les <p> de .sec-head sont des petits-enfants
+     de .section et restent donc centrés. */
+  .lead,.points li,.section > p,.section .body p{
+    text-align:justify;-webkit-hyphens:auto;hyphens:auto;
+  }
+
+  /* ---- Versets ---- */
+  .verses{margin:2.4rem 0;}
+  .verse{
+    position:relative;margin:0 0 1.1rem;
+    padding:1.3rem 1.4rem 1.3rem 1.6rem;
+    background:linear-gradient(180deg,rgba(232,132,60,.07),rgba(232,132,60,.03));
+    border:1px solid var(--filet);border-left:3px solid var(--or);
+    border-radius:0 5px 5px 0;
+    transition:border-left-color .3s,transform .3s,background .3s;
+  }
+  .verse:hover{border-left-color:var(--or-clair);transform:translateX(3px);}
+  .verse__text{
+    font-family:"Cormorant Garamond",serif;font-style:italic;
+    font-size:1.25em;line-height:1.55;color:var(--encre);margin:0;
+  }
+  .verse__text::before{content:"\201C";color:var(--or);font-size:1.1em;}
+  .verse__text::after{content:"\201D";color:var(--or);font-size:1.1em;}
+  .verse__ref{
+    display:block;margin-top:.8rem;
+    font-family:"EB Garamond",serif;font-style:normal;
+    font-size:.82rem;letter-spacing:.2em;text-transform:uppercase;
+    color:var(--or);
+  }
+
+  /* ---- Séparateur ---- */
+  .divider{
+    display:flex;align-items:center;justify-content:center;gap:1.4rem;
+    max-width:var(--max);margin:0 auto;
+    padding:0 2rem;color:var(--or);
+  }
+  .divider::before,.divider::after{
+    content:"";height:1px;width:min(7rem,22%);
+    background:linear-gradient(90deg,transparent,var(--filet-fort),transparent);
+  }
+  .divider span{font-size:.8rem;}
+
+  /* Variantes intro / conclusion */
+  .section--intro .sec-title,.section--conclusion .sec-title{color:var(--or-clair);}
+
+  /* ---- Pied de page ---- */
+  .footer{
+    position:relative;z-index:2;text-align:center;
+    border-top:1px solid var(--filet);
+    margin-top:2rem;padding:3.6rem 1.4rem 3.2rem;
+    background:linear-gradient(180deg,transparent,rgba(16,16,16,.7));
+  }
+  .footer__logo{
+    display:block;width:auto;
+    height:clamp(5rem,12vw,7rem);
+    margin:0 auto 1.6rem;
+  }
+  .footer__church{
+    font-family:"Cormorant Garamond",serif;font-size:1.7rem;font-weight:600;
+    letter-spacing:.04em;color:var(--encre);margin:0 0 .3rem;
+  }
+  .footer__line{font-size:1rem;color:var(--encre-doux);margin:.2rem 0;}
+  .footer__sdg{
+    margin-top:1.8rem;font-size:.86rem;letter-spacing:.36em;
+    text-transform:uppercase;color:var(--or);
+  }
+
+  /* ---- Révélation au défilement (groupes de contenu en cascade douce) ---- */
+  .reveal > *{
+    opacity:0;transform:translateY(16px);
+    transition:opacity .75s ease,transform .75s cubic-bezier(.2,.7,.2,1);
+  }
+  .reveal.in > *{opacity:1;transform:none;}
+  .reveal.in > *:nth-child(1){transition-delay:.04s;}
+  .reveal.in > *:nth-child(2){transition-delay:.13s;}
+  .reveal.in > *:nth-child(3){transition-delay:.22s;}
+  .reveal.in > *:nth-child(4){transition-delay:.31s;}
+  .reveal.in > *:nth-child(5){transition-delay:.40s;}
+  .reveal.in > *:nth-child(6){transition-delay:.49s;}
+
+  @media (max-width:560px){
+    .nav__brand{font-size:1.3rem;}
+    .lead{padding-left:1rem;}
+  }
+  @media (prefers-reduced-motion:reduce){
+    html{scroll-behavior:auto;}
+    .reveal > *{opacity:1;transform:none;transition:none;}
+    .scrollcue{animation:none;}
+    .hero__kicker,.hero__title,.ornament,.hero__verse,.hero__ref,.hero__series,.hero__meta,.hero__frame{
+      opacity:1;animation:none;
+    }
+  }
+
+  /* ============================================================
+     COMPOSANTS PROPRES À LA PAGE DE RECHERCHE
+     (s'ajoutent au gabarit, dans le même langage visuel)
+     ============================================================ */
+
+  /* Titre-héros thématique (plus long) + marque de nav (référence) */
+  .hero__title{font-size:clamp(3rem,5vw + 1.4rem,6rem);text-wrap:balance;}
+  .nav__brand{font-size:clamp(1.05rem,.9rem + .55vw,1.4rem);letter-spacing:.08em;}
+  .hero__meta{
+    margin-top:1.4rem;font-size:.8rem;letter-spacing:.26em;
+    text-transform:uppercase;color:var(--encre-doux);
+  }
+
+  /* ---- Tableau des mots-clés ---- */
+  .table-wrap{
+    margin:2.4rem 0 0;overflow-x:auto;-webkit-overflow-scrolling:touch;
+    border:1px solid var(--filet);border-radius:6px;
+  }
+  .mots{border-collapse:collapse;width:100%;min-width:52rem;}
+  .mots th,.mots td{
+    padding:1rem 1.15rem;text-align:left;vertical-align:top;
+    border-bottom:1px solid var(--filet);
+  }
+  .mots thead th{
+    background:var(--nuit-2);
+    font-family:"Cormorant Garamond",serif;font-weight:600;
+    font-size:.82rem;letter-spacing:.14em;text-transform:uppercase;
+    color:var(--or);border-bottom:1px solid var(--filet-fort);
+    white-space:nowrap;
+  }
+  .mots tbody tr:last-child td{border-bottom:none;}
+  .mots tbody tr:hover{background:rgba(232,132,60,.045);}
+  .mots td{font-size:.98rem;line-height:1.6;color:var(--encre-doux);}
+  .mot-fr{display:block;font-weight:600;color:var(--encre);}
+  .mot-gr{
+    display:block;margin-top:.25rem;
+    font-family:"Cormorant Garamond",serif;font-style:italic;
+    font-size:1.12em;color:var(--or-clair);
+  }
+  .col-sens{min-width:12rem;color:var(--encre);}
+  .trad{display:flex;flex-direction:column;gap:.3rem;font-size:.84rem;white-space:nowrap;}
+  .trad b{color:var(--or-clair);font-weight:600;letter-spacing:.03em;}
+
+  /* ---- Renvois / passages parallèles ---- */
+  .renvois{display:grid;gap:1.1rem;margin:2.4rem 0 0;grid-template-columns:1fr;}
+  @media (min-width:48rem){.renvois{grid-template-columns:1fr 1fr;}}
+  .renvoi{
+    border:1px solid var(--filet);border-left:3px solid var(--or);
+    border-radius:0 6px 6px 0;padding:1.1rem 1.3rem;
+    background:linear-gradient(180deg,rgba(232,132,60,.06),rgba(232,132,60,.015));
+  }
+  .renvoi__head{
+    display:flex;align-items:baseline;justify-content:space-between;
+    gap:.7rem;flex-wrap:wrap;margin-bottom:.55rem;
+  }
+  .renvoi__ref{
+    font-family:"Cormorant Garamond",serif;font-weight:600;
+    font-size:1.2rem;color:var(--or-clair);letter-spacing:.02em;
+  }
+  .renvoi__tag{
+    font-size:.66rem;letter-spacing:.16em;text-transform:uppercase;
+    color:var(--or);border:1px solid var(--filet-fort);
+    border-radius:999px;padding:.22rem .65rem;white-space:nowrap;
+  }
+  .renvoi__desc{margin:0;font-size:.95rem;line-height:1.6;color:var(--encre-doux);text-align:justify;hyphens:auto;}
+
+  /* ---- Thèmes théologiques (deux volets : texte / assemblée) ---- */
+  .theme{
+    margin:0;padding:1.6rem 1.7rem 1.5rem;
+    border:1px solid var(--filet);border-radius:9px;
+    background:linear-gradient(180deg,rgba(27,27,27,.55),rgba(18,18,18,.35));
+  }
+  .theme + .theme{margin-top:1.6rem;}
+  .theme__title{
+    display:flex;align-items:center;gap:.75rem;margin:0 0 1.2rem;
+    font-family:"Cormorant Garamond",serif;font-weight:600;
+    font-size:clamp(1.4rem,1.1rem + .9vw,1.8rem);color:var(--or-clair);
+  }
+  .theme__title::before{
+    content:"\25C6";font-size:.52em;color:var(--or);
+    filter:drop-shadow(0 0 8px rgba(232,132,60,.4));
+  }
+  .theme__grid{display:grid;gap:1.2rem;}
+  @media (min-width:47rem){.theme__grid{grid-template-columns:1fr 1fr;align-items:start;}}
+  .theme__label{
+    display:flex;align-items:center;gap:.6rem;margin:0 0 .55rem;
+    font-size:.74rem;letter-spacing:.2em;text-transform:uppercase;color:var(--or);
+  }
+  .theme__label::after{content:"";flex:1;height:1px;background:var(--filet);}
+  .theme__part p{margin:0;font-size:.95rem;line-height:1.64;color:var(--encre-doux);text-align:justify;hyphens:auto;}
+  .theme__part--app{
+    padding:1.05rem 1.15rem;border:1px solid var(--filet);border-radius:6px;
+    background:linear-gradient(180deg,rgba(232,132,60,.07),transparent);
+  }
+
+  /* ---- Pistes de réflexion (questions numérotées) ---- */
+  .questions{list-style:none;counter-reset:q;margin:2.4rem 0 0;padding:0;display:grid;gap:1.5rem;}
+  .questions li{
+    position:relative;counter-increment:q;padding-left:3.6rem;
+    text-align:justify;-webkit-hyphens:auto;hyphens:auto;
+  }
+  .questions li::before{
+    content:counter(q);position:absolute;left:0;top:-.15rem;
+    width:2.5rem;height:2.5rem;display:flex;align-items:center;justify-content:center;
+    font-family:"Cormorant Garamond",serif;font-weight:600;font-size:1.35rem;
+    color:var(--or);border:1px solid var(--filet-fort);border-radius:50%;
+    background:rgba(232,132,60,.06);
+    filter:drop-shadow(0 0 10px rgba(232,132,60,.18));
+  }
+
+  /* ============================================================
+     PAGE DE RECHERCHE : ERGONOMIE DE LECTURE (body.recherche)
+     Mêmes grands caractères, mais une colonne de texte d'environ
+     70 caractères; cartes, grilles et tableaux gardent plus de
+     largeur. Sans effet sur les autres pages du gabarit.
+     ============================================================ */
+  .recherche{--max:66rem;--colonne:44rem;}
+  .recherche .section > .lead,.recherche .section > .body,.recherche .section > p,
+  .recherche .verses,.recherche .points,.recherche .questions,
+  .recherche .sommaire,.recherche .sources,.recherche .mots-index,.recherche .mots-legende{
+    max-width:var(--colonne);margin-left:auto;margin-right:auto;
+  }
+  .recherche .lead{font-size:1.12em;}
+  .recherche .verse__text::before{content:"\00AB\00A0";}
+  .recherche .verse__text::after{content:"\00A0\00BB";}
+  .recherche .renvoi__desc,.recherche .theme__part p{font-size:1.04rem;line-height:1.7;}
+  .recherche .nav__links a.actif{color:var(--or-clair);}
+  .recherche .nav__links a.actif::after{transform:scaleX(1);}
+
+  /* Intertitres du corps (un par texte étudié) */
+  .intertitre{
+    font-family:"Cormorant Garamond",serif;font-weight:600;
+    font-size:clamp(1.55rem,1.2rem + 1vw,2rem);line-height:1.15;color:var(--or-clair);
+    margin:3.4rem 0 1.2rem;padding-top:1.6rem;border-top:1px solid var(--filet);
+    scroll-margin-top:5.5rem;text-wrap:balance;
+  }
+  .intertitre__ref{
+    display:block;margin-bottom:.45rem;
+    font-family:"EB Garamond",serif;font-weight:500;font-size:.46em;
+    letter-spacing:.24em;text-transform:uppercase;color:var(--or);
+  }
+  .recherche .body p.p-cle{margin-top:2.2rem;}
+  .recherche .body p.p-cle > b:first-child{color:var(--or-clair);}
+
+  /* Sommaire local d'une section */
+  .sommaire{margin-bottom:2.2rem;padding:1.15rem 1.3rem 1.3rem;border:1px solid var(--filet);border-radius:8px;
+    background:linear-gradient(180deg,rgba(27,27,27,.6),rgba(18,18,18,.3));}
+  .sommaire__titre{margin:0 0 .8rem !important;font-size:.74rem;letter-spacing:.24em;text-transform:uppercase;color:var(--or);text-align:left !important;}
+  .sommaire ol{list-style:none;margin:0;padding:0;counter-reset:s;
+    display:grid;gap:.55rem;grid-template-columns:repeat(auto-fill,minmax(12.5rem,1fr));}
+  .sommaire li{counter-increment:s;}
+  .sommaire a{position:relative;display:flex;flex-direction:column;height:100%;
+    padding:.55rem .8rem .6rem 2.3rem;border:1px solid var(--filet);border-radius:6px;
+    color:var(--encre);line-height:1.3;transition:border-color .25s,background .25s;}
+  .sommaire a::before{content:counter(s);position:absolute;left:.8rem;top:.5rem;
+    font-family:"Cormorant Garamond",serif;font-weight:600;font-size:1.15rem;color:var(--or);}
+  .sommaire a:hover{border-color:var(--or);background:rgba(232,132,60,.07);}
+  .sommaire__ref{font-size:.68rem;letter-spacing:.16em;text-transform:uppercase;color:var(--or);}
+  .sommaire__lib{font-size:1.02rem;}
+
+  /* Sources repliables : le niveau reste visible */
+  .sources{margin-bottom:2.6rem;border:1px solid var(--filet);border-radius:8px;background:rgba(18,18,18,.35);}
+  .sources > summary{
+    cursor:pointer;list-style:none;display:flex;align-items:center;gap:.8rem;
+    padding:.85rem 1.2rem;font-size:1rem;color:var(--encre-doux);
+  }
+  .sources > summary::-webkit-details-marker{display:none;}
+  .sources > summary::after{content:"+";margin-left:auto;font-size:1.4rem;line-height:1;color:var(--or);}
+  .sources[open] > summary::after{content:"\2212";}
+  .sources > summary:hover{color:var(--encre);}
+  .sources__niveau{
+    flex:none;padding:.18rem .7rem;border-radius:999px;background:var(--or);color:var(--nuit);
+    font-size:.72rem;font-weight:600;letter-spacing:.16em;text-transform:uppercase;
+  }
+  .sources__corps{padding:0 1.2rem 1.2rem;}
+  .sources__corps p{font-size:1rem;line-height:1.65;color:var(--encre-doux);text-align:justify;hyphens:auto;}
+  .sources .table-wrap{margin-top:1rem;}
+  .sources .mots{min-width:0;}
+
+  /* Mots-clés : une carte par mot (fiche de dictionnaire) */
+  .mots-index{display:flex;flex-wrap:wrap;justify-content:center;gap:.5rem;margin-bottom:1rem;}
+  .mots-index a{padding:.3rem .9rem;border:1px solid var(--filet-fort);border-radius:999px;
+    font-size:.95rem;color:var(--encre);transition:border-color .25s,color .25s;}
+  .mots-index a:hover{border-color:var(--or);color:var(--or-clair);}
+  .mots-legende{margin-bottom:2rem !important;font-size:.92rem;font-style:italic;color:var(--encre-doux);text-align:center !important;}
+  .mots-cartes{display:grid;gap:1.4rem;}
+  .mot{
+    display:grid;gap:1rem 2.2rem;align-content:start;padding:1.5rem 1.6rem;
+    border:1px solid var(--filet);border-left:3px solid var(--or);border-radius:0 8px 8px 0;
+    background:linear-gradient(180deg,rgba(27,27,27,.6),rgba(18,18,18,.35));scroll-margin-top:5.5rem;
+  }
+  @media (min-width:56rem){
+    .mot{grid-template-columns:15rem 1fr;grid-template-rows:auto auto 1fr;}
+    .mot__champ{grid-column:2;grid-row:1 / span 3;}
+  }
+  .mot__fr{margin:0;font-family:"Cormorant Garamond",serif;font-weight:600;font-size:1.75rem;line-height:1.15;color:var(--or-clair);}
+  .mot__translit{margin:.25rem 0 0 !important;font-family:"Cormorant Garamond",serif;font-style:italic;font-size:1.3rem;color:var(--feuille);}
+  .mot__sens{margin:0 !important;font-size:1rem;line-height:1.5;color:var(--encre);}
+  .mot__label{display:block;margin-bottom:.2rem;font-size:.7rem;letter-spacing:.2em;text-transform:uppercase;color:var(--or);}
+  .mot__champ{margin:0 !important;font-size:1.04rem;line-height:1.72;color:var(--encre-doux);text-align:justify;hyphens:auto;}
+  .mot__trad{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:.4rem;align-self:start;}
+  .mot__trad li{padding:.15rem .55rem;border:1px solid var(--filet);border-radius:4px;font-size:.86rem;color:var(--encre-doux);}
+  .mot__trad b{margin-right:.3rem;font-size:.86em;font-weight:600;letter-spacing:.04em;color:var(--or);}
+  .mot__trad li.ecart{border-color:var(--or);background:rgba(232,132,60,.12);color:var(--encre);}
+  @media (max-width:560px){.mot{padding:1.2rem 1.1rem;}}
+
+  /* Texte et marge : une colonne sur petit écran (ordre de lecture du balisage);
+     sur grand écran, texte à gauche (~75 caractères), marge à droite
+     (versets, détails, sommaire), collante quand elle accompagne un long texte. */
+  .recherche .grille{max-width:var(--colonne);margin:0 auto;}
+  .sommaire a.actif{border-color:var(--or);background:rgba(232,132,60,.13);}
+  .marge__titre{
+    margin:0 0 1.2rem !important;font-size:.8rem;letter-spacing:.2em;
+    text-transform:uppercase;color:var(--or);
+  }
+
+  /* État du texte, Structure et grammaire : variantes en fiches (comme .mot), témoins
+     et observations entre filets, plan à gouttière de références. Ces blocs, chargés
+     de translittérations, sont alignés à gauche : pas de rivières. */
+  h3.marge__titre{font-family:inherit;font-weight:500;line-height:1.4;}
+  h3.marge__titre:not(:first-child){margin-top:2.6rem !important;}
+  .critique{max-width:var(--colonne,46rem);margin:0 auto;}  /* sermon-series : section sans grille */
+  .grille--apparat > .grille__texte + .grille__marge{margin-top:2.6rem;}  /* une colonne : la marge suit le texte */
+  .grille--apparat > .grille__texte{padding-top:1.2rem;}
+  .grille--apparat .lead,.critique .lead{text-align:left;}
+  .rangs dd,.temoins li,.encadre p,.section .plan p,.observations dd{
+    margin:0;text-align:left;-webkit-hyphens:auto;hyphens:auto;overflow-wrap:break-word;text-wrap:pretty;
+  }
+  .variante{padding:1.2rem 1.5rem .5rem;border:1px solid var(--filet);border-left:3px solid var(--or);
+    border-radius:0 8px 8px 0;background:linear-gradient(180deg,rgba(27,27,27,.6),rgba(18,18,18,.35));}
+  .variante + .variante{margin-top:1.3rem;}
+  .variante__ref,.observations dt{font-family:"Cormorant Garamond",serif;font-weight:600;line-height:1.2;color:var(--or-clair);}
+  .variante__ref{margin:0 0 .6rem;font-size:1.45rem;}
+  .rangs{margin:0;}
+  .rangs > div{display:grid;grid-template-columns:5.6rem minmax(0,1fr);column-gap:1.2rem;padding:.75rem 0;border-top:1px solid var(--filet);}
+  .rangs dt{padding-top:.3rem;}
+  .rangs dd{font-size:.9em;line-height:1.7;color:var(--encre-doux);}
+  .rangs .rangs__portee{color:var(--encre);}
+  .temoins{list-style:none;margin:0 0 2.2rem;padding:0;border-bottom:1px solid var(--filet);}
+  .temoins li{padding:.75rem 0;border-top:1px solid var(--filet);font-size:.9em;line-height:1.62;color:var(--encre-doux);}
+  .encadre{padding:1.15rem 1.3rem 1.3rem;border:1px solid var(--filet);border-radius:8px;
+    background:linear-gradient(180deg,rgba(27,27,27,.6),rgba(18,18,18,.3));}
+  .encadre .marge__titre{margin-bottom:.7rem !important;}
+  .encadre p{font-size:.9em;line-height:1.65;color:var(--encre-doux);}
+  /* Plan : références en gouttière, un filet et un losange par mouvement, le marqueur sous son titre */
+  .plan{--gouttiere:9.6rem;--ecart:1.3rem;list-style:none;margin:0;padding:0;}
+  .plan li{position:relative;display:grid;grid-template-columns:var(--gouttiere) minmax(0,1fr);column-gap:var(--ecart);}
+  .plan li::before{content:"";position:absolute;left:calc(var(--gouttiere) + var(--ecart) - .22rem);top:.62rem;
+    width:.45rem;height:.45rem;background:var(--or);transform:rotate(45deg);}
+  .section .plan .plan__ref{padding-top:.05rem;text-align:right;font-family:"Cormorant Garamond",serif;font-weight:600;
+    font-size:1.25rem;line-height:1.2;color:var(--or-clair);}
+  .plan__ref span{white-space:nowrap;}
+  .plan__corps{padding:0 0 1.6rem 1.5rem;border-left:1px solid var(--filet-fort);}
+  .plan li:last-child .plan__corps{padding-bottom:.2rem;}
+  .plan li:first-child,.plan li:first-child .plan__corps{border-image:linear-gradient(transparent .7rem,var(--filet-fort) 0) 1;}
+  .section .plan .plan__titre{margin-bottom:.55rem;font-family:"Cormorant Garamond",serif;font-weight:600;
+    font-size:1.3rem;line-height:1.3;color:var(--encre);text-wrap:balance;}
+  .section .plan .plan__marqueur{font-size:.9em;line-height:1.62;color:var(--encre-doux);}
+  .rangs dt,.plan__marqueur .mot__label{font-size:.8rem;}
+  .observations{margin:0;}
+  .observations > div + div{margin-top:1.4rem;padding-top:1.3rem;border-top:1px solid var(--filet);}
+  .observations dt{margin-bottom:.4rem;font-size:1.25rem;}
+  .observations dd{font-size:.9em;line-height:1.72;color:var(--encre-doux);}
+  @media (max-width:35rem){
+    .rangs > div{grid-template-columns:1fr;}
+    .rangs dt{padding-top:0;}
+    .variante{padding:1rem 1.1rem .4rem;}
+    .plan li{display:block;padding:0 0 1.4rem 1.3rem;border-left:1px solid var(--filet-fort);}
+    .plan li:last-child{padding-bottom:.2rem;}
+    .plan li::before{left:-.25rem;top:.45rem;}
+    .section .plan .plan__ref{margin-bottom:.25rem;text-align:left;}
+    .plan__corps,.plan li:last-child .plan__corps{padding:0;border:0;}
+  }
+  @media (min-width:72rem){
+    .recherche{--max:min(96vw,100rem);--large:96rem;}
+    /* Sections à grille : l'exergue, l'index et la légende s'alignent sur la grille */
+    .recherche .section > .lead,.recherche .mots-index,.recherche .mots-legende{max-width:var(--large);}
+    .recherche .mots-index{justify-content:flex-start;}
+    .recherche .mots-legende{text-align:left !important;}
+    .recherche .grille{
+      max-width:var(--large);display:grid;align-items:start;
+      grid-template-columns:minmax(0,48rem) minmax(18rem,1fr);
+      grid-template-rows:auto 1fr;grid-template-areas:"tete marge" "texte marge";
+      column-gap:clamp(2.5rem,4vw,4.5rem);
+    }
+    .recherche .grille--apparat{grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);}
+    .grille--apparat > .grille__texte + .grille__marge{margin-top:0;}
+    .grille__tete{grid-area:tete;}
+    .grille__texte{grid-area:texte;}
+    .grille__marge{grid-area:marge;}
+    .grille__marge > :first-child{margin-top:0;}
+    .grille__marge--collante{
+      position:sticky;top:5.5rem;max-height:calc(100vh - 7rem);
+      overflow-y:auto;scrollbar-width:thin;
+    }
+    .grille__marge .sommaire ol{grid-template-columns:1fr;}
+    .recherche .mots-cartes{max-width:var(--large);margin:0 auto;grid-template-columns:1fr 1fr;}
+    .recherche .mot{grid-template-columns:1fr;grid-template-rows:none;}
+    .recherche .mot__champ{grid-column:auto;grid-row:auto;}
+    .recherche .renvois{max-width:var(--large);margin-left:auto;margin-right:auto;grid-template-columns:repeat(3,1fr);}
+    /* Thèmes : trois fiches par rangée, volets empilés (lignes d'environ 60 caractères) */
+    .recherche .themes{max-width:var(--large);margin:0 auto;display:grid;gap:1.6rem;grid-template-columns:repeat(3,1fr);}
+    .recherche .themes .theme + .theme{margin-top:0;}
+    .recherche .themes .theme__grid{grid-template-columns:1fr;}
+    .recherche .themes .theme__title{align-items:baseline;line-height:1.25;}
+    .recherche .questions{max-width:var(--large);grid-template-columns:1fr 1fr;column-gap:3.5rem;}
+  }
+</style>
+</head>
+<body class="recherche">
+<div class="grain" aria-hidden="true"></div>
+<div class="vignette" aria-hidden="true"></div>
+<div class="progress" id="progress" aria-hidden="true"></div>
+
+<header class="nav" id="nav">
+  <div class="nav__progress" id="navProgress" aria-hidden="true"></div>
+  <a class="nav__brand" href="#hero">Apocalypse 18</a>
+  <nav class="nav__links" aria-label="Sections"><a href="#contexte">Contexte</a><a href="#arriere-plan">Arrière-plan</a><a href="#texte">Texte</a><a href="#structure">Structure</a><a href="#mots-cles">Mots-clés</a><a href="#commentateurs">Commentateurs</a><a href="#renvois">Parallèles</a><a href="#themes">Thèmes</a><a href="#reflexion">Réflexion</a></nav>
+</header>
+
+<main>
+  <section class="hero" id="hero">
+    <div class="hero__frame" aria-hidden="true"></div>
+    <p class="hero__kicker">Recherche · <span style="white-space:nowrap">Apocalypse 18</span></p>
+    <h1 class="hero__title">La chute de Babylone commerciale et le deuil des nations</h1>
+    <div class="ornament" aria-hidden="true"><span>◆</span></div>
+    <p class="hero__verse"><span class="q">«</span>&nbsp;Et j’entendis du ciel une autre voix qui disait: Sortez du milieu d’elle, mon peuple, afin que vous ne participiez point à ses péchés, et que vous n’ayez point de part à ses fléaux.&nbsp;<span class="q">»</span></p>
+    <p class="hero__ref">Apocalypse 18.4 · NEG</p>
+    <p class="hero__series">Série : <b>L'Apocalypse</b></p>
+    <p class="hero__meta">Recherche exégétique · 5 décembre 2026 · André-Guy Bruneau</p>
+    <div class="scrollcue" aria-hidden="true">↓</div>
+  </section>
+
+<article class="section section--intro reveal" id="contexte">
+<header class="sec-head"><p class="kicker">Le passage</p><h2 class="sec-title">Contexte du passage</h2><p class="ref">Apocalypse 18</p></header>
+<div class="grille"><div class="grille__tete"><p class="lead">Apocalypse 18 complète le double tableau explicatif de la chute de Babylone entamé au chapitre 17 à la suite de la septième coupe (16.19) et juste avant l'explosion de louange céleste et le retour de Christ en Apocalypse 19. Ouvert par la formule de transition « Après cela » (<i>Meta tauta</i>, 18.1), le chapitre passe du jugement de la prostituée religieuse à l'effondrement foudroyant du centre économique, commercial et politique de l'Antéchrist (66-⁠63).</p></div><aside class="grille__marge"><div class="verses"><figure class="verse"><p class="verse__text">Après cela, je vis descendre du ciel un autre ange, qui avait une grande autorité; et la terre fut éclairée de sa gloire.</p><cite class="verse__ref">Apocalypse 18.1 · NEG</cite></figure><figure class="verse"><p class="verse__text">Il cria d’une voix forte, disant: Elle est tombée, elle est tombée, Babylone la grande! Elle est devenue une habitation de démons, un repaire de tout esprit impur, un repaire de tout oiseau impur et odieux,</p><cite class="verse__ref">Apocalypse 18.2 · NEG</cite></figure><figure class="verse"><p class="verse__text">parce que toutes les nations ont bu du vin de la fureur de sa débauche, que les rois de la terre se sont livrés avec elle à la débauche, et que les marchands de la terre se sont enrichis par la puissance de son luxe.</p><cite class="verse__ref">Apocalypse 18.3 · NEG</cite></figure><figure class="verse"><p class="verse__text">Et j’entendis du ciel une autre voix qui disait: Sortez du milieu d’elle, mon peuple, afin que vous ne participiez point à ses péchés, et que vous n’ayez point de part à ses fléaux.</p><cite class="verse__ref">Apocalypse 18.4 · NEG</cite></figure><figure class="verse"><p class="verse__text">Car ses péchés se sont accumulés jusqu’au ciel, et Dieu s’est souvenu de ses iniquités.</p><cite class="verse__ref">Apocalypse 18.5 · NEG</cite></figure><figure class="verse"><p class="verse__text">Payez-la comme elle a payé, et rendez-lui au double selon ses œuvres. Dans la coupe où elle a versé, versez-lui au double.</p><cite class="verse__ref">Apocalypse 18.6 · NEG</cite></figure><figure class="verse"><p class="verse__text">Autant elle s’est glorifiée et plongée dans le luxe, autant donnez-lui de tourment et de deuil. Parce qu’elle dit en son cœur: Je suis assise en reine, je ne suis point veuve, et je ne verrai point de deuil!</p><cite class="verse__ref">Apocalypse 18.7 · NEG</cite></figure><figure class="verse"><p class="verse__text">à cause de cela, en un même jour, ses fléaux arriveront, la mort, le deuil, et la famine, et elle sera consumée par le feu. Car il est puissant, le Seigneur Dieu qui l’a jugée.</p><cite class="verse__ref">Apocalypse 18.8 · NEG</cite></figure><figure class="verse"><p class="verse__text">Et tous les rois de la terre, qui se sont livrés avec elle à la débauche et au luxe, pleureront et se lamenteront à cause d’elle, quand ils verront la fumée de son embrasement.</p><cite class="verse__ref">Apocalypse 18.9 · NEG</cite></figure><figure class="verse"><p class="verse__text">Se tenant éloignés, dans la crainte de son tourment, ils diront: Malheur! malheur! La grande ville, Babylone, la ville puissante! En une seule heure est venu ton jugement!</p><cite class="verse__ref">Apocalypse 18.10 · NEG</cite></figure><figure class="verse"><p class="verse__text">Et les marchands de la terre pleurent et sont dans le deuil à cause d’elle, parce que personne n’achète plus leur cargaison,</p><cite class="verse__ref">Apocalypse 18.11 · NEG</cite></figure><figure class="verse"><p class="verse__text">cargaison d’or, d’argent, de pierres précieuses, de perles, de fin lin, de pourpre, de soie, d’écarlate, de toute espèce de bois de senteur, de toute espèce d’objets d’ivoire, de toute espèce d’objets en bois très précieux, en airain, en fer et en marbre,</p><cite class="verse__ref">Apocalypse 18.12 · NEG</cite></figure><figure class="verse"><p class="verse__text">de cannelle, d’aromates, de parfums, de myrrhe, d’encens, de vin, d’huile, de fine farine, de blé, de bœufs, de brebis, de chevaux, de chars, de corps et d’âmes d’hommes.</p><cite class="verse__ref">Apocalypse 18.13 · NEG</cite></figure><figure class="verse"><p class="verse__text">Les fruits que désirait ton âme sont allés loin de toi; et toutes les choses délicates et magnifiques sont perdues pour toi, et tu ne les trouveras plus.</p><cite class="verse__ref">Apocalypse 18.14 · NEG</cite></figure><figure class="verse"><p class="verse__text">Les marchands de ces choses, qui se sont enrichis par elle, se tiendront éloignés, dans la crainte de son tourment; ils pleureront et seront dans le deuil,</p><cite class="verse__ref">Apocalypse 18.15 · NEG</cite></figure><figure class="verse"><p class="verse__text">et diront: Malheur! malheur! La grande ville, qui était vêtue de fin lin, de pourpre et d’écarlate, et parée d’or, de pierres précieuses et de perles! En une seule heure tant de richesses ont été détruites!</p><cite class="verse__ref">Apocalypse 18.16 · NEG</cite></figure><figure class="verse"><p class="verse__text">Et tous les pilotes, tous ceux qui naviguent vers ce lieu, les marins, et tous ceux qui exploitent la mer, se tenaient éloignés,</p><cite class="verse__ref">Apocalypse 18.17 · NEG</cite></figure><figure class="verse"><p class="verse__text">et ils s’écriaient, en voyant la fumée de son embrasement: Quelle ville était semblable à la grande ville?</p><cite class="verse__ref">Apocalypse 18.18 · NEG</cite></figure><figure class="verse"><p class="verse__text">Ils jetaient de la poussière sur leur tête, ils pleuraient et ils étaient dans le deuil, ils criaient et disaient: Malheur! malheur! La grande ville, où se sont enrichis par son opulence tous ceux qui ont des navires sur la mer, en une seule heure elle a été détruite!</p><cite class="verse__ref">Apocalypse 18.19 · NEG</cite></figure><figure class="verse"><p class="verse__text">Ciel, réjouis-toi sur elle! Et vous, les saints, les apôtres, et les prophètes, réjouissez-vous aussi! Car Dieu vous a fait justice en la jugeant.</p><cite class="verse__ref">Apocalypse 18.20 · NEG</cite></figure><figure class="verse"><p class="verse__text">Alors, un ange puissant prit une pierre semblable à une grande meule, et il la jeta dans la mer, en disant: Ainsi sera précipitée avec violence Babylone, la grande ville, et on ne la retrouvera plus.</p><cite class="verse__ref">Apocalypse 18.21 · NEG</cite></figure><figure class="verse"><p class="verse__text">Et l’on n’entendra plus chez toi les sons des joueurs de harpe, des musiciens, des joueurs de flûte et des joueurs de trompette. On ne trouvera plus chez toi aucun artisan d’un métier quelconque, on n’entendra plus chez toi le bruit de la meule;</p><cite class="verse__ref">Apocalypse 18.22 · NEG</cite></figure><figure class="verse"><p class="verse__text">la lumière de la lampe ne brillera plus chez toi, et la voix de l’époux et de l’épouse ne sera plus entendue chez toi; car tes marchands étaient les grands de la terre, toutes les nations ont été séduites par tes enchantements,</p><cite class="verse__ref">Apocalypse 18.23 · NEG</cite></figure><figure class="verse"><p class="verse__text">et l’on a trouvé chez elle le sang des prophètes, des saints, et de tous ceux qui ont été égorgés sur la terre.</p><cite class="verse__ref">Apocalypse 18.24 · NEG</cite></figure></div></aside><div class="grille__texte"><div class="body"><p>Rédigé par l'apôtre Jean à Patmos vers 94-⁠96 apr. J.-C. pour les sept Églises d'Asie Mineure (alors immergées dans la prospérité commerciale de l'Empire romain), ce chapitre relève du genre prophétique et apocalyptique et est lu par MacArthur selon l'herméneutique grammatico-historique et futuriste (introduction de la <i>MacArthur Study Bible</i>; 66-⁠63).</p><p>MacArthur relève le contraste net entre les chapitres 17 et 18 : au chapitre 17, la Babylone religieuse est figurée par une femme prostituée que la bête et les dix rois détruisent eux-mêmes au milieu de la tribulation; au chapitre 18, la Babylone commerciale est présentée comme une grande ville opulente qui règne sur le luxe mondial durant la seconde moitié de la tribulation, que les rois et les marchands pleurent amèrement et que Dieu lui-même anéantit directement en une seule heure (66-⁠63, 66-⁠64, 66-⁠65).</p></div></div></div>
+</article>
+<div class="divider" aria-hidden="true"><span>◆</span></div>
+<article class="section reveal" id="arriere-plan">
+<header class="sec-head"><p class="kicker">Monde du texte</p><h2 class="sec-title">Arrière-plan historique et culturel</h2><p class="ref">Apocalypse 18</p></header>
+<div class="grille"><div class="grille__texte"><p class="lead">Apocalypse 18 tisse ensemble les grands oracles de l'Ancien Testament prononcés contre Babylone et contre Tyr : la proclamation « Elle est tombée, elle est tombée, Babylone » (Ésaïe 21.9), la désolation livrée aux bêtes et aux esprits du désert (Ésaïe 13.19-⁠22), la vantardise arrogante « Je suis assise en reine, je ne suis point veuve » frappée en un seul jour (Ésaïe 47.7-⁠9), l'ordre impérieux « Sortez du milieu d’elle, mon peuple » (Ésaïe 48.20; Jérémie 50.8; 51.6, 45), la loi du talion (Jérémie 50.15, 29; 51.24), la pierre jetée dans l'Euphrate comme signe d'engloutissement définitif (Jérémie 51.61-⁠64) et la longue complainte maritime sur les cargaisons de luxe de Tyr (Ézéchiel 27.12-⁠22; 66-⁠63, 66-⁠64, 66-⁠65). MacArthur y ajoute la vision prophétique de Zacharie 5.5-⁠11, où la femme nommée « l’iniquité » (<i>Wickedness</i> dans la NASB suivie par MacArthur) enfermée dans l'épha (mesure commerciale) est transportée vers le pays de Schinear (Babylone) pour y établir la maison du matérialisme impie (66-⁠64).</p><div class="body"><p>L'inventaire des vingt-huit marchandises de 18.12-⁠13 reflète les circuits de grand luxe du monde méditerranéen et oriental : métaux précieux, fin lin d'Égypte, pourpre, soie d'Extrême-Orient (que l'empereur Tibère avait cherché à restreindre tant elle drainait la richesse romaine), bois de senteur (thuya d'Afrique du Nord), ivoire, marbre, épices rares, chars à quatre roues (<i>rhedōn</i>), jusqu'au trafic honteux « de corps et d’âmes d’hommes » (esclavage et exploitation humaine; 66-⁠65).</p></div></div><aside class="grille__marge"><p class="marge__titre">Trois détails échappent au lecteur moderne.</p><ul class="points"><li><b>La vision de l'épha en Zacharie 5.5-⁠11 (18.1-⁠3).</b> MacArthur ouvre son deuxième sermon sur Apocalypse 18 par Zacharie 5.5-⁠11 : la femme nommée « l’iniquité » (<i>Wickedness</i> dans la NASB), enfermée dans un épha (unité de mesure du commerce), est emportée par deux figures ailées impures vers le pays de Schinear (Babylone) pour y bâtir sa demeure, préfigurant le centre mondial du matérialisme commercial de la fin des temps (66-⁠64).</li><li><b>Les vingt-huit cargaisons de luxe (18.12-⁠13).</b> L'inventaire progresse des joyaux et tissus précieux (fin lin, pourpre, soie, écarlate) aux matériaux d'ameublement (bois de senteur, ivoire, bronze, fer, marbre), puis aux aromates, denrées et bétail, pour culminer tragiquement sur le commerce « de corps et d’âmes d’hommes » : le matérialisme idolâtre réduit l'être humain lui-même au rang de marchandise (66-⁠65).</li><li><b>La grande meule jetée dans la mer et les rites de deuil (18.19, 21).</b> Se jeter de la poussière sur la tête (18.19) exprimait dans l'Antiquité le deuil le plus extrême (Job 2.12; Lamentations 2.10; Ézéchiel 27.30). La « grande meule » (18.21) évoque la lourde pierre tournée par un animal (environ 30 cm d'épaisseur sur 1,5 m de diamètre selon MacArthur, 66-⁠65), reprise du signe accompli par Seraja en Jérémie 51.61-⁠64 pour figurer un naufrage sans retour.</li></ul></aside></div>
+</article>
+<div class="divider" aria-hidden="true"><span>◆</span></div>
+<article class="section reveal" id="texte">
+<header class="sec-head"><p class="kicker">Établir le texte</p><h2 class="sec-title">État du texte</h2><p class="ref">Apocalypse 18</p></header>
+<div class="grille grille--apparat"><div class="grille__tete"><p class="lead">Les variantes qui touchent le sens, la leçon que suit la NEG79 et leur portée, puis les témoins consultés et la numérotation.</p></div><div class="grille__texte"><h3 class="marge__titre">Variantes</h3><section class="variante"><h4 class="variante__ref">Apocalypse 18.2</h4><dl class="rangs"><div><dt class="mot__label">Leçons</dt><dd>Présence de la quatrième formule <i>kai phylakē pantos thēriou akathartou</i> (« et un repaire de tout animal impur », SBLGNT, NA28) face à son omission dans Nestle 1904, Westcott-Hort, Tregelles, NIV, RP, Église orthodoxe grecque et Textus Receptus. Par ailleurs, Tregelles et le texte byzantin RP ne portent qu'un seul <i>epesen</i> (la S21 encadre la seconde occurrence entre crochets).</dd></div><div><dt class="mot__label">NEG79</dt><dd>« Elle est tombée, elle est tombée [...] un repaire de tout esprit impur, un repaire de tout oiseau impur et odieux » : la NEG79 suit le double verbe et la liste courte à trois membres (comme S21, Darby, LSG et la NASB de MacArthur), tandis que la NBS intègre le quatrième membre (« tout animal impur »).</dd></div><div><dt class="mot__label">Portée</dt><dd class="rangs__portee">L'ajout renforce la peinture de désolation sinistre en écho à Ésaïe 13.21 sans modifier la portée exégétique du verset.</dd></div></dl></section><section class="variante"><h4 class="variante__ref">Apocalypse 18.3</h4><dl class="rangs"><div><dt class="mot__label">Leçons</dt><dd>Variante majeure entre <i>peptōkan</i> (SBLGNT, Westcott-Hort, Tregelles) ou <i>peptōkasin</i> (RP), parfait de <i>piptō</i> (« sont tombées »), et <i>pepōkan</i> (NA28, Nestle 1904, Église orthodoxe grecque) ou <i>pepōke(n)</i> (Textus Receptus), parfait de <i>pinō</i> (« ont bu »).</dd></div><div><dt class="mot__label">NEG79</dt><dd>« parce que toutes les nations ont bu du vin de la fureur de sa débauche » : la NEG79 suit <i>pepōkan</i>, exactement comme les quatre autres versions françaises (S21, Darby, LSG, NBS) et la NASB suivie par MacArthur (66-⁠63, 66-⁠64).</dd></div><div><dt class="mot__label">Portée</dt><dd class="rangs__portee">Une seule lettre grecque (<i>t</i>) distingue les deux parfaits : <i>peptōkan</i> prolonge <i>epesen</i> du verset 2 (les nations sont tombées sous l'effet du vin), tandis que <i>pepōkan</i> harmonise directement le verbe avec « du vin » et avec les parallèles d'Apocalypse 14.8 et de Jérémie 51.7. Les deux leçons traduisent la même ruine morale et spirituelle des nations séduites.</dd></div></dl></section><section class="variante"><h4 class="variante__ref">Apocalypse 18.13</h4><dl class="rangs"><div><dt class="mot__label">Leçons</dt><dd>Présence de <i>kai amōmon</i> (« et d’aromates » ou « et de l’amome », SBLGNT, Nestle 1904, Westcott-Hort, Tregelles, NA28, Église orthodoxe grecque) face à son omission dans le texte byzantin RP et le Textus Receptus.</dd></div><div><dt class="mot__label">NEG79</dt><dd>« de cannelle, d’aromates, de parfums » : la NEG79 retient le terme (comme LSG, Darby « de l’amome » et NBS; la S21 le met entre crochets « [d’aromates] »).</dd></div><div><dt class="mot__label">Portée</dt><dd class="rangs__portee">Précise l'énumération des épices rares sans modifier l'argumentation du passage.</dd></div></dl></section><section class="variante"><h4 class="variante__ref">Apocalypse 18.14</h4><dl class="rangs"><div><dt class="mot__label">Leçons</dt><dd>Troisième personne du pluriel impersonnelle <i>ou mē auta heurēsousin</i> (« on ne les retrouvera plus », SBLGNT, Nestle 1904, Westcott-Hort, Tregelles, NA28) face à la deuxième personne du singulier : subjonctif aoriste <i>heurēs</i> (RP) ou <i>heurēsēs</i> (Textus Receptus) et futur indicatif <i>heurēseis</i> (Église orthodoxe grecque 1904, « tu ne les trouveras plus »).</dd></div><div><dt class="mot__label">NEG79</dt><dd>« et tu ne les trouveras plus » : la NEG79 suit ici la deuxième personne du singulier (comme LSG et S21), tandis que Darby, NBS et la NASB de MacArthur traduisent la troisième personne (« on ne les trouvera plus jamais »).</dd></div><div><dt class="mot__label">Portée</dt><dd class="rangs__portee">La deuxième personne poursuit l'apostrophe directe adressée à Babylone dans le verset, tandis que la troisième élargit la perte irrévocable à tous ceux qui profitaient de son luxe.</dd></div></dl></section><section class="variante"><h4 class="variante__ref">Apocalypse 18.17</h4><dl class="rangs"><div><dt class="mot__label">Leçons</dt><dd><i>pas ho epi topon pleōn</i> (« tous ceux qui naviguent vers ce lieu » ou « vers un lieu », SBLGNT, Nestle 1904, Westcott-Hort, Tregelles, NA28, RP, Église orthodoxe grecque) face à <i>pas epi tōn ploiōn ho homilos</i> (« toute la foule sur les navires », Textus Receptus).</dd></div><div><dt class="mot__label">NEG79</dt><dd>« tous ceux qui naviguent vers ce lieu » : la NEG79 suit la leçon critique et byzantine (comme S21, Darby, LSG, NBS et la NASB de MacArthur).</dd></div><div><dt class="mot__label">Portée</dt><dd class="rangs__portee">Désigne les passagers et caboteurs qui desservaient les ports commerciaux de la capitale, élargissant le deuil à toute l'industrie maritime (66-⁠65).</dd></div></dl></section></div><div class="grille__marge"><h3 class="marge__titre">Témoins consultés</h3><ul class="temoins" role="list"><li>grec : SBLGNT 2010 et son apparat critique (comparant Westcott-Hort 1881, Tregelles, NA28, texte byzantin RP 2005 et NIV), consultés aux vingt-quatre versets</li><li>Nestle 1904, texte byzantin RP 2005, Église orthodoxe grecque 1904, Textus Receptus de Scrivener 1894 et de Stephanus 1550, lus sur les lieux variants</li><li>versions françaises : NEG79, LSG, S21, Darby et NBS, vérifiées verset par verset</li></ul><div class="encadre"><h3 class="marge__titre">Numérotation</h3><p>Écart de découpage entre 18.16 et 18.17 : la NEG79 rattache « En une seule heure tant de richesses ont été détruites! » à la fin de 18.16 (comme LSG, S21 et l'édition orthodoxe grecque 1904), tandis que SBLGNT 2010, Nestle 1904, Westcott-Hort 1881, le texte byzantin RP, le Textus Receptus, Darby, NBS et la NASB suivie par MacArthur (66-⁠65) placent cette proposition (<i>hoti mia hōra ērēmōthē ho tosoutos ploutos</i>) au début de 18.17.</p></div></div></div>
+</article>
+<div class="divider" aria-hidden="true"><span>◆</span></div>
+<article class="section reveal" id="structure">
+<header class="sec-head"><p class="kicker">Lire le texte</p><h2 class="sec-title">Structure et grammaire</h2><p class="ref">Apocalypse 18</p></header>
+<div class="grille grille--apparat"><div class="grille__tete"><p class="lead">Le plan de la péricope, appuyé sur les marqueurs du texte, puis les observations grammaticales qui portent le sens.</p></div><div class="grille__texte"><h3 class="marge__titre">Plan de la péricope</h3><ol class="plan" role="list"><li><p class="plan__ref"><span>Apocalypse</span> <span>18.1-⁠3</span></p><div class="plan__corps"><p class="plan__titre">Annonce angélique de la chute de Babylone et de sa corruption mondiale</p><p class="plan__marqueur"><span class="mot__label">Marqueur</span> Transition <i>Meta tauta eidon allon angelon</i> (18.1), double cri <i>Epesen, epesen</i> (18.2) et causale <i>hoti</i> (18.3).</p></div></li><li><p class="plan__ref"><span>Apocalypse</span> <span>18.4-⁠5</span></p><div class="plan__corps"><p class="plan__titre">Appel céleste au peuple de Dieu à sortir du milieu d'elle</p><p class="plan__marqueur"><span class="mot__label">Marqueur</span> Seconde audition <i>Kai ēkousa allēn phōnēn ek tou ouranou</i>, impératif <i>Exelthate</i> et double finale <i>hina mē</i> (18.4).</p></div></li><li><p class="plan__ref"><span>Apocalypse</span> <span>18.6-⁠8</span></p><div class="plan__corps"><p class="plan__titre">Sentence de rétribution proportionnée et soudaine en un seul jour</p><p class="plan__marqueur"><span class="mot__label">Marqueur</span> Quatre impératifs judiciaires (<i>apodote</i>, <i>diplōsate</i>, <i>kerasate</i>, <i>dote</i>), vantardise orgueilleuse (18.7) et sentence <i>dia touto en mia hēmera</i> (18.8).</p></div></li><li><p class="plan__ref"><span>Apocalypse</span> <span>18.9-⁠19</span></p><div class="plan__corps"><p class="plan__titre">Triple complainte des rois (v. 9-⁠10), des marchands (v. 11-⁠16) et des gens de mer (v. 17-⁠19)</p><p class="plan__marqueur"><span class="mot__label">Marqueur</span> Trois groupes se tenant à distance (<i>apo makrothen</i>) et trois refrains symétriques <i>Ouai, ouai, hē polis hē megalē ... mia hōra</i>.</p></div></li><li><p class="plan__ref"><span>Apocalypse</span> <span>18.20</span></p><div class="plan__corps"><p class="plan__titre">Appel à la réjouissance du ciel, des saints, des apôtres et des prophètes</p><p class="plan__marqueur"><span class="mot__label">Marqueur</span> Impératif de contraste brutal <i>Euphrainou ep’ autē, ourane</i> fondé sur <i>hoti ekrinen ho Theos</i>.</p></div></li><li><p class="plan__ref"><span>Apocalypse</span> <span>18.21-⁠23a</span></p><div class="plan__corps"><p class="plan__titre">Geste prophétique de la grande meule et quintuple silence perpétuel</p><p class="plan__marqueur"><span class="mot__label">Marqueur</span> Action symbolique d'un ange puissant (<i>Houtōs hormēmati</i>, 18.21) et six négations absolues <i>ou mē ... eti</i>.</p></div></li><li><p class="plan__ref"><span>Apocalypse</span> <span>18.23b-24</span></p><div class="plan__corps"><p class="plan__titre">Triple chef d'accusation justifiant la condamnation définitive</p><p class="plan__marqueur"><span class="mot__label">Marqueur</span> Double causale <i>hoti</i> (orgueil des marchands, séduction par sorcellerie, 18.23b) couronnée par la découverte du sang des prophètes et des saints (18.24).</p></div></li></ol></div><div class="grille__marge"><h3 class="marge__titre">Observations grammaticales</h3><dl class="observations"><div><dt>Apocalypse 18.1-⁠2</dt><dd>L'adjectif <i>allon</i> (« un autre ange » de même nature, distinct de Christ; 66-⁠63) et l'aoriste passif <i>ephōtisthē</i> (« la terre fut éclairée de sa gloire ») contrastent avec les ténèbres de la cinquième coupe (16.10). Le double aoriste prophétique <i>Epesen, epesen</i> (« Elle est tombée, elle est tombée! », 18.2) énonce la chute comme un fait accompli par le décret divin.</dd></div><div><dt>Apocalypse 18.4-⁠5</dt><dd>L'impératif aoriste <i>Exelthate</i> (« Sortez! ») commande une rupture nette, suivie de deux propositions finales négatives au subjonctif aoriste (<i>hina mē synkoinōnēsēte ... hina mē labēte</i>) qui lient la participation aux péchés à la participation aux fléaux. En 18.5, l'aoriste passif <i>ekollēthēsan</i> (de <i>kollaō</i>, « coller, souder ensemble ») peint des péchés soudés les uns aux autres en une masse compacte s'élevant jusqu'au ciel, comme une nouvelle tour de Babel (66-⁠64).</dd></div><div><dt>Apocalypse 18.6-⁠7</dt><dd>Quatre impératifs aoristes adressés aux exécutants du jugement (<i>apodote</i>, <i>diplōsate</i>, <i>kerasate</i>, <i>dote</i>) traduisent la rigueur du talion, appuyée par la corrélation <i>hosa ... tosouton</i> (« autant » et « autant », 18.7). La vantardise de Babylone combine un présent d'arrogance installée (<i>Kathēmai basilissa</i>) et la négation emphatique <i>ou mē idō</i> (« jamais je ne verrai le deuil »), aussitôt renversée par le futur de 18.8.</dd></div><div><dt>Apocalypse 18.9-⁠19</dt><dd>Jean fait alterner les temps verbaux pour donner relief à la scène : futurs pour les rois (<i>klausousin</i>, <i>kopsontai</i>, 18.9), présents dramatiques pour les marchands qui pleurent leur cargaison invendue (<i>klaiousin</i>, <i>penthousin</i>, <i>oudeis agorazei</i>, 18.11) puis futurs (<i>stēsontai</i>, 18.15), et aoristes ou imparfaits narratifs pour les marins (<i>estēsan</i>, <i>ekrazon</i>, <i>ebalon</i>, 18.17-⁠19). Le datif de temps ponctuel <i>mia hōra</i> (« en une seule heure », 18.10, 17, 19) souligne la foudroyante rapidité de l'effondrement.</dd></div><div><dt>Apocalypse 18.20</dt><dd>L'impératif présent <i>Euphrainou</i> (« Réjouis-toi ») rompt abruptement avec le deuil terrestre qui précède. La tournure <i>ekrinen ho Theos to krima hymōn ex autēs</i> (littéralement « Dieu a jugé votre cause contre elle ») recourt au vocabulaire judiciaire de la vindication : Dieu rend droit aux martyrs en faisant retomber la sentence sur leur bourreau.</dd></div><div><dt>Apocalypse 18.21-⁠23a</dt><dd>La double négation forte <i>ou mē</i> accompagnée du subjonctif aoriste et de l'adverbe <i>eti</i> revient six fois de suite (« on ne la retrouvera absolument plus », musique, artisanat, meule, lampe, noces). En grec du Nouveau Testament, cette construction exprime l'exclusion catégorique et irrévocable de toute reprise de vie dans la cité détruite (66-⁠65).</dd></div></dl></div></div>
+</article>
+<div class="divider" aria-hidden="true"><span>◆</span></div>
+<article class="section reveal" id="mots-cles">
+<header class="sec-head"><p class="kicker">Vocabulaire</p><h2 class="sec-title">Étude des mots-clés</h2><p class="ref">Cinq mots-clés</p></header>
+<p class="lead">Cinq mots portent le poids théologique du passage. Le sens vient du lexique; les versions montrent des rendus, non le sens.</p><nav class="mots-index" aria-label="Mots étudiés"><a href="#mot-1">luxe</a><a href="#mot-2">Malheur</a><a href="#mot-3">jugement</a><a href="#mot-4">enchantements</a><a href="#mot-5">égorgés</a></nav><p class="mots-legende">Traductions comparées : en relief, les versions qui s'écartent de la NEG79.</p><div class="mots-cartes"><article class="mot" id="mot-1"><header class="mot__tete"><h3 class="mot__fr">luxe</h3><p class="mot__translit">strēnous (strēnos)</p></header><p class="mot__sens"><span class="mot__label">Sens littéral</span>excès orgueilleux, luxe effréné, sensualité</p><p class="mot__champ"><span class="mot__label">Lexique · Thayer</span>Dans l'usage recensé par Thayer, <i>strēnos</i> désigne une force excessive qui cherche à éclater, l'arrogance insolente (traduite dans la Septante de 2 Rois 19.28 pour l'hébreu <i>shaanan</i>) et le luxe effréné ou la sensualité débridée. Apocalypse 18.3 est l'unique occurrence du nom dans le Nouveau Testament (le verbe apparenté <i>strēniaō</i> figure en 18.7 et 18.9).<span class="mot__label" style="margin-top:.9rem">Lecture retenue</span>MacArthur décrit par ce terme le luxe sensuel, insolent et excessif qui alimente le système capitaliste mondial de l'Antéchrist et enrichit les marchands de la terre jusqu'à la veille même du jugement (66-⁠63, 66-⁠64). Le lexique éclaire directement la nuance d'excès orgueilleux contenue dans le mot.</p><ul class="mot__trad" aria-label="Traductions comparées"><li class="ecart"><b>S21</b> luxe (démesure de son luxe)</li><li><b>NEG79</b> luxe</li><li><b>Darby</b> luxe</li><li><b>LSG</b> luxe</li><li><b>NBS</b> luxe</li></ul></article><article class="mot" id="mot-2"><header class="mot__tete"><h3 class="mot__fr">Malheur</h3><p class="mot__translit">ouai</p></header><p class="mot__sens"><span class="mot__label">Sens littéral</span>hélas! malheur! cri de deuil ou de condamnation</p><p class="mot__champ"><span class="mot__label">Lexique · Thayer</span>Thayer définit <i>ouai</i> (équivalent dans la Septante des hébreux <i>hoy</i> et <i>oy</i>) comme une interjection de douleur ou de dénonciation (« Hélas! Malheur! »). Il signale expressément le redoublement suivi du nominatif en valeur de vocatif en Apocalypse 18.10, 16 et 19 (comme en Ésaïe 1.24 et Habakuk 2.6, 12), distinct des trois grands « malheurs » substantivés d'Apocalypse 9.12 et 11.14.<span class="mot__label" style="margin-top:.9rem">Lecture retenue</span>MacArthur relève l'ironie tragique de ce triple « Malheur! malheur! » prononcé par les rois, les marchands et les marins : leurs larmes ne traduisent aucune repentance envers Dieu, mais le pur désespoir égoïste de voir s'effondrer en une heure leurs profits et leurs plaisirs (66-⁠65). Le lexique confirme le ton de lamentation funèbre.</p><ul class="mot__trad" aria-label="Traductions comparées"><li><b>S21</b> Malheur</li><li><b>NEG79</b> Malheur</li><li class="ecart"><b>Darby</b> Hélas</li><li><b>LSG</b> Malheur</li><li class="ecart"><b>NBS</b> Quel malheur</li></ul></article><article class="mot" id="mot-3"><header class="mot__tete"><h3 class="mot__fr">jugement</h3><p class="mot__translit">krisis</p></header><p class="mot__sens"><span class="mot__label">Sens littéral</span>sentence judiciaire, condamnation exécutée</p><p class="mot__champ"><span class="mot__label">Lexique · Thayer</span>Thayer énumère : (1) séparation, procès; (2) choix; (3) jugement ou décision, et au sens judiciaire (3b) la sentence prononcée par Dieu, spécialement la sentence de condamnation et de châtiment exécuté, catégorie où il cite explicitement Apocalypse 18.10 avec le génitif de la personne condamnée (<i>hē krisis sou</i>).<span class="mot__label" style="margin-top:.9rem">Lecture retenue</span>MacArthur souligne que même les rois rebelles reconnaissent involontairement, dans leur effroi, qu'il ne s'agit pas d'un simple désastre naturel mais du « jugement » divin qui s'abat en une seule heure (66-⁠65). Le sens judiciaire de condamnation chez Thayer correspond pleinement à l'emploi du verset.</p><ul class="mot__trad" aria-label="Traductions comparées"><li><b>S21</b> jugement</li><li><b>NEG79</b> jugement</li><li><b>Darby</b> jugement</li><li><b>LSG</b> jugement</li><li><b>NBS</b> jugement</li></ul></article><article class="mot" id="mot-4"><header class="mot__tete"><h3 class="mot__fr">enchantements</h3><p class="mot__translit">pharmakeia</p></header><p class="mot__sens"><span class="mot__label">Sens littéral</span>usage de drogues ou de potions, magie, sorcellerie</p><p class="mot__champ"><span class="mot__label">Lexique · Thayer</span>Thayer distingue : (a) l'usage ou l'administration de drogues; (b) l'empoisonnement (Apocalypse 9.21); (c) la sorcellerie et les arts magiques étroitement associés à l'idolâtrie (Galates 5.20; Septante d'Exode 7.11, 22 et d'Ésaïe 47.9 contre Babylone), et par figure les tromperies et séductions de l'idolâtrie en Apocalypse 18.23.<span class="mot__label" style="margin-top:.9rem">Lecture retenue</span>MacArthur y voit la séduction occulte, démoniaque et ensorcelante par laquelle Babylone a envoûté toutes les nations (66-⁠65), un motif qui fait par ailleurs écho à l'oracle d'Ésaïe 47.9, 12 contre les enchantements babyloniens et à la corruption déjà mentionnée en Apocalypse 9.21. Les nuances de sorcellerie et de séduction idolâtre relevées par Thayer éclairent la diversité des traductions françaises.</p><ul class="mot__trad" aria-label="Traductions comparées"><li class="ecart"><b>S21</b> sorcellerie</li><li><b>NEG79</b> enchantements</li><li class="ecart"><b>Darby</b> magie</li><li><b>LSG</b> enchantements</li><li class="ecart"><b>NBS</b> sorcellerie</li></ul></article><article class="mot" id="mot-5"><header class="mot__tete"><h3 class="mot__fr">égorgés</h3><p class="mot__translit">esphagmenōn (sphazō)</p></header><p class="mot__sens"><span class="mot__label">Sens littéral</span>égorgés, abattus par violence, immolés</p><p class="mot__champ"><span class="mot__label">Lexique · Thayer</span>Thayer note que <i>sphazō</i> traduit très souvent dans la Septante l'hébreu <i>shachat</i> (« égorger, abattre ») : appliqué proprement à l'Agneau immolé (Apocalypse 5.6, 12; 13.8) et à quelqu'un mis à mort par violence (<i>tina</i>), catégorie sous laquelle il cite 1 Jean 3.12 ainsi qu'Apocalypse 5.9 (au sujet de l'Agneau), 6.4, 6.9 et 18.24.<span class="mot__label" style="margin-top:.9rem">Lecture retenue</span>MacArthur souligne la brutalité du verbe : le système babylonien porte la culpabilité cumulative du sang de tous les prophètes, des saints et des innocents massacrés sur la terre, liant ainsi les martyrs d'Apocalypse 6.9 et 18.24 à l'Agneau lui-même immolé (66-⁠65). Le lexique confirme pleinement la force violente du participe parfait passif.</p><ul class="mot__trad" aria-label="Traductions comparées"><li class="ecart"><b>S21</b> mis à mort</li><li><b>NEG79</b> égorgés</li><li class="ecart"><b>Darby</b> immolés</li><li><b>LSG</b> égorgés</li><li class="ecart"><b>NBS</b> immolés</li></ul></article></div>
+</article>
+<div class="divider" aria-hidden="true"><span>◆</span></div>
+<article class="section reveal" id="commentateurs">
+<header class="sec-head"><p class="kicker">Perspective MacArthur</p><h2 class="sec-title">Apports des commentateurs</h2><p class="ref">Apocalypse 18</p></header>
+<div class="grille"><div class="grille__tete"><p class="lead">Apocalypse 18 retrace en sept tableaux saisissants l'effondrement final du système économique, commercial et politique de l'Antéchrist. MacArthur organise l'ensemble du chapitre autour du jugement : prononcé (18.1-⁠3), évité (18.4-⁠5), défini (18.6-⁠8), pleuré (18.9-⁠19), célébré (18.20), achevé (18.21-⁠23a) et justifié (18.23b-24; 66-⁠63 à 66-⁠65).</p></div><aside class="grille__marge grille__marge--collante"><nav class="sommaire" aria-label="Dans cette section"><p class="sommaire__titre">Dans cette section</p><ol><li><a href="#t1-apocalypse-18-1-3-chute-prononcee-et-babylone-litterale"><span class="sommaire__ref">Apocalypse 18.1-⁠3</span><span class="sommaire__lib">Chute prononcée et Babylone littérale</span></a></li><li><a href="#t2-apocalypse-18-4-8-appel-a-la-separation-et-retribution-en-un-seul-jour"><span class="sommaire__ref">Apocalypse 18.4-⁠8</span><span class="sommaire__lib">Appel à la séparation et rétribution en un seul jour</span></a></li><li><a href="#t3-apocalypse-18-9-19-la-triple-lamentation-egoiste-du-monde"><span class="sommaire__ref">Apocalypse 18.9-⁠19</span><span class="sommaire__lib">La triple lamentation égoïste du monde</span></a></li><li><a href="#t4-apocalypse-18-20-l-allegresse-juste-du-ciel-et-des-saints-venges"><span class="sommaire__ref">Apocalypse 18.20</span><span class="sommaire__lib">L'allégresse juste du ciel et des saints vengés</span></a></li><li><a href="#t5-apocalypse-18-21-24-disparition-definitive-et-chefs-d-accusation"><span class="sommaire__ref">Apocalypse 18.21-⁠24</span><span class="sommaire__lib">Disparition définitive et chefs d'accusation</span></a></li></ol></nav><details class="sources"><summary><span class="sources__niveau">Niveau 1</span>Sources de l'exposition : trois sermons Grace to You</summary><div class="sources__corps"><p>Niveau 1 : trois sermons Grace to You sur Apocalypse 18.1-⁠24 (66-⁠63 à 66-⁠65, du 24 avril au 15 mai 1994) et introduction de la MacArthur Study Bible</p><div class="table-wrap"><table class="mots"><thead><tr><th scope="col">Code</th><th scope="col">Sermon</th><th scope="col">Passage</th></tr></thead><tbody><tr><th scope="row"><span class="mot-fr">66-63</span></th><td><a href="https://www.gty.org/sermons/66-63" target="_blank" rel="noopener">Babylon Is Fallen, Part 1</a></td><td>Ap 18.1-⁠2 (aborde déjà 18.3)</td></tr><tr><th scope="row"><span class="mot-fr">66-64</span></th><td><a href="https://www.gty.org/sermons/66-64" target="_blank" rel="noopener">Babylon Is Fallen, Part 2</a></td><td>Ap 18.3-⁠8</td></tr><tr><th scope="row"><span class="mot-fr">66-65</span></th><td><a href="https://www.gty.org/sermons/66-65" target="_blank" rel="noopener">Babylon Is Fallen, Part 3</a></td><td>Ap 18.9-⁠24</td></tr></tbody></table></div></div></details></aside><div class="grille__texte"><div class="body"><h3 class="intertitre" id="t1-apocalypse-18-1-3-chute-prononcee-et-babylone-litterale"><span class="intertitre__ref">Apocalypse 18.1-⁠3</span>Chute prononcée et Babylone littérale</h3><p>Par une décision d'interprétation nettement argumentée, MacArthur soutient que Babylone en Apocalypse 18 désigne à la fois l'empire commercial mondial de l'Antéchrist et une ville capitale littérale reconstruite sur le site historique de Babylone : il observe que les prophéties d'Ésaïe 13, 47 et de Jérémie 50-⁠51 (destruction totale, subite et inhabitable pour toujours) ne se sont jamais accomplies lors de sa chute historique en 539 av. J.-C. ni lors de son déclin graduel, et que les témoins d'Apocalypse 18 se tiennent à distance pour regarder la fumée d'une ville précise (66-⁠63, 66-⁠65; chute historique survenue sous Cyrus, mentionné par MacArthur en 66-⁠58; il illustrait aussi en 1994 la faisabilité concrète d'une reconstruction par les travaux entrepris alors en Irak, tout en fondant sa position sur le texte biblique plutôt que sur l'actualité). Un ange puissant (distinct de Christ) illumine la terre obscurcie par la cinquième coupe et proclame d'une voix forte : « Elle est tombée, elle est tombée, Babylone la grande! » (18.1-⁠2; Ésaïe 21.9). Avant même sa ruine matérielle, la cité est devenue le quartier général des démons (<i>katoikētērion</i>), une cage d'esprits impurs et d'oiseaux de proie impurs (cf. Ésaïe 13.21; Apocalypse 9; 12; 16.13), ayant séduit les nations, les rois et les marchands par son luxe effréné (18.2-⁠3; 66-⁠63, 66-⁠64).</p><h3 class="intertitre" id="t2-apocalypse-18-4-8-appel-a-la-separation-et-retribution-en-un-seul-jour"><span class="intertitre__ref">Apocalypse 18.4-⁠8</span>Appel à la séparation et rétribution en un seul jour</h3><p>Une voix céleste lance l'ordre impérieux : « Sortez du milieu d’elle, mon peuple, afin que vous ne participiez point à ses péchés, et que vous n’ayez point de part à ses fléaux » (18.4; cf. Ésaïe 48.20; Jérémie 50.8; 51.6, 45). MacArthur y entend à la fois un appel à la séparation spirituelle (et physique le moment venu, comme Lot fuyant Sodome en Genèse 19) pour les croyants de la tribulation tentés de compromettre avec le système (cf. 2 Corinthiens 6.17; 1 Jean 2.15), et un appel évangélique adressé aux élus encore mêlés au monde (66-⁠64). Les péchés de Babylone se sont soudés ensemble jusqu'au ciel telle une nouvelle tour de Babel, et Dieu s'est souvenu de ses iniquités, à l'opposé des péchés pardonnés dont il ne se souvient plus en Jérémie 31.34 (18.5; 66-⁠64). Le jugement est ensuite défini selon la loi du talion (18.6-⁠8; Psaume 137.8-⁠9; Jérémie 50.15, 29) : « rendez-lui au double » exprime non une injustice mais la pleine mesure débordante de la rétribution (Exode 22.4, 7, 9; Ésaïe 40.2; Jérémie 16.18). Trois péchés attirent le tourment et le deuil : l'autoglorification, le luxe sensuel et l'orgueil autosuffisant (« Je suis assise en reine », reprenant Ésaïe 47.7-⁠9). En un seul jour (comme jadis en Daniel 5), la mort, le deuil, la famine et un embrasement soudain s'abattent sur elle par la puissance du Seigneur Dieu (18.8; MacArthur note que la capitale tombe vraisemblablement juste avant le bouleversement global de la septième coupe, afin que rois, marchands et marins puissent encore observer sa fumée de loin; 66-⁠64).</p><h3 class="intertitre" id="t3-apocalypse-18-9-19-la-triple-lamentation-egoiste-du-monde"><span class="intertitre__ref">Apocalypse 18.9-⁠19</span>La triple lamentation égoïste du monde</h3><p>Trois groupes liés au profit babylonien se tiennent prudemment à distance par crainte du tourment et pleurent sans la moindre trace de repentance (66-⁠65) : les rois de la terre, qui se frappent la poitrine devant l'effondrement du centre névralgique de l'empire mondial, peut-être déjà en route vers Harmaguédon (18.9-⁠10); les marchands de la terre, qui déplorent la faillite instantanée du commerce de vingt-huit marchandises de luxe couronnées par le trafic des corps et des âmes humaines (18.11-⁠16; Ézéchiel 27; Jacques 5.1-⁠6; Matthieu 16.26); et enfin les pilotes, caboteurs, marins et armateurs, qui se jettent de la poussière sur la tête en s'écriant « Quelle ville était semblable à la grande ville? », écho tragique de l'adoration blasphématoire de 13.4 (« Qui est semblable à la bête? »; 18.17-⁠19; 66-⁠65). Tous gémissent sur la disparition soudaine de leur opulence « en une seule heure », jamais sur leurs péchés.</p><h3 class="intertitre" id="t4-apocalypse-18-20-l-allegresse-juste-du-ciel-et-des-saints-venges"><span class="intertitre__ref">Apocalypse 18.20</span>L'allégresse juste du ciel et des saints vengés</h3><p>Au deuil intéressé de la terre s'oppose brutalement l'ordre céleste : « Ciel, réjouis-toi sur elle! Et vous, les saints, les apôtres, et les prophètes, réjouissez-vous aussi! Car Dieu vous a fait justice en la jugeant » (18.20). MacArthur montre que cette joie n'a rien d'une rancune humaine : elle célèbre la vindication publique de la sainteté de Dieu, de la vérité de ses prophètes et du sang de ses martyrs, préludant aux « Alléluia! » d'Apocalypse 19.1-⁠6 (66-⁠65).</p><h3 class="intertitre" id="t5-apocalypse-18-21-24-disparition-definitive-et-chefs-d-accusation"><span class="intertitre__ref">Apocalypse 18.21-⁠24</span>Disparition définitive et chefs d'accusation</h3><p>Un ange puissant jette une pierre semblable à une grande meule dans la mer pour signifier que Babylone est précipitée avec violence et ne sera plus jamais retrouvée, accomplissant le geste prophétique de Jérémie 51.61-⁠64 (18.21; 66-⁠65). Cinq silences absolus scellent la mort de toute vie culturelle, industrielle, quotidienne et familiale : plus de musique ni de divertissement, plus d'artisans ni de métiers, plus de bruit de meule pour le pain, plus de lumière de lampe (d'autant plus vitale dans les ténèbres de la cinquième coupe) et plus de voix d'époux ni d'épouse (18.22-⁠23a; 66-⁠65). Le chapitre se referme sur trois chefs d'accusation sans appel qui justifient entièrement la sentence : l'arrogance matérialiste de ses marchands devenus les grands de la terre, la séduction occulte de toutes les nations par ses enchantements (<i>pharmakeia</i>) et la culpabilité du sang des prophètes, des saints et de tous ceux qui ont été égorgés sur la terre (18.23b-24). MacArthur conclut l'exposition en rappelant la parabole du riche insensé (Luc 12.16-⁠21) : quiconque amasse pour lui-même sans être riche pour Dieu partage la folie de Babylone (66-⁠65).</p></div><p class="marge__titre">Indices du texte</p><ul class="points"><li><b>Apocalypse 18.9-⁠10, 15-⁠16 et 17-⁠19.</b> Le refrain répété trois fois (« se tenant éloignés », « voyant la fumée de son embrasement », « en une seule heure ») appuie la lecture d'une destruction localisée, visible et foudroyante d'une capitale réelle au cœur d'un système mondial.</li><li><b>Apocalypse 18.4.</b> L'ordre « Sortez du milieu d’elle, mon peuple » montre que la séparation d'avec les péchés de Babylone est la condition impérative pour échapper à ses fléaux.</li><li><b>Apocalypse 18.11-⁠13.</b> Le motif explicite du deuil des marchands (« parce que personne n’achète plus leur cargaison ») et l'aboutissement de la liste sur « de corps et d’âmes d’hommes » exposent la nature égoïste et déshumanisante du matérialisme babylonien.</li><li><b>Apocalypse 18.20.</b> Le contraste direct entre les pleurs de la terre (18.9-⁠19) et l'appel à la réjouissance du ciel et des saints (18.20) établit que la ruine de Babylone est un acte de justice vengeresse en faveur du peuple de Dieu.</li><li><b>Apocalypse 18.23b-24.</b> Les deux propositions causales introduites par <i>hoti</i> (« car tes marchands [...] toutes les nations ont été séduites [...] et l’on a trouvé chez elle le sang ») énoncent formellement les motifs judiciaires de la destruction.</li></ul></div></div>
+</article>
+<div class="divider" aria-hidden="true"><span>◆</span></div>
+<article class="section reveal" id="renvois">
+<header class="sec-head"><p class="kicker">Échos bibliques</p><h2 class="sec-title">Renvois et passages parallèles</h2><p class="ref">Sept passages</p></header>
+<p class="lead">Sept passages éclairent le texte.</p><div class="renvois"><article class="renvoi"><div class="renvoi__head"><span class="renvoi__ref">Ésaïe 21.9 et 13.19-⁠22</span><span class="renvoi__tag">Citation ou allusion</span></div><p class="renvoi__desc">Citation libre d'auteur du cri d'Ésaïe 21.9 (conforme au double verbe de l'hébreu massorétique « Elle est tombée, elle est tombée, Babylone, Et toutes les images de ses dieux sont brisées par terre! », alors que la Septante n'emploie qu'une seule fois le verbe au parfait, <i>peptōken Babylōn</i>) combinée à l'allusion à Ésaïe 13.19-⁠22 sur la ville changée en repaire de bêtes sauvages et de boucs; Jean applique ces oracles à la ruine finale et à l'occupation démoniaque de Babylone en 18.2 (66-⁠63, 66-⁠64).</p></article><article class="renvoi"><div class="renvoi__head"><span class="renvoi__ref">Ésaïe 47.7-⁠9</span><span class="renvoi__tag">Citation ou allusion</span></div><p class="renvoi__desc">Allusion très proche du texte massorétique et de la Septante : Babylone s'y vante « A toujours je serai souveraine! [...] Je ne serai jamais veuve, Et je ne serai jamais privée d’enfants! », et l'Éternel répond que ces deux malheurs fondront sur elle « au même jour », malgré ses enchantements. Jean reprend presque mot pour mot cette vantardise et sa sanction en 18.7-⁠8 et 18.23 (66-⁠64, 66-⁠65).</p></article><article class="renvoi"><div class="renvoi__head"><span class="renvoi__ref">Jérémie 51.6 et 51.45 (et Ésaïe 48.20)</span><span class="renvoi__tag">Citation ou allusion</span></div><p class="renvoi__desc">Allusion directe fondée sur le texte hébreu massorétique (Jérémie 51.45 est absent de la Septante; Jérémie 51.6 y figure en 28.6) : « Sortez du milieu d’elle, mon peuple, Et que chacun sauve sa vie, En échappant à la colère ardente de l’Eternel! » (Jérémie 51.45). Adressé à l'origine aux exilés juifs à Babylone, cet appel est repris par la voix céleste en 18.4 pour le peuple de Dieu de la tribulation (66-⁠64).</p></article><article class="renvoi"><div class="renvoi__head"><span class="renvoi__ref">Jérémie 50.15, 29 et 51.24</span><span class="renvoi__tag">Citation ou allusion</span></div><p class="renvoi__desc">Allusion libre d'auteur (sens commun à l'hébreu massorétique et à la Septante) au principe de rétribution : « Rendez-lui selon ses œuvres, Faites-lui entièrement comme elle a fait! » (Jérémie 50.29). Jean transfère directement ce décret judiciaire contre Babylone antique à la Babylone finale en 18.6 (66-⁠64).</p></article><article class="renvoi"><div class="renvoi__head"><span class="renvoi__ref">Jérémie 51.61-⁠64</span><span class="renvoi__tag">Citation ou allusion</span></div><p class="renvoi__desc">Allusion directe au signe prophétique (texte massorétique et Septante 28.61-⁠64) où Seraja attache une pierre au rouleau des malheurs de Babylone et le jette dans l'Euphrate en disant : « Ainsi Babylone sera submergée, elle ne se relèvera pas ». Jean voit l'accomplissement ultime de ce geste dans l'ange jetant la grande meule dans la mer en 18.21 (66-⁠65).</p></article><article class="renvoi"><div class="renvoi__head"><span class="renvoi__ref">Ézéchiel 27.12-⁠22 et 27.27-⁠36</span><span class="renvoi__tag">Citation ou allusion</span></div><p class="renvoi__desc">Allusion libre d'auteur (texte massorétique et Septante) à la complainte sur Tyr, métropole maritime marchande dont les cargaisons (or, argent, lin fin, pourpre, ivoire, épices, esclaves) et les marins en deuil jetant de la poussière sur leur tête fournissent la trame littéraire de la lamentation de 18.11-⁠19 (66-⁠65).</p></article><article class="renvoi"><div class="renvoi__head"><span class="renvoi__ref">Zacharie 5.5-⁠11</span><span class="renvoi__tag">Arrière-plan AT</span></div><p class="renvoi__desc">Vision de la femme nommée « l’iniquité » (<i>Wickedness</i> dans la NASB suivie par MacArthur), enfermée dans l'épha commercial et transportée au pays de Schinear (Babylone) pour y bâtir sa maison : MacArthur y voit la prophétie de l'établissement ultime du système matérialiste impie jugé en Apocalypse 18 (66-⁠64).</p></article></div>
+</article>
+<div class="divider" aria-hidden="true"><span>◆</span></div>
+<article class="section reveal" id="themes">
+<header class="sec-head"><p class="kicker">Doctrine</p><h2 class="sec-title">Thèmes théologiques</h2><p class="ref">Quatre axes</p></header>
+<p class="lead">Pour chaque thème, ce que le texte affirme, puis ce qu'il demande à l'assemblée.</p><div class="themes"><section class="theme"><h3 class="theme__title">L'appel impératif à la séparation d'avec le monde pécheur</h3><div class="theme__grid"><div class="theme__part"><p class="theme__label">Dans le texte</p><p>« Sortez du milieu d’elle, mon peuple, afin que vous ne participiez point à ses péchés, et que vous n’ayez point de part à ses fléaux » (18.4).</p></div><div class="theme__part"><p class="theme__label">Ancrage doctrinal</p><p>Sanctification (séparation morale et spirituelle du peuple de Dieu d'avec le système du monde rebelle), exposée par MacArthur (66-⁠64) et rattachée à <i>Biblical Doctrine</i>.</p></div><div class="theme__part"><p class="theme__label">Révélation progressive</p><p>Dans la lignée de Lot appelé hors de Sodome (Genèse 19), d'Israël appelé hors de Babylone (Ésaïe 48.20; Jérémie 51.45) et des exhortations apostoliques à ne pas aimer le monde (2 Corinthiens 6.17; 1 Jean 2.15-⁠17), cet ordre préserve les croyants de la compromission.</p></div><div class="theme__part theme__part--app"><p class="theme__label">Pour votre assemblée</p><p>Votre assemblée est appelée à vivre dans le monde sans appartenir à ses convoitises : s'associer aux valeurs matérialistes d'un système promis au feu expose le croyant à la discipline et à la perte.</p></div></div></section><section class="theme"><h3 class="theme__title">La vanité foudroyante de l'orgueil et du matérialisme</h3><div class="theme__grid"><div class="theme__part"><p class="theme__label">Dans le texte</p><p>Babylone « dit en son cœur: Je suis assise en reine, je ne suis point veuve, et je ne verrai point de deuil! » (18.7), mais « en une seule heure tant de richesses ont été détruites! » (18.16; cf. 18.10, 19).</p></div><div class="theme__part"><p class="theme__label">Ancrage doctrinal</p><p>Hamartiologie (orgueil autosuffisant et idolâtrie des richesses) et eschatologie (caractère soudain et total de la ruine du système mondial), rattachées à <i>Biblical Doctrine</i> (66-⁠64, 66-⁠65).</p></div><div class="theme__part"><p class="theme__label">Révélation progressive</p><p>Du riche insensé de Luc 12.16-⁠21 et des riches oppresseurs de Jacques 5.1-⁠6 jusqu'au naufrage final de Babylone, l'Écriture démontre que toute richesse accumulée hors de Dieu s'évapore en un instant devant son jugement.</p></div><div class="theme__part theme__part--app"><p class="theme__label">Pour votre assemblée</p><p>N'ancrez jamais votre sécurité ni votre identité dans la prospérité matérielle : seul ce qui est investi pour le royaume éternel de Christ résiste au feu du dernier jour.</p></div></div></section><section class="theme"><h3 class="theme__title">La justice vengeresse de Dieu qui honore le sang des saints</h3><div class="theme__grid"><div class="theme__part"><p class="theme__label">Dans le texte</p><p>« Payez-la comme elle a payé, et rendez-lui au double selon ses œuvres » (18.6); « Dieu vous a fait justice en la jugeant » (18.20), car « l’on a trouvé chez elle le sang des prophètes, des saints, et de tous ceux qui ont été égorgés sur la terre » (18.24).</p></div><div class="theme__part"><p class="theme__label">Ancrage doctrinal</p><p>Théologie propre (justice rétributive, omniscience qui garde mémoire des péchés impénitents et fidélité envers ses serviteurs), exposée par MacArthur (66-⁠64, 66-⁠65) et rattachée à <i>Biblical Doctrine</i>.</p></div><div class="theme__part"><p class="theme__label">Révélation progressive</p><p>Alors que Dieu ne se souvient plus des péchés pardonnés en Christ (Jérémie 31.34; Hébreux 10.17), il garde une mémoire exacte des iniquités non expiées et répond pleinement aux prières des martyrs (Apocalypse 6.9-⁠10; 19.2).</p></div><div class="theme__part theme__part--app"><p class="theme__label">Pour votre assemblée</p><p>Dans un monde où l'injustice paraît souvent impunie, la certitude du tribunal de Dieu libère le chrétien de l'amertume et nourrit une patience confiante.</p></div></div></section><section class="theme"><h3 class="theme__title">La joie sainte du ciel devant le triomphe de la justice divine</h3><div class="theme__grid"><div class="theme__part"><p class="theme__label">Dans le texte</p><p>« Ciel, réjouis-toi sur elle! Et vous, les saints, les apôtres, et les prophètes, réjouissez-vous aussi! » (18.20).</p></div><div class="theme__part"><p class="theme__label">Ancrage doctrinal</p><p>Théologie propre (gloire de Dieu manifestée tant dans sa justice que dans sa grâce) et eschatologie (délivrance définitive de la création avant le règne du Christ), rattachées à <i>Biblical Doctrine</i> (66-⁠65).</p></div><div class="theme__part"><p class="theme__label">Révélation progressive</p><p>En continuité avec le cantique de Moïse après la mer Rouge (Exode 15) et le cantique d'Apocalypse 15.3-⁠4, l'appel de 18.20 prépare immédiatement les quatre grands « Alléluia! » d'Apocalypse 19.1-⁠6.</p></div><div class="theme__part theme__part--app"><p class="theme__label">Pour votre assemblée</p><p>Aligner notre cœur sur celui du ciel signifie apprendre à aimer la justice de Dieu et à désirer la fin définitive du mal, tout en priant avec compassion pour le salut des pécheurs tant que dure le temps de la grâce.</p></div></div></section></div>
+</article>
+<div class="divider" aria-hidden="true"><span>◆</span></div>
+<article class="section section--conclusion reveal" id="reflexion">
+<header class="sec-head"><p class="kicker">Vers la chaire</p><h2 class="sec-title">Pistes de réflexion</h2><p class="ref">Six questions</p></header>
+<p class="lead">Non des réponses toutes faites, mais les tensions que la prédication devra tenir.</p><ol class="questions"><li>L'ordre « Sortez du milieu d’elle, mon peuple » (18.4) retentit au cœur d'un chapitre dominé par le luxe et le commerce mondial : de quelles manières concrètes le matérialisme ambiant menace-t-il aujourd'hui la fidélité et le témoignage de votre assemblée?</li><li>En 18.9-⁠19, les rois, les marchands et les marins pleurent amèrement la chute de Babylone sans jamais se repentir : comment aiderez-vous vos auditeurs à distinguer la tristesse égoïste de perdre ses biens de la repentance véritable selon Dieu (2 Corinthiens 7.10)?</li><li>La liste des vingt-huit cargaisons de 18.12-⁠13 s'achève sur le trafic « de corps et d’âmes d’hommes » : comment utiliserez-vous ce détail dans votre prédication pour confronter une culture qui subordonne la dignité humaine au profit et au plaisir?</li><li>Babylone se croit à l'abri de tout malheur (« Je suis assise en reine », 18.7), et tout s'effondre en une seule heure (18.10, 16, 19) : quel pont pastoral tracerez-vous avec la parabole du riche insensé (Luc 12.16-⁠21) pour appeler vos auditeurs à être riches pour Dieu?</li><li>Le contraste brutal entre les lamentations de la terre (18.9-⁠19) et l'appel à la réjouissance du ciel (18.20) peut surprendre un auditeur moderne : comment expliquerez-vous que la joie des saints célèbre la justice de Dieu et non un esprit de revanche personnelle?</li><li>En 18.5, « Dieu s’est souvenu de ses iniquités », alors qu'en Jérémie 31.34 il promet de ne plus se souvenir des péchés de ceux qui sont dans la nouvelle alliance : comment utiliserez-vous ce contraste pour présenter l'Évangile avec clarté?</li></ol>
+</article>
+
+</main>
+
+<footer class="footer">
+  <p class="footer__church">André-Guy Bruneau</p>
+  <p class="footer__line">Recherche exégétique · Apocalypse 18 · 5 décembre 2026</p>
+  <p class="footer__line">Série «&nbsp;L'Apocalypse&nbsp;»</p>
+  <p class="footer__line">Citations bibliques : Nouvelle Édition de Genève 1979 (NEG)</p>
+  <p class="footer__line"><a href="Recherche-MacArthur-Apocalypse-18.pdf" target="_blank" rel="noopener">Version PDF&nbsp;↗</a></p>
+  <p class="footer__sdg">Soli Deo Gloria</p>
+</footer>
+
+<script>
+  // Barre de progression de lecture
+  var progress = document.getElementById('progress');
+  var navProgress = document.getElementById('navProgress');
+  var nav = document.getElementById('nav');
+  var hero = document.getElementById('hero');
+
+  function onScroll(){
+    var h = document.documentElement;
+    var max = h.scrollHeight - h.clientHeight;
+    var pct = max > 0 ? (h.scrollTop || document.body.scrollTop) / max * 100 : 0;
+    progress.style.width = pct + '%';
+    if (navProgress) navProgress.style.width = pct + '%';
+  }
+  window.addEventListener('scroll', onScroll, {passive:true});
+  onScroll();
+
+  // Apparition de la navigation après le hero
+  if ('IntersectionObserver' in window){
+    var navObs = new IntersectionObserver(function(entries){
+      entries.forEach(function(e){
+        if (e.isIntersecting) nav.classList.remove('show');
+        else nav.classList.add('show');
+      });
+    }, {rootMargin:'-70px 0px 0px 0px'});
+    navObs.observe(hero);
+
+    // Révélation au défilement
+    var revObs = new IntersectionObserver(function(entries){
+      entries.forEach(function(e){
+        if (e.isIntersecting){ e.target.classList.add('in'); revObs.unobserve(e.target); }
+      });
+    }, {rootMargin:'0px 0px -12% 0px'}); // pas de threshold : une section plus haute que 8 écrans n'atteindrait jamais 12 %
+    document.querySelectorAll('.reveal').forEach(function(el){ revObs.observe(el); });
+
+    // Section en cours : lien de navigation marqué (classe « actif », mise en forme par la page)
+    var liens = {};
+    document.querySelectorAll('.nav__links a').forEach(function(a){ liens[a.getAttribute('href').slice(1)] = a; });
+    var secObs = new IntersectionObserver(function(entries){
+      entries.forEach(function(e){
+        var a = liens[e.target.id];
+        if (!e.isIntersecting || !a) return;
+        Object.keys(liens).forEach(function(k){ liens[k].classList.remove('actif'); liens[k].removeAttribute('aria-current'); });
+        a.classList.add('actif'); a.setAttribute('aria-current', 'location');
+        var barre = a.parentNode;
+        barre.scrollLeft = a.offsetLeft - (barre.clientWidth - a.offsetWidth) / 2;
+      });
+    }, {rootMargin:'-40% 0px -55% 0px'});
+    document.querySelectorAll('main > article[id]').forEach(function(s){ secObs.observe(s); });
+
+    // Intertitre en cours : entrée du sommaire local marquée (classe « actif »)
+    var entrees = {};
+    document.querySelectorAll('.sommaire a').forEach(function(a){ entrees[a.getAttribute('href').slice(1)] = a; });
+    var titObs = new IntersectionObserver(function(entries){
+      entries.forEach(function(e){
+        if (!e.isIntersecting) return;
+        Object.keys(entrees).forEach(function(k){ entrees[k].classList.remove('actif'); });
+        entrees[e.target.id].classList.add('actif');
+      });
+    }, {rootMargin:'0px 0px -70% 0px'});
+    document.querySelectorAll('.intertitre[id]').forEach(function(t){ if (entrees[t.id]) titObs.observe(t); });
+  } else {
+    document.querySelectorAll('.reveal').forEach(function(el){ el.classList.add('in'); });
+  }
+</script>
+</body>
+</html>

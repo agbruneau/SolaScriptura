@@ -1,0 +1,835 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Apocalypse 1-⁠22 · La révélation de Jésus-Christ, Roi des rois qui revient régner · Recherche exégétique</title>
+<meta name="description" content="Recherche exégétique de Apocalypse 1-⁠22 dans la perspective de John MacArthur : La révélation de Jésus-Christ, Roi des rois qui revient régner.">
+<meta name="author" content="André-Guy Bruneau">
+<style>
+  :root{
+    /* ---- Palette Noir + orange ---- */
+    --nuit:#0a0a0a;        /* fond noir profond */
+    --nuit-1:#121212;
+    --nuit-2:#1b1b1b;      /* panneaux */
+    --encre:#f3f0ec;       /* texte principal, contraste élevé */
+    --encre-doux:#c9c2ba;  /* texte secondaire, demeure lisible */
+    --or:#e8843c;          /* orange chaud (accent principal) */
+    --or-clair:#f6a85c;
+    --feuille:#f0b659;     /* ambre lumineux (accent secondaire) */
+    --feuille-vif:#f7c97a;
+    --filet:rgba(232,132,60,.28);
+    --filet-fort:rgba(232,132,60,.52);
+    /* Largeur de contenu proportionnelle : ~80% de l'écran sur grand écran,
+       plancher 58rem pour que mobile/tablette gardent une lecture confortable */
+    --max:max(58rem,80vw);
+  }
+
+  *{box-sizing:border-box;}
+  html{
+    scroll-behavior:smooth;-webkit-text-size-adjust:100%;
+    scrollbar-color:var(--or) var(--nuit);scrollbar-width:thin;
+  }
+
+  body{
+    margin:0;
+    font-family:"EB Garamond",Georgia,"Times New Roman",serif;
+    /* Lecture confortable pour personnes aînées : grands caractères, interligne aéré */
+    font-size:clamp(1.2rem,.95rem + .85vw,1.45rem);
+    line-height:1.85;
+    color:var(--encre);
+    background:var(--nuit);
+    background-image:
+      radial-gradient(120% 80% at 50% -10%, rgba(240,182,89,.10), transparent 55%),
+      radial-gradient(90% 60% at 85% 8%, rgba(232,132,60,.06), transparent 60%),
+      radial-gradient(100% 70% at 12% 35%, rgba(232,132,60,.05), transparent 58%);
+    background-attachment:fixed;
+    overflow-x:hidden;
+  }
+
+  /* Grain de parchemin, très discret pour ne pas gêner la lecture */
+  .grain{
+    position:fixed;inset:0;z-index:3;pointer-events:none;
+    opacity:.03;mix-blend-mode:overlay;
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+  /* Voile sombre sur les bords, pour la profondeur */
+  .vignette{
+    position:fixed;inset:0;z-index:1;pointer-events:none;
+    background:radial-gradient(135% 105% at 50% 35%, transparent 56%, rgba(0,0,0,.42) 100%);
+  }
+
+  a{color:var(--feuille);text-decoration:none;}
+  a:focus-visible,.nav__links a:focus-visible{outline:2px solid var(--or);outline-offset:3px;border-radius:3px;}
+
+  ::selection{background:rgba(232,132,60,.34);color:#fff;}
+  ::-webkit-scrollbar{width:12px;}
+  ::-webkit-scrollbar-track{background:var(--nuit);}
+  ::-webkit-scrollbar-thumb{background:linear-gradient(var(--or),#7a4218);border:3px solid var(--nuit);border-radius:10px;}
+  ::-webkit-scrollbar-thumb:hover{background:var(--or-clair);}
+
+  /* ---- Barre de progression ---- */
+  .progress{
+    position:fixed;top:0;left:0;height:3px;width:0;z-index:60;
+    background:linear-gradient(90deg,var(--or),var(--or-clair),var(--feuille));
+    box-shadow:0 0 12px rgba(232,132,60,.6);
+    transition:width .1s linear;
+  }
+
+  /* ---- Navigation ---- */
+  .nav{
+    position:fixed;top:0;left:0;right:0;z-index:50;
+    display:flex;align-items:center;gap:1.5rem;
+    padding:.85rem clamp(1rem,4vw,2.5rem);
+    background:rgba(10,10,10,.82);
+    backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);
+    border-bottom:1px solid var(--filet);
+    transform:translateY(-110%);
+    transition:transform .45s cubic-bezier(.2,.7,.2,1);
+  }
+  .nav.show{transform:translateY(0);}
+  /* Barre de progression de lecture, intégrée au bas de la navigation */
+  .nav__progress{
+    position:absolute;left:0;bottom:-1px;height:2px;width:0;
+    background:linear-gradient(90deg,var(--or),var(--or-clair),var(--feuille));
+    box-shadow:0 0 10px rgba(232,132,60,.55);
+    transition:width .1s linear;
+  }
+  .nav__logo{
+    flex:none;display:block;
+  }
+  .nav__logo img{height:clamp(2.2rem,2rem + 1vw,2.9rem);width:auto;display:block;}
+  .nav__brand{
+    font-family:"Cormorant Garamond",serif;font-size:1.55rem;font-weight:600;
+    letter-spacing:.16em;text-transform:uppercase;color:var(--or-clair);
+    white-space:nowrap;
+  }
+  .nav__links{
+    display:flex;gap:.15rem;margin-left:auto;
+    overflow-x:auto;scrollbar-width:none;-ms-overflow-style:none;
+  }
+  .nav__links::-webkit-scrollbar{display:none;}
+  .nav__links a{
+    position:relative;
+    font-size:.86rem;letter-spacing:.14em;text-transform:uppercase;
+    color:var(--encre-doux);padding:.5rem .8rem;border-radius:2px;
+    white-space:nowrap;transition:color .25s;
+  }
+  .nav__links a::after{
+    content:"";position:absolute;left:.8rem;right:.8rem;bottom:.18rem;height:1px;
+    background:var(--or);transform:scaleX(0);transform-origin:left;transition:transform .3s;
+  }
+  .nav__links a:hover{color:var(--or-clair);}
+  .nav__links a:hover::after{transform:scaleX(1);}
+
+  /* ---- Hero / page-titre ---- */
+  .hero{
+    position:relative;min-height:100svh;
+    display:flex;flex-direction:column;align-items:center;justify-content:center;
+    text-align:center;padding:6rem 1.4rem 4rem;
+  }
+  .hero__frame{
+    position:absolute;inset:clamp(.9rem,3.5vw,2.4rem);
+    border:1px solid var(--filet);pointer-events:none;
+    opacity:0;animation:frameIn 1.5s ease .15s forwards;
+  }
+  .hero__frame::before,.hero__frame::after{
+    content:"";position:absolute;width:16px;height:16px;
+  }
+  .hero__frame::before{top:-1px;left:-1px;border-top:2px solid var(--or);border-left:2px solid var(--or);}
+  .hero__frame::after{bottom:-1px;right:-1px;border-bottom:2px solid var(--or);border-right:2px solid var(--or);}
+
+  .hero__kicker{
+    font-size:clamp(.85rem,.65rem + .6vw,1rem);
+    letter-spacing:.42em;text-transform:uppercase;
+    color:var(--or);margin:0 0 .2em .42em;
+  }
+  .hero__title{
+    font-family:"Cormorant Garamond",serif;
+    font-weight:600;
+    font-size:clamp(3.8rem,8vw + 1rem,9rem);
+    line-height:1;letter-spacing:.04em;margin:0;
+    /* Espace bas/côtés pour que les jambages du J et du q ne soient pas rognés par background-clip:text */
+    padding:.06em .08em .2em;
+    background:linear-gradient(176deg,#f9e1bb 0%,var(--or-clair) 45%,var(--or) 100%);
+    -webkit-background-clip:text;background-clip:text;
+    color:transparent;-webkit-text-fill-color:transparent;
+    filter:drop-shadow(0 0 34px rgba(240,182,89,.30)) drop-shadow(0 2px 3px rgba(0,0,0,.5));
+  }
+  .ornament{
+    display:flex;align-items:center;justify-content:center;gap:1rem;
+    margin:1.7rem 0;color:var(--or);width:min(22rem,80%);
+  }
+  .ornament::before,.ornament::after{
+    content:"";height:1px;flex:1;
+    background:linear-gradient(90deg,transparent,var(--filet-fort),transparent);
+  }
+  .ornament span{font-size:.8rem;}
+
+  .hero__verse{
+    font-family:"Cormorant Garamond",serif;font-style:italic;
+    font-weight:500;
+    font-size:clamp(1.5rem,1.1rem + 1.5vw,2.25rem);
+    line-height:1.55;color:var(--encre);
+    max-width:max(46rem,72vw);margin:0 auto;
+    text-wrap:balance;
+  }
+  .hero__verse .q{color:var(--or);font-style:normal;}
+  .hero__ref{
+    margin-top:1.7rem;font-size:.95rem;letter-spacing:.28em;
+    text-transform:uppercase;color:var(--or);
+  }
+  .hero__series{
+    margin-top:2.6rem;font-size:.88rem;letter-spacing:.28em;
+    text-transform:uppercase;color:var(--encre-doux);
+  }
+  .hero__series b{color:var(--feuille);font-weight:600;}
+  .scrollcue{
+    position:absolute;bottom:1.7rem;left:50%;transform:translateX(-50%);
+    color:var(--or);font-size:1.3rem;opacity:.75;
+    animation:bob 2.4s ease-in-out infinite;
+  }
+  @keyframes bob{0%,100%{transform:translate(-50%,0);}50%{transform:translate(-50%,7px);}}
+
+  /* Entrée orchestrée du hero (douce) */
+  @keyframes riseIn{from{opacity:0;transform:translateY(18px);}to{opacity:1;transform:none;}}
+  @keyframes frameIn{from{opacity:0;}to{opacity:1;}}
+  .hero__kicker,.hero__title,.ornament,.hero__verse,.hero__ref,.hero__series,.hero__meta{
+    opacity:0;animation:riseIn .95s cubic-bezier(.2,.7,.2,1) forwards;
+  }
+  .hero__kicker{animation-delay:.15s;}
+  .hero__title{animation-delay:.3s;}
+  .ornament{animation-delay:.6s;}
+  .hero__verse{animation-delay:.75s;}
+  .hero__ref{animation-delay:1s;}
+  .hero__series{animation-delay:1.15s;}
+  .hero__meta{animation-delay:1.3s;}
+
+  /* ---- Sections ---- */
+  main{position:relative;z-index:2;}
+  .section{
+    max-width:var(--max);margin:0 auto;
+    padding:clamp(3.5rem,9vw,7rem) clamp(1.4rem,5vw,2rem);
+    scroll-margin-top:5rem;
+  }
+  .sec-head{text-align:center;margin-bottom:2.8rem;}
+  .sec-num{
+    display:flex;align-items:center;justify-content:center;gap:1rem;
+    font-family:"Cormorant Garamond",serif;font-weight:500;
+    font-size:clamp(2.8rem,2rem + 3vw,4.2rem);line-height:1;
+    color:var(--or);letter-spacing:.05em;margin-bottom:.4rem;
+    filter:drop-shadow(0 0 22px rgba(232,132,60,.28));
+  }
+  .sec-num::before,.sec-num::after{
+    content:"";width:clamp(1.6rem,6vw,3rem);height:1px;
+    background:linear-gradient(90deg,transparent,var(--filet-fort));
+  }
+  .sec-num::after{background:linear-gradient(90deg,var(--filet-fort),transparent);}
+  .kicker{
+    font-size:.95rem;letter-spacing:.3em;text-transform:uppercase;
+    color:var(--or);margin:0 0 .65rem;
+  }
+  .sec-title{
+    font-family:"Cormorant Garamond",serif;font-weight:600;
+    font-size:clamp(2.1rem,1.4rem + 2.6vw,3.2rem);line-height:1.12;
+    color:var(--encre);margin:0;text-wrap:balance;
+  }
+  .sec-head .sec-title::after{
+    content:"";display:block;width:2.6rem;height:1px;
+    background:var(--filet-fort);margin:1.2rem auto 0;
+  }
+  .ref{
+    margin:1rem 0 0;font-size:.92rem;letter-spacing:.2em;
+    text-transform:uppercase;color:var(--encre-doux);
+  }
+
+  .lead{
+    font-size:1.22em;line-height:1.72;color:#faf3ec;
+    font-weight:500;
+    border-left:3px solid var(--or);
+    padding-left:1.3rem;margin:0 0 2.2rem;
+    text-wrap:pretty;
+  }
+  .section p{margin:0 0 1.45rem;text-wrap:pretty;}
+  .section .body p:first-of-type::first-letter{
+    font-family:"Cormorant Garamond",serif;font-weight:600;
+    float:left;font-size:3.6em;line-height:.66;
+    padding:.06em .14em 0 0;margin-top:.04em;
+    color:var(--or-clair);
+    text-shadow:0 0 22px rgba(232,132,60,.32);
+  }
+
+  /* ---- Points de forme structurés (repérage rapide) ---- */
+  .points{list-style:none;margin:0 0 2.2rem;padding:0;}
+  .points li{
+    position:relative;margin:0 0 1.5rem;padding-left:2rem;
+    text-wrap:pretty;
+  }
+  .points li:last-child{margin-bottom:0;}
+  .points li::before{
+    content:"\25C6";position:absolute;left:.2rem;top:.55em;
+    font-size:.6em;color:var(--or);
+    filter:drop-shadow(0 0 8px rgba(232,132,60,.4));
+  }
+  .points b{color:var(--or-clair);font-weight:600;}
+
+  /* ---- Texte souligné (mise en évidence) ; ajouter .italique pour l'italique ---- */
+  .surligne{
+    text-decoration:underline;
+    text-decoration-color:var(--or);
+    text-decoration-thickness:.08em;
+    text-underline-offset:.18em;
+  }
+  .surligne.italique{font-style:italic;}
+
+  /* ---- Texte justifié (lecture confortable, gauche et droite) ----
+     `.section > p` et `.section .body p` visent le corps du texte sans
+     toucher aux titres : les <p> de .sec-head sont des petits-enfants
+     de .section et restent donc centrés. */
+  .lead,.points li,.section > p,.section .body p{
+    text-align:justify;-webkit-hyphens:auto;hyphens:auto;
+  }
+
+  /* ---- Versets ---- */
+  .verses{margin:2.4rem 0;}
+  .verse{
+    position:relative;margin:0 0 1.1rem;
+    padding:1.3rem 1.4rem 1.3rem 1.6rem;
+    background:linear-gradient(180deg,rgba(232,132,60,.07),rgba(232,132,60,.03));
+    border:1px solid var(--filet);border-left:3px solid var(--or);
+    border-radius:0 5px 5px 0;
+    transition:border-left-color .3s,transform .3s,background .3s;
+  }
+  .verse:hover{border-left-color:var(--or-clair);transform:translateX(3px);}
+  .verse__text{
+    font-family:"Cormorant Garamond",serif;font-style:italic;
+    font-size:1.25em;line-height:1.55;color:var(--encre);margin:0;
+  }
+  .verse__text::before{content:"\201C";color:var(--or);font-size:1.1em;}
+  .verse__text::after{content:"\201D";color:var(--or);font-size:1.1em;}
+  .verse__ref{
+    display:block;margin-top:.8rem;
+    font-family:"EB Garamond",serif;font-style:normal;
+    font-size:.82rem;letter-spacing:.2em;text-transform:uppercase;
+    color:var(--or);
+  }
+
+  /* ---- Séparateur ---- */
+  .divider{
+    display:flex;align-items:center;justify-content:center;gap:1.4rem;
+    max-width:var(--max);margin:0 auto;
+    padding:0 2rem;color:var(--or);
+  }
+  .divider::before,.divider::after{
+    content:"";height:1px;width:min(7rem,22%);
+    background:linear-gradient(90deg,transparent,var(--filet-fort),transparent);
+  }
+  .divider span{font-size:.8rem;}
+
+  /* Variantes intro / conclusion */
+  .section--intro .sec-title,.section--conclusion .sec-title{color:var(--or-clair);}
+
+  /* ---- Pied de page ---- */
+  .footer{
+    position:relative;z-index:2;text-align:center;
+    border-top:1px solid var(--filet);
+    margin-top:2rem;padding:3.6rem 1.4rem 3.2rem;
+    background:linear-gradient(180deg,transparent,rgba(16,16,16,.7));
+  }
+  .footer__logo{
+    display:block;width:auto;
+    height:clamp(5rem,12vw,7rem);
+    margin:0 auto 1.6rem;
+  }
+  .footer__church{
+    font-family:"Cormorant Garamond",serif;font-size:1.7rem;font-weight:600;
+    letter-spacing:.04em;color:var(--encre);margin:0 0 .3rem;
+  }
+  .footer__line{font-size:1rem;color:var(--encre-doux);margin:.2rem 0;}
+  .footer__sdg{
+    margin-top:1.8rem;font-size:.86rem;letter-spacing:.36em;
+    text-transform:uppercase;color:var(--or);
+  }
+
+  /* ---- Révélation au défilement (groupes de contenu en cascade douce) ---- */
+  .reveal > *{
+    opacity:0;transform:translateY(16px);
+    transition:opacity .75s ease,transform .75s cubic-bezier(.2,.7,.2,1);
+  }
+  .reveal.in > *{opacity:1;transform:none;}
+  .reveal.in > *:nth-child(1){transition-delay:.04s;}
+  .reveal.in > *:nth-child(2){transition-delay:.13s;}
+  .reveal.in > *:nth-child(3){transition-delay:.22s;}
+  .reveal.in > *:nth-child(4){transition-delay:.31s;}
+  .reveal.in > *:nth-child(5){transition-delay:.40s;}
+  .reveal.in > *:nth-child(6){transition-delay:.49s;}
+
+  @media (max-width:560px){
+    .nav__brand{font-size:1.3rem;}
+    .lead{padding-left:1rem;}
+  }
+  @media (prefers-reduced-motion:reduce){
+    html{scroll-behavior:auto;}
+    .reveal > *{opacity:1;transform:none;transition:none;}
+    .scrollcue{animation:none;}
+    .hero__kicker,.hero__title,.ornament,.hero__verse,.hero__ref,.hero__series,.hero__meta,.hero__frame{
+      opacity:1;animation:none;
+    }
+  }
+
+  /* ============================================================
+     COMPOSANTS PROPRES À LA PAGE DE RECHERCHE
+     (s'ajoutent au gabarit, dans le même langage visuel)
+     ============================================================ */
+
+  /* Titre-héros thématique (plus long) + marque de nav (référence) */
+  .hero__title{font-size:clamp(3rem,5vw + 1.4rem,6rem);text-wrap:balance;}
+  .nav__brand{font-size:clamp(1.05rem,.9rem + .55vw,1.4rem);letter-spacing:.08em;}
+  .hero__meta{
+    margin-top:1.4rem;font-size:.8rem;letter-spacing:.26em;
+    text-transform:uppercase;color:var(--encre-doux);
+  }
+
+  /* ---- Tableau des mots-clés ---- */
+  .table-wrap{
+    margin:2.4rem 0 0;overflow-x:auto;-webkit-overflow-scrolling:touch;
+    border:1px solid var(--filet);border-radius:6px;
+  }
+  .mots{border-collapse:collapse;width:100%;min-width:52rem;}
+  .mots th,.mots td{
+    padding:1rem 1.15rem;text-align:left;vertical-align:top;
+    border-bottom:1px solid var(--filet);
+  }
+  .mots thead th{
+    background:var(--nuit-2);
+    font-family:"Cormorant Garamond",serif;font-weight:600;
+    font-size:.82rem;letter-spacing:.14em;text-transform:uppercase;
+    color:var(--or);border-bottom:1px solid var(--filet-fort);
+    white-space:nowrap;
+  }
+  .mots tbody tr:last-child td{border-bottom:none;}
+  .mots tbody tr:hover{background:rgba(232,132,60,.045);}
+  .mots td{font-size:.98rem;line-height:1.6;color:var(--encre-doux);}
+  .mot-fr{display:block;font-weight:600;color:var(--encre);}
+  .mot-gr{
+    display:block;margin-top:.25rem;
+    font-family:"Cormorant Garamond",serif;font-style:italic;
+    font-size:1.12em;color:var(--or-clair);
+  }
+  .col-sens{min-width:12rem;color:var(--encre);}
+  .trad{display:flex;flex-direction:column;gap:.3rem;font-size:.84rem;white-space:nowrap;}
+  .trad b{color:var(--or-clair);font-weight:600;letter-spacing:.03em;}
+
+  /* ---- Renvois / passages parallèles ---- */
+  .renvois{display:grid;gap:1.1rem;margin:2.4rem 0 0;grid-template-columns:1fr;}
+  @media (min-width:48rem){.renvois{grid-template-columns:1fr 1fr;}}
+  .renvoi{
+    border:1px solid var(--filet);border-left:3px solid var(--or);
+    border-radius:0 6px 6px 0;padding:1.1rem 1.3rem;
+    background:linear-gradient(180deg,rgba(232,132,60,.06),rgba(232,132,60,.015));
+  }
+  .renvoi__head{
+    display:flex;align-items:baseline;justify-content:space-between;
+    gap:.7rem;flex-wrap:wrap;margin-bottom:.55rem;
+  }
+  .renvoi__ref{
+    font-family:"Cormorant Garamond",serif;font-weight:600;
+    font-size:1.2rem;color:var(--or-clair);letter-spacing:.02em;
+  }
+  .renvoi__tag{
+    font-size:.66rem;letter-spacing:.16em;text-transform:uppercase;
+    color:var(--or);border:1px solid var(--filet-fort);
+    border-radius:999px;padding:.22rem .65rem;white-space:nowrap;
+  }
+  .renvoi__desc{margin:0;font-size:.95rem;line-height:1.6;color:var(--encre-doux);text-align:justify;hyphens:auto;}
+
+  /* ---- Thèmes théologiques (deux volets : texte / assemblée) ---- */
+  .theme{
+    margin:0;padding:1.6rem 1.7rem 1.5rem;
+    border:1px solid var(--filet);border-radius:9px;
+    background:linear-gradient(180deg,rgba(27,27,27,.55),rgba(18,18,18,.35));
+  }
+  .theme + .theme{margin-top:1.6rem;}
+  .theme__title{
+    display:flex;align-items:center;gap:.75rem;margin:0 0 1.2rem;
+    font-family:"Cormorant Garamond",serif;font-weight:600;
+    font-size:clamp(1.4rem,1.1rem + .9vw,1.8rem);color:var(--or-clair);
+  }
+  .theme__title::before{
+    content:"\25C6";font-size:.52em;color:var(--or);
+    filter:drop-shadow(0 0 8px rgba(232,132,60,.4));
+  }
+  .theme__grid{display:grid;gap:1.2rem;}
+  @media (min-width:47rem){.theme__grid{grid-template-columns:1fr 1fr;align-items:start;}}
+  .theme__label{
+    display:flex;align-items:center;gap:.6rem;margin:0 0 .55rem;
+    font-size:.74rem;letter-spacing:.2em;text-transform:uppercase;color:var(--or);
+  }
+  .theme__label::after{content:"";flex:1;height:1px;background:var(--filet);}
+  .theme__part p{margin:0;font-size:.95rem;line-height:1.64;color:var(--encre-doux);text-align:justify;hyphens:auto;}
+  .theme__part--app{
+    padding:1.05rem 1.15rem;border:1px solid var(--filet);border-radius:6px;
+    background:linear-gradient(180deg,rgba(232,132,60,.07),transparent);
+  }
+
+  /* ---- Pistes de réflexion (questions numérotées) ---- */
+  .questions{list-style:none;counter-reset:q;margin:2.4rem 0 0;padding:0;display:grid;gap:1.5rem;}
+  .questions li{
+    position:relative;counter-increment:q;padding-left:3.6rem;
+    text-align:justify;-webkit-hyphens:auto;hyphens:auto;
+  }
+  .questions li::before{
+    content:counter(q);position:absolute;left:0;top:-.15rem;
+    width:2.5rem;height:2.5rem;display:flex;align-items:center;justify-content:center;
+    font-family:"Cormorant Garamond",serif;font-weight:600;font-size:1.35rem;
+    color:var(--or);border:1px solid var(--filet-fort);border-radius:50%;
+    background:rgba(232,132,60,.06);
+    filter:drop-shadow(0 0 10px rgba(232,132,60,.18));
+  }
+
+  /* ============================================================
+     PAGE DE RECHERCHE : ERGONOMIE DE LECTURE (body.recherche)
+     Mêmes grands caractères, mais une colonne de texte d'environ
+     70 caractères; cartes, grilles et tableaux gardent plus de
+     largeur. Sans effet sur les autres pages du gabarit.
+     ============================================================ */
+  .recherche{--max:66rem;--colonne:44rem;}
+  .recherche .section > .lead,.recherche .section > .body,.recherche .section > p,
+  .recherche .verses,.recherche .points,.recherche .questions,
+  .recherche .sommaire,.recherche .sources,.recherche .mots-index,.recherche .mots-legende{
+    max-width:var(--colonne);margin-left:auto;margin-right:auto;
+  }
+  .recherche .lead{font-size:1.12em;}
+  .recherche .verse__text::before{content:"\00AB\00A0";}
+  .recherche .verse__text::after{content:"\00A0\00BB";}
+  .recherche .renvoi__desc,.recherche .theme__part p{font-size:1.04rem;line-height:1.7;}
+  .recherche .nav__links a.actif{color:var(--or-clair);}
+  .recherche .nav__links a.actif::after{transform:scaleX(1);}
+
+  /* Intertitres du corps (un par texte étudié) */
+  .intertitre{
+    font-family:"Cormorant Garamond",serif;font-weight:600;
+    font-size:clamp(1.55rem,1.2rem + 1vw,2rem);line-height:1.15;color:var(--or-clair);
+    margin:3.4rem 0 1.2rem;padding-top:1.6rem;border-top:1px solid var(--filet);
+    scroll-margin-top:5.5rem;text-wrap:balance;
+  }
+  .intertitre__ref{
+    display:block;margin-bottom:.45rem;
+    font-family:"EB Garamond",serif;font-weight:500;font-size:.46em;
+    letter-spacing:.24em;text-transform:uppercase;color:var(--or);
+  }
+  .recherche .body p.p-cle{margin-top:2.2rem;}
+  .recherche .body p.p-cle > b:first-child{color:var(--or-clair);}
+
+  /* Sommaire local d'une section */
+  .sommaire{margin-bottom:2.2rem;padding:1.15rem 1.3rem 1.3rem;border:1px solid var(--filet);border-radius:8px;
+    background:linear-gradient(180deg,rgba(27,27,27,.6),rgba(18,18,18,.3));}
+  .sommaire__titre{margin:0 0 .8rem !important;font-size:.74rem;letter-spacing:.24em;text-transform:uppercase;color:var(--or);text-align:left !important;}
+  .sommaire ol{list-style:none;margin:0;padding:0;counter-reset:s;
+    display:grid;gap:.55rem;grid-template-columns:repeat(auto-fill,minmax(12.5rem,1fr));}
+  .sommaire li{counter-increment:s;}
+  .sommaire a{position:relative;display:flex;flex-direction:column;height:100%;
+    padding:.55rem .8rem .6rem 2.3rem;border:1px solid var(--filet);border-radius:6px;
+    color:var(--encre);line-height:1.3;transition:border-color .25s,background .25s;}
+  .sommaire a::before{content:counter(s);position:absolute;left:.8rem;top:.5rem;
+    font-family:"Cormorant Garamond",serif;font-weight:600;font-size:1.15rem;color:var(--or);}
+  .sommaire a:hover{border-color:var(--or);background:rgba(232,132,60,.07);}
+  .sommaire__ref{font-size:.68rem;letter-spacing:.16em;text-transform:uppercase;color:var(--or);}
+  .sommaire__lib{font-size:1.02rem;}
+
+  /* Sources repliables : le niveau reste visible */
+  .sources{margin-bottom:2.6rem;border:1px solid var(--filet);border-radius:8px;background:rgba(18,18,18,.35);}
+  .sources > summary{
+    cursor:pointer;list-style:none;display:flex;align-items:center;gap:.8rem;
+    padding:.85rem 1.2rem;font-size:1rem;color:var(--encre-doux);
+  }
+  .sources > summary::-webkit-details-marker{display:none;}
+  .sources > summary::after{content:"+";margin-left:auto;font-size:1.4rem;line-height:1;color:var(--or);}
+  .sources[open] > summary::after{content:"\2212";}
+  .sources > summary:hover{color:var(--encre);}
+  .sources__niveau{
+    flex:none;padding:.18rem .7rem;border-radius:999px;background:var(--or);color:var(--nuit);
+    font-size:.72rem;font-weight:600;letter-spacing:.16em;text-transform:uppercase;
+  }
+  .sources__corps{padding:0 1.2rem 1.2rem;}
+  .sources__corps p{font-size:1rem;line-height:1.65;color:var(--encre-doux);text-align:justify;hyphens:auto;}
+  .sources .table-wrap{margin-top:1rem;}
+  .sources .mots{min-width:0;}
+
+  /* Mots-clés : une carte par mot (fiche de dictionnaire) */
+  .mots-index{display:flex;flex-wrap:wrap;justify-content:center;gap:.5rem;margin-bottom:1rem;}
+  .mots-index a{padding:.3rem .9rem;border:1px solid var(--filet-fort);border-radius:999px;
+    font-size:.95rem;color:var(--encre);transition:border-color .25s,color .25s;}
+  .mots-index a:hover{border-color:var(--or);color:var(--or-clair);}
+  .mots-legende{margin-bottom:2rem !important;font-size:.92rem;font-style:italic;color:var(--encre-doux);text-align:center !important;}
+  .mots-cartes{display:grid;gap:1.4rem;}
+  .mot{
+    display:grid;gap:1rem 2.2rem;align-content:start;padding:1.5rem 1.6rem;
+    border:1px solid var(--filet);border-left:3px solid var(--or);border-radius:0 8px 8px 0;
+    background:linear-gradient(180deg,rgba(27,27,27,.6),rgba(18,18,18,.35));scroll-margin-top:5.5rem;
+  }
+  @media (min-width:56rem){
+    .mot{grid-template-columns:15rem 1fr;grid-template-rows:auto auto 1fr;}
+    .mot__champ{grid-column:2;grid-row:1 / span 3;}
+  }
+  .mot__fr{margin:0;font-family:"Cormorant Garamond",serif;font-weight:600;font-size:1.75rem;line-height:1.15;color:var(--or-clair);}
+  .mot__translit{margin:.25rem 0 0 !important;font-family:"Cormorant Garamond",serif;font-style:italic;font-size:1.3rem;color:var(--feuille);}
+  .mot__sens{margin:0 !important;font-size:1rem;line-height:1.5;color:var(--encre);}
+  .mot__label{display:block;margin-bottom:.2rem;font-size:.7rem;letter-spacing:.2em;text-transform:uppercase;color:var(--or);}
+  .mot__champ{margin:0 !important;font-size:1.04rem;line-height:1.72;color:var(--encre-doux);text-align:justify;hyphens:auto;}
+  .mot__trad{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:.4rem;align-self:start;}
+  .mot__trad li{padding:.15rem .55rem;border:1px solid var(--filet);border-radius:4px;font-size:.86rem;color:var(--encre-doux);}
+  .mot__trad b{margin-right:.3rem;font-size:.86em;font-weight:600;letter-spacing:.04em;color:var(--or);}
+  .mot__trad li.ecart{border-color:var(--or);background:rgba(232,132,60,.12);color:var(--encre);}
+  @media (max-width:560px){.mot{padding:1.2rem 1.1rem;}}
+
+  /* Texte et marge : une colonne sur petit écran (ordre de lecture du balisage);
+     sur grand écran, texte à gauche (~75 caractères), marge à droite
+     (versets, détails, sommaire), collante quand elle accompagne un long texte. */
+  .recherche .grille{max-width:var(--colonne);margin:0 auto;}
+  .sommaire a.actif{border-color:var(--or);background:rgba(232,132,60,.13);}
+  .marge__titre{
+    margin:0 0 1.2rem !important;font-size:.8rem;letter-spacing:.2em;
+    text-transform:uppercase;color:var(--or);
+  }
+
+  /* État du texte, Structure et grammaire : variantes en fiches (comme .mot), témoins
+     et observations entre filets, plan à gouttière de références. Ces blocs, chargés
+     de translittérations, sont alignés à gauche : pas de rivières. */
+  h3.marge__titre{font-family:inherit;font-weight:500;line-height:1.4;}
+  h3.marge__titre:not(:first-child){margin-top:2.6rem !important;}
+  .critique{max-width:var(--colonne,46rem);margin:0 auto;}  /* sermon-series : section sans grille */
+  .grille--apparat > .grille__texte + .grille__marge{margin-top:2.6rem;}  /* une colonne : la marge suit le texte */
+  .grille--apparat > .grille__texte{padding-top:1.2rem;}
+  .grille--apparat .lead,.critique .lead{text-align:left;}
+  .rangs dd,.temoins li,.encadre p,.section .plan p,.observations dd{
+    margin:0;text-align:left;-webkit-hyphens:auto;hyphens:auto;overflow-wrap:break-word;text-wrap:pretty;
+  }
+  .variante{padding:1.2rem 1.5rem .5rem;border:1px solid var(--filet);border-left:3px solid var(--or);
+    border-radius:0 8px 8px 0;background:linear-gradient(180deg,rgba(27,27,27,.6),rgba(18,18,18,.35));}
+  .variante + .variante{margin-top:1.3rem;}
+  .variante__ref,.observations dt{font-family:"Cormorant Garamond",serif;font-weight:600;line-height:1.2;color:var(--or-clair);}
+  .variante__ref{margin:0 0 .6rem;font-size:1.45rem;}
+  .rangs{margin:0;}
+  .rangs > div{display:grid;grid-template-columns:5.6rem minmax(0,1fr);column-gap:1.2rem;padding:.75rem 0;border-top:1px solid var(--filet);}
+  .rangs dt{padding-top:.3rem;}
+  .rangs dd{font-size:.9em;line-height:1.7;color:var(--encre-doux);}
+  .rangs .rangs__portee{color:var(--encre);}
+  .temoins{list-style:none;margin:0 0 2.2rem;padding:0;border-bottom:1px solid var(--filet);}
+  .temoins li{padding:.75rem 0;border-top:1px solid var(--filet);font-size:.9em;line-height:1.62;color:var(--encre-doux);}
+  .encadre{padding:1.15rem 1.3rem 1.3rem;border:1px solid var(--filet);border-radius:8px;
+    background:linear-gradient(180deg,rgba(27,27,27,.6),rgba(18,18,18,.3));}
+  .encadre .marge__titre{margin-bottom:.7rem !important;}
+  .encadre p{font-size:.9em;line-height:1.65;color:var(--encre-doux);}
+  /* Plan : références en gouttière, un filet et un losange par mouvement, le marqueur sous son titre */
+  .plan{--gouttiere:9.6rem;--ecart:1.3rem;list-style:none;margin:0;padding:0;}
+  .plan li{position:relative;display:grid;grid-template-columns:var(--gouttiere) minmax(0,1fr);column-gap:var(--ecart);}
+  .plan li::before{content:"";position:absolute;left:calc(var(--gouttiere) + var(--ecart) - .22rem);top:.62rem;
+    width:.45rem;height:.45rem;background:var(--or);transform:rotate(45deg);}
+  .section .plan .plan__ref{padding-top:.05rem;text-align:right;font-family:"Cormorant Garamond",serif;font-weight:600;
+    font-size:1.25rem;line-height:1.2;color:var(--or-clair);}
+  .plan__ref span{white-space:nowrap;}
+  .plan__corps{padding:0 0 1.6rem 1.5rem;border-left:1px solid var(--filet-fort);}
+  .plan li:last-child .plan__corps{padding-bottom:.2rem;}
+  .plan li:first-child,.plan li:first-child .plan__corps{border-image:linear-gradient(transparent .7rem,var(--filet-fort) 0) 1;}
+  .section .plan .plan__titre{margin-bottom:.55rem;font-family:"Cormorant Garamond",serif;font-weight:600;
+    font-size:1.3rem;line-height:1.3;color:var(--encre);text-wrap:balance;}
+  .section .plan .plan__marqueur{font-size:.9em;line-height:1.62;color:var(--encre-doux);}
+  .rangs dt,.plan__marqueur .mot__label{font-size:.8rem;}
+  .observations{margin:0;}
+  .observations > div + div{margin-top:1.4rem;padding-top:1.3rem;border-top:1px solid var(--filet);}
+  .observations dt{margin-bottom:.4rem;font-size:1.25rem;}
+  .observations dd{font-size:.9em;line-height:1.72;color:var(--encre-doux);}
+  @media (max-width:35rem){
+    .rangs > div{grid-template-columns:1fr;}
+    .rangs dt{padding-top:0;}
+    .variante{padding:1rem 1.1rem .4rem;}
+    .plan li{display:block;padding:0 0 1.4rem 1.3rem;border-left:1px solid var(--filet-fort);}
+    .plan li:last-child{padding-bottom:.2rem;}
+    .plan li::before{left:-.25rem;top:.45rem;}
+    .section .plan .plan__ref{margin-bottom:.25rem;text-align:left;}
+    .plan__corps,.plan li:last-child .plan__corps{padding:0;border:0;}
+  }
+  @media (min-width:72rem){
+    .recherche{--max:min(96vw,100rem);--large:96rem;}
+    /* Sections à grille : l'exergue, l'index et la légende s'alignent sur la grille */
+    .recherche .section > .lead,.recherche .mots-index,.recherche .mots-legende{max-width:var(--large);}
+    .recherche .mots-index{justify-content:flex-start;}
+    .recherche .mots-legende{text-align:left !important;}
+    .recherche .grille{
+      max-width:var(--large);display:grid;align-items:start;
+      grid-template-columns:minmax(0,48rem) minmax(18rem,1fr);
+      grid-template-rows:auto 1fr;grid-template-areas:"tete marge" "texte marge";
+      column-gap:clamp(2.5rem,4vw,4.5rem);
+    }
+    .recherche .grille--apparat{grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);}
+    .grille--apparat > .grille__texte + .grille__marge{margin-top:0;}
+    .grille__tete{grid-area:tete;}
+    .grille__texte{grid-area:texte;}
+    .grille__marge{grid-area:marge;}
+    .grille__marge > :first-child{margin-top:0;}
+    .grille__marge--collante{
+      position:sticky;top:5.5rem;max-height:calc(100vh - 7rem);
+      overflow-y:auto;scrollbar-width:thin;
+    }
+    .grille__marge .sommaire ol{grid-template-columns:1fr;}
+    .recherche .mots-cartes{max-width:var(--large);margin:0 auto;grid-template-columns:1fr 1fr;}
+    .recherche .mot{grid-template-columns:1fr;grid-template-rows:none;}
+    .recherche .mot__champ{grid-column:auto;grid-row:auto;}
+    .recherche .renvois{max-width:var(--large);margin-left:auto;margin-right:auto;grid-template-columns:repeat(3,1fr);}
+    /* Thèmes : trois fiches par rangée, volets empilés (lignes d'environ 60 caractères) */
+    .recherche .themes{max-width:var(--large);margin:0 auto;display:grid;gap:1.6rem;grid-template-columns:repeat(3,1fr);}
+    .recherche .themes .theme + .theme{margin-top:0;}
+    .recherche .themes .theme__grid{grid-template-columns:1fr;}
+    .recherche .themes .theme__title{align-items:baseline;line-height:1.25;}
+    .recherche .questions{max-width:var(--large);grid-template-columns:1fr 1fr;column-gap:3.5rem;}
+  }
+</style>
+</head>
+<body class="recherche">
+<div class="grain" aria-hidden="true"></div>
+<div class="vignette" aria-hidden="true"></div>
+<div class="progress" id="progress" aria-hidden="true"></div>
+
+<header class="nav" id="nav">
+  <div class="nav__progress" id="navProgress" aria-hidden="true"></div>
+  <a class="nav__brand" href="#hero">Apocalypse 1-⁠22</a>
+  <nav class="nav__links" aria-label="Sections"><a href="#contexte">Contexte</a><a href="#arriere-plan">Arrière-plan</a><a href="#texte">Texte</a><a href="#structure">Structure</a><a href="#mots-cles">Mots-clés</a><a href="#commentateurs">Commentateurs</a><a href="#renvois">Parallèles</a><a href="#themes">Thèmes</a><a href="#reflexion">Réflexion</a></nav>
+</header>
+
+<main>
+  <section class="hero" id="hero">
+    <div class="hero__frame" aria-hidden="true"></div>
+    <p class="hero__kicker">Recherche · <span style="white-space:nowrap">Apocalypse 1-⁠22</span></p>
+    <h1 class="hero__title">La révélation de Jésus-Christ, Roi des rois qui revient régner</h1>
+    <div class="ornament" aria-hidden="true"><span>◆</span></div>
+    <p class="hero__verse"><span class="q">«</span>&nbsp;Ecris donc ce que tu as vu, ce qui est, et ce qui doit arriver ensuite,&nbsp;<span class="q">»</span></p>
+    <p class="hero__ref">Apocalypse 1.19 · NEG</p>
+    <p class="hero__series">Série : <b>L'Apocalypse</b></p>
+    <p class="hero__meta">Recherche exégétique · 5 décembre 2026 · André-Guy Bruneau</p>
+    <div class="scrollcue" aria-hidden="true">↓</div>
+  </section>
+
+<article class="section section--intro reveal" id="contexte">
+<header class="sec-head"><p class="kicker">Le passage</p><h2 class="sec-title">Contexte du passage</h2><p class="ref">Apocalypse 1-⁠22</p></header>
+<div class="grille"><div class="grille__tete"><p class="lead">À la différence de la plupart des livres bibliques, l'Apocalypse renferme son propre titre dès sa première ligne, « Révélation de Jésus-Christ » (1.1), et dévoile la gloire présente et future du Fils ressuscité, souverain sur son Église, juge des nations et Roi des rois qui revient instaurer son règne (introduction de la <i>MacArthur Study Bible</i>; 66-⁠1, 66-⁠87). Son genre littéraire unit trois dimensions explicitement nommées par le texte : une prophétie prédictive (<i>prophēteia</i>, sept occurrences en 1.3; 11.6; 19.10; 22.7, 10, 18, 19), un livre apocalyptique riche en visions et en signes (1.1), et une lettre circulaire adressée à sept Églises réelles d'Asie Mineure (1.4, 11). Ce genre commande des règles de lecture précises : accueillir les événements annoncés selon la méthode grammatico-historique normale, figures comprises lorsque le texte les signale comme telles, interpréter les symboles d'abord par les explications internes du livre (1.20; 5.6; 12.9; 17.9-⁠18) puis par l'Ancien Testament, et respecter le caractère prophétique que l'ouvrage revendique de bout en bout (introduction de la <i>MacArthur Study Bible</i>; 66-⁠1, 66-⁠73).</p></div><aside class="grille__marge"><div class="verses"><figure class="verse"><p class="verse__text">Révélation de Jésus-Christ, que Dieu lui a donnée pour montrer à ses serviteurs les choses qui doivent arriver bientôt, et qu’il a fait connaître, par l’envoi de son ange, à son serviteur Jean; celui-ci a attesté la parole de Dieu et le témoignage de Jésus-Christ: soit tout ce qu’il a vu. Heureux celui qui lit et ceux qui entendent les paroles de la prophétie, et qui gardent les choses qui y sont écrites! Car le temps est proche.</p><cite class="verse__ref">Apocalypse 1.1-⁠3 · NEG</cite></figure><figure class="verse"><p class="verse__text">Jean aux sept Eglises qui sont en Asie: Que la grâce et la paix vous soient données de la part de celui qui est, qui était, et qui vient, et de la part des sept esprits qui sont devant son trône, et de la part de Jésus-Christ, le témoin fidèle, le premier-né des morts, et le prince des rois de la terre! A celui qui nous aime, qui nous a délivrés de nos péchés par son sang, et qui a fait de nous un royaume, des sacrificateurs pour Dieu son Père, à lui soient la gloire et la puissance, aux siècles des siècles! Amen!</p><cite class="verse__ref">Apocalypse 1.4-⁠6 · NEG</cite></figure><figure class="verse"><p class="verse__text">Voici, il vient avec les nuées. Et tout œil le verra, même ceux qui l’ont percé; et toutes les tribus de la terre se lamenteront à cause de lui. Oui. Amen! Je suis l’alpha et l’oméga, dit le Seigneur Dieu, celui qui est, qui était, et qui vient, le Tout-Puissant.</p><cite class="verse__ref">Apocalypse 1.7-⁠8 · NEG</cite></figure><figure class="verse"><p class="verse__text">Quand je le vis, je tombai à ses pieds comme mort. Il posa sur moi sa main droite en disant: Ne crains point! Je suis le premier et le dernier, et le vivant. J’étais mort; et voici, je suis vivant aux siècles des siècles. Je tiens les clés de la mort et du séjour des morts. Ecris donc ce que tu as vu, ce qui est, et ce qui doit arriver ensuite,</p><cite class="verse__ref">Apocalypse 1.17-⁠19 · NEG</cite></figure><figure class="verse"><p class="verse__text">Que celui qui a des oreilles entende ce que l’Esprit dit aux Eglises: A celui qui vaincra je donnerai à manger de l’arbre de vie, qui est dans le paradis de Dieu.</p><cite class="verse__ref">Apocalypse 2.7 · NEG</cite></figure><figure class="verse"><p class="verse__text">Ne crains pas ce que tu vas souffrir. Voici, le diable jettera quelques-uns d’entre vous en prison, afin que vous soyez éprouvés, et vous aurez une tribulation de dix jours. Sois fidèle jusqu’à la mort, et je te donnerai la couronne de vie.</p><cite class="verse__ref">Apocalypse 2.10 · NEG</cite></figure><figure class="verse"><p class="verse__text">Parce que tu as gardé la parole de la persévérance en moi, je te garderai aussi à l’heure de la tentation qui va venir sur le monde entier, pour éprouver les habitants de la terre. Je viens bientôt. Retiens ce que tu as, afin que personne ne prenne ta couronne.</p><cite class="verse__ref">Apocalypse 3.10-⁠11 · NEG</cite></figure><figure class="verse"><p class="verse__text">Voici, je me tiens à la porte, et je frappe. Si quelqu’un entend ma voix et ouvre la porte, j’entrerai chez lui, je souperai avec lui, et lui avec moi. Celui qui vaincra, je le ferai asseoir avec moi sur mon trône, comme moi j’ai vaincu et me suis assis avec mon Père sur son trône.</p><cite class="verse__ref">Apocalypse 3.20-⁠21 · NEG</cite></figure><figure class="verse"><p class="verse__text">Après cela, je regardai, et voici, une porte était ouverte dans le ciel. La première voix que j’avais entendue, comme le son d’une trompette, et qui me parlait, dit: Monte ici, et je te ferai voir ce qui doit arriver dans la suite. Aussitôt je fus saisi par l’Esprit. Et voici, il y avait un trône dans le ciel, et sur ce trône quelqu’un était assis.</p><cite class="verse__ref">Apocalypse 4.1-⁠2 · NEG</cite></figure><figure class="verse"><p class="verse__text">Les quatre êtres vivants ont chacun six ailes, et ils sont remplis d’yeux tout autour et au-dedans. Ils ne cessent de dire jour et nuit: Saint, saint, saint est le Seigneur Dieu, le Tout-Puissant, qui était, qui est, et qui vient! Quand les êtres vivants rendent gloire, honneur et actions de grâces à celui qui est assis sur le trône, à celui qui vit aux siècles des siècles, les vingt-quatre vieillards se prosternent devant celui qui est assis sur le trône, ils adorent celui qui vit aux siècles des siècles, et ils jettent leurs couronnes devant le trône, en disant: Tu es digne, notre Seigneur et notre Dieu, de recevoir la gloire, l’honneur et la puissance; car tu as créé toutes choses, et c’est par ta volonté qu’elles existent et qu’elles ont été créées.</p><cite class="verse__ref">Apocalypse 4.8-⁠11 · NEG</cite></figure><figure class="verse"><p class="verse__text">Et l’un des vieillards me dit: Ne pleure point; voici, le lion de la tribu de Juda, le rejeton de David, a vaincu pour ouvrir le livre et ses sept sceaux. Et je vis, au milieu du trône et des quatre êtres vivants et au milieu des vieillards, un Agneau qui était là comme immolé. Il avait sept cornes et sept yeux, qui sont les sept esprits de Dieu envoyés par toute la terre.</p><cite class="verse__ref">Apocalypse 5.5-⁠6 · NEG</cite></figure><figure class="verse"><p class="verse__text">Et ils chantaient un cantique nouveau, en disant: Tu es digne de prendre le livre, et d’en ouvrir les sceaux; car tu as été immolé, et tu as racheté pour Dieu par ton sang des hommes de toute tribu, de toute langue, de tout peuple, et de toute nation; tu as fait d’eux un royaume et des sacrificateurs pour notre Dieu, et ils régneront sur la terre.</p><cite class="verse__ref">Apocalypse 5.9-⁠10 · NEG</cite></figure><figure class="verse"><p class="verse__text">Ils disaient d’une voix forte: L’Agneau qui a été immolé est digne de recevoir la puissance, la richesse, la sagesse, la force, l’honneur, la gloire, et la louange. Et toutes les créatures qui sont dans le ciel, sur la terre, sous la terre, sur la mer, et tout ce qui s’y trouve, je les entendis qui disaient: A celui qui est assis sur le trône, et à l’Agneau, soient la louange, l’honneur, la gloire, et la force, aux siècles des siècles!</p><cite class="verse__ref">Apocalypse 5.12-⁠13 · NEG</cite></figure><figure class="verse"><p class="verse__text">Je regardai, quand l’Agneau ouvrit un des sept sceaux, et j’entendis l’un des quatre êtres vivants qui disait comme d’une voix de tonnerre: Viens. Je regardai, et voici, parut un cheval blanc. Celui qui le montait avait un arc; une couronne lui fut donnée, et il partit en vainqueur et pour vaincre.</p><cite class="verse__ref">Apocalypse 6.1-⁠2 · NEG</cite></figure><figure class="verse"><p class="verse__text">Et ils disaient aux montagnes et aux rochers: Tombez sur nous, et cachez-nous devant la face de celui qui est assis sur le trône, et devant la colère de l’Agneau; car le grand jour de sa colère est venu, et qui peut subsister?</p><cite class="verse__ref">Apocalypse 6.16-⁠17 · NEG</cite></figure><figure class="verse"><p class="verse__text">Après cela, je regardai, et voici, il y avait une grande foule, que personne ne pouvait compter, de toute nation, de toute tribu, de tout peuple, et de toute langue. Ils se tenaient devant le trône et devant l’Agneau, revêtus de robes blanches, et des palmes dans leurs mains. Et ils criaient d’une voix forte, en disant: Le salut est à notre Dieu qui est assis sur le trône, et à l’Agneau.</p><cite class="verse__ref">Apocalypse 7.9-⁠10 · NEG</cite></figure><figure class="verse"><p class="verse__text">Je lui dis: Mon seigneur, tu le sais. Et il me dit: Ce sont ceux qui viennent de la grande tribulation; ils ont lavé leurs robes, et ils les ont blanchies dans le sang de l’Agneau. C’est pour cela qu’ils sont devant le trône de Dieu, et le servent jour et nuit dans son temple. Celui qui est assis sur le trône dressera sa tente sur eux; ils n’auront plus faim, ils n’auront plus soif, le soleil ni aucune chaleur ne les frapperont plus. Car l’Agneau qui est au milieu du trône les paîtra et les conduira aux sources des eaux de la vie, et Dieu essuiera toute larme de leurs yeux.</p><cite class="verse__ref">Apocalypse 7.14-⁠17 · NEG</cite></figure><figure class="verse"><p class="verse__text">Quand il ouvrit le septième sceau, il y eut dans le ciel un silence d’environ une demi-heure. Et je vis les sept anges qui se tiennent devant Dieu, et sept trompettes leur furent données.</p><cite class="verse__ref">Apocalypse 8.1-⁠2 · NEG</cite></figure><figure class="verse"><p class="verse__text">Les autres hommes qui ne furent pas tués par ces fléaux ne se repentirent pas des œuvres de leurs mains, ils ne cessèrent pas d’adorer les démons, et les idoles d’or, d’argent, d’airain, de pierre et de bois, qui ne peuvent ni voir, ni entendre, ni marcher; et ils ne se repentirent pas de leurs meurtres, ni de leurs enchantements, ni de leur débauche, ni de leurs vols.</p><cite class="verse__ref">Apocalypse 9.20-⁠21 · NEG</cite></figure><figure class="verse"><p class="verse__text">mais qu’aux jours de la voix du septième ange, quand il sonnerait de la trompette, le mystère de Dieu s’accomplirait, comme il l’a annoncé à ses serviteurs, les prophètes.</p><cite class="verse__ref">Apocalypse 10.7 · NEG</cite></figure><figure class="verse"><p class="verse__text">Le septième ange sonna de la trompette. Et il y eut dans le ciel de fortes voix qui disaient: Le royaume du monde est remis à notre Seigneur et à son Christ; et il régnera aux siècles des siècles. Et les vingt-quatre vieillards, qui étaient assis devant Dieu sur leur trône, se prosternèrent sur leur face, et ils adorèrent Dieu, en disant: Nous te rendons grâces, Seigneur, Dieu tout-puissant, qui es, et qui étais, car tu as saisi ta grande puissance et pris possession de ton règne.</p><cite class="verse__ref">Apocalypse 11.15-⁠17 · NEG</cite></figure><figure class="verse"><p class="verse__text">Et j’entendis dans le ciel une voix forte qui disait: Maintenant le salut est arrivé, ainsi que la puissance, le règne de notre Dieu, et l’autorité de son Christ; car il a été précipité, l’accusateur de nos frères, celui qui les accusait devant notre Dieu jour et nuit. Ils l’ont vaincu à cause du sang de l’Agneau et à cause de la parole de leur témoignage, et ils n’ont pas aimé leur vie jusqu’à craindre la mort.</p><cite class="verse__ref">Apocalypse 12.10-⁠11 · NEG</cite></figure><figure class="verse"><p class="verse__text">Et le dragon fut irrité contre la femme, et il s’en alla faire la guerre au reste de sa postérité, à ceux qui gardent les commandements de Dieu et qui retiennent le témoignage de Jésus. Et il se tint sur le sable de la mer.</p><cite class="verse__ref">Apocalypse 12.17-⁠18 · NEG</cite></figure><figure class="verse"><p class="verse__text">Puis je vis monter de la mer une bête qui avait dix cornes et sept têtes, et sur ses cornes dix diadèmes, et sur ses têtes des noms de blasphème.</p><cite class="verse__ref">Apocalypse 13.1 · NEG</cite></figure><figure class="verse"><p class="verse__text">Et tous les habitants de la terre l’adoreront, ceux dont le nom n’a pas été écrit dans le livre de vie de l’Agneau qui a été immolé dès la fondation du monde. Si quelqu’un a des oreilles, qu’il entende. Si quelqu’un est destiné à la captivité, il ira en captivité; si quelqu’un tue par l’épée, il faut qu’il soit tué par l’épée. C’est ici la persévérance et la foi des saints.</p><cite class="verse__ref">Apocalypse 13.8-⁠10 · NEG</cite></figure><figure class="verse"><p class="verse__text">C’est ici la persévérance des saints, qui gardent les commandements de Dieu et la foi de Jésus. Et j’entendis du ciel une voix qui disait: Ecris: Heureux dès à présent les morts qui meurent dans le Seigneur! Oui, dit l’Esprit, afin qu’ils se reposent de leurs travaux, car leurs œuvres les suivent.</p><cite class="verse__ref">Apocalypse 14.12-⁠13 · NEG</cite></figure><figure class="verse"><p class="verse__text">Et je vis comme une mer de verre, mêlée de feu; et ceux qui avaient vaincu la bête, son image, et le nombre de son nom, étaient debout sur la mer de verre, ayant des harpes de Dieu. Ils chantaient le cantique de Moïse, le serviteur de Dieu, et le cantique de l’Agneau, en disant: Tes œuvres sont grandes et admirables, Seigneur, Dieu tout-puissant! Tes voies sont justes et véritables, roi des nations! Qui ne craindrait, Seigneur, et ne glorifierait ton nom? Car seul tu es saint. Et toutes les nations viendront, et t’adoreront, parce que tes jugements ont été manifestés.</p><cite class="verse__ref">Apocalypse 15.2-⁠4 · NEG</cite></figure><figure class="verse"><p class="verse__text">Et j’entendis l’ange des eaux qui disait: Tu es juste, toi qui es, et qui étais; tu es saint, parce que tu as exercé ce jugement. Car ils ont versé le sang des saints et des prophètes, et tu leur as donné du sang à boire: ils le méritent. Et j’entendis un autre ange qui, de l’autel, disait: Oui, Seigneur, Dieu tout-puissant, tes jugements sont véritables et justes.</p><cite class="verse__ref">Apocalypse 16.5-⁠7 · NEG</cite></figure><figure class="verse"><p class="verse__text">Ils les rassemblèrent dans le lieu appelé en hébreu Harmaguédon. Le septième versa sa coupe dans l’air. Et il sortit du temple, du trône, une voix forte qui disait: C’en est fait!</p><cite class="verse__ref">Apocalypse 16.16-⁠17 · NEG</cite></figure><figure class="verse"><p class="verse__text">Ils combattront contre l’Agneau, et l’Agneau les vaincra, parce qu’il est le Seigneur des seigneurs et le Roi des rois, et les appelés, les élus et les fidèles qui sont avec lui les vaincront aussi.</p><cite class="verse__ref">Apocalypse 17.14 · NEG</cite></figure><figure class="verse"><p class="verse__text">Il cria d’une voix forte, disant: Elle est tombée, elle est tombée, Babylone la grande! Elle est devenue une habitation de démons, un repaire de tout esprit impur, un repaire de tout oiseau impur et odieux, parce que toutes les nations ont bu du vin de la fureur de sa débauche, que les rois de la terre se sont livrés avec elle à la débauche, et que les marchands de la terre se sont enrichis par la puissance de son luxe. Et j’entendis du ciel une autre voix qui disait: Sortez du milieu d’elle, mon peuple, afin que vous ne participiez point à ses péchés, et que vous n’ayez point de part à ses fléaux.</p><cite class="verse__ref">Apocalypse 18.2-⁠4 · NEG</cite></figure><figure class="verse"><p class="verse__text">Et j’entendis comme la voix d’une foule nombreuse, comme un bruit de grosses eaux, et comme un bruit de forts coups de tonnerre, disant: Alléluia! Car le Seigneur, notre Dieu tout-puissant, est entré dans son règne. Réjouissons-nous, soyons dans l’allégresse, et donnons-lui gloire; car les noces de l’Agneau sont venues, son épouse s’est préparée, et il lui a été donné de se revêtir d’un fin lin, éclatant, pur; car le fin lin, ce sont les œuvres justes des saints. L’ange me dit: Ecris: Heureux ceux qui sont appelés au festin des noces de l’Agneau! Puis il me dit: Ces paroles sont les véritables paroles de Dieu.</p><cite class="verse__ref">Apocalypse 19.6-⁠9 · NEG</cite></figure><figure class="verse"><p class="verse__text">Puis je vis le ciel ouvert, et voici, parut un cheval blanc. Celui qui le montait s’appelle Fidèle et Véritable, et il juge et combat avec justice. Ses yeux étaient comme une flamme de feu; sur sa tête étaient plusieurs diadèmes; il avait un nom écrit, que personne ne connaît, si ce n’est lui-même; et il était revêtu d’un vêtement teint de sang. Son nom est la Parole de Dieu. Les armées qui sont dans le ciel le suivaient sur des chevaux blancs, revêtues d’un fin lin, blanc, pur. De sa bouche sortait une épée aiguë, pour frapper les nations; il les paîtra avec une verge de fer; et il foulera la cuve du vin de l’ardente colère du Dieu tout-puissant. Il avait sur son vêtement et sur sa cuisse un nom écrit: Roi des rois et Seigneur des seigneurs.</p><cite class="verse__ref">Apocalypse 19.11-⁠16 · NEG</cite></figure><figure class="verse"><p class="verse__text">Puis je vis descendre du ciel un ange, qui avait la clé de l’abîme et une grande chaîne dans sa main. Il saisit le dragon, le serpent ancien, qui est le diable et Satan, et il le lia pour mille ans. Il le jeta dans l’abîme, ferma et scella l’entrée au-dessus de lui, afin qu’il ne séduise plus les nations, jusqu’à ce que les mille ans soient accomplis. Après cela, il faut qu’il soit délié pour un peu de temps. Et je vis des trônes; et à ceux qui s’y assirent fut donné le pouvoir de juger. Et je vis les âmes de ceux qui avaient été décapités à cause du témoignage de Jésus et à cause de la parole de Dieu, et de ceux qui n’avaient pas adoré la bête ni son image, et qui n’avaient pas reçu la marque sur leur front et sur leur main. Ils revinrent à la vie, et ils régnèrent avec Christ pendant mille ans. Les autres morts ne revinrent point à la vie jusqu’à ce que les mille ans soient accomplis. C’est la première résurrection. Heureux et saints ceux qui ont part à la première résurrection! La seconde mort n’a point de pouvoir sur eux; mais ils seront sacrificateurs de Dieu et de Christ, et ils régneront avec lui pendant mille ans.</p><cite class="verse__ref">Apocalypse 20.1-⁠6 · NEG</cite></figure><figure class="verse"><p class="verse__text">Puis je vis un grand trône blanc, et celui qui était assis dessus. La terre et le ciel s’enfuirent devant sa face, et il ne fut plus trouvé de place pour eux. Et je vis les morts, les grands et les petits, qui se tenaient devant le trône. Des livres furent ouverts. Et un autre livre fut ouvert, celui qui est le livre de vie. Et les morts furent jugés selon leurs œuvres, d’après ce qui était écrit dans ces livres. La mer rendit les morts qui étaient en elle, la mort et le séjour des morts rendirent les morts qui étaient en eux; et chacun fut jugé selon ses œuvres. Puis la mort et le séjour des morts furent jetés dans l’étang de feu. C’est la seconde mort, l’étang de feu. Quiconque ne fut pas trouvé écrit dans le livre de vie fut jeté dans l’étang de feu.</p><cite class="verse__ref">Apocalypse 20.11-⁠15 · NEG</cite></figure><figure class="verse"><p class="verse__text">Puis je vis un nouveau ciel et une nouvelle terre; car le premier ciel et la première terre avaient disparu, et la mer n’était plus. Et je vis descendre du ciel, d’auprès de Dieu, la ville sainte, la nouvelle Jérusalem, préparée comme une épouse qui s’est parée pour son époux. J’entendis du trône une forte voix qui disait: Voici le tabernacle de Dieu avec les hommes! Il habitera avec eux, et ils seront son peuple, et Dieu lui-même sera avec eux. Il essuiera toute larme de leurs yeux, et la mort ne sera plus; il n’y aura plus ni deuil, ni cri, ni douleur, car les premières choses ont disparu. Et celui qui était assis sur le trône dit: Voici, je fais toutes choses nouvelles. Et il dit: Ecris; car ces paroles sont certaines et véritables.</p><cite class="verse__ref">Apocalypse 21.1-⁠5 · NEG</cite></figure><figure class="verse"><p class="verse__text">Et il me montra un fleuve d’eau de la vie, limpide comme du cristal, qui sortait du trône de Dieu et de l’Agneau. Au milieu de la place de la ville et sur les deux bords du fleuve, il y avait un arbre de vie, produisant douze fois des fruits, rendant son fruit chaque mois, et dont les feuilles servaient à la guérison des nations. Il n’y aura plus d’anathème. Le trône de Dieu et de l’Agneau sera dans la ville; ses serviteurs le serviront et verront sa face, et son nom sera sur leur front. Il n’y aura plus de nuit; et ils n’auront besoin ni de lampe ni de lumière, parce que le Seigneur Dieu les éclairera. Et ils régneront aux siècles des siècles.</p><cite class="verse__ref">Apocalypse 22.1-⁠5 · NEG</cite></figure><figure class="verse"><p class="verse__text">Heureux ceux qui lavent leurs robes, afin d’avoir droit à l’arbre de vie, et d’entrer par les portes dans la ville!</p><cite class="verse__ref">Apocalypse 22.14 · NEG</cite></figure><figure class="verse"><p class="verse__text">Je le déclare à quiconque entend les paroles de la prophétie de ce livre: Si quelqu’un y ajoute quelque chose, Dieu le frappera des fléaux décrits dans ce livre; et si quelqu’un retranche quelque chose des paroles du livre de cette prophétie, Dieu retranchera sa part de l’arbre de la vie et de la ville sainte, décrits dans ce livre. Celui qui atteste ces choses dit: Oui, je viens bientôt. Amen! Viens, Seigneur Jésus! Que la grâce du Seigneur Jésus soit avec tous!</p><cite class="verse__ref">Apocalypse 22.18-⁠21 · NEG</cite></figure></div></aside><div class="grille__texte"><div class="body"><p>L'auteur se nomme quatre fois Jean (1.1, 4, 9; 22.8). La tradition ecclésiastique unanime du IIe siècle l'identifie à l'apôtre Jean, auteur du quatrième Évangile et des trois épîtres : Justin Martyr, Irénée, Clément d'Alexandrie et Tertullien l'attestent alors que plusieurs lecteurs d'origine vivaient encore au temps de Justin et d'Irénée (introduction de la <i>MacArthur Study Bible</i>). Au-delà de différences stylistiques mineures liées au genre visionnaire et à l'exil, des parallèles décisifs unissent l'Apocalypse aux autres écrits johanniques : seuls l'Évangile de Jean et l'Apocalypse nomment Jésus la Parole (<i>ho Logos</i>, Jn 1.1; Ap 19.13), traduisent Zacharie 12.10 de façon concordante hors Septante (Jn 19.37; Ap 1.7), le désignent comme l'Agneau (Jn 1.29; Ap 5.6, 8) et soulignent son rôle de témoin (Jn 5.31-⁠32; Ap 1.5). Rédigé vers 94-⁠96 apr. J.-C., vers la fin du règne de l'empereur Domitien (81-⁠96 apr. J.-C.), conformément au témoignage d'Irénée confirmé par Clément d'Alexandrie, Origène, Victorin, Eusèbe et Jérôme, le livre porte trois indices internes de cette datation tardive : le déclin spirituel des sept Églises d'Asie Mineure, encore florissantes au milieu des années 60 après le ministère de Paul, l'essor des Nicolaïtes (2.6, 15) inconnus des épîtres pauliniennes adressées à la même région, et l'enracinement prolongé du ministère de Jean à Éphèse avant son arrestation et son exil sur l'île aride de Patmos (1.9; introduction de la <i>MacArthur Study Bible</i>; 66-⁠1, 66-⁠4).</p><p>Les premiers destinataires sont sept Églises historiques de la province romaine d'Asie (Turquie occidentale) où Jean avait exercé son ministère : Éphèse, Smyrne, Pergame, Thyatire, Sardes, Philadelphie et Laodicée (1.11; 66-⁠6). Déjà touchées par la persécution impériale, comme en témoignent l'exil de l'apôtre (1.9) et le martyre d'Antipas (2.13), elles s'apprêtent à traverser une épreuve plus vive encore (2.10). L'Apocalypse leur apporte une espérance inébranlable en déployant le plan inspiré dicté par Christ lui-même en 1.19 (introduction de la <i>MacArthur Study Bible</i>; 66-⁠1, 66-⁠5) : I. Les choses que tu as vues (1.1-⁠20 : prologue, vision du Christ glorifié et mandat d'écrire); II. Les choses qui sont (2.1-⁠3.22 : les sept lettres aux Églises); III. Les choses qui doivent arriver ensuite (4.1-⁠22.21 : A. Le culte dans le ciel, 4.1-⁠5.14; B. La Grande Tribulation, 6.1-⁠18.24; C. Le retour du Roi, 19.1-⁠21; D. Le Millénium, 20.1-⁠10; E. Le jugement du Grand Trône Blanc, 20.11-⁠15; F. L'État éternel, 21.1-⁠22.21). Au cœur de la troisième partie, l'architecture s'organise autour d'une progression télescopique de trois septénaires de jugements (sept sceaux, sept trompettes issues du septième sceau, sept coupes issues de la septième trompette; 66-⁠31, 66-⁠39), tandis que sept béatitudes jalonnent l'ensemble du livre du prologue à l'épilogue (1.3; 14.13; 16.15; 19.9; 20.6; 22.7; 22.14; 66-⁠2, 66-⁠68, 66-⁠86).</p></div></div></div>
+</article>
+<div class="divider" aria-hidden="true"><span>◆</span></div>
+<article class="section reveal" id="arriere-plan">
+<header class="sec-head"><p class="kicker">Monde du texte</p><h2 class="sec-title">Arrière-plan historique et culturel</h2><p class="ref">Apocalypse 1-⁠22</p></header>
+<div class="grille"><div class="grille__texte"><p class="lead">À la fin du Ier siècle, sous le règne de l'empereur Domitien (81-⁠96 apr. J.-C.), les croyants de la province romaine d'Asie vivent au cœur d'une région prospère et fortement romanisée, mais spirituellement saturée par l'idolâtrie païenne et la pression croissante du culte impérial (introduction de la <i>MacArthur Study Bible</i>; 66-⁠4, 66-⁠7, 66-⁠8). Dernier apôtre survivant et parvenu à un grand âge, Jean a été arrêté à Éphèse et relégué sur la petite île rocheuse de Patmos, en mer Égée, au sud-ouest d'Éphèse, « à cause de la parole de Dieu et du témoignage de Jésus » (1.9; introduction de la <i>MacArthur Study Bible</i>; 66-⁠4). Privé de présence physique auprès des assemblées dont il avait la charge, il reçoit sur cette île d'exil la révélation écrite qui doit circuler d'une ville à l'autre dans l'ordre géographique de la route postale impériale : Éphèse, Smyrne, Pergame, Thyatire, Sardes, Philadelphie et Laodicée (1.11).</p><div class="body"><p>Les sept lettres des chapitres 2 et 3 reflètent avec précision la situation concrète de ces cités d'Asie Mineure. Dans les centres majeurs du culte de César comme Smyrne et Pergame, la loyauté civique s'exprime par un acte religieux exigé des citoyens : brûler annuellement de l'encens sur l'autel impérial pour recevoir un certificat officiel, le refus exposant le croyant à la confiscation, à l'emprisonnement ou à la mort (66-⁠7, 66-⁠8). À cette hostilité impériale s'ajoutent deux autres pressions quotidiennes : l'opposition active de communautés juives hostiles à la confession de Jésus comme Messie, que Christ nomme « une synagogue de Satan » à Smyrne et à Philadelphie (2.9; 3.9), et l'emprise économique des guildes artisanales et commerciales dont les banquets mêlaient sacrifices aux idoles et immoralité, exposant des assemblées comme Pergame et Thyatire à la séduction de faux docteurs tels que les Nicolaïtes et la prophétesse appelée Jézabel (2.14-⁠15, 20). À l'inverse, l'opulence bancaire, textile et médicale de Laodicée alimentait une autosuffisance spirituelle qui menaçait la fidélité de l'intérieur (3.17).</p><p>C'est sur cet arrière-plan historique précis que retentit tout le vocabulaire politique et liturgique de l'Apocalypse. Face aux prétentions divines de Rome et aux puissances terrestres qui séduisent ou persécutent les saints, Jean transporte d'abord ses lecteurs devant le trône véritable qui gouverne l'univers (ch. 4-⁠5), puis prolonge l'horizon bien au-delà de l'Empire romain jusqu'à la consommation de l'histoire humaine : le déploiement de la soixante-dixième semaine de Daniel, l'essor et la chute de l'Antéchrist et de Babylone, le retour visible du Roi des rois, son règne terrestre de mille ans et l'avènement des nouveaux cieux et de la nouvelle terre (ch. 6-⁠22; introduction de la <i>MacArthur Study Bible</i>; 66-⁠1, 66-⁠69, 66-⁠73).</p></div></div><aside class="grille__marge"><p class="marge__titre">Trois détails échappent au lecteur moderne.</p><ul class="points"><li><b>Le culte impérial en Asie Mineure et le « trône de Satan » (2.13; 13.4, 15).</b> Un lecteur contemporain mesure mal le coût social et judiciaire de la confession chrétienne dans la province d'Asie à la fin du Ier siècle. À Smyrne, le culte de l'empereur exigeait chaque année des citoyens qu'ils brûlent de l'encens sur l'autel de César afin d'obtenir un certificat officiel, le refus entraînant la mort (66-⁠7); à Pergame, premier siège provincial d'un temple dédié à César, l'empereur n'était plus honoré comme simple chef politique mais vénéré comme dieu (66-⁠8). Hors des transcriptions, les historiens romains (tel Suétone dans la <i>Vie de Domitien</i>) rappellent également que Domitien se faisait appeler « Seigneur et Dieu ». Pour les premiers lecteurs, les titres « Seigneur et notre Dieu » (4.11) et « Roi des rois et Seigneur des seigneurs » (19.16), tout comme le refus d'adorer l'image de la bête (13.15), entraient en collision directe avec l'ordre religieux de l'Empire.</li><li><b>Le rouleau scellé de sept sceaux et le titre de propriété de la terre (5.1-⁠7).</b> Le livre (<i>biblion</i>) vu dans la main droite de Dieu en 5.1 est un rouleau écrit en dedans et en dehors, scellé de sept sceaux. Dans la pratique juridique romaine, un testament était scellé sept fois au fur et à mesure qu'on l'enroulait et ne pouvait être rompu légalement que par l'héritier autorisé (66-⁠20, 66-⁠23). Deux parallèles vétérotestamentaires soulignés par MacArthur en 66-⁠20 éclairent l'image : le contrat d'acquisition scellé devant témoins en Jérémie 32.10-⁠14 (acte de propriété attestant le droit de rachat) et le rouleau écrit en dedans et en dehors d'Ézéchiel 2.9-⁠10 (contenant lamentations et jugements). Personne dans la création n'est qualifié pour reprendre le titre de propriété usurpé de la terre, sinon l'Agneau immolé qui seul a payé le prix de la rédemption par son sang (5.5-⁠9; 66-⁠20, 66-⁠23).</li><li><b>La symbolique du nombre sept et les sept béatitudes (1.3 à 22.14).</b> Le nombre sept, signe biblique de plénitude et d'achèvement, structure toute la composition de l'Apocalypse : sept Églises, sept esprits, sept chandeliers, sept étoiles, sept lampes, sept sceaux, sept cornes, sept yeux, sept trompettes, sept tonnerres, sept fléaux et sept coupes (66-⁠2). À cette trame s'ajoutent sept béatitudes introduites par <i>makarios</i> (« Heureux ») qui forment un fil conducteur pastoral du début à la fin du livre : lire, entendre et garder la prophétie (1.3), mourir dans le Seigneur (14.13), veiller et garder ses vêtements (16.15), être appelé au festin des noces de l'Agneau (19.9), avoir part à la première résurrection (20.6), garder les paroles de la prophétie (22.7) et laver sa robe pour avoir droit à l'arbre de vie (22.14; 66-⁠2, 66-⁠68, 66-⁠86).</li></ul></aside></div>
+</article>
+<div class="divider" aria-hidden="true"><span>◆</span></div>
+<article class="section reveal" id="texte">
+<header class="sec-head"><p class="kicker">Établir le texte</p><h2 class="sec-title">État du texte</h2><p class="ref">Apocalypse 1-⁠22</p></header>
+<div class="grille grille--apparat"><div class="grille__tete"><p class="lead">Les variantes qui touchent le sens, la leçon que suit la NEG79 et leur portée, puis les témoins consultés et la numérotation.</p></div><div class="grille__texte"><h3 class="marge__titre">Variantes</h3><section class="variante"><h4 class="variante__ref">Apocalypse 1.5</h4><dl class="rangs"><div><dt class="mot__label">Leçons</dt><dd><i>lysanti hēmas ek tōn hamartiōn hēmōn</i> (« qui nous a délivrés de nos péchés » : SBLGNT, Nestle 1904, Westcott-Hort 1881, Tregelles, NA27/NA28, Tischendorf 8e) contre <i>lousanti hēmas apo tōn hamartiōn hēmōn</i> (« qui nous a lavés de nos péchés » : Robinson-Pierpont 2005 et Textus Receptus de Scrivener 1894, qui lit aussi l'aoriste <i>agapēsanti</i> au lieu du présent <i>agapōnti</i>).</dd></div><div><dt class="mot__label">NEG79</dt><dd>« qui nous a délivrés de nos péchés par son sang » : la NEG79 suit <i>lysanti</i> (comme LSG et NBS), tandis que S21 et Darby suivent « lavés » (<i>lousanti</i>).</dd></div><div><dt class="mot__label">Portée</dt><dd class="rangs__portee">Les deux verbes sont presque homophones en grec hellénistique (<i>y</i> / <i>ou</i>) et tous deux pleinement bibliques. La leçon <i>lysanti</i> (« délivrés », suivie par MacArthur dans la NASB en 66-⁠2 et 66-⁠4) met l'accent sur la libération de la servitude du péché acquise par le sang de Christ, tandis que l'image du lavage par le sang reparaît sans ambiguïté en 7.14.</dd></div></dl></section><section class="variante"><h4 class="variante__ref">Apocalypse 5.9-⁠10</h4><dl class="rangs"><div><dt class="mot__label">Leçons</dt><dd>En 5.9, omission du pronom objet <i>hēmas</i> après <i>ēgorasas tō theō</i> (SBLGNT, Nestle 1904, Westcott-Hort 1881, NA27/NA28, Tischendorf 8e) contre l'ajout <i>hēmas</i> (« nous as rachetés » : Tregelles, Robinson-Pierpont 2005, Textus Receptus). En 5.10, troisième personne <i>epoiēsas autous ... basileian kai hiereis, kai basileuousin / basileusousin</i> (« tu as fait d’eux un royaume et des sacrificateurs, et ils règnent / régneront » : SBLGNT, Westcott-Hort et Tregelles au présent <i>basileuousin</i>; Nestle 1904 et NA28 au futur <i>basileusousin</i>; Robinson-Pierpont avec <i>basileis</i> et le futur) contre la première personne <i>hēmas ... basileis ... basileusomen</i> (Textus Receptus).</dd></div><div><dt class="mot__label">NEG79</dt><dd>« tu as racheté pour Dieu par ton sang des hommes de toute tribu [...] tu as fait d’eux un royaume et des sacrificateurs pour notre Dieu, et ils régneront sur la terre » : la NEG79 suit la leçon à la troisième personne sans <i>hēmas</i>, avec <i>basileian</i> et le futur (comme LSG et NBS; S21 et Darby suivent « des rois / rois » avec le futur).</dd></div><div><dt class="mot__label">Portée</dt><dd class="rangs__portee">La troisième personne (« d’eux », « ils régneront ») permet aux quatre êtres vivants et aux vingt-quatre anciens de chanter ensemble la rédemption universelle sans attribuer le rachat aux créatures angéliques. En 66-⁠17 et 66-⁠22, MacArthur retient néanmoins l'identification des vingt-quatre anciens comme représentants de l'Église rachetée et couronnée (décision d'interprétation fondée sur le titre <i>presbyteroi</i>, les vêtements blancs, les couronnes et le chant de 5.9).</dd></div></dl></section><section class="variante"><h4 class="variante__ref">Apocalypse 11.17</h4><dl class="rangs"><div><dt class="mot__label">Leçons</dt><dd>Formule double <i>ho ōn kai ho ēn</i> (« qui es et qui étais » : SBLGNT, Nestle 1904, Westcott-Hort 1881, Tregelles, NA27/NA28, Tischendorf 8e et Robinson-Pierpont 2005) contre l'harmonisation triple <i>ho ōn kai ho ēn kai ho erchomenos</i> (« et qui viens » : Textus Receptus de Scrivener 1894).</dd></div><div><dt class="mot__label">NEG79</dt><dd>« qui es, et qui étais » : la NEG79, comme les quatre autres versions françaises (LSG, S21, Darby, NBS), suit la leçon courte sans « et qui viens ».</dd></div><div><dt class="mot__label">Portée</dt><dd class="rangs__portee">En 66-⁠39, MacArthur relève expressément cette omission comme hautement significative : alors que 1.4, 1.8 et 4.8 déclinaient les trois temps (« qui est, qui était et qui vient »), à la septième trompette (11.17, puis en 16.5) la troisième mention disparaît parce que Dieu n'est plus seulement « à venir » : il est arrivé pour exercer son règne.</dd></div></dl></section><section class="variante"><h4 class="variante__ref">Apocalypse 12.18 et 13.1</h4><dl class="rangs"><div><dt class="mot__label">Leçons</dt><dd>Troisième personne <i>kai estathē epi tēn ammon tēs thalassēs</i> (« Et il se tint sur le sable de la mer », le sujet étant le dragon : SBLGNT, Nestle 1904, Westcott-Hort 1881, Tregelles, NA27/NA28, Tischendorf 8e, en 12.18 ou en fin de 12.17) contre la première personne <i>kai estathēn</i> (« Et je me tins », le sujet étant Jean, placée en tête de 13.1 : Robinson-Pierpont 2005 et Textus Receptus).</dd></div><div><dt class="mot__label">NEG79</dt><dd>« Et il se tint sur le sable de la mer. » en 12.18 autonome : la NEG79 suit la troisième personne <i>estathē</i> (comme NBS en 12.18 et LSG en 13.1a), tandis que S21 et Darby suivent la première personne <i>estathēn</i> (« je me tins ») en 12.18.</dd></div><div><dt class="mot__label">Portée</dt><dd class="rangs__portee">En 66-⁠45, MacArthur signale explicitement la différence entre « He stood » (NASB, manuscrits plus anciens) et « I stood » (KJV), et retient la troisième personne : c'est le dragon vaincu du chapitre 12 qui se poste sur le rivage pour convoquer hors de la mer des nations son instrument humain, la bête du chapitre 13.</dd></div></dl></section><section class="variante"><h4 class="variante__ref">Apocalypse 13.10</h4><dl class="rangs"><div><dt class="mot__label">Leçons</dt><dd>Construction elliptique <i>ei tis eis aichmalōsian, eis aichmalōsian hypagei; ei tis en machairē apoktanthēnai auton en machairē apoktanthēnai</i> (« si quelqu’un est pour la captivité, en captivité il va; si quelqu’un doit être tué par l’épée, par l’épée il doit être tué » : SBLGNT et NA28) contre une deuxième clause active <i>ei tis en machairē apoktenei, dei auton en machairē apoktanthēnai</i> (« si quelqu’un tue par l’épée, il faut qu’il soit tué par l’épée » : Nestle 1904, Westcott-Hort 1881, Tregelles; Robinson-Pierpont avec <i>echei aichmalōsian</i>; Textus Receptus avec <i>aichmalōsian synagei</i>).</dd></div><div><dt class="mot__label">NEG79</dt><dd>« Si quelqu’un est destiné à la captivité, il ira en captivité; si quelqu’un tue par l’épée, il faut qu’il soit tué par l’épée. » : solution mixte suivant <i>eis aichmalōsian</i> au premier membre et l'actif <i>apoktenei</i> au second (NBS traduit les deux membres au passif; LSG, S21 et Darby les traduisent tous deux à l'actif).</dd></div><div><dt class="mot__label">Portée</dt><dd class="rangs__portee">Dans les deux formes, le verset place la persécution sous la souveraineté de Dieu et appelle les saints de la tribulation à la persévérance et à la foi (13.10b); en 66-⁠46, MacArthur lit spécifiquement la seconde clause (« si quelqu’un tue par l’épée ») comme un avertissement adressé aux croyants eux-mêmes contre toute riposte par les armes charnelles, même face aux agents de l'Antéchrist, avant de rappeler en conclusion la défaite finale de ce dernier.</dd></div></dl></section><section class="variante"><h4 class="variante__ref">Apocalypse 15.3</h4><dl class="rangs"><div><dt class="mot__label">Leçons</dt><dd>Triple variante sur le titre royal de Dieu : <i>ho basileus tōn aiōnōn</i> (« roi des siècles » : SBLGNT, Westcott-Hort 1881, NIV) contre <i>ho basileus tōn ethnōn</i> (« roi des nations » : Nestle 1904, Tregelles, NA28, Tischendorf 8e, Robinson-Pierpont 2005) et <i>ho basileus tōn hagiōn</i> (« roi des saints » : Textus Receptus).</dd></div><div><dt class="mot__label">NEG79</dt><dd>« roi des nations! » : la NEG79, en accord avec les quatre autres versions françaises (LSG, S21, Darby, NBS) et la NASB commentée par MacArthur (66-⁠55), suit <i>tōn ethnōn</i>.</dd></div><div><dt class="mot__label">Portée</dt><dd class="rangs__portee">La leçon <i>tōn ethnōn</i> s'harmonise directement avec Jérémie 10.7 et avec le verset suivant (15.4 : « toutes les nations viendront, et t’adoreront »); quelle que soit la variante retenue, le cantique exalte la souveraineté universelle et éternelle de Dieu juste avant les sept coupes.</dd></div></dl></section><section class="variante"><h4 class="variante__ref">Apocalypse 18.3</h4><dl class="rangs"><div><dt class="mot__label">Leçons</dt><dd><i>peptōkan</i> (« sont tombées », parfait de <i>piptō</i> : SBLGNT, Westcott-Hort 1881, Tregelles, Robinson-Pierpont 2005 <i>peptōkasin</i>) contre <i>pepōkan / pepōke</i> (« ont bu », parfait de <i>pinō</i> : Nestle 1904, NA28, Tischendorf 8e et Textus Receptus).</dd></div><div><dt class="mot__label">NEG79</dt><dd>« toutes les nations ont bu du vin de la fureur de sa débauche » : la NEG79, comme LSG, S21, Darby, NBS et la NASB lue par MacArthur (66-⁠64), suit <i>pepōkan</i>.</dd></div><div><dt class="mot__label">Portée</dt><dd class="rangs__portee">Une seule lettre sépare <i>peptōkan</i> de <i>pepōkan</i>. La première leçon (plus difficile avec « du vin ») peut résulter de l'écho de <i>epesen</i> en 18.2, tandis que <i>pepōkan</i> rejoint l'image de 14.8 et 17.2 : dans les deux cas, les nations subissent la ruine morale et judiciaire liée à l'ivresse idolâtre de Babylone.</dd></div></dl></section><section class="variante"><h4 class="variante__ref">Apocalypse 21.3</h4><dl class="rangs"><div><dt class="mot__label">Leçons</dt><dd>Trois points de variation : <i>ek tou thronou</i> (« du trône » : SBLGNT, Nestle 1904, Westcott-Hort 1881, NA28, Tischendorf 8e) contre <i>ek tou ouranou</i> (« du ciel » : Tregelles, Robinson-Pierpont 2005, Textus Receptus); le pluriel <i>laoi</i> (« ses peuples » : SBLGNT, Nestle 1904, Westcott-Hort 1881, Tregelles, NA28, Textus Receptus) contre le singulier <i>laos</i> (Robinson-Pierpont 2005); et l'ajout <i>autōn theos</i> (« leur Dieu » : NA28, Textus Receptus) absent de SBLGNT, Nestle 1904, Westcott-Hort, Tregelles et Robinson-Pierpont.</dd></div><div><dt class="mot__label">NEG79</dt><dd>« J’entendis du trône une forte voix qui disait: [...] ils seront son peuple, et Dieu lui-même sera avec eux. » : la NEG79 (comme LSG) suit <i>thronou</i>, le singulier <i>laos</i> et la fin courte sans « leur Dieu » (NBS suit <i>thronou</i>, le pluriel « ses peuples » et « sera leur Dieu »; S21 et Darby suivent « du ciel », « son peuple » et ajoutent « leur Dieu »).</dd></div><div><dt class="mot__label">Portée</dt><dd class="rangs__portee">La voix venue du trône souligne que l'alliance éternelle émane de la souveraineté divine; le pluriel <i>laoi</i> reflète la diversité rachetée de toute tribu et nation (5.9; 7.9) réunie dans la présence immédiate de Dieu qui habite à jamais avec les siens (66-⁠80, 66-⁠81).</dd></div></dl></section><section class="variante"><h4 class="variante__ref">Apocalypse 22.14</h4><dl class="rangs"><div><dt class="mot__label">Leçons</dt><dd><i>hoi plynontes tas stolas autōn</i> (« ceux qui lavent leurs robes » : SBLGNT, Nestle 1904, Westcott-Hort 1881, Tregelles, NA27/NA28, Tischendorf 8e) contre <i>hoi poiountes tas entolas autou</i> (« ceux qui pratiquent ses commandements » : Robinson-Pierpont 2005 et Textus Receptus).</dd></div><div><dt class="mot__label">NEG79</dt><dd>« Heureux ceux qui lavent leurs robes » : la NEG79, comme les quatre autres versions françaises (LSG, S21, Darby, NBS) et la NASB exposée par MacArthur (66-⁠86, 66-⁠87), suit <i>hoi plynontes tas stolas autōn</i>.</dd></div><div><dt class="mot__label">Portée</dt><dd class="rangs__portee">Variante majeure sur la septième béatitude, née d'une proximité graphique en onciales grecques. La leçon ancienne « ceux qui lavent leurs robes » fait directement écho à 7.14 (robes lavées et blanchies dans le sang de l'Agneau) et exclut toute lecture méritoire de l'entrée dans la cité : comme l'expose MacArthur en 66-⁠86 et 66-⁠87, seuls les pécheurs purifiés par le sang expiatoire de Christ ont accès à l'arbre de vie.</dd></div></dl></section><section class="variante"><h4 class="variante__ref">Apocalypse 22.19</h4><dl class="rangs"><div><dt class="mot__label">Leçons</dt><dd><i>apo tou xylou tēs zōēs</i> (« de l’arbre de la vie » : SBLGNT, Nestle 1904, Westcott-Hort 1881, Tregelles, NA27/NA28, Tischendorf 8e et Robinson-Pierpont 2005; verbe <i>aphelei</i> futur contre <i>apheloi</i> optatif dans Robinson-Pierpont) contre <i>apo biblou tēs zōēs</i> (« du livre de vie » : Textus Receptus de Scrivener 1894, sans appui manuscrit grec ancien).</dd></div><div><dt class="mot__label">NEG79</dt><dd>« Dieu retranchera sa part de l’arbre de la vie et de la ville sainte » : la NEG79, en accord avec les quatre autres versions françaises (LSG, S21, Darby, NBS) et la NASB suivie par MacArthur (66-⁠87), suit <i>apo tou xylou tēs zōēs</i>.</dd></div><div><dt class="mot__label">Portée</dt><dd class="rangs__portee">La leçon <i>biblou</i> du Textus Receptus provient historiquement d'une rétro-traduction d'Érasme à partir de la Vulgate latine (où <i>ligno</i>, « bois / arbre », avait été copié <i>libro</i>, « livre »). Le texte authentique « de l’arbre de la vie » relie 22.19 à 22.2 et 22.14 et dissipe toute confusion sur la perte du salut d'un croyant : celui qui retranche délibérément de la Parole inspirée se révèle exclu de la vie éternelle et de la cité sainte (66-⁠87).</dd></div></dl></section></div><div class="grille__marge"><h3 class="marge__titre">Témoins consultés</h3><ul class="temoins" role="list"><li>grec : SBLGNT 2010 et son apparat critique complet (264 versets regroupant 441 unités de variation sur les vingt-deux chapitres, comparant Westcott-Hort 1881, Tregelles, NA28, le texte byzantin de Robinson-Pierpont 2005, la NIV et les conjectures de Holmes), Nestle 1904, Westcott-Hort 1881 (et variantes NA27), Tischendorf 8e édition, texte byzantin de Robinson-Pierpont 2005, Église orthodoxe grecque 1904 et Textus Receptus de Scrivener 1894 et de Stephanus 1550 (Bible Hub et bible.audio)</li><li>analyse morphologique : interlinéaire grecque de Bible Hub (404 versets)</li><li>versions françaises : NEG79 (BibleGateway et bible.audio), LSG, Segond 21 (S21), Darby française (bible.com) et NBS (bible.com), lues sur l'ensemble des vingt-deux chapitres</li></ul><div class="encadre"><h3 class="marge__titre">Numérotation</h3><p>L'Apocalypse compte exactement 405 versets dans la NEG79, la NBS, la S21, la Darby française et le SBLGNT (ch. 1 : 20; ch. 2 : 29; ch. 3 : 22; ch. 4 : 11; ch. 5 : 14; ch. 6 : 17; ch. 7 : 17; ch. 8 : 13; ch. 9 : 21; ch. 10 : 11; ch. 11 : 19; ch. 12 : 18; ch. 13 : 18; ch. 14 : 20; ch. 15 : 8; ch. 16 : 21; ch. 17 : 18; ch. 18 : 24; ch. 19 : 21; ch. 20 : 15; ch. 21 : 27; ch. 22 : 21), contre 404 versets dans la NASB 1977 suivie par MacArthur (qui évoque lui-même les « 404 versets » en ouverture de 66-⁠2), la LSG, Robinson-Pierpont et le Textus Receptus. Cet écart unique porte sur 12.18 : « Et il se tint sur le sable de la mer. » forme un verset autonome en 12.18 dans NEG79, NBS, S21, Darby et SBLGNT (et se trouve rattaché à la fin de 12.17 dans l'interlinéaire de Bible Hub), mais constitue l'ouverture de 13.1 dans NASB 1977 (commenté par MacArthur dans 66-⁠44 et 66-⁠45, tandis que 66-⁠43 s'arrête à 12.17), LSG, Robinson-Pierpont et le Textus Receptus. Quatre frontières intra-chapitres varient en outre entre familles d'éditions : 1) en 1.17-⁠18, « Je suis le premier et le dernier » ouvre 1.18 dans NEG79 et LSG, mais clôt 1.17 (<i>egō eimi ho prōtos kai ho eschatos</i>) dans S21, Darby, NBS et SBLGNT; 2) en 2.27-⁠28, « ainsi que moi-même j’en ai reçu le pouvoir de mon Père » clôt 2.27 dans NEG79, LSG, S21 et Darby, mais ouvre 2.28 (<i>hōs kagō eilēpha para tou patros mou</i>) dans NBS et SBLGNT; 3) en 7.2-⁠3, « et il dit » clôt 7.2 dans NEG79 et LSG, alors que le participe <i>legōn</i> (« disant ») ouvre 7.3 dans Darby et SBLGNT (S21 et NBS ouvrent directement le discours en 7.3); 4) en 18.16-⁠17, « En une seule heure tant de richesses ont été détruites! » clôt 18.16 dans NEG79, LSG et S21, mais ouvre 18.17 (<i>hoti mia hōra ērēmōthē ho tosoutos ploutos</i>) dans Darby, NBS et SBLGNT. La NEG79 et la NBS ne contiennent aucun crochet critique dans l'Apocalypse, tandis que la S21 en pose sur vingt-neuf versets (dont 20.5a, pourtant attesté par SBLGNT, Westcott-Hort, Tregelles, NA28, Robinson-Pierpont, le Textus Receptus et les quatre autres versions françaises) et que la Darby signale des mots suppléés entre crochets dans cinquante-six versets.</p></div></div></div>
+</article>
+<div class="divider" aria-hidden="true"><span>◆</span></div>
+<article class="section reveal" id="structure">
+<header class="sec-head"><p class="kicker">Lire le texte</p><h2 class="sec-title">Structure et grammaire</h2><p class="ref">Apocalypse 1-⁠22</p></header>
+<div class="grille grille--apparat"><div class="grille__tete"><p class="lead">Le plan de la péricope, appuyé sur les marqueurs du texte, puis les observations grammaticales qui portent le sens.</p></div><div class="grille__texte"><h3 class="marge__titre">Plan de la péricope</h3><ol class="plan" role="list"><li><p class="plan__ref"><span>Apocalypse</span> <span>1.1-⁠20</span></p><div class="plan__corps"><p class="plan__titre">I. Les choses que tu as vues : prologue (1.1-⁠8), vision du Christ glorifié au milieu des sept chandeliers (1.9-⁠18) et mandat d'écrire (1.19-⁠20)</p><p class="plan__marqueur"><span class="mot__label">Marqueur</span> Titre <i>Apokalypsis Iēsou Christou</i> (1.1), première béatitude (1.3), salutation trinitaire (1.4-⁠6), première saisie <i>en pneumati</i> (1.10) et plan tripartite en 1.19 (<i>ha eides, kai ha eisin, kai ha mellei genesthai meta tauta</i>).</p></div></li><li><p class="plan__ref"><span>Apocalypse</span> <span>2.1-⁠3.22</span></p><div class="plan__corps"><p class="plan__titre">II. Les choses qui sont : les sept lettres aux Églises d'Asie Mineure (Éphèse, Smyrne, Pergame, Thyatire, Sardes, Philadelphie et Laodicée)</p><p class="plan__marqueur"><span class="mot__label">Marqueur</span> Clé interprétative de 1.20 ouvrant sept messages construits sur un schéma récurrent en sept volets : adresse à l'ange de l'Église, titre tiré de la vision du ch. 1, <i>Oida</i> (« Je connais »), éloge, reproche, appel à écouter l'Esprit et promesse <i>tō nikōnti</i> (« à celui qui vaincra »).</p></div></li><li><p class="plan__ref"><span>Apocalypse</span> <span>4.1-⁠5.14</span></p><div class="plan__corps"><p class="plan__titre">III.A. Les choses qui doivent arriver ensuite : le culte céleste autour du trône de Dieu Créateur (ch. 4) et de l'Agneau digne d'ouvrir le livre scellé (ch. 5)</p><p class="plan__marqueur"><span class="mot__label">Marqueur</span> Double reprise de la charnière de 1.19 en 4.1 (<i>Meta tauta eidon</i> ... <i>deixō soi ha dei genesthai meta tauta</i>), seconde saisie <i>en pneumati</i> (4.2), centralité de <i>thronos</i> et progression de cinq doxologies culminant en 5.13-⁠14.</p></div></li><li><p class="plan__ref"><span>Apocalypse</span> <span>6.1-⁠18.24</span></p><div class="plan__corps"><p class="plan__titre">III.B. La Grande Tribulation : les trois septénaires emboîtés (sceaux 6.1-⁠8.1, trompettes 8.2-⁠11.19, coupes 15.1-⁠16.21), leurs interludes explicatifs (ch. 7; 10-⁠11; 12-⁠14) et la chute de Babylone religieuse et commerciale (ch. 17-⁠18)</p><p class="plan__marqueur"><span class="mot__label">Marqueur</span> Ouverture successive des sept sceaux (6.1 à 8.1), du septième sceau libérant les sept trompettes (8.1-⁠2), de la septième trompette proclamant le règne et préparant les sept derniers fléaux (11.15; 15.1; 16.1-⁠21) jusqu'au cri « C’en est fait! » (16.17), puis annonce et lamentation sur la chute de Babylone (17.1; 18.2, 21).</p></div></li><li><p class="plan__ref"><span>Apocalypse</span> <span>19.1-⁠21</span></p><div class="plan__corps"><p class="plan__titre">III.C. Le retour du Roi : quatre Alléluia célestes, noces de l'Agneau (19.1-⁠10) et venue glorieuse du Roi des rois qui défait la bête et ses armées (19.11-⁠21)</p><p class="plan__marqueur"><span class="mot__label">Marqueur</span> Transition <i>Meta tauta</i> et quadruple <i>Hallēlouia</i> (19.1, 3, 4, 6), quatrième béatitude (19.9) et ouverture du ciel <i>Kai eidon ton ouranon ēneōgmenon</i> (19.11).</p></div></li><li><p class="plan__ref"><span>Apocalypse</span> <span>20.1-⁠10</span></p><div class="plan__corps"><p class="plan__titre">III.D. Le Millénium : enchaînement de Satan, première résurrection, règne terrestre de mille ans avec Christ et écrasement de la dernière révolte</p><p class="plan__marqueur"><span class="mot__label">Marqueur</span> Chaîne séquentielle <i>Kai eidon</i> (20.1, 4), six occurrences de <i>chilia etē</i> (« mille ans », 20.2-⁠7), cinquième béatitude (20.6) et condamnation définitive du diable dans l'étang de feu (20.10).</p></div></li><li><p class="plan__ref"><span>Apocalypse</span> <span>20.11-⁠15</span></p><div class="plan__corps"><p class="plan__titre">III.E. Le jugement du Grand Trône Blanc : fuite de la première création, résurrection des autres morts, ouverture des livres et sentence de la seconde mort</p><p class="plan__marqueur"><span class="mot__label">Marqueur</span> Nouvelle vision <i>Kai eidon thronon megan leukon</i> (20.11), ouverture des livres et du livre de vie (20.12) et verdict définitif de l'étang de feu (20.14-⁠15).</p></div></li><li><p class="plan__ref"><span>Apocalypse</span> <span>21.1-⁠22.21</span></p><div class="plan__corps"><p class="plan__titre">III.F. L'État éternel et l'épilogue : nouveaux cieux et nouvelle terre, descente de la Nouvelle Jérusalem, fleuve et arbre de vie, promesse du retour et clôture du canon</p><p class="plan__marqueur"><span class="mot__label">Marqueur</span> Vision <i>Kai eidon ouranon kainon kai gēn kainēn</i> (21.1), saisie <i>en pneumati</i> en 21.10, inclusion verbale de 22.6 avec 1.1 (<i>ha dei genesthai en tachei</i>), sixième et septième béatitudes (22.7, 14), avertissement de clôture (22.18-⁠19) et bénédiction finale (22.20-⁠21).</p></div></li></ol></div><div class="grille__marge"><h3 class="marge__titre">Observations grammaticales</h3><dl class="observations"><div><dt>Apocalypse 1.1, 1.4 et 1.19</dt><dd>Dans <i>Apokalypsis Iēsou Christou</i> (1.1), le génitif <i>Iēsou Christou</i> admet une double portée grammaticale : la suite immédiate (« que Dieu lui a donnée ») atteste une origine transmise par Christ (génitif subjectif), tandis que l'ensemble du livre et l'exposition de MacArthur (66-⁠1) privilégient la valeur objective probable : le dévoilement qui fait voir Jésus-Christ lui-même. En 1.4, après la préposition <i>apo</i> qui gouverne normalement le génitif, Jean laisse délibérément le titre divin au nominatif indéclinable (<i>apo ho ōn kai ho ēn kai ho erchomenos</i>), traitant le nom de l'Éternel (cf. Ex 3.14 LXX, <i>ho ōn</i>) comme une désignation immuable. En 1.19, l'aoriste impératif <i>grapson</i> régit trois relatives aux temps contrastés (<i>ha eides</i> aoriste, <i>ha eisin</i> présent, <i>ha mellei genesthai meta tauta</i> futur proche / prospectif), formule dont 4.1 reprend les derniers mots (<i>meta tauta</i>) pour ouvrir la section prophétique.</dd></div><div><dt>Apocalypse 2.7, 11, 17, 26; 3.5, 12, 21; 5.5 et 21.7</dt><dd>Les sept promesses aux Églises et la synthèse de 21.7 recourent au participe présent actif substantivé <i>tō nikōnti</i> ou <i>ho nikōn</i> (« au vainqueur / celui qui vaincra »). Le présent grec ne signifie pas mécaniquement « continuellement », mais sa forme substantivée désigne ici une classe caractéristique de personnes : ceux dont l'identité est définie par la victoire de la foi (cf. 1 Jn 5.4-⁠5; 66-⁠6). À l'inverse, l'aoriste indicatif actif <i>enikēsa</i> en 3.21 et <i>enikēsen</i> en 5.5 présente en bloc la victoire déjà remportée par Christ, que complète en 5.5 l'infinitif aoriste <i>anoixai</i> (valeur probablement consécutive ou finale : il a vaincu de sorte qu'il a le droit d'ouvrir le livre).</dd></div><div><dt>Apocalypse 5.6</dt><dd>La description centrale du Sauveur juxtapose deux participes parfaits neutres singuliers accordés à <i>Arnion</i> : <i>hestēkos</i> (parfait actif de <i>histēmi</i>, « se tenant debout », exprimant l'état présent du Ressuscité vivant et prêt à agir) et <i>hōs esphagmenon</i> (parfait passif de <i>sphazō</i>, « comme immolé », indiquant que les marques de sa mort sacrificielle subsistent de manière permanente, 66-⁠21). Le participe présent suivant, <i>echōn</i>, passe au masculin singulier par accord selon le sens (<i>constructio ad sensum</i>), rappelant que l'Agneau est une Personne divine vivante.</dd></div><div><dt>Apocalypse 11.15-⁠17 et 19.6</dt><dd>Les grandes proclamations du royaume associent un parfait et des aoristes d'une grande force dramatique : en 11.15, l'aoriste moyen <i>Egeneto</i> (« le royaume du monde est devenu ») devance proleptiquement l'achèvement effectif des coupes; en 11.17, le parfait indicatif actif <i>eilēphas</i> (« tu as saisi ta grande puissance ») est suivi de l'aoriste <i>ebasileusas</i> (et <i>ebasileusen</i> en 19.6), dont la valeur la plus probable est ingressive (« tu es entré dans ton règne » / « tu as pris possession de ton règne »), en parfait accord avec l'omission intentionnelle de « qui vient » dans la formule divine de 11.17 (66-⁠39).</dd></div><div><dt>Apocalypse 19.11-⁠16 et 20.1-⁠7</dt><dd>À partir de 19.11, la formule narrative <i>Kai eidon</i> (« Et je vis », 19.11, 17, 19; 20.1, 4, 11; 21.1) marque la succession chronologique des visions finales (66-⁠80). En 19.11-⁠16, quatre participes parfaits passifs (<i>ēneōgmenon</i>, <i>peribeblēmenos</i>, <i>bebammenon</i>, <i>gegrammenon</i>) et le parfait <i>keklētai</i> dressent le portrait stable et majestueux du Roi qui revient. Au chapitre 20, l'aoriste indicatif actif <i>ezēsan</i> (de <i>zaō</i>) est employé de manière identique en 20.4 (pour les martyrs qui reviennent à la vie et règnent avec Christ) et en 20.5 (pour les autres morts qui ne reviennent pas à la vie avant l'achèvement des mille ans) : la symétrie verbale appuie une même valeur probablement ingressive de résurrection corporelle dans les deux versets (66-⁠74), tandis que le groupe <i>chilia etē</i> (« mille ans ») revient six fois en 20.2-⁠7 : trois fois à l'accusatif de durée (20.2, 4, 6) et trois fois au nominatif comme sujet du subjonctif aoriste passif <i>telesthē</i> (20.3, 5, 7), l'article défini <i>ta chilia etē</i> (20.3, 5, 6, 7) renvoyant anaphoriquement à la période précise déjà nommée en 20.2.</dd></div><div><dt>Apocalypse 22.6-⁠20</dt><dd>L'épilogue ferme le livre en incluant le prologue mot pour mot : <i>deixai tois doulois autou ha dei genesthai en tachei</i> (22.6, identique à 1.1) et <i>makarios ho tērōn tous logous tēs prophēteias</i> (22.7, en écho à 1.3). En 22.18-⁠19, les deux propositions conditionnelles éventuelles (<i>ean tis</i> + subjonctif aoriste <i>epithē</i> et <i>aphelē</i>) débouchent sur deux futurs indicatifs solennels (<i>epithēsei</i> et <i>aphelei</i>). Enfin, le triple présent indicatif <i>erchomai tachy</i> (« je viens bientôt », 22.7, 12, 20), à valeur probablement futuriste exprimant la certitude et l'imminence du retour, suscite l'impératif présent priant <i>Amēn, erchou, Kyrie Iēsou</i> (22.20).</dd></div></dl></div></div>
+</article>
+<div class="divider" aria-hidden="true"><span>◆</span></div>
+<article class="section reveal" id="mots-cles">
+<header class="sec-head"><p class="kicker">Vocabulaire</p><h2 class="sec-title">Étude des mots-clés</h2><p class="ref">Cinq mots-clés</p></header>
+<p class="lead">Cinq mots portent le poids théologique du passage. Le sens vient du lexique; les versions montrent des rendus, non le sens.</p><nav class="mots-index" aria-label="Mots étudiés"><a href="#mot-1">Révélation</a><a href="#mot-2">Agneau</a><a href="#mot-3">vaincra</a><a href="#mot-4">trône</a><a href="#mot-5">adorer</a></nav><p class="mots-legende">Traductions comparées : en relief, les versions qui s'écartent de la NEG79.</p><div class="mots-cartes"><article class="mot" id="mot-1"><header class="mot__tete"><h3 class="mot__fr">Révélation</h3><p class="mot__translit">apokalypsis</p></header><p class="mot__sens"><span class="mot__label">Sens littéral</span>dévoilement, mise à nu, manifestation</p><p class="mot__champ"><span class="mot__label">Lexique · Thayer</span>Thayer (G602; 1 occurrence dans l'Apocalypse, en 1.1; 18 dans le NT) distingue deux grands emplois : 1) au propre, le fait de découvrir ou mettre à nu (1 S 20.30); 2a) au figuré, la communication ou le dévoilement d'une vérité divine auparavant cachée, donnée par Dieu ou par le Christ élevé (Ép 1.17; 3.3; Ga 1.12), et il range expressément Apocalypse 1.1 sous cette rubrique comme « révélation des choses futures relatives à la consommation du royaume divin » (trad.); 2b) la manifestation publique et visible de réalités ou de personnes jadis soustraites au regard, en particulier l'apparition glorieuse du Seigneur Jésus lors de son retour (1 Co 1.7; 2 Th 1.7; 1 P 1.7, 13; 4.13).<span class="mot__label" style="margin-top:.9rem">Lecture retenue</span>MacArthur part du sens fondamental établi par Thayer : « ôter le couvercle, découvrir, dévoiler, révéler » (66-⁠1, trad.; introduction de la <i>MacArthur Study Bible</i>). Alors que l'usage moderne associe souvent « apocalypse » à l'obscurité ou au désastre, le mot annonce au contraire une clarté destinée aux serviteurs de Christ : ce que le reste de l'Écriture n'évoquait qu'en esquisse est désormais mis en pleine lumière, à commencer par la personne et la victoire finale de Jésus-Christ (66-⁠1, 66-⁠87). Lecture pleinement conforme aux sens 2a et 2b de Thayer.</p><ul class="mot__trad" aria-label="Traductions comparées"><li><b>S21</b> Révélation (1.1)</li><li><b>NEG79</b> Révélation (1.1)</li><li><b>Darby</b> Révélation (1.1)</li><li><b>LSG</b> Révélation (1.1)</li><li><b>NBS</b> Révélation (1.1)</li></ul></article><article class="mot" id="mot-2"><header class="mot__tete"><h3 class="mot__fr">Agneau</h3><p class="mot__translit">arnion</p></header><p class="mot__sens"><span class="mot__label">Sens littéral</span>petit agneau, agneau</p><p class="mot__champ"><span class="mot__label">Lexique · Thayer</span>Thayer (G721; 29 occurrences dans l'Apocalypse : 28 pour Christ et 1 en 13.11 pour les cornes de la seconde bête; seul autre emploi dans le NT en Jn 21.15 pour les brebis de Jésus) définit ce substantif neutre comme un diminutif de <i>arēn</i> signifiant « un petit agneau, un agneau » (13.11). Appliqué à Christ avec l'article (<i>to arnion</i>, très fréquent dans l'Apocalypse, par exemple en 5.6, 8, 12), Thayer précise qu'il désigne Christ « souffrant innocemment et mourant pour expier les péchés des hommes » (trad.), en lien avec la Septante (Jr 11.19; Ps 114.4, 6 / 113.4, 6 LXX) et Josèphe.<span class="mot__label" style="margin-top:.9rem">Lecture retenue</span>MacArthur souligne la surprise dramatique de 5.5-⁠6 : Jean entend annoncer le Lion de Juda et voit s'avancer <i>arnion</i>, « non seulement le mot pour agneau, mais le diminutif pour un petit agneau, un agneau familier » (66-⁠21, trad.), rappelant l'agneau pascal gardé au sein du foyer avant l'immolation (Ex 12). Il relève surtout le paradoxe de 5.6 : l'Agneau est debout et vivant tout en portant encore les traces visibles de son immolation, réunissant ainsi dans tout le livre la douceur du sacrifice expiatoire et la majesté redoutable du juge et du souverain (6.16; 17.14; 22.3; 66-⁠21). L'accent sur l'agneau familier du foyer prolonge le sens diminutif noté par Thayer comme illustration pastorale, le sens théologique central restant celui du sacrifice expiatoire.</p><ul class="mot__trad" aria-label="Traductions comparées"><li class="ecart"><b>S21</b> agneau (5.6, 13.11) / Agneau (5.12)</li><li><b>NEG79</b> Agneau (5.6, 12) / agneau (13.11)</li><li class="ecart"><b>Darby</b> agneau (5.6, 13.11) / Agneau (5.12)</li><li class="ecart"><b>LSG</b> agneau (5.6, 12, 13.11)</li><li class="ecart"><b>NBS</b> agneau (5.6, 12, 13.11)</li></ul></article><article class="mot" id="mot-3"><header class="mot__tete"><h3 class="mot__fr">vaincra</h3><p class="mot__translit">nikaō (nikōnti / enikēsen)</p></header><p class="mot__sens"><span class="mot__label">Sens littéral</span>vaincre, remporter la victoire, triompher</p><p class="mot__champ"><span class="mot__label">Lexique · Thayer</span>Thayer (G3528; 17 occurrences dans l'Apocalypse sur 28 dans tout le NT) distingue : a) en emploi absolu, remporter la victoire : de Christ vainqueur de ses ennemis (Thayer cite 3.21 et 6.2, tandis que MacArthur en 66-⁠23 identifie le cavalier de 6.2 à l'Antéchrist) et ayant vaincu de manière à détenir le droit et le pouvoir d'ouvrir le livre (5.5), et des chrétiens qui « tiennent ferme leur foi jusqu’à la mort contre la puissance de leurs ennemis, leurs tentations et leurs persécutions » (2.7, 11, 17, 26; 3.5, 12, 21; 21.7; avec <i>ek tou thēriou</i> en 15.2 : sortir vainqueur du pouvoir de la bête, trad.); b) avec objet direct, vaincre par la force (la bête contre les témoins ou les saints en 11.7 et 13.7; l'Agneau contre la coalition des rois en 17.14) ou triompher de l'adversaire par la constance chrétienne (le diable en 12.11 par le sang de l'Agneau et le témoignage, en écho à 1 Jn 2.13; 4.4; 5.4-⁠5).<span class="mot__label" style="margin-top:.9rem">Lecture retenue</span>MacArthur refuse de restreindre le « vainqueur » des sept lettres et de 21.7 à une élite spirituelle parmi les chrétiens : en rapprochant directement ces textes de 1 Jean 5.4-⁠5 du même apôtre, il enseigne que le vainqueur désigne tout vrai croyant né de Dieu, dont la foi en Christ triomphe du monde et persévère jusqu'au bout (66-⁠6, 66-⁠84). Cette victoire des saints découle tout entière de la victoire déjà accomplie par le Lion et l'Agneau (3.21; 5.5; 12.11; 17.14). Lecture pleinement en accord avec Thayer et le corpus johannique.</p><ul class="mot__trad" aria-label="Traductions comparées"><li class="ecart"><b>S21</b> vainqueur (2.7, 3.21, 21.7) / ai vaincu (3.21) / a vaincu (5.5) / ont vaincu (12.11) / avaient vaincu (15.2) / vaincra (17.14)</li><li><b>NEG79</b> celui qui vaincra (2.7, 3.21, 21.7) / ai vaincu (3.21) / a vaincu (5.5) / ont vaincu (12.11) / avaient vaincu (15.2) / vaincra (17.14)</li><li class="ecart"><b>Darby</b> celui qui vaincra (2.7, 3.21, 21.7) / ai vaincu (3.21) / a vaincu (5.5) / ont vaincu (12.11) / avaient remporté la victoire (15.2) / vaincra (17.14)</li><li><b>LSG</b> celui qui vaincra (2.7, 3.21, 21.7) / ai vaincu (3.21) / a vaincu (5.5) / ont vaincu (12.11) / avaient vaincu (15.2) / vaincra (17.14)</li><li class="ecart"><b>NBS</b> vainqueur (2.7, 3.21, 21.7) / ai été vainqueur (3.21) / a été vainqueur (5.5) / ont vaincu (12.11) / vainqueurs (15.2) / vaincra (17.14)</li></ul></article><article class="mot" id="mot-4"><header class="mot__tete"><h3 class="mot__fr">trône</h3><p class="mot__translit">thronos</p></header><p class="mot__sens"><span class="mot__label">Sens littéral</span>trône, siège royal ou judiciaire; par métonymie, souveraineté</p><p class="mot__champ"><span class="mot__label">Lexique · Thayer</span>Thayer (G2362; 47 occurrences dans le SBLGNT de l'Apocalypse, soit les trois quarts des 62 emplois du NT; l'interlinéaire de Bible Hub en compte 48 parce qu'elle incorpore l'ajout du Textus Receptus <i>enōpion tou thronou tou Theou</i> en 14.5; équivalent habituel de l'hébreu <i>kissē'</i> dans la Septante) définit le mot comme le siège d'apparat d'un roi et, par métonymie, le pouvoir royal. Dans l'Apocalypse, Thayer classe ses emplois selon ses titulaires : Dieu, gouverneur suprême du monde (1.4; 3.21; 4.2-⁠6, 9-⁠10, etc.), le Messie associé à l'administration divine (3.21; 20.11; 22.3), les juges exerçant un tribunal (20.4), les anciens autour de Dieu (4.4; 11.16), et par usurpation Satan (2.13) ainsi que la bête (16.10; ailleurs dans le livre, en 13.2, c'est le dragon qui cède son trône à la bête).<span class="mot__label" style="margin-top:.9rem">Lecture retenue</span>MacArthur fait du trône le centre visuel et théologique de toute la section prophétique, notant dès le chapitre 4 que le terme revient treize fois en onze versets (66-⁠16). Contre l'illusion terrestre du « trône de Satan » (2.13) et du « trône de la bête » (13.2; 16.10), le trône fixe dans le ciel proclame que Dieu contrôle chaque sceau, chaque trompette et chaque coupe, qu'il jugera les morts au Grand Trône Blanc (20.11; 66-⁠77) et qu'au terme de l'histoire un unique « trône de Dieu et de l’Agneau » (22.1, 3) sera la source éternelle du fleuve de vie (66-⁠84). Lecture en plein accord avec Thayer.</p><ul class="mot__trad" aria-label="Traductions comparées"><li><b>S21</b> trône (1.4, 2.13, 4.2, 20.11, 22.3)</li><li><b>NEG79</b> trône (1.4, 2.13, 4.2, 20.11, 22.3)</li><li><b>Darby</b> trône (1.4, 2.13, 4.2, 20.11, 22.3)</li><li><b>LSG</b> trône (1.4, 2.13, 4.2, 20.11, 22.3)</li><li><b>NBS</b> trône (1.4, 2.13, 4.2, 20.11, 22.3)</li></ul></article><article class="mot" id="mot-5"><header class="mot__tete"><h3 class="mot__fr">adorer</h3><p class="mot__translit">proskyneō</p></header><p class="mot__sens"><span class="mot__label">Sens littéral</span>se prosterner en signe de révérence, rendre hommage, adorer</p><p class="mot__champ"><span class="mot__label">Lexique · Thayer</span>Thayer (G4352; 24 occurrences en 22 versets dans l'Apocalypse; équivalent fréquent de l'hébreu <i>hishtaḥăwāh</i>, « se prosterner », dans la Septante) décrit l'acte de tomber à genoux ou face contre terre en signe de révérence profonde, d'hommage ou de supplication. Dans l'Apocalypse, le verbe recouvre tout le conflit spirituel du livre : a) hommage humilié rendu devant les pieds des croyants de Philadelphie (3.9); b) culte rendu à Dieu et à l'Agneau dans le ciel et par les nations (4.10; 5.14; 7.11; 11.1, 16; 14.7; 15.4; 19.4, 10; 22.9), par contraste avec le culte idolâtre interdit aux anges (19.10; 22.8-⁠9) et l'adoration blasphématoire vouée aux démons, au dragon, à la bête et à son image (9.20; 13.4, 8, 12, 15; 14.9, 11; 16.2; 19.20; 20.4).<span class="mot__label" style="margin-top:.9rem">Lecture retenue</span>MacArthur montre que l'Apocalypse est traversée par une question ultime : qui recevra l'adoration des créatures (66-⁠19, 66-⁠59, 66-⁠68)? Les êtres humains, créés adorateurs, se prosternent soit devant Dieu et l'Agneau, à l'exemple des vingt-quatre anciens qui se prosternent six fois devant le trône selon le relevé de MacArthur (4.10; 5.8, 14; 7.11; 11.16; 19.4; 66-⁠19, le texte grec employant <i>piptō</i> seul en 5.8 et <i>proskyneō</i> dans les cinq autres lieux), soit devant Satan et son Antéchrist (ch. 13). Deux fois, l'ange messager coupe court à la prosternation de Jean lui-même par l'ordre sans appel « Adore Dieu » (19.10; 22.9; 66-⁠68). Les écarts entre versions françaises (NEG79/LSG/S21 « adorer » contre Darby « rendre hommage / se prosterner » et NBS « se prosterner ») reflètent l'ampleur gestuelle et cultuelle du verbe établie par Thayer.</p><ul class="mot__trad" aria-label="Traductions comparées"><li class="ecart"><b>S21</b> se prosterner (3.9) / adorent (4.10) / adora (13.4) / adorez (14.7) / adorer (19.10, 22.8) / Adore (19.10, 22.9)</li><li><b>NEG79</b> se prosterner (3.9) / adorent (4.10) / adorèrent (13.4) / adorez (14.7) / adorer (19.10, 22.8) / Adore (19.10, 22.9)</li><li class="ecart"><b>Darby</b> se prosterner (3.9) / se prosterneront (4.10) / rendirent hommage (13.4) / rendez hommage (14.7) / rendre hommage (19.10, 22.8) / rends hommage (19.10, 22.9)</li><li><b>LSG</b> se prosterner (3.9) / adorent (4.10) / adorèrent (13.4) / adorez (14.7) / adorer (19.10, 22.8) / Adore (19.10, 22.9)</li><li class="ecart"><b>NBS</b> se prosterner (3.9) / se prosternent (4.10) / se prosterna (13.4) / prosternez-vous (14.7) / me prosterner (19.10, 22.8) / Prosterne-toi (19.10, 22.9)</li></ul></article></div>
+</article>
+<div class="divider" aria-hidden="true"><span>◆</span></div>
+<article class="section reveal" id="commentateurs">
+<header class="sec-head"><p class="kicker">Perspective MacArthur</p><h2 class="sec-title">Apports des commentateurs</h2><p class="ref">Apocalypse 1-⁠22</p></header>
+<div class="grille"><div class="grille__tete"><p class="lead">À travers quatre-vingt-sept prédications expositives prêchées sur plus de trois ans (66-⁠1 à 66-⁠87, de novembre 1991 à mars 1995), John MacArthur aborde l'Apocalypse comme le couronnement prophétique du Nouveau Testament : si les cinq premiers livres portent sur le passé de l'œuvre de Christ et de l'Église naissante, et les vingt et une épîtres sur la vie présente des croyants, l'Apocalypse dévoile « les choses qui doivent arriver bientôt » dans la gloire du retour de Jésus-Christ (66-⁠1). Sa méthode d'exposition demeure rigoureusement grammatico-historique et futuriste : le texte se lit dans son sens normal, en distinguant les symboles que l'Écriture explique elle-même des événements historiques à venir, avec un double versant inséparable que MacArthur résume dès l'ouverture : « Il y a un Agneau qui a été immolé, mais il y a aussi la colère de l’Agneau. Il y a un fleuve d’eau de la vie, mais il y a aussi un étang de feu » (66-⁠1, trad.).</p></div><aside class="grille__marge grille__marge--collante"><nav class="sommaire" aria-label="Dans cette section"><p class="sommaire__titre">Dans cette section</p><ol><li><a href="#t1-apocalypse-1-1-20-i-les-choses-que-tu-as-vues"><span class="sommaire__ref">Apocalypse 1.1-⁠20</span><span class="sommaire__lib">I. Les choses que tu as vues</span></a></li><li><a href="#t2-apocalypse-2-1-3-22-ii-les-choses-qui-sont"><span class="sommaire__ref">Apocalypse 2.1-⁠3.22</span><span class="sommaire__lib">II. Les choses qui sont</span></a></li><li><a href="#t3-apocalypse-4-1-5-14-iii-a-le-culte-dans-le-ciel"><span class="sommaire__ref">Apocalypse 4.1-⁠5.14</span><span class="sommaire__lib">III.A. Le culte dans le ciel</span></a></li><li><a href="#t4-apocalypse-6-1-18-24-iii-b-la-grande-tribulation"><span class="sommaire__ref">Apocalypse 6.1-⁠18.24</span><span class="sommaire__lib">III.B. La Grande Tribulation</span></a></li><li><a href="#t5-apocalypse-19-1-21-iii-c-le-retour-du-roi"><span class="sommaire__ref">Apocalypse 19.1-⁠21</span><span class="sommaire__lib">III.C. Le retour du Roi</span></a></li><li><a href="#t6-apocalypse-20-1-15-iii-d-e-le-millenium-et-le-grand-trone-blanc"><span class="sommaire__ref">Apocalypse 20.1-⁠15</span><span class="sommaire__lib">III.D-E. Le Millénium et le Grand Trône Blanc</span></a></li><li><a href="#t7-apocalypse-21-1-22-21-iii-f-l-etat-eternel-et-l-epilogue"><span class="sommaire__ref">Apocalypse 21.1-⁠22.21</span><span class="sommaire__lib">III.F. L'État éternel et l'épilogue</span></a></li></ol></nav><details class="sources"><summary><span class="sources__niveau">Niveau 1</span>Sources de l'exposition : 87 sermons Grace to You</summary><div class="sources__corps"><p>Niveau 1 : quatre-vingt-sept sermons Grace to You sur Apocalypse 1.1 à 22.21 (66-⁠1 à 66-⁠87, du 10 novembre 1991 au 19 mars 1995) et introduction de la MacArthur Study Bible</p><div class="table-wrap"><table class="mots"><thead><tr><th scope="col">Code</th><th scope="col">Sermon</th><th scope="col">Passage</th></tr></thead><tbody><tr><th scope="row"><span class="mot-fr">66-1</span></th><td><a href="https://www.gty.org/sermons/66-1" target="_blank" rel="noopener">Back to the Future, Part 1</a></td><td>Ap 1.1a</td></tr><tr><th scope="row"><span class="mot-fr">66-2</span></th><td><a href="https://www.gty.org/sermons/66-2" target="_blank" rel="noopener">Back to the Future, Part 2</a></td><td>Ap 1.1b-6</td></tr><tr><th scope="row"><span class="mot-fr">66-3</span></th><td><a href="https://www.gty.org/sermons/66-3" target="_blank" rel="noopener">The Certainty of the Second Coming</a></td><td>Ap 1.7-⁠8</td></tr><tr><th scope="row"><span class="mot-fr">66-4</span></th><td><a href="https://www.gty.org/sermons/66-4" target="_blank" rel="noopener">The Vision of the Glorified Son, Part 1</a></td><td>Ap 1.9-⁠17a</td></tr><tr><th scope="row"><span class="mot-fr">66-5</span></th><td><a href="https://www.gty.org/sermons/66-5" target="_blank" rel="noopener">The Vision of the Glorified Son, Part 2</a></td><td>Ap 1.17-⁠19</td></tr><tr><th scope="row"><span class="mot-fr">66-6</span></th><td><a href="https://www.gty.org/sermons/66-6" target="_blank" rel="noopener">Ephesus: When Love Grows Cold</a></td><td>Ap 2.1-⁠7</td></tr><tr><th scope="row"><span class="mot-fr">66-7</span></th><td><a href="https://www.gty.org/sermons/66-7" target="_blank" rel="noopener">Smyrna: The Suffering Church</a></td><td>Ap 2.8-⁠11</td></tr><tr><th scope="row"><span class="mot-fr">66-8</span></th><td><a href="https://www.gty.org/sermons/66-8" target="_blank" rel="noopener">Pergamos: The Church at Satan's Throne</a></td><td>Ap 2.12-⁠17</td></tr><tr><th scope="row"><span class="mot-fr">66-9</span></th><td><a href="https://www.gty.org/sermons/66-9" target="_blank" rel="noopener">Thyatira: The Church That Tolerates Sin, Part 1</a></td><td>Ap 2.18-⁠20</td></tr><tr><th scope="row"><span class="mot-fr">66-10</span></th><td><a href="https://www.gty.org/sermons/66-10" target="_blank" rel="noopener">Thyatira: The Church That Tolerates Sin Part 2</a></td><td>Ap 2.18-⁠29</td></tr><tr><th scope="row"><span class="mot-fr">66-11</span></th><td><a href="https://www.gty.org/sermons/66-11" target="_blank" rel="noopener">Sardis: The Dead Church</a></td><td>Ap 3.1-⁠6</td></tr><tr><th scope="row"><span class="mot-fr">66-12</span></th><td><a href="https://www.gty.org/sermons/66-12" target="_blank" rel="noopener">Philadelphia: The Faithful Church, Part 1</a></td><td>Ap 3.7</td></tr><tr><th scope="row"><span class="mot-fr">66-13</span></th><td><a href="https://www.gty.org/sermons/66-13" target="_blank" rel="noopener">Philadelphia: The Faithful Church, Part 2</a></td><td>Ap 3.7-⁠13</td></tr><tr><th scope="row"><span class="mot-fr">66-14</span></th><td><a href="https://www.gty.org/sermons/66-14" target="_blank" rel="noopener">Laodicea: The Lukewarm Church, Part 1</a></td><td>Ap 3.14-⁠18</td></tr><tr><th scope="row"><span class="mot-fr">66-15</span></th><td><a href="https://www.gty.org/sermons/66-15" target="_blank" rel="noopener">Laodicea: The Lukewarm Church, Part 2</a></td><td>Ap 3.19-⁠22</td></tr><tr><th scope="row"><span class="mot-fr">66-16</span></th><td><a href="https://www.gty.org/sermons/66-16" target="_blank" rel="noopener">A Trip to Heaven, Part 1</a></td><td>Ap 4.1-⁠3</td></tr><tr><th scope="row"><span class="mot-fr">66-17</span></th><td><a href="https://www.gty.org/sermons/66-17" target="_blank" rel="noopener">A Trip to Heaven, Part 2</a></td><td>Ap 4.4-⁠6</td></tr><tr><th scope="row"><span class="mot-fr">66-18</span></th><td><a href="https://www.gty.org/sermons/66-18" target="_blank" rel="noopener">A Trip to Heaven, Part 3</a></td><td>Ap 4.6b-11</td></tr><tr><th scope="row"><span class="mot-fr">66-19</span></th><td><a href="https://www.gty.org/sermons/66-19" target="_blank" rel="noopener">A Trip to Heaven, Part 4</a></td><td>Ap 4.8-⁠11</td></tr><tr><th scope="row"><span class="mot-fr">66-20</span></th><td><a href="https://www.gty.org/sermons/66-20" target="_blank" rel="noopener">A Vision of the Lamb, Part 1</a></td><td>Ap 5.1-⁠4</td></tr><tr><th scope="row"><span class="mot-fr">66-21</span></th><td><a href="https://www.gty.org/sermons/66-21" target="_blank" rel="noopener">A Vision of the Lamb, Part 2</a></td><td>Ap 5.5-⁠8</td></tr><tr><th scope="row"><span class="mot-fr">66-22</span></th><td><a href="https://www.gty.org/sermons/66-22" target="_blank" rel="noopener">A Vision of the Lamb, Part 3</a></td><td>Ap 5.8-⁠14</td></tr><tr><th scope="row"><span class="mot-fr">66-23</span></th><td><a href="https://www.gty.org/sermons/66-23" target="_blank" rel="noopener">The Coming of World Peace</a></td><td>Ap 6.1-⁠2</td></tr><tr><th scope="row"><span class="mot-fr">66-24</span></th><td><a href="https://www.gty.org/sermons/66-24" target="_blank" rel="noopener">The Beginning of the End</a></td><td>Ap 6.3-⁠8</td></tr><tr><th scope="row"><span class="mot-fr">66-25</span></th><td><a href="https://www.gty.org/sermons/66-25" target="_blank" rel="noopener">God's Great Day of Wrath</a></td><td>Ap 6.9-⁠11</td></tr><tr><th scope="row"><span class="mot-fr">66-26</span></th><td><a href="https://www.gty.org/sermons/66-26" target="_blank" rel="noopener">Fear of the Wrath to Come, Part 1</a></td><td>Ap 6.12-⁠14</td></tr><tr><th scope="row"><span class="mot-fr">66-27</span></th><td><a href="https://www.gty.org/sermons/66-27" target="_blank" rel="noopener">Fear of the Wrath to Come, Part 2</a></td><td>Ap 6.15-⁠17</td></tr><tr><th scope="row"><span class="mot-fr">66-28</span></th><td><a href="https://www.gty.org/sermons/66-28" target="_blank" rel="noopener">Survivors of the Wrath of God</a></td><td>Ap 7.1-⁠8</td></tr><tr><th scope="row"><span class="mot-fr">66-29</span></th><td><a href="https://www.gty.org/sermons/66-29" target="_blank" rel="noopener">Tribulation Saints, Part 1</a></td><td>Ap 7.9-⁠12</td></tr><tr><th scope="row"><span class="mot-fr">66-30</span></th><td><a href="https://www.gty.org/sermons/66-30" target="_blank" rel="noopener">Tribulation Saints, Part 2</a></td><td>Ap 7.13-⁠17</td></tr><tr><th scope="row"><span class="mot-fr">66-31</span></th><td><a href="https://www.gty.org/sermons/66-31" target="_blank" rel="noopener">The Seventh Seal</a></td><td>Ap 8.1-⁠5</td></tr><tr><th scope="row"><span class="mot-fr">66-32</span></th><td><a href="https://www.gty.org/sermons/66-32" target="_blank" rel="noopener">Divine Destruction of Earth's Ecology</a></td><td>Ap 8.6-⁠13</td></tr><tr><th scope="row"><span class="mot-fr">66-33</span></th><td><a href="https://www.gty.org/sermons/66-33" target="_blank" rel="noopener">Hell on Earth</a></td><td>Ap 9.1-⁠12</td></tr><tr><th scope="row"><span class="mot-fr">66-34</span></th><td><a href="https://www.gty.org/sermons/66-34" target="_blank" rel="noopener">Satanic Slaughter</a></td><td>Ap 9.13-⁠21</td></tr><tr><th scope="row"><span class="mot-fr">66-35</span></th><td><a href="https://www.gty.org/sermons/66-35" target="_blank" rel="noopener">When God Breaks His Silence</a></td><td>Ap 10.1-⁠11</td></tr><tr><th scope="row"><span class="mot-fr">66-36</span></th><td><a href="https://www.gty.org/sermons/66-36" target="_blank" rel="noopener">Two Witnesses, Part 1</a></td><td>Ap 11.1-⁠2</td></tr><tr><th scope="row"><span class="mot-fr">66-37</span></th><td><a href="https://www.gty.org/sermons/66-37" target="_blank" rel="noopener">Two Witnesses, Part 2</a></td><td>Ap 11.3-⁠6</td></tr><tr><th scope="row"><span class="mot-fr">66-38</span></th><td><a href="https://www.gty.org/sermons/66-38" target="_blank" rel="noopener">Two Witnesses, Part 3</a></td><td>Ap 11.7-⁠14</td></tr><tr><th scope="row"><span class="mot-fr">66-39</span></th><td><a href="https://www.gty.org/sermons/66-39" target="_blank" rel="noopener">The Seventh Trumpet, Part 1</a></td><td>Ap 11.14-⁠17</td></tr><tr><th scope="row"><span class="mot-fr">66-40</span></th><td><a href="https://www.gty.org/sermons/66-40" target="_blank" rel="noopener">The Seventh Trumpet, Part 2</a></td><td>Ap 11.14-⁠19</td></tr><tr><th scope="row"><span class="mot-fr">66-41</span></th><td><a href="https://www.gty.org/sermons/66-41" target="_blank" rel="noopener">The War of the Ages, Part 1</a></td><td>Ap 12.1-⁠6</td></tr><tr><th scope="row"><span class="mot-fr">66-42</span></th><td><a href="https://www.gty.org/sermons/66-42" target="_blank" rel="noopener">The War of the Ages, Part 2</a></td><td>Ap 12.7-⁠12</td></tr><tr><th scope="row"><span class="mot-fr">66-43</span></th><td><a href="https://www.gty.org/sermons/66-43" target="_blank" rel="noopener">The War of the Ages, Part 3</a></td><td>Ap 12.13-⁠17</td></tr><tr><th scope="row"><span class="mot-fr">66-44</span></th><td><a href="https://www.gty.org/sermons/66-44" target="_blank" rel="noopener">The Beast Out of the Sea, Part 1</a></td><td>Ap 13.1</td></tr><tr><th scope="row"><span class="mot-fr">66-45</span></th><td><a href="https://www.gty.org/sermons/66-45" target="_blank" rel="noopener">The Beast Out of the Sea, Part 2</a></td><td>Ap 13.1-⁠4</td></tr><tr><th scope="row"><span class="mot-fr">66-46</span></th><td><a href="https://www.gty.org/sermons/66-46" target="_blank" rel="noopener">The Beast Out of the Sea, Part 3</a></td><td>Ap 13.5-⁠10</td></tr><tr><th scope="row"><span class="mot-fr">66-47</span></th><td><a href="https://www.gty.org/sermons/66-47" target="_blank" rel="noopener">The Final False Prophet, Part 1</a></td><td>Ap 13.11-⁠14</td></tr><tr><th scope="row"><span class="mot-fr">66-48</span></th><td><a href="https://www.gty.org/sermons/66-48" target="_blank" rel="noopener">The Final False Prophet, Part 2</a></td><td>Ap 13.15-⁠18</td></tr><tr><th scope="row"><span class="mot-fr">66-49</span></th><td><a href="https://www.gty.org/sermons/66-49" target="_blank" rel="noopener">Triumphant Saints, Part 1</a></td><td>Ap 14.1</td></tr><tr><th scope="row"><span class="mot-fr">66-50</span></th><td><a href="https://www.gty.org/sermons/66-50" target="_blank" rel="noopener">Triumphant Saints, Part 2</a></td><td>Ap 14.2-⁠5</td></tr><tr><th scope="row"><span class="mot-fr">66-51</span></th><td><a href="https://www.gty.org/sermons/66-51" target="_blank" rel="noopener">Angelic Messengers</a></td><td>Ap 14.6-⁠11</td></tr><tr><th scope="row"><span class="mot-fr">66-52</span></th><td><a href="https://www.gty.org/sermons/66-52" target="_blank" rel="noopener">Blessed Are the Dead</a></td><td>Ap 14.12-⁠13</td></tr><tr><th scope="row"><span class="mot-fr">66-53</span></th><td><a href="https://www.gty.org/sermons/66-53" target="_blank" rel="noopener">The Final Reaping of the Earth</a></td><td>Ap 14.14-⁠20</td></tr><tr><th scope="row"><span class="mot-fr">66-54</span></th><td><a href="https://www.gty.org/sermons/66-54" target="_blank" rel="noopener">The Final Wrath of God, Part 1</a></td><td>Ap 15.1-⁠2</td></tr><tr><th scope="row"><span class="mot-fr">66-55</span></th><td><a href="https://www.gty.org/sermons/66-55" target="_blank" rel="noopener">The Final Wrath of God, Part 2</a></td><td>Ap 15.3-⁠8</td></tr><tr><th scope="row"><span class="mot-fr">66-56</span></th><td><a href="https://www.gty.org/sermons/66-56" target="_blank" rel="noopener">The Seven Bowl Judgments, Part 1</a></td><td>Ap 16.1-⁠11</td></tr><tr><th scope="row"><span class="mot-fr">66-57</span></th><td><a href="https://www.gty.org/sermons/66-57" target="_blank" rel="noopener">The Seven Bowl Judgment, Part 2</a></td><td>Ap 16.12-⁠16</td></tr><tr><th scope="row"><span class="mot-fr">66-58</span></th><td><a href="https://www.gty.org/sermons/66-58" target="_blank" rel="noopener">The Seven Bowl Judgment, Part 3</a></td><td>Ap 16.17-⁠21</td></tr><tr><th scope="row"><span class="mot-fr">66-59</span></th><td><a href="https://www.gty.org/sermons/66-59" target="_blank" rel="noopener">The Destruction of the Final World Religion, Part 1</a></td><td>Ap 17.1-⁠6</td></tr><tr><th scope="row"><span class="mot-fr">66-60</span></th><td><a href="https://www.gty.org/sermons/66-60" target="_blank" rel="noopener">The Destruction of the Final World Religion, Part 2</a></td><td>Ap 17.1-⁠6</td></tr><tr><th scope="row"><span class="mot-fr">66-61</span></th><td><a href="https://www.gty.org/sermons/66-61" target="_blank" rel="noopener">The Destruction of the Final World Religion, Part 3</a></td><td>Ap 17.7-⁠8</td></tr><tr><th scope="row"><span class="mot-fr">66-62</span></th><td><a href="https://www.gty.org/sermons/66-62" target="_blank" rel="noopener">The Destruction of the Final World Religion, Part 4</a></td><td>Ap 17.9-⁠18</td></tr><tr><th scope="row"><span class="mot-fr">66-63</span></th><td><a href="https://www.gty.org/sermons/66-63" target="_blank" rel="noopener">Babylon Is Fallen, Part 1</a></td><td>Ap 18.1-⁠2</td></tr><tr><th scope="row"><span class="mot-fr">66-64</span></th><td><a href="https://www.gty.org/sermons/66-64" target="_blank" rel="noopener">Babylon Is Fallen, Part 2</a></td><td>Ap 18.3-⁠8</td></tr><tr><th scope="row"><span class="mot-fr">66-65</span></th><td><a href="https://www.gty.org/sermons/66-65" target="_blank" rel="noopener">Babylon Is Fallen, Part 3</a></td><td>Ap 18.9-⁠24</td></tr><tr><th scope="row"><span class="mot-fr">66-66</span></th><td><a href="https://www.gty.org/sermons/66-66" target="_blank" rel="noopener">Heavenly Hallelujahs, Part 1</a></td><td>Ap 19.1-⁠6</td></tr><tr><th scope="row"><span class="mot-fr">66-67</span></th><td><a href="https://www.gty.org/sermons/66-67" target="_blank" rel="noopener">Heavenly Hallelujahs, Part 2</a></td><td>Ap 19.7-⁠10</td></tr><tr><th scope="row"><span class="mot-fr">66-68</span></th><td><a href="https://www.gty.org/sermons/66-68" target="_blank" rel="noopener">Heavenly Hallelujahs, Part 3</a></td><td>Ap 19.7-⁠10</td></tr><tr><th scope="row"><span class="mot-fr">66-69</span></th><td><a href="https://www.gty.org/sermons/66-69" target="_blank" rel="noopener">The Coming Earthly Kingdom of the Lord Jesus Christ</a></td><td>Ap 19.11-⁠20.15</td></tr><tr><th scope="row"><span class="mot-fr">66-70</span></th><td><a href="https://www.gty.org/sermons/66-70" target="_blank" rel="noopener">The Glorious Return of Jesus Christ, Part 1</a></td><td>Ap 19.11-⁠16</td></tr><tr><th scope="row"><span class="mot-fr">66-71</span></th><td><a href="https://www.gty.org/sermons/66-71" target="_blank" rel="noopener">The Glorious Return of Jesus Christ, Part 2</a></td><td>Ap 19.11-⁠16</td></tr><tr><th scope="row"><span class="mot-fr">66-72</span></th><td><a href="https://www.gty.org/sermons/66-72" target="_blank" rel="noopener">The Glorious Return of Jesus Christ, Part 3</a></td><td>Ap 19.17-⁠21</td></tr><tr><th scope="row"><span class="mot-fr">66-73</span></th><td><a href="https://www.gty.org/sermons/66-73" target="_blank" rel="noopener">The Coming Earthly Kingdom of the Lord Jesus Christ, Part 1</a></td><td>Ap 20</td></tr><tr><th scope="row"><span class="mot-fr">66-74</span></th><td><a href="https://www.gty.org/sermons/66-74" target="_blank" rel="noopener">The Coming Earthly Kingdom of the Lord Jesus Christ, Part 2</a></td><td>Ap 20.1-⁠5</td></tr><tr><th scope="row"><span class="mot-fr">66-75</span></th><td><a href="https://www.gty.org/sermons/66-75" target="_blank" rel="noopener">The Coming Earthly Kingdom of the Lord Jesus Christ, Part 3</a></td><td>Ap 20.6-⁠8</td></tr><tr><th scope="row"><span class="mot-fr">66-76</span></th><td><a href="https://www.gty.org/sermons/66-76" target="_blank" rel="noopener">The Coming Earthly Kingdom of the Lord Jesus Christ, Part 4</a></td><td>Ap 20.8-⁠10</td></tr><tr><th scope="row"><span class="mot-fr">66-77</span></th><td><a href="https://www.gty.org/sermons/66-77" target="_blank" rel="noopener">Man's Last Day in God's Court, Part 1</a></td><td>Ap 20.11-⁠12</td></tr><tr><th scope="row"><span class="mot-fr">66-78</span></th><td><a href="https://www.gty.org/sermons/66-78" target="_blank" rel="noopener">Man's Last Day in God's Court, Part 2</a></td><td>Ap 20.12-⁠13</td></tr><tr><th scope="row"><span class="mot-fr">66-79</span></th><td><a href="https://www.gty.org/sermons/66-79" target="_blank" rel="noopener">Man's Last Day in God's Court, Part 3</a></td><td>Ap 20.14-⁠15</td></tr><tr><th scope="row"><span class="mot-fr">66-80</span></th><td><a href="https://www.gty.org/sermons/66-80" target="_blank" rel="noopener">The New Heaven and the New Earth, Part 1</a></td><td>Ap 21.1-⁠3</td></tr><tr><th scope="row"><span class="mot-fr">66-81</span></th><td><a href="https://www.gty.org/sermons/66-81" target="_blank" rel="noopener">The New Heaven and the New Earth, Part 2</a></td><td>Ap 21.3</td></tr><tr><th scope="row"><span class="mot-fr">66-82</span></th><td><a href="https://www.gty.org/sermons/66-82" target="_blank" rel="noopener">The New Heaven and the New Earth, Part 3</a></td><td>Ap 21.4-⁠8</td></tr><tr><th scope="row"><span class="mot-fr">66-83</span></th><td><a href="https://www.gty.org/sermons/66-83" target="_blank" rel="noopener">The Capital City of Heaven, Part 1</a></td><td>Ap 21.9-⁠21</td></tr><tr><th scope="row"><span class="mot-fr">66-84</span></th><td><a href="https://www.gty.org/sermons/66-84" target="_blank" rel="noopener">The Capital City of Heaven, Part 2</a></td><td>Ap 21.22-⁠22.5</td></tr><tr><th scope="row"><span class="mot-fr">66-85</span></th><td><a href="https://www.gty.org/sermons/66-85" target="_blank" rel="noopener">The Believer's Immediate Response to Christ's Imminent Return</a></td><td>Ap 22.6-⁠12</td></tr><tr><th scope="row"><span class="mot-fr">66-86</span></th><td><a href="https://www.gty.org/sermons/66-86" target="_blank" rel="noopener">God's Last Invitation, Part 1</a></td><td>Ap 22.13-⁠17</td></tr><tr><th scope="row"><span class="mot-fr">66-87</span></th><td><a href="https://www.gty.org/sermons/66-87" target="_blank" rel="noopener">God's Last Invitation, Part 2</a></td><td>Ap 22.18-⁠21</td></tr></tbody></table></div></div></details></aside><div class="grille__texte"><div class="body"><h3 class="intertitre" id="t1-apocalypse-1-1-20-i-les-choses-que-tu-as-vues"><span class="intertitre__ref">Apocalypse 1.1-⁠20</span>I. Les choses que tu as vues</h3><p>Le prologue (1.1-⁠8) établit d'emblée l'origine divine, le caractère prophétique et la bénédiction attachée à la lecture, à l'écoute et à la mise en pratique du livre (1.1-⁠3; 66-⁠1, 66-⁠2). La salutation trinitaire (1.4-⁠5a) et la doxologie (1.5b-6) exaltent le Dieu éternel, les sept esprits devant le trône (plénitude du Saint-Esprit) et Jésus-Christ, qui nous aime et « nous a délivrés de nos péchés par son sang » (66-⁠2), avant d'annoncer la certitude visible de son retour sur les nuées d'après Daniel 7.13 et Zacharie 12.10 (1.7-⁠8; 66-⁠3). Sur Patmos (1.9-⁠18), Jean ne reçoit pas d'abord une vision lointaine mais celle de la gloire présente de Christ, Souverain Sacrificateur et Juge marchant au milieu des sept chandeliers (66-⁠4). Devant l'apôtre tombé comme mort, le Vivant pose sa main droite, affirme sa victoire sur la mort et dicte le plan inspiré de tout l'ouvrage en 1.19 : ce que tu as vu (ch. 1), ce qui est (ch. 2-⁠3, introduit par la clé de 1.20 sur les sept étoiles et les sept chandeliers, expliquée en 66-⁠4 et reprise en 66-⁠5), et ce qui doit arriver ensuite (ch. 4-⁠22; 66-⁠5).</p><h3 class="intertitre" id="t2-apocalypse-2-1-3-22-ii-les-choses-qui-sont"><span class="intertitre__ref">Apocalypse 2.1-⁠3.22</span>II. Les choses qui sont</h3><p>MacArthur lit les sept lettres comme des messages adressés à sept Églises historiques réelles d'Asie Mineure, fondées pour la plupart dans le sillage du ministère de Paul à Éphèse (66-⁠6), tout en y reconnaissant des portraits spirituels représentatifs des forces et des dangers de l'Église à travers toute l'ère chrétienne (introduction de la <i>MacArthur Study Bible</i>; 66-⁠6, 66-⁠13). Christ inspecte ses assemblées avec précision : il reprend Éphèse d'avoir abandonné son premier amour (66-⁠6), console Smyrne dans la persécution sans aucun reproche (66-⁠7), avertit Pergame et Thyatire contre le compromis doctrinal et moral des Nicolaïtes et de Jézabel (66-⁠8 à 66-⁠10), réveille Sardes qui a le renom de vivre mais est morte (66-⁠11), encourage Philadelphie fidèle à sa Parole (66-⁠12, 66-⁠13) et appelle Laodicée tiède à une repentance véritable (66-⁠14, 66-⁠15). Deux décisions d'interprétation structurantes ressortent de cette section : d'une part, « celui qui vaincra » (<i>ho nikōn</i>) désigne chaque vrai croyant né de Dieu (cf. 1 Jn 5.4-⁠5; 66-⁠6); d'autre part, en 3.10, la promesse de garder l'Église fidèle « à l’heure de la tentation » (<i>tēreō ek</i>, « hors de », et non <i>en</i> « dans » ni <i>dia</i> « à travers », rendu « de l’heure de l’épreuve » par Darby et NBS et « keep you from » dans la NASB en 66-⁠13) promet à l'Église véritable d'être délivrée avant la tribulation mondiale qui va éprouver les habitants de la terre (66-⁠13).</p><h3 class="intertitre" id="t3-apocalypse-4-1-5-14-iii-a-le-culte-dans-le-ciel"><span class="intertitre__ref">Apocalypse 4.1-⁠5.14</span>III.A. Le culte dans le ciel</h3><p>Avec la formule <i>Meta tauta</i> (« Après cela », 4.1), Jean franchit la porte ouverte dans le ciel et contemple la scène qui gouverne toute la suite : un trône fixe au centre de l'univers, cité treize fois en onze versets (66-⁠16). Autour de Celui qui siège dans une majesté indescriptible, les quatre êtres vivants (anges chérubins d'ordre supérieur) proclament sans cesse la sainteté trois fois répétée du Créateur (4.6-⁠8; 66-⁠18, 66-⁠19) et les vingt-quatre anciens jettent leurs couronnes devant le trône (4.9-⁠11; 66-⁠19). MacArthur reconnaît avec prudence qu'on ne peut dogmatiser absolument, mais retient comme décision d'interprétation la plus cohérente que ces vingt-quatre anciens représentent l'Église déjà enlevée, glorifiée et couronnée avant les jugements de la tribulation (66-⁠17). Au chapitre 5, Dieu tend le rouleau scellé de sept sceaux, que MacArthur identifie au titre de propriété de la terre devant être repris à l'usurpateur Satan (66-⁠20, 66-⁠23) : seul le Lion de la tribu de Juda, paru sous les traits de l'Agneau debout comme immolé, est digne de le prendre et de recevoir l'adoration universelle des rachetés et des myriades d'anges (5.5-⁠14; 66-⁠21, 66-⁠22).</p><h3 class="intertitre" id="t4-apocalypse-6-1-18-24-iii-b-la-grande-tribulation"><span class="intertitre__ref">Apocalypse 6.1-⁠18.24</span>III.B. La Grande Tribulation</h3><p>L'ouverture progressive du rouleau déploie la soixante-dixième et dernière semaine de Daniel (sept ans de jugement et de rédemption, 66-⁠28). Tout en restant mesuré sur les articulations fines (66-⁠31), MacArthur privilégie une structure chronologique télescopique : les six premiers sceaux (fausse paix de l'Antéchrist, guerre, famine, mort, cri des martyrs, secousse cosmique, ch. 6; 66-⁠23 à 66-⁠27) conduisent au septième sceau (8.1), d'où sortent les sept trompettes (ch. 8-⁠11; 66-⁠31 à 66-⁠40), et de la septième trompette (11.15) jaillissent les sept coupes finales qui achèvent la colère de Dieu (ch. 15-⁠16; 66-⁠39, 66-⁠54 à 66-⁠58). Trois interludes majeurs éclairent cette progression : au chapitre 7, Dieu scelle 144 000 témoins issus des douze tribus littérales d'Israël et rassemble une grande foule innombrable sauvée durant la tribulation (66-⁠28 à 66-⁠30); aux chapitres 10 et 11, l'ange fort annonce la fin du mystère de Dieu et les deux témoins prophétisent 1 260 jours à Jérusalem avant leur mort, leur résurrection et la proclamation de la septième trompette, où l'omission de « qui vient » en 11.17 marque l'arrivée effective du règne de Dieu (66-⁠35 à 66-⁠40); aux chapitres 12 à 14, le livre dévoile les acteurs invisibles et visibles du conflit cosmique : Israël (la femme), le Messie (l'enfant mâle), Satan précipité sur la terre (ch. 12; 66-⁠41 à 66-⁠43), puis le dragon posté sur le rivage (12.18 NEG79 / 13.1a NASB) suscitant l'Antéchrist (bête de la mer) et le faux prophète (bête de la terre, ch. 13; 66-⁠44 à 66-⁠48), auxquels répondent le triomphe des 144 000 sur Sion, la béatitude des martyrs (14.13) et la double moisson de jugement (ch. 14; 66-⁠49 à 66-⁠53). Après le déversement rapide des sept coupes jusqu'à Harmaguédon (ch. 15-⁠16; 66-⁠54 à 66-⁠58), les chapitres 17 et 18 détaillent la chute de l'empire babylonien final : décision d'interprétation structurante chez MacArthur, le chapitre 17 décrit Babylone religieuse (système mondial apostat détruit par l'Antéchrist à mi-tribulation pour imposer son propre culte), tandis que le chapitre 18 décrit Babylone politique et économique, capitale commerciale mondiale frappée en une heure par Dieu (66-⁠59 à 66-⁠65).</p><h3 class="intertitre" id="t5-apocalypse-19-1-21-iii-c-le-retour-du-roi"><span class="intertitre__ref">Apocalypse 19.1-⁠21</span>III.C. Le retour du Roi</h3><p>Quatre « Alléluia! » célestes célèbrent la justice de Dieu sur Babylone et l'arrivée des noces de l'Agneau, où la quatrième béatitude bénit les invités et où l'ange rappelle à Jean de n'adorer que Dieu (19.1-⁠10; 66-⁠66 à 66-⁠68). À partir de 19.11 s'ouvre le grand mouvement final que la charnière 66-⁠69 survole en six composantes continues jusqu'à 20.15 : le règne du Fils, l'écartement du serpent, le règne des saints, le retour de Satan, la révolte de la société humaine et la résurrection des pécheurs (66-⁠69). Dans les sermons 66-⁠70 à 66-⁠72, MacArthur détaille l'apparition corporelle et triomphante de Jésus-Christ sur le cheval blanc, nommé « la Parole de Dieu » et « Roi des rois et Seigneur des seigneurs », au vêtement teint du sang de ses ennemis (És 63.1-⁠3), anéantissant les armées coalisées par l'épée de sa bouche et jetant la bête et le faux prophète vivants dans l'étang de feu (19.11-⁠21).</p><h3 class="intertitre" id="t6-apocalypse-20-1-15-iii-d-e-le-millenium-et-le-grand-trone-blanc"><span class="intertitre__ref">Apocalypse 20.1-⁠15</span>III.D-E. Le Millénium et le Grand Trône Blanc</h3><p>Appliquant au chapitre 20 la même lecture normale et littérale qui gouverne tout le livre, MacArthur relève en 66-⁠73 que la durée « mille ans » revient six fois en six versets (20.2-⁠7) et que jamais dans l'Écriture un nombre associé au mot « an » n'est pris dans un sens purement abstrait : Christ règnera réellement mille ans sur une terre renouvelée, depuis Jérusalem sur le trône de David, accomplissant les promesses faites à Israël comme nation et étendant sa justice sur toutes les nations (66-⁠73). Satan est lié dans l'abîme (20.1-⁠3), les saints glorifiés (Église, saints de l'Ancien Testament et martyrs de la tribulation ressuscités, 20.4-⁠6) participent à la première résurrection et exercent un ministère royal et sacerdotal avec Christ, protégés de la seconde mort (cinquième béatitude, 20.6; 66-⁠74, 66-⁠75). La brève libération de Satan après les mille ans démasque l'incrédulité demeurée dans le cœur des descendants non régénérés nés durant le Royaume (révolte de Gog et Magog), immédiatement consumée par le feu du ciel tandis que le diable rejoint la bête et le faux prophète pour le tourment éternel (20.7-⁠10; 66-⁠76). Suit alors la scène la plus redoutable de l'Écriture (20.11-⁠15) : devant le Grand Trône Blanc, l'univers actuel s'efface et tous les morts non rachetés ressuscitent pour être jugés selon leurs œuvres consignées dans les livres et jetés dans l'étang de feu, la seconde mort, parce que leur nom n'est pas inscrit dans le livre de vie (66-⁠77 à 66-⁠79).</p><h3 class="intertitre" id="t7-apocalypse-21-1-22-21-iii-f-l-etat-eternel-et-l-epilogue"><span class="intertitre__ref">Apocalypse 21.1-⁠22.21</span>III.F. L'État éternel et l'épilogue</h3><p>Après la disparition du premier ciel et de la première terre, Dieu crée de nouveaux cieux et une nouvelle terre entièrement affranchis du péché, de la mort, des larmes et de toute malédiction (21.1-⁠8; 66-⁠80 à 66-⁠82). La Nouvelle Jérusalem, cité capitale du ciel, descend d'auprès de Dieu : dans le diptyque 66-⁠83 et 66-⁠84 (charnière couvrant 21.22-⁠22.5 puis revenant en conclusion sur 21.27), MacArthur en décrit la gloire cristalline, l'absence de temple parce que le Seigneur et l'Agneau en sont le sanctuaire, le fleuve d'eau de la vie coulant du trône unique de Dieu et de l'Agneau, l'arbre de vie et la communion face à face des rachetés, tandis que rien de souillé n'y entrera jamais (21.27). L'épilogue (22.6-⁠21) appelle deux réponses immédiates devant le retour imminent du Seigneur (« Voici, je viens bientôt » en 22.7 et 22.12, puis « Oui, je viens bientôt » en 22.20) : des croyants, l'obéissance, l'adoration exclusive de Dieu, la proclamation et le service fidèle (22.6-⁠12; 66-⁠85); des incroyants, l'accueil de la dernière invitation évangélique gratuite (« que celui qui veut prenne de l’eau de la vie, gratuitement », 22.17), motivée par la gloire de Christ, l'exclusivité du ciel réservé à ceux qui lavent leurs robes dans son sang (septième béatitude, 22.14-⁠15; 66-⁠86, 66-⁠87) et l'autorité inaltérable de la révélation désormais close (22.18-⁠19; 66-⁠87). Le canon entier s'achève sur la prière ardente de l'Église (« Amen! Viens, Seigneur Jésus! ») et sur un dernier mot qui résume tout l'Évangile : « la grâce » (22.20-⁠21; 66-⁠87).</p></div><p class="marge__titre">Indices du texte</p><ul class="points"><li><b>Apocalypse 1.19 et 4.1.</b> La triple division dictée par Christ en 1.19 (« ce que tu as vu », « ce qui est », « ce qui doit arriver ensuite ») est expressément reprise par la formule <i>Meta tauta</i> en 4.1 (« je te ferai voir ce qui doit arriver dans la suite »), fournissant dans le texte même l'armature chronologique du livre.</li><li><b>Apocalypse 1.3; 11.6; 19.10; 22.7, 10, 18 et 19.</b> L'ouvrage se désigne sept fois comme « prophétie » (<i>prophēteia</i>) et clôt son message sur l'ordre « Ne scelle point les paroles de la prophétie de ce livre » (22.10), confirmant sa portée prédictive et son lien direct avec l'accomplissement futur.</li><li><b>Apocalypse 1.1-⁠3 et 22.6-⁠20.</b> Une inclusion lexicale stricte encadre tout l'ouvrage : Dieu envoie son ange montrer à ses serviteurs « les choses qui doivent arriver bientôt » (<i>ha dei genesthai en tachei</i>, 1.1 et 22.6), et les première et sixième béatitudes bénissent celui qui garde « les paroles de la prophétie » (1.3 et 22.7).</li><li><b>Apocalypse 4.2; 5.6; 8.1-⁠2; 11.15-⁠17; 15.1 et 16.17.</b> La centralité de <i>thronos</i> (47 occurrences dans le SBLGNT) et de <i>arnion</i> (29 occurrences) relie le culte céleste aux trois septénaires emboîtés : le septième sceau introduit les sept trompettes (8.1-⁠2), la septième trompette proclame le règne (avec omission de « qui vient » en 11.17) et les sept coupes achèvent la colère de Dieu (15.1; 16.17).</li><li><b>Apocalypse 19.11; 20.1-⁠7 et 21.1.</b> La séquence continue de <i>Kai eidon</i> (« Et je vis »), les six occurrences de <i>chilia etē</i> (« mille ans », 20.2-⁠7) et l'emploi parallèle du même verbe <i>ezēsan</i> en 20.4 et 20.5 ancrent dans le texte l'ordre successif : retour du Roi, règne de mille ans, jugement du Grand Trône Blanc et nouvelle création.</li><li><b>Apocalypse 1.3; 14.13; 16.15; 19.9; 20.6; 22.7 et 22.14.</b> Les sept béatitudes (<i>makarios</i>) jalonnent tous les grands mouvements du livre pour montrer que la révélation prophétique ne vise pas la spéculation, mais la vigilance, la persévérance dans la foi, l'adoration pure et la purification par le sang de l'Agneau.</li></ul></div></div>
+</article>
+<div class="divider" aria-hidden="true"><span>◆</span></div>
+<article class="section reveal" id="renvois">
+<header class="sec-head"><p class="kicker">Échos bibliques</p><h2 class="sec-title">Renvois et passages parallèles</h2><p class="ref">Huit passages</p></header>
+<p class="lead">Huit passages éclairent le texte.</p><div class="renvois"><article class="renvoi"><div class="renvoi__head"><span class="renvoi__ref">Daniel 7.9-⁠14 et Daniel 9.24-⁠27</span><span class="renvoi__tag">Citation ou allusion</span></div><p class="renvoi__desc">L'Apocalypse tisse de bout en bout les visions araméennes et hébraïques de Daniel, reprises dans une forme propre à Jean proche à la fois de l'hébreu/araméen massorétique et des versions grecques : les cheveux blancs comme la laine et la venue « sur les nuées des cieux » d'un « fils de l’homme » recevant « la domination, la gloire et le règne » (Dn 7.9, 13-⁠14; cf. Ap 1.7, 13-⁠14; 11.15; 14.14; 66-⁠3, 66-⁠39), les quatre bêtes et les dix cornes synthétisées dans la bête de la mer (Dn 7.3-⁠8, 23-⁠25; cf. Ap 13.1-⁠7; 66-⁠44), et la seconde moitié de la soixante-dixième semaine (Dn 9.27; cf. Ap 11.2-⁠3; 12.6, 14; 13.5). Dans le contexte source, Daniel rassure les exilés que le royaume du Très-Haut renversera tous les empires païens; Jean dévoile ce qui avait été scellé jusqu'au temps de la fin (Dn 12.4, 9; Ap 22.10).</p></article><article class="renvoi"><div class="renvoi__head"><span class="renvoi__ref">Zacharie 12.10 et Ésaïe 6.1-⁠3</span><span class="renvoi__tag">Citation ou allusion</span></div><p class="renvoi__desc">En Apocalypse 1.7, Jean reprend Zacharie 12.10 (« ils tourneront les regards vers moi, celui qu’ils ont percé ») en traduisant directement l'hébreu massorétique (<i>exekentēsan</i>, « ont percé », en accord exact avec Jn 19.37 et en s'écartant de la Septante qui lisait « ont outragé »), afin d'annoncer le deuil universel et la repentance d'Israël lors du retour visible du Messie (66-⁠3). En Apocalypse 4.8, le triple « Saint, saint, saint est le Seigneur Dieu, le Tout-Puissant » fait écho à la vision du trône d'Ésaïe 6.1-⁠3 dans une forme propre proche de l'hébreu massorétique et de la Septante : dans le contexte d'Ésaïe, cette sainteté fonde l'appel prophétique et le jugement; dans l'Apocalypse, elle ancre tous les jugements des chapitres 6 à 20 dans la sainteté absolue de Dieu (66-⁠19).</p></article><article class="renvoi"><div class="renvoi__head"><span class="renvoi__ref">Psaume 2.7-⁠9 et Ésaïe 63.1-⁠6</span><span class="renvoi__tag">Citation ou allusion</span></div><p class="renvoi__desc">L'Apocalypse reprend trois fois le Psaume 2.9 (Ap 2.27; 12.5; 19.15) en suivant le verbe de la Septante (<i>poimaneis</i>, « tu les paîtras », là où l'hébreu massorétique vocalisé lit « tu les briseras » avec les mêmes consonnes hébraïques) joint à la « verge de fer » et aux « vases d’argile » : le décret royal de Sion s'accomplit lors du règne messianique de Christ partagé avec les vainqueurs. En parallèle, Apocalypse 14.19-⁠20 et 19.13-⁠15 font allusion à Ésaïe 63.1-⁠6 (dans une forme propre en accord avec l'hébreu massorétique et la Septante : « J’ai été seul à fouler au pressoir », vêtements tachés de sang) : le guerrier divin venu d'Édom préfigure le retour du Roi des rois foulant la cuve de la colère de Dieu à Harmaguédon (66-⁠71).</p></article><article class="renvoi"><div class="renvoi__head"><span class="renvoi__ref">Ézéchiel 1.4-⁠28, Ézéchiel 38-⁠39 et Ézéchiel 47.1-⁠12</span><span class="renvoi__tag">Arrière-plan AT</span></div><p class="renvoi__desc">Ézéchiel fournit une large part de l'imagerie visionnaire de Jean : les quatre êtres vivants aux faces d'homme, de lion, de bœuf et d'aigle et l'arc-en-ciel autour du trône (Éz 1.10, 28; cf. Ap 4.3, 6-⁠8), le livre mangé doux à la bouche (Éz 2.8-⁠3.3; cf. Ap 10.9-⁠10), la marque protectrice sur le front (Éz 9.4; cf. Ap 7.3), la coalition de Gog et Magog (Éz 38.2; cf. Ap 20.8) et le fleuve sortant du sanctuaire bordé d'arbres portant du fruit chaque mois et des feuilles servant de remède (Éz 47.12; cf. Ap 22.1-⁠2).</p></article><article class="renvoi"><div class="renvoi__head"><span class="renvoi__ref">Exode 3.14, Exode 7-⁠12 et Exode 15.1-⁠18</span><span class="renvoi__tag">Arrière-plan AT</span></div><p class="renvoi__desc">La révélation du nom divin « Je suis celui qui suis » (Ex 3.14) éclaire la formule « celui qui est, qui était, et qui vient » (Ap 1.4, 8), tandis que les plaies d'Égypte (grêle, eaux changées en sang, ténèbres, sauterelles, ulcères, Ex 7-⁠12) et l'agneau pascal préfigurent les trompettes (ch. 8-⁠9), les coupes (ch. 16) et le salut par le sang de l'Agneau (5.6, 9; 66-⁠21). Devant la mer de verre, les vainqueurs unissent le cantique de Moïse (Ex 15.1-⁠2) au cantique de l'Agneau pour célébrer la délivrance définitive (15.3; 66-⁠55).</p></article><article class="renvoi"><div class="renvoi__head"><span class="renvoi__ref">Genèse 1-⁠3, Genèse 11.1-⁠9 et Ésaïe 65.17</span><span class="renvoi__tag">Arrière-plan AT</span></div><p class="renvoi__desc">Les deux derniers chapitres de l'Apocalypse répondent point par point à l'ouverture de la Genèse et à la promesse d'Ésaïe 65.17 (« Car je vais créer de nouveaux cieux Et une nouvelle terre ») : l'ancien serpent écrasé (Gn 3.15; Ap 12.9; 20.10), Babylone issue de la révolte de Babel jugée pour toujours (Gn 11.4; Ap 17-⁠18; 66-⁠59), la malédiction abolie et l'accès restauré à l'arbre de vie et au fleuve du paradis de Dieu (Gn 2.9; Ap 22.1-⁠3; 66-⁠84).</p></article><article class="renvoi"><div class="renvoi__head"><span class="renvoi__ref">Évangile selon Jean (1.1, 29; 19.37) et 1 Jean 5.4-⁠5</span><span class="renvoi__tag">Parallèle direct</span></div><p class="renvoi__desc">Les autres écrits de l'apôtre Jean confirment l'unité d'auteur et de théologie : seul le corpus johannique appelle Christ « la Parole » (Jn 1.1; Ap 19.13), le présente comme l'Agneau qui ôte le péché (Jn 1.29; Ap 5.6), rend Zacharie 12.10 par « celui qu’ils ont percé » (Jn 19.37; Ap 1.7) et définit en 1 Jean 5.4-⁠5 le « vainqueur » des sept lettres comme tout croyant né de Dieu dont la foi triomphe du monde (66-⁠6, 66-⁠84).</p></article><article class="renvoi"><div class="renvoi__head"><span class="renvoi__ref">Matthieu 24-⁠25, 1 Thessaloniciens 4.13-⁠5.11 et Deutéronome 4.2</span><span class="renvoi__tag">Parallèle direct</span></div><p class="renvoi__desc">Le discours du mont des Oliviers (Mt 24-⁠25) trace l'esquisse prophétique de la tribulation, de l'abomination de la désolation (Mt 24.15; 66-⁠46) et du retour glorieux du Fils de l'homme que déploient Apocalypse 6 à 19; 1 Thessaloniciens 4.13-⁠5.11 (spécialement 5.9 : « Dieu ne nous a pas destinés à la colère ») éclaire la promesse pré-tribulationnelle d'Apocalypse 3.10 (66-⁠13); enfin, Deutéronome 4.2, 12.32 et Proverbes 30.5-⁠6 forment le précédent canonique de l'avertissement de clôture en Apocalypse 22.18-⁠19 (66-⁠87).</p></article></div>
+</article>
+<div class="divider" aria-hidden="true"><span>◆</span></div>
+<article class="section reveal" id="themes">
+<header class="sec-head"><p class="kicker">Doctrine</p><h2 class="sec-title">Thèmes théologiques</h2><p class="ref">Cinq axes</p></header>
+<p class="lead">Pour chaque thème, ce que le texte affirme, puis ce qu'il demande à l'assemblée.</p><div class="themes"><section class="theme"><h3 class="theme__title">La gloire souveraine de Jésus-Christ, Agneau immolé et Roi des rois</h3><div class="theme__grid"><div class="theme__part"><p class="theme__label">Dans le texte</p><p>Dès la première ligne, le livre se présente comme la révélation de Jésus-Christ (1.1), « le témoin fidèle, le premier-né des morts, et le prince des rois de la terre » (1.5), le Premier et le Dernier, le Vivant qui tient les clés de la mort et du séjour des morts (1.17-⁠18). Au centre du ciel, le Lion de la tribu de Juda paraît comme un Agneau debout comme immolé, seul digne d'ouvrir le livre et de recevoir la même louange que Celui qui siège sur le trône (5.5-⁠14). À la fin de l'histoire, il revient comme « la Parole de Dieu » et « Roi des rois et Seigneur des seigneurs » (19.13, 16), partageant un unique trône avec Dieu dans la ville sainte (22.1, 3).</p></div><div class="theme__part"><p class="theme__label">Ancrage doctrinal</p><p>MacArthur fait de la personne et de la gloire de Christ le centre absolu du livre, unissant sa pleine déité, son œuvre sacrificielle par le sang, sa résurrection corporelle et sa souveraineté universelle (introduction de la <i>MacArthur Study Bible</i>; 66-⁠1, 66-⁠2, 66-⁠21, 66-⁠71). Rattachement : christologie (pleine déité, offices de prophète, prêtre et roi, expiation pénale substitutive, résurrection corporelle et retour en gloire) et théologie propre (Trinité) dans <i>Biblical Doctrine</i>.</p></div><div class="theme__part"><p class="theme__label">Révélation progressive</p><p>L'Agneau pascal d'Exode 12, le Serviteur souffrant d'Ésaïe 53, le Fils de l'homme de Daniel 7.13-⁠14 et le Roi du Psaume 2 convergent ici dans la révélation ultime de Jésus-Christ : Celui qui s'était abaissé dans l'Évangile selon Jean est désormais manifesté dans toute la splendeur que lui avait donnée le Père (Jn 17.5; Ap 1.12-⁠16; 19.11-⁠16).</p></div><div class="theme__part theme__part--app"><p class="theme__label">Pour votre assemblée</p><p>La prédication de l'Apocalypse ne doit jamais réduire le livre à un calendrier curieux : son premier effet pastoral est d'élever le regard de votre assemblée vers le Christ glorifié, seul digne d'adoration, afin que la crainte révérencieuse et la louange remplacent l'anxiété devant l'instabilité du monde (66-⁠4, 66-⁠19).</p></div></div></section><section class="theme"><h3 class="theme__title">La sainteté, la fidélité et la victoire de l'Église dans l'épreuve</h3><div class="theme__grid"><div class="theme__part"><p class="theme__label">Dans le texte</p><p>Christ marche au milieu des sept chandeliers d'or, connaît les œuvres, le travail, la persévérance et les fautes de chaque Église (2.1-⁠3.22), appelle à la repentance celle qui a laissé son premier amour (2.4-⁠5) ou qui est tiède (3.15-⁠19), exhorte les fidèles à rester fermes jusqu'à la mort pour recevoir la couronne de vie (2.10), promet de garder l'Église obéissante de l'heure de l'épreuve qui vient sur le monde entier (3.10) et assure à tout vainqueur l'héritage éternel (2.7; 3.21; 21.7). Durant la persécution, les saints vainquent l'accusateur « à cause du sang de l’Agneau et à cause de la parole de leur témoignage » (12.11) et lavent leurs robes pour entrer dans la ville (7.14; 22.14).</p></div><div class="theme__part"><p class="theme__label">Ancrage doctrinal</p><p>MacArthur montre que les chapitres 2 et 3 livrent le diagnostic permanent de Christ sur son Église locale, refusant à la fois le formalisme mort, la tolérance du péché et l'autosuffisance, tandis que les promesses aux vainqueurs attestent la fidélité durable de tout vrai croyant racheté par le sang de Christ (66-⁠6 à 66-⁠15, 66-⁠86). Rattachement : ecclésiologie (pureté, discipline et persévérance de l'Église locale) et sotériologie (justification par la foi seule, salut sous la seigneurie de Christ, sanctification progressive et persévérance des saints) dans <i>Biblical Doctrine</i>.</p></div><div class="theme__part"><p class="theme__label">Révélation progressive</p><p>Prolongeant les exhortations apostoliques des épîtres de Paul, de Pierre et de 1 Jean (1 Jn 5.4-⁠5), le Christ glorifié parle directement à ses Églises d'Asie Mineure avant que la vision ne les retrouve sous la figure de l'Épouse préparée pour les noces de l'Agneau (19.7-⁠9).</p></div><div class="theme__part theme__part--app"><p class="theme__label">Pour votre assemblée</p><p>L'obéissance que réclament les sept lettres et les sept béatitudes ne repose pas sur l'effort moraliste : elle coule de l'amour de Christ qui a délivré les siens par son sang (1.5), de la victoire acquise par l'Agneau (12.11) et de la Parole adressée par l'Esprit aux Églises (2.7).</p></div></div></section><section class="theme"><h3 class="theme__title">La souveraineté du trône, la colère de l'Agneau et le jugement dernier</h3><div class="theme__grid"><div class="theme__part"><p class="theme__label">Dans le texte</p><p>Du trône établi dans le ciel (4.2) partent les éclairs, les voix, les tonnerres et tous les décrets de jugement : les sceaux (ch. 6), les trompettes (ch. 8-⁠11) et les coupes où s'accomplit la colère de Dieu (15.1; ch. 16). Les habitants de la terre redoutent « la colère de l’Agneau » (6.16) sans toutefois se repentir de leurs idolâtries et de leurs crimes (9.20-⁠21; 16.9, 11). Babylone tombe sous le jugement divin (18.2, 8), la bête, le faux prophète et le diable sont jetés dans l'étang de feu et de soufre (19.20; 20.10), et devant le Grand Trône Blanc les morts sont jugés selon leurs œuvres et quiconque n'est pas trouvé écrit dans le livre de vie est jeté dans l'étang de feu, la seconde mort (20.11-⁠15).</p></div><div class="theme__part"><p class="theme__label">Ancrage doctrinal</p><p>MacArthur rappelle que la sainteté trois fois proclamée de Dieu (4.8) rend inévitable la punition juste et définitive du péché, de Satan et de toute rébellion impénitente : le châtiment de l'étang de feu est conscient, juste et éternel (66-⁠1, 66-⁠54, 66-⁠77 à 66-⁠79). Rattachement : théologie propre (sainteté, justice et souveraineté providentielle de Dieu) et eschatologie (jour du Seigneur, jugement final et châtiment conscient éternel des non-rachetés) dans <i>Biblical Doctrine</i>.</p></div><div class="theme__part"><p class="theme__label">Révélation progressive</p><p>Tous les jours du Seigneur annoncés par les prophètes de l'Ancien Testament (Ésaïe, Joël, Amos, Ézéchiel, Sophonie) et le jugement promis par Jésus en Matthieu 25 trouvent ici leur dénouement définitif, révélant l'endurcissement radical du cœur humain même sous des fléaux manifestes.</p></div><div class="theme__part theme__part--app"><p class="theme__label">Pour votre assemblée</p><p>La gravité du Grand Trône Blanc interdit toute légèreté dans l'évangélisation : l'Église qui sait que « le grand jour de sa colère est venu » (6.17) annonce sans adoucissement la réalité du jugement tout en relayant jusqu'au dernier verset l'appel gratuit de l'Esprit et de l'Épouse : « Viens. » (22.17; 66-⁠86, 66-⁠87).</p></div></div></section><section class="theme"><h3 class="theme__title">La fidélité des promesses à Israël, le règne de mille ans et la nouvelle création</h3><div class="theme__grid"><div class="theme__part"><p class="theme__label">Dans le texte</p><p>Au cœur de la tribulation, Dieu scelle 144 000 serviteurs issus des douze tribus des fils d'Israël (7.4-⁠8; 14.1) et protège la femme qui a enfanté le fils mâle appelé à paître toutes les nations avec une verge de fer (12.1-⁠6, 13-⁠16). À la septième trompette, le royaume du monde devient celui de notre Seigneur et de son Christ (11.15). Après son retour glorieux (19.11-⁠21), Satan est lié pour mille ans et les saints ressuscités règnent avec Christ durant mille ans (20.1-⁠6), avant l'avènement de nouveaux cieux, d'une nouvelle terre et de la Nouvelle Jérusalem où Dieu habite avec les hommes, essuie toute larme et abolit la mort et l'anathème (21.1-⁠5; 22.1-⁠5).</p></div><div class="theme__part"><p class="theme__label">Ancrage doctrinal</p><p>MacArthur expose ces textes selon le prémillénarisme dispensationaliste issu d'une lecture grammatico-historique constante : Dieu tient intégralement ses alliances envers l'Israël ethnique et national (ch. 7, 12, 14), enlève son Église avant la tribulation (3.10; 4.4), instaure après le retour visible de Christ un royaume terrestre littéral de mille ans centré à Jérusalem sur le trône de David (20.1-⁠10), puis inaugure l'État éternel où la nouvelle création demeure à jamais dans la présence immédiate de Dieu (21.1-⁠22.5; 66-⁠13, 66-⁠28, 66-⁠69, 66-⁠73, 66-⁠80 à 66-⁠84). Rattachement : eschatologie (distinction Israël et Église, enlèvement pré-tribulationnel, règne millénaire terrestre littéral, résurrection corporelle et État éternel) dans <i>Biblical Doctrine</i>.</p></div><div class="theme__part"><p class="theme__label">Révélation progressive</p><p>Les alliances abrahamique, davidique et nouvelle de l'Ancien Testament (Gn 12; 2 S 7; Jr 31; Éz 36-⁠37) et la promesse des nouveaux cieux (És 65.17; 2 P 3.13) trouvent leur accomplissement étagé dans le Millénium puis dans la Nouvelle Jérusalem, refermant l'arche canonique ouverte en Genèse 1-⁠3.</p></div><div class="theme__part theme__part--app"><p class="theme__label">Pour votre assemblée</p><p>La fidélité de Dieu envers Israël et envers chaque promesse de son calendrier prophétique fonde l'assurance du croyant aujourd'hui : celui qui n'abandonne aucune de ses paroles anciennes accomplira aussi jusqu'au bout sa promesse d'essuyer toute larme et de conduire les siens dans sa présence éternelle (21.3-⁠5; 66-⁠73, 66-⁠82).</p></div></div></section><section class="theme"><h3 class="theme__title">L'autorité, la véracité et la clôture de la parole prophétique</h3><div class="theme__grid"><div class="theme__part"><p class="theme__label">Dans le texte</p><p>La révélation est donnée par Dieu à Jésus-Christ, transmise par son ange à Jean et attestée comme « la parole de Dieu et le témoignage de Jésus-Christ » (1.1-⁠2). « Heureux celui qui lit et ceux qui entendent les paroles de la prophétie, et qui gardent les choses qui y sont écrites! » (1.3; cf. 22.7). À la fin du livre, l'ange déclare : « Ces paroles sont certaines et véritables » (22.6; cf. Celui qui siège sur le trône en 21.5) et ordonne de ne pas sceller le livre (22.10); l'épilogue prononce ensuite un avertissement solennel contre quiconque ajoute aux paroles de cette prophétie ou en retranche quelque chose (22.18-⁠19).</p></div><div class="theme__part"><p class="theme__label">Ancrage doctrinal</p><p>MacArthur montre que l'avertissement de 22.18-⁠19, qui fait écho à Deutéronome 4.2, 12.32 et Proverbes 30.5-⁠6, protège d'abord le texte intégral de l'Apocalypse et, parce que ce livre mène l'histoire rédemptrice jusqu'à l'État éternel, scelle la clôture définitive de la révélation écrite (66-⁠87). Rattachement : bibliologie (inspiration plénière verbale, inerrance, autorité, suffisance et clôture du canon des Écritures) dans <i>Biblical Doctrine</i>.</p></div><div class="theme__part"><p class="theme__label">Révélation progressive</p><p>De la loi confiée à Moïse (Dt 4.2) aux paroles éprouvées des sages (Pr 30.5-⁠6) et au témoignage apostolique du Nouveau Testament, la révélation progressive parvient à son terme achevé dans l'Apocalypse : plus aucune nouvelle révélation inspirée n'est à attendre avant le retour visible de Christ.</p></div><div class="theme__part theme__part--app"><p class="theme__label">Pour votre assemblée</p><p>Pour votre assemblée, la suffisance et la clôture de l'Écriture protègent contre toute prétention à de nouvelles prophéties extra-bibliques et appellent une soumission joyeuse et vigilante à toute la Parole écrite, éclairée par l'Esprit qui habite en chaque croyant (66-⁠85, 66-⁠87).</p></div></div></section></div>
+</article>
+<div class="divider" aria-hidden="true"><span>◆</span></div>
+<article class="section section--conclusion reveal" id="reflexion">
+<header class="sec-head"><p class="kicker">Vers la chaire</p><h2 class="sec-title">Pistes de réflexion</h2><p class="ref">Sept questions</p></header>
+<p class="lead">Non des réponses toutes faites, mais les tensions que la prédication devra tenir.</p><ol class="questions"><li>Le titre même du livre annonce un « dévoilement » de Jésus-Christ (1.1) assorti d'une bénédiction pour qui le lit, l'entend et le garde (1.3) : votre assemblée aborde-t-elle l'Apocalypse comme une énigme intimidante à réserver aux spécialistes, ou comme la révélation claire et vivifiante de son Seigneur glorifié (66-⁠1)?</li><li>Avant de dévoiler les jugements mondiaux des chapitres 6 à 18, Christ inspecte sept Églises réelles en reprenant l'amour refroidi, la tolérance doctrinale, le formalisme mort et la tiédeur satisfaite (ch. 2-⁠3) : quels diagnostics des sept lettres interpellent le plus directement votre assemblée aujourd'hui, sans esquiver les appels à la repentance?</li><li>Dans votre exposition des chapitres 4 à 22, comment garderez-vous constamment visible le trône céleste et l'Agneau immolé au centre de chaque scène, afin que l'étude des sceaux, des trompettes et des coupes nourrisse l'adoration plutôt que la simple curiosité chronologique (66-⁠16, 66-⁠21)?</li><li>L'Apocalypse réunit sans les affaiblir la colère redoutable de l'Agneau (6.16; ch. 16; 20.11-⁠15) et l'invitation gratuite de l'Évangile (22.17) : êtes-vous prêt à prêcher fidèlement le jugement du Grand Trône Blanc et l'étang de feu sans les atténuer, tout en laissant retentir la grâce qui clôt le livre (22.21; 66-⁠77, 66-⁠87)?</li><li>Sur plusieurs points de l'Apocalypse, le texte lui-même laisse place à des décisions d'interprétation précises que MacArthur expose avec arguments textuels (identité des vingt-quatre anciens en 4.4, articulation télescopique des septénaires en 8.1 et 11.15, distinction entre Babylone religieuse au ch. 17 et commerciale au ch. 18) : comment présenterez-vous ces points à votre assemblée en distinguant clairement ce que le texte affirme explicitement de ce que la synthèse exégétique déduit?</li><li>Les deux variantes majeures de 22.14 (« ceux qui lavent leurs robes ») et 22.19 (« de l’arbre de la vie ») touchent directement la compréhension de la grâce et de la sécurité du croyant : comment utiliserez-vous ces constats textuels vérifiés pour affermir la confiance de votre assemblée dans la fiabilité de l'Écriture et dans la suffisance du sang de Christ (66-⁠86, 66-⁠87)?</li><li>Le livre s'achève sur la promesse « Oui, je viens bientôt » et la prière « Amen! Viens, Seigneur Jésus! » (22.20) : quel principe passe de la vigilance demandée aux Églises persécutées d'Asie Mineure à la vie quotidienne de votre assemblée pour réveiller une attente active, sainte et missionnaire du retour de Christ (66-⁠85, 66-⁠87)?</li></ol>
+</article>
+
+</main>
+
+<footer class="footer">
+  <p class="footer__church">André-Guy Bruneau</p>
+  <p class="footer__line">Recherche exégétique · Apocalypse 1-⁠22 · 5 décembre 2026</p>
+  <p class="footer__line">Série «&nbsp;L'Apocalypse&nbsp;»</p>
+  <p class="footer__line">Citations bibliques : Nouvelle Édition de Genève 1979 (NEG)</p>
+  <p class="footer__line"><a href="Recherche-MacArthur-Apocalypse-1-22.pdf" target="_blank" rel="noopener">Version PDF&nbsp;↗</a></p>
+  <p class="footer__sdg">Soli Deo Gloria</p>
+</footer>
+
+<script>
+  // Barre de progression de lecture
+  var progress = document.getElementById('progress');
+  var navProgress = document.getElementById('navProgress');
+  var nav = document.getElementById('nav');
+  var hero = document.getElementById('hero');
+
+  function onScroll(){
+    var h = document.documentElement;
+    var max = h.scrollHeight - h.clientHeight;
+    var pct = max > 0 ? (h.scrollTop || document.body.scrollTop) / max * 100 : 0;
+    progress.style.width = pct + '%';
+    if (navProgress) navProgress.style.width = pct + '%';
+  }
+  window.addEventListener('scroll', onScroll, {passive:true});
+  onScroll();
+
+  // Apparition de la navigation après le hero
+  if ('IntersectionObserver' in window){
+    var navObs = new IntersectionObserver(function(entries){
+      entries.forEach(function(e){
+        if (e.isIntersecting) nav.classList.remove('show');
+        else nav.classList.add('show');
+      });
+    }, {rootMargin:'-70px 0px 0px 0px'});
+    navObs.observe(hero);
+
+    // Révélation au défilement
+    var revObs = new IntersectionObserver(function(entries){
+      entries.forEach(function(e){
+        if (e.isIntersecting){ e.target.classList.add('in'); revObs.unobserve(e.target); }
+      });
+    }, {rootMargin:'0px 0px -12% 0px'}); // pas de threshold : une section plus haute que 8 écrans n'atteindrait jamais 12 %
+    document.querySelectorAll('.reveal').forEach(function(el){ revObs.observe(el); });
+
+    // Section en cours : lien de navigation marqué (classe « actif », mise en forme par la page)
+    var liens = {};
+    document.querySelectorAll('.nav__links a').forEach(function(a){ liens[a.getAttribute('href').slice(1)] = a; });
+    var secObs = new IntersectionObserver(function(entries){
+      entries.forEach(function(e){
+        var a = liens[e.target.id];
+        if (!e.isIntersecting || !a) return;
+        Object.keys(liens).forEach(function(k){ liens[k].classList.remove('actif'); liens[k].removeAttribute('aria-current'); });
+        a.classList.add('actif'); a.setAttribute('aria-current', 'location');
+        var barre = a.parentNode;
+        barre.scrollLeft = a.offsetLeft - (barre.clientWidth - a.offsetWidth) / 2;
+      });
+    }, {rootMargin:'-40% 0px -55% 0px'});
+    document.querySelectorAll('main > article[id]').forEach(function(s){ secObs.observe(s); });
+
+    // Intertitre en cours : entrée du sommaire local marquée (classe « actif »)
+    var entrees = {};
+    document.querySelectorAll('.sommaire a').forEach(function(a){ entrees[a.getAttribute('href').slice(1)] = a; });
+    var titObs = new IntersectionObserver(function(entries){
+      entries.forEach(function(e){
+        if (!e.isIntersecting) return;
+        Object.keys(entrees).forEach(function(k){ entrees[k].classList.remove('actif'); });
+        entrees[e.target.id].classList.add('actif');
+      });
+    }, {rootMargin:'0px 0px -70% 0px'});
+    document.querySelectorAll('.intertitre[id]').forEach(function(t){ if (entrees[t.id]) titObs.observe(t); });
+  } else {
+    document.querySelectorAll('.reveal').forEach(function(el){ el.classList.add('in'); });
+  }
+</script>
+</body>
+</html>
