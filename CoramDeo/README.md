@@ -7,11 +7,12 @@
 
 Ce dossier fait partie du dépôt [SolaScriptura](../README.md) depuis le 7 novembre 2026, aux côtés
 du projet frère **[`Evangile/`](../Evangile/README.md)** ([portail web](../index.html#evangile)),
-qui rassemble une exposition suivie par chapitre des **27/27 livres du Nouveau Testament**
-(`01 - Matthieu/` à `27 - Apocalypse/`, répartis en quatre ensembles : Évangiles et Actes `01` à
-`05`, épîtres de Paul `06` à `18`, épîtres générales `19` à `26`, Apocalypse `27` ; 260 chapitres /
-sermons, 1 229 fichiers d'étude). Dans ce README, « le dépôt » désigne `CoramDeo/` : les chemins
-sont relatifs à ce dossier, et les commandes de `tools/` s'y lancent.
+une démarche de **théologie biblique thématique appliquée aux corpus** qui rassemble une exposition
+suivie par chapitre des **27/27 livres du Nouveau Testament** (`01 - Matthieu/` à `27 - Apocalypse/`,
+répartis en quatre corpus : Évangiles et Actes `01` à `05`, épîtres de Paul `06` à `18`, épîtres
+générales `19` à `26`, Apocalypse `27` ; 260 chapitres / sermons, 1 229 fichiers d'étude). Dans ce
+README, « le dépôt » désigne `CoramDeo/` : les chemins sont relatifs à ce dossier, et les commandes
+de `tools/` s'y lancent.
 
 Le dépôt est organisé en **trois volets**, qui vont du fondement doctrinal à la vie de l'homme
 racheté, puis à l'exposition suivie des Écritures :
