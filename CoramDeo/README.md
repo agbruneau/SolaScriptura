@@ -5,9 +5,13 @@
 > entier** (27 livres), complété par des **séries de l'Ancien Testament** (Genèse 1-11, Psaume 19,
 > Psaume 119), le tout dans un cadre baptiste réformé conforme à la théologie de John MacArthur.
 
-Ce dossier fait partie du dépôt [SolaScriptura](../README.md) depuis le 7 novembre 2026. Dans ce
-README, « le dépôt » désigne `CoramDeo/` : les chemins sont relatifs à ce dossier, et les commandes
-de `tools/` s'y lancent.
+Ce dossier fait partie du dépôt [SolaScriptura](../README.md) depuis le 7 novembre 2026, aux côtés
+du projet frère **[`Evangile/`](../Evangile/README.md)** ([portail web](../Evangile/index.html)),
+qui rassemble une exposition suivie par chapitre des **27/27 livres du Nouveau Testament**
+(`01 - Matthieu/` à `27 - Apocalypse/`, répartis en quatre ensembles : Évangiles et Actes `01` à
+`05`, épîtres de Paul `06` à `18`, épîtres générales `19` à `26`, Apocalypse `27` ; 260 chapitres /
+sermons, 1 229 fichiers d'étude). Dans ce README, « le dépôt » désigne `CoramDeo/` : les chemins
+sont relatifs à ce dossier, et les commandes de `tools/` s'y lancent.
 
 Le dépôt est organisé en **trois volets**, qui vont du fondement doctrinal à la vie de l'homme
 racheté, puis à l'exposition suivie des Écritures :
@@ -267,9 +271,10 @@ navigation. Le modèle de référence pour les livres est
 
 L'**index racine** [`index.html`](index.html) fédère l'ensemble par sections : **Vision**,
 **Mission**, puis le corpus (Ancien Testament, Évangiles, Histoire, épîtres pauliniennes, épîtres
-générales, Apocalypse), et pointe vers la ressource [`Coram Deo.pdf`](<Coram Deo.pdf>). La navigation
-est **aller-retour** : chaque page de présentation renvoie à cet index (« Études bibliques ») et
-chaque péricope renvoie à la présentation de son livre.
+générales, Apocalypse), et pointe vers la ressource [`Coram Deo.pdf`](<Coram Deo.pdf>) ainsi que
+vers le projet frère [`Evangile/index.html`](../Evangile/index.html) et le dépôt
+[SolaScriptura](../README.md). La navigation est **aller-retour** : chaque page de présentation
+renvoie à cet index (« Études bibliques ») et chaque péricope renvoie à la présentation de son livre.
 
 Les logos affichés en tête et en pied de page, [`LogoEBC.avif`](LogoEBC.avif) et
 [`LogoScriptura.webp`](LogoScriptura.webp), renvoient respectivement au site de l'Église et à celui

@@ -43,21 +43,21 @@ uv run python .agents/skills/etude-livre/scripts/etude_livre.py lexicon `
 
 # 3. Générer .md, .html et .pdf pour chaque fichier Recherche-MacArthur-*.json
 uv run --with reportlab python "$env:USERPROFILE\.gemini\config\skills\sermon-research\assets\generate.py" `
-  Philémon/Sommaire/Recherche-MacArthur-Philemon-1.json
+  "18 - Philémon/Sommaire/Recherche-MacArthur-Philemon-1.json"
 
 # 4. Rendre le PDF du plan de série à partir du Markdown
 uv run python .agents/skills/etude-livre/scripts/etude_livre.py render `
-  --plan-md Philémon/Plan-Serie-Philemon-1.md
+  --plan-md "18 - Philémon/Plan-Serie-Philemon-1.md"
 
 # 5. Générer le portail autonome index.html à partir de sa spécification JSON
 uv run python .agents/skills/etude-livre/scripts/etude_livre.py portal `
   --spec "$env:APPDATA\..\Local\Temp\collect_phm\portal_spec.json" `
-  --output Philémon/index.html
+  --output "18 - Philémon/index.html"
 
 # 6. Vérifier l'intégrité complète des 4*N+7 fichiers du dossier
 uv run python .agents/skills/etude-livre/scripts/etude_livre.py verify `
   --book "Philémon" `
-  --book-dir Philémon `
+  --book-dir "18 - Philémon" `
   --verses "$env:APPDATA\..\Local\Temp\collect_phm\verses_data.json" `
   --output "$env:APPDATA\..\Local\Temp\collect_phm\verify_report.json"
 ```
@@ -105,7 +105,7 @@ Le script `scripts/etude_livre.py` intègre la table canonique des 66 livres de 
 
 ### Étape 5 : Vérification de clôture et publication
 - Exécuter `etude_livre.py verify` et corriger toute anomalie dans les fichiers sources (`.json`, `.md` ou `portal_spec.json`) avant de régénérer les livrables dérivés.
-- Si le dépôt contient une table d'avancement (comme `README.md`), mettre à jour l'état du livre étudié.
+- Si le dépôt contient des documents d'index ou d'avancement (dans ce dépôt : `Evangile/README.md`, `Evangile/index.html`, `Evangile/AGENTS.md` et le `README.md` racine), les mettre à jour conjointement pour refléter l'état du livre étudié et les totaux de la collection.
 - Commiter l'ensemble des fichiers produits ou mis à jour et pousser directement sur la branche `main` (`git push origin main`).
 
 ---

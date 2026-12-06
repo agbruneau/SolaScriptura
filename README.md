@@ -7,7 +7,7 @@ un cadre baptiste réformé conforme à la théologie de John MacArthur, sur le 
 | Projet | Contenu | Point d'entrée |
 |---|---|---|
 | [`CoramDeo/`](CoramDeo) | Ressource de l'Église Baptiste de Charlesbourg (Québec) en trois volets : **Vision** (4 traités de doctrine), **Mission** (4 pages sur la vie de l'homme racheté) et **Pérégrination** (886 péricopes en exposition suivie : le Nouveau Testament au complet, 27 livres et 848 péricopes, et 38 péricopes de l'Ancien Testament en trois séries : Genèse 1-11, Psaume 19, Psaume 119). | [`CoramDeo/index.html`](CoramDeo/index.html) |
-| [`Evangile/`](Evangile) | Étude consacrée à l'**Évangile** sur l'ensemble des **27 livres du Nouveau Testament** dans l'ordre canonique (`01 - Matthieu/` à `27 - Apocalypse/`, 260 chapitres au total) : **26 études complètes** (les quatre Évangiles Matthieu, Marc, Luc et Jean, les Actes, les treize épîtres de Paul et les huit épîtres générales, soit tous les livres historiques et les vingt et une épîtres du Nouveau Testament au complet; 238 chapitres / sermons) et **1 dossier prêt** pour l'étude à venir (Apocalypse; 22 chapitres). Pour chaque livre étudié : une recherche globale, une recherche par chapitre, un plan de série à raison d'un sermon par chapitre et un portail HTML. S'y ajoute une page d'accueil qui présente l'ensemble du Nouveau Testament, une synthèse historique sur la vie de Paul et mène aux études. | [`Evangile/index.html`](Evangile/index.html) |
+| [`Evangile/`](Evangile) | Étude consacrée à l'**Évangile** sur l'ensemble des **27 livres du Nouveau Testament** dans l'ordre canonique (`01 - Matthieu/` à `27 - Apocalypse/`) : **27 études complètes** (les quatre Évangiles Matthieu, Marc, Luc et Jean, les Actes, les treize épîtres de Paul, les huit épîtres générales et l'Apocalypse, soit l'intégralité du Nouveau Testament : 260 chapitres / sermons, 1 229 fichiers). Pour chaque livre : une recherche globale, une recherche par chapitre, un plan de série à raison d'un sermon par chapitre et un portail HTML. S'y ajoute une page d'accueil qui présente l'ensemble du Nouveau Testament, une synthèse historique sur la vie de Paul et mène aux études. | [`Evangile/index.html`](Evangile/index.html) |
 
 Le détail de chaque projet (méthode, sources, conventions, couverture, audits) se trouve dans son
 propre README : [`CoramDeo/README.md`](CoramDeo/README.md) et [`Evangile/README.md`](Evangile/README.md).
@@ -30,13 +30,19 @@ SolaScriptura/
 │   ├── .claude/skills/       skills sermon-research et sermon-series
 │   └── LICENSE
 └── Evangile/
-    ├── index.html            accueil : Nouveau Testament (27 livres), vie de Paul, accès aux études
-    ├── 01 - Matthieu/ … 27 - Apocalypse/   27 livres du NT (26 étudiés : 238 chapitres / sermons, 1 134 fichiers; 1 à venir)
-    │   ├── index.html        portail de l'étude
-    │   ├── Plan-Serie-*.md   plan de série (et PDF)
-    │   ├── Sommaire/         recherche sur le livre entier
-    │   └── NN-<Livre>-N/     une recherche par chapitre (MD, HTML, PDF, JSON)
-    └── .agents/skills/etude-livre/
+    ├── index.html                  accueil : Nouveau Testament (27 livres), vie de Paul, accès aux études
+    ├── README.md                   table complète des 27 livres, méthode, sources et conventions
+    ├── AGENTS.md                   conventions de production du dossier
+    ├── 01 - Matthieu/ … 05 - Actes/            Évangiles et Actes (5 livres, 117 sermons)
+    ├── 06 - Romains/ … 18 - Philémon/          Épîtres de Paul (13 livres, 87 sermons)
+    ├── 19 - Hébreux/ … 26 - Jude/              Épîtres générales (8 livres, 34 sermons)
+    ├── 27 - Apocalypse/                        Apocalypse (1 livre, 22 sermons)
+    │   └── (chaque livre : 4 × N + 7 fichiers; 27/27 livres au complet, 260 sermons, 1 229 fichiers)
+    │       ├── index.html                      portail autonome de l'étude
+    │       ├── Plan-Serie-<Livre>-<Plage>.md   plan de série (et PDF)
+    │       ├── Sommaire/                       recherche sur le livre entier (MD, HTML, PDF, JSON)
+    │       └── NN-<Livre>-<n>/                 une recherche par chapitre (MD, HTML, PDF, JSON)
+    └── .agents/skills/etude-livre/             skill locale et outil CLI etude_livre.py
 ```
 
 ## Consultation
@@ -47,7 +53,7 @@ GitHub, et en PDF pour l'impression.
 
 ## Production et contrôle
 
-Les recherches et les pages ont été produites avec Claude Code (Anthropic) et, pour l'ajout de Matthieu, de Marc, de Luc, de Jean, des Actes et des épîtres de Pierre, de Jean et de Jude dans `Evangile/`, avec Antigravity (Google), à partir de skills
+Les recherches et les pages ont été produites avec Claude Code (Anthropic) et, pour l'ajout de Matthieu, de Marc, de Luc, de Jean, des Actes, des épîtres de Pierre, de Jean et de Jude ainsi que de l'Apocalypse dans `Evangile/`, avec Antigravity (Google), à partir de skills
 versionnés (`CoramDeo/.claude/skills/`, `Evangile/.agents/skills/etude-livre/`), sous la direction
 de l'auteur, qui en a fixé le cadre théologique, les sources autorisées et les règles de
 vérification. La portée des relectures et des audits est documentée dans chaque projet.
