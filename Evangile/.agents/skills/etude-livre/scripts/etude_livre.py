@@ -546,7 +546,7 @@ RESEARCH_SECTIONS = [
     ("reflexion", "Pistes de réflexion"),
 ]
 
-# Lien de retour du portail vers la page d'accueil de la collection (Evangile/index.html).
+# Lien de retour du portail vers la section Évangile du portail racine (index.html#evangile).
 ACCUEIL_CSS = """  /* ---- Lien de retour vers l'accueil de la collection ---- */
   .fil{margin:0 0 .5rem;}
   .fil a{display:inline-flex;align-items:center;gap:.45rem;min-height:2.75rem;font-size:var(--etiq);letter-spacing:.2em;text-transform:uppercase;color:var(--feuille);text-decoration:none;}
@@ -653,7 +653,7 @@ def cmd_portal(args: argparse.Namespace) -> None:
     series_title = spec["series_title"]
     series_phrase = spec["series_phrase"]
     accueil_css, accueil_nav, accueil_pied = accueil_blocs(
-        getattr(args, "accueil", "../index.html"), getattr(args, "accueil_libelle", "Évangile")
+        getattr(args, "accueil", "../../index.html#evangile"), getattr(args, "accueil_libelle", "Évangile")
     )
 
     blocks = spec["blocks"]
@@ -1350,9 +1350,9 @@ def build_parser() -> argparse.ArgumentParser:
     p_por.add_argument("--output", required=True, help="Chemin du fichier index.html de sortie.")
     p_por.add_argument(
         "--accueil",
-        default="../index.html",
-        help="Lien relatif vers la page d'accueil de la collection, placé en tête et en pied du portail "
-        "(défaut : ../index.html; chaîne vide pour l'omettre).",
+        default="../../index.html#evangile",
+        help="Lien relatif vers le portail racine du dépôt, placé en tête et en pied du portail "
+        "(défaut : ../../index.html#evangile; chaîne vide pour l'omettre).",
     )
     p_por.add_argument("--accueil-libelle", default="Évangile", help="Nom de la collection dans le lien de retour.")
     p_por.set_defaults(func=cmd_portal)

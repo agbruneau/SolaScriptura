@@ -6,7 +6,7 @@
 > Psaume 119), le tout dans un cadre baptiste réformé conforme à la théologie de John MacArthur.
 
 Ce dossier fait partie du dépôt [SolaScriptura](../README.md) depuis le 7 novembre 2026, aux côtés
-du projet frère **[`Evangile/`](../Evangile/README.md)** ([portail web](../Evangile/index.html)),
+du projet frère **[`Evangile/`](../Evangile/README.md)** ([portail web](../index.html#evangile)),
 qui rassemble une exposition suivie par chapitre des **27/27 livres du Nouveau Testament**
 (`01 - Matthieu/` à `27 - Apocalypse/`, répartis en quatre ensembles : Évangiles et Actes `01` à
 `05`, épîtres de Paul `06` à `18`, épîtres générales `19` à `26`, Apocalypse `27` ; 260 chapitres /
@@ -22,7 +22,7 @@ racheté, puis à l'exposition suivie des Écritures :
 | [`2 - Mission/`](<2 - Mission>) | Ce que devient l'homme racheté : Dieu, autrui, travail, héritage | 4 |
 | [`3 - Pérégrination/`](<3 - Pérégrination>) | Les expositions suivies, livre par livre, et leurs fondations | 916 |
 
-Un **index de navigation** [`index.html`](index.html) à la racine fédère l'ensemble.
+Le **portail unifié** [`../index.html`](../index.html#coram-deo) à la racine du dépôt SolaScriptura fédère l'ensemble.
 
 ---
 
@@ -258,9 +258,9 @@ Commentary* (niveau 2) n'a pas été consulté : aucune page ne s'en réclame.
 
 ## Le site web
 
-Le dépôt compte **925 pages `index.html`** : l'index racine, les 4 pages de Vision, les 4 pages de
-Mission, et pour Pérégrination une page de présentation par livre (30) plus une page par péricope
-(886).
+Le dépôt compte **924 pages `index.html`** : les 4 pages de Vision, les 4 pages de Mission, et
+pour Pérégrination une page de présentation par livre (30) plus une page par péricope (886),
+fédérées par le portail racine [`../index.html`](../index.html#coram-deo).
 
 Ce sont des **pages web autonomes** (HTML, CSS et JavaScript, sans dépendance de build) reprenant un
 même système visuel : thème sombre à accents ambrés, polices serif *Cormorant Garamond* et
@@ -269,12 +269,13 @@ défilement. Une **feuille d'impression** rend chaque page en noir sur blanc, sa
 navigation. Le modèle de référence pour les livres est
 [`59 - Jacques/00 - Introduction/index.html`](<3 - Pérégrination/59 - Jacques/00 - Introduction/index.html>).
 
-L'**index racine** [`index.html`](index.html) fédère l'ensemble par sections : **Vision**,
-**Mission**, puis le corpus (Ancien Testament, Évangiles, Histoire, épîtres pauliniennes, épîtres
-générales, Apocalypse), et pointe vers la ressource [`Coram Deo.pdf`](<Coram Deo.pdf>) ainsi que
-vers le projet frère [`Evangile/index.html`](../Evangile/index.html) et le dépôt
-[SolaScriptura](../README.md). La navigation est **aller-retour** : chaque page de présentation
-renvoie à cet index (« Études bibliques ») et chaque péricope renvoie à la présentation de son livre.
+Le **portail racine** [`../index.html`](../index.html#coram-deo) fédère l'ensemble par sections :
+**Vision** (`#vision`), **Mission** (`#mission`), puis **Pérégrination** (`#peregrination` : Ancien
+Testament, Évangiles, Histoire, épîtres pauliniennes, épîtres générales, Apocalypse), et donne accès
+à la ressource [`Coram Deo.pdf`](<Coram Deo.pdf>), au projet frère
+[`Evangile/`](../index.html#evangile) ainsi qu'au dépôt [SolaScriptura](../README.md). La navigation
+est **aller-retour** : chaque page de Vision, de Mission ou d'introduction de livre renvoie au
+portail racine et chaque péricope renvoie à la présentation de son livre.
 
 Les logos affichés en tête et en pied de page, [`LogoEBC.avif`](LogoEBC.avif) et
 [`LogoScriptura.webp`](LogoScriptura.webp), renvoient respectivement au site de l'Église et à celui
@@ -309,7 +310,6 @@ Python standard, plus `reportlab` pour les PDF.
 ```
 .
 ├── README.md, LICENSE
-├── index.html                                Index de navigation racine (Vision, Mission, corpus)
 ├── LogoEBC.avif, LogoScriptura.webp          Logos de l'Église et de la Faculté de Théologie Scriptura
 ├── Coram Deo.pdf                             Ressource d'accompagnement pastoral (affiche, 1 p.)
 ├── gauntlet-log.md                           Journal des audits et de la mise en conformité
@@ -354,7 +354,7 @@ injectant des CRLF.
 
 ## Licences
 
-- **Contenu** (`1 - Vision/`, `2 - Mission/`, `3 - Pérégrination/`, `index.html`) :
+- **Contenu** (`1 - Vision/`, `2 - Mission/`, `3 - Pérégrination/`) :
   [Creative Commons Attribution, Pas d'utilisation commerciale, Pas de modification 4.0 International
   (CC BY-NC-ND 4.0)](https://creativecommons.org/licenses/by-nc-nd/4.0/deed.fr), © 2026 André-Guy
   Bruneau.

@@ -76,7 +76,7 @@ Le script `scripts/etude_livre.py` intègre la table canonique des 66 livres de 
    - `gty_sermons.json` et `sermon_<code>.txt` : transcriptions intégrales des sermons Grace to You (`--max-sermons` sonde les codes séquentiels `<num_livre>-1..M`; `--sermon-codes` permet d'ajouter des codes hors séquence comme la série `90-*` pour l'Ancien Testament ou des codes à 4 chiffres).
 2. **`lexicon`** : récupère les définitions Thayer (`--lang greek`) ou Brown-Driver-Briggs (`--lang hebrew`) sur BibleHub pour une liste de numéros Strong (`--strong "1234,5678"`) et les sauvegarde dans `--output`.
 3. **`render`** : nettoie tout tiret cadratin éventuel dans `Plan-Serie-<Livre>-<Plage>.md` et génère `Plan-Serie-<Livre>-<Plage>.pdf` via `pandoc` et Chrome/Edge headless (format Letter, marges `18mm 18mm 16mm`, police Georgia `11pt`, titres `#1A2A40`, filets `#B8862B`).
-4. **`portal`** : génère `<Livre>/index.html` à partir d'un fichier JSON de spécification (`--spec`, schéma et exemple exécutable dans [`references/gabarits.md`](references/gabarits.md)). La mise en page s'adapte seule au livre : une rangée de pastilles de chapitres qui défile quand elles ne tiennent pas, et un sommaire de série d'au plus trois colonnes. Le portail porte en tête et en pied un lien de retour vers l'accueil de la collection : `--accueil` (défaut `../index.html`, soit `Evangile/index.html`; chaîne vide pour l'omettre) et `--accueil-libelle` (défaut `Évangile`).
+4. **`portal`** : génère `<Livre>/index.html` à partir d'un fichier JSON de spécification (`--spec`, schéma et exemple exécutable dans [`references/gabarits.md`](references/gabarits.md)). La mise en page s'adapte seule au livre : une rangée de pastilles de chapitres qui défile quand elles ne tiennent pas, et un sommaire de série d'au plus trois colonnes. Le portail porte en tête et en pied un lien de retour vers le portail racine du dépôt : `--accueil` (défaut `../../index.html#evangile`, depuis un dossier `<Rang> - <Livre>/` vers la section Évangile de `index.html` à la racine du dépôt; chaîne vide pour l'omettre) et `--accueil-libelle` (défaut `Évangile`).
 5. **`verify`** : contrôle l'existence et la non-vacuité des `4 × N + 7` fichiers, l'absence de tiret cadratin (`\u2014`) dans tous les `.json`, `.md` et `.html`, la conformité mot pour mot des versets avec la NEG79 (`--verses`), et la résolution de tous les liens relatifs et ancres (`#...`) dans `index.html` et `Plan-Serie-<Livre>-<Plage>.md`.
 
 ---
@@ -105,7 +105,7 @@ Le script `scripts/etude_livre.py` intègre la table canonique des 66 livres de 
 
 ### Étape 5 : Vérification de clôture et publication
 - Exécuter `etude_livre.py verify` et corriger toute anomalie dans les fichiers sources (`.json`, `.md` ou `portal_spec.json`) avant de régénérer les livrables dérivés.
-- Si le dépôt contient des documents d'index ou d'avancement (dans ce dépôt : `Evangile/README.md`, `Evangile/index.html`, `Evangile/AGENTS.md` et le `README.md` racine), les mettre à jour conjointement pour refléter l'état du livre étudié et les totaux de la collection.
+- Si le dépôt contient des documents d'index ou d'avancement (dans ce dépôt : `Evangile/README.md`, le portail racine `index.html`, `Evangile/AGENTS.md` et le `README.md` racine), les mettre à jour conjointement pour refléter l'état du livre étudié et les totaux de la collection.
 - Commiter l'ensemble des fichiers produits ou mis à jour et pousser directement sur la branche `main` (`git push origin main`).
 
 ---

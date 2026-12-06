@@ -4,10 +4,14 @@ Ressources d'étude biblique et de préparation de prédication expositive d'And
 un cadre baptiste réformé conforme à la théologie de John MacArthur, sur le texte de la Nouvelle
 Édition de Genève 1979 (NEG79).
 
+Le portail web unifié [`index.html`](index.html), à la racine du dépôt, fédère `CoramDeo/`
+([`index.html#coram-deo`](index.html#coram-deo)) et `Evangile/`
+([`index.html#evangile`](index.html#evangile)).
+
 | Projet | Contenu | Point d'entrée |
 |---|---|---|
-| [`CoramDeo/`](CoramDeo) | Ressource de l'Église Baptiste de Charlesbourg (Québec) en trois volets : **Vision** (4 traités de doctrine), **Mission** (4 pages sur la vie de l'homme racheté) et **Pérégrination** (886 péricopes en exposition suivie : le Nouveau Testament au complet, 27 livres et 848 péricopes, et 38 péricopes de l'Ancien Testament en trois séries : Genèse 1-11, Psaume 19, Psaume 119). | [`CoramDeo/index.html`](CoramDeo/index.html) |
-| [`Evangile/`](Evangile) | Étude consacrée à l'**Évangile** sur l'ensemble des **27 livres du Nouveau Testament** dans l'ordre canonique (`01 - Matthieu/` à `27 - Apocalypse/`) : **27 études complètes** (les quatre Évangiles Matthieu, Marc, Luc et Jean, les Actes, les treize épîtres de Paul, les huit épîtres générales et l'Apocalypse, soit l'intégralité du Nouveau Testament : 260 chapitres / sermons, 1 229 fichiers). Pour chaque livre : une recherche globale, une recherche par chapitre, un plan de série à raison d'un sermon par chapitre et un portail HTML. S'y ajoute une page d'accueil qui présente l'ensemble du Nouveau Testament, une synthèse historique sur la vie de Paul et mène aux études. | [`Evangile/index.html`](Evangile/index.html) |
+| [`CoramDeo/`](CoramDeo) | Ressource de l'Église Baptiste de Charlesbourg (Québec) en trois volets : **Vision** (4 traités de doctrine), **Mission** (4 pages sur la vie de l'homme racheté) et **Pérégrination** (886 péricopes en exposition suivie : le Nouveau Testament au complet, 27 livres et 848 péricopes, et 38 péricopes de l'Ancien Testament en trois séries : Genèse 1-11, Psaume 19, Psaume 119). | [`index.html#coram-deo`](index.html#coram-deo) |
+| [`Evangile/`](Evangile) | Étude consacrée à l'**Évangile** sur l'ensemble des **27 livres du Nouveau Testament** dans l'ordre canonique (`01 - Matthieu/` à `27 - Apocalypse/`) : **27 études complètes** (les quatre Évangiles Matthieu, Marc, Luc et Jean, les Actes, les treize épîtres de Paul, les huit épîtres générales et l'Apocalypse, soit l'intégralité du Nouveau Testament : 260 chapitres / sermons, 1 229 fichiers). Pour chaque livre : une recherche globale, une recherche par chapitre, un plan de série à raison d'un sermon par chapitre et un portail HTML. Le portail racine y joint la présentation de l'ensemble du Nouveau Testament et une synthèse historique sur la vie de Paul. | [`index.html#evangile`](index.html#evangile) |
 
 Le détail de chaque projet (méthode, sources, conventions, couverture, audits) se trouve dans son
 propre README : [`CoramDeo/README.md`](CoramDeo/README.md) et [`Evangile/README.md`](Evangile/README.md).
@@ -17,12 +21,12 @@ Les conventions de production d'Evangile sont dans [`Evangile/AGENTS.md`](Evangi
 
 ```
 SolaScriptura/
+├── index.html                portail web unifié (CoramDeo et Évangile)
 ├── README.md
 ├── LICENSE                   licence de tout le dépôt
 ├── .gitattributes            PDF et images traités en binaire
 ├── .gitignore                caches Python
 ├── CoramDeo/
-│   ├── index.html            index de navigation
 │   ├── 1 - Vision/           bibliologie, christologie, pneumatologie, ecclésiologie
 │   ├── 2 - Mission/          Trinité, autrui, travail, héritage
 │   ├── 3 - Pérégrination/    avant-propos, puis un dossier par livre (01 - Genèse … 66 - Apocalypse)
@@ -30,7 +34,6 @@ SolaScriptura/
 │   ├── .claude/skills/       skills sermon-research et sermon-series
 │   └── LICENSE
 └── Evangile/
-    ├── index.html                  accueil : Nouveau Testament (27 livres), vie de Paul, accès aux études
     ├── README.md                   table complète des 27 livres, méthode, sources et conventions
     ├── AGENTS.md                   conventions de production du dossier
     ├── 01 - Matthieu/ … 05 - Actes/            Évangiles et Actes (5 livres, 117 sermons)
@@ -47,9 +50,10 @@ SolaScriptura/
 
 ## Consultation
 
-Les pages sont des fichiers HTML autonomes : il suffit d'ouvrir un `index.html` dans un navigateur,
-sans serveur ni installation (`CoramDeo/index.html` ou `Evangile/index.html` pour commencer). Les recherches existent aussi en Markdown, lisible directement sur
-GitHub, et en PDF pour l'impression.
+Les pages sont des fichiers HTML autonomes : il suffit d'ouvrir [`index.html`](index.html) à la
+racine du dépôt dans un navigateur, sans serveur ni installation (ou directement
+[`index.html#coram-deo`](index.html#coram-deo) / [`index.html#evangile`](index.html#evangile)). Les
+recherches existent aussi en Markdown, lisible directement sur GitHub, et en PDF pour l'impression.
 
 ## Production et contrôle
 
