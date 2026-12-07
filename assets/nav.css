@@ -1,7 +1,7 @@
 /* ==========================================================================
-   Sola Scriptura : Navigation unifiee (assets/nav.css)
+   Sola Scriptura : Navigation, ergonomie et esthetique unifiees (assets/nav.css)
    Compatible file://, http://localhost et GitHub Pages.
-   Palette sombre/or partagee avec index.html, CoramDeo/ et Evangile/.
+   Palette sombre/or par defaut + modes confort Parchemin & Clair + tailles A-/A/A+.
    ========================================================================== */
 
 :root {
@@ -27,10 +27,12 @@ html {
   scroll-padding-top: calc(var(--ss-bar-h) + var(--barre, 0rem) + 1rem);
 }
 
-/* Corrige body { overflow-x: hidden; } qui desactive position: sticky sur .ss-bar */
+/* Corrige body { overflow-x: hidden; } qui desactive position: sticky sur .ss-bar
+   et background-attachment: fixed qui cause du jank sur mobile */
 body {
   overflow-x: visible;
   overflow-x: clip;
+  background-attachment: scroll;
 }
 
 /* Utilitaire lecture d'ecran uniquement */
@@ -45,6 +47,24 @@ body {
   clip-path: inset(50%);
   white-space: nowrap;
   border: 0;
+}
+
+/* ---- Tailles de texte A- / A / A+ (n'affecte pas les barres en rem) ---- */
+html[data-ss-size="sm"] body {
+  font-size: clamp(1.04rem, .84rem + .72vw, 1.24rem);
+}
+html[data-ss-size="lg"] body {
+  font-size: clamp(1.34rem, 1.08rem + .95vw, 1.64rem);
+}
+html[data-ss-size="sm"] .mots td,
+html[data-ss-size="sm"] .renvoi__desc,
+html[data-ss-size="sm"] .theme__part p {
+  font-size: .88rem;
+}
+html[data-ss-size="lg"] .mots td,
+html[data-ss-size="lg"] .renvoi__desc,
+html[data-ss-size="lg"] .theme__part p {
+  font-size: 1.12rem;
 }
 
 /* ---- Lien d'evitement (accessibilite clavier) ---- */
@@ -102,16 +122,17 @@ body {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: .25rem .65rem;
+  gap: .25rem .6rem;
 }
 .ss-bar__brand {
   display: inline-flex;
   align-items: center;
   gap: .5rem;
-  min-height: 2.4rem;
+  min-height: 2.35rem;
+  min-width: 0;
   font-family: var(--ss-titre);
   font-weight: 600;
-  font-size: 1.18rem;
+  font-size: 1.16rem;
   letter-spacing: .08em;
   text-transform: uppercase;
   white-space: nowrap;
@@ -121,7 +142,7 @@ body {
   color: var(--ss-feuille-vif);
 }
 .ss-bar__brand img {
-  height: 1.85rem;
+  height: 1.8rem;
   width: auto;
   display: block;
   flex: none;
@@ -134,7 +155,7 @@ body {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: .08rem .16rem;
+  gap: .08rem .14rem;
 }
 .ss-bar__links a {
   display: inline-flex;
@@ -160,18 +181,20 @@ body {
 }
 
 .ss-bar__actions {
+  position: relative;
   display: inline-flex;
   align-items: center;
-  gap: .35rem;
+  gap: .32rem;
   margin-left: auto;
 }
+.ss-bar__prefs,
 .ss-bar__jump {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: .38rem;
+  gap: .36rem;
   min-height: 2.2rem;
-  padding: .18rem .68rem;
+  padding: .18rem .62rem;
   border: 1px solid var(--ss-filet-fort);
   border-radius: 6px;
   background: rgba(27, 27, 27, .75);
@@ -183,10 +206,20 @@ body {
   cursor: pointer;
   transition: border-color .2s, color .2s, background-color .2s;
 }
+.ss-bar__prefs {
+  min-width: 2.25rem;
+  padding: .18rem .52rem;
+  font-family: var(--ss-titre);
+  font-weight: 600;
+  font-size: .96rem;
+  letter-spacing: .02em;
+}
+.ss-bar__prefs:hover,
+.ss-bar__prefs[aria-expanded="true"],
 .ss-bar__jump:hover {
   border-color: var(--ss-or);
   color: var(--ss-feuille-vif);
-  background: rgba(232, 132, 60, .14);
+  background: rgba(232, 132, 60, .15);
 }
 .ss-bar__jump svg {
   width: .95em;
@@ -200,7 +233,7 @@ body {
 }
 .ss-bar__kbd {
   display: none;
-  margin-left: .15rem;
+  margin-left: .12rem;
   padding: .05rem .32rem;
   border: 1px solid var(--ss-filet);
   border-radius: 4px;
@@ -208,7 +241,7 @@ body {
   font-size: .72em;
   color: var(--ss-encre-doux);
 }
-@media (min-width: 72rem) {
+@media (min-width: 74rem) {
   .ss-bar__kbd { display: inline-block; }
 }
 
@@ -216,9 +249,9 @@ body {
   display: none;
   align-items: center;
   justify-content: center;
-  min-width: 2.35rem;
+  min-width: 2.25rem;
   min-height: 2.2rem;
-  padding: .2rem .45rem;
+  padding: .18rem .42rem;
   border: 1px solid var(--ss-filet-fort);
   border-radius: 6px;
   background: rgba(27, 27, 27, .75);
@@ -232,16 +265,91 @@ body {
   background: rgba(232, 132, 60, .14);
 }
 .ss-bar__toggle svg {
-  width: 1.15rem;
-  height: 1.15rem;
+  width: 1.12rem;
+  height: 1.12rem;
   stroke: currentColor;
   fill: none;
   stroke-width: 2;
   stroke-linecap: round;
 }
 
+/* Popover de confort de lecture (Aa : themes & tailles) */
+.ss-prefs {
+  position: absolute;
+  top: calc(100% + .45rem);
+  right: 0;
+  z-index: 95;
+  width: min(21.5rem, calc(100vw - 1.2rem));
+  padding: .85rem .9rem;
+  border: 1px solid var(--ss-filet-fort);
+  border-radius: 10px;
+  background: var(--ss-nuit-1);
+  color: var(--ss-encre);
+  box-shadow: 0 16px 42px rgba(0, 0, 0, .62);
+  font-family: var(--ss-texte);
+}
+.ss-prefs[hidden] {
+  display: none !important;
+}
+.ss-prefs__group + .ss-prefs__group {
+  margin-top: .75rem;
+  padding-top: .7rem;
+  border-top: 1px solid var(--ss-filet);
+}
+.ss-prefs__label {
+  display: block;
+  margin: 0 0 .42rem;
+  font-size: .74rem;
+  letter-spacing: .16em;
+  text-transform: uppercase;
+  color: var(--ss-or);
+}
+.ss-prefs__row {
+  display: flex;
+  gap: .35rem;
+}
+.ss-prefs__btn {
+  flex: 1 1 auto;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: .32rem;
+  min-height: 2.25rem;
+  padding: .24rem .58rem;
+  border: 1px solid var(--ss-filet);
+  border-radius: 6px;
+  background: var(--ss-nuit-2);
+  color: var(--ss-encre);
+  font-family: var(--ss-texte);
+  font-size: .88rem;
+  line-height: 1.2;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: border-color .18s, background-color .18s, color .18s;
+}
+.ss-prefs__btn:hover {
+  border-color: var(--ss-or);
+  color: var(--ss-or-clair);
+}
+.ss-prefs__btn[aria-pressed="true"] {
+  background: var(--ss-or);
+  border-color: var(--ss-or);
+  color: var(--ss-nuit);
+  font-weight: 600;
+}
+.ss-prefs__swatch {
+  width: .72rem;
+  height: .72rem;
+  border-radius: 50%;
+  border: 1px solid rgba(128, 128, 128, .55);
+  flex: none;
+}
+.ss-prefs__swatch--dark  { background: #0e0e0e; }
+.ss-prefs__swatch--sepia { background: #f5efe2; }
+.ss-prefs__swatch--light { background: #faf9f6; }
+
 /* Disposition mobile / tablette avec menu repliable lorsque JS est actif */
-@media (max-width: 61.99rem) {
+@media (max-width: 63.99rem) {
   .ss-bar__links {
     order: 3;
     flex-basis: 100%;
@@ -268,54 +376,59 @@ body {
   }
 }
 
-@media (min-width: 62rem) {
+@media (min-width: 64rem) {
   .ss-bar__in {
     flex-wrap: nowrap;
-    gap: .4rem .75rem;
+    gap: .4rem .7rem;
   }
   .ss-bar__brand {
     margin-right: auto;
   }
   .ss-bar__links {
     flex-wrap: nowrap;
-    gap: .12rem;
+    gap: .1rem;
   }
   .ss-bar__links a {
-    min-height: 2.45rem;
-    padding: .15rem .56rem;
-    font-size: .92rem;
+    min-height: 2.4rem;
+    padding: .15rem .52rem;
+    font-size: .91rem;
   }
   .ss-bar__actions {
-    margin-left: .25rem;
+    margin-left: .2rem;
   }
 }
 
-@media (max-width: 28rem) {
+/* Mobile 390 px (1 ligne garantie avec logo + Sola Scriptura + Aa + loupe + menu) */
+@media (max-width: 30rem) {
   .ss-bar__in {
-    gap: .22rem .4rem;
+    gap: .2rem .36rem;
   }
   .ss-bar__brand {
-    font-size: 1rem;
+    font-size: .96rem;
     letter-spacing: .04em;
-    gap: .38rem;
+    gap: .36rem;
   }
   .ss-bar__brand img {
     height: 1.55rem;
   }
-  .ss-bar__jump {
-    padding: .16rem .5rem;
-    font-size: .82rem;
+  .ss-bar__actions {
     gap: .28rem;
   }
-  .ss-bar__toggle {
+  .ss-bar__jump {
     min-width: 2.2rem;
-    padding: .18rem .38rem;
+    padding: .18rem .42rem;
   }
-}
-
-@media (max-width: 23rem) {
   .ss-bar__jump-txt {
     display: none;
+  }
+  .ss-bar__prefs {
+    min-width: 2.15rem;
+    padding: .18rem .42rem;
+    font-size: .9rem;
+  }
+  .ss-bar__toggle {
+    min-width: 2.15rem;
+    padding: .18rem .38rem;
   }
 }
 
@@ -340,11 +453,11 @@ body {
 .tete .ss-crumb {
   background: transparent;
   border-bottom: none;
-  margin: 0 0 .55rem;
+  margin: 0 0 .5rem;
 }
 .tete .ss-crumb__in {
   max-width: none;
-  padding: .2rem 0;
+  padding: .18rem 0;
 }
 .ss-crumb__list {
   list-style: none;
@@ -354,7 +467,7 @@ body {
   flex-wrap: wrap;
   align-items: center;
   gap: .12rem .35rem;
-  font-size: max(.85rem, .66em);
+  font-size: .86rem;
   line-height: 1.45;
   color: var(--ss-encre-doux);
 }
@@ -389,6 +502,12 @@ body {
   color: var(--ss-encre);
   font-weight: 500;
 }
+.ss-crumb__rtime {
+  margin-left: .45rem;
+  font-size: .8rem;
+  color: var(--ss-encre-doux);
+  white-space: nowrap;
+}
 .ss-crumb__cross {
   display: inline-flex;
   align-items: center;
@@ -396,7 +515,7 @@ body {
   padding: .22rem .72rem;
   border: 1px dashed var(--ss-filet-fort);
   border-radius: 999px;
-  font-size: max(.82rem, .64em);
+  font-size: .82rem;
   line-height: 1.3;
   color: var(--ss-feuille);
   text-decoration: none;
@@ -414,12 +533,87 @@ body {
   outline-offset: 2px;
 }
 
+/* ---- Bandeau Reprendre la lecture (index.html uniquement, alimente par JS) ---- */
+.ss-resume {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: .5rem 1rem;
+  margin: 0 0 1.25rem;
+  padding: .68rem 1rem;
+  border: 1px solid var(--ss-filet-fort);
+  border-left: 3px solid var(--ss-or);
+  border-radius: 0 8px 8px 0;
+  background: linear-gradient(90deg, rgba(232, 132, 60, .11), rgba(18, 18, 18, .45));
+  font-family: var(--ss-texte);
+}
+.ss-resume[hidden] {
+  display: none !important;
+}
+.ss-resume__info {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: .25rem .6rem;
+  min-width: 0;
+}
+.ss-resume__kicker {
+  font-size: .74rem;
+  letter-spacing: .18em;
+  text-transform: uppercase;
+  color: var(--ss-or);
+  white-space: nowrap;
+}
+.ss-resume__title {
+  font-family: var(--ss-titre);
+  font-weight: 600;
+  font-size: 1.15rem;
+  color: var(--ss-encre);
+}
+.ss-resume__actions {
+  display: inline-flex;
+  align-items: center;
+  gap: .45rem;
+}
+.ss-resume__go {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.15rem;
+  padding: .18rem .75rem;
+  border-radius: 6px;
+  background: var(--ss-or);
+  color: var(--ss-nuit);
+  font-size: .88rem;
+  font-weight: 600;
+  text-decoration: none;
+  white-space: nowrap;
+}
+.ss-resume__go:hover {
+  background: var(--ss-or-clair);
+  color: var(--ss-nuit);
+}
+.ss-resume__clear {
+  min-width: 2.15rem;
+  min-height: 2.15rem;
+  border: 1px solid var(--ss-filet);
+  border-radius: 6px;
+  background: transparent;
+  color: var(--ss-encre-doux);
+  font-size: 1rem;
+  cursor: pointer;
+}
+.ss-resume__clear:hover {
+  border-color: var(--ss-or);
+  color: var(--ss-or-clair);
+}
+
 /* ---- Navigation contextuelle Precedent / Parent / Suivant ---- */
 .ss-pager {
   position: relative;
   z-index: 2;
   max-width: var(--ss-max);
-  margin: clamp(1.8rem, 4vw, 3rem) auto 0;
+  margin: clamp(1.6rem, 3.5vw, 2.6rem) auto 0;
   padding: 0 var(--ss-gout);
   font-family: var(--ss-texte);
 }
@@ -427,7 +621,7 @@ body {
   display: grid;
   gap: .75rem;
   grid-template-columns: minmax(0, 1fr);
-  padding-top: 1.5rem;
+  padding-top: 1.4rem;
   border-top: 1px solid var(--ss-filet);
 }
 @media (min-width: 48rem) {
@@ -444,8 +638,8 @@ body {
   flex-direction: column;
   justify-content: center;
   gap: .16rem;
-  min-height: 3.9rem;
-  padding: .72rem 1.05rem;
+  min-height: 3.8rem;
+  padding: .7rem 1rem;
   border: 1px solid var(--ss-filet);
   border-radius: 8px;
   background: linear-gradient(180deg, rgba(27, 27, 27, .74), rgba(18, 18, 18, .44));
@@ -484,7 +678,7 @@ body {
 .ss-pager__title {
   font-family: var(--ss-titre);
   font-weight: 600;
-  font-size: 1.18rem;
+  font-size: 1.16rem;
   line-height: 1.24;
   color: var(--ss-encre);
 }
@@ -496,17 +690,17 @@ body {
   flex-wrap: wrap;
   justify-content: center;
   gap: .55rem;
-  margin-top: .85rem;
+  margin-top: .8rem;
 }
 .ss-pager__extra a {
   display: inline-flex;
   align-items: center;
   gap: .35rem;
-  min-height: 2.35rem;
-  padding: .22rem .85rem;
+  min-height: 2.3rem;
+  padding: .2rem .82rem;
   border: 1px dashed var(--ss-filet-fort);
   border-radius: 999px;
-  font-size: .88rem;
+  font-size: .86rem;
   color: var(--ss-feuille);
   text-decoration: none;
   transition: border-color .2s, color .2s, background-color .2s;
@@ -518,40 +712,70 @@ body {
   background: rgba(240, 182, 89, .1);
 }
 
-/* ---- Coordination avec les barres locales existantes ---- */
+/* ==========================================================================
+   ERGONOMIE DE LECTURE & HARMONISATION SUR LES 1 238 SOUS-PAGES
+   ========================================================================== */
+
+/* 1. Seule barre de progression globale (supprime le doublon .nav__progress) */
 .progress {
   z-index: 70 !important;
 }
 
-/* Pages CoramDeo (924) et feuilles Evangile (287) : header.nav sous .ss-bar */
+/* 2. Barre locale header.nav (1 211 pages CoramDeo + feuilles Evangile) :
+   compacte (~38-40 px), sans doublon logo ni progress, scrollspy + fondu bords */
 header.nav {
   top: var(--ss-bar-h);
   z-index: 45;
-  padding: .42rem var(--ss-gout);
-  gap: 1rem;
+  padding: .28rem var(--ss-gout);
+  gap: .85rem;
   background: rgba(10, 10, 10, .92);
   transform: translateY(calc(-100% - var(--ss-bar-h) - 12px));
   opacity: 0;
   pointer-events: none;
-  transition: transform .35s cubic-bezier(.2, .7, .2, 1), opacity .25s ease;
+  transition: transform .3s cubic-bezier(.2, .7, .2, 1), opacity .22s ease;
 }
 header.nav.show {
   transform: translateY(0);
   opacity: 1;
   pointer-events: auto;
 }
-header.nav .nav__logo img {
-  height: 1.85rem;
+header.nav .nav__logo,
+header.nav .nav__progress {
+  display: none !important;
 }
 header.nav .nav__brand {
-  font-size: 1.2rem;
+  font-size: 1.05rem;
+  letter-spacing: .1em;
+}
+header.nav .nav__links a {
+  font-size: .8rem;
+  padding: .36rem .62rem;
+}
+header.nav .nav__links a.actif,
+header.nav .nav__links a[aria-current="location"] {
+  color: var(--ss-or-clair);
+}
+header.nav .nav__links a.actif::after,
+header.nav .nav__links a[aria-current="location"]::after {
+  transform: scaleX(1);
+}
+header.nav .nav__links[data-ss-scroll="d"] {
+  -webkit-mask-image: linear-gradient(90deg, #000 calc(100% - 2rem), transparent);
+  mask-image: linear-gradient(90deg, #000 calc(100% - 2rem), transparent);
+}
+header.nav .nav__links[data-ss-scroll="g"] {
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 2rem);
+  mask-image: linear-gradient(90deg, transparent, #000 2rem);
+}
+header.nav .nav__links[data-ss-scroll="gd"] {
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 2rem, #000 calc(100% - 2rem), transparent);
+  mask-image: linear-gradient(90deg, transparent, #000 2rem, #000 calc(100% - 2rem), transparent);
 }
 @media (max-width: 47.99rem) {
   header.nav {
-    gap: .4rem;
-    padding: .3rem var(--ss-gout);
+    gap: .35rem;
+    padding: .24rem var(--ss-gout);
   }
-  header.nav .nav__logo,
   header.nav .nav__brand {
     display: none;
   }
@@ -561,21 +785,266 @@ header.nav .nav__brand {
   }
 }
 
-/* Ajustement du hero plein ecran (uniquement sous <main>, pas la racine) */
+/* 3. En-tete editorial main > .hero compact + animations rapides (1 211 pages) */
 main > .hero {
-  min-height: calc(100svh - var(--ss-bar-h) - 2.6rem);
-  padding-top: clamp(3rem, 6vw, 4.5rem);
+  min-height: auto;
+  padding: clamp(2rem, 4.5vw, 3.3rem) clamp(1.1rem, 4vw, 2.2rem) clamp(1.8rem, 4vw, 2.7rem);
 }
-.section,
-.mot,
-.intertitre {
-  scroll-margin-top: calc(var(--ss-bar-h) + 3.6rem);
+main > .hero .hero__frame {
+  inset: clamp(.65rem, 2.2vw, 1.35rem);
+  animation-duration: .35s !important;
+  animation-delay: 0s !important;
+}
+main > .hero .hero__kicker,
+main > .hero .hero__title,
+main > .hero .ornament,
+main > .hero .hero__verse,
+main > .hero .hero__ref,
+main > .hero .hero__series,
+main > .hero .hero__meta {
+  animation-duration: .28s !important;
+  animation-delay: 0s !important;
+}
+main > .hero .hero__title {
+  font-size: clamp(1.95rem, 3.4vw + .8rem, 3.55rem);
+  line-height: 1.1;
+  max-width: 24ch;
+}
+body.recherche main > .hero .hero__title {
+  font-size: clamp(1.85rem, 3vw + .8rem, 3.2rem);
+}
+main > .hero .hero__verse {
+  max-width: 44rem;
+}
+main > .hero .scrollcue {
+  display: none !important;
+}
+/* Suppression de la pilule retour redondante en tete des 8 pages Vision/Mission */
+main > .hero > a.pill[href*="index.html"],
+main > .hero > p > a.pill[href*="index.html"] {
+  display: none;
 }
 
-/* Portails Evangile (27) : nav.barre sticky juste sous .ss-bar */
+/* 4. Mesure typographique optimale (65-72 ch) et rythme vertical dans CoramDeo (924 pages) */
+body:not(.recherche) main > article.section {
+  max-width: min(68rem, 92vw);
+  padding: clamp(2.1rem, 4.8vw, 3.7rem) clamp(1.1rem, 4vw, 2rem);
+}
+body:not(.recherche) main > article.section > .sec-head,
+body:not(.recherche) main > article.section > p,
+body:not(.recherche) main > article.section > .lead,
+body:not(.recherche) main > article.section > .body,
+body:not(.recherche) main > article.section > .points,
+body:not(.recherche) main > article.section > .verses,
+body:not(.recherche) main > article.section > h3,
+body:not(.recherche) main > article.section > h4,
+body:not(.recherche) main > article.section > .sommaire,
+body:not(.recherche) main > article.section > .liste,
+body:not(.recherche) main > article.section > blockquote,
+body:not(.recherche) main > article.section > .encadre {
+  max-width: 46rem;
+  margin-left: auto;
+  margin-right: auto;
+}
+body:not(.recherche) main > article.section .sec-head {
+  margin-bottom: clamp(1.6rem, 3.5vw, 2.3rem);
+}
+
+/* Ancres sous barres sticky */
+.section,
+.section h3,
+.section h4,
+.mot,
+.intertitre {
+  scroll-margin-top: calc(var(--ss-bar-h) + 3.4rem);
+}
+
+/* 5. Portails Evangile (27) : nav.barre compacte sur bureau, statique sur mobile */
 .ss-bar ~ nav.barre {
   top: var(--ss-bar-h);
   z-index: 40;
+}
+.ss-bar ~ nav.barre .barre__in {
+  padding-top: .22rem;
+  padding-bottom: .22rem;
+}
+.ss-bar ~ nav.barre .barre__puces a {
+  width: 2.35rem;
+  height: 2.35rem;
+  font-size: 1.15rem;
+}
+@media (max-width: 47.99rem) {
+  .ss-bar ~ nav.barre {
+    position: static;
+  }
+  .ss-bar ~ .tete {
+    padding-top: .65rem;
+  }
+}
+/* Perf rendu sur les longs portails (Matthieu, Actes, Luc, Apocalypse) */
+.sermon {
+  content-visibility: auto;
+  contain-intrinsic-block-size: auto 520px;
+}
+
+/* 6. Feuilles Evangile (287) : offset sommaire lateral collant & tableaux en marge */
+@media (min-width: 72rem) {
+  .grille__marge--collante {
+    top: calc(var(--ss-bar-h) + 3.6rem);
+    max-height: calc(100vh - var(--ss-bar-h) - 4.6rem);
+  }
+}
+.grille__marge .mots {
+  min-width: 0;
+  width: 100%;
+}
+
+/* 7. Tableaux .mots : contraste AAA en-tetes + responsive mobile en fiches empilees */
+.mots thead th,
+.tableau th {
+  color: var(--ss-or-clair);
+}
+#commentateurs .mots {
+  min-width: 0;
+  width: 100%;
+}
+@media (max-width: 47.99rem) {
+  .table-wrap {
+    overflow-x: visible;
+    border: none;
+    background: transparent;
+  }
+  .mots {
+    min-width: 0 !important;
+    width: 100%;
+  }
+  .mots thead {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+    border: 0;
+  }
+  .mots tbody,
+  .mots tr,
+  .mots th,
+  .mots td {
+    display: block;
+    width: 100%;
+  }
+  .mots tbody tr {
+    margin-bottom: .9rem;
+    padding: .85rem .95rem;
+    border: 1px solid var(--ss-filet);
+    border-left: 3px solid var(--ss-or);
+    border-radius: 0 8px 8px 0;
+    background: linear-gradient(180deg, rgba(27, 27, 27, .7), rgba(18, 18, 18, .42));
+  }
+  .mots tbody tr:last-child {
+    margin-bottom: 0;
+  }
+  .mots th,
+  .mots td {
+    padding: .35rem 0;
+    border-bottom: none;
+    min-width: 0 !important;
+    text-align: left;
+  }
+  .mots tbody th[scope="row"] {
+    padding-top: 0;
+    padding-bottom: .45rem;
+    margin-bottom: .35rem;
+    border-bottom: 1px solid var(--ss-filet);
+  }
+  .mots tbody td + td {
+    margin-top: .35rem;
+    padding-top: .45rem;
+    border-top: 1px solid rgba(232, 132, 60, .14);
+  }
+  #mots-cles .mots tbody td.col-sens::before {
+    content: "Sens litt\00e9ral";
+    display: block;
+    margin-bottom: .18rem;
+    font-size: .72rem;
+    letter-spacing: .16em;
+    text-transform: uppercase;
+    color: var(--ss-or);
+  }
+  #mots-cles .mots tbody td:nth-of-type(2)::before {
+    content: "Champ s\00e9mantique";
+    display: block;
+    margin-bottom: .18rem;
+    font-size: .72rem;
+    letter-spacing: .16em;
+    text-transform: uppercase;
+    color: var(--ss-or);
+  }
+  #mots-cles .mots tbody td:nth-of-type(3)::before {
+    content: "Traductions compar\00e9es";
+    display: block;
+    margin-bottom: .25rem;
+    font-size: .72rem;
+    letter-spacing: .16em;
+    text-transform: uppercase;
+    color: var(--ss-or);
+  }
+  .mots .trad {
+    white-space: normal;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(9rem, 1fr));
+    gap: .28rem .75rem;
+  }
+  #commentateurs .mots tbody th[scope="row"] {
+    display: inline-block;
+    width: auto;
+    padding: .1rem .55rem;
+    margin-bottom: .3rem;
+    border: 1px solid var(--ss-filet-fort);
+    border-radius: 999px;
+    font-size: .82rem;
+  }
+}
+
+/* 8. Lisibilite mobile : fin des rivieres de justification (hors Ephesiens 1.3-14) */
+.renvoi__desc,
+.theme__part p {
+  text-align: left;
+}
+@media (max-width: 39.99rem) {
+  .lead,
+  .body p,
+  .points li,
+  .section > p,
+  .section p:not(.kicker),
+  .liste li,
+  main blockquote {
+    text-align: left;
+    -webkit-hyphens: none;
+    hyphens: none;
+  }
+  .section .body p:first-of-type::first-letter {
+    font-size: 2.8em;
+  }
+}
+/* Garantit la justification d'Ephesiens 1.3-14 sur index.html meme sur mobile */
+.hero__verset blockquote {
+  text-align: justify;
+  -webkit-hyphens: auto;
+  hyphens: auto;
+}
+
+/* 9. Suppression CSS des liens retour redondants avec .ss-pager
+   (les liens PDF et liens externes dans .footer__retour restent pleinement visibles) */
+.ss-pager + .footer .footer__retour a[href$="index.html"],
+.ss-pager + .footer .footer__retour a[href*="index.html#"] {
+  display: none !important;
+}
+.ss-pager + .pied .pied__retour {
+  display: none !important;
 }
 
 /* ---- Bouton discret Retour en haut ---- */
@@ -587,34 +1056,48 @@ main > .hero {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 2.75rem;
-  height: 2.75rem;
+  width: 2.6rem;
+  height: 2.6rem;
   border: 1px solid var(--ss-filet-fort);
   border-radius: 50%;
-  background: rgba(14, 14, 14, .92);
+  background: rgba(14, 14, 14, .9);
   color: var(--ss-or-clair);
-  font-size: 1.2rem;
+  font-size: 1.15rem;
   line-height: 1;
   cursor: pointer;
   opacity: 0;
   pointer-events: none;
   transform: translateY(8px);
   transition: opacity .25s, transform .25s, border-color .2s, background-color .2s;
-  box-shadow: 0 6px 20px rgba(0, 0, 0, .5);
+  box-shadow: 0 6px 20px rgba(0, 0, 0, .45);
 }
 .ss-top.is-visible {
-  opacity: 1;
+  opacity: .88;
   pointer-events: auto;
   transform: translateY(0);
 }
 .ss-top:hover {
+  opacity: 1;
   border-color: var(--ss-or);
   background: rgba(232, 132, 60, .2);
   color: var(--ss-feuille-vif);
 }
 .ss-top:focus-visible {
+  opacity: 1;
   outline: 2px solid var(--ss-feuille-vif);
   outline-offset: 2px;
+}
+@media (max-width: 47.99rem) {
+  .ss-top {
+    right: .55rem;
+    bottom: .6rem;
+    width: 2.25rem;
+    height: 2.25rem;
+    font-size: 1rem;
+  }
+  .ss-top.is-visible {
+    opacity: .68;
+  }
 }
 
 /* ---- Palette d'acces rapide (modale JS) ---- */
@@ -694,7 +1177,7 @@ main > .hero {
   gap: .35rem;
   padding: .55rem .9rem;
   border-bottom: 1px solid var(--ss-filet);
-  background: rgba(18, 18, 18, .9);
+  background: var(--ss-nuit-1);
 }
 .ss-modal__tab {
   min-height: 2rem;
@@ -717,6 +1200,28 @@ main > .hero {
   color: var(--ss-nuit);
   font-weight: 600;
 }
+.ss-modal__resume {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: .6rem;
+  padding: .5rem .9rem;
+  border-bottom: 1px solid var(--ss-filet);
+  background: rgba(232, 132, 60, .09);
+  font-size: .88rem;
+}
+.ss-modal__resume[hidden] {
+  display: none !important;
+}
+.ss-modal__resume a {
+  color: var(--ss-feuille);
+  font-weight: 600;
+  text-decoration: none;
+}
+.ss-modal__resume a:hover {
+  color: var(--ss-feuille-vif);
+  text-decoration: underline;
+}
 .ss-modal__list {
   list-style: none;
   margin: 0;
@@ -736,8 +1241,8 @@ main > .hero {
 }
 .ss-modal__item:hover,
 .ss-modal__item.is-active {
-  background: rgba(232, 132, 60, .1);
-  border-color: var(--ss-filet);
+  background: rgba(232, 132, 60, .12);
+  border-color: var(--ss-filet-fort);
 }
 .ss-modal__main {
   display: flex;
@@ -813,9 +1318,241 @@ main > .hero {
   background: var(--ss-nuit-2);
 }
 
+/* ==========================================================================
+   THEMES DE CONFORT DE LECTURE : PARCHEMIN (sepia) ET CLAIR (light)
+   Contrastes WCAG AA/AAA verifies (5.0:1 a 17.1:1 sur tous les elements)
+   ========================================================================== */
+
+html[data-ss-theme="sepia"] {
+  --nuit: #f5efe2;
+  --nuit-1: #ede4d1;
+  --nuit-2: #e5d8bf;
+  --encre: #221a12;
+  --encre-doux: #4e4033;
+  --or: #8f4310;
+  --or-clair: #733409;
+  --feuille: #7d3a0c;
+  --feuille-vif: #5b2806;
+  --filet: rgba(143, 67, 16, .24);
+  --filet-fort: rgba(143, 67, 16, .52);
+  color-scheme: light;
+}
+
+html[data-ss-theme="light"] {
+  --nuit: #faf9f6;
+  --nuit-1: #f2efe9;
+  --nuit-2: #e9e4da;
+  --encre: #181614;
+  --encre-doux: #4a453f;
+  --or: #8a3e0c;
+  --or-clair: #6b2e07;
+  --feuille: #783509;
+  --feuille-vif: #532304;
+  --filet: rgba(138, 62, 12, .22);
+  --filet-fort: rgba(138, 62, 12, .50);
+  color-scheme: light;
+}
+
+/* Surcharges des couleurs sombres codees en dur dans les CSS inline */
+html[data-ss-theme="sepia"] body,
+html[data-ss-theme="light"] body {
+  background-color: var(--nuit);
+  background-image:
+    radial-gradient(110% 60% at 50% -10%, rgba(143, 67, 16, .06), transparent 55%),
+    radial-gradient(85% 50% at 85% 8%, rgba(143, 67, 16, .035), transparent 60%);
+  color: var(--encre);
+}
+html[data-ss-theme="sepia"] .vignette,
+html[data-ss-theme="light"] .vignette {
+  display: none;
+}
+html[data-ss-theme="sepia"] .grain,
+html[data-ss-theme="light"] .grain {
+  opacity: .018;
+  mix-blend-mode: multiply;
+}
+html[data-ss-theme="sepia"] ::selection,
+html[data-ss-theme="light"] ::selection {
+  background: rgba(143, 67, 16, .24);
+  color: var(--encre);
+}
+
+/* Titres a degrade clair -> couleur solide noble contraste AAA */
+html[data-ss-theme="sepia"] h1,
+html[data-ss-theme="sepia"] .hero__title,
+html[data-ss-theme="sepia"] .pole-tete__titre,
+html[data-ss-theme="light"] h1,
+html[data-ss-theme="light"] .hero__title,
+html[data-ss-theme="light"] .pole-tete__titre {
+  background: none;
+  -webkit-background-clip: border-box;
+  background-clip: border-box;
+  -webkit-text-fill-color: var(--or-clair);
+  color: var(--or-clair);
+  filter: none;
+}
+
+/* Textes blancs codes en dur (#faf3ec) -> encre sombre */
+html[data-ss-theme="sepia"] .lead,
+html[data-ss-theme="sepia"] .e-serie,
+html[data-ss-theme="sepia"] .s-phrase__txt,
+html[data-ss-theme="light"] .lead,
+html[data-ss-theme="light"] .e-serie,
+html[data-ss-theme="light"] .s-phrase__txt {
+  color: var(--encre);
+}
+
+/* Barres de navigation et fil d'Ariane en mode clair/parchemin */
+html[data-ss-theme="sepia"] .ss-bar,
+html[data-ss-theme="sepia"] header.nav,
+html[data-ss-theme="sepia"] nav.barre {
+  background: rgba(245, 239, 226, .95);
+}
+html[data-ss-theme="light"] .ss-bar,
+html[data-ss-theme="light"] header.nav,
+html[data-ss-theme="light"] nav.barre {
+  background: rgba(250, 249, 246, .95);
+}
+html[data-ss-theme="sepia"] .ss-crumb {
+  background: rgba(237, 228, 209, .86);
+}
+html[data-ss-theme="light"] .ss-crumb {
+  background: rgba(242, 239, 233, .88);
+}
+html[data-ss-theme="sepia"] .ss-bar__prefs,
+html[data-ss-theme="sepia"] .ss-bar__jump,
+html[data-ss-theme="sepia"] .ss-bar__toggle,
+html[data-ss-theme="light"] .ss-bar__prefs,
+html[data-ss-theme="light"] .ss-bar__jump,
+html[data-ss-theme="light"] .ss-bar__toggle {
+  background: var(--nuit-1);
+}
+html[data-ss-theme="sepia"] .ss-top,
+html[data-ss-theme="light"] .ss-top {
+  background: var(--nuit-1);
+  box-shadow: 0 4px 14px rgba(0, 0, 0, .14);
+}
+html[data-ss-theme="sepia"] .ss-modal,
+html[data-ss-theme="light"] .ss-modal {
+  background: rgba(24, 18, 12, .52);
+}
+html[data-ss-theme="sepia"] .ss-modal__panel,
+html[data-ss-theme="light"] .ss-modal__panel,
+html[data-ss-theme="sepia"] .ss-prefs,
+html[data-ss-theme="light"] .ss-prefs {
+  box-shadow: 0 18px 46px rgba(0, 0, 0, .2);
+}
+
+/* Panneaux, cartes, fiches et pieds de page (remplacement des rgba(16/18/27,...)) */
+html[data-ss-theme="sepia"] .ss-pager__link,
+html[data-ss-theme="sepia"] .ss-resume,
+html[data-ss-theme="sepia"] .maitre,
+html[data-ss-theme="sepia"] .carte,
+html[data-ss-theme="sepia"] .livre__carte,
+html[data-ss-theme="sepia"] .epitre,
+html[data-ss-theme="sepia"] .recherche,
+html[data-ss-theme="sepia"] .sermon,
+html[data-ss-theme="sepia"] .mouvements,
+html[data-ss-theme="sepia"] .sommaire,
+html[data-ss-theme="sepia"] .sources,
+html[data-ss-theme="sepia"] .mot,
+html[data-ss-theme="sepia"] .theme,
+html[data-ss-theme="sepia"] .renvoi,
+html[data-ss-theme="sepia"] .variante,
+html[data-ss-theme="sepia"] .encadre,
+html[data-ss-theme="sepia"] .repli__corps,
+html[data-ss-theme="light"] .ss-pager__link,
+html[data-ss-theme="light"] .ss-resume,
+html[data-ss-theme="light"] .maitre,
+html[data-ss-theme="light"] .carte,
+html[data-ss-theme="light"] .livre__carte,
+html[data-ss-theme="light"] .epitre,
+html[data-ss-theme="light"] .recherche,
+html[data-ss-theme="light"] .sermon,
+html[data-ss-theme="light"] .mouvements,
+html[data-ss-theme="light"] .sommaire,
+html[data-ss-theme="light"] .sources,
+html[data-ss-theme="light"] .mot,
+html[data-ss-theme="light"] .theme,
+html[data-ss-theme="light"] .renvoi,
+html[data-ss-theme="light"] .variante,
+html[data-ss-theme="light"] .encadre,
+html[data-ss-theme="light"] .repli__corps {
+  background: linear-gradient(180deg, var(--nuit-1), var(--nuit));
+}
+
+html[data-ss-theme="sepia"] .btn,
+html[data-ss-theme="sepia"] .mini-btn,
+html[data-ss-theme="sepia"] .filtre-btn,
+html[data-ss-theme="sepia"] .acces a,
+html[data-ss-theme="sepia"] .sommaire a,
+html[data-ss-theme="sepia"] .rappel a,
+html[data-ss-theme="light"] .btn,
+html[data-ss-theme="light"] .mini-btn,
+html[data-ss-theme="light"] .filtre-btn,
+html[data-ss-theme="light"] .acces a,
+html[data-ss-theme="light"] .sommaire a,
+html[data-ss-theme="light"] .rappel a {
+  background: var(--nuit-1);
+}
+html[data-ss-theme="sepia"] .btn--plein,
+html[data-ss-theme="sepia"] .mini-btn--plein,
+html[data-ss-theme="sepia"] .filtre-btn[aria-pressed="true"],
+html[data-ss-theme="light"] .btn--plein,
+html[data-ss-theme="light"] .mini-btn--plein,
+html[data-ss-theme="light"] .filtre-btn[aria-pressed="true"] {
+  background: var(--or);
+  border-color: var(--or);
+  color: var(--nuit);
+}
+html[data-ss-theme="sepia"] .btn--plein:hover,
+html[data-ss-theme="sepia"] .mini-btn--plein:hover,
+html[data-ss-theme="light"] .btn--plein:hover,
+html[data-ss-theme="light"] .mini-btn--plein:hover {
+  background: var(--or-clair);
+  border-color: var(--or-clair);
+  color: var(--nuit);
+}
+html[data-ss-theme="sepia"] .footer,
+html[data-ss-theme="sepia"] .pied,
+html[data-ss-theme="light"] .footer,
+html[data-ss-theme="light"] .pied {
+  background: linear-gradient(180deg, transparent, var(--nuit-1));
+}
+html[data-ss-theme="sepia"] .verse,
+html[data-ss-theme="sepia"] .semaine a,
+html[data-ss-theme="light"] .verse,
+html[data-ss-theme="light"] .semaine a {
+  background: linear-gradient(180deg, var(--nuit-1), var(--nuit));
+}
+html[data-ss-theme="sepia"] .mots thead th,
+html[data-ss-theme="light"] .mots thead th {
+  background: var(--nuit-2);
+  color: var(--or-clair);
+}
+@media (max-width: 47.99rem) {
+  html[data-ss-theme="sepia"] .mots tbody tr,
+  html[data-ss-theme="light"] .mots tbody tr {
+    background: linear-gradient(180deg, var(--nuit-1), var(--nuit));
+  }
+}
+html[data-ss-theme="sepia"] .schema .croix,
+html[data-ss-theme="light"] .schema .croix {
+  fill: var(--or);
+}
+html[data-ss-theme="sepia"] .section .body p:first-of-type::first-letter,
+html[data-ss-theme="light"] .section .body p:first-of-type::first-letter {
+  text-shadow: none;
+}
+html[data-ss-theme="sepia"] img[src*="LogoEBC"],
+html[data-ss-theme="light"] img[src*="LogoEBC"] {
+  filter: brightness(0) saturate(100%) invert(20%) sepia(42%) saturate(950%) hue-rotate(8deg) brightness(88%) contrast(92%);
+}
+
 /* ---- Respect de prefers-reduced-motion ---- */
 @media (prefers-reduced-motion: reduce) {
   .ss-bar__links a,
+  .ss-bar__prefs,
   .ss-bar__jump,
   .ss-bar__toggle,
   .ss-crumb__cross,
@@ -824,14 +1561,21 @@ main > .hero {
   header.nav {
     transition: none !important;
   }
+  .reveal > * {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
 }
 
-/* ---- Impression (noir sur blanc, navigation masquee) ---- */
+/* ---- Impression (toujours noir sur blanc propre, quel que soit le theme) ---- */
 @media print {
   .ss-skip,
   .ss-bar,
   .ss-crumb,
   .ss-pager,
+  .ss-prefs,
+  .ss-resume,
   .ss-top,
   .ss-modal,
   .grain,
@@ -842,7 +1586,9 @@ main > .hero {
   .footer__retour {
     display: none !important;
   }
-  :root {
+  :root,
+  html[data-ss-theme="sepia"],
+  html[data-ss-theme="light"] {
     --nuit: #fff;
     --nuit-1: #fff;
     --nuit-2: #fff;
@@ -872,7 +1618,8 @@ main > .hero {
     padding: 1.5rem 0 !important;
   }
   .hero__title,
-  h1 {
+  h1,
+  .pole-tete__titre {
     background: none !important;
     -webkit-text-fill-color: #000 !important;
     color: #000 !important;
@@ -890,7 +1637,12 @@ main > .hero {
   .sommaire,
   .sources,
   .variante,
-  .encadre {
+  .encadre,
+  .carte,
+  .maitre,
+  .livre__carte,
+  .epitre,
+  .sermon {
     background: none !important;
   }
   a {

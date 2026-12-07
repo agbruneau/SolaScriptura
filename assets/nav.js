@@ -1,5 +1,5 @@
 /* ==========================================================================
-   Sola Scriptura : Amelioration progressive de navigation (assets/nav.js)
+   Sola Scriptura : Amelioration progressive de navigation & confort (assets/nav.js)
    Zero fetch(), zero dependance reseau : fonctionne en file://, localhost
    et GitHub Pages.
    ========================================================================== */
@@ -9,7 +9,46 @@
   var docEl = document.documentElement;
   docEl.classList.add('ss-js');
 
-  /* ---- 1. Resolution du prefixe relatif vers la racine du depot ---- */
+  /* ---- 1. Preferences persistantes (Theme Nuit/Parchemin/Clair + Taille A-/A/A+) ---- */
+  var STORAGE_THEME = 'ss_theme';
+  var STORAGE_SIZE = 'ss_size';
+  var STORAGE_LAST = 'ss_last_read';
+
+  function safeGet(key) {
+    try { return window.localStorage.getItem(key); } catch (e) { return null; }
+  }
+  function safeSet(key, val) {
+    try { window.localStorage.setItem(key, val); } catch (e) { /* quota ou mode prive */ }
+  }
+  function safeRemove(key) {
+    try { window.localStorage.removeItem(key); } catch (e) { /* noop */ }
+  }
+
+  var currentTheme = safeGet(STORAGE_THEME) || 'dark';
+  if (currentTheme !== 'dark' && currentTheme !== 'sepia' && currentTheme !== 'light') {
+    currentTheme = 'dark';
+  }
+  var currentSize = safeGet(STORAGE_SIZE) || 'md';
+  if (currentSize !== 'sm' && currentSize !== 'md' && currentSize !== 'lg') {
+    currentSize = 'md';
+  }
+
+  function applyTheme(t) {
+    currentTheme = t;
+    if (t === 'dark') docEl.removeAttribute('data-ss-theme');
+    else docEl.setAttribute('data-ss-theme', t);
+    safeSet(STORAGE_THEME, t);
+  }
+  function applySize(sz) {
+    currentSize = sz;
+    if (sz === 'md') docEl.removeAttribute('data-ss-size');
+    else docEl.setAttribute('data-ss-size', sz);
+    safeSet(STORAGE_SIZE, sz);
+  }
+  applyTheme(currentTheme);
+  applySize(currentSize);
+
+  /* ---- 2. Resolution du prefixe relatif vers la racine du depot ---- */
   function resolveRoot() {
     var attr = docEl.getAttribute('data-ss-root');
     if (attr !== null) return attr;
@@ -37,7 +76,7 @@
     return ROOT + path;
   }
 
-  /* ---- 2. Mesure dynamique de la hauteur de .ss-bar ---- */
+  /* ---- 3. Mesure dynamique stable de la hauteur de .ss-bar ---- */
   var bar = document.querySelector('.ss-bar');
   var lastBarH = 0;
   function syncBarHeight() {
@@ -55,7 +94,7 @@
     window.addEventListener('resize', syncBarHeight, { passive: true });
   }
 
-  /* ---- 3. Menu mobile accessible ---- */
+  /* ---- 4. Menu mobile accessible ---- */
   var toggle = bar ? bar.querySelector('.ss-bar__toggle') : null;
   var menu = bar ? bar.querySelector('.ss-bar__links') : null;
 
@@ -69,6 +108,7 @@
 
   if (toggle && menu) {
     toggle.addEventListener('click', function () {
+      closePrefs();
       setMenuOpen(!bar.classList.contains('is-open'));
     });
     menu.addEventListener('click', function (e) {
@@ -83,7 +123,245 @@
     });
   }
 
-  /* ---- 4. Catalogue embarque pour la palette d'acces rapide ---- */
+  /* ---- 5. Popover de confort de lecture (Aa : themes & tailles) ---- */
+  var actionsEl = bar ? bar.querySelector('.ss-bar__actions') : null;
+  var prefsBtn = null;
+  var prefsPop = null;
+
+  function syncPrefsUI() {
+    if (!prefsPop) return;
+    [].forEach.call(prefsPop.querySelectorAll('[data-ss-set-theme]'), function (b) {
+      b.setAttribute('aria-pressed', b.getAttribute('data-ss-set-theme') === currentTheme ? 'true' : 'false');
+    });
+    [].forEach.call(prefsPop.querySelectorAll('[data-ss-set-size]'), function (b) {
+      b.setAttribute('aria-pressed', b.getAttribute('data-ss-set-size') === currentSize ? 'true' : 'false');
+    });
+  }
+
+  function closePrefs() {
+    if (!prefsPop || prefsPop.hidden) return;
+    prefsPop.hidden = true;
+    if (prefsBtn) prefsBtn.setAttribute('aria-expanded', 'false');
+  }
+
+  function openPrefs() {
+    if (!prefsPop) return;
+    setMenuOpen(false);
+    syncPrefsUI();
+    prefsPop.hidden = false;
+    if (prefsBtn) prefsBtn.setAttribute('aria-expanded', 'true');
+  }
+
+  if (actionsEl) {
+    prefsBtn = document.createElement('button');
+    prefsBtn.type = 'button';
+    prefsBtn.className = 'ss-bar__prefs';
+    prefsBtn.setAttribute('aria-haspopup', 'dialog');
+    prefsBtn.setAttribute('aria-expanded', 'false');
+    prefsBtn.setAttribute('aria-controls', 'ss-prefs-pop');
+    prefsBtn.setAttribute('aria-label', 'Options de lecture : th\u00e8me et taille du texte');
+    prefsBtn.textContent = 'Aa';
+
+    prefsPop = document.createElement('div');
+    prefsPop.className = 'ss-prefs';
+    prefsPop.id = 'ss-prefs-pop';
+    prefsPop.setAttribute('role', 'dialog');
+    prefsPop.setAttribute('aria-label', 'Confort de lecture');
+    prefsPop.hidden = true;
+    prefsPop.innerHTML =
+      '<div class="ss-prefs__group">' +
+        '<span class="ss-prefs__label">Apparence</span>' +
+        '<div class="ss-prefs__row" role="group" aria-label="Choisir le th\u00e8me">' +
+          '<button class="ss-prefs__btn" type="button" data-ss-set-theme="dark" aria-pressed="true"><span class="ss-prefs__swatch ss-prefs__swatch--dark" aria-hidden="true"></span>Nuit</button>' +
+          '<button class="ss-prefs__btn" type="button" data-ss-set-theme="sepia" aria-pressed="false"><span class="ss-prefs__swatch ss-prefs__swatch--sepia" aria-hidden="true"></span>Parchemin</button>' +
+          '<button class="ss-prefs__btn" type="button" data-ss-set-theme="light" aria-pressed="false"><span class="ss-prefs__swatch ss-prefs__swatch--light" aria-hidden="true"></span>Clair</button>' +
+        '</div>' +
+      '</div>' +
+      '<div class="ss-prefs__group">' +
+        '<span class="ss-prefs__label">Taille du texte</span>' +
+        '<div class="ss-prefs__row" role="group" aria-label="Choisir la taille du texte">' +
+          '<button class="ss-prefs__btn" type="button" data-ss-set-size="sm" aria-pressed="false">A-</button>' +
+          '<button class="ss-prefs__btn" type="button" data-ss-set-size="md" aria-pressed="true">A</button>' +
+          '<button class="ss-prefs__btn" type="button" data-ss-set-size="lg" aria-pressed="false">A+</button>' +
+        '</div>' +
+      '</div>';
+
+    actionsEl.insertBefore(prefsBtn, actionsEl.firstChild);
+    actionsEl.appendChild(prefsPop);
+    syncPrefsUI();
+
+    prefsBtn.addEventListener('click', function (e) {
+      e.stopPropagation();
+      if (prefsPop.hidden) openPrefs();
+      else closePrefs();
+    });
+    prefsPop.addEventListener('click', function (e) {
+      var tb = e.target && e.target.closest('[data-ss-set-theme]');
+      if (tb) {
+        applyTheme(tb.getAttribute('data-ss-set-theme'));
+        syncPrefsUI();
+        return;
+      }
+      var sb = e.target && e.target.closest('[data-ss-set-size]');
+      if (sb) {
+        applySize(sb.getAttribute('data-ss-set-size'));
+        syncPrefsUI();
+      }
+    });
+    document.addEventListener('click', function (e) {
+      if (!prefsPop.hidden && !prefsPop.contains(e.target) && e.target !== prefsBtn) {
+        closePrefs();
+      }
+    });
+  }
+
+  /* ---- 6. Reprise de lecture (localStorage) & temps de lecture estime ---- */
+  function currentRelFromRoot() {
+    if (ROOT === '') return '';
+    try {
+      var base = new URL(ROOT + 'index.html', window.location.href);
+      var rootDir = base.href.slice(0, base.href.lastIndexOf('/') + 1);
+      var here = window.location.href.split('#')[0].split('?')[0];
+      if (here.indexOf(rootDir) === 0) {
+        return here.slice(rootDir.length);
+      }
+    } catch (e) { /* noop */ }
+    return '';
+  }
+
+  function getLastRead() {
+    var raw = safeGet(STORAGE_LAST);
+    if (!raw) return null;
+    try {
+      var obj = JSON.parse(raw);
+      if (obj && obj.rel && obj.title) return obj;
+    } catch (e) { /* noop */ }
+    return null;
+  }
+
+  if (ROOT !== '') {
+    var relPath = currentRelFromRoot();
+    var h1 = document.querySelector('h1');
+    var pageTitle = (h1 && h1.textContent ? h1.textContent : document.title).replace(/\s+/g, ' ').trim();
+    if (relPath && pageTitle) {
+      safeSet(STORAGE_LAST, JSON.stringify({ rel: relPath, title: pageTitle }));
+    }
+  } else {
+    var last = getLastRead();
+    var resumeHost = document.getElementById('ss-resume-slot');
+    if (last && resumeHost) {
+      resumeHost.hidden = false;
+      resumeHost.innerHTML =
+        '<div class="ss-resume__info">' +
+          '<span class="ss-resume__kicker">Reprendre la lecture</span>' +
+          '<span class="ss-resume__title"></span>' +
+        '</div>' +
+        '<div class="ss-resume__actions">' +
+          '<a class="ss-resume__go" href="">Continuer \u2192</a>' +
+          '<button class="ss-resume__clear" type="button" aria-label="Effacer le marque-page">\u00d7</button>' +
+        '</div>';
+      resumeHost.querySelector('.ss-resume__title').textContent = last.title;
+      resumeHost.querySelector('.ss-resume__go').setAttribute('href', relUrl(last.rel));
+      resumeHost.querySelector('.ss-resume__clear').addEventListener('click', function () {
+        safeRemove(STORAGE_LAST);
+        resumeHost.hidden = true;
+      });
+    }
+  }
+
+  /* Temps de lecture discret dans .ss-crumb sur les pages d'etude longues */
+  var crumbList = document.querySelector('.ss-crumb__list');
+  var studyArticles = document.querySelectorAll('main > article.section');
+  if (crumbList && studyArticles.length >= 2) {
+    var totalWords = 0;
+    for (var sIdx = 0; sIdx < studyArticles.length; sIdx++) {
+      var txt = (studyArticles[sIdx].textContent || '').trim();
+      if (txt) totalWords += txt.split(/\s+/).length;
+    }
+    var mins = Math.max(1, Math.round(totalWords / 220));
+    if (mins >= 3) {
+      var lastCrumb = crumbList.lastElementChild;
+      if (lastCrumb) {
+        var rtime = document.createElement('span');
+        rtime.className = 'ss-crumb__rtime';
+        rtime.textContent = '· ~' + mins + ' min';
+        lastCrumb.appendChild(rtime);
+      }
+    }
+  }
+
+  /* ---- 7. Securite .reveal (evite qu'une longue section reste invisible sur mobile) ---- */
+  var reveals = [].slice.call(document.querySelectorAll('.reveal:not(.in)'));
+  if (reveals.length) {
+    if ('IntersectionObserver' in window) {
+      var safeRevObs = new IntersectionObserver(function (entries) {
+        entries.forEach(function (entry) {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('in');
+            safeRevObs.unobserve(entry.target);
+          }
+        });
+      }, { rootMargin: '120px 0px 120px 0px', threshold: 0 });
+      reveals.forEach(function (el) { safeRevObs.observe(el); });
+    } else {
+      reveals.forEach(function (el) { el.classList.add('in'); });
+    }
+  }
+
+  /* ---- 8. Scrollspy et masque de defilement sur header.nav .nav__links ---- */
+  var localNavLinks = document.querySelector('header.nav .nav__links');
+  if (localNavLinks) {
+    function syncNavFade() {
+      var maxScroll = localNavLinks.scrollWidth - localNavLinks.clientWidth;
+      if (maxScroll <= 4) {
+        localNavLinks.removeAttribute('data-ss-scroll');
+        return;
+      }
+      var left = localNavLinks.scrollLeft > 4;
+      var right = localNavLinks.scrollLeft < maxScroll - 4;
+      if (left && right) localNavLinks.setAttribute('data-ss-scroll', 'gd');
+      else if (right) localNavLinks.setAttribute('data-ss-scroll', 'd');
+      else if (left) localNavLinks.setAttribute('data-ss-scroll', 'g');
+      else localNavLinks.removeAttribute('data-ss-scroll');
+    }
+    localNavLinks.addEventListener('scroll', syncNavFade, { passive: true });
+    window.addEventListener('resize', syncNavFade, { passive: true });
+    syncNavFade();
+
+    /* Scrollspy actif sur les 924 pages CoramDeo (non gere en JS inline) */
+    if (!document.body.classList.contains('recherche') && 'IntersectionObserver' in window) {
+      var spyMap = {};
+      var spyTargets = [];
+      [].forEach.call(localNavLinks.querySelectorAll('a[href^="#"]'), function (a) {
+        var id = a.getAttribute('href').slice(1);
+        var tgt = id ? document.getElementById(id) : null;
+        if (tgt) {
+          spyMap[id] = a;
+          spyTargets.push(tgt);
+        }
+      });
+      if (spyTargets.length) {
+        var spyObs = new IntersectionObserver(function (entries) {
+          entries.forEach(function (entry) {
+            if (!entry.isIntersecting) return;
+            var activeLink = spyMap[entry.target.id];
+            if (!activeLink) return;
+            Object.keys(spyMap).forEach(function (k) {
+              spyMap[k].classList.remove('actif');
+              spyMap[k].removeAttribute('aria-current');
+            });
+            activeLink.classList.add('actif');
+            activeLink.setAttribute('aria-current', 'location');
+            localNavLinks.scrollLeft = activeLink.offsetLeft - (localNavLinks.clientWidth - activeLink.offsetWidth) / 2;
+            syncNavFade();
+          });
+        }, { rootMargin: '-32% 0px -60% 0px', threshold: 0 });
+        spyTargets.forEach(function (t) { spyObs.observe(t); });
+      }
+    }
+  }
+
+  /* ---- 9. Catalogue embarque pour la palette d'acces rapide ---- */
   var CATALOG = [
     /* Sections racine */
     { g: 'sections', name: 'Accueil · Portail Sola Scriptura', meta: 'Racine · Vue d\'ensemble et recherche', url: 'index.html', q: 'accueil portail racine recherche' },
@@ -108,7 +386,6 @@
     { g: 'at', name: 'Psaume 119', meta: 'Ancien Testament · 22 p\u00e9ricopes · Coram Deo', url: 'CoramDeo/3%20-%20P%C3%A9r%C3%A9grination/19%20-%20Psaume%20119/00%20-%20Introduction/index.html', q: 'at ancien testament psaume 119 lampe pieds parole' }
   ];
 
-  /* 27 livres du Nouveau Testament (chaque entree lie Coram Deo + Evangile) */
   var NT_BOOKS = [
     ['01', '40', 'Matthieu', '28 ch.', '89 p\u00e9r.', 'evangiles matthieu roi messie'],
     ['02', '41', 'Marc', '16 ch.', '82 p\u00e9r.', 'evangiles marc serviteur souffrant'],
@@ -170,13 +447,28 @@
     entry._norm = norm((entry.label || entry.name) + ' ' + entry.meta + ' ' + (entry.q || ''));
   }
 
-  /* ---- 5. Construction paresseuse de la palette modale ---- */
+  /* ---- 10. Construction paresseuse de la palette modale (clavier haut/bas) ---- */
   var modal = null;
   var modalInput = null;
   var modalList = null;
+  var modalResume = null;
   var modalTabs = [];
   var activeGroup = 'tous';
+  var activeIndex = -1;
   var lastFocus = null;
+
+  function setActiveItem(idx) {
+    if (!modalList) return;
+    var items = modalList.querySelectorAll('.ss-modal__item');
+    if (!items.length) { activeIndex = -1; return; }
+    if (idx < 0) idx = items.length - 1;
+    if (idx >= items.length) idx = 0;
+    activeIndex = idx;
+    for (var k = 0; k < items.length; k++) {
+      items[k].classList.toggle('is-active', k === activeIndex);
+    }
+    items[activeIndex].scrollIntoView({ block: 'nearest' });
+  }
 
   function buildModal() {
     if (modal) return;
@@ -202,9 +494,10 @@
           '<button class="ss-modal__tab" type="button" data-ss-tab="nt" aria-pressed="false">Nouveau Testament (27)</button>' +
           '<button class="ss-modal__tab" type="button" data-ss-tab="sections" aria-pressed="false">Accueil &amp; Docs (3)</button>' +
         '</div>' +
+        '<div class="ss-modal__resume" hidden></div>' +
         '<ul class="ss-modal__list" role="list"></ul>' +
         '<div class="ss-modal__foot">' +
-          '<span>Raccourcis : Ctrl+K ouvrir · \u00c9chap fermer</span>' +
+          '<span>\u2191\u2193 choisir · Entr\u00e9e ouvrir · \u00c9chap fermer</span>' +
           '<span>Alt+\u2190 / Alt+\u2192 page pr\u00e9c\u00e9dente / suivante</span>' +
         '</div>' +
       '</div>';
@@ -212,6 +505,7 @@
     document.body.appendChild(modal);
     modalInput = modal.querySelector('#ss-modal-input');
     modalList = modal.querySelector('.ss-modal__list');
+    modalResume = modal.querySelector('.ss-modal__resume');
     modalTabs = [].slice.call(modal.querySelectorAll('[data-ss-tab]'));
 
     modal.addEventListener('click', function (e) {
@@ -233,14 +527,36 @@
     });
 
     modalInput.addEventListener('keydown', function (e) {
-      if (e.key === 'Enter') {
-        var firstLink = modalList.querySelector('a');
+      if (e.key === 'ArrowDown') {
+        e.preventDefault();
+        setActiveItem(activeIndex + 1);
+      } else if (e.key === 'ArrowUp') {
+        e.preventDefault();
+        setActiveItem(activeIndex - 1);
+      } else if (e.key === 'Enter') {
+        var targetItem = activeIndex >= 0 ? modalList.querySelectorAll('.ss-modal__item')[activeIndex] : modalList.querySelector('.ss-modal__item');
+        var firstLink = targetItem ? targetItem.querySelector('a') : null;
         if (firstLink) {
           e.preventDefault();
           firstLink.click();
         }
       }
     });
+  }
+
+  function renderModalResume() {
+    if (!modalResume) return;
+    var last = getLastRead();
+    var here = currentRelFromRoot();
+    if (!last || last.rel === here) {
+      modalResume.hidden = true;
+      return;
+    }
+    modalResume.hidden = false;
+    modalResume.innerHTML = '<span>Derni\u00e8re lecture :</span> <a href=""></a>';
+    var a = modalResume.querySelector('a');
+    a.setAttribute('href', relUrl(last.rel));
+    a.textContent = last.title + ' \u2192';
   }
 
   function renderList() {
@@ -304,6 +620,7 @@
     }
 
     modalList.innerHTML = '';
+    activeIndex = -1;
     if (count === 0) {
       var empty = document.createElement('li');
       empty.className = 'ss-modal__empty';
@@ -311,14 +628,17 @@
       modalList.appendChild(empty);
     } else {
       modalList.appendChild(frag);
+      if (tokens.length > 0) setActiveItem(0);
     }
   }
 
   function openModal() {
     buildModal();
+    closePrefs();
     setMenuOpen(false);
     lastFocus = document.activeElement;
     modal.hidden = false;
+    renderModalResume();
     renderList();
     if (modalInput) {
       modalInput.focus();
@@ -341,7 +661,7 @@
     });
   });
 
-  /* ---- 6. Raccourcis clavier (Ctrl+K, Echap, Alt+Fleches sur .ss-pager) ---- */
+  /* ---- 11. Raccourcis clavier (Ctrl+K, Echap, Alt+Fleches sur .ss-pager) ---- */
   function isEditable(el) {
     if (!el) return false;
     var tag = (el.tagName || '').toLowerCase();
@@ -359,6 +679,10 @@
       if (modal && !modal.hidden) {
         e.preventDefault();
         closeModal();
+      } else if (prefsPop && !prefsPop.hidden) {
+        e.preventDefault();
+        closePrefs();
+        if (prefsBtn) prefsBtn.focus();
       } else if (bar && bar.classList.contains('is-open')) {
         e.preventDefault();
         setMenuOpen(false);
@@ -377,7 +701,7 @@
     }
   });
 
-  /* ---- 7. Bouton discret Retour en haut ---- */
+  /* ---- 12. Bouton discret Retour en haut ---- */
   var topBtn = document.createElement('button');
   topBtn.type = 'button';
   topBtn.className = 'ss-top';
