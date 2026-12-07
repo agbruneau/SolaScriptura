@@ -8,6 +8,7 @@ Sous-commandes :
   - lexicon : récupère intégralement une entrée Thayer (grec) ou BDB (hébreu).
   - render  : génère Plan-Serie-<Livre>-1-<N>.pdf à partir de son fichier Markdown.
   - portal  : génère le portail autonome index.html à partir d'une spécification JSON.
+  - nav     : injecte de façon idempotente la navigation unifiée dans Evangile/.
   - verify  : exécute les contrôles de clôture sur un dossier <Livre>/ (4*N+7 fichiers,
               absence de tiret cadratin, résolution des liens et ancres, exactitude NEG79).
 """
@@ -29,6 +30,11 @@ import urllib.parse
 import urllib.request
 from pathlib import Path
 from typing import Any
+
+_SCRIPT_DIR = str(Path(__file__).resolve().parent)
+if _SCRIPT_DIR not in sys.path:
+    sys.path.insert(0, _SCRIPT_DIR)
+import nav_evangile  # noqa: E402
 
 
 class RateLimitError(RuntimeError):
@@ -652,9 +658,21 @@ def cmd_portal(args: argparse.Namespace) -> None:
     date_fr = spec["date_fr"]
     series_title = spec["series_title"]
     series_phrase = spec["series_phrase"]
+    accueil_href = getattr(args, "accueil", "../../index.html#evangile")
     accueil_css, accueil_nav, accueil_pied = accueil_blocs(
-        getattr(args, "accueil", "../../index.html#evangile"), getattr(args, "accueil_libelle", "Évangile")
+        accueil_href, getattr(args, "accueil_libelle", "Évangile")
     )
+    ss_blocks = (
+        nav_evangile.portal_nav_blocks(book["num"], root_prefix="../../")
+        if accueil_href and book["num"] >= 40
+        else {"root_attr": "", "head": "", "bar": "", "crumb": "", "pager": "", "script": ""}
+    )
+    ss_root_attr = ss_blocks["root_attr"]
+    ss_head = f"{ss_blocks['head']}\n" if ss_blocks["head"] else ""
+    ss_bar = f"{ss_blocks['bar']}\n" if ss_blocks["bar"] else ""
+    header_nav = f"{ss_blocks['crumb']}\n" if ss_blocks["crumb"] else accueil_nav
+    ss_pager = f"\n{ss_blocks['pager']}\n" if ss_blocks["pager"] else ""
+    ss_script = f"{ss_blocks['script']}\n" if ss_blocks["script"] else ""
 
     blocks = spec["blocks"]
     n_blocks = len(blocks)
@@ -792,7 +810,7 @@ def cmd_portal(args: argparse.Namespace) -> None:
     )
 
     out_html = f"""<!doctype html>
-<html lang="fr">
+<html lang="fr"{ss_root_attr}>
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -1050,10 +1068,10 @@ def cmd_portal(args: argparse.Namespace) -> None:
     a{{color:#000;}}
   }}
 {accueil_css}</style>
-</head>
+{ss_head}</head>
 <body>
 <a class="evitement" href="#contenu">Aller au contenu</a>
-<div class="grain" aria-hidden="true"></div>
+{ss_bar}<div class="grain" aria-hidden="true"></div>
 <div class="vignette" aria-hidden="true"></div>
 
 <nav class="barre" aria-label="Accès rapide">
@@ -1068,7 +1086,7 @@ def cmd_portal(args: argparse.Namespace) -> None:
 </nav>
 
 <header class="tete" id="haut" data-nav="">
-{accueil_nav}  <div class="tete__cadre">
+{header_nav}  <div class="tete__cadre">
     <p class="tete__kicker">Étude · <span class="nw">{range_label}</span></p>
     <h1>{series_title}</h1>
     <div class="ornement" aria-hidden="true"><span>◆</span></div>
@@ -1158,7 +1176,7 @@ def cmd_portal(args: argparse.Namespace) -> None:
     </div>
   </section>
 </main>
-
+{ss_pager}
 <footer class="pied">
   <div class="ornement" aria-hidden="true"><span>◆</span></div>
   <p class="pied__nom">André-Guy Bruneau</p>
@@ -1194,7 +1212,7 @@ def cmd_portal(args: argparse.Namespace) -> None:
   zones.forEach(function(z){{io.observe(z);}});
 }})();
 </script>
-</body>
+{ss_script}</body>
 </html>
 """
     out_html = out_html.replace("\u2014", "-")
@@ -1202,6 +1220,19 @@ def cmd_portal(args: argparse.Namespace) -> None:
     out_path.parent.mkdir(parents=True, exist_ok=True)
     out_path.write_text(out_html, encoding="utf-8")
     print(f"Succès! Portail HTML écrit dans : {out_path} ({out_path.stat().st_size} octets)")
+
+
+def cmd_nav(args: argparse.Namespace) -> None:
+    """Injecte de façon idempotente la navigation unifiée dans l'arborescence Evangile/."""
+    ev_dir = Path(args.evangile_dir).resolve()
+    stats = nav_evangile.process_evangile(ev_dir, dry_run=args.dry_run)
+    total = stats["portals"] + stats["sommaires"] + stats["chapters"]
+    mode = "[dry-run] " if args.dry_run else ""
+    print(
+        f"{mode}Succès! {total} fichiers HTML traités "
+        f"({stats['portals']} portails, {stats['sommaires']} sommaires, {stats['chapters']} chapitres), "
+        f"{stats['changed']} modifiés."
+    )
 
 
 def cmd_verify(args: argparse.Namespace) -> None:
@@ -1356,6 +1387,18 @@ def build_parser() -> argparse.ArgumentParser:
     )
     p_por.add_argument("--accueil-libelle", default="Évangile", help="Nom de la collection dans le lien de retour.")
     p_por.set_defaults(func=cmd_portal)
+
+    p_nav = sub.add_parser(
+        "nav",
+        help="Injecter de façon idempotente la navigation unifiée Sola Scriptura dans Evangile/.",
+    )
+    p_nav.add_argument(
+        "--evangile-dir",
+        default=str(Path(__file__).resolve().parents[4]),
+        help="Chemin du dossier Evangile/ (défaut : détecté depuis ce script).",
+    )
+    p_nav.add_argument("--dry-run", action="store_true", help="Simuler sans écrire sur disque.")
+    p_nav.set_defaults(func=cmd_nav)
 
     p_ver = sub.add_parser("verify", help="Vérifier l'intégrité des 4*N+7 fichiers d'un dossier de livre.")
     p_ver.add_argument("--book", required=True, help="Nom, slug ou numéro du livre.")

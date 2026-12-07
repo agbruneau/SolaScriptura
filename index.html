@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="fr">
+<html lang="fr" data-ss-root="">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -27,12 +27,9 @@
     --colonne:48rem;
     --gout:clamp(1rem,4vw,2.5rem);
     --etiq:max(.875rem,.7em);
-    --barre:7rem;
+    --barre:0rem;
     color-scheme:dark;
   }
-  @media (min-width:48rem){:root{--barre:5.4rem;}}
-  @media (min-width:66rem){:root{--barre:4rem;}}
-  @media (max-height:30rem){:root{--barre:0rem;}}
 
   *{box-sizing:border-box;}
   html{
@@ -104,49 +101,7 @@
   }
   .evitement:focus{top:.6rem;}
 
-  /* ---- Barre de navigation collante ---- */
-  .barre{
-    position:sticky;top:0;z-index:40;
-    background:rgba(10,10,10,.95);
-    -webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);
-    border-bottom:1px solid var(--filet);
-  }
-  @media (max-height:30rem){.barre{position:relative;}}
-  .barre__in{
-    max-width:var(--max);margin:0 auto;padding:.35rem var(--gout);
-    display:grid;grid-template-columns:minmax(0,1fr);align-items:center;gap:.2rem .8rem;
-  }
-  .barre a{text-decoration:none;}
-  .barre__marque{
-    display:inline-flex;align-items:center;gap:.55rem;justify-self:start;min-height:2.75rem;
-    font-family:var(--titre);font-weight:600;font-size:1.28rem;letter-spacing:.08em;text-transform:uppercase;
-    white-space:nowrap;color:var(--or-clair);
-  }
-  .barre__marque img{height:2.05rem;width:auto;display:block;flex:none;}
-  .barre ul{margin:0;padding:0;list-style:none;}
-  .barre__liens{
-    display:flex;flex-wrap:wrap;justify-content:flex-start;gap:.08rem .16rem;
-  }
-  .barre__liens a{
-    display:inline-flex;align-items:center;justify-content:center;
-    min-height:2.2rem;padding:.12rem .34rem;border-radius:5px;
-    font-size:.84rem;line-height:1.2;color:var(--encre);white-space:nowrap;
-  }
-  .barre__liens a:hover{color:var(--or-clair);background:rgba(232,132,60,.11);}
-  .barre__liens a[aria-current="location"]{
-    color:var(--or-clair);background:rgba(232,132,60,.12);
-    box-shadow:inset 0 -2px 0 var(--or);
-  }
-  @media (min-width:48rem){
-    .barre__liens{gap:.12rem .22rem;}
-    .barre__liens a{min-height:2.5rem;padding:.15rem .52rem;font-size:.94rem;}
-  }
-  @media (min-width:66rem){
-    .barre__in{display:flex;gap:.5rem 1rem;}
-    .barre__marque{margin-right:auto;}
-    .barre__liens{justify-content:flex-end;gap:.15rem .25rem;}
-    .barre__liens a{min-height:2.75rem;padding:0 .62rem;font-size:.98rem;}
-  }
+  /* ---- Navigation principale : geree par assets/nav.css (.ss-bar) ---- */
 
   /* ---- Page-titre / Hero ---- */
   .tete{
@@ -627,6 +582,9 @@
     code{color:#111 !important;}
   }
 </style>
+<!-- SS:HEAD:START -->
+<link rel="stylesheet" href="assets/nav.css">
+<!-- SS:HEAD:END -->
 </head>
 <body>
 <a class="evitement" href="#contenu">Aller au contenu</a>
@@ -634,13 +592,14 @@
 <div class="vignette" aria-hidden="true"></div>
 <div class="progress" id="progress" aria-hidden="true"></div>
 
-<nav class="barre" aria-label="Navigation principale">
-  <div class="barre__in">
-    <a class="barre__marque" href="#haut" aria-label="Sola Scriptura : accueil et haut de la page">
+<!-- SS:BAR:START -->
+<nav class="ss-bar" aria-label="Navigation principale">
+  <div class="ss-bar__in">
+    <a class="ss-bar__brand" href="#haut" aria-label="Sola Scriptura : accueil et haut de la page">
       <img src="CoramDeo/LogoEBC.avif" width="336" height="506" alt="" decoding="async">
       <span>Sola Scriptura</span>
     </a>
-    <ul class="barre__liens" role="list">
+    <ul class="ss-bar__links" id="ss-nav-menu" role="list">
       <li><a href="#haut" aria-current="location">Accueil</a></li>
       <li><a href="#vision">Vision</a></li>
       <li><a href="#mission">Mission</a></li>
@@ -649,8 +608,19 @@
       <li><a href="#evangile">NT · Chapitres</a></li>
       <li><a href="#ressources">Ressources</a></li>
     </ul>
+    <div class="ss-bar__actions">
+      <a class="ss-bar__jump" href="#recherche" data-ss-jump aria-label="Accès rapide aux livres et traités">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+        <span class="ss-bar__jump-txt">Explorer</span>
+        <kbd class="ss-bar__kbd" aria-hidden="true">Ctrl+K</kbd>
+      </a>
+      <button class="ss-bar__toggle" type="button" aria-expanded="false" aria-controls="ss-nav-menu" aria-label="Ouvrir le menu">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><line x1="4" y1="7" x2="20" y2="7"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="17" x2="20" y2="17"/></svg>
+      </button>
+    </div>
   </div>
 </nav>
+<!-- SS:BAR:END -->
 
 <header class="tete" id="haut" data-nav="haut">
   <section class="hero" id="hero" aria-labelledby="titre-principal">
@@ -2184,15 +2154,15 @@
   }
 
   /* 2. Suivi de la section courante (aria-current="location") dans la barre collante */
-  var barre = document.querySelector('.barre');
+  var barre = document.querySelector('.ss-bar');
   var navLinks = {};
   if (barre) {
-    [].forEach.call(barre.querySelectorAll('.barre__liens a[href^="#"]'), function(a){
+    [].forEach.call(barre.querySelectorAll('.ss-bar__links a[href^="#"]'), function(a){
       navLinks[a.getAttribute('href').slice(1)] = a;
     });
   }
   var navZones = [].slice.call(document.querySelectorAll('[data-nav]'));
-  var currentLink = barre ? barre.querySelector('.barre__liens a[aria-current="location"]') : null;
+  var currentLink = barre ? barre.querySelector('.ss-bar__links a[aria-current="location"]') : null;
 
   function setCurrentNav(id){
     var target = (id && navLinks[id]) ? navLinks[id] : navLinks['haut'] || null;
@@ -2346,5 +2316,8 @@
   });
 })();
 </script>
+<!-- SS:SCRIPT:START -->
+<script src="assets/nav.js" defer></script>
+<!-- SS:SCRIPT:END -->
 </body>
 </html>
