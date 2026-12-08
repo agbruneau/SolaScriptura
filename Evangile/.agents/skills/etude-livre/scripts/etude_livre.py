@@ -1041,6 +1041,11 @@ def cmd_portal(args: argparse.Namespace) -> None:
   .benediction .etiquette{{margin-bottom:.5rem;}}
   .benediction .verset{{text-align:left;}}
   .benediction .verset p{{font-size:1.2em;}}
+  /* ---- Texte justifié (aligné sur assets/nav.css, y compris en mode autonome) ---- */
+  .tete__verset blockquote,.tete__verset blockquote p,main .lead,.question,.carte__texte,.carte__question,.carte__duree,.idee,.mv__lib,.etape__nom,.s-phrase,.verset blockquote,.verset blockquote p,.benediction .verset blockquote,.benediction .verset p,.transition__texte,.transition > p:not(.etiquette){{
+    text-align:justify;text-justify:inter-word;-webkit-hyphens:auto;hyphens:auto;overflow-wrap:break-word;
+  }}
+  .s-phrase .etiquette,.carte__duree .etiquette{{text-align:left;-webkit-hyphens:none;hyphens:none;}}
   .pied{{margin-top:clamp(2.6rem,6vw,4rem);padding:2rem var(--gout) 2.6rem;text-align:center;border-top:1px solid var(--filet);background:linear-gradient(180deg,transparent,rgba(16,16,16,.7));}}
   .pied .ornement{{margin:0 auto 1.1rem;}}
   .pied p{{margin:.25rem 0;font-size:.92em;line-height:1.55;color:var(--encre-doux);}}
@@ -1065,6 +1070,7 @@ def cmd_portal(args: argparse.Namespace) -> None:
     .sommaire a,.rappel a,.sections a,.repli__corps,.transition,.carte__duree,.s-n,.mv li::before{{background:none;}}
     .btn--plein{{background:none;border-color:var(--or);color:var(--encre);}}
     .sermon{{break-inside:avoid;}}
+    p,li,blockquote{{orphans:3;widows:3;}}
     a{{color:#000;}}
   }}
 {accueil_css}</style>

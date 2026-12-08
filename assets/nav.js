@@ -365,8 +365,7 @@
   var CATALOG = [
     /* Sections racine */
     { g: 'sections', name: 'Accueil · Portail Sola Scriptura', meta: 'Racine · Vue d\'ensemble et recherche', url: 'index.html', q: 'accueil portail racine recherche' },
-    { g: 'sections', name: 'Avant-propos confessionnel et pastoral', meta: 'Coram Deo · Confession, discipulat, \u00e9vang\u00e9lisation', url: 'index.html#avant-propos', q: 'avant-propos confession foi discipulat evangelisation puritains' },
-    { g: 'sections', name: 'Ressources et documentation du d\u00e9p\u00f4t', meta: 'README, licence, audits, conventions', url: 'index.html#ressources', q: 'ressources documentation readme licence audit gauntlet' },
+    { g: 'sections', name: 'Avant-propos confessionnel et pastoral', meta: 'Coram Deo · Confession, discipulat, \u00e9vang\u00e9lisation, \u00e9tude biblique', url: 'index.html#avant-propos', q: 'avant-propos confession foi discipulat evangelisation puritains guide etude biblique pdf' },
 
     /* Vision (4) */
     { g: 'vm', name: 'Bibliologie', meta: 'Vision 01 · 6 sections · 2 Timoth\u00e9e 3.16', url: 'CoramDeo/1%20-%20Vision/1%20-%20Bibliologie/index.html', q: 'vision bibliologie parole ecriture inspiration inerrance' },

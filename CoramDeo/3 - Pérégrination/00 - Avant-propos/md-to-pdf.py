@@ -2,9 +2,10 @@
 """Rend un .md de synthese doctrinale en .pdf au style maison (noir + orange, serif).
 
 Usage: python md-to-pdf.py <fichier.md> [sortie.pdf]
-Couvre exactement les constructions presentes dans PrecisDicipulat.md :
-titre (#), sous-titre (###), sections (##), citations (>), listes (-),
-tableaux (|), gras (**), italique (*). Pas un parseur Markdown general.
+Couvre les constructions presentes dans les documents de 00 - Avant-propos :
+titre (#), sous-titre (### avant le premier ##), sections (##), sous-sections (###),
+citations (>), listes (-, *, 1.), tableaux (|), liens ([texte](url)), gras (**),
+italique (*). Pas un parseur Markdown general.
 """
 import re
 import sys
@@ -37,14 +38,17 @@ S = {
     "byline": ParagraphStyle("byline", fontName="Times-Roman", fontSize=9, leading=12,
                              textColor=MUTE, alignment=TA_CENTER, spaceAfter=2),
     "h2":     ParagraphStyle("h2", fontName="Times-Bold", fontSize=14.5, leading=18,
-                             textColor=BROWN, spaceBefore=11, spaceAfter=4),
+                             textColor=BROWN, spaceBefore=11, spaceAfter=4, keepWithNext=True),
     "h3":     ParagraphStyle("h3", fontName="Times-BoldItalic", fontSize=11.5, leading=15,
-                             textColor=BROWN, spaceBefore=9, spaceAfter=3),
+                             textColor=BROWN, spaceBefore=9, spaceAfter=3, keepWithNext=True),
     "body":   ParagraphStyle("body", fontName="Times-Roman", fontSize=10.5, leading=15,
                              textColor=INK, alignment=TA_JUSTIFY, spaceAfter=6),
     "bullet": ParagraphStyle("bullet", fontName="Times-Roman", fontSize=10.5, leading=15,
                              textColor=INK, alignment=TA_JUSTIFY, leftIndent=16,
                              firstLineIndent=-11, spaceAfter=4),
+    "ol":     ParagraphStyle("ol", fontName="Times-Roman", fontSize=10.5, leading=15,
+                             textColor=INK, alignment=TA_JUSTIFY, leftIndent=18,
+                             firstLineIndent=-14, spaceAfter=4),
     "quote":  ParagraphStyle("quote", fontName="Times-Roman", fontSize=10, leading=14.5,
                              textColor=INK, alignment=TA_JUSTIFY, spaceAfter=5),
     "th":     ParagraphStyle("th", fontName="Times-Bold", fontSize=9.5, leading=12,
@@ -55,11 +59,17 @@ S = {
 
 
 def inline(text):
-    """Echappe XML puis applique gras/italique. → hors WinAnsi, on le remplace."""
+    """Echappe XML puis applique gras/italique/liens. → hors WinAnsi, on le remplace."""
     text = text.replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;")
     text = text.replace("→", "&gt;")  # ponytail: → absent de WinAnsi, rendu en >
+    text = re.sub(r"\(\)\[([^\]]+)\]\((https?://[^)]+)\)\)", r"([\1](\2))", text)
     text = re.sub(r"\*\*(.+?)\*\*", r"<b>\1</b>", text)
     text = re.sub(r"\*(.+?)\*", r"<i>\1</i>", text)
+    text = re.sub(
+        r"\[([^\]]+)\]\((https?://[^)]+)\)",
+        r'<a href="\2" color="#7a4218"><u>\1</u></a>',
+        text,
+    )
     return text
 
 
@@ -84,6 +94,11 @@ def table(rows, width):
     if header[0].strip() == "#":          # colonne numero etroite
         w0 = 0.05 * width
         cols = [w0] + [(width - w0) / (ncol - 1)] * (ncol - 1)
+    elif ncol == 2:
+        m0 = max(len(r[0]) for r in rows)
+        m1 = max(len(r[1]) for r in rows)
+        ratio = max(0.28, min(0.50, m0 / max(1, m0 + m1)))
+        cols = [width * ratio, width * (1.0 - ratio)]
     else:
         cols = [width / ncol] * ncol
     data = [[Paragraph(inline(c), S["th"]) for c in header]]
@@ -112,9 +127,11 @@ def is_sep(line):
 
 def build(md_path, pdf_path):
     raw = open(md_path, encoding="utf-8").read().splitlines()
+    doc_title = next((l[2:].strip() for l in raw if l.startswith("# ")), "")
     doc = SimpleDocTemplate(pdf_path, pagesize=letter,
                             leftMargin=0.5 * inch, rightMargin=0.5 * inch,
-                            topMargin=0.5 * inch, bottomMargin=0.5 * inch)
+                            topMargin=0.5 * inch, bottomMargin=0.5 * inch,
+                            title=doc_title)
     cw = doc.width
     story, i, first_h = [], 0, True
     while i < len(raw):
@@ -125,7 +142,7 @@ def build(md_path, pdf_path):
         if line.startswith("# "):
             story.append(Paragraph(inline(line[2:]), S["title"]))
         elif line.startswith("### "):
-            if first_h:                       # le premier ### est le sous-titre + byline
+            if first_h:                       # le premier ### avant tout ## est le sous-titre + byline
                 story.append(Paragraph(inline(line[4:]), S["sub"]))
                 story.append(Spacer(1, 4))
                 story.append(Paragraph(BYLINE, S["byline"]))
@@ -135,6 +152,7 @@ def build(md_path, pdf_path):
             else:                             # les suivants sont des sous-sections
                 story.append(Paragraph(inline(line[4:]), S["h3"]))
         elif line.startswith("## "):
+            first_h = False
             story.append(Paragraph(inline(line[3:]), S["h2"]))
             story.append(HRFlowable(width="100%", thickness=0.8, color=ORANGE,
                                     spaceBefore=1, spaceAfter=6))
@@ -157,9 +175,17 @@ def build(md_path, pdf_path):
                 i += 1
             story.append(Spacer(1, 2)); story.append(table(rows, cw)); story.append(Spacer(1, 8))
             continue
-        elif line.startswith("- "):
-            while i < len(raw) and raw[i].startswith("- "):
-                story.append(Paragraph("•  " + inline(raw[i][2:]), S["bullet"]))
+        elif line.startswith(("- ", "* ")):
+            while i < len(raw) and raw[i].startswith(("- ", "* ")):
+                story.append(Paragraph("•\u00a0\u00a0" + inline(raw[i][2:]), S["bullet"]))
+                i += 1
+            continue
+        elif re.match(r"^\d+\.\s+", line):
+            while i < len(raw):
+                m = re.match(r"^(\d+\.)\s+(.*)$", raw[i].rstrip())
+                if not m:
+                    break
+                story.append(Paragraph(f"<b>{m.group(1)}</b>\u00a0" + inline(m.group(2)), S["ol"]))
                 i += 1
             continue
         else:

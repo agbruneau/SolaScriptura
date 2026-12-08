@@ -142,7 +142,7 @@ Adapter `assets/template-presentation.html` (repris du site Discipulat-EBC). Fic
 - **Pied :** André-Guy Bruneau, passage, date, série, note de traduction. Retirer le logo du dépôt, les lignes église/pasteur et les liens « retour ».
 - **Liens de sermons :** reprendre `sermon_links` dans `#commentateurs`, sous le niveau de source, sous forme de **tableau à trois colonnes : Code, Sermon, Passage**, pour rester en parité avec le PDF et le Markdown. Réutiliser le gabarit de tableau existant (`<div class="table-wrap"><table class="mots">`, code dans un `<th scope="row"><span class="mot-fr">`), sans ajouter de CSS. Le code se lit dans l'URL : `.../sermons/90-226` donne `90-226`, `.../sermons/series/255/...` donne `Série 255`; colonne vide si l'URL n'a pas cette forme. Le titre porte le lien : `<a href="…" target="_blank" rel="noopener">`.
 - **Parité de contenu** avec le Markdown, condensée seulement là où la mise en page l'exige.
-- **Texte justifié.** Le gabarit justifie tout le corps du texte (`.lead`, `.points li`, `.section > p`, `.section .body p`, renvois, thèmes, questions), comme le fait le PDF. Ne pas réintroduire d'alignement à gauche sur ces blocs. En-têtes de section, cellules de tableau et blocs de versets restent tels quels.
+- **Texte justifié.** Le gabarit justifie tout le corps du texte (`.lead`, `.points li`, `.section > p`, `.section .body p`, `.verse__text`, cellules de prose de `.mots`, renvois, thèmes, questions), comme le fait le PDF et `assets/nav.css`. Ne pas réintroduire d'alignement à gauche sur ces blocs. En-têtes de section, étiquettes, titres et colonnes tabulaires courtes (`.trad`, tableau des sermons GTY) restent tels quels.
 
 ### Structure JSON
 

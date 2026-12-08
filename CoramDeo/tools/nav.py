@@ -132,7 +132,6 @@ def render_bar(root_prefix, active_anchor):
         f'      <li><a href="{root_prefix}index.html#peregrination"{cur("#peregrination")}>Pérégrination</a></li>\n'
         f'      <li><a href="{root_prefix}index.html#coramdeo-nt"{cur("#coramdeo-nt")}>NT · Péricopes</a></li>\n'
         f'      <li><a href="{root_prefix}index.html#evangile"{cur("#evangile")}>NT · Chapitres</a></li>\n'
-        f'      <li><a href="{root_prefix}index.html#ressources">Ressources</a></li>\n'
         '    </ul>\n'
         '    <div class="ss-bar__actions">\n'
         f'      <a class="ss-bar__jump" href="{root_prefix}index.html#recherche" data-ss-jump aria-label="Accès rapide aux livres et traités">\n'

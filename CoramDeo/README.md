@@ -38,7 +38,7 @@ attribuées à John MacArthur proviennent de ses sermons Grace to You et des not
 d'étude MacArthur*, consultées localement sous licence d'usage personnel et non redistribuées.
 
 Le contrôle humain a porté sur la conception, la relecture par sondage et un audit doctrinal dont
-la portée exacte est donnée ci-dessous et dans [`gauntlet-log.md`](gauntlet-log.md). Les audits ont
+la portée exacte est donnée ci-dessous. Les audits ont
 eux-mêmes été conduits avec des agents d'IA (bâtisseurs, critiques et juges distincts), sous la
 direction de l'auteur. **Chaque page de péricope dit dans son pied si l'attribution à MacArthur a
 été vérifiée**, et à quelle date. Toute erreur d'attribution qui subsiste est de la responsabilité
@@ -140,8 +140,8 @@ l'historique du dépôt le 15 septembre 2026.
   ⚠ *Coleman écrit depuis la tradition wesleyenne de sainteté ; l'essai comporte une section
   « limites et points de vigilance » qui redresse notamment son vocabulaire pneumatologique (second
   baptême de l'Esprit) au regard du cadre du dépôt.*
-- **[`Puritains/Guide Étude Biblique.md`](<3 - Pérégrination/00 - Avant-propos/Puritains/Guide Étude Biblique.md>)** :
-  une méthode d'étude personnelle (lecture quotidienne, notes manuscrites en Bible à marges larges,
+- **[`Puritains/Guide Étude Biblique.md`](<3 - Pérégrination/00 - Avant-propos/Puritains/Guide Étude Biblique.md>)** (et son
+  `.pdf`) : une méthode d'étude personnelle (lecture quotidienne, notes manuscrites en Bible à marges larges,
   archivage en Bible intercalaire, langues originales).
   ⚠ *Ce guide décrit une méthode de travail ; il ne fait autorité sur aucun point doctrinal.*
 
@@ -313,9 +313,6 @@ Python standard, plus `reportlab` pour les PDF.
 ├── README.md, LICENSE
 ├── LogoEBC.avif, LogoScriptura.webp          Logos de l'Église et de la Faculté de Théologie Scriptura
 ├── Coram Deo.pdf                             Ressource d'accompagnement pastoral (affiche, 1 p.)
-├── gauntlet-log.md                           Journal des audits et de la mise en conformité
-├── Evaluation-academique-CoramDeo.md         Évaluation académique (15 septembre 2026)
-├── Planification-execution-CoramDeo.md       Plan de mise en œuvre de l'évaluation
 ├── tools/                                    Extraction, régénération, contrôle
 ├── .claude/skills/                           Gabarits sermon-research et sermon-series
 │
@@ -336,7 +333,7 @@ Python standard, plus `reportlab` pour les PDF.
     │   ├── Confession de foi-EBC.pdf         Confession de foi de l'Église (rév. 2016)
     │   ├── PrecisDicipulat.md / .pdf         Précis du discipulat chrétien
     │   ├── PlanEvangélisation.md / .pdf      Essai sur The Master Plan of Evangelism (Coleman)
-    │   ├── Puritains/Guide Étude Biblique.md Méthode d'étude personnelle
+    │   ├── Puritains/Guide Étude Biblique.md / .pdf  Méthode d'étude personnelle
     │   └── extract_nt.py, extract_at.py, md-to-pdf.py
     │
     ├── 01 - Genèse/                          AT : Genèse 1 à 11 (série complète)

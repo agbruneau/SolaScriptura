@@ -136,7 +136,6 @@ def render_bar_block(root_prefix: str, include_skip: bool) -> str:
         f'      <li><a href="{r}index.html#peregrination">Pérégrination</a></li>\n'
         f'      <li><a href="{r}index.html#coramdeo-nt">NT · Péricopes</a></li>\n'
         f'      <li><a href="{r}index.html#evangile" aria-current="page">NT · Chapitres</a></li>\n'
-        f'      <li><a href="{r}index.html#ressources">Ressources</a></li>\n'
         "    </ul>\n"
         '    <div class="ss-bar__actions">\n'
         f'      <a class="ss-bar__jump" href="{r}index.html#recherche" data-ss-jump aria-label="Accès rapide aux livres et traités">\n'
