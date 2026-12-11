@@ -3,696 +3,19 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
+<meta name="text-scale" content="scale">
 <title>Luc 15 · La joie du ciel dans la recherche et la restauration des pécheurs perdus · Recherche exégétique</title>
 <meta name="description" content="Recherche exégétique de Luc 15 dans la perspective de John MacArthur : La joie du ciel dans la recherche et la restauration des pécheurs perdus.">
 <meta name="author" content="André-Guy Bruneau">
-<meta name="color-scheme" content="dark">
-<style>
-  :root{
-    /* ---- Palette Noir + orange ---- */
-    --nuit:#0a0a0a;        /* fond noir profond */
-    --nuit-1:#121212;
-    --nuit-2:#1b1b1b;      /* panneaux */
-    --encre:#f3f0ec;       /* texte principal, contraste élevé */
-    --encre-doux:#c9c2ba;  /* texte secondaire, demeure lisible */
-    --or:#e8843c;          /* orange chaud (accent principal) */
-    --or-clair:#f6a85c;
-    --feuille:#f0b659;     /* ambre lumineux (accent secondaire) */
-    --feuille-vif:#f7c97a;
-    --filet:rgba(232,132,60,.28);
-    --filet-fort:rgba(232,132,60,.52);
-    /* Largeur de contenu proportionnelle : ~80% de l'écran sur grand écran,
-       plancher 58rem pour que mobile/tablette gardent une lecture confortable */
-    --max:max(58rem,80vw);
-  }
-
-  *{box-sizing:border-box;}
-  html{
-    scroll-behavior:smooth;-webkit-text-size-adjust:100%;
-    scrollbar-color:var(--or) var(--nuit);scrollbar-width:thin;
-  }
-
-  body{
-    margin:0;
-    font-family:"EB Garamond",Georgia,"Times New Roman",serif;
-    /* Lecture confortable pour personnes aînées : grands caractères, interligne aéré */
-    font-size:clamp(1.2rem,.95rem + .85vw,1.45rem);
-    line-height:1.85;
-    color:var(--encre);
-    background:var(--nuit);
-    background-image:
-      radial-gradient(120% 80% at 50% -10%, rgba(240,182,89,.10), transparent 55%),
-      radial-gradient(90% 60% at 85% 8%, rgba(232,132,60,.06), transparent 60%),
-      radial-gradient(100% 70% at 12% 35%, rgba(232,132,60,.05), transparent 58%);
-    background-attachment:fixed;
-    overflow-x:hidden;
-  }
-
-  /* Grain de parchemin, très discret pour ne pas gêner la lecture */
-  .grain{
-    position:fixed;inset:0;z-index:3;pointer-events:none;
-    opacity:.03;mix-blend-mode:overlay;
-    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
-  }
-  /* Voile sombre sur les bords, pour la profondeur */
-  .vignette{
-    position:fixed;inset:0;z-index:1;pointer-events:none;
-    background:radial-gradient(135% 105% at 50% 35%, transparent 56%, rgba(0,0,0,.42) 100%);
-  }
-
-  a{color:var(--feuille);text-decoration:none;}
-  a:focus-visible,.nav__links a:focus-visible{outline:2px solid var(--or);outline-offset:3px;border-radius:3px;}
-
-  ::selection{background:rgba(232,132,60,.34);color:#fff;}
-  ::-webkit-scrollbar{width:12px;}
-  ::-webkit-scrollbar-track{background:var(--nuit);}
-  ::-webkit-scrollbar-thumb{background:linear-gradient(var(--or),#7a4218);border:3px solid var(--nuit);border-radius:10px;}
-  ::-webkit-scrollbar-thumb:hover{background:var(--or-clair);}
-
-  /* ---- Barre de progression ---- */
-  .progress{
-    position:fixed;top:0;left:0;height:3px;width:0;z-index:60;
-    background:linear-gradient(90deg,var(--or),var(--or-clair),var(--feuille));
-    box-shadow:0 0 12px rgba(232,132,60,.6);
-    transition:width .1s linear;
-  }
-
-  /* ---- Navigation ---- */
-  .nav{
-    position:fixed;top:0;left:0;right:0;z-index:50;
-    display:flex;align-items:center;gap:1.5rem;
-    padding:.85rem clamp(1rem,4vw,2.5rem);
-    background:rgba(10,10,10,.82);
-    backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);
-    border-bottom:1px solid var(--filet);
-    transform:translateY(-110%);
-    transition:transform .45s cubic-bezier(.2,.7,.2,1);
-  }
-  .nav.show{transform:translateY(0);}
-  /* Barre de progression de lecture, intégrée au bas de la navigation */
-  .nav__progress{
-    position:absolute;left:0;bottom:-1px;height:2px;width:0;
-    background:linear-gradient(90deg,var(--or),var(--or-clair),var(--feuille));
-    box-shadow:0 0 10px rgba(232,132,60,.55);
-    transition:width .1s linear;
-  }
-  .nav__logo{
-    flex:none;display:block;
-  }
-  .nav__logo img{height:clamp(2.2rem,2rem + 1vw,2.9rem);width:auto;display:block;}
-  .nav__brand{
-    font-family:"Cormorant Garamond",serif;font-size:1.55rem;font-weight:600;
-    letter-spacing:.16em;text-transform:uppercase;color:var(--or-clair);
-    white-space:nowrap;
-  }
-  .nav__links{
-    display:flex;gap:.15rem;margin-left:auto;
-    overflow-x:auto;scrollbar-width:none;-ms-overflow-style:none;
-  }
-  .nav__links::-webkit-scrollbar{display:none;}
-  .nav__links a{
-    position:relative;
-    font-size:.86rem;letter-spacing:.14em;text-transform:uppercase;
-    color:var(--encre-doux);padding:.5rem .8rem;border-radius:2px;
-    white-space:nowrap;transition:color .25s;
-  }
-  .nav__links a::after{
-    content:"";position:absolute;left:.8rem;right:.8rem;bottom:.18rem;height:1px;
-    background:var(--or);transform:scaleX(0);transform-origin:left;transition:transform .3s;
-  }
-  .nav__links a:hover{color:var(--or-clair);}
-  .nav__links a:hover::after{transform:scaleX(1);}
-
-  /* ---- Hero / page-titre ---- */
-  .hero{
-    position:relative;min-height:100svh;
-    display:flex;flex-direction:column;align-items:center;justify-content:center;
-    text-align:center;padding:6rem 1.4rem 4rem;
-  }
-  .hero__frame{
-    position:absolute;inset:clamp(.9rem,3.5vw,2.4rem);
-    border:1px solid var(--filet);pointer-events:none;
-    opacity:0;animation:frameIn 1.5s ease .15s forwards;
-  }
-  .hero__frame::before,.hero__frame::after{
-    content:"";position:absolute;width:16px;height:16px;
-  }
-  .hero__frame::before{top:-1px;left:-1px;border-top:2px solid var(--or);border-left:2px solid var(--or);}
-  .hero__frame::after{bottom:-1px;right:-1px;border-bottom:2px solid var(--or);border-right:2px solid var(--or);}
-
-  .hero__kicker{
-    font-size:clamp(.85rem,.65rem + .6vw,1rem);
-    letter-spacing:.42em;text-transform:uppercase;
-    color:var(--or);margin:0 0 .2em .42em;
-  }
-  .hero__title{
-    font-family:"Cormorant Garamond",serif;
-    font-weight:600;
-    font-size:clamp(3.8rem,8vw + 1rem,9rem);
-    line-height:1;letter-spacing:.04em;margin:0;
-    /* Espace bas/côtés pour que les jambages du J et du q ne soient pas rognés par background-clip:text */
-    padding:.06em .08em .2em;
-    background:linear-gradient(176deg,#f9e1bb 0%,var(--or-clair) 45%,var(--or) 100%);
-    -webkit-background-clip:text;background-clip:text;
-    color:transparent;-webkit-text-fill-color:transparent;
-    filter:drop-shadow(0 0 34px rgba(240,182,89,.30)) drop-shadow(0 2px 3px rgba(0,0,0,.5));
-  }
-  .ornament{
-    display:flex;align-items:center;justify-content:center;gap:1rem;
-    margin:1.7rem 0;color:var(--or);width:min(22rem,80%);
-  }
-  .ornament::before,.ornament::after{
-    content:"";height:1px;flex:1;
-    background:linear-gradient(90deg,transparent,var(--filet-fort),transparent);
-  }
-  .ornament span{font-size:.8rem;}
-
-  .hero__verse{
-    font-family:"Cormorant Garamond",serif;font-style:italic;
-    font-weight:500;
-    font-size:clamp(1.5rem,1.1rem + 1.5vw,2.25rem);
-    line-height:1.55;color:var(--encre);
-    max-width:max(46rem,72vw);margin:0 auto;
-    text-wrap:balance;
-  }
-  .hero__verse .q{color:var(--or);font-style:normal;}
-  .hero__ref{
-    margin-top:1.7rem;font-size:.95rem;letter-spacing:.28em;
-    text-transform:uppercase;color:var(--or);
-  }
-  .hero__series{
-    margin-top:2.6rem;font-size:.88rem;letter-spacing:.28em;
-    text-transform:uppercase;color:var(--encre-doux);
-  }
-  .hero__series b{color:var(--feuille);font-weight:600;}
-  .scrollcue{
-    position:absolute;bottom:1.7rem;left:50%;transform:translateX(-50%);
-    color:var(--or);font-size:1.3rem;opacity:.75;
-    animation:bob 2.4s ease-in-out infinite;
-  }
-  @keyframes bob{0%,100%{transform:translate(-50%,0);}50%{transform:translate(-50%,7px);}}
-
-  /* Entrée orchestrée du hero (douce) */
-  @keyframes riseIn{from{opacity:0;transform:translateY(18px);}to{opacity:1;transform:none;}}
-  @keyframes frameIn{from{opacity:0;}to{opacity:1;}}
-  .hero__kicker,.hero__title,.ornament,.hero__verse,.hero__ref,.hero__series,.hero__meta{
-    opacity:0;animation:riseIn .95s cubic-bezier(.2,.7,.2,1) forwards;
-  }
-  .hero__kicker{animation-delay:.15s;}
-  .hero__title{animation-delay:.3s;}
-  .ornament{animation-delay:.6s;}
-  .hero__verse{animation-delay:.75s;}
-  .hero__ref{animation-delay:1s;}
-  .hero__series{animation-delay:1.15s;}
-  .hero__meta{animation-delay:1.3s;}
-
-  /* ---- Sections ---- */
-  main{position:relative;z-index:2;}
-  .section{
-    max-width:var(--max);margin:0 auto;
-    padding:clamp(3.5rem,9vw,7rem) clamp(1.4rem,5vw,2rem);
-    scroll-margin-top:5rem;
-  }
-  .sec-head{text-align:center;margin-bottom:2.8rem;}
-  .sec-num{
-    display:flex;align-items:center;justify-content:center;gap:1rem;
-    font-family:"Cormorant Garamond",serif;font-weight:500;
-    font-size:clamp(2.8rem,2rem + 3vw,4.2rem);line-height:1;
-    color:var(--or);letter-spacing:.05em;margin-bottom:.4rem;
-    filter:drop-shadow(0 0 22px rgba(232,132,60,.28));
-  }
-  .sec-num::before,.sec-num::after{
-    content:"";width:clamp(1.6rem,6vw,3rem);height:1px;
-    background:linear-gradient(90deg,transparent,var(--filet-fort));
-  }
-  .sec-num::after{background:linear-gradient(90deg,var(--filet-fort),transparent);}
-  .kicker{
-    font-size:.95rem;letter-spacing:.3em;text-transform:uppercase;
-    color:var(--or);margin:0 0 .65rem;
-  }
-  .sec-title{
-    font-family:"Cormorant Garamond",serif;font-weight:600;
-    font-size:clamp(2.1rem,1.4rem + 2.6vw,3.2rem);line-height:1.12;
-    color:var(--encre);margin:0;text-wrap:balance;
-  }
-  .sec-head .sec-title::after{
-    content:"";display:block;width:2.6rem;height:1px;
-    background:var(--filet-fort);margin:1.2rem auto 0;
-  }
-  .ref{
-    margin:1rem 0 0;font-size:.92rem;letter-spacing:.2em;
-    text-transform:uppercase;color:var(--encre-doux);
-  }
-
-  .lead{
-    font-size:1.22em;line-height:1.72;color:#faf3ec;
-    font-weight:500;
-    border-left:3px solid var(--or);
-    padding-left:1.3rem;margin:0 0 2.2rem;
-    text-wrap:pretty;
-  }
-  .section p{margin:0 0 1.45rem;text-wrap:pretty;}
-  .section .body p:first-of-type::first-letter{
-    font-family:"Cormorant Garamond",serif;font-weight:600;
-    float:left;font-size:3.6em;line-height:.66;
-    padding:.06em .14em 0 0;margin-top:.04em;
-    color:var(--or-clair);
-    text-shadow:0 0 22px rgba(232,132,60,.32);
-  }
-
-  /* ---- Points de forme structurés (repérage rapide) ---- */
-  .points{list-style:none;margin:0 0 2.2rem;padding:0;}
-  .points li{
-    position:relative;margin:0 0 1.5rem;padding-left:2rem;
-    text-wrap:pretty;
-  }
-  .points li:last-child{margin-bottom:0;}
-  .points li::before{
-    content:"\25C6";position:absolute;left:.2rem;top:.55em;
-    font-size:.6em;color:var(--or);
-    filter:drop-shadow(0 0 8px rgba(232,132,60,.4));
-  }
-  .points b{color:var(--or-clair);font-weight:600;}
-
-  /* ---- Texte souligné (mise en évidence) ; ajouter .italique pour l'italique ---- */
-  .surligne{
-    text-decoration:underline;
-    text-decoration-color:var(--or);
-    text-decoration-thickness:.08em;
-    text-underline-offset:.18em;
-  }
-  .surligne.italique{font-style:italic;}
-
-  /* ---- Texte justifié (lecture confortable, gauche et droite) ----
-     `.section > p` et `.section .body p` visent le corps du texte sans
-     toucher aux titres : les <p> de .sec-head sont des petits-enfants
-     de .section et restent donc centrés. */
-  .lead,.points li,.section > p,.section .body p{
-    text-align:justify;-webkit-hyphens:auto;hyphens:auto;
-  }
-
-  /* ---- Versets ---- */
-  .verses{margin:2.4rem 0;}
-  .verse{
-    position:relative;margin:0 0 1.1rem;
-    padding:1.3rem 1.4rem 1.3rem 1.6rem;
-    background:linear-gradient(180deg,rgba(232,132,60,.07),rgba(232,132,60,.03));
-    border:1px solid var(--filet);border-left:3px solid var(--or);
-    border-radius:0 5px 5px 0;
-    transition:border-left-color .3s,transform .3s,background .3s;
-  }
-  .verse:hover{border-left-color:var(--or-clair);transform:translateX(3px);}
-  .verse__text{
-    font-family:"Cormorant Garamond",serif;font-style:italic;
-    font-size:1.25em;line-height:1.55;color:var(--encre);margin:0;
-  }
-  .verse__text::before{content:"\201C";color:var(--or);font-size:1.1em;}
-  .verse__text::after{content:"\201D";color:var(--or);font-size:1.1em;}
-  .verse__ref{
-    display:block;margin-top:.8rem;
-    font-family:"EB Garamond",serif;font-style:normal;
-    font-size:.82rem;letter-spacing:.2em;text-transform:uppercase;
-    color:var(--or);
-  }
-
-  /* ---- Séparateur ---- */
-  .divider{
-    display:flex;align-items:center;justify-content:center;gap:1.4rem;
-    max-width:var(--max);margin:0 auto;
-    padding:0 2rem;color:var(--or);
-  }
-  .divider::before,.divider::after{
-    content:"";height:1px;width:min(7rem,22%);
-    background:linear-gradient(90deg,transparent,var(--filet-fort),transparent);
-  }
-  .divider span{font-size:.8rem;}
-
-  /* Variantes intro / conclusion */
-  .section--intro .sec-title,.section--conclusion .sec-title{color:var(--or-clair);}
-
-  /* ---- Pied de page ---- */
-  .footer{
-    position:relative;z-index:2;text-align:center;
-    border-top:1px solid var(--filet);
-    margin-top:2rem;padding:3.6rem 1.4rem 3.2rem;
-    background:linear-gradient(180deg,transparent,rgba(16,16,16,.7));
-  }
-  .footer__logo{
-    display:block;width:auto;
-    height:clamp(5rem,12vw,7rem);
-    margin:0 auto 1.6rem;
-  }
-  .footer__church{
-    font-family:"Cormorant Garamond",serif;font-size:1.7rem;font-weight:600;
-    letter-spacing:.04em;color:var(--encre);margin:0 0 .3rem;
-  }
-  .footer__line{font-size:1rem;color:var(--encre-doux);margin:.2rem 0;}
-  .footer__sdg{
-    margin-top:1.8rem;font-size:.86rem;letter-spacing:.36em;
-    text-transform:uppercase;color:var(--or);
-  }
-
-  /* ---- Révélation au défilement (groupes de contenu en cascade douce) ---- */
-  .reveal > *{
-    opacity:0;transform:translateY(16px);
-    transition:opacity .75s ease,transform .75s cubic-bezier(.2,.7,.2,1);
-  }
-  .reveal.in > *{opacity:1;transform:none;}
-  .reveal.in > *:nth-child(1){transition-delay:.04s;}
-  .reveal.in > *:nth-child(2){transition-delay:.13s;}
-  .reveal.in > *:nth-child(3){transition-delay:.22s;}
-  .reveal.in > *:nth-child(4){transition-delay:.31s;}
-  .reveal.in > *:nth-child(5){transition-delay:.40s;}
-  .reveal.in > *:nth-child(6){transition-delay:.49s;}
-
-  @media (max-width:560px){
-    .nav__brand{font-size:1.3rem;}
-    .lead{padding-left:1rem;}
-  }
-  @media (prefers-reduced-motion:reduce){
-    html{scroll-behavior:auto;}
-    .reveal > *{opacity:1;transform:none;transition:none;}
-    .scrollcue{animation:none;}
-    .hero__kicker,.hero__title,.ornament,.hero__verse,.hero__ref,.hero__series,.hero__meta,.hero__frame{
-      opacity:1;animation:none;
-    }
-  }
-
-  /* ============================================================
-     COMPOSANTS PROPRES À LA PAGE DE RECHERCHE
-     (s'ajoutent au gabarit, dans le même langage visuel)
-     ============================================================ */
-
-  /* Titre-héros thématique (plus long) + marque de nav (référence) */
-  .hero__title{font-size:clamp(3rem,5vw + 1.4rem,6rem);text-wrap:balance;}
-  .nav__brand{font-size:clamp(1.05rem,.9rem + .55vw,1.4rem);letter-spacing:.08em;}
-  .hero__meta{
-    margin-top:1.4rem;font-size:.8rem;letter-spacing:.26em;
-    text-transform:uppercase;color:var(--encre-doux);
-  }
-
-  /* ---- Tableau des mots-clés ---- */
-  .table-wrap{
-    margin:2.4rem 0 0;overflow-x:auto;-webkit-overflow-scrolling:touch;
-    border:1px solid var(--filet);border-radius:6px;
-  }
-  .mots{border-collapse:collapse;width:100%;min-width:52rem;}
-  .mots th,.mots td{
-    padding:1rem 1.15rem;text-align:left;vertical-align:top;
-    border-bottom:1px solid var(--filet);
-  }
-  .mots thead th{
-    background:var(--nuit-2);
-    font-family:"Cormorant Garamond",serif;font-weight:600;
-    font-size:.82rem;letter-spacing:.14em;text-transform:uppercase;
-    color:var(--or);border-bottom:1px solid var(--filet-fort);
-    white-space:nowrap;
-  }
-  .mots tbody tr:last-child td{border-bottom:none;}
-  .mots tbody tr:hover{background:rgba(232,132,60,.045);}
-  .mots td{font-size:.98rem;line-height:1.6;color:var(--encre-doux);}
-  .mot-fr{display:block;font-weight:600;color:var(--encre);}
-  .mot-gr{
-    display:block;margin-top:.25rem;
-    font-family:"Cormorant Garamond",serif;font-style:italic;
-    font-size:1.12em;color:var(--or-clair);
-  }
-  .col-sens{min-width:12rem;color:var(--encre);}
-  .trad{display:flex;flex-direction:column;gap:.3rem;font-size:.84rem;white-space:nowrap;}
-  .trad b{color:var(--or-clair);font-weight:600;letter-spacing:.03em;}
-
-  /* ---- Renvois / passages parallèles ---- */
-  .renvois{display:grid;gap:1.1rem;margin:2.4rem 0 0;grid-template-columns:1fr;}
-  @media (min-width:48rem){.renvois{grid-template-columns:1fr 1fr;}}
-  .renvoi{
-    border:1px solid var(--filet);border-left:3px solid var(--or);
-    border-radius:0 6px 6px 0;padding:1.1rem 1.3rem;
-    background:linear-gradient(180deg,rgba(232,132,60,.06),rgba(232,132,60,.015));
-  }
-  .renvoi__head{
-    display:flex;align-items:baseline;justify-content:space-between;
-    gap:.7rem;flex-wrap:wrap;margin-bottom:.55rem;
-  }
-  .renvoi__ref{
-    font-family:"Cormorant Garamond",serif;font-weight:600;
-    font-size:1.2rem;color:var(--or-clair);letter-spacing:.02em;
-  }
-  .renvoi__tag{
-    font-size:.66rem;letter-spacing:.16em;text-transform:uppercase;
-    color:var(--or);border:1px solid var(--filet-fort);
-    border-radius:999px;padding:.22rem .65rem;white-space:nowrap;
-  }
-  .renvoi__desc{margin:0;font-size:.95rem;line-height:1.6;color:var(--encre-doux);text-align:justify;hyphens:auto;}
-
-  /* ---- Thèmes théologiques (deux volets : texte / assemblée) ---- */
-  .theme{
-    margin:0;padding:1.6rem 1.7rem 1.5rem;
-    border:1px solid var(--filet);border-radius:9px;
-    background:linear-gradient(180deg,rgba(27,27,27,.55),rgba(18,18,18,.35));
-  }
-  .theme + .theme{margin-top:1.6rem;}
-  .theme__title{
-    display:flex;align-items:center;gap:.75rem;margin:0 0 1.2rem;
-    font-family:"Cormorant Garamond",serif;font-weight:600;
-    font-size:clamp(1.4rem,1.1rem + .9vw,1.8rem);color:var(--or-clair);
-  }
-  .theme__title::before{
-    content:"\25C6";font-size:.52em;color:var(--or);
-    filter:drop-shadow(0 0 8px rgba(232,132,60,.4));
-  }
-  .theme__grid{display:grid;gap:1.2rem;}
-  @media (min-width:47rem){.theme__grid{grid-template-columns:1fr 1fr;align-items:start;}}
-  .theme__label{
-    display:flex;align-items:center;gap:.6rem;margin:0 0 .55rem;
-    font-size:.74rem;letter-spacing:.2em;text-transform:uppercase;color:var(--or);
-  }
-  .theme__label::after{content:"";flex:1;height:1px;background:var(--filet);}
-  .theme__part p{margin:0;font-size:.95rem;line-height:1.64;color:var(--encre-doux);text-align:justify;hyphens:auto;}
-  .theme__part--app{
-    padding:1.05rem 1.15rem;border:1px solid var(--filet);border-radius:6px;
-    background:linear-gradient(180deg,rgba(232,132,60,.07),transparent);
-  }
-
-  /* ---- Pistes de réflexion (questions numérotées) ---- */
-  .questions{list-style:none;counter-reset:q;margin:2.4rem 0 0;padding:0;display:grid;gap:1.5rem;}
-  .questions li{
-    position:relative;counter-increment:q;padding-left:3.6rem;
-    text-align:justify;-webkit-hyphens:auto;hyphens:auto;
-  }
-  .questions li::before{
-    content:counter(q);position:absolute;left:0;top:-.15rem;
-    width:2.5rem;height:2.5rem;display:flex;align-items:center;justify-content:center;
-    font-family:"Cormorant Garamond",serif;font-weight:600;font-size:1.35rem;
-    color:var(--or);border:1px solid var(--filet-fort);border-radius:50%;
-    background:rgba(232,132,60,.06);
-    filter:drop-shadow(0 0 10px rgba(232,132,60,.18));
-  }
-
-  /* ============================================================
-     PAGE DE RECHERCHE : ERGONOMIE DE LECTURE (body.recherche)
-     Mêmes grands caractères, mais une colonne de texte d'environ
-     70 caractères; cartes, grilles et tableaux gardent plus de
-     largeur. Sans effet sur les autres pages du gabarit.
-     ============================================================ */
-  .recherche{--max:66rem;--colonne:44rem;}
-  .recherche .section > .lead,.recherche .section > .body,.recherche .section > p,
-  .recherche .verses,.recherche .points,.recherche .questions,
-  .recherche .sommaire,.recherche .sources,.recherche .mots-index,.recherche .mots-legende{
-    max-width:var(--colonne);margin-left:auto;margin-right:auto;
-  }
-  .recherche .lead{font-size:1.12em;}
-  .recherche .verse__text::before{content:"\00AB\00A0";}
-  .recherche .verse__text::after{content:"\00A0\00BB";}
-  .recherche .renvoi__desc,.recherche .theme__part p{font-size:1.04rem;line-height:1.7;}
-  .recherche .nav__links a.actif{color:var(--or-clair);}
-  .recherche .nav__links a.actif::after{transform:scaleX(1);}
-
-  /* Intertitres du corps (un par texte étudié) */
-  .intertitre{
-    font-family:"Cormorant Garamond",serif;font-weight:600;
-    font-size:clamp(1.55rem,1.2rem + 1vw,2rem);line-height:1.15;color:var(--or-clair);
-    margin:3.4rem 0 1.2rem;padding-top:1.6rem;border-top:1px solid var(--filet);
-    scroll-margin-top:5.5rem;text-wrap:balance;
-  }
-  .intertitre__ref{
-    display:block;margin-bottom:.45rem;
-    font-family:"EB Garamond",serif;font-weight:500;font-size:.46em;
-    letter-spacing:.24em;text-transform:uppercase;color:var(--or);
-  }
-  .recherche .body p.p-cle{margin-top:2.2rem;}
-  .recherche .body p.p-cle > b:first-child{color:var(--or-clair);}
-
-  /* Sommaire local d'une section */
-  .sommaire{margin-bottom:2.2rem;padding:1.15rem 1.3rem 1.3rem;border:1px solid var(--filet);border-radius:8px;
-    background:linear-gradient(180deg,rgba(27,27,27,.6),rgba(18,18,18,.3));}
-  .sommaire__titre{margin:0 0 .8rem !important;font-size:.74rem;letter-spacing:.24em;text-transform:uppercase;color:var(--or);text-align:left !important;}
-  .sommaire ol{list-style:none;margin:0;padding:0;counter-reset:s;
-    display:grid;gap:.55rem;grid-template-columns:repeat(auto-fill,minmax(12.5rem,1fr));}
-  .sommaire li{counter-increment:s;}
-  .sommaire a{position:relative;display:flex;flex-direction:column;height:100%;
-    padding:.55rem .8rem .6rem 2.3rem;border:1px solid var(--filet);border-radius:6px;
-    color:var(--encre);line-height:1.3;transition:border-color .25s,background .25s;}
-  .sommaire a::before{content:counter(s);position:absolute;left:.8rem;top:.5rem;
-    font-family:"Cormorant Garamond",serif;font-weight:600;font-size:1.15rem;color:var(--or);}
-  .sommaire a:hover{border-color:var(--or);background:rgba(232,132,60,.07);}
-  .sommaire__ref{font-size:.68rem;letter-spacing:.16em;text-transform:uppercase;color:var(--or);}
-  .sommaire__lib{font-size:1.02rem;}
-
-  /* Sources repliables : le niveau reste visible */
-  .sources{margin-bottom:2.6rem;border:1px solid var(--filet);border-radius:8px;background:rgba(18,18,18,.35);}
-  .sources > summary{
-    cursor:pointer;list-style:none;display:flex;align-items:center;gap:.8rem;
-    padding:.85rem 1.2rem;font-size:1rem;color:var(--encre-doux);
-  }
-  .sources > summary::-webkit-details-marker{display:none;}
-  .sources > summary::after{content:"+";margin-left:auto;font-size:1.4rem;line-height:1;color:var(--or);}
-  .sources[open] > summary::after{content:"\2212";}
-  .sources > summary:hover{color:var(--encre);}
-  .sources__niveau{
-    flex:none;padding:.18rem .7rem;border-radius:999px;background:var(--or);color:var(--nuit);
-    font-size:.72rem;font-weight:600;letter-spacing:.16em;text-transform:uppercase;
-  }
-  .sources__corps{padding:0 1.2rem 1.2rem;}
-  .sources__corps p{font-size:1rem;line-height:1.65;color:var(--encre-doux);text-align:justify;hyphens:auto;}
-  .sources .table-wrap{margin-top:1rem;}
-  .sources .mots{min-width:0;}
-
-  /* Mots-clés : une carte par mot (fiche de dictionnaire) */
-  .mots-index{display:flex;flex-wrap:wrap;justify-content:center;gap:.5rem;margin-bottom:1rem;}
-  .mots-index a{padding:.3rem .9rem;border:1px solid var(--filet-fort);border-radius:999px;
-    font-size:.95rem;color:var(--encre);transition:border-color .25s,color .25s;}
-  .mots-index a:hover{border-color:var(--or);color:var(--or-clair);}
-  .mots-legende{margin-bottom:2rem !important;font-size:.92rem;font-style:italic;color:var(--encre-doux);text-align:center !important;}
-  .mots-cartes{display:grid;gap:1.4rem;}
-  .mot{
-    display:grid;gap:1rem 2.2rem;align-content:start;padding:1.5rem 1.6rem;
-    border:1px solid var(--filet);border-left:3px solid var(--or);border-radius:0 8px 8px 0;
-    background:linear-gradient(180deg,rgba(27,27,27,.6),rgba(18,18,18,.35));scroll-margin-top:5.5rem;
-  }
-  @media (min-width:56rem){
-    .mot{grid-template-columns:15rem 1fr;grid-template-rows:auto auto 1fr;}
-    .mot__champ{grid-column:2;grid-row:1 / span 3;}
-  }
-  .mot__fr{margin:0;font-family:"Cormorant Garamond",serif;font-weight:600;font-size:1.75rem;line-height:1.15;color:var(--or-clair);}
-  .mot__translit{margin:.25rem 0 0 !important;font-family:"Cormorant Garamond",serif;font-style:italic;font-size:1.3rem;color:var(--feuille);}
-  .mot__sens{margin:0 !important;font-size:1rem;line-height:1.5;color:var(--encre);}
-  .mot__label{display:block;margin-bottom:.2rem;font-size:.7rem;letter-spacing:.2em;text-transform:uppercase;color:var(--or);}
-  .mot__champ{margin:0 !important;font-size:1.04rem;line-height:1.72;color:var(--encre-doux);text-align:justify;hyphens:auto;}
-  .mot__trad{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:.4rem;align-self:start;}
-  .mot__trad li{padding:.15rem .55rem;border:1px solid var(--filet);border-radius:4px;font-size:.86rem;color:var(--encre-doux);}
-  .mot__trad b{margin-right:.3rem;font-size:.86em;font-weight:600;letter-spacing:.04em;color:var(--or);}
-  .mot__trad li.ecart{border-color:var(--or);background:rgba(232,132,60,.12);color:var(--encre);}
-  @media (max-width:560px){.mot{padding:1.2rem 1.1rem;}}
-
-  /* Texte et marge : une colonne sur petit écran (ordre de lecture du balisage);
-     sur grand écran, texte à gauche (~75 caractères), marge à droite
-     (versets, détails, sommaire), collante quand elle accompagne un long texte. */
-  .recherche .grille{max-width:var(--colonne);margin:0 auto;}
-  .sommaire a.actif{border-color:var(--or);background:rgba(232,132,60,.13);}
-  .marge__titre{
-    margin:0 0 1.2rem !important;font-size:.8rem;letter-spacing:.2em;
-    text-transform:uppercase;color:var(--or);
-  }
-
-  /* État du texte, Structure et grammaire : variantes en fiches (comme .mot), témoins
-     et observations entre filets, plan à gouttière de références. Ces blocs, chargés
-     de translittérations, sont alignés à gauche : pas de rivières. */
-  h3.marge__titre{font-family:inherit;font-weight:500;line-height:1.4;}
-  h3.marge__titre:not(:first-child){margin-top:2.6rem !important;}
-  .critique{max-width:var(--colonne,46rem);margin:0 auto;}  /* sermon-series : section sans grille */
-  .grille--apparat > .grille__texte + .grille__marge{margin-top:2.6rem;}  /* une colonne : la marge suit le texte */
-  .grille--apparat > .grille__texte{padding-top:1.2rem;}
-  .grille--apparat .lead,.critique .lead{text-align:left;}
-  .rangs dd,.temoins li,.encadre p,.section .plan p,.observations dd{
-    margin:0;text-align:left;-webkit-hyphens:auto;hyphens:auto;overflow-wrap:break-word;text-wrap:pretty;
-  }
-  .variante{padding:1.2rem 1.5rem .5rem;border:1px solid var(--filet);border-left:3px solid var(--or);
-    border-radius:0 8px 8px 0;background:linear-gradient(180deg,rgba(27,27,27,.6),rgba(18,18,18,.35));}
-  .variante + .variante{margin-top:1.3rem;}
-  .variante__ref,.observations dt{font-family:"Cormorant Garamond",serif;font-weight:600;line-height:1.2;color:var(--or-clair);}
-  .variante__ref{margin:0 0 .6rem;font-size:1.45rem;}
-  .rangs{margin:0;}
-  .rangs > div{display:grid;grid-template-columns:5.6rem minmax(0,1fr);column-gap:1.2rem;padding:.75rem 0;border-top:1px solid var(--filet);}
-  .rangs dt{padding-top:.3rem;}
-  .rangs dd{font-size:.9em;line-height:1.7;color:var(--encre-doux);}
-  .rangs .rangs__portee{color:var(--encre);}
-  .temoins{list-style:none;margin:0 0 2.2rem;padding:0;border-bottom:1px solid var(--filet);}
-  .temoins li{padding:.75rem 0;border-top:1px solid var(--filet);font-size:.9em;line-height:1.62;color:var(--encre-doux);}
-  .encadre{padding:1.15rem 1.3rem 1.3rem;border:1px solid var(--filet);border-radius:8px;
-    background:linear-gradient(180deg,rgba(27,27,27,.6),rgba(18,18,18,.3));}
-  .encadre .marge__titre{margin-bottom:.7rem !important;}
-  .encadre p{font-size:.9em;line-height:1.65;color:var(--encre-doux);}
-  /* Plan : références en gouttière, un filet et un losange par mouvement, le marqueur sous son titre */
-  .plan{--gouttiere:9.6rem;--ecart:1.3rem;list-style:none;margin:0;padding:0;}
-  .plan li{position:relative;display:grid;grid-template-columns:var(--gouttiere) minmax(0,1fr);column-gap:var(--ecart);}
-  .plan li::before{content:"";position:absolute;left:calc(var(--gouttiere) + var(--ecart) - .22rem);top:.62rem;
-    width:.45rem;height:.45rem;background:var(--or);transform:rotate(45deg);}
-  .section .plan .plan__ref{padding-top:.05rem;text-align:right;font-family:"Cormorant Garamond",serif;font-weight:600;
-    font-size:1.25rem;line-height:1.2;color:var(--or-clair);}
-  .plan__ref span{white-space:nowrap;}
-  .plan__corps{padding:0 0 1.6rem 1.5rem;border-left:1px solid var(--filet-fort);}
-  .plan li:last-child .plan__corps{padding-bottom:.2rem;}
-  .plan li:first-child,.plan li:first-child .plan__corps{border-image:linear-gradient(transparent .7rem,var(--filet-fort) 0) 1;}
-  .section .plan .plan__titre{margin-bottom:.55rem;font-family:"Cormorant Garamond",serif;font-weight:600;
-    font-size:1.3rem;line-height:1.3;color:var(--encre);text-wrap:balance;}
-  .section .plan .plan__marqueur{font-size:.9em;line-height:1.62;color:var(--encre-doux);}
-  .rangs dt,.plan__marqueur .mot__label{font-size:.8rem;}
-  .observations{margin:0;}
-  .observations > div + div{margin-top:1.4rem;padding-top:1.3rem;border-top:1px solid var(--filet);}
-  .observations dt{margin-bottom:.4rem;font-size:1.25rem;}
-  .observations dd{font-size:.9em;line-height:1.72;color:var(--encre-doux);}
-  @media (max-width:35rem){
-    .rangs > div{grid-template-columns:1fr;}
-    .rangs dt{padding-top:0;}
-    .variante{padding:1rem 1.1rem .4rem;}
-    .plan li{display:block;padding:0 0 1.4rem 1.3rem;border-left:1px solid var(--filet-fort);}
-    .plan li:last-child{padding-bottom:.2rem;}
-    .plan li::before{left:-.25rem;top:.45rem;}
-    .section .plan .plan__ref{margin-bottom:.25rem;text-align:left;}
-    .plan__corps,.plan li:last-child .plan__corps{padding:0;border:0;}
-  }
-  @media (min-width:72rem){
-    .recherche{--max:min(96vw,100rem);--large:96rem;}
-    /* Sections à grille : l'exergue, l'index et la légende s'alignent sur la grille */
-    .recherche .section > .lead,.recherche .mots-index,.recherche .mots-legende{max-width:var(--large);}
-    .recherche .mots-index{justify-content:flex-start;}
-    .recherche .mots-legende{text-align:left !important;}
-    .recherche .grille{
-      max-width:var(--large);display:grid;align-items:start;
-      grid-template-columns:minmax(0,48rem) minmax(18rem,1fr);
-      grid-template-rows:auto 1fr;grid-template-areas:"tete marge" "texte marge";
-      column-gap:clamp(2.5rem,4vw,4.5rem);
-    }
-    .recherche .grille--apparat{grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);}
-    .grille--apparat > .grille__texte + .grille__marge{margin-top:0;}
-    .grille__tete{grid-area:tete;}
-    .grille__texte{grid-area:texte;}
-    .grille__marge{grid-area:marge;}
-    .grille__marge > :first-child{margin-top:0;}
-    .grille__marge--collante{
-      position:sticky;top:5.5rem;max-height:calc(100vh - 7rem);
-      overflow-y:auto;scrollbar-width:thin;
-    }
-    .grille__marge .sommaire ol{grid-template-columns:1fr;}
-    .recherche .mots-cartes{max-width:var(--large);margin:0 auto;grid-template-columns:1fr 1fr;}
-    .recherche .mot{grid-template-columns:1fr;grid-template-rows:none;}
-    .recherche .mot__champ{grid-column:auto;grid-row:auto;}
-    .recherche .renvois{max-width:var(--large);margin-left:auto;margin-right:auto;grid-template-columns:repeat(3,1fr);}
-    /* Thèmes : trois fiches par rangée, volets empilés (lignes d'environ 60 caractères) */
-    .recherche .themes{max-width:var(--large);margin:0 auto;display:grid;gap:1.6rem;grid-template-columns:repeat(3,1fr);}
-    .recherche .themes .theme + .theme{margin-top:0;}
-    .recherche .themes .theme__grid{grid-template-columns:1fr;}
-    .recherche .themes .theme__title{align-items:baseline;line-height:1.25;}
-    .recherche .questions{max-width:var(--large);grid-template-columns:1fr 1fr;column-gap:3.5rem;}
-  }
-</style>
 <!-- SS:HEAD:START -->
 <link rel="stylesheet" href="../../../assets/nav.css">
+<link rel="stylesheet" href="../../assets/evangile.css">
 <!-- SS:HEAD:END -->
 </head>
-<body class="recherche">
+<body class="ev-leaf">
 <!-- SS:BAR:START -->
-<a class="ss-skip" href="#hero">Aller au contenu</a>
+<a class="ss-skip" href="#contenu">Aller au contenu</a>
 <nav class="ss-bar" aria-label="Navigation du site">
   <div class="ss-bar__in">
     <a class="ss-bar__brand" href="../../../index.html" aria-label="Sola Scriptura : accueil du site">
@@ -720,15 +43,18 @@
   </div>
 </nav>
 <!-- SS:BAR:END -->
-<div class="grain" aria-hidden="true"></div>
-<div class="vignette" aria-hidden="true"></div>
-<div class="progress" id="progress" aria-hidden="true"></div>
-
-<header class="nav" id="nav">
-  <div class="nav__progress" id="navProgress" aria-hidden="true"></div>
-  <a class="nav__brand" href="#hero">Luc 15</a>
-  <nav class="nav__links" aria-label="Sections"><a href="#contexte">Contexte</a><a href="#arriere-plan">Arrière-plan</a><a href="#texte">Texte</a><a href="#structure">Structure</a><a href="#mots-cles">Mots-clés</a><a href="#commentateurs">Commentateurs</a><a href="#renvois">Parallèles</a><a href="#themes">Thèmes</a><a href="#reflexion">Réflexion</a></nav>
-</header>
+<div class="ev-progress" aria-hidden="true"></div>
+<div class="ev-subbar" role="region" aria-label="Navigation de l'étude">
+  <div class="ev-subbar__in">
+    <a class="ev-subbar__brand" href="#hero">Luc 15</a>
+    <div class="ev-subbar__group">
+      <button class="ev-btn ev-btn--compact ev-subbar__toc-btn" type="button" data-ev-open-dialog="ev-toc-dialog">Plan (9)</button>
+      <button class="ev-btn ev-btn--compact" type="button" data-ev-open-dialog="ev-chapters-dialog">Chapitres</button>
+      <a class="ev-btn ev-btn--compact" href="Recherche-MacArthur-Luc-15.pdf" target="_blank" rel="noopener">PDF</a>
+      <a class="ev-btn ev-btn--compact" href="Recherche-MacArthur-Luc-15.md">MD</a>
+    </div>
+  </div>
+</div>
 
 <!-- SS:CRUMB:START -->
 <nav class="ss-crumb" aria-label="Fil d'Ariane">
@@ -744,64 +70,137 @@
 </nav>
 <!-- SS:CRUMB:END -->
 
-<main>
-  <section class="hero" id="hero">
-    <div class="hero__frame" aria-hidden="true"></div>
-    <p class="hero__kicker">Recherche · <span style="white-space:nowrap">Luc 15</span></p>
-    <h1 class="hero__title">La joie du ciel dans la recherche et la restauration des pécheurs perdus</h1>
-    <div class="ornament" aria-hidden="true"><span>◆</span></div>
-    <p class="hero__verse"><span class="q">«</span>&nbsp;De même, je vous le dis, il y aura plus de joie dans le ciel pour un seul pécheur qui se repent, que pour quatre-vingt-dix-neuf justes qui n’ont pas besoin de repentance.&nbsp;<span class="q">»</span></p>
-    <p class="hero__ref">Luc 15.7 · NEG</p>
-    <p class="hero__meta">Recherche exégétique · 4 décembre 2026 · André-Guy Bruneau</p>
-    <div class="scrollcue" aria-hidden="true">↓</div>
-  </section>
+<div class="ev-shell">
+  <aside class="ev-toc" aria-label="Plan de la recherche">
+    <p class="ev-toc__title">Sections</p>
+    <ul class="ev-toc__list" role="list">
+        <li><a class="ev-toc__link" href="#contexte"><span class="ev-toc__num">01</span><span>Contexte</span></a></li>
+        <li><a class="ev-toc__link" href="#arriere-plan"><span class="ev-toc__num">02</span><span>Arrière-plan</span></a></li>
+        <li><a class="ev-toc__link" href="#texte"><span class="ev-toc__num">03</span><span>Texte</span></a></li>
+        <li><a class="ev-toc__link" href="#structure"><span class="ev-toc__num">04</span><span>Structure</span></a></li>
+        <li><a class="ev-toc__link" href="#mots-cles"><span class="ev-toc__num">05</span><span>Mots-clés</span></a></li>
+        <li><a class="ev-toc__link" href="#commentateurs"><span class="ev-toc__num">06</span><span>Commentateurs</span></a></li>
+        <li><a class="ev-toc__link" href="#renvois"><span class="ev-toc__num">07</span><span>Parallèles</span></a></li>
+        <li><a class="ev-toc__link" href="#themes"><span class="ev-toc__num">08</span><span>Thèmes</span></a></li>
+        <li><a class="ev-toc__link" href="#reflexion"><span class="ev-toc__num">09</span><span>Réflexion</span></a></li>
+    </ul>
+    <div class="ev-toc__formats">
+      <a class="ev-btn ev-btn--compact" href="Recherche-MacArthur-Luc-15.pdf" target="_blank" rel="noopener">PDF</a>
+      <a class="ev-btn ev-btn--compact" href="Recherche-MacArthur-Luc-15.md">Markdown</a>
+    </div>
+  </aside>
 
-<article class="section section--intro reveal" id="contexte">
-<header class="sec-head"><p class="kicker">Le passage</p><h2 class="sec-title">Contexte du passage</h2><p class="ref">Luc 15</p></header>
-<div class="grille"><div class="grille__tete"><p class="lead">Situé au cœur exact de la grande section du voyage vers Jérusalem (Luc 9.51-⁠19.27, section III.C de la MacArthur Study Bible), le chapitre 15 représente le sommet évangélique et apologétique de tout le troisième Évangile (42-⁠197). Sur le plan du genre littéraire, Luc introduit l'ensemble du chapitre au singulier (« Mais il leur dit cette parabole », <i>tēn parabolēn tautēn</i>, 15.3) : il s'agit d'une seule grande parabole défensive déployée en trois tableaux narratifs progressifs (un sur cent, un sur dix, un sur deux), répondant directement à la critique collective des pharisiens et des scribes en 15.2 : « Cet homme accueille des gens de mauvaise vie, et mange avec eux » (42-⁠197, 42-⁠198).</p></div><aside class="grille__marge"><div class="verses"><figure class="verse"><p class="verse__text">Tous les publicains et les gens de mauvaise vie s’approchaient de Jésus pour l’entendre.</p><cite class="verse__ref">Luc 15.1 · NEG</cite></figure><figure class="verse"><p class="verse__text">Et les pharisiens et les scribes murmuraient, disant: Cet homme accueille des gens de mauvaise vie, et mange avec eux.</p><cite class="verse__ref">Luc 15.2 · NEG</cite></figure><figure class="verse"><p class="verse__text">Mais il leur dit cette parabole:</p><cite class="verse__ref">Luc 15.3 · NEG</cite></figure><figure class="verse"><p class="verse__text">Lequel d’entre vous, s’il a cent brebis, et qu’il en perde une, ne laisse les quatre-vingt-dix-neuf autres dans le désert pour aller à la recherche de celle qui est perdue, jusqu’à ce qu’il la trouve?</p><cite class="verse__ref">Luc 15.4 · NEG</cite></figure><figure class="verse"><p class="verse__text">Lorsqu’il l’a trouvée, il la met avec joie sur ses épaules,</p><cite class="verse__ref">Luc 15.5 · NEG</cite></figure><figure class="verse"><p class="verse__text">et, de retour à la maison, il appelle ses amis et ses voisins, et leur dit: Réjouissez-vous avec moi, car j’ai trouvé ma brebis qui était perdue.</p><cite class="verse__ref">Luc 15.6 · NEG</cite></figure><figure class="verse"><p class="verse__text">De même, je vous le dis, il y aura plus de joie dans le ciel pour un seul pécheur qui se repent, que pour quatre-vingt-dix-neuf justes qui n’ont pas besoin de repentance.</p><cite class="verse__ref">Luc 15.7 · NEG</cite></figure><figure class="verse"><p class="verse__text">Ou quelle femme, si elle a dix drachmes, et qu’elle en perde une, n’allume une lampe, ne balaie la maison, et ne cherche avec soin, jusqu’à ce qu’elle la trouve?</p><cite class="verse__ref">Luc 15.8 · NEG</cite></figure><figure class="verse"><p class="verse__text">Lorsqu’elle l’a trouvée, elle appelle ses amies et ses voisines, et dit: Réjouissez-vous avec moi, car j’ai trouvé la drachme que j’avais perdue.</p><cite class="verse__ref">Luc 15.9 · NEG</cite></figure><figure class="verse"><p class="verse__text">De même, je vous le dis, il y a de la joie devant les anges de Dieu pour un seul pécheur qui se repent.</p><cite class="verse__ref">Luc 15.10 · NEG</cite></figure><figure class="verse"><p class="verse__text">Il dit encore: Un homme avait deux fils.</p><cite class="verse__ref">Luc 15.11 · NEG</cite></figure><figure class="verse"><p class="verse__text">Le plus jeune dit à son père: Mon père, donne-moi la part de bien qui doit me revenir. Et le père leur partagea son bien.</p><cite class="verse__ref">Luc 15.12 · NEG</cite></figure><figure class="verse"><p class="verse__text">Peu de jours après, le plus jeune fils, ayant tout ramassé, partit pour un pays éloigné, où il dissipa son bien en vivant dans la débauche.</p><cite class="verse__ref">Luc 15.13 · NEG</cite></figure><figure class="verse"><p class="verse__text">Lorsqu’il eut tout dépensé, une grande famine survint dans ce pays, et il commença à se trouver dans le besoin.</p><cite class="verse__ref">Luc 15.14 · NEG</cite></figure><figure class="verse"><p class="verse__text">Il alla se mettre au service d’un des habitants du pays, qui l’envoya dans ses champs garder les pourceaux.</p><cite class="verse__ref">Luc 15.15 · NEG</cite></figure><figure class="verse"><p class="verse__text">Il aurait bien voulu se rassasier des carouges que mangeaient les pourceaux, mais personne ne lui en donnait.</p><cite class="verse__ref">Luc 15.16 · NEG</cite></figure><figure class="verse"><p class="verse__text">Etant rentré en lui-même, il dit: Combien d’ouvriers chez mon père ont du pain en abondance, et moi, ici, je meurs de faim!</p><cite class="verse__ref">Luc 15.17 · NEG</cite></figure><figure class="verse"><p class="verse__text">Je me lèverai, j’irai vers mon père, et je lui dirai: Mon père, j’ai péché contre le ciel et contre toi,</p><cite class="verse__ref">Luc 15.18 · NEG</cite></figure><figure class="verse"><p class="verse__text">je ne suis plus digne d’être appelé ton fils; traite-moi comme l’un de tes ouvriers.</p><cite class="verse__ref">Luc 15.19 · NEG</cite></figure><figure class="verse"><p class="verse__text">Et il se leva, et alla vers son père. Comme il était encore loin, son père le vit et fut ému de compassion, il courut se jeter à son cou et l’embrassa.</p><cite class="verse__ref">Luc 15.20 · NEG</cite></figure><figure class="verse"><p class="verse__text">Le fils lui dit: Mon père, j’ai péché contre le ciel et contre toi, je ne suis plus digne d’être appelé ton fils.</p><cite class="verse__ref">Luc 15.21 · NEG</cite></figure><figure class="verse"><p class="verse__text">Mais le père dit à ses serviteurs: Apportez vite la plus belle robe, et revêtez-le; mettez-lui un anneau au doigt, et des souliers aux pieds.</p><cite class="verse__ref">Luc 15.22 · NEG</cite></figure><figure class="verse"><p class="verse__text">Amenez le veau gras, et tuez-le. Mangeons et réjouissons-nous;</p><cite class="verse__ref">Luc 15.23 · NEG</cite></figure><figure class="verse"><p class="verse__text">car mon fils que voici était mort, et il est revenu à la vie; il était perdu, et il est retrouvé. Et ils commencèrent à se réjouir.</p><cite class="verse__ref">Luc 15.24 · NEG</cite></figure><figure class="verse"><p class="verse__text">Or, le fils aîné était dans les champs. Lorsqu’il revint et approcha de la maison, il entendit la musique et les danses.</p><cite class="verse__ref">Luc 15.25 · NEG</cite></figure><figure class="verse"><p class="verse__text">Il appela un des serviteurs, et lui demanda ce que c’était.</p><cite class="verse__ref">Luc 15.26 · NEG</cite></figure><figure class="verse"><p class="verse__text">Ce serviteur lui dit: Ton frère est de retour, et ton père a tué le veau gras, parce qu’il l’a retrouvé en bonne santé.</p><cite class="verse__ref">Luc 15.27 · NEG</cite></figure><figure class="verse"><p class="verse__text">Il se mit en colère, et ne voulut pas entrer. Son père sortit, et le pria d’entrer.</p><cite class="verse__ref">Luc 15.28 · NEG</cite></figure><figure class="verse"><p class="verse__text">Mais il répondit à son père: Voici, il y a tant d’années que je te sers, sans avoir jamais transgressé tes ordres, et jamais tu ne m’as donné un chevreau pour que je me réjouisse avec mes amis.</p><cite class="verse__ref">Luc 15.29 · NEG</cite></figure><figure class="verse"><p class="verse__text">Et quand ton fils est arrivé, celui qui a mangé ton bien avec des prostituées, c’est pour lui que tu as tué le veau gras!</p><cite class="verse__ref">Luc 15.30 · NEG</cite></figure><figure class="verse"><p class="verse__text">Mon enfant, lui dit le père, tu es toujours avec moi, et tout ce que j’ai est à toi;</p><cite class="verse__ref">Luc 15.31 · NEG</cite></figure><figure class="verse"><p class="verse__text">mais il fallait bien s’égayer et se réjouir, parce que ton frère que voici était mort et qu’il est revenu à la vie, parce qu’il était perdu et qu’il est retrouvé.</p><cite class="verse__ref">Luc 15.32 · NEG</cite></figure></div></aside><div class="grille__texte"><div class="body"><p>John MacArthur met en lumière trois caractéristiques structurantes de ce chapitre : sa <i>clarté</i> (une défense limpide du cœur miséricordieux de Dieu), sa <i>centralité</i> (axe littéraire et théologique de Luc 9.51-⁠19.27) et sa <i>complexité</i> nuancée (des récits riches de couches culturelles qui ne doivent pas être déformés en allégories arbitraires) (42-⁠197). Les trois histoires suivent la même trajectoire en cinq temps : ce qui est perdu, cherché ou attendu avec grâce, retrouvé, restauré et célébré dans une joie débordante (42-⁠197). D'un tableau à l'autre, l'intensité dramatique et la proportion de la perte grandissent : la brebis égarée souligne la grâce souveraine du Sauveur qui porte seul tout le poids du retour sur ses épaules (15.3-⁠7); la pièce d'argent souligne la valeur précieuse d'un seul pécheur repentant devant les anges de Dieu (15.8-⁠10); le récit des deux fils (15.11-⁠32) réunit enfin le drame de la repentance du pécheur rebelle, l'amour stupéfiant du Père et l'acte d'accusation direct contre l'orgueil légaliste des pharisiens incarnés par le fils aîné (42-⁠198 à 42-⁠205).</p><p>Le lien avec les chapitres voisins est étroit. En amont, l'arrivée continuelle des publicains et des pécheurs « pour l'entendre » (15.1) incarne la réponse vivante à la clausule finale du chapitre 14 (« Que celui qui a des oreilles pour entendre entende », 14.35; 42-⁠197). En aval, la finale volontairement ouverte de 15.32 laisse les pharisiens devant le seuil du festin sans dire si le fils aîné acceptera d'entrer : au chapitre 16, tandis que Jésus se tourne vers ses disciples, ces mêmes pharisiens continueront d'écouter en passant du murmure (15.2) à la dérision ouverte (16.14), confirmant tragiquement leur refus d'entrer dans la joie du Père (42-⁠205, 42-⁠209).</p></div></div></div>
-</article>
-<div class="divider" aria-hidden="true"><span>◆</span></div>
-<article class="section reveal" id="arriere-plan">
-<header class="sec-head"><p class="kicker">Monde du texte</p><h2 class="sec-title">Arrière-plan historique et culturel</h2><p class="ref">Luc 15</p></header>
-<div class="grille"><div class="grille__texte"><p class="lead">L'indignation des pharisiens et des scribes en Luc 15.1-⁠2 s'explique par la théologie de la pureté rituelle et de la séparation sociale du judaïsme du Second Temple (42-⁠197). Les <i>telōnai</i> (publicains ou collecteurs de taxes travaillant pour Rome ou Hérode Antipas) étaient haïs comme traîtres collaborateurs et extorqueurs notoires, classés dans les traités rabbiniques au niveau des voleurs et des meurtriers; les « pécheurs » (<i>hamartōloi</i>) regroupaient à la fois les personnes de vie notoirement immorale et la masse des Juifs non observants des traditions pharisiennes (le « peuple du pays », <i>am ha'aretz</i>) (42-⁠197). Dans la culture moyen-orientale antique, partager un repas (<i>synesthiei</i>, 15.2) représentait le signe suprême de communion, d'accueil et de solidarité; aux yeux des pharisiens, manger avec de tels parias violait la sainteté de Dieu, alors qu'ils méconnaissaient le cœur même du Dieu d'Ézéchiel 34 et de Sophonie 3.17 qui se réjouit de sauver les perdus (42-⁠197).</p><div class="body"><p>Les deux premières paraboles plongent dans le quotidien modeste des villages palestiniens (42-⁠198, 42-⁠199). Dans le judaïsme pharisien, le métier de berger (15.4) figurait sur la liste des professions méprisées et jugées rituellement impures, incapables de témoigner en justice : en demandant « Quel homme d'entre vous, s'il a cent brebis... », Jésus contraint délibérément des pharisiens orgueilleux à s'identifier à un berger villageois qui charge sur ses épaules une brebis d'une cinquantaine de livres pour la ramener au bercail (42-⁠198). Dans la seconde scène (15.8-⁠10), une maison paysanne de brique crue ne possédait ni grandes fenêtres ni sol pavé, mais un plancher sombre de terre battue ou de pierres fissurées couvert de paille; la drachme d'argent représentait une journée entière de salaire d'ouvrier (environ un denier), et une dot de dix pièces formait souvent toute la réserve familiale d'une femme humble, justifiant qu'elle allume une lampe à huile et balaie minutieusement chaque recoin (42-⁠199).</p><p>Le récit des deux fils (15.11-⁠32) se déploie dans le cadre rigoureux du droit successoral biblique et de la culture d'honneur et de honte du Proche-Orient ancien (42-⁠201 à 42-⁠205). Selon Deutéronome 21.17, l'aîné recevait une double part (deux tiers) et le cadet un tiers, mais le partage n'avait lieu qu'au décès du père; exiger sa part du vivant de son père revenait culturellement à lui souhaiter la mort, crime d'insolence qui méritait le rejet communautaire (42-⁠201). Lorsqu'un père concédait une avance de partage, il conservait normalement l'usufruit (le droit de disposer des biens) jusqu'à sa mort; liquider aussitôt sa part en espèces (<i>synagagōn panta</i>, 15.13) pour fuir en terre païenne consommait la rupture absolue avec la famille et l'alliance (42-⁠201). Pour un Juif, garder des pourceaux (animaux impurs par excellence selon Lévitique 11.7) et convoiter leurs gousses de caroubier (<i>keratia</i>, 15.16) marquait le fond ultime de la dégradation. En revanche, un patriarche oriental digne ne courait jamais en public en relevant sa longue tunique : si le père court à la rencontre du cadet encore loin du village (15.20), c'est pour l'atteindre avant la foule villageoise, absorber sur lui-même l'humiliation publique et rétablir immédiatement son fils par la plus belle robe (la sienne propre), l'anneau sigillaire d'autorité familiale et les sandales distinguant le fils libre des esclaves nu-pieds (42-⁠202, 42-⁠203).</p></div></div><aside class="grille__marge"><p class="marge__titre">Trois détails échappent au lecteur moderne.</p><ul class="points"><li><b>Le partage de la « vie » (bios) et l'affront du fils cadet (15.12-⁠13).</b> Au v. 12, le cadet réclame sa part du bien (<i>ousia</i>, propriété), mais Luc précise que le père leur partagea son <i>bios</i> (littéralement « sa vie », ses moyens d'existence mêmes) (42-⁠201). L'acte du fils qui « ramasse tout » (<i>synagagōn</i>, terme commercial signifiant convertir des terres et des biens en argent liquide) pour partir en pays étranger exposait publiquement la famille à la honte villageoise et coupait tout lien d'appartenance (42-⁠201).</li><li><b>La course du père et les trois insignes de la restauration filiale (15.20-⁠23).</b> En courant publiquement se jeter au cou du fils en haillons pour le couvrir de baisers avant l'entrée du village, le père brise toutes les conventions de dignité patriarcale afin d'intercepter le mépris communautaire et de couper court à l'offre du fils de devenir un ouvrier salarié (<i>misthios</i>, 15.19-⁠21; 42-⁠202). La plus belle robe (celle du père lui-même, symbole d'honneur), l'anneau (sceau d'autorité et d'identité filiale), les souliers (marque de l'homme libre face aux esclaves nu-pieds) et le veau engraissé au grain (<i>siteuton</i>, réservé aux célébrations exceptionnelles de tout le village) proclament une réintégration immédiate et sans période probatoire (42-⁠203).</li><li><b>L'affront du fils aîné : mentalité d'esclave et refus de la fraternité (15.25-⁠30).</b> Toute l'attitude du fils aîné accumule les insultes graves dans la culture patriarcale : il refuse d'entrer dans le banquet alors que son rôle d'aîné serait d'y honorer le père, oblige le père à sortir publiquement pour le supplier (<i>parekalei</i>, 15.28), s'adresse à lui par un brusque « Voici! » sans même l'appeler « Père » (15.29), décrit sa relation comme un esclavage amer (<i>douleuō</i>, « je te sers comme un esclave ») et renie son frère en disant « ton fils que voici » (15.30; 42-⁠204, 42-⁠205). Ce portrait impitoyable reflète exactement le légalisme sans amour des pharisiens et des scribes qui, quelques semaines plus tard, livreront le Fils véritable à la mort (42-⁠205).</li></ul></aside></div>
-</article>
-<div class="divider" aria-hidden="true"><span>◆</span></div>
-<article class="section reveal" id="texte">
-<header class="sec-head"><p class="kicker">Établir le texte</p><h2 class="sec-title">État du texte</h2><p class="ref">Luc 15</p></header>
-<div class="grille grille--apparat"><div class="grille__tete"><p class="lead">Les variantes qui touchent le sens, la leçon que suit la NEG79 et leur portée, puis les témoins consultés et la numérotation.</p></div><div class="grille__texte"><h3 class="marge__titre">Variantes</h3><section class="variante"><h4 class="variante__ref">Luc 15.16</h4><dl class="rangs"><div><dt class="mot__label">Leçons</dt><dd><i>gemisai tēn koilian autou apo tōn keratiōn</i>, « remplir son ventre des carouges » (SBLGNT, Tischendorf, Texte byzantin de Robinson-Pierpont, Église orthodoxe grecque 1904, Textus Receptus de Scrivener et de Stephanus, Tregelles, NIV), ou <i>chortasthēnai ek tōn keratiōn</i>, « se rassasier des carouges » (Westcott et Hort, NA28).</dd></div><div><dt class="mot__label">NEG79</dt><dd>La NEG79, la LSG et la NBS suivent le sens de <i>chortasthēnai</i> (« se rassasier »), la S21 rend par « se nourrir », tandis que la Darby suit littéralement la leçon majoritaire et SBLGNT (« remplir son ventre »).</dd></div><div><dt class="mot__label">Portée</dt><dd class="rangs__portee">Les deux leçons peignent la même détresse extrême du prodigue affamé, réduit à convoiter la nourriture grossière des porcs sans recevoir la moindre compassion dans le « pays éloigné » (42-⁠201).</dd></div></dl></section><section class="variante"><h4 class="variante__ref">Luc 15.21</h4><dl class="rangs"><div><dt class="mot__label">Leçons</dt><dd>Fin brève de la confession du fils sur <i>ouketi eimi axios klēthēnai huios sou</i>, « je ne suis plus digne d'être appelé ton fils » (SBLGNT, Tischendorf, Texte byzantin de Robinson-Pierpont, Église orthodoxe grecque 1904, Textus Receptus de Scrivener et de Stephanus, Tregelles, NA28), contre l'addition de la phrase <i>poiēson me hōs hena tōn misthiōn sou</i> (« traite-moi comme l'un de tes mercenaires ») reprise du v. 19 dans Westcott et Hort.</dd></div><div><dt class="mot__label">NEG79</dt><dd>Les cinq versions françaises (NEG79, LSG, S21, Darby et NBS) suivent unanimement la leçon courte sans la demande d'être traité en mercenaire.</dd></div><div><dt class="mot__label">Portée</dt><dd class="rangs__portee">Comme le souligne MacArthur dans 42-⁠202, la leçon courte est théologiquement saisissante : le père interrompt son fils par l'ordre donné aux serviteurs avant même qu'il ne puisse prononcer son projet légaliste de rembourser sa dette en travaillant comme journalier, montrant que la grâce divine restaure pleinement sans marchandage méritoire (42-⁠202).</dd></div></dl></section><section class="variante"><h4 class="variante__ref">Luc 15.32</h4><dl class="rangs"><div><dt class="mot__label">Leçons</dt><dd><i>nekros ēn kai ezēsen, kai apolōlōs kai heurethē</i>, « était mort et il a vécu [repris vie], et perdu et il a été retrouvé » (SBLGNT, Westcott et Hort, Tischendorf, Tregelles, NA28), ou le composé <i>anezēsen</i> (« revécu ») accompagné du second verbe <i>ēn</i> (Texte byzantin de Robinson-Pierpont, Église orthodoxe grecque 1904, Textus Receptus de Scrivener et de Stephanus, NIV pour <i>anezēsen</i>), probable harmonisation stylistique avec le v. 24.</dd></div><div><dt class="mot__label">NEG79</dt><dd>Toutes les versions françaises traduisent de manière homogène « est revenu à la vie » (NEG79, LSG, S21, Darby) ou « a repris vie » (NBS).</dd></div><div><dt class="mot__label">Portée</dt><dd class="rangs__portee">Le sens théologique est strictement identique : le retour d'un pécheur par la repentance équivaut à une résurrection spirituelle de la mort à la vie qui appelle légitimement la joie divine (42-⁠205).</dd></div></dl></section></div><div class="grille__marge"><h3 class="marge__titre">Témoins consultés</h3><ul class="temoins" role="list"><li>grec : SBLGNT (bible.audio) et son apparat critique (sblgntapp de Luc, LogosBible : WH, Treg, NA28, RP, NIV)</li><li>grec : Westcott et Hort 1881, texte byzantin de Robinson-Pierpont 2005, Église orthodoxe grecque 1904, Tischendorf 8e édition, Textus Receptus de Scrivener 1894 et de Stephanus 1550 (Bible Hub)</li><li>interlinéaire morphologique de Bible Hub</li><li>versions françaises : NEG79, LSG, S21, Darby et NBS</li></ul><div class="encadre"><h3 class="marge__titre">Numérotation</h3><p>Trente-deux versets dans toutes les éditions grecques et versions françaises consultées. Aucun écart de numérotation avec les neuf sermons de MacArthur.</p></div></div></div>
-</article>
-<div class="divider" aria-hidden="true"><span>◆</span></div>
-<article class="section reveal" id="structure">
-<header class="sec-head"><p class="kicker">Lire le texte</p><h2 class="sec-title">Structure et grammaire</h2><p class="ref">Luc 15</p></header>
-<div class="grille grille--apparat"><div class="grille__tete"><p class="lead">Le plan de la péricope, appuyé sur les marqueurs du texte, puis les observations grammaticales qui portent le sens.</p></div><div class="grille__texte"><h3 class="marge__titre">Plan de la péricope</h3><ol class="plan" role="list"><li><p class="plan__ref"><span>Luc</span> <span>15.1-⁠2</span></p><div class="plan__corps"><p class="plan__titre">Le cadre et l'accusation : les publicains et les pécheurs accourent écouter Jésus, les pharisiens et les scribes murmurent</p><p class="plan__marqueur"><span class="mot__label">Marqueur</span> <i>Ēsan de autō engizontes pantes hoi telōnai kai hoi hamartōloi akouein autou. kai diegongyzon hoi te Pharisaioi kai hoi grammateis</i> (15.1-⁠2).</p></div></li><li><p class="plan__ref"><span>Luc</span> <span>15.3-⁠7</span></p><div class="plan__corps"><p class="plan__titre">Premier tableau : la brebis perdue, l'initiative souveraine du berger et la joie du ciel pour un seul pécheur qui se repent</p><p class="plan__marqueur"><span class="mot__label">Marqueur</span> <i>Eipen de pros autous tēn parabolēn tautēn legōn</i> (15.3) jusqu'au refrain céleste <i>legō hymin hoti houtōs chara en tō ouranō estai</i> (15.7).</p></div></li><li><p class="plan__ref"><span>Luc</span> <span>15.8-⁠10</span></p><div class="plan__corps"><p class="plan__titre">Deuxième tableau : la drachme perdue, la recherche diligente et la joie devant les anges de Dieu</p><p class="plan__marqueur"><span class="mot__label">Marqueur</span> <i>Ē tis gynē drachmas echousa deka</i> (15.8) jusqu'au second refrain céleste <i>houtōs, legō hymin, ginetai chara enōpion tōn angelōn tou theou</i> (15.10).</p></div></li><li><p class="plan__ref"><span>Luc</span> <span>15.11-⁠16</span></p><div class="plan__corps"><p class="plan__titre">Troisième tableau (volet I) : la requête éhontée et la déchéance du fils cadet au pays éloigné</p><p class="plan__marqueur"><span class="mot__label">Marqueur</span> <i>Eipen de : Anthrōpos tis eichen dyo huious</i> (15.11) jusqu'à l'abandon total parmi les pourceaux (15.16).</p></div></li><li><p class="plan__ref"><span>Luc</span> <span>15.17-⁠24</span></p><div class="plan__corps"><p class="plan__titre">Troisième tableau (volet II) : la repentance du fils cadet, la compassion du père qui court et la fête de réconciliation</p><p class="plan__marqueur"><span class="mot__label">Marqueur</span> <i>Eis heauton de elthōn</i> (15.17), la course du père (15.20) et la proclamation <i>nekros ēn kai anezēsen, ēn apolōlōs kai heurethē</i> (15.24).</p></div></li><li><p class="plan__ref"><span>Luc</span> <span>15.25-⁠32</span></p><div class="plan__corps"><p class="plan__titre">Troisième tableau (volet III) : la colère du fils aîné, le plaidoyer tendre du père et la nécessité de la joie divine</p><p class="plan__marqueur"><span class="mot__label">Marqueur</span> <i>Ēn de ho huios autou ho presbyteros en agrō</i> (15.25) jusqu'à l'appel ouvert <i>euphranthēnai de kai charēnai edei</i> (15.32).</p></div></li></ol></div><div class="grille__marge"><h3 class="marge__titre">Observations grammaticales</h3><dl class="observations"><div><dt>Luc 15.1-⁠2</dt><dd>La tournure périphrastique à l'imparfait <i>ēsan de autō engizontes</i> (« ils ne cessaient de s'approcher de lui ») et l'imparfait <i>diegongyzon</i> (« ils murmuraient continuellement entre eux ») peignent non un incident isolé, mais une tension habituelle et croissante : plus les pécheurs accourent écouter Jésus, plus la grogne des pharisiens enfle (42-⁠197).</dd></div><div><dt>Luc 15.3</dt><dd>Luc emploie le singulier <i>tēn parabolēn tautēn</i> (« cette parabole ») pour introduire les trois récits successifs : la brebis perdue, la pièce perdue et les deux fils forment une réponse organique unique dont les trois volets s'éclairent mutuellement (42-⁠197).</dd></div><div><dt>Luc 15.7, 10</dt><dd>Au v. 7, la clausule <i>epi heni hamartōlō metanoounti ē epi enenēkonta ennea dikaiois hoitines ou chreian echousin metanoias</i> (« pour un seul pécheur qui se repent, plus que pour quatre-vingt-dix-neuf justes qui n'ont pas besoin de repentance ») use d'une ironie cinglante envers les pharisiens qui s'estimaient sans besoin de repentance; au v. 10, la préposition <i>enōpion tōn angelōn tou theou</i> (« devant / en présence des anges de Dieu ») indique que celui qui se réjouit au milieu des anges est Dieu lui-même (42-⁠198, 42-⁠199).</dd></div><div><dt>Luc 15.18, 21</dt><dd>Dans la confession du fils cadet, <i>hēmarton eis ton ouranon kai enōpion sou</i> (« j'ai péché jusqu'au ciel et devant toi »), la préposition <i>eis</i> avec l'accusatif <i>ton ouranon</i> évoque soit le péché commis contre Dieu (métonymie respectueuse du ciel), soit l'accumulation de fautes montant jusqu'au ciel (cf. Esdras 9.6), suivie de l'aveu lucide de sa perte totale de droits filiaux (42-⁠202).</dd></div><div><dt>Luc 15.27-⁠32</dt><dd>L'échange entre le père et l'aîné regorge de traits grammaticaux révélateurs : l'imparfait de conation <i>parekalei auton</i> (« il le suppliait avec insistance », v. 28) souligne la patience miséricordieuse du père; le présent <i>tosauta etē douleuō soi</i> (« voilà tant d'années que je suis esclave pour toi », v. 29) dévoile le cœur servile du légaliste; l'appellatif affectueux <i>Teknon</i> (« mon cher enfant », v. 31) contraste avec la sécheresse de l'aîné qui n'a pas dit « Père »; enfin l'imparfait impersonnel <i>edei</i> (« il fallait absolument », v. 32) fonde la fête dans la nécessité morale du cœur même de Dieu (42-⁠204, 42-⁠205).</dd></div></dl></div></div>
-</article>
-<div class="divider" aria-hidden="true"><span>◆</span></div>
-<article class="section reveal" id="mots-cles">
-<header class="sec-head"><p class="kicker">Vocabulaire</p><h2 class="sec-title">Étude des mots-clés</h2><p class="ref">Cinq mots-clés</p></header>
-<p class="lead">Cinq mots portent le poids théologique du passage. Le sens vient du lexique; les versions montrent des rendus, non le sens.</p><nav class="mots-index" aria-label="Mots étudiés"><a href="#mot-1">murmuraient</a><a href="#mot-2">dans la débauche</a><a href="#mot-3">ému de compassion</a><a href="#mot-4">l'embrassa</a><a href="#mot-5">est revenu à la vie</a></nav><p class="mots-legende">Traductions comparées : en relief, les versions qui s'écartent de la NEG79.</p><div class="mots-cartes"><article class="mot" id="mot-1"><header class="mot__tete"><h3 class="mot__fr">murmuraient</h3><p class="mot__translit">diagongyzō</p></header><p class="mot__sens"><span class="mot__label">Sens littéral</span>murmurer entre soi de part en part, grommeler collectivement avec indignation</p><p class="mot__champ"><span class="mot__label">Lexique · Thayer</span>Thayer : murmurer à travers tout un groupe ou les uns entre les autres (<i>dia</i> intensif et réciproque), toujours employé pour une plainte indignée collective; présent dans la Septante pour les récriminations d'Israël au désert (Exode 16.2, 7, 8; Nombres 14.2), il n'apparaît dans tout le Nouveau Testament que deux fois, toutes deux chez Luc (Luc 15.2 et 19.7), à chaque fois pour dénoncer l'accueil que Jésus réserve aux pécheurs.<span class="mot__label" style="margin-top:.9rem">Lecture retenue</span>MacArthur relève l'écho saisissant avec les murmures rebelles d'Israël contre Dieu au désert et la gradation chez Luc : le grommellement irrité des pharisiens en 15.2 (<i>diagongyzō</i>) deviendra moquerie méprisante en 16.14 (<i>ekmyktērizō</i>) puis haine meurtrière à Jérusalem, alors même que la cause de leur scandale est la grâce de Jésus qui accueille les pécheurs (42-⁠197, 42-⁠209). Cette lecture s'appuie directement sur les données de Thayer.</p><ul class="mot__trad" aria-label="Traductions comparées"><li><b>S21</b> murmuraient</li><li><b>NEG79</b> murmuraient</li><li><b>Darby</b> murmuraient</li><li><b>LSG</b> murmuraient</li><li class="ecart"><b>NBS</b> maugréaient</li></ul></article><article class="mot" id="mot-2"><header class="mot__tete"><h3 class="mot__fr">dans la débauche</h3><p class="mot__translit">asōtōs</p></header><p class="mot__sens"><span class="mot__label">Sens littéral</span>d'une manière dissolue, prodigue, sans retenue ni souci de sauvegarde</p><p class="mot__champ"><span class="mot__label">Lexique · Thayer</span>Thayer : adverbe (hapax du Nouveau Testament en Luc 15.13, apparenté à l'adjectif <i>asōtos</i> et au substantif <i>asōtia</i> en Éphésiens 5.18; Tite 1.6; 1 Pierre 4.4; attesté chez Josèphe, <i>Antiquités</i> 12.4.8 avec <i>zēn</i>) signifiant de façon dissolue, déréglée, prodigue, en gaspillant sans frein ses ressources.<span class="mot__label" style="margin-top:.9rem">Lecture retenue</span>MacArthur note que cet adverbe (d'où est issu le titre traditionnel de « fils prodigue ») dépeint le gaspillage effréné et la vie sans retenue morale du cadet loin de la maison paternelle, illustrant comment le péché dilapide non seulement les biens matériels, mais la vie elle-même reçue de Dieu (42-⁠201). Sa lecture concorde exactement avec Thayer.</p><ul class="mot__trad" aria-label="Traductions comparées"><li><b>S21</b> en vivant dans la débauche</li><li><b>NEG79</b> en vivant dans la débauche</li><li><b>Darby</b> en vivant dans la débauche</li><li><b>LSG</b> en vivant dans la débauche</li><li><b>NBS</b> en vivant dans la débauche</li></ul></article><article class="mot" id="mot-3"><header class="mot__tete"><h3 class="mot__fr">ému de compassion</h3><p class="mot__translit">splanchnizomai</p></header><p class="mot__sens"><span class="mot__label">Sens littéral</span>être remué jusqu'au fond des entrailles, être saisi d'une compassion viscérale</p><p class="mot__champ"><span class="mot__label">Lexique · Thayer</span>Thayer en indique l'étymologie (dérivé de <i>splanchnon</i>, les entrailles considérées dans l'Antiquité comme le siège profond de l'affection et de la pitié), confirmée par son emploi dans les Évangiles synoptiques où il est réservé presque exclusivement à la miséricorde agissante de Jésus ainsi qu'au bon Samaritain (Luc 10.33) et au père du prodigue (Luc 15.20).<span class="mot__label" style="margin-top:.9rem">Lecture retenue</span>MacArthur montre que <i>splanchnizomai</i> révèle le cœur intime de Dieu envers le pécheur repentant : loin d'attendre froidement derrière sa porte que le rebelle mérite sa réintégration, le Père guette à l'horizon, est saisi d'une tendresse profonde et court à sa rencontre pour porter lui-même l'opprobre du retour (42-⁠202). Sa lecture reflète fidèlement la force lexicale relevée par Thayer.</p><ul class="mot__trad" aria-label="Traductions comparées"><li class="ecart"><b>S21</b> fut rempli de compassion</li><li><b>NEG79</b> fut ému de compassion</li><li><b>Darby</b> fut ému de compassion</li><li><b>LSG</b> fut ému de compassion</li><li class="ecart"><b>NBS</b> fut ému</li></ul></article><article class="mot" id="mot-4"><header class="mot__tete"><h3 class="mot__fr">l'embrassa</h3><p class="mot__translit">kataphileō</p></header><p class="mot__sens"><span class="mot__label">Sens littéral</span>couvrir de baisers, embrasser ardemment et à plusieurs reprises</p><p class="mot__champ"><span class="mot__label">Lexique · Thayer</span>Thayer : embrasser beaucoup, embrasser à plusieurs reprises, couvrir de baisers tendres (verbe composé intensif distingué du simple <i>phileō</i> chez Xénophon et Plutarque; six emplois dans le Nouveau Testament : Luc 7.38, 45; 15.20; Actes 20.37; et de manière tragiquement hypocrite pour Judas en Matthieu 26.49 et Marc 14.45).<span class="mot__label" style="margin-top:.9rem">Lecture retenue</span>MacArthur souligne l'intensité du préfixe <i>kata-</i> : le père ne donne pas un baiser formel de convenance au fils encore puant la porcherie, il le couvre littéralement de baisers répétés (comme le rend bien la version Darby), manifestant devant tout le village un pardon immédiat, entier et sans rancune (42-⁠202). Sa lecture rejoint exactement Thayer.</p><ul class="mot__trad" aria-label="Traductions comparées"><li><b>S21</b> l'embrassa</li><li><b>NEG79</b> l'embrassa</li><li class="ecart"><b>Darby</b> le couvrit de baisers</li><li class="ecart"><b>LSG</b> le baisa</li><li><b>NBS</b> l'embrassa</li></ul></article><article class="mot" id="mot-5"><header class="mot__tete"><h3 class="mot__fr">est revenu à la vie</h3><p class="mot__translit">anazaō</p></header><p class="mot__sens"><span class="mot__label">Sens littéral</span>revivre, revenir à la vie, recouvrer la vie</p><p class="mot__champ"><span class="mot__label">Lexique · Thayer</span>Thayer : terme propre au Nouveau Testament et aux écrits ecclésiastiques signifiant revivre, recouvrer la vie; employé au sens figuré en Luc 15.24 pour désigner celui qui, spirituellement mort dans la rébellion, revient à une vie véritable auprès du Père (ainsi qu'en Romains 7.9 pour le réveil du péché sous la loi).<span class="mot__label" style="margin-top:.9rem">Lecture retenue</span>MacArthur relie directement la déclaration du père (« mon fils que voici était mort, et il est revenu à la vie », 15.24, reprise en 15.32) à la doctrine néotestamentaire de la régénération (Éphésiens 2.1, 5; Colossiens 2.13) : le salut du pécheur n'est pas une amélioration morale mais un passage miraculeux de la mort spirituelle à la vie nouvelle (42-⁠203, 42-⁠205). Sa lecture correspond pleinement à Thayer.</p><ul class="mot__trad" aria-label="Traductions comparées"><li><b>S21</b> est revenu à la vie</li><li><b>NEG79</b> est revenu à la vie</li><li><b>Darby</b> est revenu à la vie</li><li><b>LSG</b> est revenu à la vie</li><li class="ecart"><b>NBS</b> a repris vie</li></ul></article></div>
-</article>
-<div class="divider" aria-hidden="true"><span>◆</span></div>
-<article class="section reveal" id="commentateurs">
-<header class="sec-head"><p class="kicker">Perspective MacArthur</p><h2 class="sec-title">Apports des commentateurs</h2><p class="ref">Luc 15</p></header>
-<div class="grille"><div class="grille__tete"><p class="lead">Dans ses neuf sermons suivis sur Luc 15 (42-⁠197 à 42-⁠205), John MacArthur présente ce chapitre comme la défense magistrale de la grâce salvatrice face au légalisme : loin de s'excuser d'accueillir des publicains et des pécheurs, Jésus dévoile que la recherche active et la restauration joyeuse des perdus constituent le cœur même de Dieu (cf. Deutéronome 30; Ésaïe 62; Sophonie 3.14-⁠17).</p></div><aside class="grille__marge grille__marge--collante"><nav class="sommaire" aria-label="Dans cette section"><p class="sommaire__titre">Dans cette section</p><ol><li><a href="#t1-luc-15-1-2-la-joie-du-ciel-face-aux-murmures-des-justes-a-leurs-propres-yeux"><span class="sommaire__ref">Luc 15.1-⁠2</span><span class="sommaire__lib">La joie du ciel face aux murmures des justes à leurs propres yeux</span></a></li><li><a href="#t2-luc-15-3-10-la-brebis-perdue-la-drachme-perdue-et-la-theologie-de-la-repentance"><span class="sommaire__ref">Luc 15.3-⁠10</span><span class="sommaire__lib">La brebis perdue, la drachme perdue et la théologie de la repentance</span></a></li><li><a href="#t3-luc-15-11-24-le-recit-des-deux-fils-rebellion-repentance-et-accueil-du-pere"><span class="sommaire__ref">Luc 15.11-⁠24</span><span class="sommaire__lib">Le récit des deux fils : rébellion, repentance et accueil du Père</span></a></li><li><a href="#t4-luc-15-25-32-le-fils-aine-miroir-du-legalisme-et-finale-ouverte-vers-la-croix"><span class="sommaire__ref">Luc 15.25-⁠32</span><span class="sommaire__lib">Le fils aîné : miroir du légalisme et finale ouverte vers la croix</span></a></li></ol></nav><details class="sources"><summary><span class="sources__niveau">Niveau 1</span>Sources de l'exposition : neuf sermons Grace to You</summary><div class="sources__corps"><p>Niveau 1 : neuf sermons expositifs Grace to You sur Luc 15.1 à 15.32 (42-⁠197 à 42-⁠205, du 6 novembre 2005 au 1er janvier 2006) et introduction de la MacArthur Study Bible</p><div class="table-wrap"><table class="mots"><thead><tr><th scope="col">Code</th><th scope="col">Sermon</th><th scope="col">Passage</th></tr></thead><tbody><tr><th scope="row"><span class="mot-fr">42-197</span></th><td><a href="https://www.gty.org/sermons/42-197" target="_blank" rel="noopener">Heaven's Joy: Recovering the Lost</a></td><td>Lc 15.1-⁠2</td></tr><tr><th scope="row"><span class="mot-fr">42-198</span></th><td><a href="https://www.gty.org/sermons/42-198" target="_blank" rel="noopener">Recovering the Lost Sheep</a></td><td>Lc 15.3-⁠7</td></tr><tr><th scope="row"><span class="mot-fr">42-199</span></th><td><a href="https://www.gty.org/sermons/42-199" target="_blank" rel="noopener">Recovering the Lost Coin</a></td><td>Lc 15.8-⁠10</td></tr><tr><th scope="row"><span class="mot-fr">42-200</span></th><td><a href="https://www.gty.org/sermons/42-200" target="_blank" rel="noopener">The Place for Repentance in the Gospel</a></td><td>Lc 15</td></tr><tr><th scope="row"><span class="mot-fr">42-201</span></th><td><a href="https://www.gty.org/sermons/42-201" target="_blank" rel="noopener">The Tale of Two Sons, Part 1</a></td><td>Lc 15.11-⁠16</td></tr><tr><th scope="row"><span class="mot-fr">42-202</span></th><td><a href="https://www.gty.org/sermons/42-202" target="_blank" rel="noopener">The Tale of Two Sons, Part 2</a></td><td>Lc 15.17-⁠21</td></tr><tr><th scope="row"><span class="mot-fr">42-203</span></th><td><a href="https://www.gty.org/sermons/42-203" target="_blank" rel="noopener">The Tale of Two Sons, Part 3</a></td><td>Lc 15.22-⁠24</td></tr><tr><th scope="row"><span class="mot-fr">42-204</span></th><td><a href="https://www.gty.org/sermons/42-204" target="_blank" rel="noopener">The Tale of Two Sons, Part 4</a></td><td>Lc 15.25-⁠28</td></tr><tr><th scope="row"><span class="mot-fr">42-205</span></th><td><a href="https://www.gty.org/sermons/42-205" target="_blank" rel="noopener">The Tale of Two Sons, Part 5</a></td><td>Lc 15.28-⁠32</td></tr></tbody></table></div></div></details></aside><div class="grille__texte"><div class="body"><h3 class="intertitre" id="t1-luc-15-1-2-la-joie-du-ciel-face-aux-murmures-des-justes-a-leurs-propres-yeux"><span class="intertitre__ref">Luc 15.1-⁠2</span>La joie du ciel face aux murmures des justes à leurs propres yeux</h3><p>MacArthur rappelle que l'afflux constant des publicains et des pécheurs qui s'approchent « pour l'entendre » répond directement à l'appel de 14.35, tandis que les pharisiens et les scribes murmurent (<i>diegongyzon</i>) parce que leur religion fondée sur les mérites ne possède aucune catégorie pour un Dieu qui aime et cherche les coupables (42-⁠197). En énonçant les trois histoires sous la forme d'une seule parabole (15.3), Jésus démontre que la joie débordante du ciel devant un pécheur retrouvé expose à contrario la froideur impie de ses accusateurs (42-⁠197).</p><h3 class="intertitre" id="t2-luc-15-3-10-la-brebis-perdue-la-drachme-perdue-et-la-theologie-de-la-repentance"><span class="intertitre__ref">Luc 15.3-⁠10</span>La brebis perdue, la drachme perdue et la théologie de la repentance</h3><p>Dans la première histoire (15.3-⁠7), Jésus force les pharisiens à s'imaginer dans la peau d'un berger villageois (profession qu'ils méprisaient) : la brebis égarée est incapable de rentrer par elle-même, et c'est le berger qui la cherche jusqu'à ce qu'il la trouve et la porte lui-même sur ses épaules, image de Christ portant seul tout le fardeau de notre rédemption (42-⁠198). Quant aux « quatre-vingt-dix-neuf justes qui n'ont pas besoin de repentance » (15.7), MacArthur y voit une ironie pure et tranchante : aucun humain n'est juste sans repentance, seuls les pharisiens s'imaginaient tels (42-⁠198). Dans la seconde histoire (15.8-⁠10), la femme qui allume la lampe et balaie sa maison obscure jusqu'à retrouver sa pièce d'argent souligne à la fois l'initiative souveraine de Dieu qui cherche et trouve, et le caractère indispensable de la repentance humaine (« un seul pécheur qui se repent », 15.7, 10) (42-⁠199). Dans un message doctrinal charnière (42-⁠200), MacArthur synthétise l'enseignement biblique de la repentance (Psaumes 32, 51; Ésaïe 1, 55; Ézéchiel 18; Jonas 3; Luc 3, 13, 24.47; Actes 2, 3, 5) : loin d'être une œuvre humaine qui mériterait la grâce, la repentance authentique est produite par la régénération divine et demeure indissociable de la foi salvatrice (42-⁠200).</p><h3 class="intertitre" id="t3-luc-15-11-24-le-recit-des-deux-fils-rebellion-repentance-et-accueil-du-pere"><span class="intertitre__ref">Luc 15.11-⁠24</span>Le récit des deux fils : rébellion, repentance et accueil du Père</h3><p>MacArthur intitule cette parabole « Le récit des deux fils » afin d'éviter d'oublier que son véritable climax vise le fils aîné pharisien (42-⁠201). Le premier volet (15.11-⁠16) peint la <i>requête éhontée</i> (exiger sa part d'héritage revient à souhaiter la mort du père, qui pourtant lui cède son <i>bios</i>) et la <i>rébellion éhontée</i> (liquidation en argent comptant, départ en terre païenne, vie dissolue <i>asōtōs</i>, famine, humiliation suprême auprès des porcs) (42-⁠201). Le deuxième volet (15.17-⁠21) décrit la <i>repentance honteuse</i> du cadet qui rentre en lui-même, reconnaît la bonté du père envers ses journaliers, confesse un péché amoncelé jusqu'au ciel (<i>eis ton ouranon</i>, cf. Esdras 9.6) et renonce à toute prétention filiale, suivie de la <i>réception stupéfiante</i> : le père qui guettait son retour court en plein jour au-devant de lui, saisi de compassion (<i>splanchnizomai</i>), pour absorber sur lui-même la honte publique devant le village, le couvre de baisers (<i>kataphileō</i>) et coupe court à son offre légaliste de travailler comme journalier (42-⁠202). Le troisième volet (15.22-⁠24) célèbre la <i>réconciliation sans honte</i> : la plus belle robe (honneur), l'anneau (autorité), les sandales (statut de fils libre) et le veau engraissé scellent une restauration plénière célébrant le passage de la mort à la vie (<i>anazaō</i>) (42-⁠203).</p><h3 class="intertitre" id="t4-luc-15-25-32-le-fils-aine-miroir-du-legalisme-et-finale-ouverte-vers-la-croix"><span class="intertitre__ref">Luc 15.25-⁠32</span>Le fils aîné : miroir du légalisme et finale ouverte vers la croix</h3><p>Dans les deux derniers sermons (42-⁠204, 42-⁠205), MacArthur dévoile toute la portée apologétique du récit : le fils aîné est le portrait exact des pharisiens et des scribes. Revenant des champs, il apprend du jeune serviteur (<i>paidion</i>) que son frère est revenu « en bonne santé » (<i>hygiainonta</i>, correspondant à <i>shalom</i> dans la Septante), s'irrite et refuse d'entrer dans la fête (15.25-⁠28). Malgré cet affront public, le père sort encore une fois de sa maison et le supplie tendrement (<i>parekalei</i>), illustrant la patience même de Jésus envers les pharisiens (42-⁠204). La réplique de l'aîné (15.29-⁠30) expose le cœur empoisonné de toute religion d'œuvres : absence du titre « Père », mentalité d'esclave amer (<i>douleuō</i>), illusion de n'avoir jamais transgressé un commandement, envie mesquine d'un chevreau pour fêter loin du père et mépris envers « ton fils que voici » (42-⁠205). La réponse finale du père (« Mon enfant, <i>teknon</i>, tu es toujours avec moi, et tout ce que j'ai est à toi; mais il fallait bien, <i>edei</i>, se réjouir », 15.31-⁠32) rappelle aux chefs d'Israël les privilèges immenses qu'ils possédaient et laisse délibérément le dénouement en suspens : l'histoire du fils aîné s'achèvera quelques semaines plus tard au Calvaire, lorsque les justes à leurs propres yeux, refusant la grâce du Père, frapperont à mort son Fils véritable (42-⁠205).</p></div><p class="marge__titre">Indices du texte</p><ul class="points"><li><b>Luc 15.4, 8, 11.</b> La progression numérique délibérée des trois volets d'une même parabole (une brebis sur cent, une drachme sur dix, un fils sur deux) intensifie graduellement la valeur de ce qui est perdu et la joie de sa récupération (42-⁠197 à 42-⁠201).</li><li><b>Luc 15.6-⁠7, 9-⁠10, 23-⁠24, 32.</b> Le motif récurrent de la joie partagée (<i>sygcharēte moi</i> aux v. 6 et 9, <i>chara</i> aux v. 7 et 10, <i>euphrainomai</i> et <i>chairō</i> aux v. 23, 24, 29, 32) constitue la charpente émotionnelle et théologique de tout le chapitre (42-⁠197, 42-⁠205).</li><li><b>Luc 15.18-⁠19, 21.</b> La comparaison entre le discours préparé par le fils cadet au v. 18-⁠19 et sa prononciation interrompue au v. 21 (où manque la proposition « traite-moi comme l'un de tes mercenaires ») matérialise dans le texte même la primauté de la grâce paternelle sur tout marchandage méritoire (42-⁠202).</li><li><b>Luc 15.20, 28.</b> Par un parallélisme frappant, le père sort deux fois de sa maison en s'humiliant : d'abord en courant vers le fils rebelle débauché (v. 20), puis en sortant supplier le fils aîné orgueilleux (v. 28), manifestant que les deux fils sont également perdus loin du cœur du Père et ont également besoin de sa grâce (42-⁠204, 42-⁠205).</li><li><b>Luc 15.24, 32.</b> La répétition solennelle de la formule « était mort et il est revenu à la vie, il était perdu et il est retrouvé » (avec le passage expressif de « mon fils » au v. 24 à « ton frère » au v. 32) presse le fils aîné de reconnaître dans le pécheur pardonné un membre restauré de la famille (42-⁠203, 42-⁠205).</li></ul></div></div>
-</article>
-<div class="divider" aria-hidden="true"><span>◆</span></div>
-<article class="section reveal" id="renvois">
-<header class="sec-head"><p class="kicker">Échos bibliques</p><h2 class="sec-title">Renvois et passages parallèles</h2><p class="ref">Sept passages</p></header>
-<p class="lead">Sept passages éclairent le texte.</p><div class="renvois"><article class="renvoi"><div class="renvoi__head"><span class="renvoi__ref">Ézéchiel 34.11-⁠16</span><span class="renvoi__tag">Arrière-plan AT</span></div><p class="renvoi__desc">Face aux bergers infidèles d'Israël, l'Éternel promet de chercher lui-même ses brebis perdues et de ramener celle qui s'est égarée : Jésus accomplit directement cet oracle en Luc 15.3-⁠7, exposant l'infidélité pastorale des pharisiens et des scribes (42-⁠198).</p></article><article class="renvoi"><div class="renvoi__head"><span class="renvoi__ref">Sophonie 3.17</span><span class="renvoi__tag">Arrière-plan AT</span></div><p class="renvoi__desc">L'Éternel qui sauve son peuple fait de lui sa plus grande joie et pousse des cris d'allégresse à son sujet : cette révélation vétérotestamentaire fonde la joie débordante du ciel célébrée dans les trois tableaux de Luc 15 (42-⁠197).</p></article><article class="renvoi"><div class="renvoi__head"><span class="renvoi__ref">Psaume 51.3-⁠6; Esdras 9.6</span><span class="renvoi__tag">Arrière-plan AT</span></div><p class="renvoi__desc">La confession du fils cadet en Luc 15.18 (« J'ai péché contre le ciel et contre toi ») reflète la repentance authentique de David confessant son péché devant Dieu seul (Psaume 51.6) et la prière d'Esdras avouant que les iniquités montent jusqu'au ciel (Esdras 9.6) (42-⁠200, 42-⁠202).</p></article><article class="renvoi"><div class="renvoi__head"><span class="renvoi__ref">Deutéronome 21.17</span><span class="renvoi__tag">Arrière-plan AT</span></div><p class="renvoi__desc">La règle successorale mosaïque accordant une double part au fils aîné explique l'arrière-plan juridique exact de la requête insolente du cadet réclamant sa part d'héritage (un tiers) en Luc 15.12 (42-⁠201).</p></article><article class="renvoi"><div class="renvoi__head"><span class="renvoi__ref">Luc 19.7-⁠10</span><span class="renvoi__tag">Parallèle direct</span></div><p class="renvoi__desc">Chez Zachée, Luc emploie le seul autre usage néotestamentaire du verbe <i>diagongyzō</i> (19.7, cf. 15.2) face au même scandale de la communion de table avec un chef de publicains, que Jésus résume par la mission même de Luc 15 : « le Fils de l'homme est venu chercher et sauver ce qui était perdu » (19.10) (42-⁠197).</p></article><article class="renvoi"><div class="renvoi__head"><span class="renvoi__ref">Matthieu 18.12-⁠14</span><span class="renvoi__tag">Parallèle direct</span></div><p class="renvoi__desc">Jésus reprend l'image des cent brebis et de la brebis égarée dans un autre contexte pastoral (la sollicitude pour les petits croyants), confirmant le soin individuel et persévérant du Père envers chacun des siens (42-⁠198).</p></article><article class="renvoi"><div class="renvoi__head"><span class="renvoi__ref">Éphésiens 2.1-⁠5</span><span class="renvoi__tag">Lien thématique</span></div><p class="renvoi__desc">L'antithèse de Luc 15.24 et 15.32 (« était mort et il est revenu à la vie ») trouve son développement doctrinal explicite chez Paul : morts par nos offenses, nous sommes rendus vivants avec Christ par le grand amour et la riche miséricorde de Dieu (42-⁠203).</p></article></div>
-</article>
-<div class="divider" aria-hidden="true"><span>◆</span></div>
-<article class="section reveal" id="themes">
-<header class="sec-head"><p class="kicker">Doctrine</p><h2 class="sec-title">Thèmes théologiques</h2><p class="ref">Quatre axes</p></header>
-<p class="lead">Pour chaque thème, ce que le texte affirme, puis ce qu'il demande à l'assemblée.</p><div class="themes"><section class="theme"><h3 class="theme__title">L'initiative souveraine et la joie de Dieu dans le salut des perdus</h3><div class="theme__grid"><div class="theme__part"><p class="theme__label">Dans le texte</p><p>Critiqué pour accueillir et manger avec des publicains et des pécheurs, Jésus compare Dieu au berger qui laisse quatre-vingt-dix-neuf brebis pour chercher la brebis perdue et la ramener sur ses épaules, à la femme qui fouille sa maison jusqu'à retrouver sa drachme, et au père qui court embrasser son fils revenu en proclamant la joie du ciel devant les anges (15.1-⁠10, 20-⁠24).</p></div><div class="theme__part"><p class="theme__label">Ancrage doctrinal</p><p>MacArthur souligne que le salut procède entièrement de la grâce souveraine et joyeuse de Dieu, qui ne se contente pas d'attendre passivement les pécheurs mais les cherche, porte en Christ le fardeau de leur rédemption et se réjouit au ciel pour chaque âme retrouvée (42-⁠197 à 42-⁠199, 42-⁠202). Rattachement : attributs de Dieu (miséricorde, grâce) et sotériologie (initiative divine dans le salut) dans <i>Biblical Doctrine</i>.</p></div><div class="theme__part"><p class="theme__label">Révélation progressive</p><p>L'Éternel cherche lui-même ses brebis dispersées (Ézéchiel 34.11-⁠16) et exulte de joie en sauvant les siens (Sophonie 3.17); le Fils de l'homme vient chercher et sauver ce qui était perdu (Luc 15.4-⁠10; 19.10); les épîtres célèbrent l'amour de Dieu qui nous a aimés le premier alors que nous étions encore pécheurs (Romains 5.8; 1 Jean 4.10) (42-⁠197, 42-⁠198).</p></div><div class="theme__part theme__part--app"><p class="theme__label">Pour votre assemblée</p><p>L'Église reflète le cœur de Dieu lorsqu'elle va activement vers les pécheurs perdus avec l'Évangile et célèbre chaque conversion avec une joie authentique, loin de toute froideur élitiste (42-⁠197, 42-⁠198).</p></div></div></section><section class="theme"><h3 class="theme__title">L'anatomie de la repentance authentique</h3><div class="theme__grid"><div class="theme__part"><p class="theme__label">Dans le texte</p><p>La joie céleste éclate pour un seul pécheur qui se repent (15.7, 10); le fils cadet illustre cette démarche en rentrant en lui-même, en reconnaissant sa misère loin du père, en confessant sans excuse son péché contre le ciel et contre son père, et en renonçant à tout droit propre (15.17-⁠21).</p></div><div class="theme__part"><p class="theme__label">Ancrage doctrinal</p><p>MacArthur enseigne que la repentance véritable, œuvre de la régénération et compagne inséparable de la foi, comporte la lucidité sur la folie du péché, la contrition du cœur devant Dieu offensé, la confession honnête sans excuse et le retour concret vers le Père (42-⁠200, 42-⁠202). Rattachement : sotériologie (repentance, foi salvatrice et conversion) dans <i>Biblical Doctrine</i>.</p></div><div class="theme__part"><p class="theme__label">Révélation progressive</p><p>Les Psaumes et les Prophètes appellent les pécheurs au cœur brisé à revenir à l'Éternel qui pardonne abondamment (Psaume 51.19; Ésaïe 55.6-⁠7); Jésus place la repentance au cœur de la joie céleste (Luc 15.7, 10, 17-⁠21) et du mandat missionnaire (Luc 24.47); les apôtres prêchent partout la repentance envers Dieu et la foi en Jésus-Christ (Actes 20.21) (42-⁠200).</p></div><div class="theme__part theme__part--app"><p class="theme__label">Pour votre assemblée</p><p>Une présentation fidèle de l'Évangile appelle les pécheurs non à un simple ajustement superficiel, mais à un brisement lucide devant la sainteté de Dieu qui se jette entièrement sur sa miséricorde (42-⁠200, 42-⁠202).</p></div></div></section><section class="theme"><h3 class="theme__title">La justification gracieuse et la restauration filiale plénière</h3><div class="theme__grid"><div class="theme__part"><p class="theme__label">Dans le texte</p><p>Avant même que le fils cadet ne puisse proposer de rembourser sa dette comme mercenaire, le père l'étreint, le couvre de baisers et le revêt immédiatement de la plus belle robe, d'un anneau au doigt et de souliers aux pieds, déclarant que son fils mort est revenu à la vie (15.20-⁠24).</p></div><div class="theme__part"><p class="theme__label">Ancrage doctrinal</p><p>MacArthur voit dans cette réception immédiate et sans période de probation l'image éclatante de la grâce qui couvre la honte du pécheur, l'acquitte pleinement et lui confère d'emblée tous les privilèges de l'adoption filiale, non en vertu de ses promesses de service mais en raison de la seule miséricorde du Père qui absorbe l'opprobre en Christ (42-⁠202, 42-⁠203). Rattachement : sotériologie (justification, adoption et réconciliation) dans <i>Biblical Doctrine</i>.</p></div><div class="theme__part"><p class="theme__label">Révélation progressive</p><p>L'Éternel ôte les vêtements sales du grand-prêtre Josué pour le revêtir d'habits de fête (Zacharie 3.3-⁠5); le père restaure instantanément son fils repentant (Luc 15.22-⁠24); Paul proclame que les pécheurs justifiés par la foi reçoivent l'Esprit d'adoption qui leur fait crier « Abba! Père! » (Romains 8.15; Galates 4.4-⁠7) (42-⁠203).</p></div><div class="theme__part theme__part--app"><p class="theme__label">Pour votre assemblée</p><p>Le croyant pardonné ne sert jamais Dieu pour rembourser une dette ancienne comme un salarié craintif, mais dans la liberté joyeuse d'un enfant pleinement réconcilié et revêtu de grâce (42-⁠202, 42-⁠203).</p></div></div></section><section class="theme"><h3 class="theme__title">La perdition cachée du légalisme et de la justice propre</h3><div class="theme__grid"><div class="theme__part"><p class="theme__label">Dans le texte</p><p>Le fils aîné, demeuré à la maison et persuadé de n'avoir jamais transgressé un ordre, s'irrite de la fête, refuse d'entrer, reproche au père de l'avoir servi comme un esclave sans récompense et méprise son frère, bien que le père sorte encore le supplier avec tendresse (15.25-⁠32).</p></div><div class="theme__part"><p class="theme__label">Ancrage doctrinal</p><p>MacArthur démontre qu'on peut être aussi spirituellement perdu dans la maison religieuse par orgueil légaliste que dans le pays éloigné par débauche ouverte : la justice propre engendre une servitude amère sans amour pour Dieu, une haine méprisante envers les pécheurs graciés et le refus tragique d'entrer dans la joie de l'Évangile (42-⁠204, 42-⁠205). Rattachement : hamartiologie (orgueil religieux) et loi et Évangile dans <i>Biblical Doctrine</i>.</p></div><div class="theme__part"><p class="theme__label">Révélation progressive</p><p>Ésaïe dénonce un peuple qui s'approche des lèvres tandis que son cœur est éloigné de Dieu (Ésaïe 29.13); Jésus expose les pharisiens dans le fils aîné (Luc 15.25-⁠32) puis dans le pharisien du temple (Luc 18.9-⁠14); Paul rejette toute justice propre tirée de la loi pour être trouvé en Christ avec la justice qui vient de Dieu par la foi (Philippiens 3.4-⁠9) (42-⁠204, 42-⁠205).</p></div><div class="theme__part theme__part--app"><p class="theme__label">Pour votre assemblée</p><p>Ceux qui ont grandi dans un milieu chrétien fidèle doivent se garder de l'esprit du fils aîné, en s'assurant que leur obéissance coule de l'amour pour le Père et se réjouit sincèrement de la grâce accordée aux pires pécheurs (42-⁠204, 42-⁠205).</p></div></div></section></div>
-</article>
-<div class="divider" aria-hidden="true"><span>◆</span></div>
-<article class="section section--conclusion reveal" id="reflexion">
-<header class="sec-head"><p class="kicker">Vers la chaire</p><h2 class="sec-title">Pistes de réflexion</h2><p class="ref">Six questions</p></header>
-<p class="lead">Non des réponses toutes faites, mais les tensions que la prédication devra tenir.</p><ol class="questions"><li>Nos réactions spontanées devant des pécheurs au passé lourd qui s'approchent de l'Évangile ressemblent-elles davantage à la joie exubérante du ciel (15.7, 10) ou aux murmures soupçonneux des pharisiens (15.2; 42-⁠197, 42-⁠198)?</li><li>En quoi la double accentuation de Luc 15 (la recherche souveraine du berger et de la femme, jointe à la repentance personnelle du pécheur aux v. 7, 10 et 17-⁠21) nous garde-t-elle à la fois du passivisme et du salut par les œuvres (42-⁠199, 42-⁠200)?</li><li>Lorsque nous confessons nos péchés à Dieu, notre prière ressemble-t-elle à l'aveu sans excuse du fils cadet (15.18, 21), ou tentons-nous encore de marchander notre pardon en promettant de « rembourser » comme un mercenaire (15.19; 42-⁠202)?</li><li>Comment la scène du père qui court absorber la honte de son fils et le revêt immédiatement de la plus belle robe, de l'anneau et des souliers (15.20-⁠23) transforme-t-elle notre assurance du pardon et notre liberté devant Dieu (42-⁠202, 42-⁠203)?</li><li>Quels traits du fils aîné (servir par devoir amer plutôt que par amour, comparer ses mérites à ceux d'autrui, s'irriter de la grâce accordée à des pécheurs indignes, 15.28-⁠30) risquent de s'infiltrer dans notre propre piété (42-⁠204, 42-⁠205)?</li><li>Pourquoi Jésus laisse-t-il délibérément la parabole ouverte sur l'appel tendre du père en 15.31-⁠32, et comment cet appel résonne-t-il aujourd'hui pour quiconque s'estime déjà « juste » par ses propres efforts (42-⁠205)?</li></ol>
-</article>
+  <main class="ev-main" id="contenu" tabindex="-1">
+    <section class="hero" id="hero">
+      <p class="hero__kicker">Recherche · <span class="nw">Luc 15</span></p>
+      <h1 class="hero__title">La joie du ciel dans la recherche et la restauration des pécheurs perdus</h1>
+      <p class="hero__verse"><span class="q">«</span> De même, je vous le dis, il y aura plus de joie dans le ciel pour un seul pécheur qui se repent, que pour quatre-vingt-dix-neuf justes qui n’ont pas besoin de repentance. <span class="q">»</span></p>
+      <p class="hero__ref">Luc 15.7 · NEG79</p>
+      <p class="hero__meta">Recherche exégétique · 4 décembre 2026 · André-Guy Bruneau</p>
+      <div class="hero__actions">
+        <a class="ev-btn ev-btn--primary ev-btn--compact" href="#contexte">Commencer la lecture</a>
+        <a class="ev-btn ev-btn--compact" href="../index.html">Portail de Luc</a>
+        <a class="ev-btn ev-btn--compact" href="Recherche-MacArthur-Luc-15.pdf" target="_blank" rel="noopener">Version PDF</a>
+        <a class="ev-btn ev-btn--compact" href="Recherche-MacArthur-Luc-15.md">Markdown</a>
+      </div>
+    </section>
 
-</main>
+<article class="section" id="contexte" tabindex="-1">
+  <header class="sec-head">
+    <p class="kicker"><span class="sec-num">01</span>Le passage</p>
+    <h2 class="sec-title">Contexte du passage</h2>
+    <p class="ref">Luc 15</p>
+  </header>
+  <p class="lead">Situé au cœur exact de la grande section du voyage vers Jérusalem (Luc 9.51-⁠19.27, section III.C de la MacArthur Study Bible), le chapitre 15 représente le sommet évangélique et apologétique de tout le troisième Évangile (42-⁠197). Sur le plan du genre littéraire, Luc introduit l'ensemble du chapitre au singulier (« Mais il leur dit cette parabole », <i lang="el">tēn parabolēn tautēn</i>, 15.3) : il s'agit d'une seule grande parabole défensive déployée en trois tableaux narratifs progressifs (un sur cent, un sur dix, un sur deux), répondant directement à la critique collective des pharisiens et des scribes en 15.2 : « Cet homme accueille des gens de mauvaise vie, et mange avec eux » (42-⁠197, 42-⁠198).</p><details class="ev-passage-box" data-view="flow">
+  <summary>
+    <span class="ev-passage-box__ref">Texte du passage · Luc 15.1-32</span>
+    <span class="ev-passage-box__meta">32 versets · NEG79</span>
+  </summary>
+  <div class="ev-passage-box__body">
+    <div class="ev-passage-box__tools" role="group" aria-label="Mode d'affichage des versets">
+      <button class="ev-chip" type="button" data-ev-passage-view="flow" aria-pressed="true">Lecture continue</button>
+      <button class="ev-chip" type="button" data-ev-passage-view="list" aria-pressed="false">Verset par verset</button>
+    </div>
+    <div class="ev-passage-box__scroll" tabindex="0" aria-label="Texte biblique du passage">
+      <p class="ev-passage__flow"><span class="ev-passage__v"><sup class="ev-vnum">1</sup>Tous les publicains et les gens de mauvaise vie s’approchaient de Jésus pour l’entendre.</span><span class="ev-passage__v"><sup class="ev-vnum">2</sup>Et les pharisiens et les scribes murmuraient, disant: Cet homme accueille des gens de mauvaise vie, et mange avec eux.</span><span class="ev-passage__v"><sup class="ev-vnum">3</sup>Mais il leur dit cette parabole:</span><span class="ev-passage__v"><sup class="ev-vnum">4</sup>Lequel d’entre vous, s’il a cent brebis, et qu’il en perde une, ne laisse les quatre-vingt-dix-neuf autres dans le désert pour aller à la recherche de celle qui est perdue, jusqu’à ce qu’il la trouve?</span><span class="ev-passage__v"><sup class="ev-vnum">5</sup>Lorsqu’il l’a trouvée, il la met avec joie sur ses épaules,</span><span class="ev-passage__v"><sup class="ev-vnum">6</sup>et, de retour à la maison, il appelle ses amis et ses voisins, et leur dit: Réjouissez-vous avec moi, car j’ai trouvé ma brebis qui était perdue.</span><span class="ev-passage__v"><sup class="ev-vnum">7</sup>De même, je vous le dis, il y aura plus de joie dans le ciel pour un seul pécheur qui se repent, que pour quatre-vingt-dix-neuf justes qui n’ont pas besoin de repentance.</span><span class="ev-passage__v"><sup class="ev-vnum">8</sup>Ou quelle femme, si elle a dix drachmes, et qu’elle en perde une, n’allume une lampe, ne balaie la maison, et ne cherche avec soin, jusqu’à ce qu’elle la trouve?</span><span class="ev-passage__v"><sup class="ev-vnum">9</sup>Lorsqu’elle l’a trouvée, elle appelle ses amies et ses voisines, et dit: Réjouissez-vous avec moi, car j’ai trouvé la drachme que j’avais perdue.</span><span class="ev-passage__v"><sup class="ev-vnum">10</sup>De même, je vous le dis, il y a de la joie devant les anges de Dieu pour un seul pécheur qui se repent.</span><span class="ev-passage__v"><sup class="ev-vnum">11</sup>Il dit encore: Un homme avait deux fils.</span><span class="ev-passage__v"><sup class="ev-vnum">12</sup>Le plus jeune dit à son père: Mon père, donne-moi la part de bien qui doit me revenir. Et le père leur partagea son bien.</span><span class="ev-passage__v"><sup class="ev-vnum">13</sup>Peu de jours après, le plus jeune fils, ayant tout ramassé, partit pour un pays éloigné, où il dissipa son bien en vivant dans la débauche.</span><span class="ev-passage__v"><sup class="ev-vnum">14</sup>Lorsqu’il eut tout dépensé, une grande famine survint dans ce pays, et il commença à se trouver dans le besoin.</span><span class="ev-passage__v"><sup class="ev-vnum">15</sup>Il alla se mettre au service d’un des habitants du pays, qui l’envoya dans ses champs garder les pourceaux.</span><span class="ev-passage__v"><sup class="ev-vnum">16</sup>Il aurait bien voulu se rassasier des carouges que mangeaient les pourceaux, mais personne ne lui en donnait.</span><span class="ev-passage__v"><sup class="ev-vnum">17</sup>Etant rentré en lui-même, il dit: Combien d’ouvriers chez mon père ont du pain en abondance, et moi, ici, je meurs de faim!</span><span class="ev-passage__v"><sup class="ev-vnum">18</sup>Je me lèverai, j’irai vers mon père, et je lui dirai: Mon père, j’ai péché contre le ciel et contre toi,</span><span class="ev-passage__v"><sup class="ev-vnum">19</sup>je ne suis plus digne d’être appelé ton fils; traite-moi comme l’un de tes ouvriers.</span><span class="ev-passage__v"><sup class="ev-vnum">20</sup>Et il se leva, et alla vers son père. Comme il était encore loin, son père le vit et fut ému de compassion, il courut se jeter à son cou et l’embrassa.</span><span class="ev-passage__v"><sup class="ev-vnum">21</sup>Le fils lui dit: Mon père, j’ai péché contre le ciel et contre toi, je ne suis plus digne d’être appelé ton fils.</span><span class="ev-passage__v"><sup class="ev-vnum">22</sup>Mais le père dit à ses serviteurs: Apportez vite la plus belle robe, et revêtez-le; mettez-lui un anneau au doigt, et des souliers aux pieds.</span><span class="ev-passage__v"><sup class="ev-vnum">23</sup>Amenez le veau gras, et tuez-le. Mangeons et réjouissons-nous;</span><span class="ev-passage__v"><sup class="ev-vnum">24</sup>car mon fils que voici était mort, et il est revenu à la vie; il était perdu, et il est retrouvé. Et ils commencèrent à se réjouir.</span><span class="ev-passage__v"><sup class="ev-vnum">25</sup>Or, le fils aîné était dans les champs. Lorsqu’il revint et approcha de la maison, il entendit la musique et les danses.</span><span class="ev-passage__v"><sup class="ev-vnum">26</sup>Il appela un des serviteurs, et lui demanda ce que c’était.</span><span class="ev-passage__v"><sup class="ev-vnum">27</sup>Ce serviteur lui dit: Ton frère est de retour, et ton père a tué le veau gras, parce qu’il l’a retrouvé en bonne santé.</span><span class="ev-passage__v"><sup class="ev-vnum">28</sup>Il se mit en colère, et ne voulut pas entrer. Son père sortit, et le pria d’entrer.</span><span class="ev-passage__v"><sup class="ev-vnum">29</sup>Mais il répondit à son père: Voici, il y a tant d’années que je te sers, sans avoir jamais transgressé tes ordres, et jamais tu ne m’as donné un chevreau pour que je me réjouisse avec mes amis.</span><span class="ev-passage__v"><sup class="ev-vnum">30</sup>Et quand ton fils est arrivé, celui qui a mangé ton bien avec des prostituées, c’est pour lui que tu as tué le veau gras!</span><span class="ev-passage__v"><sup class="ev-vnum">31</sup>Mon enfant, lui dit le père, tu es toujours avec moi, et tout ce que j’ai est à toi;</span><span class="ev-passage__v"><sup class="ev-vnum">32</sup>mais il fallait bien s’égayer et se réjouir, parce que ton frère que voici était mort et qu’il est revenu à la vie, parce qu’il était perdu et qu’il est retrouvé.</span></p>
+    </div>
+  </div>
+</details><div class="body"><p>John MacArthur met en lumière trois caractéristiques structurantes de ce chapitre : sa <i>clarté</i> (une défense limpide du cœur miséricordieux de Dieu), sa <i>centralité</i> (axe littéraire et théologique de Luc 9.51-⁠19.27) et sa <i>complexité</i> nuancée (des récits riches de couches culturelles qui ne doivent pas être déformés en allégories arbitraires) (42-⁠197). Les trois histoires suivent la même trajectoire en cinq temps : ce qui est perdu, cherché ou attendu avec grâce, retrouvé, restauré et célébré dans une joie débordante (42-⁠197). D'un tableau à l'autre, l'intensité dramatique et la proportion de la perte grandissent : la brebis égarée souligne la grâce souveraine du Sauveur qui porte seul tout le poids du retour sur ses épaules (15.3-⁠7); la pièce d'argent souligne la valeur précieuse d'un seul pécheur repentant devant les anges de Dieu (15.8-⁠10); le récit des deux fils (15.11-⁠32) réunit enfin le drame de la repentance du pécheur rebelle, l'amour stupéfiant du Père et l'acte d'accusation direct contre l'orgueil légaliste des pharisiens incarnés par le fils aîné (42-⁠198 à 42-⁠205).</p><p>Le lien avec les chapitres voisins est étroit. En amont, l'arrivée continuelle des publicains et des pécheurs « pour l'entendre » (15.1) incarne la réponse vivante à la clausule finale du chapitre 14 (« Que celui qui a des oreilles pour entendre entende », 14.35; 42-⁠197). En aval, la finale volontairement ouverte de 15.32 laisse les pharisiens devant le seuil du festin sans dire si le fils aîné acceptera d'entrer : au chapitre 16, tandis que Jésus se tourne vers ses disciples, ces mêmes pharisiens continueront d'écouter en passant du murmure (15.2) à la dérision ouverte (16.14), confirmant tragiquement leur refus d'entrer dans la joie du Père (42-⁠205, 42-⁠209).</p></div>
+</article>
+<div class="ev-divider" aria-hidden="true"><span>◆</span></div>
+<article class="section" id="arriere-plan" tabindex="-1">
+  <header class="sec-head">
+    <p class="kicker"><span class="sec-num">02</span>Monde du texte</p>
+    <h2 class="sec-title">Arrière-plan historique et culturel</h2>
+    <p class="ref">Luc 15</p>
+  </header>
+  <p class="lead">L'indignation des pharisiens et des scribes en Luc 15.1-⁠2 s'explique par la théologie de la pureté rituelle et de la séparation sociale du judaïsme du Second Temple (42-⁠197). Les <i lang="el">telōnai</i> (publicains ou collecteurs de taxes travaillant pour Rome ou Hérode Antipas) étaient haïs comme traîtres collaborateurs et extorqueurs notoires, classés dans les traités rabbiniques au niveau des voleurs et des meurtriers; les « pécheurs » (<i lang="el">hamartōloi</i>) regroupaient à la fois les personnes de vie notoirement immorale et la masse des Juifs non observants des traditions pharisiennes (le « peuple du pays », <i lang="el">am ha'aretz</i>) (42-⁠197). Dans la culture moyen-orientale antique, partager un repas (<i lang="el">synesthiei</i>, 15.2) représentait le signe suprême de communion, d'accueil et de solidarité; aux yeux des pharisiens, manger avec de tels parias violait la sainteté de Dieu, alors qu'ils méconnaissaient le cœur même du Dieu d'Ézéchiel 34 et de Sophonie 3.17 qui se réjouit de sauver les perdus (42-⁠197).</p><div class="body"><p>Les deux premières paraboles plongent dans le quotidien modeste des villages palestiniens (42-⁠198, 42-⁠199). Dans le judaïsme pharisien, le métier de berger (15.4) figurait sur la liste des professions méprisées et jugées rituellement impures, incapables de témoigner en justice : en demandant « Quel homme d'entre vous, s'il a cent brebis... », Jésus contraint délibérément des pharisiens orgueilleux à s'identifier à un berger villageois qui charge sur ses épaules une brebis d'une cinquantaine de livres pour la ramener au bercail (42-⁠198). Dans la seconde scène (15.8-⁠10), une maison paysanne de brique crue ne possédait ni grandes fenêtres ni sol pavé, mais un plancher sombre de terre battue ou de pierres fissurées couvert de paille; la drachme d'argent représentait une journée entière de salaire d'ouvrier (environ un denier), et une dot de dix pièces formait souvent toute la réserve familiale d'une femme humble, justifiant qu'elle allume une lampe à huile et balaie minutieusement chaque recoin (42-⁠199).</p><p>Le récit des deux fils (15.11-⁠32) se déploie dans le cadre rigoureux du droit successoral biblique et de la culture d'honneur et de honte du Proche-Orient ancien (42-⁠201 à 42-⁠205). Selon Deutéronome 21.17, l'aîné recevait une double part (deux tiers) et le cadet un tiers, mais le partage n'avait lieu qu'au décès du père; exiger sa part du vivant de son père revenait culturellement à lui souhaiter la mort, crime d'insolence qui méritait le rejet communautaire (42-⁠201). Lorsqu'un père concédait une avance de partage, il conservait normalement l'usufruit (le droit de disposer des biens) jusqu'à sa mort; liquider aussitôt sa part en espèces (<i lang="el">synagagōn panta</i>, 15.13) pour fuir en terre païenne consommait la rupture absolue avec la famille et l'alliance (42-⁠201). Pour un Juif, garder des pourceaux (animaux impurs par excellence selon Lévitique 11.7) et convoiter leurs gousses de caroubier (<i lang="el">keratia</i>, 15.16) marquait le fond ultime de la dégradation. En revanche, un patriarche oriental digne ne courait jamais en public en relevant sa longue tunique : si le père court à la rencontre du cadet encore loin du village (15.20), c'est pour l'atteindre avant la foule villageoise, absorber sur lui-même l'humiliation publique et rétablir immédiatement son fils par la plus belle robe (la sienne propre), l'anneau sigillaire d'autorité familiale et les sandales distinguant le fils libre des esclaves nu-pieds (42-⁠202, 42-⁠203).</p></div><h3 class="marge__titre">Trois détails échappent au lecteur moderne.</h3><ul class="points"><li><b>Le partage de la « vie » (bios) et l'affront du fils cadet (15.12-⁠13).</b> Au v. 12, le cadet réclame sa part du bien (<i lang="el">ousia</i>, propriété), mais Luc précise que le père leur partagea son <i lang="el">bios</i> (littéralement « sa vie », ses moyens d'existence mêmes) (42-⁠201). L'acte du fils qui « ramasse tout » (<i lang="el">synagagōn</i>, terme commercial signifiant convertir des terres et des biens en argent liquide) pour partir en pays étranger exposait publiquement la famille à la honte villageoise et coupait tout lien d'appartenance (42-⁠201).</li><li><b>La course du père et les trois insignes de la restauration filiale (15.20-⁠23).</b> En courant publiquement se jeter au cou du fils en haillons pour le couvrir de baisers avant l'entrée du village, le père brise toutes les conventions de dignité patriarcale afin d'intercepter le mépris communautaire et de couper court à l'offre du fils de devenir un ouvrier salarié (<i lang="el">misthios</i>, 15.19-⁠21; 42-⁠202). La plus belle robe (celle du père lui-même, symbole d'honneur), l'anneau (sceau d'autorité et d'identité filiale), les souliers (marque de l'homme libre face aux esclaves nu-pieds) et le veau engraissé au grain (<i lang="el">siteuton</i>, réservé aux célébrations exceptionnelles de tout le village) proclament une réintégration immédiate et sans période probatoire (42-⁠203).</li><li><b>L'affront du fils aîné : mentalité d'esclave et refus de la fraternité (15.25-⁠30).</b> Toute l'attitude du fils aîné accumule les insultes graves dans la culture patriarcale : il refuse d'entrer dans le banquet alors que son rôle d'aîné serait d'y honorer le père, oblige le père à sortir publiquement pour le supplier (<i lang="el">parekalei</i>, 15.28), s'adresse à lui par un brusque « Voici! » sans même l'appeler « Père » (15.29), décrit sa relation comme un esclavage amer (<i lang="el">douleuō</i>, « je te sers comme un esclave ») et renie son frère en disant « ton fils que voici » (15.30; 42-⁠204, 42-⁠205). Ce portrait impitoyable reflète exactement le légalisme sans amour des pharisiens et des scribes qui, quelques semaines plus tard, livreront le Fils véritable à la mort (42-⁠205).</li></ul>
+</article>
+<div class="ev-divider" aria-hidden="true"><span>◆</span></div>
+<article class="section" id="texte" tabindex="-1">
+  <header class="sec-head">
+    <p class="kicker"><span class="sec-num">03</span>Établir le texte</p>
+    <h2 class="sec-title">État du texte</h2>
+    <p class="ref">Luc 15</p>
+  </header>
+  <div class="grille grille--apparat"><div class="grille__tete"><p class="lead">Les variantes qui touchent le sens, la leçon que suit la NEG79 et leur portée, puis les témoins consultés et la numérotation.</p></div><div class="grille__texte"><h3 class="marge__titre">Variantes</h3><section class="variante"><h4 class="variante__ref">Luc 15.16</h4><dl class="rangs"><div><dt class="mot__label">Leçons</dt><dd><i lang="el">gemisai tēn koilian autou apo tōn keratiōn</i>, « remplir son ventre des carouges » (SBLGNT, Tischendorf, Texte byzantin de Robinson-Pierpont, Église orthodoxe grecque 1904, Textus Receptus de Scrivener et de Stephanus, Tregelles, NIV), ou <i lang="el">chortasthēnai ek tōn keratiōn</i>, « se rassasier des carouges » (Westcott et Hort, NA28).</dd></div><div><dt class="mot__label">NEG79</dt><dd>La NEG79, la LSG et la NBS suivent le sens de <i lang="el">chortasthēnai</i> (« se rassasier »), la S21 rend par « se nourrir », tandis que la Darby suit littéralement la leçon majoritaire et SBLGNT (« remplir son ventre »).</dd></div><div><dt class="mot__label">Portée</dt><dd class="rangs__portee">Les deux leçons peignent la même détresse extrême du prodigue affamé, réduit à convoiter la nourriture grossière des porcs sans recevoir la moindre compassion dans le « pays éloigné » (42-⁠201).</dd></div></dl></section><section class="variante"><h4 class="variante__ref">Luc 15.21</h4><dl class="rangs"><div><dt class="mot__label">Leçons</dt><dd>Fin brève de la confession du fils sur <i lang="el">ouketi eimi axios klēthēnai huios sou</i>, « je ne suis plus digne d'être appelé ton fils » (SBLGNT, Tischendorf, Texte byzantin de Robinson-Pierpont, Église orthodoxe grecque 1904, Textus Receptus de Scrivener et de Stephanus, Tregelles, NA28), contre l'addition de la phrase <i lang="el">poiēson me hōs hena tōn misthiōn sou</i> (« traite-moi comme l'un de tes mercenaires ») reprise du v. 19 dans Westcott et Hort.</dd></div><div><dt class="mot__label">NEG79</dt><dd>Les cinq versions françaises (NEG79, LSG, S21, Darby et NBS) suivent unanimement la leçon courte sans la demande d'être traité en mercenaire.</dd></div><div><dt class="mot__label">Portée</dt><dd class="rangs__portee">Comme le souligne MacArthur dans 42-⁠202, la leçon courte est théologiquement saisissante : le père interrompt son fils par l'ordre donné aux serviteurs avant même qu'il ne puisse prononcer son projet légaliste de rembourser sa dette en travaillant comme journalier, montrant que la grâce divine restaure pleinement sans marchandage méritoire (42-⁠202).</dd></div></dl></section><section class="variante"><h4 class="variante__ref">Luc 15.32</h4><dl class="rangs"><div><dt class="mot__label">Leçons</dt><dd><i lang="el">nekros ēn kai ezēsen, kai apolōlōs kai heurethē</i>, « était mort et il a vécu [repris vie], et perdu et il a été retrouvé » (SBLGNT, Westcott et Hort, Tischendorf, Tregelles, NA28), ou le composé <i lang="el">anezēsen</i> (« revécu ») accompagné du second verbe <i lang="el">ēn</i> (Texte byzantin de Robinson-Pierpont, Église orthodoxe grecque 1904, Textus Receptus de Scrivener et de Stephanus, NIV pour <i lang="el">anezēsen</i>), probable harmonisation stylistique avec le v. 24.</dd></div><div><dt class="mot__label">NEG79</dt><dd>Toutes les versions françaises traduisent de manière homogène « est revenu à la vie » (NEG79, LSG, S21, Darby) ou « a repris vie » (NBS).</dd></div><div><dt class="mot__label">Portée</dt><dd class="rangs__portee">Le sens théologique est strictement identique : le retour d'un pécheur par la repentance équivaut à une résurrection spirituelle de la mort à la vie qui appelle légitimement la joie divine (42-⁠205).</dd></div></dl></section></div><div class="grille__marge"><h3 class="marge__titre">Témoins consultés</h3><ul class="temoins" role="list"><li>grec : SBLGNT (bible.audio) et son apparat critique (sblgntapp de Luc, LogosBible : WH, Treg, NA28, RP, NIV)</li><li>grec : Westcott et Hort 1881, texte byzantin de Robinson-Pierpont 2005, Église orthodoxe grecque 1904, Tischendorf 8e édition, Textus Receptus de Scrivener 1894 et de Stephanus 1550 (Bible Hub)</li><li>interlinéaire morphologique de Bible Hub</li><li>versions françaises : NEG79, LSG, S21, Darby et NBS</li></ul><div class="encadre"><h3 class="marge__titre">Numérotation</h3><p>Trente-deux versets dans toutes les éditions grecques et versions françaises consultées. Aucun écart de numérotation avec les neuf sermons de MacArthur.</p></div></div></div>
+</article>
+<div class="ev-divider" aria-hidden="true"><span>◆</span></div>
+<article class="section" id="structure" tabindex="-1">
+  <header class="sec-head">
+    <p class="kicker"><span class="sec-num">04</span>Lire le texte</p>
+    <h2 class="sec-title">Structure et grammaire</h2>
+    <p class="ref">Luc 15</p>
+  </header>
+  <div class="grille grille--apparat"><div class="grille__tete"><p class="lead">Le plan de la péricope, appuyé sur les marqueurs du texte, puis les observations grammaticales qui portent le sens.</p></div><div class="grille__texte"><h3 class="marge__titre">Plan de la péricope</h3><ol class="plan" role="list"><li><p class="plan__ref"><span>Luc</span> <span>15.1-⁠2</span></p><div class="plan__corps"><p class="plan__titre">Le cadre et l'accusation : les publicains et les pécheurs accourent écouter Jésus, les pharisiens et les scribes murmurent</p><p class="plan__marqueur"><span class="mot__label">Marqueur</span> <i lang="el">Ēsan de autō engizontes pantes hoi telōnai kai hoi hamartōloi akouein autou. kai diegongyzon hoi te Pharisaioi kai hoi grammateis</i> (15.1-⁠2).</p></div></li><li><p class="plan__ref"><span>Luc</span> <span>15.3-⁠7</span></p><div class="plan__corps"><p class="plan__titre">Premier tableau : la brebis perdue, l'initiative souveraine du berger et la joie du ciel pour un seul pécheur qui se repent</p><p class="plan__marqueur"><span class="mot__label">Marqueur</span> <i lang="el">Eipen de pros autous tēn parabolēn tautēn legōn</i> (15.3) jusqu'au refrain céleste <i lang="el">legō hymin hoti houtōs chara en tō ouranō estai</i> (15.7).</p></div></li><li><p class="plan__ref"><span>Luc</span> <span>15.8-⁠10</span></p><div class="plan__corps"><p class="plan__titre">Deuxième tableau : la drachme perdue, la recherche diligente et la joie devant les anges de Dieu</p><p class="plan__marqueur"><span class="mot__label">Marqueur</span> <i lang="el">Ē tis gynē drachmas echousa deka</i> (15.8) jusqu'au second refrain céleste <i lang="el">houtōs, legō hymin, ginetai chara enōpion tōn angelōn tou theou</i> (15.10).</p></div></li><li><p class="plan__ref"><span>Luc</span> <span>15.11-⁠16</span></p><div class="plan__corps"><p class="plan__titre">Troisième tableau (volet I) : la requête éhontée et la déchéance du fils cadet au pays éloigné</p><p class="plan__marqueur"><span class="mot__label">Marqueur</span> <i lang="el">Eipen de : Anthrōpos tis eichen dyo huious</i> (15.11) jusqu'à l'abandon total parmi les pourceaux (15.16).</p></div></li><li><p class="plan__ref"><span>Luc</span> <span>15.17-⁠24</span></p><div class="plan__corps"><p class="plan__titre">Troisième tableau (volet II) : la repentance du fils cadet, la compassion du père qui court et la fête de réconciliation</p><p class="plan__marqueur"><span class="mot__label">Marqueur</span> <i lang="el">Eis heauton de elthōn</i> (15.17), la course du père (15.20) et la proclamation <i lang="el">nekros ēn kai anezēsen, ēn apolōlōs kai heurethē</i> (15.24).</p></div></li><li><p class="plan__ref"><span>Luc</span> <span>15.25-⁠32</span></p><div class="plan__corps"><p class="plan__titre">Troisième tableau (volet III) : la colère du fils aîné, le plaidoyer tendre du père et la nécessité de la joie divine</p><p class="plan__marqueur"><span class="mot__label">Marqueur</span> <i lang="el">Ēn de ho huios autou ho presbyteros en agrō</i> (15.25) jusqu'à l'appel ouvert <i lang="el">euphranthēnai de kai charēnai edei</i> (15.32).</p></div></li></ol></div><div class="grille__marge"><h3 class="marge__titre">Observations grammaticales</h3><dl class="observations"><div><dt>Luc 15.1-⁠2</dt><dd>La tournure périphrastique à l'imparfait <i lang="el">ēsan de autō engizontes</i> (« ils ne cessaient de s'approcher de lui ») et l'imparfait <i lang="el">diegongyzon</i> (« ils murmuraient continuellement entre eux ») peignent non un incident isolé, mais une tension habituelle et croissante : plus les pécheurs accourent écouter Jésus, plus la grogne des pharisiens enfle (42-⁠197).</dd></div><div><dt>Luc 15.3</dt><dd>Luc emploie le singulier <i lang="el">tēn parabolēn tautēn</i> (« cette parabole ») pour introduire les trois récits successifs : la brebis perdue, la pièce perdue et les deux fils forment une réponse organique unique dont les trois volets s'éclairent mutuellement (42-⁠197).</dd></div><div><dt>Luc 15.7, 10</dt><dd>Au v. 7, la clausule <i lang="el">epi heni hamartōlō metanoounti ē epi enenēkonta ennea dikaiois hoitines ou chreian echousin metanoias</i> (« pour un seul pécheur qui se repent, plus que pour quatre-vingt-dix-neuf justes qui n'ont pas besoin de repentance ») use d'une ironie cinglante envers les pharisiens qui s'estimaient sans besoin de repentance; au v. 10, la préposition <i lang="el">enōpion tōn angelōn tou theou</i> (« devant / en présence des anges de Dieu ») indique que celui qui se réjouit au milieu des anges est Dieu lui-même (42-⁠198, 42-⁠199).</dd></div><div><dt>Luc 15.18, 21</dt><dd>Dans la confession du fils cadet, <i lang="el">hēmarton eis ton ouranon kai enōpion sou</i> (« j'ai péché jusqu'au ciel et devant toi »), la préposition <i lang="el">eis</i> avec l'accusatif <i lang="el">ton ouranon</i> évoque soit le péché commis contre Dieu (métonymie respectueuse du ciel), soit l'accumulation de fautes montant jusqu'au ciel (cf. Esdras 9.6), suivie de l'aveu lucide de sa perte totale de droits filiaux (42-⁠202).</dd></div><div><dt>Luc 15.27-⁠32</dt><dd>L'échange entre le père et l'aîné regorge de traits grammaticaux révélateurs : l'imparfait de conation <i lang="el">parekalei auton</i> (« il le suppliait avec insistance », v. 28) souligne la patience miséricordieuse du père; le présent <i lang="el">tosauta etē douleuō soi</i> (« voilà tant d'années que je suis esclave pour toi », v. 29) dévoile le cœur servile du légaliste; l'appellatif affectueux <i lang="el">Teknon</i> (« mon cher enfant », v. 31) contraste avec la sécheresse de l'aîné qui n'a pas dit « Père »; enfin l'imparfait impersonnel <i lang="el">edei</i> (« il fallait absolument », v. 32) fonde la fête dans la nécessité morale du cœur même de Dieu (42-⁠204, 42-⁠205).</dd></div></dl></div></div>
+</article>
+<div class="ev-divider" aria-hidden="true"><span>◆</span></div>
+<article class="section" id="mots-cles" tabindex="-1">
+  <header class="sec-head">
+    <p class="kicker"><span class="sec-num">05</span>Vocabulaire</p>
+    <h2 class="sec-title">Étude des mots-clés</h2>
+    <p class="ref">Cinq mots-clés</p>
+  </header>
+  <p class="lead">Cinq mots portent le poids théologique du passage. Le sens vient du lexique; les versions montrent des rendus, non le sens.</p><nav class="mots-index" aria-label="Mots étudiés"><a href="#mot-1">murmuraient</a><a href="#mot-2">dans la débauche</a><a href="#mot-3">ému de compassion</a><a href="#mot-4">l'embrassa</a><a href="#mot-5">est revenu à la vie</a></nav><p class="mots-legende">Traductions comparées : en relief, les versions qui s'écartent de la NEG79.</p><div class="mots-cartes"><article class="mot" id="mot-1"><header class="mot__tete"><h3 class="mot__fr">murmuraient</h3><p class="mot__translit" lang="el">diagongyzō</p></header><p class="mot__sens"><span class="mot__label">Sens littéral</span>murmurer entre soi de part en part, grommeler collectivement avec indignation</p><p class="mot__lexique"><span class="mot__label">Lexique · Thayer</span>Thayer : murmurer à travers tout un groupe ou les uns entre les autres (<i lang="el">dia</i> intensif et réciproque), toujours employé pour une plainte indignée collective; présent dans la Septante pour les récriminations d'Israël au désert (Exode 16.2, 7, 8; Nombres 14.2), il n'apparaît dans tout le Nouveau Testament que deux fois, toutes deux chez Luc (Luc 15.2 et 19.7), à chaque fois pour dénoncer l'accueil que Jésus réserve aux pécheurs.</p><p class="mot__lecture"><span class="mot__label">Lecture retenue</span>MacArthur relève l'écho saisissant avec les murmures rebelles d'Israël contre Dieu au désert et la gradation chez Luc : le grommellement irrité des pharisiens en 15.2 (<i lang="el">diagongyzō</i>) deviendra moquerie méprisante en 16.14 (<i lang="el">ekmyktērizō</i>) puis haine meurtrière à Jérusalem, alors même que la cause de leur scandale est la grâce de Jésus qui accueille les pécheurs (42-⁠197, 42-⁠209). Cette lecture s'appuie directement sur les données de Thayer.</p><ul class="mot__trad" aria-label="Traductions comparées"><li><b>S21</b> murmuraient</li><li><b>NEG79</b> murmuraient</li><li><b>Darby</b> murmuraient</li><li><b>LSG</b> murmuraient</li><li class="ecart"><b>NBS</b> maugréaient</li></ul></article><article class="mot" id="mot-2"><header class="mot__tete"><h3 class="mot__fr">dans la débauche</h3><p class="mot__translit" lang="el">asōtōs</p></header><p class="mot__sens"><span class="mot__label">Sens littéral</span>d'une manière dissolue, prodigue, sans retenue ni souci de sauvegarde</p><p class="mot__lexique"><span class="mot__label">Lexique · Thayer</span>Thayer : adverbe (hapax du Nouveau Testament en Luc 15.13, apparenté à l'adjectif <i lang="el">asōtos</i> et au substantif <i lang="el">asōtia</i> en Éphésiens 5.18; Tite 1.6; 1 Pierre 4.4; attesté chez Josèphe, <i>Antiquités</i> 12.4.8 avec <i lang="el">zēn</i>) signifiant de façon dissolue, déréglée, prodigue, en gaspillant sans frein ses ressources.</p><p class="mot__lecture"><span class="mot__label">Lecture retenue</span>MacArthur note que cet adverbe (d'où est issu le titre traditionnel de « fils prodigue ») dépeint le gaspillage effréné et la vie sans retenue morale du cadet loin de la maison paternelle, illustrant comment le péché dilapide non seulement les biens matériels, mais la vie elle-même reçue de Dieu (42-⁠201). Sa lecture concorde exactement avec Thayer.</p><ul class="mot__trad" aria-label="Traductions comparées"><li><b>S21</b> en vivant dans la débauche</li><li><b>NEG79</b> en vivant dans la débauche</li><li><b>Darby</b> en vivant dans la débauche</li><li><b>LSG</b> en vivant dans la débauche</li><li><b>NBS</b> en vivant dans la débauche</li></ul></article><article class="mot" id="mot-3"><header class="mot__tete"><h3 class="mot__fr">ému de compassion</h3><p class="mot__translit" lang="el">splanchnizomai</p></header><p class="mot__sens"><span class="mot__label">Sens littéral</span>être remué jusqu'au fond des entrailles, être saisi d'une compassion viscérale</p><p class="mot__lexique"><span class="mot__label">Lexique · Thayer</span>Thayer en indique l'étymologie (dérivé de <i lang="el">splanchnon</i>, les entrailles considérées dans l'Antiquité comme le siège profond de l'affection et de la pitié), confirmée par son emploi dans les Évangiles synoptiques où il est réservé presque exclusivement à la miséricorde agissante de Jésus ainsi qu'au bon Samaritain (Luc 10.33) et au père du prodigue (Luc 15.20).</p><p class="mot__lecture"><span class="mot__label">Lecture retenue</span>MacArthur montre que <i lang="el">splanchnizomai</i> révèle le cœur intime de Dieu envers le pécheur repentant : loin d'attendre froidement derrière sa porte que le rebelle mérite sa réintégration, le Père guette à l'horizon, est saisi d'une tendresse profonde et court à sa rencontre pour porter lui-même l'opprobre du retour (42-⁠202). Sa lecture reflète fidèlement la force lexicale relevée par Thayer.</p><ul class="mot__trad" aria-label="Traductions comparées"><li class="ecart"><b>S21</b> fut rempli de compassion</li><li><b>NEG79</b> fut ému de compassion</li><li><b>Darby</b> fut ému de compassion</li><li><b>LSG</b> fut ému de compassion</li><li class="ecart"><b>NBS</b> fut ému</li></ul></article><article class="mot" id="mot-4"><header class="mot__tete"><h3 class="mot__fr">l'embrassa</h3><p class="mot__translit" lang="el">kataphileō</p></header><p class="mot__sens"><span class="mot__label">Sens littéral</span>couvrir de baisers, embrasser ardemment et à plusieurs reprises</p><p class="mot__lexique"><span class="mot__label">Lexique · Thayer</span>Thayer : embrasser beaucoup, embrasser à plusieurs reprises, couvrir de baisers tendres (verbe composé intensif distingué du simple <i lang="el">phileō</i> chez Xénophon et Plutarque; six emplois dans le Nouveau Testament : Luc 7.38, 45; 15.20; Actes 20.37; et de manière tragiquement hypocrite pour Judas en Matthieu 26.49 et Marc 14.45).</p><p class="mot__lecture"><span class="mot__label">Lecture retenue</span>MacArthur souligne l'intensité du préfixe <i lang="el">kata-</i> : le père ne donne pas un baiser formel de convenance au fils encore puant la porcherie, il le couvre littéralement de baisers répétés (comme le rend bien la version Darby), manifestant devant tout le village un pardon immédiat, entier et sans rancune (42-⁠202). Sa lecture rejoint exactement Thayer.</p><ul class="mot__trad" aria-label="Traductions comparées"><li><b>S21</b> l'embrassa</li><li><b>NEG79</b> l'embrassa</li><li class="ecart"><b>Darby</b> le couvrit de baisers</li><li class="ecart"><b>LSG</b> le baisa</li><li><b>NBS</b> l'embrassa</li></ul></article><article class="mot" id="mot-5"><header class="mot__tete"><h3 class="mot__fr">est revenu à la vie</h3><p class="mot__translit" lang="el">anazaō</p></header><p class="mot__sens"><span class="mot__label">Sens littéral</span>revivre, revenir à la vie, recouvrer la vie</p><p class="mot__lexique"><span class="mot__label">Lexique · Thayer</span>Thayer : terme propre au Nouveau Testament et aux écrits ecclésiastiques signifiant revivre, recouvrer la vie; employé au sens figuré en Luc 15.24 pour désigner celui qui, spirituellement mort dans la rébellion, revient à une vie véritable auprès du Père (ainsi qu'en Romains 7.9 pour le réveil du péché sous la loi).</p><p class="mot__lecture"><span class="mot__label">Lecture retenue</span>MacArthur relie directement la déclaration du père (« mon fils que voici était mort, et il est revenu à la vie », 15.24, reprise en 15.32) à la doctrine néotestamentaire de la régénération (Éphésiens 2.1, 5; Colossiens 2.13) : le salut du pécheur n'est pas une amélioration morale mais un passage miraculeux de la mort spirituelle à la vie nouvelle (42-⁠203, 42-⁠205). Sa lecture correspond pleinement à Thayer.</p><ul class="mot__trad" aria-label="Traductions comparées"><li><b>S21</b> est revenu à la vie</li><li><b>NEG79</b> est revenu à la vie</li><li><b>Darby</b> est revenu à la vie</li><li><b>LSG</b> est revenu à la vie</li><li class="ecart"><b>NBS</b> a repris vie</li></ul></article></div>
+</article>
+<div class="ev-divider" aria-hidden="true"><span>◆</span></div>
+<article class="section" id="commentateurs" tabindex="-1">
+  <header class="sec-head">
+    <p class="kicker"><span class="sec-num">06</span>Perspective MacArthur</p>
+    <h2 class="sec-title">Apports des commentateurs</h2>
+    <p class="ref">Luc 15</p>
+  </header>
+  <p class="lead">Dans ses neuf sermons suivis sur Luc 15 (42-⁠197 à 42-⁠205), John MacArthur présente ce chapitre comme la défense magistrale de la grâce salvatrice face au légalisme : loin de s'excuser d'accueillir des publicains et des pécheurs, Jésus dévoile que la recherche active et la restauration joyeuse des perdus constituent le cœur même de Dieu (cf. Deutéronome 30; Ésaïe 62; Sophonie 3.14-⁠17).</p><nav class="sommaire" aria-label="Dans cette section"><p class="sommaire__titre">Dans cette section</p><ol><li><a href="#t1-luc-15-1-2-la-joie-du-ciel-face-aux-murmures-des-justes-a-leurs-propres-yeux"><span class="sommaire__ref">Luc 15.1-⁠2</span><span class="sommaire__lib">La joie du ciel face aux murmures des justes à leurs propres yeux</span></a></li><li><a href="#t2-luc-15-3-10-la-brebis-perdue-la-drachme-perdue-et-la-theologie-de-la-repentance"><span class="sommaire__ref">Luc 15.3-⁠10</span><span class="sommaire__lib">La brebis perdue, la drachme perdue et la théologie de la repentance</span></a></li><li><a href="#t3-luc-15-11-24-le-recit-des-deux-fils-rebellion-repentance-et-accueil-du-pere"><span class="sommaire__ref">Luc 15.11-⁠24</span><span class="sommaire__lib">Le récit des deux fils : rébellion, repentance et accueil du Père</span></a></li><li><a href="#t4-luc-15-25-32-le-fils-aine-miroir-du-legalisme-et-finale-ouverte-vers-la-croix"><span class="sommaire__ref">Luc 15.25-⁠32</span><span class="sommaire__lib">Le fils aîné : miroir du légalisme et finale ouverte vers la croix</span></a></li></ol></nav><details class="sources"><summary><span class="sources__niveau">Niveau 1</span><span>Sources de l'exposition : neuf sermons <span lang="en">Grace to You</span></span></summary><div class="sources__corps"><p>Niveau 1 : neuf sermons expositifs Grace to You sur Luc 15.1 à 15.32 (42-⁠197 à 42-⁠205, du 6 novembre 2005 au 1er janvier 2006) et introduction de la MacArthur Study Bible</p><p class="mot__label">Couverture des sources</p><p>Les neuf prédications de la série suivie couvrent intégralement les trente-deux versets du chapitre 15 sans aucune lacune, selon les transcriptions de gty.org lues en entier : 42-⁠197 sur 15.1-⁠2 (l'accueil des publicains et des pécheurs, les murmures des pharisiens et des scribes, et la thématique centrale de la joie du ciel dans la récupération des perdus); 42-⁠198 sur 15.3-⁠7 (la brebis perdue : le berger méprisé qui cherche et porte lui-même la brebis sur ses épaules, et la joie céleste opposée à l'ironie des quatre-vingt-dix-neuf « justes »); 42-⁠199 sur 15.8-⁠10 (la drachme perdue : la recherche diligente dans une maison obscure, la joie partagée devant les anges de Dieu et la nécessité de la repentance humaine); 42-⁠200 sur l'ensemble de Luc 15 (étude théologique approfondie de la place de la repentance dans l'Évangile de l'Ancien au Nouveau Testament); 42-⁠201 sur 15.11-⁠16 (le récit des deux fils, partie 1 : la requête éhontée de l'héritage et la rébellion débauchée jusqu'aux pourceaux et aux carouges); 42-⁠202 sur 15.17-⁠21 (partie 2 : la repentance brisée du fils cadet qui rentre en lui-même et la réception stupéfiante du père qui court absorber sa honte); 42-⁠203 sur 15.22-⁠24 (partie 3 : la réconciliation sans honte par la plus belle robe, l'anneau, les souliers et le veau gras); 42-⁠204 sur 15.25-⁠28 et 42-⁠205 sur 15.28-⁠32 (parties 4 et 5 : le portrait du fils aîné comme miroir des pharisiens et des scribes, sa colère légaliste, l'appel tendre du père et la finale ouverte pointant vers la croix). En amont, 15.1 répond directement à l'appel de 14.35 (« Que celui qui a des oreilles pour entendre entende ») : les publicains et les pécheurs viennent précisément écouter Jésus tandis que les pharisiens restent sourds (42-⁠197, 42-⁠201); en aval, 16.1 déplace l'auditoire premier vers les disciples sur la gestion fidèle, tout en gardant les pharisiens présents à l'écoute jusqu'à leurs moqueries en 16.14 (42-⁠206, 42-⁠209).</p><div class="table-wrap" tabindex="0" role="region" aria-labelledby="cap-sermons-gty"><table class="ev-table"><caption id="cap-sermons-gty">Sermons <span lang="en">Grace to You</span></caption><thead><tr><th scope="col">Code</th><th scope="col">Sermon</th><th scope="col">Passage</th></tr></thead><tbody><tr><th scope="row">42-197</th><td data-label="Sermon"><a href="https://www.gty.org/sermons/42-197" target="_blank" rel="noopener" lang="en">Heaven's Joy: Recovering the Lost</a></td><td data-label="Passage">Lc 15.1-⁠2</td></tr><tr><th scope="row">42-198</th><td data-label="Sermon"><a href="https://www.gty.org/sermons/42-198" target="_blank" rel="noopener" lang="en">Recovering the Lost Sheep</a></td><td data-label="Passage">Lc 15.3-⁠7</td></tr><tr><th scope="row">42-199</th><td data-label="Sermon"><a href="https://www.gty.org/sermons/42-199" target="_blank" rel="noopener" lang="en">Recovering the Lost Coin</a></td><td data-label="Passage">Lc 15.8-⁠10</td></tr><tr><th scope="row">42-200</th><td data-label="Sermon"><a href="https://www.gty.org/sermons/42-200" target="_blank" rel="noopener" lang="en">The Place for Repentance in the Gospel</a></td><td data-label="Passage">Lc 15</td></tr><tr><th scope="row">42-201</th><td data-label="Sermon"><a href="https://www.gty.org/sermons/42-201" target="_blank" rel="noopener" lang="en">The Tale of Two Sons, Part 1</a></td><td data-label="Passage">Lc 15.11-⁠16</td></tr><tr><th scope="row">42-202</th><td data-label="Sermon"><a href="https://www.gty.org/sermons/42-202" target="_blank" rel="noopener" lang="en">The Tale of Two Sons, Part 2</a></td><td data-label="Passage">Lc 15.17-⁠21</td></tr><tr><th scope="row">42-203</th><td data-label="Sermon"><a href="https://www.gty.org/sermons/42-203" target="_blank" rel="noopener" lang="en">The Tale of Two Sons, Part 3</a></td><td data-label="Passage">Lc 15.22-⁠24</td></tr><tr><th scope="row">42-204</th><td data-label="Sermon"><a href="https://www.gty.org/sermons/42-204" target="_blank" rel="noopener" lang="en">The Tale of Two Sons, Part 4</a></td><td data-label="Passage">Lc 15.25-⁠28</td></tr><tr><th scope="row">42-205</th><td data-label="Sermon"><a href="https://www.gty.org/sermons/42-205" target="_blank" rel="noopener" lang="en">The Tale of Two Sons, Part 5</a></td><td data-label="Passage">Lc 15.28-⁠32</td></tr></tbody></table></div></div></details><div class="body"><h3 class="intertitre" id="t1-luc-15-1-2-la-joie-du-ciel-face-aux-murmures-des-justes-a-leurs-propres-yeux"><span class="intertitre__ref">Luc 15.1-⁠2</span>La joie du ciel face aux murmures des justes à leurs propres yeux</h3><p>MacArthur rappelle que l'afflux constant des publicains et des pécheurs qui s'approchent « pour l'entendre » répond directement à l'appel de 14.35, tandis que les pharisiens et les scribes murmurent (<i lang="el">diegongyzon</i>) parce que leur religion fondée sur les mérites ne possède aucune catégorie pour un Dieu qui aime et cherche les coupables (42-⁠197). En énonçant les trois histoires sous la forme d'une seule parabole (15.3), Jésus démontre que la joie débordante du ciel devant un pécheur retrouvé expose à contrario la froideur impie de ses accusateurs (42-⁠197).</p><h3 class="intertitre" id="t2-luc-15-3-10-la-brebis-perdue-la-drachme-perdue-et-la-theologie-de-la-repentance"><span class="intertitre__ref">Luc 15.3-⁠10</span>La brebis perdue, la drachme perdue et la théologie de la repentance</h3><p>Dans la première histoire (15.3-⁠7), Jésus force les pharisiens à s'imaginer dans la peau d'un berger villageois (profession qu'ils méprisaient) : la brebis égarée est incapable de rentrer par elle-même, et c'est le berger qui la cherche jusqu'à ce qu'il la trouve et la porte lui-même sur ses épaules, image de Christ portant seul tout le fardeau de notre rédemption (42-⁠198). Quant aux « quatre-vingt-dix-neuf justes qui n'ont pas besoin de repentance » (15.7), MacArthur y voit une ironie pure et tranchante : aucun humain n'est juste sans repentance, seuls les pharisiens s'imaginaient tels (42-⁠198). Dans la seconde histoire (15.8-⁠10), la femme qui allume la lampe et balaie sa maison obscure jusqu'à retrouver sa pièce d'argent souligne à la fois l'initiative souveraine de Dieu qui cherche et trouve, et le caractère indispensable de la repentance humaine (« un seul pécheur qui se repent », 15.7, 10) (42-⁠199). Dans un message doctrinal charnière (42-⁠200), MacArthur synthétise l'enseignement biblique de la repentance (Psaumes 32, 51; Ésaïe 1, 55; Ézéchiel 18; Jonas 3; Luc 3, 13, 24.47; Actes 2, 3, 5) : loin d'être une œuvre humaine qui mériterait la grâce, la repentance authentique est produite par la régénération divine et demeure indissociable de la foi salvatrice (42-⁠200).</p><h3 class="intertitre" id="t3-luc-15-11-24-le-recit-des-deux-fils-rebellion-repentance-et-accueil-du-pere"><span class="intertitre__ref">Luc 15.11-⁠24</span>Le récit des deux fils : rébellion, repentance et accueil du Père</h3><p>MacArthur intitule cette parabole « Le récit des deux fils » afin d'éviter d'oublier que son véritable climax vise le fils aîné pharisien (42-⁠201). Le premier volet (15.11-⁠16) peint la <i>requête éhontée</i> (exiger sa part d'héritage revient à souhaiter la mort du père, qui pourtant lui cède son <i lang="el">bios</i>) et la <i>rébellion éhontée</i> (liquidation en argent comptant, départ en terre païenne, vie dissolue <i lang="el">asōtōs</i>, famine, humiliation suprême auprès des porcs) (42-⁠201). Le deuxième volet (15.17-⁠21) décrit la <i lang="el">repentance honteuse</i> du cadet qui rentre en lui-même, reconnaît la bonté du père envers ses journaliers, confesse un péché amoncelé jusqu'au ciel (<i lang="el">eis ton ouranon</i>, cf. Esdras 9.6) et renonce à toute prétention filiale, suivie de la <i>réception stupéfiante</i> : le père qui guettait son retour court en plein jour au-devant de lui, saisi de compassion (<i lang="el">splanchnizomai</i>), pour absorber sur lui-même la honte publique devant le village, le couvre de baisers (<i lang="el">kataphileō</i>) et coupe court à son offre légaliste de travailler comme journalier (42-⁠202). Le troisième volet (15.22-⁠24) célèbre la <i>réconciliation sans honte</i> : la plus belle robe (honneur), l'anneau (autorité), les sandales (statut de fils libre) et le veau engraissé scellent une restauration plénière célébrant le passage de la mort à la vie (<i lang="el">anazaō</i>) (42-⁠203).</p><h3 class="intertitre" id="t4-luc-15-25-32-le-fils-aine-miroir-du-legalisme-et-finale-ouverte-vers-la-croix"><span class="intertitre__ref">Luc 15.25-⁠32</span>Le fils aîné : miroir du légalisme et finale ouverte vers la croix</h3><p>Dans les deux derniers sermons (42-⁠204, 42-⁠205), MacArthur dévoile toute la portée apologétique du récit : le fils aîné est le portrait exact des pharisiens et des scribes. Revenant des champs, il apprend du jeune serviteur (<i lang="el">paidion</i>) que son frère est revenu « en bonne santé » (<i lang="el">hygiainonta</i>, correspondant à <i lang="he">shalom</i> dans la Septante), s'irrite et refuse d'entrer dans la fête (15.25-⁠28). Malgré cet affront public, le père sort encore une fois de sa maison et le supplie tendrement (<i lang="el">parekalei</i>), illustrant la patience même de Jésus envers les pharisiens (42-⁠204). La réplique de l'aîné (15.29-⁠30) expose le cœur empoisonné de toute religion d'œuvres : absence du titre « Père », mentalité d'esclave amer (<i lang="el">douleuō</i>), illusion de n'avoir jamais transgressé un commandement, envie mesquine d'un chevreau pour fêter loin du père et mépris envers « ton fils que voici » (42-⁠205). La réponse finale du père (« Mon enfant, <i lang="el">teknon</i>, tu es toujours avec moi, et tout ce que j'ai est à toi; mais il fallait bien, <i lang="el">edei</i>, se réjouir », 15.31-⁠32) rappelle aux chefs d'Israël les privilèges immenses qu'ils possédaient et laisse délibérément le dénouement en suspens : l'histoire du fils aîné s'achèvera quelques semaines plus tard au Calvaire, lorsque les justes à leurs propres yeux, refusant la grâce du Père, frapperont à mort son Fils véritable (42-⁠205).</p></div><h3 class="marge__titre">Indices du texte</h3><ul class="points"><li><b>Luc 15.4, 8, 11.</b> La progression numérique délibérée des trois volets d'une même parabole (une brebis sur cent, une drachme sur dix, un fils sur deux) intensifie graduellement la valeur de ce qui est perdu et la joie de sa récupération (42-⁠197 à 42-⁠201).</li><li><b>Luc 15.6-⁠7, 9-⁠10, 23-⁠24, 32.</b> Le motif récurrent de la joie partagée (<i lang="el">sygcharēte moi</i> aux v. 6 et 9, <i lang="el">chara</i> aux v. 7 et 10, <i lang="el">euphrainomai</i> et <i lang="el">chairō</i> aux v. 23, 24, 29, 32) constitue la charpente émotionnelle et théologique de tout le chapitre (42-⁠197, 42-⁠205).</li><li><b>Luc 15.18-⁠19, 21.</b> La comparaison entre le discours préparé par le fils cadet au v. 18-⁠19 et sa prononciation interrompue au v. 21 (où manque la proposition « traite-moi comme l'un de tes mercenaires ») matérialise dans le texte même la primauté de la grâce paternelle sur tout marchandage méritoire (42-⁠202).</li><li><b>Luc 15.20, 28.</b> Par un parallélisme frappant, le père sort deux fois de sa maison en s'humiliant : d'abord en courant vers le fils rebelle débauché (v. 20), puis en sortant supplier le fils aîné orgueilleux (v. 28), manifestant que les deux fils sont également perdus loin du cœur du Père et ont également besoin de sa grâce (42-⁠204, 42-⁠205).</li><li><b>Luc 15.24, 32.</b> La répétition solennelle de la formule « était mort et il est revenu à la vie, il était perdu et il est retrouvé » (avec le passage expressif de « mon fils » au v. 24 à « ton frère » au v. 32) presse le fils aîné de reconnaître dans le pécheur pardonné un membre restauré de la famille (42-⁠203, 42-⁠205).</li></ul>
+</article>
+<div class="ev-divider" aria-hidden="true"><span>◆</span></div>
+<article class="section" id="renvois" tabindex="-1">
+  <header class="sec-head">
+    <p class="kicker"><span class="sec-num">07</span>Échos bibliques</p>
+    <h2 class="sec-title">Renvois et passages parallèles</h2>
+    <p class="ref">Sept passages</p>
+  </header>
+  <p class="lead">Sept passages éclairent le texte.</p><div class="renvois"><article class="renvoi"><div class="renvoi__head"><span class="renvoi__ref">Ézéchiel 34.11-⁠16</span><span class="renvoi__tag">Arrière-plan AT</span></div><p class="renvoi__desc">Face aux bergers infidèles d'Israël, l'Éternel promet de chercher lui-même ses brebis perdues et de ramener celle qui s'est égarée : Jésus accomplit directement cet oracle en Luc 15.3-⁠7, exposant l'infidélité pastorale des pharisiens et des scribes (42-⁠198).</p></article><article class="renvoi"><div class="renvoi__head"><span class="renvoi__ref">Sophonie 3.17</span><span class="renvoi__tag">Arrière-plan AT</span></div><p class="renvoi__desc">L'Éternel qui sauve son peuple fait de lui sa plus grande joie et pousse des cris d'allégresse à son sujet : cette révélation vétérotestamentaire fonde la joie débordante du ciel célébrée dans les trois tableaux de Luc 15 (42-⁠197).</p></article><article class="renvoi"><div class="renvoi__head"><span class="renvoi__ref">Psaume 51.3-⁠6; Esdras 9.6</span><span class="renvoi__tag">Arrière-plan AT</span></div><p class="renvoi__desc">La confession du fils cadet en Luc 15.18 (« J'ai péché contre le ciel et contre toi ») reflète la repentance authentique de David confessant son péché devant Dieu seul (Psaume 51.6) et la prière d'Esdras avouant que les iniquités montent jusqu'au ciel (Esdras 9.6) (42-⁠200, 42-⁠202).</p></article><article class="renvoi"><div class="renvoi__head"><span class="renvoi__ref">Deutéronome 21.17</span><span class="renvoi__tag">Arrière-plan AT</span></div><p class="renvoi__desc">La règle successorale mosaïque accordant une double part au fils aîné explique l'arrière-plan juridique exact de la requête insolente du cadet réclamant sa part d'héritage (un tiers) en Luc 15.12 (42-⁠201).</p></article><article class="renvoi"><div class="renvoi__head"><span class="renvoi__ref">Luc 19.7-⁠10</span><span class="renvoi__tag">Parallèle direct</span></div><p class="renvoi__desc">Chez Zachée, Luc emploie le seul autre usage néotestamentaire du verbe <i lang="el">diagongyzō</i> (19.7, cf. 15.2) face au même scandale de la communion de table avec un chef de publicains, que Jésus résume par la mission même de Luc 15 : « le Fils de l'homme est venu chercher et sauver ce qui était perdu » (19.10) (42-⁠197).</p></article><article class="renvoi"><div class="renvoi__head"><span class="renvoi__ref">Matthieu 18.12-⁠14</span><span class="renvoi__tag">Parallèle direct</span></div><p class="renvoi__desc">Jésus reprend l'image des cent brebis et de la brebis égarée dans un autre contexte pastoral (la sollicitude pour les petits croyants), confirmant le soin individuel et persévérant du Père envers chacun des siens (42-⁠198).</p></article><article class="renvoi"><div class="renvoi__head"><span class="renvoi__ref">Éphésiens 2.1-⁠5</span><span class="renvoi__tag">Lien thématique</span></div><p class="renvoi__desc">L'antithèse de Luc 15.24 et 15.32 (« était mort et il est revenu à la vie ») trouve son développement doctrinal explicite chez Paul : morts par nos offenses, nous sommes rendus vivants avec Christ par le grand amour et la riche miséricorde de Dieu (42-⁠203).</p></article></div>
+</article>
+<div class="ev-divider" aria-hidden="true"><span>◆</span></div>
+<article class="section" id="themes" tabindex="-1">
+  <header class="sec-head">
+    <p class="kicker"><span class="sec-num">08</span>Doctrine</p>
+    <h2 class="sec-title">Thèmes théologiques</h2>
+    <p class="ref">Quatre axes</p>
+  </header>
+  <p class="lead">Pour chaque thème, ce que le texte affirme, puis ce qu'il demande à l'assemblée.</p><div class="themes"><section class="theme"><h3 class="theme__title">L'initiative souveraine et la joie de Dieu dans le salut des perdus</h3><div class="theme__grid"><div class="theme__part"><p class="theme__label">Dans le texte</p><p>Critiqué pour accueillir et manger avec des publicains et des pécheurs, Jésus compare Dieu au berger qui laisse quatre-vingt-dix-neuf brebis pour chercher la brebis perdue et la ramener sur ses épaules, à la femme qui fouille sa maison jusqu'à retrouver sa drachme, et au père qui court embrasser son fils revenu en proclamant la joie du ciel devant les anges (15.1-⁠10, 20-⁠24).</p></div><div class="theme__part"><p class="theme__label">Ancrage doctrinal</p><p>MacArthur souligne que le salut procède entièrement de la grâce souveraine et joyeuse de Dieu, qui ne se contente pas d'attendre passivement les pécheurs mais les cherche, porte en Christ le fardeau de leur rédemption et se réjouit au ciel pour chaque âme retrouvée (42-⁠197 à 42-⁠199, 42-⁠202). Rattachement : attributs de Dieu (miséricorde, grâce) et sotériologie (initiative divine dans le salut) dans <i lang="en">Biblical Doctrine</i>.</p></div><div class="theme__part"><p class="theme__label">Révélation progressive</p><p>L'Éternel cherche lui-même ses brebis dispersées (Ézéchiel 34.11-⁠16) et exulte de joie en sauvant les siens (Sophonie 3.17); le Fils de l'homme vient chercher et sauver ce qui était perdu (Luc 15.4-⁠10; 19.10); les épîtres célèbrent l'amour de Dieu qui nous a aimés le premier alors que nous étions encore pécheurs (Romains 5.8; 1 Jean 4.10) (42-⁠197, 42-⁠198).</p></div><div class="theme__part theme__part--app"><p class="theme__label">Pour votre assemblée</p><p>L'Église reflète le cœur de Dieu lorsqu'elle va activement vers les pécheurs perdus avec l'Évangile et célèbre chaque conversion avec une joie authentique, loin de toute froideur élitiste (42-⁠197, 42-⁠198).</p></div></div></section><section class="theme"><h3 class="theme__title">L'anatomie de la repentance authentique</h3><div class="theme__grid"><div class="theme__part"><p class="theme__label">Dans le texte</p><p>La joie céleste éclate pour un seul pécheur qui se repent (15.7, 10); le fils cadet illustre cette démarche en rentrant en lui-même, en reconnaissant sa misère loin du père, en confessant sans excuse son péché contre le ciel et contre son père, et en renonçant à tout droit propre (15.17-⁠21).</p></div><div class="theme__part"><p class="theme__label">Ancrage doctrinal</p><p>MacArthur enseigne que la repentance véritable, œuvre de la régénération et compagne inséparable de la foi, comporte la lucidité sur la folie du péché, la contrition du cœur devant Dieu offensé, la confession honnête sans excuse et le retour concret vers le Père (42-⁠200, 42-⁠202). Rattachement : sotériologie (repentance, foi salvatrice et conversion) dans <i lang="en">Biblical Doctrine</i>.</p></div><div class="theme__part"><p class="theme__label">Révélation progressive</p><p>Les Psaumes et les Prophètes appellent les pécheurs au cœur brisé à revenir à l'Éternel qui pardonne abondamment (Psaume 51.19; Ésaïe 55.6-⁠7); Jésus place la repentance au cœur de la joie céleste (Luc 15.7, 10, 17-⁠21) et du mandat missionnaire (Luc 24.47); les apôtres prêchent partout la repentance envers Dieu et la foi en Jésus-Christ (Actes 20.21) (42-⁠200).</p></div><div class="theme__part theme__part--app"><p class="theme__label">Pour votre assemblée</p><p>Une présentation fidèle de l'Évangile appelle les pécheurs non à un simple ajustement superficiel, mais à un brisement lucide devant la sainteté de Dieu qui se jette entièrement sur sa miséricorde (42-⁠200, 42-⁠202).</p></div></div></section><section class="theme"><h3 class="theme__title">La justification gracieuse et la restauration filiale plénière</h3><div class="theme__grid"><div class="theme__part"><p class="theme__label">Dans le texte</p><p>Avant même que le fils cadet ne puisse proposer de rembourser sa dette comme mercenaire, le père l'étreint, le couvre de baisers et le revêt immédiatement de la plus belle robe, d'un anneau au doigt et de souliers aux pieds, déclarant que son fils mort est revenu à la vie (15.20-⁠24).</p></div><div class="theme__part"><p class="theme__label">Ancrage doctrinal</p><p>MacArthur voit dans cette réception immédiate et sans période de probation l'image éclatante de la grâce qui couvre la honte du pécheur, l'acquitte pleinement et lui confère d'emblée tous les privilèges de l'adoption filiale, non en vertu de ses promesses de service mais en raison de la seule miséricorde du Père qui absorbe l'opprobre en Christ (42-⁠202, 42-⁠203). Rattachement : sotériologie (justification, adoption et réconciliation) dans <i lang="en">Biblical Doctrine</i>.</p></div><div class="theme__part"><p class="theme__label">Révélation progressive</p><p>L'Éternel ôte les vêtements sales du grand-prêtre Josué pour le revêtir d'habits de fête (Zacharie 3.3-⁠5); le père restaure instantanément son fils repentant (Luc 15.22-⁠24); Paul proclame que les pécheurs justifiés par la foi reçoivent l'Esprit d'adoption qui leur fait crier « Abba! Père! » (Romains 8.15; Galates 4.4-⁠7) (42-⁠203).</p></div><div class="theme__part theme__part--app"><p class="theme__label">Pour votre assemblée</p><p>Le croyant pardonné ne sert jamais Dieu pour rembourser une dette ancienne comme un salarié craintif, mais dans la liberté joyeuse d'un enfant pleinement réconcilié et revêtu de grâce (42-⁠202, 42-⁠203).</p></div></div></section><section class="theme"><h3 class="theme__title">La perdition cachée du légalisme et de la justice propre</h3><div class="theme__grid"><div class="theme__part"><p class="theme__label">Dans le texte</p><p>Le fils aîné, demeuré à la maison et persuadé de n'avoir jamais transgressé un ordre, s'irrite de la fête, refuse d'entrer, reproche au père de l'avoir servi comme un esclave sans récompense et méprise son frère, bien que le père sorte encore le supplier avec tendresse (15.25-⁠32).</p></div><div class="theme__part"><p class="theme__label">Ancrage doctrinal</p><p>MacArthur démontre qu'on peut être aussi spirituellement perdu dans la maison religieuse par orgueil légaliste que dans le pays éloigné par débauche ouverte : la justice propre engendre une servitude amère sans amour pour Dieu, une haine méprisante envers les pécheurs graciés et le refus tragique d'entrer dans la joie de l'Évangile (42-⁠204, 42-⁠205). Rattachement : hamartiologie (orgueil religieux) et loi et Évangile dans <i lang="en">Biblical Doctrine</i>.</p></div><div class="theme__part"><p class="theme__label">Révélation progressive</p><p>Ésaïe dénonce un peuple qui s'approche des lèvres tandis que son cœur est éloigné de Dieu (Ésaïe 29.13); Jésus expose les pharisiens dans le fils aîné (Luc 15.25-⁠32) puis dans le pharisien du temple (Luc 18.9-⁠14); Paul rejette toute justice propre tirée de la loi pour être trouvé en Christ avec la justice qui vient de Dieu par la foi (Philippiens 3.4-⁠9) (42-⁠204, 42-⁠205).</p></div><div class="theme__part theme__part--app"><p class="theme__label">Pour votre assemblée</p><p>Ceux qui ont grandi dans un milieu chrétien fidèle doivent se garder de l'esprit du fils aîné, en s'assurant que leur obéissance coule de l'amour pour le Père et se réjouit sincèrement de la grâce accordée aux pires pécheurs (42-⁠204, 42-⁠205).</p></div></div></section></div>
+</article>
+<div class="ev-divider" aria-hidden="true"><span>◆</span></div>
+<article class="section" id="reflexion" tabindex="-1">
+  <header class="sec-head">
+    <p class="kicker"><span class="sec-num">09</span>Vers la chaire</p>
+    <h2 class="sec-title">Pistes de réflexion</h2>
+    <p class="ref">Six questions</p>
+  </header>
+  <p class="lead">Non des réponses toutes faites, mais les tensions que la prédication devra tenir.</p><ol class="questions"><li>Nos réactions spontanées devant des pécheurs au passé lourd qui s'approchent de l'Évangile ressemblent-elles davantage à la joie exubérante du ciel (15.7, 10) ou aux murmures soupçonneux des pharisiens (15.2; 42-⁠197, 42-⁠198)?</li><li>En quoi la double accentuation de Luc 15 (la recherche souveraine du berger et de la femme, jointe à la repentance personnelle du pécheur aux v. 7, 10 et 17-⁠21) nous garde-t-elle à la fois du passivisme et du salut par les œuvres (42-⁠199, 42-⁠200)?</li><li>Lorsque nous confessons nos péchés à Dieu, notre prière ressemble-t-elle à l'aveu sans excuse du fils cadet (15.18, 21), ou tentons-nous encore de marchander notre pardon en promettant de « rembourser » comme un mercenaire (15.19; 42-⁠202)?</li><li>Comment la scène du père qui court absorber la honte de son fils et le revêt immédiatement de la plus belle robe, de l'anneau et des souliers (15.20-⁠23) transforme-t-elle notre assurance du pardon et notre liberté devant Dieu (42-⁠202, 42-⁠203)?</li><li>Quels traits du fils aîné (servir par devoir amer plutôt que par amour, comparer ses mérites à ceux d'autrui, s'irriter de la grâce accordée à des pécheurs indignes, 15.28-⁠30) risquent de s'infiltrer dans notre propre piété (42-⁠204, 42-⁠205)?</li><li>Pourquoi Jésus laisse-t-il délibérément la parabole ouverte sur l'appel tendre du père en 15.31-⁠32, et comment cet appel résonne-t-il aujourd'hui pour quiconque s'estime déjà « juste » par ses propres efforts (42-⁠205)?</li></ol>
+</article>
+  </main>
+</div>
 
 <!-- SS:PAGER:START -->
 <nav class="ss-pager" aria-label="Navigation entre pages">
@@ -825,78 +224,84 @@
 <footer class="footer">
   <p class="footer__church">André-Guy Bruneau</p>
   <p class="footer__line">Recherche exégétique · Luc 15 · 4 décembre 2026</p>
-  <p class="footer__line">Citations bibliques : Nouvelle Édition de Genève 1979 (NEG)</p>
-  <p class="footer__line"><a href="Recherche-MacArthur-Luc-15.pdf" target="_blank" rel="noopener">Version PDF&nbsp;↗</a></p>
-  <p class="footer__sdg">Soli Deo Gloria</p>
+  <p class="footer__line">Citations bibliques : Nouvelle Édition de Genève 1979 (NEG79)</p>
+  <div class="footer__retour">
+    <a class="ev-btn ev-btn--compact" href="Recherche-MacArthur-Luc-15.pdf" target="_blank" rel="noopener">Version PDF ↗</a>
+    <a class="ev-btn ev-btn--compact" href="Recherche-MacArthur-Luc-15.md">Markdown (.md)</a>
+    <a class="ev-btn ev-btn--compact" href="../index.html">Portail de Luc</a>
+    <a class="ev-btn ev-btn--compact" href="#hero">Haut de page</a>
+  </div>
+  <p class="footer__sdg" lang="la">Soli Deo Gloria</p>
 </footer>
 
-<script>
-  // Barre de progression de lecture
-  var progress = document.getElementById('progress');
-  var navProgress = document.getElementById('navProgress');
-  var nav = document.getElementById('nav');
-  var hero = document.getElementById('hero');
+<dialog class="ev-dialog ev-dialog--drawer" id="ev-toc-dialog" closedby="any" aria-labelledby="ev-toc-dialog-title">
+  <div class="ev-dialog__head">
+    <h2 class="ev-dialog__title" id="ev-toc-dialog-title">Plan de la recherche</h2>
+    <button class="ev-dialog__close" type="button" data-ev-close-dialog aria-label="Fermer">&times;</button>
+  </div>
+  <div class="ev-dialog__body">
+    <ul class="ev-toc__list" role="list">
+        <li><a class="ev-toc__link" href="#contexte"><span class="ev-toc__num">01</span><span>Contexte</span></a></li>
+        <li><a class="ev-toc__link" href="#arriere-plan"><span class="ev-toc__num">02</span><span>Arrière-plan</span></a></li>
+        <li><a class="ev-toc__link" href="#texte"><span class="ev-toc__num">03</span><span>Texte</span></a></li>
+        <li><a class="ev-toc__link" href="#structure"><span class="ev-toc__num">04</span><span>Structure</span></a></li>
+        <li><a class="ev-toc__link" href="#mots-cles"><span class="ev-toc__num">05</span><span>Mots-clés</span></a></li>
+        <li><a class="ev-toc__link" href="#commentateurs"><span class="ev-toc__num">06</span><span>Commentateurs</span></a></li>
+        <li><a class="ev-toc__link" href="#renvois"><span class="ev-toc__num">07</span><span>Parallèles</span></a></li>
+        <li><a class="ev-toc__link" href="#themes"><span class="ev-toc__num">08</span><span>Thèmes</span></a></li>
+        <li><a class="ev-toc__link" href="#reflexion"><span class="ev-toc__num">09</span><span>Réflexion</span></a></li>
+    </ul>
+    <div class="ev-toc__formats">
+      <a class="ev-btn ev-btn--compact" href="Recherche-MacArthur-Luc-15.pdf" target="_blank" rel="noopener">PDF</a>
+      <a class="ev-btn ev-btn--compact" href="Recherche-MacArthur-Luc-15.md">Markdown</a>
+    </div>
+  </div>
+</dialog>
 
-  function onScroll(){
-    var h = document.documentElement;
-    var max = h.scrollHeight - h.clientHeight;
-    var pct = max > 0 ? (h.scrollTop || document.body.scrollTop) / max * 100 : 0;
-    progress.style.width = pct + '%';
-    if (navProgress) navProgress.style.width = pct + '%';
-  }
-  window.addEventListener('scroll', onScroll, {passive:true});
-  onScroll();
+<dialog class="ev-dialog" id="ev-chapters-dialog" closedby="any" aria-labelledby="ev-chapters-title">
+  <div class="ev-dialog__head">
+    <h2 class="ev-dialog__title" id="ev-chapters-title">Chapitres de Luc</h2>
+    <button class="ev-dialog__close" type="button" data-ev-close-dialog aria-label="Fermer">&times;</button>
+  </div>
+  <div class="ev-dialog__body">
+    <div class="ev-dialog__filter">
+      <label class="vh" for="ev-chap-filter">Filtrer les chapitres</label>
+      <input class="ev-dialog__input" id="ev-chap-filter" type="search" data-ev-dialog-filter placeholder="Filtrer un chapitre ou un titre...">
+    </div>
+    <ul class="ev-chapters" role="list">
+      <li data-ev-dialog-item data-search="portail accueil plan serie Luc"><a class="ev-chapters__item" href="../index.html"><span class="ev-chapters__num" aria-hidden="true">P</span><span class="ev-chapters__label">Portail · Luc</span></a></li>
+      <li data-ev-dialog-item data-search="sommaire livre entier Luc 1-24"><a class="ev-chapters__item" href="../Sommaire/Recherche-MacArthur-Luc-1-24.html"><span class="ev-chapters__num" aria-hidden="true">S</span><span class="ev-chapters__label">Sommaire · Luc 1-24</span></a></li>
+      <li data-ev-dialog-item data-search="1 Luc 1 Le précurseur et le Fils du Très-Haut"><a class="ev-chapters__item" href="../01-Luc-1/Recherche-MacArthur-Luc-1.html"><span class="ev-chapters__num" aria-hidden="true">1</span><span class="ev-chapters__label">Luc 1 · Le précurseur et le Fils du Très-Haut</span></a></li>
+      <li data-ev-dialog-item data-search="2 Luc 2 La naissance du Sauveur et l&#x27;enfance du Fils"><a class="ev-chapters__item" href="../02-Luc-2/Recherche-MacArthur-Luc-2.html"><span class="ev-chapters__num" aria-hidden="true">2</span><span class="ev-chapters__label">Luc 2 · La naissance du Sauveur et l'enfance du Fils</span></a></li>
+      <li data-ev-dialog-item data-search="3 Luc 3 L&#x27;appel à la repentance et l&#x27;attestation du Messie"><a class="ev-chapters__item" href="../03-Luc-3/Recherche-MacArthur-Luc-3.html"><span class="ev-chapters__num" aria-hidden="true">3</span><span class="ev-chapters__label">Luc 3 · L'appel à la repentance et l'attestation du Messie</span></a></li>
+      <li data-ev-dialog-item data-search="4 Luc 4 La victoire sur Satan et l&#x27;inauguration en Galilée"><a class="ev-chapters__item" href="../04-Luc-4/Recherche-MacArthur-Luc-4.html"><span class="ev-chapters__num" aria-hidden="true">4</span><span class="ev-chapters__label">Luc 4 · La victoire sur Satan et l'inauguration en Galilée</span></a></li>
+      <li data-ev-dialog-item data-search="5 Luc 5 L&#x27;appel des pécheurs et l&#x27;exclusivité de l&#x27;Évangile"><a class="ev-chapters__item" href="../05-Luc-5/Recherche-MacArthur-Luc-5.html"><span class="ev-chapters__num" aria-hidden="true">5</span><span class="ev-chapters__label">Luc 5 · L'appel des pécheurs et l'exclusivité de l'Évangile</span></a></li>
+      <li data-ev-dialog-item data-search="6 Luc 6 Le Maître du sabbat, les Douze et le vrai disciple"><a class="ev-chapters__item" href="../06-Luc-6/Recherche-MacArthur-Luc-6.html"><span class="ev-chapters__num" aria-hidden="true">6</span><span class="ev-chapters__label">Luc 6 · Le Maître du sabbat, les Douze et le vrai disciple</span></a></li>
+      <li data-ev-dialog-item data-search="7 Luc 7 Autorité souveraine, compassion messianique et foi qui sauve"><a class="ev-chapters__item" href="../07-Luc-7/Recherche-MacArthur-Luc-7.html"><span class="ev-chapters__num" aria-hidden="true">7</span><span class="ev-chapters__label">Luc 7 · Autorité souveraine, compassion messianique et foi qui…</span></a></li>
+      <li data-ev-dialog-item data-search="8 Luc 8 L&#x27;écoute de la Parole et la souveraineté absolue du Roi"><a class="ev-chapters__item" href="../08-Luc-8/Recherche-MacArthur-Luc-8.html"><span class="ev-chapters__num" aria-hidden="true">8</span><span class="ev-chapters__label">Luc 8 · L'écoute de la Parole et la souveraineté absolue du Roi</span></a></li>
+      <li data-ev-dialog-item data-search="9 Luc 9 La gloire du Christ, le coût du discipulat et la montée vers Jérusalem"><a class="ev-chapters__item" href="../09-Luc-9/Recherche-MacArthur-Luc-9.html"><span class="ev-chapters__num" aria-hidden="true">9</span><span class="ev-chapters__label">Luc 9 · La gloire du Christ, le coût du discipulat et la…</span></a></li>
+      <li data-ev-dialog-item data-search="10 Luc 10 Mission urgente, joie souveraine du Fils et priorité unique de sa Parole"><a class="ev-chapters__item" href="../10-Luc-10/Recherche-MacArthur-Luc-10.html"><span class="ev-chapters__num" aria-hidden="true">10</span><span class="ev-chapters__label">Luc 10 · Mission urgente, joie souveraine du Fils et priorité…</span></a></li>
+      <li data-ev-dialog-item data-search="11 Luc 11 La prière filiale, le règne de Dieu et la condamnation de l&#x27;hypocrisie religieuse"><a class="ev-chapters__item" href="../11-Luc-11/Recherche-MacArthur-Luc-11.html"><span class="ev-chapters__num" aria-hidden="true">11</span><span class="ev-chapters__label">Luc 11 · La prière filiale, le règne de Dieu et la condamnation…</span></a></li>
+      <li data-ev-dialog-item data-search="12 Luc 12 Craindre Dieu, veiller pour le retour du Fils de l&#x27;homme et discerner le temps de grâce"><a class="ev-chapters__item" href="../12-Luc-12/Recherche-MacArthur-Luc-12.html"><span class="ev-chapters__num" aria-hidden="true">12</span><span class="ev-chapters__label">Luc 12 · Craindre Dieu, veiller pour le retour du Fils de…</span></a></li>
+      <li data-ev-dialog-item data-search="13 Luc 13 L&#x27;urgence de la repentance, la porte étroite du royaume et la lamentation sur Jérusalem"><a class="ev-chapters__item" href="../13-Luc-13/Recherche-MacArthur-Luc-13.html"><span class="ev-chapters__num" aria-hidden="true">13</span><span class="ev-chapters__label">Luc 13 · L'urgence de la repentance, la porte étroite du…</span></a></li>
+      <li data-ev-dialog-item data-search="14 Luc 14 L&#x27;humilité au festin du royaume et le coût radical du vrai discipulat"><a class="ev-chapters__item" href="../14-Luc-14/Recherche-MacArthur-Luc-14.html"><span class="ev-chapters__num" aria-hidden="true">14</span><span class="ev-chapters__label">Luc 14 · L'humilité au festin du royaume et le coût radical du…</span></a></li>
+      <li data-ev-dialog-item data-search="15 Luc 15 La joie du ciel dans la recherche et la restauration des pécheurs perdus"><a class="ev-chapters__item" href="../15-Luc-15/Recherche-MacArthur-Luc-15.html" aria-current="page"><span class="ev-chapters__num" aria-hidden="true">15</span><span class="ev-chapters__label">Luc 15 · La joie du ciel dans la recherche et la restauration…</span></a></li>
+      <li data-ev-dialog-item data-search="16 Luc 16 L&#x27;intendance éternelle des biens, l&#x27;hypocrisie des pharisiens avares et la suffisance des Écritures face à l&#x27;enfer"><a class="ev-chapters__item" href="../16-Luc-16/Recherche-MacArthur-Luc-16.html"><span class="ev-chapters__num" aria-hidden="true">16</span><span class="ev-chapters__label">Luc 16 · L'intendance éternelle des biens, l'hypocrisie des…</span></a></li>
+      <li data-ev-dialog-item data-search="17 Luc 17 L&#x27;humilité des disciples, la gratitude salvatrice du lépreux samaritain et l&#x27;avènement du Fils de l&#x27;homme"><a class="ev-chapters__item" href="../17-Luc-17/Recherche-MacArthur-Luc-17.html"><span class="ev-chapters__num" aria-hidden="true">17</span><span class="ev-chapters__label">Luc 17 · L'humilité des disciples, la gratitude salvatrice du…</span></a></li>
+      <li data-ev-dialog-item data-search="18 Luc 18 La prière persévérante, la justification de l&#x27;humble, le coût du salut et la montée résolue vers la croix"><a class="ev-chapters__item" href="../18-Luc-18/Recherche-MacArthur-Luc-18.html"><span class="ev-chapters__num" aria-hidden="true">18</span><span class="ev-chapters__label">Luc 18 · La prière persévérante, la justification de l'humble…</span></a></li>
+      <li data-ev-dialog-item data-search="19 Luc 19 Du salut de Zachée à l&#x27;entrée du Roi dans son temple"><a class="ev-chapters__item" href="../19-Luc-19/Recherche-MacArthur-Luc-19.html"><span class="ev-chapters__num" aria-hidden="true">19</span><span class="ev-chapters__label">Luc 19 · Du salut de Zachée à l'entrée du Roi dans son temple</span></a></li>
+      <li data-ev-dialog-item data-search="20 Luc 20 L&#x27;autorité souveraine du Fils face aux chefs religieux"><a class="ev-chapters__item" href="../20-Luc-20/Recherche-MacArthur-Luc-20.html"><span class="ev-chapters__num" aria-hidden="true">20</span><span class="ev-chapters__label">Luc 20 · L'autorité souveraine du Fils face aux chefs religieux</span></a></li>
+      <li data-ev-dialog-item data-search="21 Luc 21 De la ruine du temple au retour glorieux du Fils de l&#x27;homme"><a class="ev-chapters__item" href="../21-Luc-21/Recherche-MacArthur-Luc-21.html"><span class="ev-chapters__num" aria-hidden="true">21</span><span class="ev-chapters__label">Luc 21 · De la ruine du temple au retour glorieux du Fils de…</span></a></li>
+      <li data-ev-dialog-item data-search="22 Luc 22 De la Nouvelle Alliance dans la chambre haute au procès devant le sanhédrin"><a class="ev-chapters__item" href="../22-Luc-22/Recherche-MacArthur-Luc-22.html"><span class="ev-chapters__num" aria-hidden="true">22</span><span class="ev-chapters__label">Luc 22 · De la Nouvelle Alliance dans la chambre haute au…</span></a></li>
+      <li data-ev-dialog-item data-search="23 Luc 23 Du procès romain à la croix et au sépulcre : le Roi innocent crucifié et enseveli"><a class="ev-chapters__item" href="../23-Luc-23/Recherche-MacArthur-Luc-23.html"><span class="ev-chapters__num" aria-hidden="true">23</span><span class="ev-chapters__label">Luc 23 · Du procès romain à la croix et au sépulcre</span></a></li>
+      <li data-ev-dialog-item data-search="24 Luc 24 Résurrection, exposition des Écritures, Grande Commission et Ascension : du tombeau vide aux Actes"><a class="ev-chapters__item" href="../24-Luc-24/Recherche-MacArthur-Luc-24.html"><span class="ev-chapters__num" aria-hidden="true">24</span><span class="ev-chapters__label">Luc 24 · Résurrection, exposition des Écritures, Grande…</span></a></li>
+    </ul>
+  </div>
+</dialog>
 
-  // Apparition de la navigation après le hero
-  if ('IntersectionObserver' in window){
-    var navObs = new IntersectionObserver(function(entries){
-      entries.forEach(function(e){
-        if (e.isIntersecting) nav.classList.remove('show');
-        else nav.classList.add('show');
-      });
-    }, {rootMargin:'-70px 0px 0px 0px'});
-    navObs.observe(hero);
-
-    // Révélation au défilement
-    var revObs = new IntersectionObserver(function(entries){
-      entries.forEach(function(e){
-        if (e.isIntersecting){ e.target.classList.add('in'); revObs.unobserve(e.target); }
-      });
-    }, {rootMargin:'0px 0px -12% 0px'}); // pas de threshold : une section plus haute que 8 écrans n'atteindrait jamais 12 %
-    document.querySelectorAll('.reveal').forEach(function(el){ revObs.observe(el); });
-
-    // Section en cours : lien de navigation marqué (classe « actif », mise en forme par la page)
-    var liens = {};
-    document.querySelectorAll('.nav__links a').forEach(function(a){ liens[a.getAttribute('href').slice(1)] = a; });
-    var secObs = new IntersectionObserver(function(entries){
-      entries.forEach(function(e){
-        var a = liens[e.target.id];
-        if (!e.isIntersecting || !a) return;
-        Object.keys(liens).forEach(function(k){ liens[k].classList.remove('actif'); liens[k].removeAttribute('aria-current'); });
-        a.classList.add('actif'); a.setAttribute('aria-current', 'location');
-        var barre = a.parentNode;
-        barre.scrollLeft = a.offsetLeft - (barre.clientWidth - a.offsetWidth) / 2;
-      });
-    }, {rootMargin:'-40% 0px -55% 0px'});
-    document.querySelectorAll('main > article[id]').forEach(function(s){ secObs.observe(s); });
-
-    // Intertitre en cours : entrée du sommaire local marquée (classe « actif »)
-    var entrees = {};
-    document.querySelectorAll('.sommaire a').forEach(function(a){ entrees[a.getAttribute('href').slice(1)] = a; });
-    var titObs = new IntersectionObserver(function(entries){
-      entries.forEach(function(e){
-        if (!e.isIntersecting) return;
-        Object.keys(entrees).forEach(function(k){ entrees[k].classList.remove('actif'); });
-        entrees[e.target.id].classList.add('actif');
-      });
-    }, {rootMargin:'0px 0px -70% 0px'});
-    document.querySelectorAll('.intertitre[id]').forEach(function(t){ if (entrees[t.id]) titObs.observe(t); });
-  } else {
-    document.querySelectorAll('.reveal').forEach(function(el){ el.classList.add('in'); });
-  }
-</script>
 <!-- SS:SCRIPT:START -->
 <script src="../../../assets/nav.js" defer></script>
+<script src="../../assets/evangile.js" defer></script>
 <!-- SS:SCRIPT:END -->
 </body>
 </html>

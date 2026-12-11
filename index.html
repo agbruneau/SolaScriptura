@@ -7,595 +7,15 @@
 <meta name="description" content="Portail unifié Sola Scriptura : Coram Deo (Église Baptiste de Charlesbourg · Vision, Mission, Pérégrination · 886 péricopes, 924 pages) et Évangile (théologie biblique thématique appliquée aux corpus · 27 livres du Nouveau Testament, 260 chapitres/sermons).">
 <meta name="author" content="André-Guy Bruneau · Église Baptiste de Charlesbourg">
 <meta name="color-scheme" content="dark">
-<style>
-  :root{
-    /* ---- Palette sombre et ambrée du dépôt ---- */
-    --nuit:#0a0a0a;
-    --nuit-1:#121212;
-    --nuit-2:#1b1b1b;
-    --encre:#f3f0ec;
-    --encre-doux:#c9c2ba;
-    --or:#e8843c;
-    --or-clair:#f6a85c;
-    --feuille:#f0b659;
-    --feuille-vif:#f7c97a;
-    --filet:rgba(232,132,60,.28);
-    --filet-fort:rgba(232,132,60,.65);
-    --titre:"Cormorant Garamond","EB Garamond",Georgia,"Times New Roman",serif;
-    --texte:"EB Garamond",Georgia,"Times New Roman",serif;
-    --max:84rem;
-    --colonne:48rem;
-    --gout:clamp(1rem,4vw,2.5rem);
-    --etiq:max(.875rem,.7em);
-    --barre:0rem;
-    color-scheme:dark;
-  }
-
-  *{box-sizing:border-box;}
-  html{
-    -webkit-text-size-adjust:100%;text-size-adjust:100%;
-    scroll-padding-top:calc(var(--barre) + 1rem);
-    scrollbar-color:var(--or) var(--nuit);scrollbar-width:thin;
-  }
-  body{
-    margin:0;
-    font-family:var(--texte);
-    font-size:clamp(1.2rem,.95rem + .85vw,1.45rem);
-    line-height:1.75;
-    color:var(--encre);
-    background:var(--nuit);
-    background-image:
-      radial-gradient(120% 70% at 50% -10%, rgba(240,182,89,.10), transparent 55%),
-      radial-gradient(90% 60% at 85% 8%, rgba(232,132,60,.06), transparent 60%),
-      radial-gradient(100% 70% at 12% 35%, rgba(232,132,60,.05), transparent 58%);
-    background-repeat:no-repeat;
-    overflow-wrap:break-word;
-    overflow-x:clip;
-  }
-
-  /* Grain de parchemin et vignette discrets */
-  .grain{
-    position:fixed;inset:0;z-index:3;pointer-events:none;opacity:.03;mix-blend-mode:overlay;
-    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
-  }
-  .vignette{
-    position:fixed;inset:0;z-index:0;pointer-events:none;
-    background:radial-gradient(135% 105% at 50% 35%, transparent 56%, rgba(0,0,0,.42) 100%);
-  }
-  .tete,main,.footer{position:relative;z-index:1;}
-
-  /* Barre de progression de lecture */
-  .progress{
-    position:fixed;top:0;left:0;height:3px;width:0;z-index:60;pointer-events:none;
-    background:linear-gradient(90deg,var(--or),var(--or-clair),var(--feuille));
-    box-shadow:0 0 12px rgba(232,132,60,.6);
-  }
-
-  a{color:var(--feuille);}
-  :focus-visible{outline:3px solid var(--feuille-vif);outline-offset:3px;border-radius:4px;}
-  ::selection{background:rgba(232,132,60,.34);color:#fff;}
-  ::-webkit-scrollbar{width:12px;}
-  ::-webkit-scrollbar-track{background:var(--nuit);}
-  ::-webkit-scrollbar-thumb{background:linear-gradient(var(--or),#7a4218);border:3px solid var(--nuit);border-radius:10px;}
-  ::-webkit-scrollbar-thumb:hover{background:var(--or-clair);}
-
-  .nw{white-space:nowrap;}
-  .vh{
-    position:absolute !important;width:1px;height:1px;padding:0;margin:-1px;
-    overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap;border:0;
-  }
-  .q{color:var(--or);font-style:normal;}
-  i[lang],em{font-style:italic;}
-  code{font-family:ui-monospace,Consolas,monospace;font-size:.85em;color:var(--feuille);}
-
-  /* Masquage filtrage JS uniquement à l'écran (tout reste imprimable) */
-  @media screen{
-    .is-hidden{display:none !important;}
-  }
-
-  /* ---- Lien d'évitement ---- */
-  .evitement{
-    position:absolute;left:1rem;top:-8rem;z-index:100;
-    padding:.6rem 1rem;border-radius:4px;
-    background:var(--or);color:var(--nuit);font-weight:600;text-decoration:none;
-  }
-  .evitement:focus{top:.6rem;}
-
-  /* ---- Navigation principale : geree par assets/nav.css (.ss-bar) ---- */
-
-  /* ---- Page-titre / Hero ---- */
-  .tete{
-    max-width:var(--max);margin:0 auto;
-    padding:clamp(.75rem,2vw,1.3rem) var(--gout) 0;
-  }
-  .hero{
-    position:relative;text-align:center;
-    padding:clamp(1.25rem,3vw,2.1rem) clamp(.95rem,3.4vw,2.6rem) clamp(1.4rem,3vw,2.2rem);
-    border:1px solid var(--filet);
-    background:radial-gradient(85% 65% at 50% 0%, rgba(240,182,89,.07), transparent 72%);
-  }
-  .hero__frame{position:absolute;inset:-1px;pointer-events:none;}
-  .hero__frame::before,.hero__frame::after{content:"";position:absolute;width:18px;height:18px;}
-  .hero__frame::before{top:0;left:0;border-top:2px solid var(--or);border-left:2px solid var(--or);}
-  .hero__frame::after{bottom:0;right:0;border-bottom:2px solid var(--or);border-right:2px solid var(--or);}
-
-  .logos{
-    display:flex;align-items:center;justify-content:center;
-    gap:clamp(1.1rem,3.5vw,2.4rem);flex-wrap:wrap;
-    margin:0 auto .95rem;
-  }
-  .logos a{display:inline-flex;align-items:center;padding:.2rem;border-radius:6px;}
-  .hero__logo{
-    display:block;height:clamp(3.7rem,7.2vw,5.1rem);width:auto;
-    filter:drop-shadow(0 0 24px rgba(240,182,89,.22));
-  }
-  .logos__fts{
-    display:block;height:clamp(2.1rem,4.4vw,3.1rem);width:auto;
-  }
-  .hero__kicker{
-    margin:0 0 .35rem;font-size:var(--etiq);letter-spacing:.3em;text-transform:uppercase;color:var(--or);
-  }
-  h1{
-    margin:0 auto;max-width:18em;padding:.03em .06em .1em;
-    font-family:var(--titre);font-weight:600;
-    font-size:clamp(2.2rem,1.4rem + 3.2vw,4.2rem);line-height:1.04;letter-spacing:.02em;
-    text-wrap:balance;color:var(--or-clair);
-    background:linear-gradient(176deg,#f9e1bb 0%,var(--or-clair) 48%,var(--or) 100%);
-    -webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;
-    filter:drop-shadow(0 0 30px rgba(240,182,89,.24));
-  }
-  @media (forced-colors:active){h1{background:none;-webkit-text-fill-color:CanvasText;filter:none;}}
-  .hero__sous-titre{
-    margin:.45rem auto 0;max-width:44rem;
-    font-family:var(--titre);font-weight:600;
-    font-size:clamp(1.18rem,.95rem + .85vw,1.68rem);line-height:1.28;
-    color:var(--feuille);text-wrap:balance;
-  }
-  .hero__pano{
-    display:block;width:min(100%,56rem);height:auto;
-    margin:1.25rem auto 0;border:1px solid var(--filet);border-radius:4px;
-  }
-  .ornement{
-    display:flex;align-items:center;justify-content:center;gap:1rem;
-    width:min(20rem,80%);margin:1.35rem auto;color:var(--or);
-  }
-  .ornement::before,.ornement::after{
-    content:"";height:1px;flex:1;background:linear-gradient(90deg,transparent,var(--filet-fort),transparent);
-  }
-  .ornement span{font-size:.8rem;line-height:1;}
-
-  .hero__verset{max-width:54rem;margin:0 auto;}
-  .hero__verset blockquote{margin:0;text-align:justify;text-justify:inter-word;-webkit-hyphens:auto;hyphens:auto;}
-  .hero__verset p{
-    margin:0;font-family:var(--titre);font-style:italic;font-weight:500;
-    font-size:clamp(1.12rem,.96rem + .45vw,1.38rem);line-height:1.62;color:var(--encre);text-wrap:pretty;
-  }
-  .hero__verset p + p{margin-top:.72rem;}
-  .hero__v{
-    font-family:var(--texte);font-style:normal;font-weight:600;
-    font-size:.66em;line-height:0;vertical-align:super;
-    color:var(--or);margin-right:.22em;
-  }
-  .hero__verset figcaption{
-    margin-bottom:.75rem;text-align:center;font-size:var(--etiq);letter-spacing:.24em;text-transform:uppercase;color:var(--or);
-  }
-
-  /* ---- Conteneur principal & Sections ---- */
-  main{max-width:var(--max);margin:0 auto;padding:0 var(--gout);}
-  .sec{padding-top:clamp(1.6rem,4vw,2.7rem);}
-  .sous-sec{padding-top:clamp(1.35rem,3.2vw,2.2rem);}
-  .pole{padding-top:clamp(2rem,4.8vw,3.3rem);}
-
-  .pole-tete{
-    text-align:center;margin-bottom:1.2rem;
-    padding:clamp(.95rem,2.4vw,1.45rem) clamp(1rem,3vw,1.8rem);
-    border-top:1px solid var(--filet-fort);border-bottom:1px solid var(--filet);
-    background:linear-gradient(180deg,rgba(232,132,60,.08),rgba(232,132,60,.02));
-  }
-  .pole-tete__titre{
-    margin:0;font-family:var(--titre);font-weight:600;
-    font-size:clamp(2.2rem,1.5rem + 2.4vw,3.3rem);line-height:1.06;
-    color:var(--or-clair);text-wrap:balance;
-    background:linear-gradient(176deg,#f9e1bb 0%,var(--or-clair) 48%,var(--or) 100%);
-    -webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;
-  }
-  @media (forced-colors:active){.pole-tete__titre{background:none;-webkit-text-fill-color:CanvasText;}}
-  .pole-tete__sous{
-    margin:.5rem auto 0;max-width:54rem;font-size:.94em;line-height:1.55;color:var(--encre-doux);text-wrap:pretty;
-    text-align:justify;text-justify:inter-word;-webkit-hyphens:auto;hyphens:auto;
-  }
-
-  .sec-tete,.sous-sec__tete{text-align:center;margin-bottom:1.05rem;}
-  .kicker{
-    margin:0 0 .35rem;font-size:var(--etiq);letter-spacing:.26em;text-transform:uppercase;color:var(--or);
-  }
-  .kicker::before{content:"\25C6";content:"\25C6" / "";margin-right:.65em;font-size:.72em;vertical-align:.12em;}
-  h2,.sec-tete h3{
-    margin:0;font-family:var(--titre);font-weight:600;
-    font-size:clamp(1.85rem,1.3rem + 1.8vw,2.65rem);line-height:1.1;color:var(--encre);text-wrap:balance;
-  }
-  .sec-tete h2::after,.sec-tete h3::after,.sec-tete h4::after,.sous-sec__tete h4::after{
-    content:"";display:block;width:2.4rem;height:1px;margin:.7rem auto 0;background:var(--filet-fort);
-  }
-  .sec-tete h4,.sous-sec__tete h4{
-    margin:0;font-family:var(--titre);font-weight:600;
-    font-size:clamp(1.6rem,1.25rem + 1.3vw,2.2rem);line-height:1.12;color:var(--or-clair);text-wrap:balance;
-  }
-  .lead{
-    max-width:var(--colonne);margin:0 auto 1rem;padding-left:1.1rem;border-left:3px solid var(--or);
-    font-size:.98em;line-height:1.65;color:#faf3ec;text-wrap:pretty;
-    text-align:justify;text-justify:inter-word;-webkit-hyphens:auto;hyphens:auto;
-  }
-  .note{
-    max-width:var(--colonne);margin:0 auto .9rem;padding-left:1.1rem;border-left:3px solid transparent;
-    font-size:.9em;line-height:1.55;color:var(--encre-doux);
-    text-align:justify;text-justify:inter-word;-webkit-hyphens:auto;hyphens:auto;
-  }
-  .divider{
-    display:flex;align-items:center;justify-content:center;gap:1.4rem;
-    margin:clamp(1.4rem,3.4vw,2.3rem) auto 0;color:var(--or);
-  }
-  .divider::before,.divider::after{
-    content:"";height:1px;width:min(7rem,22%);
-    background:linear-gradient(90deg,transparent,var(--filet-fort),transparent);
-  }
-  .divider span{font-size:.8rem;}
-
-  /* ---- Étiquettes et boutons ---- */
-  .etiquette{margin:0;font-size:var(--etiq);font-weight:500;letter-spacing:.18em;text-transform:uppercase;color:var(--or);line-height:1.5;}
-  .btn{
-    display:inline-flex;align-items:center;justify-content:center;
-    min-height:2.75rem;padding:.32rem .95rem;
-    border:1px solid var(--filet-fort);border-radius:6px;
-    font-size:max(1rem,.92em);line-height:1.2;text-align:center;text-decoration:none;color:var(--encre);
-    background:rgba(18,18,18,.35);
-  }
-  .btn:hover{border-color:var(--or);color:var(--or-clair);background:rgba(232,132,60,.12);}
-  .btn--plein{background:var(--or);border-color:var(--or);color:var(--nuit);font-weight:600;}
-  .btn--plein:hover{background:var(--or-clair);border-color:var(--or-clair);color:var(--nuit);}
-  .btn--jumeau{border-style:dashed;border-color:var(--filet-fort);color:var(--feuille);}
-  .btn--jumeau:hover{border-style:solid;border-color:var(--feuille);color:var(--feuille-vif);background:rgba(240,182,89,.1);}
-  .actions{display:flex;flex-wrap:wrap;gap:.5rem;}
-  @media (max-width:29.99rem){
-    .actions{display:grid;grid-template-columns:1fr 1fr;}
-    .actions .btn--plein{grid-column:1 / -1;}
-  }
-
-  .mini-btn{
-    display:inline-flex;align-items:center;justify-content:center;gap:.25rem;
-    min-height:2.35rem;padding:.2rem .68rem;
-    border:1px solid var(--filet-fort);border-radius:5px;
-    font-size:max(.9rem,.82em);line-height:1.2;text-decoration:none;color:var(--encre);
-    background:rgba(18,18,18,.45);
-  }
-  .mini-btn:hover{border-color:var(--or);color:var(--or-clair);background:rgba(232,132,60,.12);}
-  .mini-btn--plein{background:var(--or);border-color:var(--or);color:var(--nuit);font-weight:600;}
-  .mini-btn--plein:hover{background:var(--or-clair);border-color:var(--or-clair);color:var(--nuit);}
-  .mini-btn--pont{border-style:dashed;color:var(--feuille);}
-  .mini-btn--pont:hover{border-style:solid;border-color:var(--feuille);color:var(--feuille-vif);}
-
-  /* ---- Deux grandes cartes maîtresses ---- */
-  .maitres{
-    display:grid;gap:1.25rem;grid-template-columns:minmax(0,1fr);margin:0 0 1.6rem;
-  }
-  @media (min-width:54rem){.maitres{grid-template-columns:repeat(2,minmax(0,1fr));}}
-  .maitre{
-    display:flex;flex-direction:column;gap:.85rem;
-    padding:clamp(1.25rem,3vw,1.85rem);
-    border:1px solid var(--filet-fort);border-left:4px solid var(--or);border-radius:0 12px 12px 0;
-    background:linear-gradient(180deg,rgba(27,27,27,.88),rgba(18,18,18,.52));
-  }
-  .maitre h3{
-    margin:0;font-family:var(--titre);font-weight:600;
-    font-size:clamp(1.85rem,1.45rem + 1.2vw,2.55rem);line-height:1.08;color:var(--or-clair);
-  }
-  .maitre h3 a{color:inherit;text-decoration:none;}
-  .maitre h3 a:hover{color:var(--feuille-vif);text-decoration:underline;text-underline-offset:.16em;}
-  .maitre__stats{
-    display:flex;flex-wrap:wrap;gap:.4rem;margin:0;padding:0;list-style:none;
-  }
-  .maitre__stats li{
-    padding:.16rem .6rem;border:1px solid var(--filet);border-radius:999px;
-    background:rgba(232,132,60,.08);font-size:var(--etiq);color:var(--feuille);line-height:1.4;
-  }
-  .maitre__texte{margin:0;line-height:1.65;color:var(--encre);text-wrap:pretty;text-align:justify;text-justify:inter-word;-webkit-hyphens:auto;hyphens:auto;}
-  .maitre .actions{margin-top:auto;padding-top:.35rem;}
-
-  /* ---- Outil de recherche et filtrage instantané (#recherche) ---- */
-  .recherche{
-    padding:clamp(1.05rem,2.6vw,1.5rem) clamp(1rem,2.8vw,1.65rem);
-    border:1px solid var(--filet-fort);border-radius:10px;
-    background:linear-gradient(180deg,rgba(27,27,27,.85),rgba(18,18,18,.55));
-  }
-  .recherche__ligne{
-    display:flex;flex-wrap:wrap;align-items:center;gap:.65rem;
-  }
-  .recherche__champ-wrap{
-    position:relative;flex:1 1 18rem;display:flex;align-items:center;gap:.5rem;
-  }
-  .recherche__input{
-    width:100%;min-height:2.85rem;padding:.45rem .9rem;
-    font-family:var(--texte);font-size:1em;color:var(--encre);
-    background:var(--nuit);border:1px solid var(--filet-fort);border-radius:6px;
-  }
-  .recherche__input::placeholder{color:var(--encre-doux);opacity:.85;}
-  .recherche__effacer{
-    flex:none;min-height:2.85rem;padding:.35rem .85rem;cursor:pointer;
-    font-family:var(--texte);font-size:.92em;color:var(--encre);
-    background:var(--nuit-2);border:1px solid var(--filet-fort);border-radius:6px;
-  }
-  .recherche__effacer:hover{border-color:var(--or);color:var(--or-clair);}
-  .recherche__filtres{
-    display:flex;flex-wrap:wrap;gap:.45rem;margin-top:.8rem;
-  }
-  .filtre-btn{
-    min-height:2.55rem;padding:.25rem .85rem;cursor:pointer;
-    font-family:var(--texte);font-size:.92em;line-height:1.2;color:var(--encre);
-    background:rgba(18,18,18,.5);border:1px solid var(--filet-fort);border-radius:999px;
-  }
-  .filtre-btn:hover{border-color:var(--or);color:var(--or-clair);background:rgba(232,132,60,.1);}
-  .filtre-btn[aria-pressed="true"]{
-    background:var(--or);border-color:var(--or);color:var(--nuit);font-weight:600;
-  }
-  .recherche__statut{
-    margin:.75rem 0 0;font-size:.92em;color:var(--encre-doux);
-    text-align:justify;text-justify:inter-word;-webkit-hyphens:auto;hyphens:auto;
-  }
-  .recherche__statut strong{color:var(--feuille);}
-
-  /* ---- Cartes générales ---- */
-  .carte{
-    display:flex;flex-direction:column;gap:.7rem;
-    padding:clamp(1.1rem,2.8vw,1.55rem) clamp(1rem,2.8vw,1.6rem);
-    border:1px solid var(--filet);border-left:3px solid var(--or);border-radius:0 10px 10px 0;
-    background:linear-gradient(180deg,rgba(27,27,27,.78),rgba(18,18,18,.45));
-  }
-  .carte p{margin:0;}
-  .carte h3,.carte h4,.carte__titre{
-    margin:0;font-family:var(--titre);font-weight:600;
-    font-size:clamp(1.48rem,1.22rem + .8vw,1.9rem);line-height:1.14;color:var(--or-clair);
-  }
-  .carte__texte{line-height:1.65;color:var(--encre);text-wrap:pretty;text-align:justify;text-justify:inter-word;-webkit-hyphens:auto;hyphens:auto;}
-  .carte__lien{display:inline-flex;align-items:center;gap:.3rem;min-height:2.6rem;margin-top:auto;font-size:.95em;}
-  .carte .actions,.carte .livre__actions{margin-top:auto;padding-top:.25rem;}
-
-  /* ---- Grille de cartes Coram Deo (Vision, Mission, AT, NT) ---- */
-  .livres{
-    list-style:none;margin:0;padding:0;
-    display:grid;gap:.85rem;
-    grid-template-columns:repeat(auto-fill,minmax(min(100%,18.5rem),1fr));
-  }
-  .livre{display:flex;margin:0;}
-  .livre__carte{
-    flex:1;display:flex;flex-direction:column;gap:.35rem;
-    padding:.95rem 1.05rem;
-    background:linear-gradient(180deg,rgba(27,27,27,.8),rgba(18,18,18,.46));
-    border:1px solid var(--filet);border-left:3px solid var(--or);border-radius:0 8px 8px 0;
-  }
-  .livre__carte:hover,.carte:hover,.maitre:hover,.epitre:hover{
-    border-color:var(--filet-fort);
-  }
-  .livre__haut{
-    display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:.2rem .5rem;
-  }
-  .livre__num{
-    font-size:var(--etiq);letter-spacing:.14em;text-transform:uppercase;color:var(--or);line-height:1.35;
-  }
-  .livre__badge{
-    font-size:var(--etiq);color:var(--feuille);
-    padding:.05rem .48rem;border:1px solid var(--filet);border-radius:999px;background:rgba(232,132,60,.08);
-    white-space:nowrap;
-  }
-  .livre__titre{
-    margin:.04rem 0 0;font-family:var(--titre);font-weight:600;
-    font-size:clamp(1.38rem,1.2rem + .4vw,1.65rem);line-height:1.12;color:var(--encre);
-  }
-  .livre__titre-lien{
-    color:inherit;text-decoration:none;
-  }
-  .livre__titre-lien:hover{color:var(--or-clair);text-decoration:underline;text-decoration-color:var(--or);text-underline-offset:.16em;}
-  .livre__theme{
-    margin:0;font-size:.88em;line-height:1.42;color:var(--encre-doux);font-style:italic;
-    text-align:justify;text-justify:inter-word;-webkit-hyphens:auto;hyphens:auto;
-  }
-  .livre__ref{
-    margin:.06rem 0 0;font-size:var(--etiq);letter-spacing:.12em;text-transform:uppercase;color:var(--encre-doux);
-  }
-  .livre__actions{
-    margin-top:auto;padding-top:.45rem;display:flex;flex-wrap:wrap;gap:.35rem;
-  }
-
-  /* Grille Avant-propos */
-  .docs-grille{
-    list-style:none;margin:0;padding:0;
-    display:grid;gap:1.05rem;
-    grid-template-columns:repeat(auto-fill,minmax(min(100%,23rem),1fr));
-  }
-  .doc-card{display:flex;}
-  .doc-card .carte{flex:1;}
-
-  /* ---- Schéma SVG Trinité ---- */
-  .schema{margin:1.2rem auto 0;max-width:60rem;padding:0;}
-  .schema svg{display:block;width:100%;height:auto;}
-  .schema .trait{fill:none;stroke:var(--or);stroke-width:2.6;stroke-linejoin:round;stroke-linecap:round;}
-  .schema .trait-fin{fill:none;stroke:var(--filet-fort);stroke-width:2;stroke-linecap:round;}
-  .schema .croix{fill:var(--feuille-vif);opacity:.92;}
-  .schema text{font-family:var(--titre);fill:var(--encre);}
-  .schema .personne{fill:var(--or-clair);font-size:34px;font-weight:600;}
-  .schema .renvoi{fill:var(--encre-doux);font-size:26px;font-style:italic;}
-  .schema .axe{fill:var(--feuille);font-size:28px;font-weight:600;}
-  .schema .vertu{font-size:26px;}
-  .schema .marge{fill:var(--or);font-size:54px;font-weight:600;letter-spacing:.5em;}
-
-  /* ---- Pôle II : Quatre divisions ---- */
-  .piliers{display:grid;gap:1.1rem;margin:0 0 1.4rem;padding:0;list-style:none;grid-template-columns:minmax(0,1fr);}
-  @media (min-width:48rem){.piliers{grid-template-columns:repeat(2,minmax(0,1fr));}}
-  .piliers > li{display:flex;}
-  .piliers .carte{flex:1;}
-
-  /* ---- Accès rapide 27 livres (Évangile) ---- */
-  .acces{display:grid;gap:.5rem;margin:1.4rem 0 0;padding:0;list-style:none;grid-template-columns:repeat(auto-fill,minmax(min(100%,15.5rem),1fr));}
-  .acces li{display:flex;}
-  .acces a{
-    position:relative;flex:1;display:flex;flex-direction:column;justify-content:center;min-height:4rem;
-    padding:.45rem .8rem .48rem 3.45rem;border:1px solid var(--filet-fort);border-radius:8px;
-    color:var(--encre);text-decoration:none;line-height:1.25;background:rgba(18,18,18,.38);
-  }
-  .acces a:hover{border-color:var(--or);background:rgba(232,132,60,.09);}
-  .acces__n{
-    position:absolute;left:.7rem;top:50%;transform:translateY(-50%);
-    display:flex;align-items:center;justify-content:center;width:2.1rem;height:2.1rem;
-    border:1px solid var(--filet-fort);border-radius:50%;
-    font-family:var(--titre);font-weight:600;font-size:1.15rem;line-height:1;color:var(--or-clair);
-  }
-  .acces__nom{font-family:var(--titre);font-weight:600;font-size:1.16em;}
-  .acces__date{font-size:var(--etiq);letter-spacing:.08em;text-transform:uppercase;color:var(--encre-doux);}
-
-  .bloc{margin-top:clamp(1.8rem,4vw,2.6rem);}
-  .bloc__titre{
-    display:flex;flex-wrap:wrap;align-items:baseline;gap:.1rem 1rem;
-    margin:0 0 1rem;padding:.65rem .8rem .55rem;
-    border-bottom:1px solid var(--filet-fort);
-    background:linear-gradient(90deg,rgba(232,132,60,.11),transparent 75%);
-    font-weight:inherit;
-  }
-  .bloc__ch{font-size:var(--etiq);letter-spacing:.22em;text-transform:uppercase;color:var(--or);}
-  .bloc__ch::before{content:"\25C6";content:"\25C6" / "";margin-right:.6em;font-size:.72em;vertical-align:.12em;}
-  .bloc__nom{font-family:var(--titre);font-weight:600;font-size:clamp(1.7rem,1.35rem + 1.2vw,2.4rem);line-height:1.2;color:var(--or-clair);}
-  .bloc__intro{max-width:var(--colonne);margin:0 0 1rem;padding-left:1rem;border-left:2px solid var(--filet-fort);line-height:1.65;color:var(--encre);text-align:justify;text-justify:inter-word;-webkit-hyphens:auto;hyphens:auto;}
-
-  /* ---- 27 fiches .epitre (Évangile) ---- */
-  .epitres{display:grid;gap:.9rem;margin:0;padding:0;list-style:none;}
-  .epitre{
-    position:relative;display:grid;column-gap:.85rem;row-gap:.5rem;
-    grid-template-columns:auto minmax(0,1fr);
-    grid-template-areas:"n tete" "meta meta" "note note" "docs docs";
-    align-items:start;
-    padding:clamp(.9rem,2.4vw,1.2rem) clamp(.9rem,2.4vw,1.35rem);
-    border:1px solid var(--filet);border-left:3px solid var(--or);border-radius:0 10px 10px 0;
-    background:linear-gradient(180deg,rgba(27,27,27,.78),rgba(18,18,18,.42));
-  }
-  .epitre:target{border-color:var(--or);box-shadow:0 0 0 1px var(--or),0 0 32px rgba(232,132,60,.22);}
-  .epitre > *{margin:0;min-width:0;}
-  .e-n{
-    grid-area:n;display:flex;align-items:center;justify-content:center;
-    width:2.65rem;height:2.65rem;margin-top:.15rem;border:1px solid var(--filet-fort);border-radius:50%;
-    background:rgba(232,132,60,.08);
-    font-family:var(--titre);font-weight:600;font-size:1.45rem;line-height:1;color:var(--or-clair);
-  }
-  .e-tete{grid-area:tete;}
-  .e-tete > *{margin:0;}
-  .e-kicker{font-size:var(--etiq);letter-spacing:.14em;text-transform:uppercase;color:var(--or);line-height:1.4;}
-  .e-titre{
-    margin:.06rem 0 .12rem !important;
-    font-family:var(--titre);font-weight:600;font-size:clamp(1.55rem,1.25rem + .85vw,2rem);line-height:1.1;
-    color:var(--encre);
-  }
-  .e-titre a{
-    color:inherit;text-decoration:underline;text-decoration-color:var(--filet-fort);
-    text-decoration-thickness:1px;text-underline-offset:.16em;
-  }
-  .e-titre a:hover{color:var(--or-clair);text-decoration-color:var(--or);}
-  .e-serie{font-family:var(--titre);font-style:italic;font-size:1.08em;line-height:1.35;color:#faf3ec;text-wrap:balance;}
-  .e-meta{grid-area:meta;font-size:.86em;line-height:1.45;color:var(--encre-doux);text-align:justify;text-justify:inter-word;-webkit-hyphens:auto;hyphens:auto;}
-  .e-note{grid-area:note;padding-top:.6rem;border-top:1px solid var(--filet);font-size:.9em;line-height:1.58;color:var(--encre);text-wrap:pretty;text-align:justify;text-justify:inter-word;-webkit-hyphens:auto;hyphens:auto;}
-  .e-note .etiquette{display:block;margin-bottom:.15rem;text-align:left;-webkit-hyphens:none;hyphens:none;}
-  .e-docs{grid-area:docs;display:grid;grid-template-columns:1fr 1fr;gap:.5rem;}
-  .e-docs .btn--plein{grid-column:1 / -1;}
-  .e-docs .btn--jumeau{grid-column:1 / -1;}
-  .e-docs .btn{padding:.35rem .6rem;}
-  @media (min-width:48rem){
-    .epitre{
-      grid-template-columns:3.5rem minmax(0,1fr);column-gap:1.35rem;
-      grid-template-areas:"n tete" "n meta" ". note" ". docs";
-    }
-    .e-n{width:3.3rem;height:3.3rem;font-size:1.9rem;}
-    .e-docs{display:flex;flex-wrap:wrap;}
-    .e-docs .btn{padding:.35rem .95rem;}
-  }
-  @media (min-width:66rem){
-    .epitre{
-      grid-template-columns:3.5rem minmax(0,1fr) 16.5rem;
-      grid-template-areas:"n tete docs" "n meta docs" ". note docs";
-    }
-    .e-docs{display:grid;grid-template-columns:minmax(0,1fr);}
-    .e-docs .btn{padding:.35rem .6rem;}
-  }
-
-  /* ---- Pied de page unifié ---- */
-  .footer{
-    margin-top:clamp(2.8rem,6vw,4.2rem);padding:2.6rem var(--gout) 3rem;text-align:center;
-    border-top:1px solid var(--filet);
-    background:linear-gradient(180deg,transparent,rgba(16,16,16,.75));
-  }
-  .footer__logo{display:block;width:auto;height:clamp(4.4rem,9vw,6.2rem);}
-  .footer__church{
-    font-family:var(--titre);font-size:1.75rem;font-weight:600;
-    letter-spacing:.04em;color:var(--encre);margin:.4rem 0 .25rem;
-  }
-  .footer__line{font-size:.94em;line-height:1.58;color:var(--encre-doux);margin:.25rem auto;max-width:54rem;}
-  .footer__ia{
-    margin-top:.85rem;padding:.55rem 1rem;border:1px solid var(--filet);border-radius:8px;
-    background:rgba(232,132,60,.05);display:inline-block;
-  }
-  .footer__retour{display:flex;flex-wrap:wrap;justify-content:center;gap:.6rem;margin:1.6rem 0 .4rem;}
-  .footer__sdg{
-    margin-top:1.5rem;font-size:var(--etiq);letter-spacing:.36em;text-transform:uppercase;color:var(--or);
-  }
-
-  /* ---- Fort zoom / très petit écran ---- */
-  @media (max-width:22rem){
-    .nw{white-space:normal;}
-    .actions,.e-docs{grid-template-columns:minmax(0,1fr);}
-    .barre__liens a{white-space:normal;}
-    .acces a,.btn,.mini-btn{min-width:0;overflow-wrap:anywhere;}
-  }
-
-  /* ---- Mouvement ---- */
-  @media (prefers-reduced-motion:no-preference){
-    html{scroll-behavior:smooth;}
-    .btn,.mini-btn,.barre a,.acces a,.epitre,.filtre-btn,.livre__carte{
-      transition:background-color .2s,border-color .2s,color .2s,box-shadow .25s;
-    }
-  }
-  @media (prefers-reduced-motion:reduce){
-    html{scroll-behavior:auto;}
-    *,*::before,*::after{animation-duration:.01ms !important;animation-iteration-count:1 !important;transition-duration:.01ms !important;scroll-behavior:auto !important;}
-  }
-
-  /* ---- Feuille d'impression complète (noir sur blanc) ---- */
-  @media print{
-    :root{
-      --nuit:#fff;--nuit-1:#fff;--nuit-2:#fff;
-      --encre:#111;--encre-doux:#333;
-      --or:#7a3c0e;--or-clair:#4d2508;--feuille:#4d2508;--feuille-vif:#4d2508;
-      --filet:#bbb;--filet-fort:#777;--max:100%;
-      color-scheme:light;
-    }
-    html,body{background:#fff !important;color:#000 !important;}
-    body{font-size:11pt;line-height:1.5;}
-    .grain,.vignette,.progress,.barre,.evitement,.recherche,.e-docs,.livre__actions,.maitre .actions,.footer__retour,.divider{display:none !important;}
-    *,*::before,*::after{animation:none !important;transition:none !important;box-shadow:none !important;text-shadow:none !important;}
-    h1,.pole-tete__titre{background:none !important;-webkit-text-fill-color:#000 !important;color:#000 !important;filter:none !important;}
-    .lead,.e-serie{color:#000 !important;}
-    .hero,.pole-tete,.maitre,.carte,.livre__carte,.epitre,.bloc__titre,.footer__ia{background:none !important;}
-    .acces a,.e-n,.maitre__stats li,.livre__badge{background:none !important;}
-    h1,h2,h3,h4,h5{break-after:avoid;}
-    .epitre,.livre,.doc-card,figure{break-inside:avoid;}
-    a{color:#000 !important;}
-    main a[href^="http"]::after{content:" (" attr(href) ")";font-size:.8em;}
-    code{color:#111 !important;}
-  }
-</style>
+<meta name="text-scale" content="scale">
 <!-- SS:HEAD:START -->
 <link rel="stylesheet" href="assets/nav.css">
 <!-- SS:HEAD:END -->
+<link rel="stylesheet" href="Evangile/assets/evangile.css">
 </head>
-<body>
-<a class="evitement" href="#contenu">Aller au contenu</a>
-<div class="grain" aria-hidden="true"></div>
-<div class="vignette" aria-hidden="true"></div>
-<div class="progress" id="progress" aria-hidden="true"></div>
+<body class="ev-home">
+<a class="ss-skip" href="#contenu">Aller au contenu</a>
+<div class="ev-progress" aria-hidden="true"></div>
 
 <!-- SS:BAR:START -->
 <nav class="ss-bar" aria-label="Navigation principale">
@@ -628,7 +48,6 @@
 
 <header class="tete" id="haut" data-nav="haut">
   <section class="hero" id="hero" aria-labelledby="titre-principal">
-    <div class="hero__frame" aria-hidden="true"></div>
     <div class="logos">
       <a href="https://www.ebcharlesbourg.com/" target="_blank" rel="noopener" aria-label="Site de l'Église Baptiste de Charlesbourg">
         <img class="hero__logo" src="CoramDeo/LogoEBC.avif" width="336" height="506" alt="" decoding="async">
@@ -637,23 +56,32 @@
         <img class="logos__fts" src="CoramDeo/LogoScriptura.webp" width="600" height="216" alt="" decoding="async">
       </a>
     </div>
-    <p class="hero__kicker">Sola Scriptura · Soli Deo Gloria</p>
+    <p class="hero__kicker"><span lang="la">Sola Scriptura</span> · <span lang="la">Soli Deo Gloria</span></p>
     <h1 id="titre-principal">Plénitude en Christ-Jésus</h1>
     <p class="hero__sous-titre">Grâce de l'Évangile, Gratitude de la Piété, Fraternité dans l'Église, Espérance de la Parousie</p>
-    <img class="hero__pano" src="CoramDeo/indexPanorama.jpeg" width="3754" height="1056" alt="" decoding="async" fetchpriority="high">
-    <div class="ornement" aria-hidden="true"><span>&#9670;</span></div>
-    <figure class="hero__verset">
-      <figcaption><span class="nw">Éphésiens 1.3-14</span> · NEG79</figcaption>
-      <blockquote>
-        <p><span class="q">&laquo;</span>&nbsp;<sup class="hero__v">3</sup>Béni soit le Dieu et Père de notre Seigneur Jésus-Christ, qui nous a bénis de toute bénédiction spirituelle dans les lieux célestes en Christ! <sup class="hero__v">4</sup>En lui Dieu nous a élus avant la fondation du monde, pour que nous soyons saints et irréprochables devant lui; <sup class="hero__v">5</sup>il nous a prédestinés dans son amour à être ses enfants d'adoption par Jésus-Christ, selon le bon plaisir de sa volonté, <sup class="hero__v">6</sup>pour célébrer la gloire de sa grâce dont il nous a favorisés dans le bien-aimé.</p>
+    <div class="ev-hero-cta">
+      <a class="ev-btn ev-btn--primary" href="#evangile">Explorer Évangile (27 livres)</a>
+      <a class="ev-btn" href="#coram-deo">Explorer <span lang="la">Coram Deo</span></a>
+      <a class="ev-btn ev-btn--ghost" href="#recherche">Rechercher une étude</a>
+    </div>
+    <picture>
+      <source srcset="Evangile/assets/panorama-home.webp" type="image/webp" width="1600" height="450">
+      <img class="hero__pano" src="CoramDeo/indexPanorama.jpeg" width="3754" height="1056" alt="" decoding="async" fetchpriority="high">
+    </picture>
+    <details class="ev-details ev-hero-verse">
+      <summary><span><span class="nw">Éphésiens 1.3-14</span> · NEG79</span></summary>
+      <figure class="hero__verset">
+        <blockquote>
+        <p>&laquo;&nbsp;<sup class="hero__v">3</sup>Béni soit le Dieu et Père de notre Seigneur Jésus-Christ, qui nous a bénis de toute bénédiction spirituelle dans les lieux célestes en Christ! <sup class="hero__v">4</sup>En lui Dieu nous a élus avant la fondation du monde, pour que nous soyons saints et irréprochables devant lui; <sup class="hero__v">5</sup>il nous a prédestinés dans son amour à être ses enfants d'adoption par Jésus-Christ, selon le bon plaisir de sa volonté, <sup class="hero__v">6</sup>pour célébrer la gloire de sa grâce dont il nous a favorisés dans le bien-aimé.</p>
         <p><sup class="hero__v">7</sup>En lui nous avons la rédemption par son sang, le pardon des péchés, selon la richesse de sa grâce, <sup class="hero__v">8</sup>que Dieu a répandue abondamment sur nous par toute espèce de sagesse et d'intelligence; <sup class="hero__v">9</sup>il nous a fait connaître le mystère de sa volonté, selon le bienveillant dessein qu'il avait formé en lui-même, <sup class="hero__v">10</sup>pour le mettre à exécution lorsque les temps seraient accomplis, de réunir toutes choses en Christ, celles qui sont dans les cieux et celles qui sont sur la terre. <sup class="hero__v">11</sup>En lui nous sommes aussi devenus héritiers, ayant été prédestinés suivant le plan de celui qui opère toutes choses d'après le conseil de sa volonté, <sup class="hero__v">12</sup>afin que nous servions à célébrer sa gloire, nous qui d'avance avons espéré en Christ.</p>
-        <p><sup class="hero__v">13</sup>En lui vous aussi, après avoir entendu la parole de la vérité, l'Évangile de votre salut, en lui vous avez cru et vous avez été scellés du Saint-Esprit qui avait été promis, <sup class="hero__v">14</sup>lequel est un gage de notre héritage, pour la rédemption de ceux que Dieu s'est acquis, pour célébrer sa gloire.&nbsp;<span class="q">&raquo;</span></p>
+        <p><sup class="hero__v">13</sup>En lui vous aussi, après avoir entendu la parole de la vérité, l'Évangile de votre salut, en lui vous avez cru et vous avez été scellés du Saint-Esprit qui avait été promis, <sup class="hero__v">14</sup>lequel est un gage de notre héritage, pour la rédemption de ceux que Dieu s'est acquis, pour célébrer sa gloire.&nbsp;&raquo;</p>
       </blockquote>
-    </figure>
+      </figure>
+    </details>
   </section>
 </header>
 
-<main id="contenu">
+<main id="contenu" tabindex="-1">
 
   <!-- ================= Vue d'ensemble ================= -->
   <section class="sec" id="vue-ensemble" aria-labelledby="vue-ensemble-titre" data-nav="haut">
@@ -661,14 +89,14 @@
       <p class="kicker">Vue d'ensemble du dépôt</p>
       <h2 id="vue-ensemble-titre">Deux parcours complémentaires sur l'Écriture</h2>
     </div>
-    <p class="lead">Le dépôt Sola Scriptura réunit deux collections d'exposition biblique rédigées dans un cadre baptiste réformé conforme à la théologie de John MacArthur, sur le texte de la Nouvelle Édition de Genève 1979 (NEG79) : <strong>Coram Deo</strong> (théologie systématique, vie chrétienne et exposition suivie par péricopes) et <strong>Évangile</strong> (théologie biblique thématique appliquée aux corpus des 27 livres du Nouveau Testament, chapitre par chapitre).</p>
+    <p class="lead">Le dépôt <span lang="la">Sola Scriptura</span> réunit deux collections d'exposition biblique rédigées dans un cadre baptiste réformé conforme à la théologie de John MacArthur, sur le texte de la Nouvelle Édition de Genève 1979 (NEG79) : <strong lang="la">Coram Deo</strong> (théologie systématique, vie chrétienne et exposition suivie par péricopes) et <strong>Évangile</strong> (théologie biblique thématique appliquée aux corpus des 27 livres du Nouveau Testament, chapitre par chapitre).</p>
 
     <aside class="ss-resume" id="ss-resume-slot" aria-label="Reprendre la lecture" hidden></aside>
 
     <div class="maitres">
       <article class="maitre" aria-labelledby="maitre-coramdeo">
         <p class="etiquette">Pôle I · Église Baptiste de Charlesbourg</p>
-        <h3 id="maitre-coramdeo"><a href="#coram-deo">Coram Deo</a></h3>
+        <h3 id="maitre-coramdeo"><a href="#coram-deo" lang="la">Coram Deo</a></h3>
         <ul class="maitre__stats" role="list">
           <li>4 traités Vision</li>
           <li>4 parcours Mission (22 ch.)</li>
@@ -695,9 +123,9 @@
           <li>27 livres (01 - Matthieu à 27 - Apocalypse)</li>
           <li>260 chapitres / sermons</li>
           <li>1 229 fichiers d'étude</li>
-          <li>Niveau 1 Grace to You · SBLGNT · Thayer</li>
+          <li>Niveau 1 <span lang="en">Grace to You</span> · SBLGNT · Thayer</li>
         </ul>
-        <p class="maitre__texte">Démarche de <strong>théologie biblique thématique appliquée aux corpus</strong> sur les vingt-sept livres du Nouveau Testament dans l'ordre canonique (<code>01 - Matthieu</code> à <code>27 - Apocalypse</code>), soit 260 chapitres / sermons et 1 229 fichiers d'étude appuyés sur les sermons de niveau 1 Grace to You, l'apparat critique SBLGNT et le lexique grec Thayer.</p>
+        <p class="maitre__texte">Démarche de <strong>théologie biblique thématique appliquée aux corpus</strong> sur les vingt-sept livres du Nouveau Testament dans l'ordre canonique (<code>01 - Matthieu</code> à <code>27 - Apocalypse</code>), soit 260 chapitres / sermons et 1 229 fichiers d'étude appuyés sur les sermons de niveau 1 <span lang="en">Grace to You</span>, l'apparat critique SBLGNT et le lexique grec Thayer.</p>
         <div class="actions">
           <a class="btn btn--plein" href="#evangile"><span>Explorer Évangile</span></a>
           <a class="btn" href="#apercu"><span>Quatre divisions</span></a>
@@ -707,7 +135,7 @@
     </div>
 
     <!-- Outil de recherche et filtrage instantané -->
-    <section class="recherche" id="recherche" aria-labelledby="recherche-titre">
+    <section class="recherche" id="recherche" tabindex="-1" aria-labelledby="recherche-titre">
       <h3 class="vh" id="recherche-titre">Recherche et filtrage rapide des traités, fondations et livres</h3>
       <div class="recherche__ligne">
         <label class="vh" for="filtre-texte">Filtrer les traités, fondations et livres par nom, thème ou référence</label>
@@ -732,15 +160,15 @@
   <!-- =================================================================== -->
   <!--                     PÔLE I · CORAM DEO                              -->
   <!-- =================================================================== -->
-  <section class="pole" id="coram-deo" aria-labelledby="coram-deo-titre">
+  <section class="pole" id="coram-deo" tabindex="-1" aria-labelledby="coram-deo-titre">
     <div class="pole-tete">
       <p class="kicker">Pôle I · Église Baptiste de Charlesbourg</p>
-      <h2 class="pole-tete__titre" id="coram-deo-titre">Coram Deo · Vision, Mission, Pérégrination</h2>
+      <h2 class="pole-tete__titre" id="coram-deo-titre"><span lang="la">Coram Deo</span> · Vision, Mission, Pérégrination</h2>
       <p class="pole-tete__sous">4 traités de théologie systématique · 4 parcours de vie chrétienne (22 chapitres) · Avant-propos confessionnel et pastoral · 30 séries bibliques en exposition suivie (38 péricopes AT + 848 péricopes NT = 886 péricopes, 924 pages <code>index.html</code>).</p>
     </div>
 
     <!-- Vision -->
-    <section class="sec" id="vision" aria-labelledby="vision-titre" data-nav="vision" data-groupe-filtrable>
+    <section class="sec" id="vision" tabindex="-1" aria-labelledby="vision-titre" data-nav="vision" data-groupe-filtrable>
       <div class="sec-tete">
         <p class="kicker">Volet 1 · Théologie systématique</p>
         <h3 id="vision-titre">Vision - Providence - Théologie Systématique</h3>
@@ -809,7 +237,7 @@
     <div class="divider" aria-hidden="true"><span>&#9670;</span></div>
 
     <!-- Mission -->
-    <section class="sec" id="mission" aria-labelledby="mission-titre" data-nav="mission" data-groupe-filtrable>
+    <section class="sec" id="mission" tabindex="-1" aria-labelledby="mission-titre" data-nav="mission" data-groupe-filtrable>
       <div class="sec-tete">
         <p class="kicker">Volet 2 · Morale et éthique · 22 chapitres</p>
         <h3 id="mission-titre">Mission - Morale et Éthique - Œuvre</h3>
@@ -878,7 +306,7 @@
     <div class="divider" aria-hidden="true"><span>&#9670;</span></div>
 
     <!-- Pérégrination : Schéma trinitaire + Avant-propos + AT -->
-    <section class="sec" id="peregrination" aria-labelledby="peregrination-titre" data-nav="peregrination">
+    <section class="sec" id="peregrination" tabindex="-1" aria-labelledby="peregrination-titre" data-nav="peregrination">
       <div class="sec-tete">
         <p class="kicker">Volet 3 · Fondations &amp; Ancien Testament</p>
         <h3 id="peregrination-titre">Pérégrination - Communion - Béatitudes</h3>
@@ -927,7 +355,7 @@
         <li class="doc-card" data-filtrable data-pole="fondations-at" data-search="Coram Deo affiche PDF pastoral Vision Mission Pérégrination avant-propos">
           <article class="carte">
             <p class="etiquette">Affiche · PDF (1 p.)</p>
-            <h5 class="carte__titre">Coram Deo (affiche)</h5>
+            <h5 class="carte__titre"><span lang="la">Coram Deo</span> (affiche)</h5>
             <p class="carte__texte">Ressource d&#x27;accompagnement pastoral présentant d&#x27;un seul regard les trois volets Vision, Mission et Pérégrination.</p>
             <div class="livre__actions"><a class="mini-btn mini-btn--plein" href="CoramDeo/Coram%20Deo.pdf" target="_blank" rel="noopener">Ouvrir le PDF<span class="vh"> de l&#x27;affiche Coram Deo</span></a></div>
           </article>
@@ -952,7 +380,7 @@
           <article class="carte">
             <p class="etiquette">Évangélisation · PDF (13 p.) &amp; Markdown</p>
             <h5 class="carte__titre">Le plan directeur de l&#x27;évangélisation</h5>
-            <p class="carte__texte">Essai sur les huit principes de The Master Plan of Evangelism (Robert E. Coleman) : sélection, association, consécration, impartation, démonstration, délégation, supervision, reproduction. Comporte une section de vigilance redressant le vocabulaire pneumatologique wesleyen au regard du cadre du dépôt.</p>
+            <p class="carte__texte">Essai sur les huit principes de <i lang="en">The Master Plan of Evangelism</i> (Robert E. Coleman) : sélection, association, consécration, impartation, démonstration, délégation, supervision, reproduction. Comporte une section de vigilance redressant le vocabulaire pneumatologique wesleyen au regard du cadre du dépôt.</p>
             <div class="livre__actions"><a class="mini-btn mini-btn--plein" href="CoramDeo/3%20-%20P%C3%A9r%C3%A9grination/00%20-%20Avant-propos/PlanEvang%C3%A9lisation.pdf" target="_blank" rel="noopener">Lire en PDF<span class="vh"> le Plan directeur de l&#x27;évangélisation</span></a><a class="mini-btn" href="CoramDeo/3%20-%20P%C3%A9r%C3%A9grination/00%20-%20Avant-propos/PlanEvang%C3%A9lisation.md">Source Markdown<span class="vh"> du Plan directeur de l&#x27;évangélisation</span></a></div>
           </article>
         </li>
@@ -960,7 +388,7 @@
           <article class="carte">
             <p class="etiquette">Méthode personnelle · PDF (3 p.) &amp; Markdown</p>
             <h5 class="carte__titre">Guide d&#x27;étude biblique (Puritains)</h5>
-            <p class="carte__texte">Système d&#x27;étude personnelle : lecture quotidienne, notes manuscrites en Bible à marges larges (système de symboles), archivage en Bible intercalaire et carnets numériques, maintien du grec et de l&#x27;hébreu (Literal Word, StepBible.org), intégration de la prière et Bibles d&#x27;étude recommandées. Guide de méthode de travail sans autorité doctrinale propre.</p>
+            <p class="carte__texte">Système d&#x27;étude personnelle : lecture quotidienne, notes manuscrites en Bible à marges larges (système de symboles), archivage en Bible intercalaire et carnets numériques, maintien du grec et de l&#x27;hébreu (<span lang="en">Literal Word</span>, <span lang="en">StepBible.org</span>), intégration de la prière et Bibles d&#x27;étude recommandées. Guide de méthode de travail sans autorité doctrinale propre.</p>
             <div class="livre__actions"><a class="mini-btn mini-btn--plein" href="CoramDeo/3%20-%20P%C3%A9r%C3%A9grination/00%20-%20Avant-propos/Puritains/Guide%20%C3%89tude%20Biblique.pdf" target="_blank" rel="noopener">Lire en PDF<span class="vh"> le Guide d&#x27;étude biblique (Puritains)</span></a><a class="mini-btn" href="CoramDeo/3%20-%20P%C3%A9r%C3%A9grination/00%20-%20Avant-propos/Puritains/Guide%20%C3%89tude%20Biblique.md">Source Markdown<span class="vh"> du Guide d&#x27;étude biblique (Puritains)</span></a></div>
           </article>
         </li>
@@ -1030,7 +458,7 @@
     <div class="divider" aria-hidden="true"><span>&#9670;</span></div>
 
     <!-- Nouveau Testament par péricopes (Coram Deo) -->
-    <section class="sec" id="coramdeo-nt" aria-labelledby="coramdeo-nt-titre" data-nav="coramdeo-nt">
+    <section class="sec" id="coramdeo-nt" tabindex="-1" aria-labelledby="coramdeo-nt-titre" data-nav="coramdeo-nt">
       <div class="sec-tete">
         <p class="kicker">Coram Deo · 27 livres · 848 péricopes</p>
         <h3 id="coramdeo-nt-titre">Nouveau Testament par péricopes</h3>
@@ -1504,11 +932,11 @@
   <!-- =================================================================== -->
   <!--                     PÔLE II · ÉVANGILE                              -->
   <!-- =================================================================== -->
-  <section class="pole" id="evangile" aria-labelledby="evangile-titre">
+  <section class="pole" id="evangile" tabindex="-1" aria-labelledby="evangile-titre">
     <div class="pole-tete" data-nav="evangile">
       <p class="kicker">Pôle II · Théologie biblique thématique appliquée aux corpus</p>
       <h2 class="pole-tete__titre" id="evangile-titre">Évangile · Le Nouveau Testament par chapitres</h2>
-      <p class="pole-tete__sous">Théologie biblique thématique appliquée aux corpus du Nouveau Testament, de <code>01 - Matthieu</code> à <code>27 - Apocalypse</code> : 27 études complètes, 260 chapitres / sermons et 1 229 fichiers d'étude (niveau 1 Grace to You, apparat critique SBLGNT, lexique grec Thayer).</p>
+      <p class="pole-tete__sous">Théologie biblique thématique appliquée aux corpus du Nouveau Testament, de <code>01 - Matthieu</code> à <code>27 - Apocalypse</code> : 27 études complètes, 260 chapitres / sermons et 1 229 fichiers d'étude (niveau 1 <span lang="en">Grace to You</span>, apparat critique SBLGNT, lexique grec Thayer).</p>
     </div>
 
     <!-- Aperçu : Quatre divisions -->
@@ -1524,7 +952,7 @@
           <p class="etiquette">01 - Matthieu à 05 - Actes</p>
           <h4 id="pilier-evangiles">Évangiles et Actes : le Christ et la naissance de l'Église</h4>
           <p class="carte__texte">Les quatre récits de la personne, de la mort et de la résurrection de Jésus-Christ, prolongés par l'œuvre du Ressuscité par son Esprit de Jérusalem jusqu'à Rome (Actes). Cinq études complètes (Matthieu, Marc, Luc, Jean et Actes : cent dix-sept sermons).</p>
-          <a class="carte__lien" href="#bloc-evangiles">Voir les Évangiles et les Actes <span aria-hidden="true">→</span></a>
+          <div class="livre__actions"><a class="mini-btn carte__lien" href="#bloc-evangiles">Voir les Évangiles et les Actes <span aria-hidden="true">→</span></a></div>
         </article>
       </li>
       <li>
@@ -1532,7 +960,7 @@
           <p class="etiquette">06 - Romains à 18 - Philémon</p>
           <h4 id="pilier-paul">Épîtres de Paul : mission et doctrine</h4>
           <p class="carte__texte">Les treize lettres de l'apôtre des nations dans l'ordre canonique, de Romains à Philémon, éclairées par l'exégèse et la datation de John MacArthur. Treize études complètes (quatre-vingt-sept sermons), couvrant toute la théologie et la pastorale pauliniennes.</p>
-          <a class="carte__lien" href="#bloc-paul">Voir les épîtres de Paul <span aria-hidden="true">→</span></a>
+          <div class="livre__actions"><a class="mini-btn carte__lien" href="#bloc-paul">Voir les épîtres de Paul <span aria-hidden="true">→</span></a></div>
         </article>
       </li>
       <li>
@@ -1540,7 +968,7 @@
           <p class="etiquette">19 - Hébreux à 26 - Jude</p>
           <h4 id="pilier-generales">Épîtres générales : persévérance et foi vivante</h4>
           <p class="carte__texte">D'Hébreux à Jude : la supériorité souveraine de Christ, la foi vivante exposée par Jacques, l'espérance dans la souffrance, la certitude de la vie éternelle et la vigilance face aux faux docteurs. Huit études complètes (trente-quatre sermons), achevant l'ensemble des épîtres du Nouveau Testament.</p>
-          <a class="carte__lien" href="#bloc-generales">Voir les épîtres générales <span aria-hidden="true">→</span></a>
+          <div class="livre__actions"><a class="mini-btn carte__lien" href="#bloc-generales">Voir les épîtres générales <span aria-hidden="true">→</span></a></div>
         </article>
       </li>
       <li>
@@ -1548,7 +976,7 @@
           <p class="etiquette">27 - Apocalypse</p>
           <h4 id="pilier-apocalypse">Apocalypse : le retour du Roi et la nouvelle création</h4>
           <p class="carte__texte">La révélation de Jésus-Christ confiée à l'apôtre Jean à Patmos vers la fin du règne de Domitien : lettres aux sept Églises d'Asie, jugements souverains de Dieu, triomphe de l'Agneau et nouveaux cieux. Étude complète (vingt-deux sermons), achevant l'ensemble du Nouveau Testament.</p>
-          <a class="carte__lien" href="#bloc-apocalypse">Voir l'Apocalypse <span aria-hidden="true">→</span></a>
+          <div class="livre__actions"><a class="mini-btn carte__lien" href="#bloc-apocalypse">Voir l'Apocalypse <span aria-hidden="true">→</span></a></div>
         </article>
       </li>
     </ul>
@@ -1557,7 +985,7 @@
     <div class="divider" aria-hidden="true"><span>&#9670;</span></div>
 
     <!-- Livres : accès rapide par pastilles + 4 blocs canoniques -->
-    <section class="sec" id="livres" aria-labelledby="livres-titre" data-nav="evangile">
+    <section class="sec" id="livres" tabindex="-1" aria-labelledby="livres-titre" data-nav="evangile">
       <div class="sec-tete">
         <p class="kicker">Les vingt-sept livres du Nouveau Testament</p>
         <h3 id="livres-titre">Vingt-sept livres en ordre canonique</h3>
@@ -1598,7 +1026,7 @@
         </ol>
       </nav>
 
-      <section class="bloc" id="bloc-evangiles" aria-labelledby="bloc-evangiles-titre" data-groupe-filtrable>
+      <section class="bloc" id="bloc-evangiles" tabindex="-1" aria-labelledby="bloc-evangiles-titre" data-groupe-filtrable>
         <h4 class="bloc__titre" id="bloc-evangiles-titre"><span class="bloc__ch">01 à 05</span><span class="vh"> : </span><span class="bloc__nom">Évangiles et Actes</span></h4>
         <p class="bloc__intro">Les quatre Évangiles révèlent la personne, l'enseignement, la mort expiatoire et la résurrection de Jésus-Christ sous quatre angles complémentaires, prolongés par les Actes des Apôtres, qui racontent l'expansion de l'Église par le Saint-Esprit de Jérusalem jusqu'à Rome. Cinq livres (cent dix-sept chapitres) : cinq études complètes (Matthieu, Marc, Luc, Jean et Actes : cent dix-sept sermons).</p>
         <ol class="epitres" role="list">
@@ -1609,7 +1037,7 @@
             <h5 class="e-titre"><a href="Evangile/01%20-%20Matthieu/index.html">Matthieu<span class="vh"> : ouvrir l'étude</span></a></h5>
             <p class="e-serie">Jésus-Christ, le Roi-Messie promis et son royaume</p>
           </div>
-          <p class="e-meta">28 chapitres · 28 sermons · <a href="https://www.myopenbible.com/bible/intro/gty/mat">introduction de MacArthur<span class="vh"> à Matthieu (site externe)</span></a></p>
+          <p class="e-meta">28 chapitres · 28 sermons · <a href="https://www.myopenbible.com/bible/intro/gty/mat" target="_blank" rel="noopener">introduction de MacArthur<span class="vh"> à Matthieu (site externe)</span></a></p>
           <p class="e-note"><span class="etiquette">Repères</span>Écrit par l'apôtre Matthieu (Lévi), ancien collecteur d'impôts, cet Évangile fait le pont entre l'Ancien et le Nouveau Testament en présentant Jésus comme le Roi messianique promis à Israël. Riche de cinq grands discours, du Sermon sur la montagne (ch. 5-7) jusqu'à la Grande Mission (28.18-20), il multiplie les citations prophétiques accomplies en Christ.</p>
           <div class="e-docs">
             <a class="btn btn--plein" href="Evangile/01%20-%20Matthieu/index.html"><span>Ouvrir l'étude<span class="vh"> de Matthieu</span></span></a>
@@ -1625,7 +1053,7 @@
             <h5 class="e-titre"><a href="Evangile/02%20-%20Marc/index.html">Marc<span class="vh"> : ouvrir l'étude</span></a></h5>
             <p class="e-serie">Le Serviteur souffrant venu servir et donner sa vie en rançon</p>
           </div>
-          <p class="e-meta">16 chapitres · 16 sermons · <a href="https://www.myopenbible.com/bible/intro/gty/mar">introduction de MacArthur<span class="vh"> à Marc (site externe)</span></a></p>
+          <p class="e-meta">16 chapitres · 16 sermons · <a href="https://www.myopenbible.com/bible/intro/gty/mar" target="_blank" rel="noopener">introduction de MacArthur<span class="vh"> à Marc (site externe)</span></a></p>
           <p class="e-note"><span class="etiquette">Repères</span>Rédigé par Jean-Marc, fils spirituel et interprète de Pierre (1 P 5.13), à Rome pour des lecteurs d'origine païenne, le plus bref des Évangiles met l'accent sur l'autorité souveraine de Jésus jusqu'à la confession de Pierre (8.29), puis sur sa mission de Serviteur souffrant venu servir et donner sa vie en rançon pour beaucoup (10.45) jusqu'au tombeau vide (16.1-8).</p>
           <div class="e-docs">
             <a class="btn btn--plein" href="Evangile/02%20-%20Marc/index.html"><span>Ouvrir l'étude<span class="vh"> de Marc</span></span></a>
@@ -1641,7 +1069,7 @@
             <h5 class="e-titre"><a href="Evangile/03%20-%20Luc/index.html">Luc<span class="vh"> : ouvrir l'étude</span></a></h5>
             <p class="e-serie">Le Fils de l&#x27;homme venu chercher et sauver ce qui était perdu</p>
           </div>
-          <p class="e-meta">24 chapitres · 24 sermons · <a href="https://www.myopenbible.com/bible/intro/gty/luk">introduction de MacArthur<span class="vh"> à Luc (site externe)</span></a></p>
+          <p class="e-meta">24 chapitres · 24 sermons · <a href="https://www.myopenbible.com/bible/intro/gty/luk" target="_blank" rel="noopener">introduction de MacArthur<span class="vh"> à Luc (site externe)</span></a></p>
           <p class="e-note"><span class="etiquette">Repères</span>Seul auteur non juif de l'Écriture, Luc mène des recherches exactes auprès des témoins oculaires (1.1-4), vraisemblablement durant les deux années de captivité de Paul à Césarée. Son Évangile met en récits la justification par la foi seule (18.14; 15.11-32) et l'universalité de l'invitation évangélique en pleine harmonie avec l'enseignement de Paul.</p>
           <div class="e-docs">
             <a class="btn btn--plein" href="Evangile/03%20-%20Luc/index.html"><span>Ouvrir l'étude<span class="vh"> de Luc</span></span></a>
@@ -1657,7 +1085,7 @@
             <h5 class="e-titre"><a href="Evangile/04%20-%20Jean/index.html">Jean<span class="vh"> : ouvrir l'étude</span></a></h5>
             <p class="e-serie">Jésus-Christ, le Fils de Dieu qui donne la vie</p>
           </div>
-          <p class="e-meta">21 chapitres · 21 sermons · <a href="https://www.myopenbible.com/bible/intro/gty/joh">introduction de MacArthur<span class="vh"> à Jean (site externe)</span></a></p>
+          <p class="e-meta">21 chapitres · 21 sermons · <a href="https://www.myopenbible.com/bible/intro/gty/joh" target="_blank" rel="noopener">introduction de MacArthur<span class="vh"> à Jean (site externe)</span></a></p>
           <p class="e-note"><span class="etiquette">Repères</span>Dernier des quatre Évangiles, composé à Éphèse par l'apôtre Jean dans sa vieillesse, il complète les Synoptiques par huit signes choisis, sept déclarations <span class="nw">« Je suis »</span> et des entretiens majeurs (Nicodème, la Samaritaine, le discours de la chambre haute). Son verset clé (Jean 20.30-31) en livre le but explicite : croire que Jésus est le Christ, le Fils de Dieu, pour recevoir la vie en son nom.</p>
           <div class="e-docs">
             <a class="btn btn--plein" href="Evangile/04%20-%20Jean/index.html"><span>Ouvrir l'étude<span class="vh"> de Jean</span></span></a>
@@ -1673,7 +1101,7 @@
             <h5 class="e-titre"><a href="Evangile/05%20-%20Actes/index.html">Actes<span class="vh"> : ouvrir l'étude</span></a></h5>
             <p class="e-serie">Les Actes du Saint-Esprit par les apôtres : de Jérusalem jusqu&#x27;aux extrémités de la terre</p>
           </div>
-          <p class="e-meta">28 chapitres · 28 sermons · <a href="https://www.myopenbible.com/bible/intro/gty/act">introduction de MacArthur<span class="vh"> aux Actes (site externe)</span></a></p>
+          <p class="e-meta">28 chapitres · 28 sermons · <a href="https://www.myopenbible.com/bible/intro/gty/act" target="_blank" rel="noopener">introduction de MacArthur<span class="vh"> aux Actes (site externe)</span></a></p>
           <p class="e-note"><span class="etiquette">Repères</span>Second tome de l'œuvre lucanienne (1.1), les Actes retracent la naissance de l'Église à la Pentecôte, le concile de Jérusalem réunissant Pierre, Jacques et Paul (ch. 15) et les voyages missionnaires jusqu'à la première captivité romaine (28.30-31) : ils fournissent le cadre historique qui relie Luc, Paul et Jacques.</p>
           <div class="e-docs">
             <a class="btn btn--plein" href="Evangile/05%20-%20Actes/index.html"><span>Ouvrir l'étude<span class="vh"> des Actes</span></span></a>
@@ -1684,7 +1112,7 @@
         </li>
         </ol>
       </section>
-      <section class="bloc" id="bloc-paul" aria-labelledby="bloc-paul-titre" data-groupe-filtrable>
+      <section class="bloc" id="bloc-paul" tabindex="-1" aria-labelledby="bloc-paul-titre" data-groupe-filtrable>
         <h4 class="bloc__titre" id="bloc-paul-titre"><span class="bloc__ch">06 à 18</span><span class="vh"> : </span><span class="bloc__nom">Épîtres de Paul</span></h4>
         <p class="bloc__intro">Les treize épîtres de l'apôtre Paul, rangées dans l'ordre canonique : les neuf lettres adressées aux Églises (de Romains à 2 Thessaloniciens), puis les quatre lettres adressées à des particuliers (de 1 Timothée à Philémon). Treize études complètes (quatre-vingt-sept sermons), éclairées par l'exégèse et la datation de John MacArthur.</p>
         <ol class="epitres" role="list">
@@ -1695,7 +1123,7 @@
             <h5 class="e-titre"><a href="Evangile/06%20-%20Romains/index.html">Romains<span class="vh"> : ouvrir l'étude</span></a></h5>
             <p class="e-serie">L&#x27;Évangile de Dieu : la révélation de la justice de Dieu par la foi pour le salut de quiconque croit</p>
           </div>
-          <p class="e-meta">16 chapitres · 16 sermons · <a href="https://www.myopenbible.com/bible/intro/gty/rom">introduction de MacArthur<span class="vh"> à Romains (site externe)</span></a></p>
+          <p class="e-meta">16 chapitres · 16 sermons · <a href="https://www.myopenbible.com/bible/intro/gty/rom" target="_blank" rel="noopener">introduction de MacArthur<span class="vh"> à Romains (site externe)</span></a></p>
           <p class="e-note"><span class="etiquette">Repères</span>Écrite de Corinthe à la fin du troisième voyage missionnaire, avant de porter la collecte à Jérusalem (15.25-26), cette épître expose méthodiquement l'Évangile de la justice de Dieu reçue par la foi seule (1.16-17), de la condamnation universelle jusqu'à la glorification et à la vie consacrée.</p>
           <div class="e-docs">
             <a class="btn btn--plein" href="Evangile/06%20-%20Romains/index.html"><span>Ouvrir l'étude<span class="vh"> de Romains</span></span></a>
@@ -1711,7 +1139,7 @@
             <h5 class="e-titre"><a href="Evangile/07%20-%201%20Corinthiens/index.html">1&nbsp;Corinthiens<span class="vh"> : ouvrir l'étude</span></a></h5>
             <p class="e-serie">Une Église appelée à être sainte : la sagesse de la croix, l&#x27;édification dans l&#x27;amour et le triomphe de la résurrection</p>
           </div>
-          <p class="e-meta">16 chapitres · 16 sermons · <a href="https://www.myopenbible.com/bible/intro/gty/1co">introduction de MacArthur<span class="vh"> à 1 Corinthiens (site externe)</span></a></p>
+          <p class="e-meta">16 chapitres · 16 sermons · <a href="https://www.myopenbible.com/bible/intro/gty/1co" target="_blank" rel="noopener">introduction de MacArthur<span class="vh"> à 1 Corinthiens (site externe)</span></a></p>
           <p class="e-note"><span class="etiquette">Repères</span>Écrite depuis Éphèse vers la fin du séjour de trois ans (16.8), l'épître répond aux divisions et aux désordres d'une assemblée charnelle en rappelant la sagesse de la croix (1.18-2.5), la sainteté du corps, l'usage ordonné des dons dans l'amour (ch. 12-14) et la certitude de la résurrection corporelle (ch. 15).</p>
           <div class="e-docs">
             <a class="btn btn--plein" href="Evangile/07%20-%201%20Corinthiens/index.html"><span>Ouvrir l'étude<span class="vh"> de 1 Corinthiens</span></span></a>
@@ -1727,7 +1155,7 @@
             <h5 class="e-titre"><a href="Evangile/08%20-%202%20Corinthiens/index.html">2&nbsp;Corinthiens<span class="vh"> : ouvrir l'étude</span></a></h5>
             <p class="e-serie">La gloire de la nouvelle alliance et la puissance de Christ dans la faiblesse d&#x27;un ministère intègre</p>
           </div>
-          <p class="e-meta">13 chapitres · 13 sermons · <a href="https://www.myopenbible.com/bible/intro/gty/2co">introduction de MacArthur<span class="vh"> à 2 Corinthiens (site externe)</span></a></p>
+          <p class="e-meta">13 chapitres · 13 sermons · <a href="https://www.myopenbible.com/bible/intro/gty/2co" target="_blank" rel="noopener">introduction de MacArthur<span class="vh"> à 2 Corinthiens (site externe)</span></a></p>
           <p class="e-note"><span class="etiquette">Repères</span>Rédigée depuis la Macédoine face aux faux apôtres infiltrés à Corinthe, la plus personnelle des lettres de Paul défend l'intégrité du ministère de la nouvelle alliance : un trésor porté dans des vases de terre (4.7), où la puissance de Christ s'accomplit dans la faiblesse (<span class="nw">« Ma</span> grâce te <span class="nw">suffit »</span>, 12.9).</p>
           <div class="e-docs">
             <a class="btn btn--plein" href="Evangile/08%20-%202%20Corinthiens/index.html"><span>Ouvrir l'étude<span class="vh"> de 2 Corinthiens</span></span></a>
@@ -1743,7 +1171,7 @@
             <h5 class="e-titre"><a href="Evangile/09%20-%20Galates/index.html">Galates<span class="vh"> : ouvrir l'étude</span></a></h5>
             <p class="e-serie">Aucun autre Évangile : la grâce qui affranchit</p>
           </div>
-          <p class="e-meta">6 chapitres · 6 sermons · <a href="https://www.myopenbible.com/bible/intro/gty/gal">introduction de MacArthur<span class="vh"> à Galates (site externe)</span></a></p>
+          <p class="e-meta">6 chapitres · 6 sermons · <a href="https://www.myopenbible.com/bible/intro/gty/gal" target="_blank" rel="noopener">introduction de MacArthur<span class="vh"> à Galates (site externe)</span></a></p>
           <p class="e-note"><span class="etiquette">Repères</span>Première lettre de Paul selon MacArthur, écrite contre les judaïsants qui voulaient imposer la circoncision aux croyants païens. L'apôtre y défend son apostolat reçu directement de Christ (ch. 1-2), démontre la justification par la foi seule sans les œuvres de la loi (ch. 3-4) et déploie la liberté chrétienne vécue par l'Esprit (ch. 5-6).</p>
           <div class="e-docs">
             <a class="btn btn--plein" href="Evangile/09%20-%20Galates/index.html"><span>Ouvrir l'étude<span class="vh"> de Galates</span></span></a>
@@ -1759,7 +1187,7 @@
             <h5 class="e-titre"><a href="Evangile/10%20-%20%C3%89ph%C3%A9siens/index.html">Éphésiens<span class="vh"> : ouvrir l'étude</span></a></h5>
             <p class="e-serie">Les richesses insondables de Christ</p>
           </div>
-          <p class="e-meta">6 chapitres · 6 sermons · <a href="https://www.myopenbible.com/bible/intro/gty/eph">introduction de MacArthur<span class="vh"> à Éphésiens (site externe)</span></a></p>
+          <p class="e-meta">6 chapitres · 6 sermons · <a href="https://www.myopenbible.com/bible/intro/gty/eph" target="_blank" rel="noopener">introduction de MacArthur<span class="vh"> à Éphésiens (site externe)</span></a></p>
           <p class="e-note"><span class="etiquette">Le testament spirituel et l'Église universelle</span>Les manuscrits les plus anciens (P46, Vaticanus, Sinaïticus) omettent les mots <span class="nw">« à Éphèse »</span> (1.1) : il s'agit d'une lettre circulaire, envoyée aux Églises de la province d'Asie par Tychique. Son thème est la réalité et la gloire de l'Église, corps du Christ : en Christ, le mur de séparation entre Juifs et païens est abattu pour former <span class="nw">« un seul</span> homme <span class="nw">nouveau »</span> (2.14-15).</p>
           <div class="e-docs">
             <a class="btn btn--plein" href="Evangile/10%20-%20%C3%89ph%C3%A9siens/index.html"><span>Ouvrir l'étude<span class="vh"> d'Éphésiens</span></span></a>
@@ -1775,7 +1203,7 @@
             <h5 class="e-titre"><a href="Evangile/11%20-%20Philippiens/index.html">Philippiens<span class="vh"> : ouvrir l'étude</span></a></h5>
             <p class="e-serie">La joie de l&#x27;Évangile en Jésus-Christ</p>
           </div>
-          <p class="e-meta">4 chapitres · 4 sermons · <a href="https://www.myopenbible.com/bible/intro/gty/phi">introduction de MacArthur<span class="vh"> à Philippiens (site externe)</span></a></p>
+          <p class="e-meta">4 chapitres · 4 sermons · <a href="https://www.myopenbible.com/bible/intro/gty/phi" target="_blank" rel="noopener">introduction de MacArthur<span class="vh"> à Philippiens (site externe)</span></a></p>
           <p class="e-note"><span class="etiquette">La joie dans la souffrance</span>Lettre de remerciement à la première Église fondée par Paul en Europe, après le don apporté par Épaphrodite (4.18). Malgré ses chaînes, Paul constate que sa captivité a contribué aux progrès de l'Évangile (1.12-14) et appelle avec insistance à la joie (4.4), dans l'incertitude de l'issue de son procès. Au cœur de la lettre, l'hymne de 2.5-11 décrit l'abaissement du Christ : lui qui était de condition divine s'est dépouillé lui-même jusqu'à la mort de la croix, modèle d'humilité pour les croyants.</p>
           <div class="e-docs">
             <a class="btn btn--plein" href="Evangile/11%20-%20Philippiens/index.html"><span>Ouvrir l'étude<span class="vh"> de Philippiens</span></span></a>
@@ -1791,7 +1219,7 @@
             <h5 class="e-titre"><a href="Evangile/12%20-%20Colossiens/index.html">Colossiens<span class="vh"> : ouvrir l'étude</span></a></h5>
             <p class="e-serie">La prééminence et la suffisance absolue de Jésus-Christ</p>
           </div>
-          <p class="e-meta">4 chapitres · 4 sermons · <a href="https://www.myopenbible.com/bible/intro/gty/col">introduction de MacArthur<span class="vh"> à Colossiens (site externe)</span></a></p>
+          <p class="e-meta">4 chapitres · 4 sermons · <a href="https://www.myopenbible.com/bible/intro/gty/col" target="_blank" rel="noopener">introduction de MacArthur<span class="vh"> à Colossiens (site externe)</span></a></p>
           <p class="e-note"><span class="etiquette">La souveraineté cosmique du Christ</span>Contre un syncrétisme mêlant philosophie spéculative grecque (proto-gnosticisme), rites juifs (circoncision, sabbats, lois alimentaires) et culte des anges, ces puissances spirituelles intermédiaires, Paul proclame la prééminence absolue de Jésus-Christ : en lui habite corporellement toute la plénitude de la divinité (2.9); il a dépouillé les dominations et les autorités et les a livrées en spectacle par la croix (2.15). Le croyant a tout pleinement en lui, ce qui rend inutiles les pratiques ascétiques et le mépris du corps (2.23).</p>
           <div class="e-docs">
             <a class="btn btn--plein" href="Evangile/12%20-%20Colossiens/index.html"><span>Ouvrir l'étude<span class="vh"> de Colossiens</span></span></a>
@@ -1807,7 +1235,7 @@
             <h5 class="e-titre"><a href="Evangile/13%20-%201%20Thessaloniciens/index.html">1&nbsp;Thessaloniciens<span class="vh"> : ouvrir l'étude</span></a></h5>
             <p class="e-serie">Une Église exemplaire : foi agissante, sainteté progressive et espérance du retour de Christ</p>
           </div>
-          <p class="e-meta">5 chapitres · 5 sermons · <a href="https://www.myopenbible.com/bible/intro/gty/1th">introduction de MacArthur<span class="vh"> à 1 Thessaloniciens (site externe)</span></a></p>
+          <p class="e-meta">5 chapitres · 5 sermons · <a href="https://www.myopenbible.com/bible/intro/gty/1th" target="_blank" rel="noopener">introduction de MacArthur<span class="vh"> à 1 Thessaloniciens (site externe)</span></a></p>
           <p class="e-note"><span class="etiquette">Repères</span>Écrite de Corinthe durant le deuxième voyage, peu après la fondation de l'Église de Thessalonique (Ac 17.1-10). Paul y montre la tendresse maternelle que l'Esprit a mise en lui pour ses convertis (2.7-8).</p>
           <div class="e-docs">
             <a class="btn btn--plein" href="Evangile/13%20-%201%20Thessaloniciens/index.html"><span>Ouvrir l'étude<span class="vh"> de 1 Thessaloniciens</span></span></a>
@@ -1823,7 +1251,7 @@
             <h5 class="e-titre"><a href="Evangile/14%20-%202%20Thessaloniciens/index.html">2&nbsp;Thessaloniciens<span class="vh"> : ouvrir l'étude</span></a></h5>
             <p class="e-serie">La consolation dans l&#x27;épreuve, la vérité sur le jour du Seigneur et la marche ordonnée des élus</p>
           </div>
-          <p class="e-meta">3 chapitres · 3 sermons · <a href="https://www.myopenbible.com/bible/intro/gty/2th">introduction de MacArthur<span class="vh"> à 2 Thessaloniciens (site externe)</span></a></p>
+          <p class="e-meta">3 chapitres · 3 sermons · <a href="https://www.myopenbible.com/bible/intro/gty/2th" target="_blank" rel="noopener">introduction de MacArthur<span class="vh"> à 2 Thessaloniciens (site externe)</span></a></p>
           <p class="e-note"><span class="etiquette">Repères</span>Écrite peu après la première, toujours de Corinthe, au cours du même voyage, pour une Église persécutée et troublée au sujet du jour du Seigneur.</p>
           <div class="e-docs">
             <a class="btn btn--plein" href="Evangile/14%20-%202%20Thessaloniciens/index.html"><span>Ouvrir l'étude<span class="vh"> de 2 Thessaloniciens</span></span></a>
@@ -1839,7 +1267,7 @@
             <h5 class="e-titre"><a href="Evangile/15%20-%201%20Timoth%C3%A9e/index.html">1&nbsp;Timothée<span class="vh"> : ouvrir l'étude</span></a></h5>
             <p class="e-serie">La conduite dans la maison de Dieu : saine doctrine, piété et conducteurs qualifiés</p>
           </div>
-          <p class="e-meta">6 chapitres · 6 sermons · <a href="https://www.myopenbible.com/bible/intro/gty/1ti">introduction de MacArthur<span class="vh"> à 1 Timothée (site externe)</span></a></p>
+          <p class="e-meta">6 chapitres · 6 sermons · <a href="https://www.myopenbible.com/bible/intro/gty/1ti" target="_blank" rel="noopener">introduction de MacArthur<span class="vh"> à 1 Timothée (site externe)</span></a></p>
           <p class="e-note"><span class="etiquette">Repères</span>Écrite depuis la Macédoine après la première captivité romaine à Timothée resté à Éphèse (1.3), cette première épître pastorale enseigne comment se conduire dans la maison de Dieu (3.15) : combattre les faux docteurs, ordonner le culte public et établir des anciens et des diacres qualifiés.</p>
           <div class="e-docs">
             <a class="btn btn--plein" href="Evangile/15%20-%201%20Timoth%C3%A9e/index.html"><span>Ouvrir l'étude<span class="vh"> de 1 Timothée</span></span></a>
@@ -1855,7 +1283,7 @@
             <h5 class="e-titre"><a href="Evangile/16%20-%202%20Timoth%C3%A9e/index.html">2&nbsp;Timothée<span class="vh"> : ouvrir l'étude</span></a></h5>
             <p class="e-serie">Le testament de Paul : fortifie-toi, garde le dépôt et prêche la parole</p>
           </div>
-          <p class="e-meta">4 chapitres · 4 sermons · <a href="https://www.myopenbible.com/bible/intro/gty/2ti">introduction de MacArthur<span class="vh"> à 2 Timothée (site externe)</span></a></p>
+          <p class="e-meta">4 chapitres · 4 sermons · <a href="https://www.myopenbible.com/bible/intro/gty/2ti" target="_blank" rel="noopener">introduction de MacArthur<span class="vh"> à 2 Timothée (site externe)</span></a></p>
           <p class="e-note"><span class="etiquette">Le testament spirituel</span>Dernière lettre de Paul, écrite d'un cachot romain sous Néron, à l'approche de son exécution. Il y réclame le manteau laissé à Troas (4.13), s'y dit abandonné de presque tous (1.15; 4.10), sauf de Luc (4.11) et d'Onésiphore (1.16-17), et y achève sa course en gardant la foi (4.7-8).</p>
           <div class="e-docs">
             <a class="btn btn--plein" href="Evangile/16%20-%202%20Timoth%C3%A9e/index.html"><span>Ouvrir l'étude<span class="vh"> de 2 Timothée</span></span></a>
@@ -1871,7 +1299,7 @@
             <h5 class="e-titre"><a href="Evangile/17%20-%20Tite/index.html">Tite<span class="vh"> : ouvrir l'étude</span></a></h5>
             <p class="e-serie">Orner la doctrine de Dieu notre Sauveur dans un monde païen</p>
           </div>
-          <p class="e-meta">3 chapitres · 3 sermons · <a href="https://www.myopenbible.com/bible/intro/gty/tit">introduction de MacArthur<span class="vh"> à Tite (site externe)</span></a></p>
+          <p class="e-meta">3 chapitres · 3 sermons · <a href="https://www.myopenbible.com/bible/intro/gty/tit" target="_blank" rel="noopener">introduction de MacArthur<span class="vh"> à Tite (site externe)</span></a></p>
           <p class="e-note"><span class="etiquette">Repères</span>Adressée à Tite laissé en Crète pour mettre en ordre ce qui reste à régler et établir des anciens dans chaque ville (1.5), l'épître montre comment la grâce salvatrice de Dieu enseigne à vivre dans la piété et les bonnes œuvres afin d'orner en toutes choses la doctrine de Dieu notre Sauveur (2.10-14).</p>
           <div class="e-docs">
             <a class="btn btn--plein" href="Evangile/17%20-%20Tite/index.html"><span>Ouvrir l'étude<span class="vh"> de Tite</span></span></a>
@@ -1887,7 +1315,7 @@
             <h5 class="e-titre"><a href="Evangile/18%20-%20Phil%C3%A9mon/index.html">Philémon<span class="vh"> : ouvrir l'étude</span></a></h5>
             <p class="e-serie">Une leçon vivante de pardon : de l&#x27;esclave fugitif au frère bien-aimé</p>
           </div>
-          <p class="e-meta">1 chapitre · 1 sermon · <a href="https://www.myopenbible.com/bible/intro/gty/phm">introduction de MacArthur<span class="vh"> à Philémon (site externe)</span></a></p>
+          <p class="e-meta">1 chapitre · 1 sermon · <a href="https://www.myopenbible.com/bible/intro/gty/phm" target="_blank" rel="noopener">introduction de MacArthur<span class="vh"> à Philémon (site externe)</span></a></p>
           <p class="e-note"><span class="etiquette">L'esclavage miné à la racine</span>Onésime, esclave fugitif qui avait volé son maître Philémon à Colosses, rencontre Paul à Rome et se convertit. Alors que le droit romain permettait de punir de mort l'esclave fugitif, Paul le renvoie à Philémon en demandant de l'accueillir <span class="nw">« comme</span> un frère <span class="nw">bien-aimé »</span> (v. 16), et même comme l'apôtre lui-même. Par cette fraternité chrétienne, il attaque à la racine une institution qui comptait quelque 60 millions d'esclaves dans l'Empire.</p>
           <div class="e-docs">
             <a class="btn btn--plein" href="Evangile/18%20-%20Phil%C3%A9mon/index.html"><span>Ouvrir l'étude<span class="vh"> de Philémon</span></span></a>
@@ -1898,7 +1326,7 @@
         </li>
         </ol>
       </section>
-      <section class="bloc" id="bloc-generales" aria-labelledby="bloc-generales-titre" data-groupe-filtrable>
+      <section class="bloc" id="bloc-generales" tabindex="-1" aria-labelledby="bloc-generales-titre" data-groupe-filtrable>
         <h4 class="bloc__titre" id="bloc-generales-titre"><span class="bloc__ch">19 à 26</span><span class="vh"> : </span><span class="bloc__nom">Épîtres générales</span></h4>
         <p class="bloc__intro">De l'épître aux Hébreux à celle de Jude, ces huit lettres s'adressent à des assemblées dispersées ou à l'ensemble des croyants pour affermir leur foi face aux épreuves, aux persécutions et aux faux enseignements. Huit études complètes (trente-quatre sermons), qui achèvent l'ensemble des épîtres du Nouveau Testament.</p>
         <ol class="epitres" role="list">
@@ -1909,7 +1337,7 @@
             <h5 class="e-titre"><a href="Evangile/19%20-%20H%C3%A9breux/index.html">Hébreux<span class="vh"> : ouvrir l'étude</span></a></h5>
             <p class="e-serie">Jésus-Christ souverainement supérieur</p>
           </div>
-          <p class="e-meta">13 chapitres · 13 sermons · <a href="https://www.myopenbible.com/bible/intro/gty/heb">introduction de MacArthur<span class="vh"> à Hébreux (site externe)</span></a></p>
+          <p class="e-meta">13 chapitres · 13 sermons · <a href="https://www.myopenbible.com/bible/intro/gty/heb" target="_blank" rel="noopener">introduction de MacArthur<span class="vh"> à Hébreux (site externe)</span></a></p>
           <p class="e-note"><span class="etiquette">Auteur et date</span>Rédigée avant la destruction du temple de Jérusalem en 70 par un auteur anonyme du cercle apostolique proche de Timothée (13.23-24), l'épître démontre à des judéo-chrétiens tentés de revenir au judaïsme la supériorité absolue et définitive de Jésus-Christ, souverain sacrificateur d'une alliance meilleure.</p>
           <div class="e-docs">
             <a class="btn btn--plein" href="Evangile/19%20-%20H%C3%A9breux/index.html"><span>Ouvrir l'étude<span class="vh"> d'Hébreux</span></span></a>
@@ -1925,7 +1353,7 @@
             <h5 class="e-titre"><a href="Evangile/20%20-%20Jacques/index.html">Jacques<span class="vh"> : ouvrir l'étude</span></a></h5>
             <p class="e-serie">La foi vivante à l&#x27;épreuve : discerner la vraie régénération de la profession morte</p>
           </div>
-          <p class="e-meta">5 chapitres · 5 sermons · <a href="https://www.myopenbible.com/bible/intro/gty/jas">introduction de MacArthur<span class="vh"> à Jacques (site externe)</span></a></p>
+          <p class="e-meta">5 chapitres · 5 sermons · <a href="https://www.myopenbible.com/bible/intro/gty/jas" target="_blank" rel="noopener">introduction de MacArthur<span class="vh"> à Jacques (site externe)</span></a></p>
           <p class="e-note"><span class="etiquette">Le pilier de Jérusalem et la foi vivante</span>Frère du Seigneur converti par l'apparition du Ressuscité (1 Co 15.7), Jacques le Juste accueillit Saul dès sa première montée à Jérusalem (Ga 1.19), lui tendit la main d'association comme <span class="nw">« colonne »</span> (Ga 2.9) et présida la conférence de 49 (Ac 15.13-21). Première lettre rédigée du Nouveau Testament, son épître ouvre les épîtres générales après Hébreux et complète la justification par la foi seule prêchée par Paul en éprouvant la foi authentique par ses œuvres (2.14-26).</p>
           <div class="e-docs">
             <a class="btn btn--plein" href="Evangile/20%20-%20Jacques/index.html"><span>Ouvrir l'étude<span class="vh"> de Jacques</span></span></a>
@@ -1941,7 +1369,7 @@
             <h5 class="e-titre"><a href="Evangile/21%20-%201%20Pierre/index.html">1&nbsp;Pierre<span class="vh"> : ouvrir l'étude</span></a></h5>
             <p class="e-serie">Triompher dans la souffrance : la grâce véritable de Dieu pour les étrangers et voyageurs</p>
           </div>
-          <p class="e-meta">5 chapitres · 5 sermons · <a href="https://www.myopenbible.com/bible/intro/gty/1pe">introduction de MacArthur<span class="vh"> à 1 Pierre (site externe)</span></a></p>
+          <p class="e-meta">5 chapitres · 5 sermons · <a href="https://www.myopenbible.com/bible/intro/gty/1pe" target="_blank" rel="noopener">introduction de MacArthur<span class="vh"> à 1 Pierre (site externe)</span></a></p>
           <p class="e-note"><span class="etiquette">Repères</span>Adressée par l'apôtre Pierre aux croyants dispersés en Asie Mineure au moment où s'élève la persécution de Néron, l'épître fortifie l'espérance vivante des élus et les appelle à une conduite sainte au milieu de la souffrance. Elle fonde la soumission, l'endurance et le service sur l'exemple du Christ souffrant et sur la gloire à venir.</p>
           <div class="e-docs">
             <a class="btn btn--plein" href="Evangile/21%20-%201%20Pierre/index.html"><span>Ouvrir l'étude<span class="vh"> de 1 Pierre</span></span></a>
@@ -1957,7 +1385,7 @@
             <h5 class="e-titre"><a href="Evangile/22%20-%202%20Pierre/index.html">2&nbsp;Pierre<span class="vh"> : ouvrir l'étude</span></a></h5>
             <p class="e-serie">Connaître pour tenir ferme : le testament de Pierre face aux faux docteurs et jusqu&#x27;au jour de Dieu</p>
           </div>
-          <p class="e-meta">3 chapitres · 3 sermons · <a href="https://www.myopenbible.com/bible/intro/gty/2pe">introduction de MacArthur<span class="vh"> à 2 Pierre (site externe)</span></a></p>
+          <p class="e-meta">3 chapitres · 3 sermons · <a href="https://www.myopenbible.com/bible/intro/gty/2pe" target="_blank" rel="noopener">introduction de MacArthur<span class="vh"> à 2 Pierre (site externe)</span></a></p>
           <p class="e-note"><span class="etiquette">Repères</span>Testament spirituel de Pierre rédigé peu avant son martyre, cette seconde lettre exhorte les croyants à croître dans la connaissance de Christ et à s'appuyer sur la parole prophétique inspirée (1.19-21). Elle met vivement en garde contre les faux docteurs et les moqueurs qui nient la certitude du retour du Seigneur et du jugement final.</p>
           <div class="e-docs">
             <a class="btn btn--plein" href="Evangile/22%20-%202%20Pierre/index.html"><span>Ouvrir l'étude<span class="vh"> de 2 Pierre</span></span></a>
@@ -1973,7 +1401,7 @@
             <h5 class="e-titre"><a href="Evangile/23%20-%201%20Jean/index.html">1&nbsp;Jean<span class="vh"> : ouvrir l'étude</span></a></h5>
             <p class="e-serie">Les certitudes de la vie éternelle : discerner la communion véritable avec Dieu par la vérité, la justice et l&#x27;amour</p>
           </div>
-          <p class="e-meta">5 chapitres · 5 sermons · <a href="https://www.myopenbible.com/bible/intro/gty/1jn">introduction de MacArthur<span class="vh"> à 1 Jean (site externe)</span></a></p>
+          <p class="e-meta">5 chapitres · 5 sermons · <a href="https://www.myopenbible.com/bible/intro/gty/1jn" target="_blank" rel="noopener">introduction de MacArthur<span class="vh"> à 1 Jean (site externe)</span></a></p>
           <p class="e-note"><span class="etiquette">Repères</span>Écrite depuis Éphèse contre les premiers courants gnostiques qui niaient la pleine incarnation du Fils de Dieu, la première épître de Jean offre aux croyants les critères objectifs de la vie éternelle (5.13). Elle associe indissociablement la vérité doctrinale sur Christ, l'obéissance morale et l'amour fraternel.</p>
           <div class="e-docs">
             <a class="btn btn--plein" href="Evangile/23%20-%201%20Jean/index.html"><span>Ouvrir l'étude<span class="vh"> de 1 Jean</span></span></a>
@@ -1989,7 +1417,7 @@
             <h5 class="e-titre"><a href="Evangile/24%20-%202%20Jean/index.html">2&nbsp;Jean<span class="vh"> : ouvrir l'étude</span></a></h5>
             <p class="e-serie">Vivre dans la vérité : les frontières bibliques de l&#x27;amour et de l&#x27;hospitalité</p>
           </div>
-          <p class="e-meta">1 chapitre · 1 sermon · <a href="https://www.myopenbible.com/bible/intro/gty/2jn">introduction de MacArthur<span class="vh"> à 2 Jean (site externe)</span></a></p>
+          <p class="e-meta">1 chapitre · 1 sermon · <a href="https://www.myopenbible.com/bible/intro/gty/2jn" target="_blank" rel="noopener">introduction de MacArthur<span class="vh"> à 2 Jean (site externe)</span></a></p>
           <p class="e-note"><span class="etiquette">Repères</span>Brève lettre adressée par l'apôtre Jean (<span class="nw">« l'ancien »</span>) à une croyante et à ses enfants, elle relie la marche dans la vérité au commandement de l'amour mutuel. Elle recommande le discernement doctrinal : refuser l'hospitalité et l'appui aux séducteurs qui n'apportent pas la doctrine de Christ.</p>
           <div class="e-docs">
             <a class="btn btn--plein" href="Evangile/24%20-%202%20Jean/index.html"><span>Ouvrir l'étude<span class="vh"> de 2 Jean</span></span></a>
@@ -2005,7 +1433,7 @@
             <h5 class="e-titre"><a href="Evangile/25%20-%203%20Jean/index.html">3&nbsp;Jean<span class="vh"> : ouvrir l'étude</span></a></h5>
             <p class="e-serie">Amis et ennemis dans l&#x27;Église : l&#x27;hospitalité fidèle au service de la vérité</p>
           </div>
-          <p class="e-meta">1 chapitre · 1 sermon · <a href="https://www.myopenbible.com/bible/intro/gty/3jn">introduction de MacArthur<span class="vh"> à 3 Jean (site externe)</span></a></p>
+          <p class="e-meta">1 chapitre · 1 sermon · <a href="https://www.myopenbible.com/bible/intro/gty/3jn" target="_blank" rel="noopener">introduction de MacArthur<span class="vh"> à 3 Jean (site externe)</span></a></p>
           <p class="e-note"><span class="etiquette">Repères</span>Complément pratique de 2 Jean, cette lettre personnelle félicite Gaïus pour son hospitalité fidèle envers les missionnaires itinérants de l'Évangile. Elle contraste sa fidélité et le bon témoignage de Démétrius avec l'orgueil autoritaire de Diotrèphe, qui cherche la première place dans l'Église.</p>
           <div class="e-docs">
             <a class="btn btn--plein" href="Evangile/25%20-%203%20Jean/index.html"><span>Ouvrir l'étude<span class="vh"> de 3 Jean</span></span></a>
@@ -2021,7 +1449,7 @@
             <h5 class="e-titre"><a href="Evangile/26%20-%20Jude/index.html">Jude<span class="vh"> : ouvrir l'étude</span></a></h5>
             <p class="e-serie">Combattre pour la foi transmise une fois pour toutes : sécurité des rachetés et démasquage des apostats</p>
           </div>
-          <p class="e-meta">1 chapitre · 1 sermon · <a href="https://www.myopenbible.com/bible/intro/gty/jde">introduction de MacArthur<span class="vh"> à Jude (site externe)</span></a></p>
+          <p class="e-meta">1 chapitre · 1 sermon · <a href="https://www.myopenbible.com/bible/intro/gty/jde" target="_blank" rel="noopener">introduction de MacArthur<span class="vh"> à Jude (site externe)</span></a></p>
           <p class="e-note"><span class="etiquette">Repères</span>Frère de Jacques et demi-frère du Seigneur, Jude appelle les croyants à <span class="nw">« combattre</span> pour la foi qui a été transmise aux saints une fois pour <span class="nw">toutes »</span> (v. 3). Reprenant les avertissements de 2 Pierre contre les apostats infiltrés dans l'Église, il s'achève par l'une des plus hautes doxologies de l'Écriture (v. 24-25).</p>
           <div class="e-docs">
             <a class="btn btn--plein" href="Evangile/26%20-%20Jude/index.html"><span>Ouvrir l'étude<span class="vh"> de Jude</span></span></a>
@@ -2032,7 +1460,7 @@
         </li>
         </ol>
       </section>
-      <section class="bloc" id="bloc-apocalypse" aria-labelledby="bloc-apocalypse-titre" data-groupe-filtrable>
+      <section class="bloc" id="bloc-apocalypse" tabindex="-1" aria-labelledby="bloc-apocalypse-titre" data-groupe-filtrable>
         <h4 class="bloc__titre" id="bloc-apocalypse-titre"><span class="bloc__ch">27</span><span class="vh"> : </span><span class="bloc__nom">Apocalypse</span></h4>
         <p class="bloc__intro">Dernier livre de la Bible, la révélation prophétique confiée à Jean clôt le canon en dévoilant le triomphe final de Jésus-Christ, le jugement du mal et l'établissement des nouveaux cieux et de la nouvelle terre. Une étude complète (vingt-deux sermons), achevant les vingt-sept livres du Nouveau Testament.</p>
         <ol class="epitres" role="list">
@@ -2043,7 +1471,7 @@
             <h5 class="e-titre"><a href="Evangile/27%20-%20Apocalypse/index.html">Apocalypse<span class="vh"> : ouvrir l'étude</span></a></h5>
             <p class="e-serie">La révélation de Jésus-Christ, Roi des rois qui revient régner</p>
           </div>
-          <p class="e-meta">22 chapitres · 22 sermons · <a href="https://www.myopenbible.com/bible/intro/gty/rev">introduction de MacArthur<span class="vh"> à l'Apocalypse (site externe)</span></a></p>
+          <p class="e-meta">22 chapitres · 22 sermons · <a href="https://www.myopenbible.com/bible/intro/gty/rev" target="_blank" rel="noopener">introduction de MacArthur<span class="vh"> à l'Apocalypse (site externe)</span></a></p>
           <p class="e-note"><span class="etiquette">Repères</span>Reçue par l'apôtre Jean durant son exil sur l'île de Patmos, l'Apocalypse s'ouvre par la vision du Christ glorifié et ses sept lettres aux Églises d'Asie Mineure (ch. 1-3). Elle déroule ensuite les jugements souverains de Dieu, le retour visible du Roi des rois, le règne millénaire et la Jérusalem céleste où Dieu habitera éternellement avec son peuple.</p>
           <div class="e-docs">
             <a class="btn btn--plein" href="Evangile/27%20-%20Apocalypse/index.html"><span>Ouvrir l'étude<span class="vh"> de l'Apocalypse</span></span></a>
@@ -2063,7 +1491,7 @@
 <footer class="footer" id="pied">
   <div class="logos">
     <a href="https://www.ebcharlesbourg.com/" target="_blank" rel="noopener" aria-label="Site de l'Église Baptiste de Charlesbourg">
-      <img class="footer__logo" src="CoramDeo/LogoEBC.avif" width="336" height="506" alt="" decoding="async" loading="lazy">
+      <img class="hero__logo footer__logo" src="CoramDeo/LogoEBC.avif" width="336" height="506" alt="" decoding="async" loading="lazy">
     </a>
     <a href="https://ftscriptura.com/" target="_blank" rel="noopener" aria-label="Faculté de Théologie Scriptura">
       <img class="logos__fts" src="CoramDeo/LogoScriptura.webp" width="600" height="216" alt="" decoding="async" loading="lazy">
@@ -2084,197 +1512,9 @@
   <p class="footer__sdg" lang="la">Soli Deo Gloria</p>
 </footer>
 
-<script>
-(function(){
-  /* 1. Barre de progression de lecture */
-  var progress = document.getElementById('progress');
-  function updateProgress(){
-    if (!progress) return;
-    var h = document.documentElement;
-    var max = h.scrollHeight - h.clientHeight;
-    var pct = max > 0 ? Math.min(100, Math.max(0, (window.pageYOffset || h.scrollTop || 0) / max * 100)) : 0;
-    progress.style.width = pct.toFixed(2) + '%';
-  }
-
-  /* 2. Suivi de la section courante (aria-current="location") dans la barre collante */
-  var barre = document.querySelector('.ss-bar');
-  var navLinks = {};
-  if (barre) {
-    [].forEach.call(barre.querySelectorAll('.ss-bar__links a[href^="#"]'), function(a){
-      navLinks[a.getAttribute('href').slice(1)] = a;
-    });
-  }
-  var navZones = [].slice.call(document.querySelectorAll('[data-nav]'));
-  var currentLink = barre ? barre.querySelector('.ss-bar__links a[aria-current="location"]') : null;
-
-  function setCurrentNav(id){
-    var target = (id && navLinks[id]) ? navLinks[id] : navLinks['haut'] || null;
-    if (target === currentLink) return;
-    if (currentLink) currentLink.removeAttribute('aria-current');
-    if (target) target.setAttribute('aria-current', 'location');
-    currentLink = target;
-  }
-
-  function updateActiveNav(){
-    if (!navZones.length) return;
-    var threshold = Math.max(120, Math.round(window.innerHeight * 0.28));
-    var chosen = 'haut';
-    var h = document.documentElement;
-    var nearBottom = (window.pageYOffset + window.innerHeight) >= (h.scrollHeight - 40);
-    if (nearBottom) {
-      chosen = navZones[navZones.length - 1].getAttribute('data-nav');
-    } else {
-      for (var i = 0; i < navZones.length; i++) {
-        var z = navZones[i];
-        if (z.classList.contains('is-hidden')) continue;
-        var rect = z.getBoundingClientRect();
-        if (rect.top <= threshold) {
-          chosen = z.getAttribute('data-nav');
-        }
-      }
-    }
-    setCurrentNav(chosen);
-  }
-
-  var ticking = false;
-  function onScroll(){
-    if (ticking) return;
-    ticking = true;
-    window.requestAnimationFrame(function(){
-      updateProgress();
-      updateActiveNav();
-      ticking = false;
-    });
-  }
-  window.addEventListener('scroll', onScroll, {passive: true});
-  window.addEventListener('resize', onScroll, {passive: true});
-  updateProgress();
-  updateActiveNav();
-
-  /* 3. Recherche et filtrage instantané (amélioration progressive) */
-  var input = document.getElementById('filtre-texte');
-  var clearBtn = document.getElementById('filtre-effacer');
-  var statusEl = document.getElementById('recherche-statut');
-  var poleBtns = [].slice.call(document.querySelectorAll('[data-pole-filtre]'));
-  var items = [].slice.call(document.querySelectorAll('[data-filtrable]'));
-  var groupes = [].slice.call(document.querySelectorAll('[data-groupe-filtrable]'));
-
-  function normaliser(s){
-    if (!s) return '';
-    var t = s.toLowerCase().replace(/œ/g, 'oe').replace(/æ/g, 'ae');
-    if (t.normalize) t = t.normalize('NFD').replace(/[\u0300-\u036f]/g, '');
-    return t.replace(/\s+/g, ' ').trim();
-  }
-
-  var indexItems = items.map(function(el){
-    return {
-      el: el,
-      pole: el.getAttribute('data-pole') || '',
-      texte: normaliser((el.getAttribute('data-search') || '') + ' ' + (el.textContent || ''))
-    };
-  });
-
-  var activePole = 'tous';
-  var poleLabels = {
-    'tous': 'tous les pôles',
-    'vision-mission': 'Vision et Mission',
-    'fondations-at': 'Fondations et Ancien Testament',
-    'coramdeo-nt': 'Nouveau Testament · Coram Deo',
-    'evangile': 'Nouveau Testament · Évangile'
-  };
-
-  function applyFilter(){
-    var q = normaliser(input ? input.value : '');
-    var tokens = q ? q.split(' ') : [];
-    var visible = 0;
-
-    for (var i = 0; i < indexItems.length; i++) {
-      var it = indexItems[i];
-      var matchPole = (activePole === 'tous') || (it.pole === activePole);
-      var matchText = true;
-      for (var t = 0; t < tokens.length; t++) {
-        if (it.texte.indexOf(tokens[t]) === -1) {
-          matchText = false;
-          break;
-        }
-      }
-      var show = matchPole && matchText;
-      it.el.classList.toggle('is-hidden', !show);
-      if (show) visible++;
-    }
-
-    /* Masquer les sous-groupes, sections et poles vides lorsqu'un filtre est actif */
-    var filtrageActif = (activePole !== 'tous') || (tokens.length > 0);
-    for (var g = 0; g < groupes.length; g++) {
-      var grp = groupes[g];
-      if (!filtrageActif) {
-        grp.classList.remove('is-hidden');
-      } else {
-        var hasVisible = grp.querySelector('[data-filtrable]:not(.is-hidden)') !== null;
-        grp.classList.toggle('is-hidden', !hasVisible);
-      }
-    }
-    var conteneurs = [].slice.call(document.querySelectorAll('#peregrination, #coramdeo-nt, #coram-deo, #evangile'));
-    for (var c = 0; c < conteneurs.length; c++) {
-      var box = conteneurs[c];
-      if (!filtrageActif) {
-        box.classList.remove('is-hidden');
-      } else {
-        var hasVis = box.querySelector('[data-filtrable]:not(.is-hidden)') !== null;
-        box.classList.toggle('is-hidden', !hasVis);
-      }
-    }
-    var apercuSec = document.getElementById('apercu');
-    if (apercuSec) {
-      apercuSec.classList.toggle('is-hidden', filtrageActif);
-    }
-
-    if (clearBtn) {
-      clearBtn.classList.toggle('is-hidden', !q && activePole === 'tous');
-    }
-
-    if (statusEl) {
-      if (!filtrageActif) {
-        statusEl.innerHTML = '<strong>' + items.length + ' fiches affichées</strong> : 4 traités Vision, 4 parcours Mission, 5 documents d\'Avant-propos, 3 séries AT, 27 livres NT (Coram Deo) et 27 études NT (Évangile).';
-      } else if (visible === 0) {
-        statusEl.innerHTML = '<strong>Aucune fiche ne correspond</strong> à cette recherche dans ' + (poleLabels[activePole] || 'ce pôle') + '. Utilisez le bouton Effacer pour tout réafficher.';
-      } else {
-        var pluriel = visible > 1 ? ' fiches correspondantes' : ' fiche correspondante';
-        var suffixe = q ? ' pour « ' + (input.value.replace(/</g, '&lt;').replace(/>/g, '&gt;')) + ' »' : '';
-        statusEl.innerHTML = '<strong>' + visible + pluriel + '</strong> sur ' + items.length + ' (' + (poleLabels[activePole] || 'tout') + suffixe + ').';
-      }
-    }
-    updateProgress();
-    updateActiveNav();
-  }
-
-  if (input) {
-    input.addEventListener('input', applyFilter);
-  }
-  if (clearBtn) {
-    clearBtn.addEventListener('click', function(){
-      if (input) input.value = '';
-      activePole = 'tous';
-      poleBtns.forEach(function(b){
-        b.setAttribute('aria-pressed', b.getAttribute('data-pole-filtre') === 'tous' ? 'true' : 'false');
-      });
-      applyFilter();
-      if (input) input.focus();
-    });
-  }
-  poleBtns.forEach(function(btn){
-    btn.addEventListener('click', function(){
-      activePole = btn.getAttribute('data-pole-filtre') || 'tous';
-      poleBtns.forEach(function(b){
-        b.setAttribute('aria-pressed', b === btn ? 'true' : 'false');
-      });
-      applyFilter();
-    });
-  });
-})();
-</script>
 <!-- SS:SCRIPT:START -->
 <script src="assets/nav.js" defer></script>
 <!-- SS:SCRIPT:END -->
+<script src="Evangile/assets/evangile.js" defer></script>
 </body>
 </html>

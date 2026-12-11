@@ -3,696 +3,19 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
+<meta name="text-scale" content="scale">
 <title>Apocalypse 3 · Lettres aux trois dernières Églises : Sardes, Philadelphie et Laodicée · Recherche exégétique</title>
 <meta name="description" content="Recherche exégétique de Apocalypse 3 dans la perspective de John MacArthur : Lettres aux trois dernières Églises : Sardes, Philadelphie et Laodicée.">
 <meta name="author" content="André-Guy Bruneau">
-<meta name="color-scheme" content="dark">
-<style>
-  :root{
-    /* ---- Palette Noir + orange ---- */
-    --nuit:#0a0a0a;        /* fond noir profond */
-    --nuit-1:#121212;
-    --nuit-2:#1b1b1b;      /* panneaux */
-    --encre:#f3f0ec;       /* texte principal, contraste élevé */
-    --encre-doux:#c9c2ba;  /* texte secondaire, demeure lisible */
-    --or:#e8843c;          /* orange chaud (accent principal) */
-    --or-clair:#f6a85c;
-    --feuille:#f0b659;     /* ambre lumineux (accent secondaire) */
-    --feuille-vif:#f7c97a;
-    --filet:rgba(232,132,60,.28);
-    --filet-fort:rgba(232,132,60,.52);
-    /* Largeur de contenu proportionnelle : ~80% de l'écran sur grand écran,
-       plancher 58rem pour que mobile/tablette gardent une lecture confortable */
-    --max:max(58rem,80vw);
-  }
-
-  *{box-sizing:border-box;}
-  html{
-    scroll-behavior:smooth;-webkit-text-size-adjust:100%;
-    scrollbar-color:var(--or) var(--nuit);scrollbar-width:thin;
-  }
-
-  body{
-    margin:0;
-    font-family:"EB Garamond",Georgia,"Times New Roman",serif;
-    /* Lecture confortable pour personnes aînées : grands caractères, interligne aéré */
-    font-size:clamp(1.2rem,.95rem + .85vw,1.45rem);
-    line-height:1.85;
-    color:var(--encre);
-    background:var(--nuit);
-    background-image:
-      radial-gradient(120% 80% at 50% -10%, rgba(240,182,89,.10), transparent 55%),
-      radial-gradient(90% 60% at 85% 8%, rgba(232,132,60,.06), transparent 60%),
-      radial-gradient(100% 70% at 12% 35%, rgba(232,132,60,.05), transparent 58%);
-    background-attachment:fixed;
-    overflow-x:hidden;
-  }
-
-  /* Grain de parchemin, très discret pour ne pas gêner la lecture */
-  .grain{
-    position:fixed;inset:0;z-index:3;pointer-events:none;
-    opacity:.03;mix-blend-mode:overlay;
-    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
-  }
-  /* Voile sombre sur les bords, pour la profondeur */
-  .vignette{
-    position:fixed;inset:0;z-index:1;pointer-events:none;
-    background:radial-gradient(135% 105% at 50% 35%, transparent 56%, rgba(0,0,0,.42) 100%);
-  }
-
-  a{color:var(--feuille);text-decoration:none;}
-  a:focus-visible,.nav__links a:focus-visible{outline:2px solid var(--or);outline-offset:3px;border-radius:3px;}
-
-  ::selection{background:rgba(232,132,60,.34);color:#fff;}
-  ::-webkit-scrollbar{width:12px;}
-  ::-webkit-scrollbar-track{background:var(--nuit);}
-  ::-webkit-scrollbar-thumb{background:linear-gradient(var(--or),#7a4218);border:3px solid var(--nuit);border-radius:10px;}
-  ::-webkit-scrollbar-thumb:hover{background:var(--or-clair);}
-
-  /* ---- Barre de progression ---- */
-  .progress{
-    position:fixed;top:0;left:0;height:3px;width:0;z-index:60;
-    background:linear-gradient(90deg,var(--or),var(--or-clair),var(--feuille));
-    box-shadow:0 0 12px rgba(232,132,60,.6);
-    transition:width .1s linear;
-  }
-
-  /* ---- Navigation ---- */
-  .nav{
-    position:fixed;top:0;left:0;right:0;z-index:50;
-    display:flex;align-items:center;gap:1.5rem;
-    padding:.85rem clamp(1rem,4vw,2.5rem);
-    background:rgba(10,10,10,.82);
-    backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);
-    border-bottom:1px solid var(--filet);
-    transform:translateY(-110%);
-    transition:transform .45s cubic-bezier(.2,.7,.2,1);
-  }
-  .nav.show{transform:translateY(0);}
-  /* Barre de progression de lecture, intégrée au bas de la navigation */
-  .nav__progress{
-    position:absolute;left:0;bottom:-1px;height:2px;width:0;
-    background:linear-gradient(90deg,var(--or),var(--or-clair),var(--feuille));
-    box-shadow:0 0 10px rgba(232,132,60,.55);
-    transition:width .1s linear;
-  }
-  .nav__logo{
-    flex:none;display:block;
-  }
-  .nav__logo img{height:clamp(2.2rem,2rem + 1vw,2.9rem);width:auto;display:block;}
-  .nav__brand{
-    font-family:"Cormorant Garamond",serif;font-size:1.55rem;font-weight:600;
-    letter-spacing:.16em;text-transform:uppercase;color:var(--or-clair);
-    white-space:nowrap;
-  }
-  .nav__links{
-    display:flex;gap:.15rem;margin-left:auto;
-    overflow-x:auto;scrollbar-width:none;-ms-overflow-style:none;
-  }
-  .nav__links::-webkit-scrollbar{display:none;}
-  .nav__links a{
-    position:relative;
-    font-size:.86rem;letter-spacing:.14em;text-transform:uppercase;
-    color:var(--encre-doux);padding:.5rem .8rem;border-radius:2px;
-    white-space:nowrap;transition:color .25s;
-  }
-  .nav__links a::after{
-    content:"";position:absolute;left:.8rem;right:.8rem;bottom:.18rem;height:1px;
-    background:var(--or);transform:scaleX(0);transform-origin:left;transition:transform .3s;
-  }
-  .nav__links a:hover{color:var(--or-clair);}
-  .nav__links a:hover::after{transform:scaleX(1);}
-
-  /* ---- Hero / page-titre ---- */
-  .hero{
-    position:relative;min-height:100svh;
-    display:flex;flex-direction:column;align-items:center;justify-content:center;
-    text-align:center;padding:6rem 1.4rem 4rem;
-  }
-  .hero__frame{
-    position:absolute;inset:clamp(.9rem,3.5vw,2.4rem);
-    border:1px solid var(--filet);pointer-events:none;
-    opacity:0;animation:frameIn 1.5s ease .15s forwards;
-  }
-  .hero__frame::before,.hero__frame::after{
-    content:"";position:absolute;width:16px;height:16px;
-  }
-  .hero__frame::before{top:-1px;left:-1px;border-top:2px solid var(--or);border-left:2px solid var(--or);}
-  .hero__frame::after{bottom:-1px;right:-1px;border-bottom:2px solid var(--or);border-right:2px solid var(--or);}
-
-  .hero__kicker{
-    font-size:clamp(.85rem,.65rem + .6vw,1rem);
-    letter-spacing:.42em;text-transform:uppercase;
-    color:var(--or);margin:0 0 .2em .42em;
-  }
-  .hero__title{
-    font-family:"Cormorant Garamond",serif;
-    font-weight:600;
-    font-size:clamp(3.8rem,8vw + 1rem,9rem);
-    line-height:1;letter-spacing:.04em;margin:0;
-    /* Espace bas/côtés pour que les jambages du J et du q ne soient pas rognés par background-clip:text */
-    padding:.06em .08em .2em;
-    background:linear-gradient(176deg,#f9e1bb 0%,var(--or-clair) 45%,var(--or) 100%);
-    -webkit-background-clip:text;background-clip:text;
-    color:transparent;-webkit-text-fill-color:transparent;
-    filter:drop-shadow(0 0 34px rgba(240,182,89,.30)) drop-shadow(0 2px 3px rgba(0,0,0,.5));
-  }
-  .ornament{
-    display:flex;align-items:center;justify-content:center;gap:1rem;
-    margin:1.7rem 0;color:var(--or);width:min(22rem,80%);
-  }
-  .ornament::before,.ornament::after{
-    content:"";height:1px;flex:1;
-    background:linear-gradient(90deg,transparent,var(--filet-fort),transparent);
-  }
-  .ornament span{font-size:.8rem;}
-
-  .hero__verse{
-    font-family:"Cormorant Garamond",serif;font-style:italic;
-    font-weight:500;
-    font-size:clamp(1.5rem,1.1rem + 1.5vw,2.25rem);
-    line-height:1.55;color:var(--encre);
-    max-width:max(46rem,72vw);margin:0 auto;
-    text-wrap:balance;
-  }
-  .hero__verse .q{color:var(--or);font-style:normal;}
-  .hero__ref{
-    margin-top:1.7rem;font-size:.95rem;letter-spacing:.28em;
-    text-transform:uppercase;color:var(--or);
-  }
-  .hero__series{
-    margin-top:2.6rem;font-size:.88rem;letter-spacing:.28em;
-    text-transform:uppercase;color:var(--encre-doux);
-  }
-  .hero__series b{color:var(--feuille);font-weight:600;}
-  .scrollcue{
-    position:absolute;bottom:1.7rem;left:50%;transform:translateX(-50%);
-    color:var(--or);font-size:1.3rem;opacity:.75;
-    animation:bob 2.4s ease-in-out infinite;
-  }
-  @keyframes bob{0%,100%{transform:translate(-50%,0);}50%{transform:translate(-50%,7px);}}
-
-  /* Entrée orchestrée du hero (douce) */
-  @keyframes riseIn{from{opacity:0;transform:translateY(18px);}to{opacity:1;transform:none;}}
-  @keyframes frameIn{from{opacity:0;}to{opacity:1;}}
-  .hero__kicker,.hero__title,.ornament,.hero__verse,.hero__ref,.hero__series,.hero__meta{
-    opacity:0;animation:riseIn .95s cubic-bezier(.2,.7,.2,1) forwards;
-  }
-  .hero__kicker{animation-delay:.15s;}
-  .hero__title{animation-delay:.3s;}
-  .ornament{animation-delay:.6s;}
-  .hero__verse{animation-delay:.75s;}
-  .hero__ref{animation-delay:1s;}
-  .hero__series{animation-delay:1.15s;}
-  .hero__meta{animation-delay:1.3s;}
-
-  /* ---- Sections ---- */
-  main{position:relative;z-index:2;}
-  .section{
-    max-width:var(--max);margin:0 auto;
-    padding:clamp(3.5rem,9vw,7rem) clamp(1.4rem,5vw,2rem);
-    scroll-margin-top:5rem;
-  }
-  .sec-head{text-align:center;margin-bottom:2.8rem;}
-  .sec-num{
-    display:flex;align-items:center;justify-content:center;gap:1rem;
-    font-family:"Cormorant Garamond",serif;font-weight:500;
-    font-size:clamp(2.8rem,2rem + 3vw,4.2rem);line-height:1;
-    color:var(--or);letter-spacing:.05em;margin-bottom:.4rem;
-    filter:drop-shadow(0 0 22px rgba(232,132,60,.28));
-  }
-  .sec-num::before,.sec-num::after{
-    content:"";width:clamp(1.6rem,6vw,3rem);height:1px;
-    background:linear-gradient(90deg,transparent,var(--filet-fort));
-  }
-  .sec-num::after{background:linear-gradient(90deg,var(--filet-fort),transparent);}
-  .kicker{
-    font-size:.95rem;letter-spacing:.3em;text-transform:uppercase;
-    color:var(--or);margin:0 0 .65rem;
-  }
-  .sec-title{
-    font-family:"Cormorant Garamond",serif;font-weight:600;
-    font-size:clamp(2.1rem,1.4rem + 2.6vw,3.2rem);line-height:1.12;
-    color:var(--encre);margin:0;text-wrap:balance;
-  }
-  .sec-head .sec-title::after{
-    content:"";display:block;width:2.6rem;height:1px;
-    background:var(--filet-fort);margin:1.2rem auto 0;
-  }
-  .ref{
-    margin:1rem 0 0;font-size:.92rem;letter-spacing:.2em;
-    text-transform:uppercase;color:var(--encre-doux);
-  }
-
-  .lead{
-    font-size:1.22em;line-height:1.72;color:#faf3ec;
-    font-weight:500;
-    border-left:3px solid var(--or);
-    padding-left:1.3rem;margin:0 0 2.2rem;
-    text-wrap:pretty;
-  }
-  .section p{margin:0 0 1.45rem;text-wrap:pretty;}
-  .section .body p:first-of-type::first-letter{
-    font-family:"Cormorant Garamond",serif;font-weight:600;
-    float:left;font-size:3.6em;line-height:.66;
-    padding:.06em .14em 0 0;margin-top:.04em;
-    color:var(--or-clair);
-    text-shadow:0 0 22px rgba(232,132,60,.32);
-  }
-
-  /* ---- Points de forme structurés (repérage rapide) ---- */
-  .points{list-style:none;margin:0 0 2.2rem;padding:0;}
-  .points li{
-    position:relative;margin:0 0 1.5rem;padding-left:2rem;
-    text-wrap:pretty;
-  }
-  .points li:last-child{margin-bottom:0;}
-  .points li::before{
-    content:"\25C6";position:absolute;left:.2rem;top:.55em;
-    font-size:.6em;color:var(--or);
-    filter:drop-shadow(0 0 8px rgba(232,132,60,.4));
-  }
-  .points b{color:var(--or-clair);font-weight:600;}
-
-  /* ---- Texte souligné (mise en évidence) ; ajouter .italique pour l'italique ---- */
-  .surligne{
-    text-decoration:underline;
-    text-decoration-color:var(--or);
-    text-decoration-thickness:.08em;
-    text-underline-offset:.18em;
-  }
-  .surligne.italique{font-style:italic;}
-
-  /* ---- Texte justifié (lecture confortable, gauche et droite) ----
-     `.section > p` et `.section .body p` visent le corps du texte sans
-     toucher aux titres : les <p> de .sec-head sont des petits-enfants
-     de .section et restent donc centrés. */
-  .lead,.points li,.section > p,.section .body p{
-    text-align:justify;-webkit-hyphens:auto;hyphens:auto;
-  }
-
-  /* ---- Versets ---- */
-  .verses{margin:2.4rem 0;}
-  .verse{
-    position:relative;margin:0 0 1.1rem;
-    padding:1.3rem 1.4rem 1.3rem 1.6rem;
-    background:linear-gradient(180deg,rgba(232,132,60,.07),rgba(232,132,60,.03));
-    border:1px solid var(--filet);border-left:3px solid var(--or);
-    border-radius:0 5px 5px 0;
-    transition:border-left-color .3s,transform .3s,background .3s;
-  }
-  .verse:hover{border-left-color:var(--or-clair);transform:translateX(3px);}
-  .verse__text{
-    font-family:"Cormorant Garamond",serif;font-style:italic;
-    font-size:1.25em;line-height:1.55;color:var(--encre);margin:0;
-  }
-  .verse__text::before{content:"\201C";color:var(--or);font-size:1.1em;}
-  .verse__text::after{content:"\201D";color:var(--or);font-size:1.1em;}
-  .verse__ref{
-    display:block;margin-top:.8rem;
-    font-family:"EB Garamond",serif;font-style:normal;
-    font-size:.82rem;letter-spacing:.2em;text-transform:uppercase;
-    color:var(--or);
-  }
-
-  /* ---- Séparateur ---- */
-  .divider{
-    display:flex;align-items:center;justify-content:center;gap:1.4rem;
-    max-width:var(--max);margin:0 auto;
-    padding:0 2rem;color:var(--or);
-  }
-  .divider::before,.divider::after{
-    content:"";height:1px;width:min(7rem,22%);
-    background:linear-gradient(90deg,transparent,var(--filet-fort),transparent);
-  }
-  .divider span{font-size:.8rem;}
-
-  /* Variantes intro / conclusion */
-  .section--intro .sec-title,.section--conclusion .sec-title{color:var(--or-clair);}
-
-  /* ---- Pied de page ---- */
-  .footer{
-    position:relative;z-index:2;text-align:center;
-    border-top:1px solid var(--filet);
-    margin-top:2rem;padding:3.6rem 1.4rem 3.2rem;
-    background:linear-gradient(180deg,transparent,rgba(16,16,16,.7));
-  }
-  .footer__logo{
-    display:block;width:auto;
-    height:clamp(5rem,12vw,7rem);
-    margin:0 auto 1.6rem;
-  }
-  .footer__church{
-    font-family:"Cormorant Garamond",serif;font-size:1.7rem;font-weight:600;
-    letter-spacing:.04em;color:var(--encre);margin:0 0 .3rem;
-  }
-  .footer__line{font-size:1rem;color:var(--encre-doux);margin:.2rem 0;}
-  .footer__sdg{
-    margin-top:1.8rem;font-size:.86rem;letter-spacing:.36em;
-    text-transform:uppercase;color:var(--or);
-  }
-
-  /* ---- Révélation au défilement (groupes de contenu en cascade douce) ---- */
-  .reveal > *{
-    opacity:0;transform:translateY(16px);
-    transition:opacity .75s ease,transform .75s cubic-bezier(.2,.7,.2,1);
-  }
-  .reveal.in > *{opacity:1;transform:none;}
-  .reveal.in > *:nth-child(1){transition-delay:.04s;}
-  .reveal.in > *:nth-child(2){transition-delay:.13s;}
-  .reveal.in > *:nth-child(3){transition-delay:.22s;}
-  .reveal.in > *:nth-child(4){transition-delay:.31s;}
-  .reveal.in > *:nth-child(5){transition-delay:.40s;}
-  .reveal.in > *:nth-child(6){transition-delay:.49s;}
-
-  @media (max-width:560px){
-    .nav__brand{font-size:1.3rem;}
-    .lead{padding-left:1rem;}
-  }
-  @media (prefers-reduced-motion:reduce){
-    html{scroll-behavior:auto;}
-    .reveal > *{opacity:1;transform:none;transition:none;}
-    .scrollcue{animation:none;}
-    .hero__kicker,.hero__title,.ornament,.hero__verse,.hero__ref,.hero__series,.hero__meta,.hero__frame{
-      opacity:1;animation:none;
-    }
-  }
-
-  /* ============================================================
-     COMPOSANTS PROPRES À LA PAGE DE RECHERCHE
-     (s'ajoutent au gabarit, dans le même langage visuel)
-     ============================================================ */
-
-  /* Titre-héros thématique (plus long) + marque de nav (référence) */
-  .hero__title{font-size:clamp(3rem,5vw + 1.4rem,6rem);text-wrap:balance;}
-  .nav__brand{font-size:clamp(1.05rem,.9rem + .55vw,1.4rem);letter-spacing:.08em;}
-  .hero__meta{
-    margin-top:1.4rem;font-size:.8rem;letter-spacing:.26em;
-    text-transform:uppercase;color:var(--encre-doux);
-  }
-
-  /* ---- Tableau des mots-clés ---- */
-  .table-wrap{
-    margin:2.4rem 0 0;overflow-x:auto;-webkit-overflow-scrolling:touch;
-    border:1px solid var(--filet);border-radius:6px;
-  }
-  .mots{border-collapse:collapse;width:100%;min-width:52rem;}
-  .mots th,.mots td{
-    padding:1rem 1.15rem;text-align:left;vertical-align:top;
-    border-bottom:1px solid var(--filet);
-  }
-  .mots thead th{
-    background:var(--nuit-2);
-    font-family:"Cormorant Garamond",serif;font-weight:600;
-    font-size:.82rem;letter-spacing:.14em;text-transform:uppercase;
-    color:var(--or);border-bottom:1px solid var(--filet-fort);
-    white-space:nowrap;
-  }
-  .mots tbody tr:last-child td{border-bottom:none;}
-  .mots tbody tr:hover{background:rgba(232,132,60,.045);}
-  .mots td{font-size:.98rem;line-height:1.6;color:var(--encre-doux);}
-  .mot-fr{display:block;font-weight:600;color:var(--encre);}
-  .mot-gr{
-    display:block;margin-top:.25rem;
-    font-family:"Cormorant Garamond",serif;font-style:italic;
-    font-size:1.12em;color:var(--or-clair);
-  }
-  .col-sens{min-width:12rem;color:var(--encre);}
-  .trad{display:flex;flex-direction:column;gap:.3rem;font-size:.84rem;white-space:nowrap;}
-  .trad b{color:var(--or-clair);font-weight:600;letter-spacing:.03em;}
-
-  /* ---- Renvois / passages parallèles ---- */
-  .renvois{display:grid;gap:1.1rem;margin:2.4rem 0 0;grid-template-columns:1fr;}
-  @media (min-width:48rem){.renvois{grid-template-columns:1fr 1fr;}}
-  .renvoi{
-    border:1px solid var(--filet);border-left:3px solid var(--or);
-    border-radius:0 6px 6px 0;padding:1.1rem 1.3rem;
-    background:linear-gradient(180deg,rgba(232,132,60,.06),rgba(232,132,60,.015));
-  }
-  .renvoi__head{
-    display:flex;align-items:baseline;justify-content:space-between;
-    gap:.7rem;flex-wrap:wrap;margin-bottom:.55rem;
-  }
-  .renvoi__ref{
-    font-family:"Cormorant Garamond",serif;font-weight:600;
-    font-size:1.2rem;color:var(--or-clair);letter-spacing:.02em;
-  }
-  .renvoi__tag{
-    font-size:.66rem;letter-spacing:.16em;text-transform:uppercase;
-    color:var(--or);border:1px solid var(--filet-fort);
-    border-radius:999px;padding:.22rem .65rem;white-space:nowrap;
-  }
-  .renvoi__desc{margin:0;font-size:.95rem;line-height:1.6;color:var(--encre-doux);text-align:justify;hyphens:auto;}
-
-  /* ---- Thèmes théologiques (deux volets : texte / assemblée) ---- */
-  .theme{
-    margin:0;padding:1.6rem 1.7rem 1.5rem;
-    border:1px solid var(--filet);border-radius:9px;
-    background:linear-gradient(180deg,rgba(27,27,27,.55),rgba(18,18,18,.35));
-  }
-  .theme + .theme{margin-top:1.6rem;}
-  .theme__title{
-    display:flex;align-items:center;gap:.75rem;margin:0 0 1.2rem;
-    font-family:"Cormorant Garamond",serif;font-weight:600;
-    font-size:clamp(1.4rem,1.1rem + .9vw,1.8rem);color:var(--or-clair);
-  }
-  .theme__title::before{
-    content:"\25C6";font-size:.52em;color:var(--or);
-    filter:drop-shadow(0 0 8px rgba(232,132,60,.4));
-  }
-  .theme__grid{display:grid;gap:1.2rem;}
-  @media (min-width:47rem){.theme__grid{grid-template-columns:1fr 1fr;align-items:start;}}
-  .theme__label{
-    display:flex;align-items:center;gap:.6rem;margin:0 0 .55rem;
-    font-size:.74rem;letter-spacing:.2em;text-transform:uppercase;color:var(--or);
-  }
-  .theme__label::after{content:"";flex:1;height:1px;background:var(--filet);}
-  .theme__part p{margin:0;font-size:.95rem;line-height:1.64;color:var(--encre-doux);text-align:justify;hyphens:auto;}
-  .theme__part--app{
-    padding:1.05rem 1.15rem;border:1px solid var(--filet);border-radius:6px;
-    background:linear-gradient(180deg,rgba(232,132,60,.07),transparent);
-  }
-
-  /* ---- Pistes de réflexion (questions numérotées) ---- */
-  .questions{list-style:none;counter-reset:q;margin:2.4rem 0 0;padding:0;display:grid;gap:1.5rem;}
-  .questions li{
-    position:relative;counter-increment:q;padding-left:3.6rem;
-    text-align:justify;-webkit-hyphens:auto;hyphens:auto;
-  }
-  .questions li::before{
-    content:counter(q);position:absolute;left:0;top:-.15rem;
-    width:2.5rem;height:2.5rem;display:flex;align-items:center;justify-content:center;
-    font-family:"Cormorant Garamond",serif;font-weight:600;font-size:1.35rem;
-    color:var(--or);border:1px solid var(--filet-fort);border-radius:50%;
-    background:rgba(232,132,60,.06);
-    filter:drop-shadow(0 0 10px rgba(232,132,60,.18));
-  }
-
-  /* ============================================================
-     PAGE DE RECHERCHE : ERGONOMIE DE LECTURE (body.recherche)
-     Mêmes grands caractères, mais une colonne de texte d'environ
-     70 caractères; cartes, grilles et tableaux gardent plus de
-     largeur. Sans effet sur les autres pages du gabarit.
-     ============================================================ */
-  .recherche{--max:66rem;--colonne:44rem;}
-  .recherche .section > .lead,.recherche .section > .body,.recherche .section > p,
-  .recherche .verses,.recherche .points,.recherche .questions,
-  .recherche .sommaire,.recherche .sources,.recherche .mots-index,.recherche .mots-legende{
-    max-width:var(--colonne);margin-left:auto;margin-right:auto;
-  }
-  .recherche .lead{font-size:1.12em;}
-  .recherche .verse__text::before{content:"\00AB\00A0";}
-  .recherche .verse__text::after{content:"\00A0\00BB";}
-  .recherche .renvoi__desc,.recherche .theme__part p{font-size:1.04rem;line-height:1.7;}
-  .recherche .nav__links a.actif{color:var(--or-clair);}
-  .recherche .nav__links a.actif::after{transform:scaleX(1);}
-
-  /* Intertitres du corps (un par texte étudié) */
-  .intertitre{
-    font-family:"Cormorant Garamond",serif;font-weight:600;
-    font-size:clamp(1.55rem,1.2rem + 1vw,2rem);line-height:1.15;color:var(--or-clair);
-    margin:3.4rem 0 1.2rem;padding-top:1.6rem;border-top:1px solid var(--filet);
-    scroll-margin-top:5.5rem;text-wrap:balance;
-  }
-  .intertitre__ref{
-    display:block;margin-bottom:.45rem;
-    font-family:"EB Garamond",serif;font-weight:500;font-size:.46em;
-    letter-spacing:.24em;text-transform:uppercase;color:var(--or);
-  }
-  .recherche .body p.p-cle{margin-top:2.2rem;}
-  .recherche .body p.p-cle > b:first-child{color:var(--or-clair);}
-
-  /* Sommaire local d'une section */
-  .sommaire{margin-bottom:2.2rem;padding:1.15rem 1.3rem 1.3rem;border:1px solid var(--filet);border-radius:8px;
-    background:linear-gradient(180deg,rgba(27,27,27,.6),rgba(18,18,18,.3));}
-  .sommaire__titre{margin:0 0 .8rem !important;font-size:.74rem;letter-spacing:.24em;text-transform:uppercase;color:var(--or);text-align:left !important;}
-  .sommaire ol{list-style:none;margin:0;padding:0;counter-reset:s;
-    display:grid;gap:.55rem;grid-template-columns:repeat(auto-fill,minmax(12.5rem,1fr));}
-  .sommaire li{counter-increment:s;}
-  .sommaire a{position:relative;display:flex;flex-direction:column;height:100%;
-    padding:.55rem .8rem .6rem 2.3rem;border:1px solid var(--filet);border-radius:6px;
-    color:var(--encre);line-height:1.3;transition:border-color .25s,background .25s;}
-  .sommaire a::before{content:counter(s);position:absolute;left:.8rem;top:.5rem;
-    font-family:"Cormorant Garamond",serif;font-weight:600;font-size:1.15rem;color:var(--or);}
-  .sommaire a:hover{border-color:var(--or);background:rgba(232,132,60,.07);}
-  .sommaire__ref{font-size:.68rem;letter-spacing:.16em;text-transform:uppercase;color:var(--or);}
-  .sommaire__lib{font-size:1.02rem;}
-
-  /* Sources repliables : le niveau reste visible */
-  .sources{margin-bottom:2.6rem;border:1px solid var(--filet);border-radius:8px;background:rgba(18,18,18,.35);}
-  .sources > summary{
-    cursor:pointer;list-style:none;display:flex;align-items:center;gap:.8rem;
-    padding:.85rem 1.2rem;font-size:1rem;color:var(--encre-doux);
-  }
-  .sources > summary::-webkit-details-marker{display:none;}
-  .sources > summary::after{content:"+";margin-left:auto;font-size:1.4rem;line-height:1;color:var(--or);}
-  .sources[open] > summary::after{content:"\2212";}
-  .sources > summary:hover{color:var(--encre);}
-  .sources__niveau{
-    flex:none;padding:.18rem .7rem;border-radius:999px;background:var(--or);color:var(--nuit);
-    font-size:.72rem;font-weight:600;letter-spacing:.16em;text-transform:uppercase;
-  }
-  .sources__corps{padding:0 1.2rem 1.2rem;}
-  .sources__corps p{font-size:1rem;line-height:1.65;color:var(--encre-doux);text-align:justify;hyphens:auto;}
-  .sources .table-wrap{margin-top:1rem;}
-  .sources .mots{min-width:0;}
-
-  /* Mots-clés : une carte par mot (fiche de dictionnaire) */
-  .mots-index{display:flex;flex-wrap:wrap;justify-content:center;gap:.5rem;margin-bottom:1rem;}
-  .mots-index a{padding:.3rem .9rem;border:1px solid var(--filet-fort);border-radius:999px;
-    font-size:.95rem;color:var(--encre);transition:border-color .25s,color .25s;}
-  .mots-index a:hover{border-color:var(--or);color:var(--or-clair);}
-  .mots-legende{margin-bottom:2rem !important;font-size:.92rem;font-style:italic;color:var(--encre-doux);text-align:center !important;}
-  .mots-cartes{display:grid;gap:1.4rem;}
-  .mot{
-    display:grid;gap:1rem 2.2rem;align-content:start;padding:1.5rem 1.6rem;
-    border:1px solid var(--filet);border-left:3px solid var(--or);border-radius:0 8px 8px 0;
-    background:linear-gradient(180deg,rgba(27,27,27,.6),rgba(18,18,18,.35));scroll-margin-top:5.5rem;
-  }
-  @media (min-width:56rem){
-    .mot{grid-template-columns:15rem 1fr;grid-template-rows:auto auto 1fr;}
-    .mot__champ{grid-column:2;grid-row:1 / span 3;}
-  }
-  .mot__fr{margin:0;font-family:"Cormorant Garamond",serif;font-weight:600;font-size:1.75rem;line-height:1.15;color:var(--or-clair);}
-  .mot__translit{margin:.25rem 0 0 !important;font-family:"Cormorant Garamond",serif;font-style:italic;font-size:1.3rem;color:var(--feuille);}
-  .mot__sens{margin:0 !important;font-size:1rem;line-height:1.5;color:var(--encre);}
-  .mot__label{display:block;margin-bottom:.2rem;font-size:.7rem;letter-spacing:.2em;text-transform:uppercase;color:var(--or);}
-  .mot__champ{margin:0 !important;font-size:1.04rem;line-height:1.72;color:var(--encre-doux);text-align:justify;hyphens:auto;}
-  .mot__trad{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:.4rem;align-self:start;}
-  .mot__trad li{padding:.15rem .55rem;border:1px solid var(--filet);border-radius:4px;font-size:.86rem;color:var(--encre-doux);}
-  .mot__trad b{margin-right:.3rem;font-size:.86em;font-weight:600;letter-spacing:.04em;color:var(--or);}
-  .mot__trad li.ecart{border-color:var(--or);background:rgba(232,132,60,.12);color:var(--encre);}
-  @media (max-width:560px){.mot{padding:1.2rem 1.1rem;}}
-
-  /* Texte et marge : une colonne sur petit écran (ordre de lecture du balisage);
-     sur grand écran, texte à gauche (~75 caractères), marge à droite
-     (versets, détails, sommaire), collante quand elle accompagne un long texte. */
-  .recherche .grille{max-width:var(--colonne);margin:0 auto;}
-  .sommaire a.actif{border-color:var(--or);background:rgba(232,132,60,.13);}
-  .marge__titre{
-    margin:0 0 1.2rem !important;font-size:.8rem;letter-spacing:.2em;
-    text-transform:uppercase;color:var(--or);
-  }
-
-  /* État du texte, Structure et grammaire : variantes en fiches (comme .mot), témoins
-     et observations entre filets, plan à gouttière de références. Ces blocs, chargés
-     de translittérations, sont alignés à gauche : pas de rivières. */
-  h3.marge__titre{font-family:inherit;font-weight:500;line-height:1.4;}
-  h3.marge__titre:not(:first-child){margin-top:2.6rem !important;}
-  .critique{max-width:var(--colonne,46rem);margin:0 auto;}  /* sermon-series : section sans grille */
-  .grille--apparat > .grille__texte + .grille__marge{margin-top:2.6rem;}  /* une colonne : la marge suit le texte */
-  .grille--apparat > .grille__texte{padding-top:1.2rem;}
-  .grille--apparat .lead,.critique .lead{text-align:left;}
-  .rangs dd,.temoins li,.encadre p,.section .plan p,.observations dd{
-    margin:0;text-align:left;-webkit-hyphens:auto;hyphens:auto;overflow-wrap:break-word;text-wrap:pretty;
-  }
-  .variante{padding:1.2rem 1.5rem .5rem;border:1px solid var(--filet);border-left:3px solid var(--or);
-    border-radius:0 8px 8px 0;background:linear-gradient(180deg,rgba(27,27,27,.6),rgba(18,18,18,.35));}
-  .variante + .variante{margin-top:1.3rem;}
-  .variante__ref,.observations dt{font-family:"Cormorant Garamond",serif;font-weight:600;line-height:1.2;color:var(--or-clair);}
-  .variante__ref{margin:0 0 .6rem;font-size:1.45rem;}
-  .rangs{margin:0;}
-  .rangs > div{display:grid;grid-template-columns:5.6rem minmax(0,1fr);column-gap:1.2rem;padding:.75rem 0;border-top:1px solid var(--filet);}
-  .rangs dt{padding-top:.3rem;}
-  .rangs dd{font-size:.9em;line-height:1.7;color:var(--encre-doux);}
-  .rangs .rangs__portee{color:var(--encre);}
-  .temoins{list-style:none;margin:0 0 2.2rem;padding:0;border-bottom:1px solid var(--filet);}
-  .temoins li{padding:.75rem 0;border-top:1px solid var(--filet);font-size:.9em;line-height:1.62;color:var(--encre-doux);}
-  .encadre{padding:1.15rem 1.3rem 1.3rem;border:1px solid var(--filet);border-radius:8px;
-    background:linear-gradient(180deg,rgba(27,27,27,.6),rgba(18,18,18,.3));}
-  .encadre .marge__titre{margin-bottom:.7rem !important;}
-  .encadre p{font-size:.9em;line-height:1.65;color:var(--encre-doux);}
-  /* Plan : références en gouttière, un filet et un losange par mouvement, le marqueur sous son titre */
-  .plan{--gouttiere:9.6rem;--ecart:1.3rem;list-style:none;margin:0;padding:0;}
-  .plan li{position:relative;display:grid;grid-template-columns:var(--gouttiere) minmax(0,1fr);column-gap:var(--ecart);}
-  .plan li::before{content:"";position:absolute;left:calc(var(--gouttiere) + var(--ecart) - .22rem);top:.62rem;
-    width:.45rem;height:.45rem;background:var(--or);transform:rotate(45deg);}
-  .section .plan .plan__ref{padding-top:.05rem;text-align:right;font-family:"Cormorant Garamond",serif;font-weight:600;
-    font-size:1.25rem;line-height:1.2;color:var(--or-clair);}
-  .plan__ref span{white-space:nowrap;}
-  .plan__corps{padding:0 0 1.6rem 1.5rem;border-left:1px solid var(--filet-fort);}
-  .plan li:last-child .plan__corps{padding-bottom:.2rem;}
-  .plan li:first-child,.plan li:first-child .plan__corps{border-image:linear-gradient(transparent .7rem,var(--filet-fort) 0) 1;}
-  .section .plan .plan__titre{margin-bottom:.55rem;font-family:"Cormorant Garamond",serif;font-weight:600;
-    font-size:1.3rem;line-height:1.3;color:var(--encre);text-wrap:balance;}
-  .section .plan .plan__marqueur{font-size:.9em;line-height:1.62;color:var(--encre-doux);}
-  .rangs dt,.plan__marqueur .mot__label{font-size:.8rem;}
-  .observations{margin:0;}
-  .observations > div + div{margin-top:1.4rem;padding-top:1.3rem;border-top:1px solid var(--filet);}
-  .observations dt{margin-bottom:.4rem;font-size:1.25rem;}
-  .observations dd{font-size:.9em;line-height:1.72;color:var(--encre-doux);}
-  @media (max-width:35rem){
-    .rangs > div{grid-template-columns:1fr;}
-    .rangs dt{padding-top:0;}
-    .variante{padding:1rem 1.1rem .4rem;}
-    .plan li{display:block;padding:0 0 1.4rem 1.3rem;border-left:1px solid var(--filet-fort);}
-    .plan li:last-child{padding-bottom:.2rem;}
-    .plan li::before{left:-.25rem;top:.45rem;}
-    .section .plan .plan__ref{margin-bottom:.25rem;text-align:left;}
-    .plan__corps,.plan li:last-child .plan__corps{padding:0;border:0;}
-  }
-  @media (min-width:72rem){
-    .recherche{--max:min(96vw,100rem);--large:96rem;}
-    /* Sections à grille : l'exergue, l'index et la légende s'alignent sur la grille */
-    .recherche .section > .lead,.recherche .mots-index,.recherche .mots-legende{max-width:var(--large);}
-    .recherche .mots-index{justify-content:flex-start;}
-    .recherche .mots-legende{text-align:left !important;}
-    .recherche .grille{
-      max-width:var(--large);display:grid;align-items:start;
-      grid-template-columns:minmax(0,48rem) minmax(18rem,1fr);
-      grid-template-rows:auto 1fr;grid-template-areas:"tete marge" "texte marge";
-      column-gap:clamp(2.5rem,4vw,4.5rem);
-    }
-    .recherche .grille--apparat{grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);}
-    .grille--apparat > .grille__texte + .grille__marge{margin-top:0;}
-    .grille__tete{grid-area:tete;}
-    .grille__texte{grid-area:texte;}
-    .grille__marge{grid-area:marge;}
-    .grille__marge > :first-child{margin-top:0;}
-    .grille__marge--collante{
-      position:sticky;top:5.5rem;max-height:calc(100vh - 7rem);
-      overflow-y:auto;scrollbar-width:thin;
-    }
-    .grille__marge .sommaire ol{grid-template-columns:1fr;}
-    .recherche .mots-cartes{max-width:var(--large);margin:0 auto;grid-template-columns:1fr 1fr;}
-    .recherche .mot{grid-template-columns:1fr;grid-template-rows:none;}
-    .recherche .mot__champ{grid-column:auto;grid-row:auto;}
-    .recherche .renvois{max-width:var(--large);margin-left:auto;margin-right:auto;grid-template-columns:repeat(3,1fr);}
-    /* Thèmes : trois fiches par rangée, volets empilés (lignes d'environ 60 caractères) */
-    .recherche .themes{max-width:var(--large);margin:0 auto;display:grid;gap:1.6rem;grid-template-columns:repeat(3,1fr);}
-    .recherche .themes .theme + .theme{margin-top:0;}
-    .recherche .themes .theme__grid{grid-template-columns:1fr;}
-    .recherche .themes .theme__title{align-items:baseline;line-height:1.25;}
-    .recherche .questions{max-width:var(--large);grid-template-columns:1fr 1fr;column-gap:3.5rem;}
-  }
-</style>
 <!-- SS:HEAD:START -->
 <link rel="stylesheet" href="../../../assets/nav.css">
+<link rel="stylesheet" href="../../assets/evangile.css">
 <!-- SS:HEAD:END -->
 </head>
-<body class="recherche">
+<body class="ev-leaf">
 <!-- SS:BAR:START -->
-<a class="ss-skip" href="#hero">Aller au contenu</a>
+<a class="ss-skip" href="#contenu">Aller au contenu</a>
 <nav class="ss-bar" aria-label="Navigation du site">
   <div class="ss-bar__in">
     <a class="ss-bar__brand" href="../../../index.html" aria-label="Sola Scriptura : accueil du site">
@@ -720,15 +43,18 @@
   </div>
 </nav>
 <!-- SS:BAR:END -->
-<div class="grain" aria-hidden="true"></div>
-<div class="vignette" aria-hidden="true"></div>
-<div class="progress" id="progress" aria-hidden="true"></div>
-
-<header class="nav" id="nav">
-  <div class="nav__progress" id="navProgress" aria-hidden="true"></div>
-  <a class="nav__brand" href="#hero">Apocalypse 3</a>
-  <nav class="nav__links" aria-label="Sections"><a href="#contexte">Contexte</a><a href="#arriere-plan">Arrière-plan</a><a href="#texte">Texte</a><a href="#structure">Structure</a><a href="#mots-cles">Mots-clés</a><a href="#commentateurs">Commentateurs</a><a href="#renvois">Parallèles</a><a href="#themes">Thèmes</a><a href="#reflexion">Réflexion</a></nav>
-</header>
+<div class="ev-progress" aria-hidden="true"></div>
+<div class="ev-subbar" role="region" aria-label="Navigation de l'étude">
+  <div class="ev-subbar__in">
+    <a class="ev-subbar__brand" href="#hero">Apocalypse 3</a>
+    <div class="ev-subbar__group">
+      <button class="ev-btn ev-btn--compact ev-subbar__toc-btn" type="button" data-ev-open-dialog="ev-toc-dialog">Plan (9)</button>
+      <button class="ev-btn ev-btn--compact" type="button" data-ev-open-dialog="ev-chapters-dialog">Chapitres</button>
+      <a class="ev-btn ev-btn--compact" href="Recherche-MacArthur-Apocalypse-3.pdf" target="_blank" rel="noopener">PDF</a>
+      <a class="ev-btn ev-btn--compact" href="Recherche-MacArthur-Apocalypse-3.md">MD</a>
+    </div>
+  </div>
+</div>
 
 <!-- SS:CRUMB:START -->
 <nav class="ss-crumb" aria-label="Fil d'Ariane">
@@ -744,65 +70,137 @@
 </nav>
 <!-- SS:CRUMB:END -->
 
-<main>
-  <section class="hero" id="hero">
-    <div class="hero__frame" aria-hidden="true"></div>
-    <p class="hero__kicker">Recherche · <span style="white-space:nowrap">Apocalypse 3</span></p>
-    <h1 class="hero__title">Lettres aux trois dernières Églises : Sardes, Philadelphie et Laodicée</h1>
-    <div class="ornament" aria-hidden="true"><span>◆</span></div>
-    <p class="hero__verse"><span class="q">«</span>&nbsp;Parce que tu as gardé la parole de la persévérance en moi, je te garderai aussi à l’heure de la tentation qui va venir sur le monde entier, pour éprouver les habitants de la terre.&nbsp;<span class="q">»</span></p>
-    <p class="hero__ref">Apocalypse 3.10 · NEG</p>
-    <p class="hero__series">Série : <b>L'Apocalypse</b></p>
-    <p class="hero__meta">Recherche exégétique · 5 décembre 2026 · André-Guy Bruneau</p>
-    <div class="scrollcue" aria-hidden="true">↓</div>
-  </section>
+<div class="ev-shell">
+  <aside class="ev-toc" aria-label="Plan de la recherche">
+    <p class="ev-toc__title">Sections</p>
+    <ul class="ev-toc__list" role="list">
+        <li><a class="ev-toc__link" href="#contexte"><span class="ev-toc__num">01</span><span>Contexte</span></a></li>
+        <li><a class="ev-toc__link" href="#arriere-plan"><span class="ev-toc__num">02</span><span>Arrière-plan</span></a></li>
+        <li><a class="ev-toc__link" href="#texte"><span class="ev-toc__num">03</span><span>Texte</span></a></li>
+        <li><a class="ev-toc__link" href="#structure"><span class="ev-toc__num">04</span><span>Structure</span></a></li>
+        <li><a class="ev-toc__link" href="#mots-cles"><span class="ev-toc__num">05</span><span>Mots-clés</span></a></li>
+        <li><a class="ev-toc__link" href="#commentateurs"><span class="ev-toc__num">06</span><span>Commentateurs</span></a></li>
+        <li><a class="ev-toc__link" href="#renvois"><span class="ev-toc__num">07</span><span>Parallèles</span></a></li>
+        <li><a class="ev-toc__link" href="#themes"><span class="ev-toc__num">08</span><span>Thèmes</span></a></li>
+        <li><a class="ev-toc__link" href="#reflexion"><span class="ev-toc__num">09</span><span>Réflexion</span></a></li>
+    </ul>
+    <div class="ev-toc__formats">
+      <a class="ev-btn ev-btn--compact" href="Recherche-MacArthur-Apocalypse-3.pdf" target="_blank" rel="noopener">PDF</a>
+      <a class="ev-btn ev-btn--compact" href="Recherche-MacArthur-Apocalypse-3.md">Markdown</a>
+    </div>
+  </aside>
 
-<article class="section section--intro reveal" id="contexte">
-<header class="sec-head"><p class="kicker">Le passage</p><h2 class="sec-title">Contexte du passage</h2><p class="ref">Apocalypse 3</p></header>
-<div class="grille"><div class="grille__tete"><p class="lead">Apocalypse 3 achève la deuxième division du livre selon le plan d'Apocalypse 1.19, « ce qui est » (2.1-⁠3.22), avant que la porte ouverte dans le ciel en 4.1 n'inaugure « ce qui doit arriver dans la suite » (4.1-⁠22.21). Les trois dernières lettres concluent l'examen des sept Églises historiques d'Asie Mineure par le Christ glorifié qui tient les sept étoiles et marche au milieu des sept chandeliers (1.12-⁠20).</p></div><aside class="grille__marge"><div class="verses"><figure class="verse"><p class="verse__text">Ecris à l’ange de l’Eglise de Sardes: Voici ce que dit celui qui a les sept esprits de Dieu et les sept étoiles: Je connais tes œuvres. Je sais que tu passes pour être vivant, et tu es mort.</p><cite class="verse__ref">Apocalypse 3.1 · NEG</cite></figure><figure class="verse"><p class="verse__text">Sois vigilant, et affermis le reste qui est près de mourir; car je n’ai pas trouvé tes œuvres parfaites devant mon Dieu.</p><cite class="verse__ref">Apocalypse 3.2 · NEG</cite></figure><figure class="verse"><p class="verse__text">Rappelle-toi donc comment tu as reçu et entendu la parole, garde-la et repens-toi. Si tu ne veilles pas, je viendrai comme un voleur, et tu ne sauras pas à quelle heure je viendrai te surprendre.</p><cite class="verse__ref">Apocalypse 3.3 · NEG</cite></figure><figure class="verse"><p class="verse__text">Cependant, tu as à Sardes quelques hommes qui n’ont pas souillé leurs vêtements; ils marcheront avec moi en vêtements blancs, parce qu’ils en sont dignes.</p><cite class="verse__ref">Apocalypse 3.4 · NEG</cite></figure><figure class="verse"><p class="verse__text">Celui qui vaincra sera ainsi revêtu de vêtements blancs; je n’effacerai point son nom du livre de vie, et je confesserai son nom devant mon Père et devant ses anges.</p><cite class="verse__ref">Apocalypse 3.5 · NEG</cite></figure><figure class="verse"><p class="verse__text">Que celui qui a des oreilles entende ce que l’Esprit dit aux Eglises.</p><cite class="verse__ref">Apocalypse 3.6 · NEG</cite></figure><figure class="verse"><p class="verse__text">Ecris à l’ange de l’Eglise de Philadelphie: Voici ce que dit le Saint, le Véritable, celui qui a la clé de David, celui qui ouvre, et personne ne fermera, celui qui ferme, et personne n’ouvrira:</p><cite class="verse__ref">Apocalypse 3.7 · NEG</cite></figure><figure class="verse"><p class="verse__text">Je connais tes œuvres. Voici, parce que tu as peu de puissance, que tu as gardé ma parole, et que tu n’as pas renié mon nom, j’ai mis devant toi une porte ouverte, que personne ne peut fermer.</p><cite class="verse__ref">Apocalypse 3.8 · NEG</cite></figure><figure class="verse"><p class="verse__text">Voici, je te donne quelques-uns de ceux de la synagogue de Satan, qui se disent Juifs et ne le sont pas, mais qui mentent; voici, je les ferai venir se prosterner à tes pieds, et reconnaître que je t’ai aimé.</p><cite class="verse__ref">Apocalypse 3.9 · NEG</cite></figure><figure class="verse"><p class="verse__text">Parce que tu as gardé la parole de la persévérance en moi, je te garderai aussi à l’heure de la tentation qui va venir sur le monde entier, pour éprouver les habitants de la terre.</p><cite class="verse__ref">Apocalypse 3.10 · NEG</cite></figure><figure class="verse"><p class="verse__text">Je viens bientôt. Retiens ce que tu as, afin que personne ne prenne ta couronne.</p><cite class="verse__ref">Apocalypse 3.11 · NEG</cite></figure><figure class="verse"><p class="verse__text">Celui qui vaincra, je ferai de lui une colonne dans le temple de mon Dieu, et il n’en sortira plus; j’écrirai sur lui le nom de mon Dieu, et le nom de la ville de mon Dieu, de la nouvelle Jérusalem qui descend du ciel d’auprès de mon Dieu, et mon nom nouveau.</p><cite class="verse__ref">Apocalypse 3.12 · NEG</cite></figure><figure class="verse"><p class="verse__text">Que celui qui a des oreilles entende ce que l’Esprit dit aux Eglises.</p><cite class="verse__ref">Apocalypse 3.13 · NEG</cite></figure><figure class="verse"><p class="verse__text">Ecris à l’ange de l’Eglise de Laodicée: Voici ce que dit l’Amen, le témoin fidèle et véritable, le principe de la création de Dieu:</p><cite class="verse__ref">Apocalypse 3.14 · NEG</cite></figure><figure class="verse"><p class="verse__text">Je connais tes œuvres. Je sais que tu n’es ni froid ni bouillant. Puisses-tu être froid ou bouillant!</p><cite class="verse__ref">Apocalypse 3.15 · NEG</cite></figure><figure class="verse"><p class="verse__text">Ainsi, parce que tu es tiède, et que tu n’es ni froid ni bouillant, je te vomirai de ma bouche.</p><cite class="verse__ref">Apocalypse 3.16 · NEG</cite></figure><figure class="verse"><p class="verse__text">Parce que tu dis: Je suis riche, je me suis enrichi, et je n’ai besoin de rien, et parce que tu ne sais pas que tu es malheureux, misérable, pauvre, aveugle et nu,</p><cite class="verse__ref">Apocalypse 3.17 · NEG</cite></figure><figure class="verse"><p class="verse__text">je te conseille d’acheter de moi de l’or éprouvé par le feu, afin que tu deviennes riche, et des vêtements blancs, afin que tu sois vêtu et que la honte de ta nudité ne paraisse pas, et un collyre pour oindre tes yeux, afin que tu voies.</p><cite class="verse__ref">Apocalypse 3.18 · NEG</cite></figure><figure class="verse"><p class="verse__text">Moi, je reprends et je châtie tous ceux que j’aime. Aie donc du zèle, et repens-toi.</p><cite class="verse__ref">Apocalypse 3.19 · NEG</cite></figure><figure class="verse"><p class="verse__text">Voici, je me tiens à la porte, et je frappe. Si quelqu’un entend ma voix et ouvre la porte, j’entrerai chez lui, je souperai avec lui, et lui avec moi.</p><cite class="verse__ref">Apocalypse 3.20 · NEG</cite></figure><figure class="verse"><p class="verse__text">Celui qui vaincra, je le ferai asseoir avec moi sur mon trône, comme moi j’ai vaincu et me suis assis avec mon Père sur son trône.</p><cite class="verse__ref">Apocalypse 3.21 · NEG</cite></figure><figure class="verse"><p class="verse__text">Que celui qui a des oreilles entende ce que l’Esprit dit aux Eglises.</p><cite class="verse__ref">Apocalypse 3.22 · NEG</cite></figure></div></aside><div class="grille__texte"><div class="body"><p>Le genre littéraire demeure celui de la lettre prophétique et pastorale dictée directement par le Seigneur ressuscité à son apôtre pour des assemblées locales concrètes, selon la même structure en sept composantes relevée par John MacArthur (correspondant, ville, Église, éloge ou son absence, reproche ou son absence, exhortation et conseil final au vainqueur) (66-⁠11 à 66-⁠15). L'appel invariable « Que celui qui a des oreilles entende ce que l’Esprit dit aux Eglises » (3.6, 13, 22) confirme que ces trois lettres, ancrées dans des cités réelles de la fin du premier siècle, décrivent aussi des types permanents d'assemblées à travers toute l'histoire de l'Église.</p><p>Les trois Églises de ce chapitre présentent les contrastes les plus accusés de tout le recueil et conduisent à son point extrême le déclin spirituel amorcé au chapitre 2 (66-⁠11, 66-⁠15). Sardes n'a plus que le renom de la vie et se trouve spirituellement morte, hors quelques hommes demeurés purs (3.1-⁠6); Philadelphie, seconde des deux Églises sans aucun reproche avec Smyrne, unit peu de puissance et fidélité exemplaire, recevant la promesse d'être gardée de l'heure de l'épreuve mondiale (3.7-⁠13); Laodicée, la pire des sept assemblées, ne reçoit aucun éloge : tiède, satisfaite d'elle-même et apostate, elle laisse son Seigneur dehors en train de frapper à sa porte (3.14-⁠22).</p></div></div></div>
-</article>
-<div class="divider" aria-hidden="true"><span>◆</span></div>
-<article class="section reveal" id="arriere-plan">
-<header class="sec-head"><p class="kicker">Monde du texte</p><h2 class="sec-title">Arrière-plan historique et culturel</h2><p class="ref">Apocalypse 3</p></header>
-<div class="grille"><div class="grille__texte"><p class="lead">Les trois dernières cités prolongent vers le sud-est le circuit postal impérial de la province romaine d'Asie, vers 94-⁠96 apr. J.-C. Sardes, située à trente milles au sud-est de Thyatire, ancienne capitale du riche royaume de Lydie sous Crésus, était connue pour le travail de la laine, ses teintureries, son temple à César et Livie, et des sources chaudes à deux milles réputées redonner vie (66-⁠11). Bâtie sur une acropole haute de mille cinq cents pieds aux falaises escarpées, elle se croyait imprenable, mais cette assurance trompeuse causa sa chute deux fois, devant Cyrus en 549 av. J.-C. puis devant Antiochus le Grand en 195 av. J.-C. (notes du professeur Thomas du Master's Seminary citées en 66-⁠11). La ville donnera plus tard Méliton, auteur du plus ancien commentaire connu sur l'Apocalypse (66-⁠11).</p><div class="body"><p>À trente milles au sud-est de Sardes, Philadelphie avait été fondée vers 189-⁠190 av. J.-C. par Attale II Philadelphe de Pergame comme avant-poste de culture grecque sur la grande route postale impériale (66-⁠12). Riche d'un sol volcanique fertile, elle subissait des tremblements de terre fréquents : le grand séisme de 17 apr. J.-C. qui ravagea douze cités la marqua profondément, et l'empereur Tibère contribua à sa reconstruction (66-⁠12). Une synagogue juive locale y opposait une hostilité acharnée à la petite Église chrétienne (66-⁠12).</p><p>Quarante-cinq milles plus au sud-est dans la vallée du Lycus, Laodicée (aujourd'hui Eskihisar), fondée avant 240 av. J.-C. par Antiochus II, formait une triade avec Hiérapolis (six milles au nord, aux sources chaudes médicinales) et Colosses (dix milles au sud-est, irriguée par une eau froide de montagne) (66-⁠14). L'Église y avait vraisemblablement été implantée par Épaphras durant le ministère de Paul à Éphèse (Colossiens 1.7; 4.16) et comptait une importante population juive aisée dans la cité (en 62 av. J.-C., Flaccus y confisqua environ vingt livres d'or d'impôt du temple) (66-⁠14). Centre bancaire opulent capable de se rebâtir sans aide romaine après le séisme de 60 apr. J.-C. (Tacite cité en 66-⁠14), célèbre pour sa laine noire lustrée et pour une école médicale produisant un collyre renommé, Laodicée dépendait en revanche d'un aqueduc souterrain de pierres amenant sur cinq milles depuis le sud une eau tiède, chargée de dépôts minéraux et nauséabonde (66-⁠14).</p></div></div><aside class="grille__marge"><p class="marge__titre">Trois détails échappent au lecteur moderne.</p><ul class="points"><li><b>Les deux chutes par surprise de Sardes.</b> MacArthur cite les notes historiques du professeur Thomas du Master's Seminary pour éclairer l'ordre « Sois vigilant » et la menace de venir « comme un voleur » (3.2-⁠3) : confiante dans les falaises de son acropole, Sardes négligea d'y poster des gardes et fut prise par escalade nocturne en 549 av. J.-C. par les troupes de Cyrus, puis de nouveau par la même négligence en 195 av. J.-C. par Antiochus le Grand (66-⁠11).</li><li><b>Séismes et colonne stable à Philadelphie.</b> Les habitants de Philadelphie, traumatisés par le tremblement de terre de 17 apr. J.-C. et des secousses répétées qui avaient fait s'effondrer des édifices et contraint des habitants à quitter leurs maisons, percevaient toute la portée de la promesse du verset 12 : le vainqueur deviendra « une colonne dans le temple de mon Dieu, et il n’en sortira plus », image de stabilité définitive (66-⁠12, 66-⁠13).</li><li><b>Eau tiède, richesse, laine noire et collyre à Laodicée.</b> Chaque trait des versets 15 à 18 vise un emblème de Laodicée (66-⁠14) : son eau tiède et vomitive acheminée par aqueduc depuis les sources du sud (près de Denizli), contrastant avec les eaux chaudes de Hiérapolis et froides de Colosses; son opulence bancaire suffisante après le séisme de 60 apr. J.-C.; son industrie textile de laine noire brillante; et le collyre en poudre phrygienne issu de l'école médicale liée à Asclépios située à treize milles au nord.</li></ul></aside></div>
-</article>
-<div class="divider" aria-hidden="true"><span>◆</span></div>
-<article class="section reveal" id="texte">
-<header class="sec-head"><p class="kicker">Établir le texte</p><h2 class="sec-title">État du texte</h2><p class="ref">Apocalypse 3</p></header>
-<div class="grille grille--apparat"><div class="grille__tete"><p class="lead">Les variantes qui touchent le sens, la leçon que suit la NEG79 et leur portée, puis les témoins consultés et la numérotation.</p></div><div class="grille__texte"><h3 class="marge__titre">Variantes</h3><section class="variante"><h4 class="variante__ref">Apocalypse 3.7</h4><dl class="rangs"><div><dt class="mot__label">Leçons</dt><dd><i>kai kleiōn kai oudeis anoigei</i> (indicatif présent, « et personne n’ouvre », SBLGNT, Westcott et Hort, Tregelles, NA28, Nestle 1904) ou <i>autēn ei mē ho anoigōn; kai oudeis anoixei</i> (indicatif futur <i>anoixei</i>, texte byzantin 2005), ou encore <i>kleiei kai oudeis anoigei</i> (Textus Receptus); le verbe précédent oscille de même entre le futur <i>kleisei</i> (SBLGNT, Westcott et Hort, Tregelles, NA28, texte byzantin) et le présent <i>kleiei</i> (Textus Receptus).</dd></div><div><dt class="mot__label">NEG79</dt><dd>« celui qui ouvre, et personne ne fermera, celui qui ferme, et personne n’ouvrira » : la NEG79 suit les futurs (avec la LSG et la Darby; la S21 rend « ne pourra fermer [...] ne pourra ouvrir », tandis que la NBS rend le présent « personne ne ferme [...] personne n’ouvre »).</dd></div><div><dt class="mot__label">Portée</dt><dd class="rangs__portee">Présent à valeur permanente ou futur d'irrévocabilité : le sens reste identique et affirme la souveraineté absolue et incontestable de Christ sur l'accès au royaume et à ses bénédictions (66-⁠12).</dd></div></dl></section><section class="variante"><h4 class="variante__ref">Apocalypse 3.2</h4><dl class="rangs"><div><dt class="mot__label">Leçons</dt><dd><i>ha emellon apothanein</i> (« qui est près de mourir », SBLGNT, Westcott et Hort, Tregelles, NA28; <i>mellei apothanein</i> dans le Textus Receptus) ou <i>ha emelles apoballein</i> (« que tu étais sur le point de rejeter » ou « de perdre », texte byzantin 2005).</dd></div><div><dt class="mot__label">NEG79</dt><dd>« qui est près de mourir » (suivie par la LSG, la S21, la Darby et la NBS).</dd></div><div><dt class="mot__label">Portée</dt><dd class="rangs__portee">La leçon retenue par les éditions critiques et les cinq versions françaises prolonge directement le diagnostic « tu es mort » du verset 1 en soulignant l'état moribond de ce qui subsiste à Sardes (66-⁠11).</dd></div></dl></section><section class="variante"><h4 class="variante__ref">Apocalypse 3.5</h4><dl class="rangs"><div><dt class="mot__label">Leçons</dt><dd><i>houtōs</i> (adverbe, « ainsi », SBLGNT, Westcott et Hort, Tregelles, NA28) ou <i>houtos</i> (pronom démonstratif, « celui-là », texte byzantin 2005, Textus Receptus).</dd></div><div><dt class="mot__label">NEG79</dt><dd>« Celui qui vaincra sera ainsi revêtu de vêtements blancs » (suit <i>houtōs</i> avec la LSG et la NBS; la Darby suit <i>houtos</i> avec « celui-là »).</dd></div><div><dt class="mot__label">Portée</dt><dd class="rangs__portee">Variation d'une seule lettre (<i>ō</i>/<i>o</i>) rattachant la promesse soit à la manière décrite au verset 4 (« ainsi »), soit par insistance au sujet (« celui-là ») : aucune incidence sur le sens de la promesse.</dd></div></dl></section><section class="variante"><h4 class="variante__ref">Apocalypse 3.9 et 3.19</h4><dl class="rangs"><div><dt class="mot__label">Leçons</dt><dd>Au verset 9, indicatif futur <i>hēxousin kai proskynēsousin</i> (SBLGNT, Westcott et Hort, Tregelles, NA28) contre subjonctif aoriste <i>hēxōsin kai proskynēsōsin</i> (texte byzantin, Textus Receptus). Au verset 19, impératif présent <i>zēleue</i> (SBLGNT, Westcott et Hort, Tregelles, NA28) contre impératif aoriste <i>zēlōson</i> (texte byzantin, Textus Receptus).</dd></div><div><dt class="mot__label">NEG79</dt><dd>« je les ferai venir se prosterner à tes pieds » (3.9) et « Aie donc du zèle » (3.19) : la traduction française ne distingue pas ces nuances morphologiques.</dd></div><div><dt class="mot__label">Portée</dt><dd class="rangs__portee">Aucun effet sur l'interprétation : la certitude de la promesse au verset 9 et l'urgence de l'appel à la repentance au verset 19 restent inchangées.</dd></div></dl></section></div><div class="grille__marge"><h3 class="marge__titre">Témoins consultés</h3><ul class="temoins" role="list"><li>grec : SBLGNT et son apparat (comparant Westcott et Hort, Tregelles, NA28 et le texte byzantin de Robinson et Pierpont), lus sur les vingt-deux versets</li><li>éditions grecques Nestle 1904, texte byzantin 2005 et Textus Receptus (Scrivener 1894 et Stephanus 1550) vérifiées aux versets à variantes</li><li>cinq versions françaises (NEG79, LSG, S21, Darby, NBS) lues verset par verset</li></ul><div class="encadre"><h3 class="marge__titre">Numérotation</h3><p>Aucun écart constaté : la NEG79, le SBLGNT, les autres versions françaises et la traduction anglaise suivie par MacArthur (NASB) numérotent Apocalypse 3.1-⁠22 de la même façon (vingt-deux versets).</p></div></div></div>
-</article>
-<div class="divider" aria-hidden="true"><span>◆</span></div>
-<article class="section reveal" id="structure">
-<header class="sec-head"><p class="kicker">Lire le texte</p><h2 class="sec-title">Structure et grammaire</h2><p class="ref">Apocalypse 3</p></header>
-<div class="grille grille--apparat"><div class="grille__tete"><p class="lead">Le plan de la péricope, appuyé sur les marqueurs du texte, puis les observations grammaticales qui portent le sens.</p></div><div class="grille__texte"><h3 class="marge__titre">Plan de la péricope</h3><ol class="plan" role="list"><li><p class="plan__ref"><span>Apocalypse</span> <span>3.1-⁠6</span></p><div class="plan__corps"><p class="plan__titre">Lettre à l'Église de Sardes : mort spirituelle sous une réputation vivante, cinq ordres de réveil et sécurité du vainqueur</p><p class="plan__marqueur"><span class="mot__label">Marqueur</span> l'adresse à Sardes (3.1), l'opposition abrupte <i>onoma echeis hoti zēs, kai nekros ei</i> (3.1), la série d'impératifs de 3.2-⁠3 et la double négation d'assurance <i>ou mē exaleipsō</i> (3.5).</p></div></li><li><p class="plan__ref"><span>Apocalypse</span> <span>3.7-⁠13</span></p><div class="plan__corps"><p class="plan__titre">Lettre à l'Église de Philadelphie : souveraineté messianique, porte ouverte, promesse face à l'épreuve mondiale et stabilité éternelle</p><p class="plan__marqueur"><span class="mot__label">Marqueur</span> la présentation messianique tirée d'Ésaïe 22.22 (3.7), l'absence de reproche, les promesses introduites par <i>idou</i> (3.8-⁠9) et <i>hoti etērēsas</i> (3.10), puis l'impératif <i>kratei</i> (3.11) et la promesse de la colonne (3.12).</p></div></li><li><p class="plan__ref"><span>Apocalypse</span> <span>3.14-⁠22</span></p><div class="plan__corps"><p class="plan__titre">Lettre à l'Église de Laodicée : condamnation sans éloge de la tiédeur apostate, conseil gracieux, Christ à la porte et trône promis</p><p class="plan__marqueur"><span class="mot__label">Marqueur</span> la triple titulature christologique de 3.14, l'absence de toute louange, l'arrêt sévère <i>mellō se emesai</i> (3.16), l'appel <i>symbouleuō soi</i> (3.18) et l'invitation ouverte <i>Idou hestēka epi tēn thyran kai krouō</i> (3.20).</p></div></li></ol></div><div class="grille__marge"><h3 class="marge__titre">Observations grammaticales</h3><dl class="observations"><div><dt>Apocalypse 3.2-⁠3</dt><dd>L'appel au réveil enchaîne cinq impératifs : la périphrase au présent <i>ginou grēgorōn</i> (« sois vigilant »), les impératifs aoristes <i>stērison</i> (« affermis ») et <i>metanoēson</i> (« repens-toi »), ainsi que les impératifs présents <i>mnēmoneue</i> (« rappelle-toi ») et <i>tērei</i> (« garde »). Au verset 2, le participe parfait passif <i>peplērōmena</i> constate que les œuvres de Sardes sont demeurées inachevées devant Dieu (66-⁠11).</dd></div><div><dt>Apocalypse 3.5</dt><dd>La promesse <i>ou mē exaleipsō to onoma autou ek tēs biblou tēs zōēs</i> emploie la double négation emphatique <i>ou mē</i> suivie du futur (ou subjonctif aoriste dans le registre néotestamentaire) : c'est la forme grecque la plus énergique d'assurance négative, appuyant la lecture de sécurité éternelle que retient MacArthur (66-⁠11).</dd></div><div><dt>Apocalypse 3.8</dt><dd>Le parfait actif <i>dedōka</i> (« j’ai mis devant toi ») combiné au participe parfait passif <i>ēneōgmenēn</i> (« ouverte ») présente la porte comme un fait accompli aux effets durables, impossible à refermer. Les aoristes <i>etērēsas</i> (« tu as gardé ») et <i>ouk ērnēsō</i> (« tu n’as pas renié ») résument en bloc la fidélité avérée de Philadelphie.</dd></div><div><dt>Apocalypse 3.10</dt><dd>La promesse <i>tērēsō ek tēs hōras tou peirasmou</i> joint le verbe <i>tēreō</i> (« garder ») à la préposition <i>ek</i> (« hors de »), et non <i>en</i> (« au milieu de »), et porte sur l'« heure » même (<i>tēs hōras</i>) destinée à éprouver le monde entier (<i>tēs oikoumenēs holēs</i>), c'est-à-dire « les habitants de la terre » (<i>tous katoikountas epi tēs gēs</i>, participe présent devenu dans l'Apocalypse la désignation fixe des incroyants, voir 6.10; 8.13; 13.8, 12, 14; 17.8) (66-⁠13).</dd></div><div><dt>Apocalypse 3.19-⁠20</dt><dd>Au verset 19, les deux présents <i>elenchō kai paideuō</i> (« je reprends et je châtie ») précèdent les impératifs <i>zēleue</i> (présent) et <i>metanoēson</i> (aoriste). Au verset 20, le parfait à valeur d'état présent <i>hestēka</i> (« je me tiens ») s'unit au présent <i>krouō</i> (« je frappe ») et à la conditionnelle générale au subjonctif aoriste <i>ean tis akousē [...] kai anoixē</i> (« si quelqu’un entend [...] et ouvre »), ouvrant un appel personnel à l'intérieur d'une Église collectivement fermée à Christ (66-⁠15).</dd></div></dl></div></div>
-</article>
-<div class="divider" aria-hidden="true"><span>◆</span></div>
-<article class="section reveal" id="mots-cles">
-<header class="sec-head"><p class="kicker">Vocabulaire</p><h2 class="sec-title">Étude des mots-clés</h2><p class="ref">Cinq mots-clés</p></header>
-<p class="lead">Cinq mots portent le poids théologique du passage. Le sens vient du lexique; les versions montrent des rendus, non le sens.</p><nav class="mots-index" aria-label="Mots étudiés"><a href="#mot-1">vigilant</a><a href="#mot-2">Véritable</a><a href="#mot-3">garderai</a><a href="#mot-4">principe</a><a href="#mot-5">tiède</a></nav><p class="mots-legende">Traductions comparées : en relief, les versions qui s'écartent de la NEG79.</p><div class="mots-cartes"><article class="mot" id="mot-1"><header class="mot__tete"><h3 class="mot__fr">vigilant</h3><p class="mot__translit">grēgorōn (grēgoreō)</p></header><p class="mot__sens"><span class="mot__label">Sens littéral</span>veiller, se tenir éveillé</p><p class="mot__champ"><span class="mot__label">Lexique · Thayer</span>Thayer définit <i>grēgoreō</i> au propre comme « veiller, rester éveillé », et au figuré comme « prêter une attention stricte, être circonspect, actif » (trad.), en rangeant Apocalypse 3.2-⁠3 (avec 1 Thessaloniciens 5.6) sous l'avertissement contre le risque de tomber dans le péché par négligence, tandis que Matthieu 24.42 et Apocalypse 16.15 visent le risque d'être surpris par un malheur destructeur.<span class="mot__label" style="margin-top:.9rem">Lecture retenue</span>MacArthur voit dans l'ordre « Sois vigilant » (<i>ginou grēgorōn</i>) le premier des cinq pas vers le réveil adressés aux quelques croyants vivants de Sardes, leur enjoignant de secouer leur torpeur spirituelle avant que le Seigneur ne vienne surprendre l'assemblée comme un voleur (66-⁠11). Le lexique et la lecture concordent.</p><ul class="mot__trad" aria-label="Traductions comparées"><li><b>S21</b> vigilant</li><li><b>NEG79</b> vigilant</li><li><b>Darby</b> vigilant</li><li><b>LSG</b> vigilant</li><li><b>NBS</b> vigilant</li></ul></article><article class="mot" id="mot-2"><header class="mot__tete"><h3 class="mot__fr">Véritable</h3><p class="mot__translit">alēthinos</p></header><p class="mot__sens"><span class="mot__label">Sens littéral</span>authentique, vrai en nature</p><p class="mot__champ"><span class="mot__label">Lexique · Thayer</span>Thayer définit <i>alēthinos</i> comme « ce qui possède non seulement le nom et l’apparence, mais la nature réelle correspondant au nom », donc « authentique, véritable », par opposition à ce qui est fictif, contrefait, imaginaire ou simulé (trad.), et classe Apocalypse 3.7 (Jésus comme vrai Messie), 3.14, 6.10 et 19.11 sous le sens de « véridique, vrai, qui répond à la réalité ».<span class="mot__label" style="margin-top:.9rem">Lecture retenue</span>MacArthur relève que cet attribut distingue Jésus comme le Messie authentique et auteur de la vérité, face aux adversaires de la « synagogue de Satan » qui usurpent le nom de Juifs et « mentent » au verset 9 (66-⁠12). Le lexique et l'exposition concordent pleinement.</p><ul class="mot__trad" aria-label="Traductions comparées"><li><b>S21</b> Véritable</li><li><b>NEG79</b> Véritable</li><li><b>Darby</b> véritable</li><li><b>LSG</b> Véritable</li><li class="ecart"><b>NBS</b> Vrai</li></ul></article><article class="mot" id="mot-3"><header class="mot__tete"><h3 class="mot__fr">garderai</h3><p class="mot__translit">tērēsō ek (tēreō)</p></header><p class="mot__sens"><span class="mot__label">Sens littéral</span>garder hors de, préserver de</p><p class="mot__champ"><span class="mot__label">Lexique · Thayer</span>Thayer définit <i>tēreō</i> comme « veiller sur, garder », et précise pour la construction avec la préposition <i>ek</i> (<i>tērein tina ek tinos</i>, en citant explicitement Jean 17.15 et Apocalypse 3.10) : « en gardant, faire échapper quelqu’un sain et sauf hors de » (trad.). Quant au nom <i>peirasmos</i> (« tentation » NEG79, « épreuve » Darby et NBS), Thayer le définit ici comme une calamité ou une affliction qui met les hommes à l'épreuve.<span class="mot__label" style="margin-top:.9rem">Lecture retenue</span>MacArthur oppose l'expression <i>tēreō ek</i> (« garder hors de », exemption, comme en Jean 12.27 et 17.15) à <i>tēreō en</i> (« garder dans », Actes 12.5; 25.4; 1 Pierre 1.4; Jude 21), et souligne que la promesse porte sur l'« heure » mondiale à venir sur les incroyants (« les habitants de la terre ») : il y lit la délivrance de l'Église avant la Grande Tribulation, c'est-à-dire avant la soixante-dixième semaine de Daniel (66-⁠13). Si le lexique appuie l'idée d'échapper sain et sauf hors du péril, identifier cette heure à la Tribulation eschatologique et cette préservation à l'enlèvement pré-tribulationnel de l'Église constitue une décision d'interprétation fondée sur la lecture futuriste d'ensemble du livre.</p><ul class="mot__trad" aria-label="Traductions comparées"><li><b>S21</b> garderai aussi à l'heure de la tentation</li><li><b>NEG79</b> garderai aussi à l'heure de la tentation</li><li class="ecart"><b>Darby</b> garderai de l'heure de l'épreuve</li><li><b>LSG</b> garderai aussi à l'heure de la tentation</li><li class="ecart"><b>NBS</b> garderai moi-même de l'heure de l'épreuve</li></ul></article><article class="mot" id="mot-4"><header class="mot__tete"><h3 class="mot__fr">principe</h3><p class="mot__translit">archē</p></header><p class="mot__sens"><span class="mot__label">Sens littéral</span>principe, origine, cause active</p><p class="mot__champ"><span class="mot__label">Lexique · Thayer</span>À côté du sens de commencement temporel, Thayer donne comme troisième sens majeur « ce par quoi une chose commence à être, l’origine, la cause active » (trad.), en rangeant explicitement Apocalypse 3.14 sous cette acception d'auteur actif de la création de Dieu, ainsi que le sens de primauté ou de souveraineté.<span class="mot__label" style="margin-top:.9rem">Lecture retenue</span>MacArthur adopte exactement ce sens actif, éclairé par Colossiens 1.15-⁠18 (épître envoyée à dix milles de là et destinée à être lue à Laodicée selon Colossiens 4.16) : Christ n'est pas le premier être créé, mais le Créateur souverain de qui procède toute la création (66-⁠14). Le lexique et la lecture concordent.</p><ul class="mot__trad" aria-label="Traductions comparées"><li class="ecart"><b>S21</b> auteur</li><li><b>NEG79</b> principe</li><li class="ecart"><b>Darby</b> commencement</li><li class="ecart"><b>LSG</b> commencement</li><li class="ecart"><b>NBS</b> commencement même</li></ul></article><article class="mot" id="mot-5"><header class="mot__tete"><h3 class="mot__fr">tiède</h3><p class="mot__translit">chliaros</p></header><p class="mot__sens"><span class="mot__label">Sens littéral</span>tiède</p><p class="mot__champ"><span class="mot__label">Lexique · Thayer</span>Unique emploi du mot dans le Nouveau Testament. Thayer définit <i>chliaros</i> au propre comme « tiède » et, au figuré en Apocalypse 3.16, comme « l’état d’âme qui oscille misérablement entre la ferveur et la froideur » (trad.). Le lexique rend l'image de tiédeur sans trancher à lui seul le statut spirituel des destinataires.<span class="mot__label" style="margin-top:.9rem">Lecture retenue</span>Éclairé par l'eau tiède et nauséabonde de l'aqueduc de Laodicée et par le diagnostic des versets 17 à 20 (ils manquent d'or, de vêtements blancs et de vue, et Christ se tient hors de l'Église), MacArthur comprend les « tièdes » non comme des chrétiens simplement relâchés, mais comme des membres religieux non régénérés et apostats, aveuglés par leur autosuffisance et plus difficiles à atteindre que les « froids » ouvertement incrédules (66-⁠14). Identifier le « froid » à l'incroyant déclaré et le « tiède » à l'apostat nominal est une décision d'interprétation appuyée sur le contexte immédiat de 3.17-⁠20.</p><ul class="mot__trad" aria-label="Traductions comparées"><li><b>S21</b> tiède</li><li><b>NEG79</b> tiède</li><li><b>Darby</b> tiède</li><li><b>LSG</b> tiède</li><li><b>NBS</b> tiède</li></ul></article></div>
-</article>
-<div class="divider" aria-hidden="true"><span>◆</span></div>
-<article class="section reveal" id="commentateurs">
-<header class="sec-head"><p class="kicker">Perspective MacArthur</p><h2 class="sec-title">Apports des commentateurs</h2><p class="ref">Apocalypse 3</p></header>
-<div class="grille"><div class="grille__tete"><p class="lead">Les trois dernières lettres d'Apocalypse 3 portent l'examen des Églises à son point culminant : entre la mort spirituelle de Sardes et la tiédeur apostate de Laodicée brille la fidélité humble mais irréprochable de Philadelphie. Dans les sermons 66-⁠11 à 66-⁠15, John MacArthur montre que le Seigneur discerne avec une précision infaillible la vie véritable sous la faiblesse apparente et la mort réelle sous le prestige extérieur.</p></div><aside class="grille__marge grille__marge--collante"><nav class="sommaire" aria-label="Dans cette section"><p class="sommaire__titre">Dans cette section</p><ol><li><a href="#t1-apocalypse-3-1-6-sardes-une-eglise-morte-appelee-au-reveil"><span class="sommaire__ref">Apocalypse 3.1-⁠6</span><span class="sommaire__lib">Sardes : une Église morte appelée au réveil</span></a></li><li><a href="#t2-apocalypse-3-7-13-philadelphie-l-eglise-fidele-gardee-de-l-epreuve"><span class="sommaire__ref">Apocalypse 3.7-⁠13</span><span class="sommaire__lib">Philadelphie : l'Église fidèle gardée de l'épreuve</span></a></li><li><a href="#t3-apocalypse-3-14-22-laodicee-l-eglise-tiede-et-le-christ-a-la-porte"><span class="sommaire__ref">Apocalypse 3.14-⁠22</span><span class="sommaire__lib">Laodicée : l'Église tiède et le Christ à la porte</span></a></li></ol></nav><details class="sources"><summary><span class="sources__niveau">Niveau 1</span>Sources de l'exposition : cinq sermons Grace to You</summary><div class="sources__corps"><p>Niveau 1 : sermons Grace to You sur Apocalypse 3.1-⁠22 (66-⁠11 à 66-⁠15)</p><div class="table-wrap"><table class="mots"><thead><tr><th scope="col">Code</th><th scope="col">Sermon</th><th scope="col">Passage</th></tr></thead><tbody><tr><th scope="row"><span class="mot-fr">66-11</span></th><td><a href="https://www.gty.org/sermons/66-11" target="_blank" rel="noopener">Sardis: The Dead Church</a></td><td>Ap 3.1-⁠6</td></tr><tr><th scope="row"><span class="mot-fr">66-12</span></th><td><a href="https://www.gty.org/sermons/66-12" target="_blank" rel="noopener">Philadelphia: The Faithful Church, Part 1</a></td><td>Ap 3.7-⁠9</td></tr><tr><th scope="row"><span class="mot-fr">66-13</span></th><td><a href="https://www.gty.org/sermons/66-13" target="_blank" rel="noopener">Philadelphia: The Faithful Church, Part 2</a></td><td>Ap 3.7-⁠13</td></tr><tr><th scope="row"><span class="mot-fr">66-14</span></th><td><a href="https://www.gty.org/sermons/66-14" target="_blank" rel="noopener">Laodicea: The Lukewarm Church, Part 1</a></td><td>Ap 3.14-⁠18</td></tr><tr><th scope="row"><span class="mot-fr">66-15</span></th><td><a href="https://www.gty.org/sermons/66-15" target="_blank" rel="noopener">Laodicea: The Lukewarm Church, Part 2</a></td><td>Ap 3.19-⁠22</td></tr></tbody></table></div></div></details></aside><div class="grille__texte"><div class="body"><h3 class="intertitre" id="t1-apocalypse-3-1-6-sardes-une-eglise-morte-appelee-au-reveil"><span class="intertitre__ref">Apocalypse 3.1-⁠6</span>Sardes : une Église morte appelée au réveil</h3><p>Dans le sermon 66-⁠11, MacArthur appelle Sardes la « première Église de l’ivraie » et cite Marcus Loane pour souligner qu'elle est l'exact opposé de Smyrne. Christ s'y présente comme celui qui possède « les sept esprits de Dieu » (la plénitude du Saint-Esprit) et « les sept étoiles » (les pasteurs fidèles), rappelant à l'assemblée les deux sources de vie qu'elle a perdues (3.1). Elle garde un renom d'Église vivante (comme une étoile déjà éteinte dont la lumière parvient encore), mais elle est morte dans le péché (Éphésiens 2.1), composée d'une majorité non régénérée et de croyants engourdis dont les œuvres restent incomplètes devant Dieu (3.1-⁠2). Seuls « quelques hommes » (littéralement « quelques noms », <i>oliga onomata</i>) n'ont pas souillé leurs vêtements (leur caractère moral) et marcheront avec lui en vêtements blancs de pureté parfaite (3.4). Aux quelques croyants vivants, Christ trace un chemin de réveil en cinq ordres : veiller, affermir ce qui menace de mourir, se souvenir de la vérité apostolique reçue, la garder et se repentir, sans quoi il viendra comme un voleur exercer un jugement soudain (3.2-⁠3). Au vainqueur, Christ promet les vêtements blancs (fête, victoire, pureté), la confession de son nom devant le Père et les anges (Matthieu 10.32) et l'assurance absolue que son nom ne sera jamais effacé du livre de vie : MacArthur souligne que le verset 5 est une promesse de sécurité éternelle et non une menace, en distinguant le livre de vie éternel des registres civiques terrestres qui rayaient les défunts ou les criminels et du livre des vivants terrestres en Exode 32.33 (66-⁠11).</p><h3 class="intertitre" id="t2-apocalypse-3-7-13-philadelphie-l-eglise-fidele-gardee-de-l-epreuve"><span class="intertitre__ref">Apocalypse 3.7-⁠13</span>Philadelphie : l'Église fidèle gardée de l'épreuve</h3><p>Les sermons 66-⁠12 (couvrant 3.7-⁠9) et 66-⁠13 (couvrant 3.10-⁠13) exposent la seconde des deux Églises sans reproche. Fait unique dans les sept lettres, Christ se présente ici par des titres tirés non du chapitre 1 mais directement de l'Ancien Testament : « le Saint » (titre de l'Éternel et du Messie, Ésaïe 6.3; Marc 1.24), « le Véritable » (l'authentique) et « celui qui a la clé de David », allusion directe à Éliakim, intendant du trésor royal en Ésaïe 22.22, affirmant son autorité souveraine et irrévocable sur le salut, les bénédictions du royaume et les occasions de témoignage (3.7) (66-⁠12). Il loue Philadelphie pour quatre traits : sa « peu de puissance » (une petite assemblée mais dotée d'une réelle force spirituelle), son obéissance à sa parole, sa loyauté à son nom et sa persévérance fidèle (3.8, 10). En retour, il lui accorde trois promesses : une porte ouverte que nul ne peut fermer (accès au royaume, bénédiction et surtout porte ouverte pour l'Évangile selon 1 Corinthiens 16.9 et Colossiens 4.3, 3.8); la conversion de membres de la « synagogue de Satan » venant se prosterner à ses pieds, renversement frappant des promesses d'Ésaïe 45.14, 49.23 et 60.14 qui s'accomplit d'abord à Philadelphie, à travers l'histoire de l'Église et ultimement lors du salut d'Israël selon Romains 11 et Zacharie 12 (3.9) (66-⁠12); enfin, au verset 10, la délivrance hors de l'heure de l'épreuve mondiale qui va venir sur les habitants de la terre (la Grande Tribulation, soixante-dixième semaine de Daniel), appuyée sur la préposition <i>ek</i> (« hors de ») et l'annonce « Je viens bientôt » (3.10-⁠11) (66-⁠13). L'ordre « Retiens ce que tu as, afin que personne ne prenne ta couronne » (3.11) rappelle que Dieu garde les siens en les affermissant dans la persévérance; puis le verset 12 promet au vainqueur quatre biens éternels : devenir une colonne inébranlable dans le temple de Dieu, porter le nom de Dieu (appartenance), le nom de la nouvelle Jérusalem (citoyenneté céleste) et le nom nouveau de Christ (sa pleine gloire dévoilée) (66-⁠13).</p><h3 class="intertitre" id="t3-apocalypse-3-14-22-laodicee-l-eglise-tiede-et-le-christ-a-la-porte"><span class="intertitre__ref">Apocalypse 3.14-⁠22</span>Laodicée : l'Église tiède et le Christ à la porte</h3><p>Dans 66-⁠14 et 66-⁠15, MacArthur décrit Laodicée comme la pire des sept Églises, entièrement apostate et sans un seul mot d'éloge. Christ s'y présente comme « l’Amen » (le Dieu de vérité d'Ésaïe 65.16 et garant de toutes les promesses en 2 Corinthiens 1.20), « le témoin fidèle et véritable » dont le diagnostic est infaillible, et « le principe de la création de Dieu » (le Créateur actif, en écho à Colossiens 1.15-⁠18 face à l'erreur christologique voisine) (3.14) (66-⁠14). Il dénonce sa tiédeur écœurante : ni froide (incroyance franche, plus accessible à l'Évangile) ni bouillante (foi vivante et zélée), mais nominalement religieuse et remplie d'orgueil (« Je suis riche [...] je n’ai besoin de rien »), ignorant qu'elle est « malheureux, misérable, pauvre, aveugle et nu » (3.15-⁠17; citant John Stott) (66-⁠14). Pourtant, la grâce répond encore à l'apostasie : au verset 18, Christ invite à « acheter » sans argent (Ésaïe 55.1, au prix du renoncement à soi dans la repentance et la foi) l'or éprouvé par le feu (une vraie foi qui sauve, 1 Pierre 1.7), les vêtements blancs (la justice reçue en Christ, Ésaïe 61.10) et le collyre (la vue spirituelle de la vérité) (66-⁠14). Au verset 19, MacArthur note que le contexte d'incrédulité de 3.18 et 3.20 montre que Christ s'adresse à des non-convertis identifiés extérieurement à son Église : mû par son amour compatissant pour le monde (Jean 3.16), il expose leur péché (<i>elenchō</i>) et exerce le châtiment qui corrige (<i>paideuō</i>, Luc 23.16, 22; 2 Timothée 2.25) en les pressant de se repentir (66-⁠15). Au verset 20, Christ se tient non d'abord à la porte d'un cœur isolé, mais à l'extérieur de sa propre Église qui l'a exclu, et frappe par cette lettre afin que quiconque entend sa voix et ouvre entre dans la communion du souper du soir (<i>deipnon</i>) avant que ne tombe la nuit du jugement, prémices du festin des noces de l'Agneau (19.9). Enfin, au verset 21, le vainqueur (tout vrai croyant) reçoit la promesse de s'asseoir avec Christ sur son trône pour partager son règne messianique et éternel (Matthieu 19.28) (66-⁠15).</p></div><p class="marge__titre">Indices du texte</p><ul class="points"><li><b>Apocalypse 3.1-⁠4.</b> Le texte oppose frontalement le renom extérieur de Sardes (« tu passes pour être vivant ») au verdict de Christ (« tu es mort »), tout en distinguant avec précision « quelques hommes » (littéralement « quelques noms ») qui « n’ont pas souillé leurs vêtements » : le Seigneur ne confond jamais le reste fidèle avec la masse morte.</li><li><b>Apocalypse 3.5.</b> La formule « je n’effacerai point son nom du livre de vie » (double négation <i>ou mē</i>) fait partie des trois promesses d'encouragement adressées au vainqueur, à côté des vêtements blancs et de la confession devant le Père : sa grammaire est celle d'une assurance, non d'une menace.</li><li><b>Apocalypse 3.7-⁠8.</b> La souveraineté absolue de Christ (« celui qui ouvre, et personne ne fermera ») fonde immédiatement la consolation d'une assemblée qui a « peu de puissance » : l'efficacité de la porte ouverte repose sur la clé de David, non sur la taille de l'Église.</li><li><b>Apocalypse 3.10.</b> L'épreuve annoncée est qualifiée d'universelle (« qui va venir sur le monde entier ») et ciblée (« pour éprouver les habitants de la terre »), tandis que la promesse garantit une garde « hors de » (<i>ek</i>) cette heure elle-même.</li><li><b>Apocalypse 3.17-⁠18.</b> Le contraste mot pour mot entre l'autoévaluation de Laodicée (« Je suis riche [...] je n’ai besoin de rien ») et le verdict du Témoin véritable (« pauvre, aveugle et nu ») établit que le besoin de cette assemblée est d'abord celui du salut lui-même (or, vêtements blancs, collyre).</li><li><b>Apocalypse 3.20.</b> Christ se présente debout et frappant à la porte d'une Église, puis formule un appel individuel (« si quelqu’un entend ma voix et ouvre la porte ») : même au sein d'une assemblée collectivement apostate, l'invitation au salut demeure ouverte à chacun.</li></ul></div></div>
-</article>
-<div class="divider" aria-hidden="true"><span>◆</span></div>
-<article class="section reveal" id="renvois">
-<header class="sec-head"><p class="kicker">Échos bibliques</p><h2 class="sec-title">Renvois et passages parallèles</h2><p class="ref">Huit passages</p></header>
-<p class="lead">Huit passages éclairent le texte.</p><div class="renvois"><article class="renvoi"><div class="renvoi__head"><span class="renvoi__ref">Exode 32.32-⁠33 et Psaume 69.29</span><span class="renvoi__tag">Arrière-plan AT</span></div><p class="renvoi__desc">L'image du « livre » où Dieu inscrit les vivants et d'où les pécheurs sont effacés (Exode 32.32-⁠33, cité par MacArthur en 66-⁠11; voir aussi Psaume 69.29 NEG79, 69.28 en numérotation anglaise) constitue l'arrière-plan vétérotestamentaire de la promesse d'Apocalypse 3.5 que le nom du vainqueur ne sera jamais effacé du livre de vie.</p></article><article class="renvoi"><div class="renvoi__head"><span class="renvoi__ref">Matthieu 24.42-⁠44 et 1 Thessaloniciens 5.2-⁠4</span><span class="renvoi__tag">Parallèle direct</span></div><p class="renvoi__desc">L'avertissement de Jésus (« Veillez donc [...] le maître de la maison [...] le voleur doit venir », NEG79) et sa reprise par Paul (« le jour du Seigneur viendra comme un voleur dans la nuit ») éclairent directement l'appel à Sardes en Apocalypse 3.2-⁠3 (66-⁠11).</p></article><article class="renvoi"><div class="renvoi__head"><span class="renvoi__ref">Matthieu 10.32</span><span class="renvoi__tag">Parallèle direct</span></div><p class="renvoi__desc">« Quiconque se déclarera publiquement pour moi, je me déclarerai moi aussi pour lui devant mon Père qui est dans les cieux » (NEG79). Apocalypse 3.5 reprend presque mot pour mot cette promesse en y ajoutant « et devant ses anges » (66-⁠11).</p></article><article class="renvoi"><div class="renvoi__head"><span class="renvoi__ref">Ésaïe 22.22</span><span class="renvoi__tag">Citation ou allusion</span></div><p class="renvoi__desc">« Je mettrai sur son épaule la clé de la maison de David: Quand il ouvrira, nul ne fermera; Quand il fermera, nul n’ouvrira » (NEG79). Apocalypse 3.7 suit le texte hébreu massorétique (là où la Septante lit « je lui donnerai la gloire de David, et il dominera, et il n’y aura personne qui contredise », omettant la clé et l'antithèse ouvrir/fermer) pour transférer à Jésus-Christ l'autorité messianique souveraine préfigurée par Éliakim (66-⁠12).</p></article><article class="renvoi"><div class="renvoi__head"><span class="renvoi__ref">Ésaïe 45.14, 49.23 et 60.14</span><span class="renvoi__tag">Citation ou allusion</span></div><p class="renvoi__desc">Ces trois oracles d'Ésaïe (où 45.14 et 49.23 concordent entre l'hébreu massorétique et la Septante, tandis que la clause « se prosterneront à tes pieds » en 60.14 suit le texte hébreu massorétique et manque dans la Septante) annoncent que les nations et les oppresseurs s'humilieront devant Israël (NEG79). Apocalypse 3.9 reprend ce langage en le renversant : des Juifs incrédules de la synagogue de Satan viendront se prosterner aux pieds de l'Église fidèle et reconnaître l'amour de Christ (66-⁠12).</p></article><article class="renvoi"><div class="renvoi__head"><span class="renvoi__ref">Jean 17.15</span><span class="renvoi__tag">Parallèle direct</span></div><p class="renvoi__desc">« Je ne te prie pas de les ôter du monde, mais de les préserver du malin » (NEG79) : seul autre passage du Nouveau Testament employant exactement la locution johannique <i>tēreō ek</i> (« garder hors de »), rapproché d'Apocalypse 3.10 par Thayer et par MacArthur (66-⁠13).</p></article><article class="renvoi"><div class="renvoi__head"><span class="renvoi__ref">Colossiens 1.15-⁠18 et 4.16</span><span class="renvoi__tag">Parallèle direct</span></div><p class="renvoi__desc">Paul avait expressément ordonné que son épître aux Colossiens fût lue « dans l’Eglise des Laodicéens » (4.16, NEG79), où il présentait le Fils comme le Créateur par qui et pour qui tout a été créé et « le commencement » (<i>archē</i>, 1.16-⁠18), titre repris en Apocalypse 3.14 (66-⁠14).</p></article><article class="renvoi"><div class="renvoi__head"><span class="renvoi__ref">Ésaïe 55.1 et 65.16</span><span class="renvoi__tag">Arrière-plan AT</span></div><p class="renvoi__desc">Ésaïe 65.16 nomme l'Éternel « le Dieu de vérité » (en hébreu, le Dieu d'<i>Amen</i>, NEG79), éclairant le titre « l’Amen » en 3.14 (66-⁠14); Ésaïe 55.1 lance l'appel gracieux « Venez, achetez [...] sans argent, sans rien payer! » (NEG79), qui fonde l'invitation d'Apocalypse 3.18 (66-⁠14).</p></article></div>
-</article>
-<div class="divider" aria-hidden="true"><span>◆</span></div>
-<article class="section reveal" id="themes">
-<header class="sec-head"><p class="kicker">Doctrine</p><h2 class="sec-title">Thèmes théologiques</h2><p class="ref">Quatre axes</p></header>
-<p class="lead">Pour chaque thème, ce que le texte affirme, puis ce qu'il demande à l'assemblée.</p><div class="themes"><section class="theme"><h3 class="theme__title">L'apparence trompeuse, l'appel au réveil et la sécurité du croyant</h3><div class="theme__grid"><div class="theme__part"><p class="theme__label">Dans le texte</p><p>Sardes passe « pour être vivant », mais Christ déclare « tu es mort » et trouve ses œuvres inachevées devant Dieu (3.1-⁠2); pourtant il distingue « quelques hommes » (3.4) qui « n’ont pas souillé leurs vêtements » et assure au vainqueur : « je n’effacerai point son nom du livre de vie, et je confesserai son nom devant mon Père et devant ses anges » (3.5).</p></div><div class="theme__part"><p class="theme__label">Ancrage doctrinal</p><p>Ecclésiologie et sotériologie : distinction entre l'Église visible mêlée d'ivraie et les vrais régénérés, et sécurité éternelle des croyants (<i>Biblical Doctrine</i>), par rattachement; MacArthur lit 3.5 comme une promesse inconditionnelle faite au vrai croyant (66-⁠11).</p></div><div class="theme__part"><p class="theme__label">Révélation progressive</p><p>L'avertissement de Jésus sur le voleur (Matthieu 24.42-⁠44) et sa promesse de confesser les siens devant le Père (Matthieu 10.32) se rejoignent ici; le livre de vie annoncé dès Exode 32.32-⁠33 s'ouvre définitivement en Apocalypse 20.12-⁠15 et 21.27.</p></div><div class="theme__part theme__part--app"><p class="theme__label">Pour votre assemblée</p><p>La réputation passée ou l'activité extérieure d'une assemblée ne prouvent pas qu'elle vit devant Dieu : votre ministère doit appeler sans cesse au réveil véritable tout en rassurant les croyants fidèles par la certitude de la grâce.</p></div></div></section><section class="theme"><h3 class="theme__title">La souveraineté messianique envers une Église faible mais fidèle</h3><div class="theme__grid"><div class="theme__part"><p class="theme__label">Dans le texte</p><p>« Le Saint, le Véritable, celui qui a la clé de David, celui qui ouvre, et personne ne fermera » (3.7) met devant Philadelphie une porte ouverte parce qu'elle a « peu de puissance », qu'elle a gardé sa parole et n'a pas renié son nom (3.8), et promet de faire venir des membres de la synagogue de Satan se prosterner à ses pieds (3.9).</p></div><div class="theme__part"><p class="theme__label">Ancrage doctrinal</p><p>Christologie et missiologie : souveraineté messianique de Christ sur l'accès au salut et sur l'avancement de l'Évangile (<i>Biblical Doctrine</i>), par rattachement; MacArthur rattache la clé de David d'Ésaïe 22.22 à l'autorité de Christ sur le trésor des bénédictions et des occasions missionnaires (66-⁠12).</p></div><div class="theme__part"><p class="theme__label">Révélation progressive</p><p>L'office d'intendant confié à Éliakim en Ésaïe 22.22 trouve son plein accomplissement dans le Fils de David ressuscité, dont la fidélité suscite déjà la conversion d'adversaires avant le salut final d'Israël (Romains 11.25-⁠27).</p></div><div class="theme__part theme__part--app"><p class="theme__label">Pour votre assemblée</p><p>Une assemblée modeste par ses effectifs ou ses moyens n'a pas à envier le prestige des grandes Églises : c'est la fidélité à la Parole et au nom de Christ qui ouvre des portes que nul adversaire ne peut refermer.</p></div></div></section><section class="theme"><h3 class="theme__title">La préservation promise face à l'heure de l'épreuve mondiale</h3><div class="theme__grid"><div class="theme__part"><p class="theme__label">Dans le texte</p><p>« Parce que tu as gardé la parole de la persévérance en moi, je te garderai aussi à l’heure de la tentation qui va venir sur le monde entier, pour éprouver les habitants de la terre. Je viens bientôt » (3.10-⁠11).</p></div><div class="theme__part"><p class="theme__label">Ancrage doctrinal</p><p>Eschatologie : enlèvement pré-tribulationnel de l'Église avant la Grande Tribulation mondiale et persévérance des saints (<i>Biblical Doctrine</i>), par rattachement; MacArthur appuie sur <i>tēreō ek</i> (« hors de ») et sur le caractère mondial de cette heure visant les incroyants pour y lire la délivrance de l'Église avant la soixante-dixième semaine de Daniel (66-⁠13).</p></div><div class="theme__part"><p class="theme__label">Révélation progressive</p><p>La promesse donnée à l'Église fidèle à la fin du chapitre 3 fait directement charnière avec la scène céleste du chapitre 4 et précède les jugements mondiaux décrits des chapitres 6 à 18 sur les « habitants de la terre ».</p></div><div class="theme__part theme__part--app"><p class="theme__label">Pour votre assemblée</p><p>Cette promesse n'encourage pas la passivité : elle est immédiatement suivie de l'ordre « Retiens ce que tu as » (3.11), liant l'espérance joyeuse du retour imminent de Christ à la fidélité persévérante d'aujourd'hui.</p></div></div></section><section class="theme"><h3 class="theme__title">L'aveuglement de la tiédeur et la miséricorde du Christ qui frappe</h3><div class="theme__grid"><div class="theme__part"><p class="theme__label">Dans le texte</p><p>Laodicée, « ni froid ni bouillant » (3.15), se croit riche et ne manquer de rien alors qu'elle est « malheureux, misérable, pauvre, aveugle et nu » (3.17); Christ l'exhorte à acheter de lui l'or éprouvé par le feu, des vêtements blancs et un collyre (3.18), puis se tient à la porte et frappe afin d'entrer souper avec quiconque entend sa voix et ouvre (3.20).</p></div><div class="theme__part"><p class="theme__label">Ancrage doctrinal</p><p>Sotériologie : diagnostic de l'apostasie nominale, suffisance de la grâce de Christ pour le salut et appel universel à la repentance (<i>Biblical Doctrine</i>), par rattachement; MacArthur y lit un appel évangélique compatissant adressé aux membres non convertis d'une Église apostate (66-⁠14, 66-⁠15).</p></div><div class="theme__part"><p class="theme__label">Révélation progressive</p><p>L'offre gratuite d'Ésaïe 55.1 et la justice promise en Ésaïe 61.10 convergent sur le Christ qui frappe à la porte, offrant la communion immédiate en gage du festin des noces de l'Agneau (Apocalypse 19.9) et du partage de son trône (3.21).</p></div><div class="theme__part theme__part--app"><p class="theme__label">Pour votre assemblée</p><p>Dans un contexte d'aisance matérielle et de christianisme nominal, le plus grand péril est l'autosuffisance qui laisse Christ dehors : votre prédication doit unir la lucidité tranchante du diagnostic et la compassion patiente de l'appel à ouvrir la porte.</p></div></div></section></div>
-</article>
-<div class="divider" aria-hidden="true"><span>◆</span></div>
-<article class="section section--conclusion reveal" id="reflexion">
-<header class="sec-head"><p class="kicker">Vers la chaire</p><h2 class="sec-title">Pistes de réflexion</h2><p class="ref">Six questions</p></header>
-<p class="lead">Non des réponses toutes faites, mais les tensions que la prédication devra tenir.</p><ol class="questions"><li>Comment aiderez-vous votre assemblée à distinguer, à la lumière de Sardes (3.1-⁠4), entre une réputation de vitalité religieuse et une vie spirituelle réelle aux yeux de Christ?</li><li>Beaucoup d'auditeurs lisent Apocalypse 3.5 (« je n’effacerai point son nom du livre de vie ») comme une menace de perdre le salut : comment présenterez-vous sa construction emphatique comme une promesse d'assurance sans affaiblir l'appel à la vigilance des versets 2 et 3?</li><li>À Philadelphie, Christ loue une assemblée qui a « peu de puissance » mais qui garde sa parole (3.8) : quels critères de réussite ecclésiale devez-vous corriger chez vos auditeurs à partir de ce texte?</li><li>Au verset 3.10, la NEG79 rend « à l’heure de la tentation » là où la Darby et la NBS traduisent « de l’heure de l’épreuve » (<i>ek tēs hōras tou peirasmou</i>) : comment expliquerez-vous ce choix de traduction et la décision d'interprétation de MacArthur avec clarté et simplicité en chaire?</li><li>Apocalypse 3.20 est souvent prêché comme un simple appel à ouvrir son cœur individuel, alors que le texte montre Christ dehors, frappant à la porte d'une Église entière : comment restaurerez-vous ce cadre ecclésial tout en gardant la force personnelle du « si quelqu’un entend ma voix »?</li><li>Au terme des sept lettres (chapitres 2 et 3), comment résumerez-vous pour votre assemblée la progression qui mène de la perte du premier amour à Éphèse jusqu'à la tiédeur apostate de Laodicée, afin de préparer le passage au trône céleste du chapitre 4?</li></ol>
-</article>
+  <main class="ev-main" id="contenu" tabindex="-1">
+    <section class="hero" id="hero">
+      <p class="hero__kicker">Recherche · <span class="nw">Apocalypse 3</span></p>
+      <h1 class="hero__title">Lettres aux trois dernières Églises : Sardes, Philadelphie et Laodicée</h1>
+      <p class="hero__verse"><span class="q">«</span> Parce que tu as gardé la parole de la persévérance en moi, je te garderai aussi à l’heure de la tentation qui va venir sur le monde entier, pour éprouver les habitants de la terre. <span class="q">»</span></p>
+      <p class="hero__ref">Apocalypse 3.10 · NEG79</p>
+      <p class="hero__meta">Recherche exégétique · Série : L'Apocalypse · 5 décembre 2026 · André-Guy Bruneau</p>
+      <div class="hero__actions">
+        <a class="ev-btn ev-btn--primary ev-btn--compact" href="#contexte">Commencer la lecture</a>
+        <a class="ev-btn ev-btn--compact" href="../index.html">Portail d'Apocalypse</a>
+        <a class="ev-btn ev-btn--compact" href="Recherche-MacArthur-Apocalypse-3.pdf" target="_blank" rel="noopener">Version PDF</a>
+        <a class="ev-btn ev-btn--compact" href="Recherche-MacArthur-Apocalypse-3.md">Markdown</a>
+      </div>
+    </section>
 
-</main>
+<article class="section" id="contexte" tabindex="-1">
+  <header class="sec-head">
+    <p class="kicker"><span class="sec-num">01</span>Le passage</p>
+    <h2 class="sec-title">Contexte du passage</h2>
+    <p class="ref">Apocalypse 3</p>
+  </header>
+  <p class="lead">Apocalypse 3 achève la deuxième division du livre selon le plan d'Apocalypse 1.19, « ce qui est » (2.1-⁠3.22), avant que la porte ouverte dans le ciel en 4.1 n'inaugure « ce qui doit arriver dans la suite » (4.1-⁠22.21). Les trois dernières lettres concluent l'examen des sept Églises historiques d'Asie Mineure par le Christ glorifié qui tient les sept étoiles et marche au milieu des sept chandeliers (1.12-⁠20).</p><details class="ev-passage-box" data-view="flow">
+  <summary>
+    <span class="ev-passage-box__ref">Texte du passage · Apocalypse 3.1-22</span>
+    <span class="ev-passage-box__meta">22 versets · NEG79</span>
+  </summary>
+  <div class="ev-passage-box__body">
+    <div class="ev-passage-box__tools" role="group" aria-label="Mode d'affichage des versets">
+      <button class="ev-chip" type="button" data-ev-passage-view="flow" aria-pressed="true">Lecture continue</button>
+      <button class="ev-chip" type="button" data-ev-passage-view="list" aria-pressed="false">Verset par verset</button>
+    </div>
+    <div class="ev-passage-box__scroll" tabindex="0" aria-label="Texte biblique du passage">
+      <p class="ev-passage__flow"><span class="ev-passage__v"><sup class="ev-vnum">1</sup>Ecris à l’ange de l’Eglise de Sardes: Voici ce que dit celui qui a les sept esprits de Dieu et les sept étoiles: Je connais tes œuvres. Je sais que tu passes pour être vivant, et tu es mort.</span><span class="ev-passage__v"><sup class="ev-vnum">2</sup>Sois vigilant, et affermis le reste qui est près de mourir; car je n’ai pas trouvé tes œuvres parfaites devant mon Dieu.</span><span class="ev-passage__v"><sup class="ev-vnum">3</sup>Rappelle-toi donc comment tu as reçu et entendu la parole, garde-la et repens-toi. Si tu ne veilles pas, je viendrai comme un voleur, et tu ne sauras pas à quelle heure je viendrai te surprendre.</span><span class="ev-passage__v"><sup class="ev-vnum">4</sup>Cependant, tu as à Sardes quelques hommes qui n’ont pas souillé leurs vêtements; ils marcheront avec moi en vêtements blancs, parce qu’ils en sont dignes.</span><span class="ev-passage__v"><sup class="ev-vnum">5</sup>Celui qui vaincra sera ainsi revêtu de vêtements blancs; je n’effacerai point son nom du livre de vie, et je confesserai son nom devant mon Père et devant ses anges.</span><span class="ev-passage__v"><sup class="ev-vnum">6</sup>Que celui qui a des oreilles entende ce que l’Esprit dit aux Eglises.</span><span class="ev-passage__v"><sup class="ev-vnum">7</sup>Ecris à l’ange de l’Eglise de Philadelphie: Voici ce que dit le Saint, le Véritable, celui qui a la clé de David, celui qui ouvre, et personne ne fermera, celui qui ferme, et personne n’ouvrira:</span><span class="ev-passage__v"><sup class="ev-vnum">8</sup>Je connais tes œuvres. Voici, parce que tu as peu de puissance, que tu as gardé ma parole, et que tu n’as pas renié mon nom, j’ai mis devant toi une porte ouverte, que personne ne peut fermer.</span><span class="ev-passage__v"><sup class="ev-vnum">9</sup>Voici, je te donne quelques-uns de ceux de la synagogue de Satan, qui se disent Juifs et ne le sont pas, mais qui mentent; voici, je les ferai venir se prosterner à tes pieds, et reconnaître que je t’ai aimé.</span><span class="ev-passage__v"><sup class="ev-vnum">10</sup>Parce que tu as gardé la parole de la persévérance en moi, je te garderai aussi à l’heure de la tentation qui va venir sur le monde entier, pour éprouver les habitants de la terre.</span><span class="ev-passage__v"><sup class="ev-vnum">11</sup>Je viens bientôt. Retiens ce que tu as, afin que personne ne prenne ta couronne.</span><span class="ev-passage__v"><sup class="ev-vnum">12</sup>Celui qui vaincra, je ferai de lui une colonne dans le temple de mon Dieu, et il n’en sortira plus; j’écrirai sur lui le nom de mon Dieu, et le nom de la ville de mon Dieu, de la nouvelle Jérusalem qui descend du ciel d’auprès de mon Dieu, et mon nom nouveau.</span><span class="ev-passage__v"><sup class="ev-vnum">13</sup>Que celui qui a des oreilles entende ce que l’Esprit dit aux Eglises.</span><span class="ev-passage__v"><sup class="ev-vnum">14</sup>Ecris à l’ange de l’Eglise de Laodicée: Voici ce que dit l’Amen, le témoin fidèle et véritable, le principe de la création de Dieu:</span><span class="ev-passage__v"><sup class="ev-vnum">15</sup>Je connais tes œuvres. Je sais que tu n’es ni froid ni bouillant. Puisses-tu être froid ou bouillant!</span><span class="ev-passage__v"><sup class="ev-vnum">16</sup>Ainsi, parce que tu es tiède, et que tu n’es ni froid ni bouillant, je te vomirai de ma bouche.</span><span class="ev-passage__v"><sup class="ev-vnum">17</sup>Parce que tu dis: Je suis riche, je me suis enrichi, et je n’ai besoin de rien, et parce que tu ne sais pas que tu es malheureux, misérable, pauvre, aveugle et nu,</span><span class="ev-passage__v"><sup class="ev-vnum">18</sup>je te conseille d’acheter de moi de l’or éprouvé par le feu, afin que tu deviennes riche, et des vêtements blancs, afin que tu sois vêtu et que la honte de ta nudité ne paraisse pas, et un collyre pour oindre tes yeux, afin que tu voies.</span><span class="ev-passage__v"><sup class="ev-vnum">19</sup>Moi, je reprends et je châtie tous ceux que j’aime. Aie donc du zèle, et repens-toi.</span><span class="ev-passage__v"><sup class="ev-vnum">20</sup>Voici, je me tiens à la porte, et je frappe. Si quelqu’un entend ma voix et ouvre la porte, j’entrerai chez lui, je souperai avec lui, et lui avec moi.</span><span class="ev-passage__v"><sup class="ev-vnum">21</sup>Celui qui vaincra, je le ferai asseoir avec moi sur mon trône, comme moi j’ai vaincu et me suis assis avec mon Père sur son trône.</span><span class="ev-passage__v"><sup class="ev-vnum">22</sup>Que celui qui a des oreilles entende ce que l’Esprit dit aux Eglises.</span></p>
+    </div>
+  </div>
+</details><div class="body"><p>Le genre littéraire demeure celui de la lettre prophétique et pastorale dictée directement par le Seigneur ressuscité à son apôtre pour des assemblées locales concrètes, selon la même structure en sept composantes relevée par John MacArthur (correspondant, ville, Église, éloge ou son absence, reproche ou son absence, exhortation et conseil final au vainqueur) (66-⁠11 à 66-⁠15). L'appel invariable « Que celui qui a des oreilles entende ce que l’Esprit dit aux Eglises » (3.6, 13, 22) confirme que ces trois lettres, ancrées dans des cités réelles de la fin du premier siècle, décrivent aussi des types permanents d'assemblées à travers toute l'histoire de l'Église.</p><p>Les trois Églises de ce chapitre présentent les contrastes les plus accusés de tout le recueil et conduisent à son point extrême le déclin spirituel amorcé au chapitre 2 (66-⁠11, 66-⁠15). Sardes n'a plus que le renom de la vie et se trouve spirituellement morte, hors quelques hommes demeurés purs (3.1-⁠6); Philadelphie, seconde des deux Églises sans aucun reproche avec Smyrne, unit peu de puissance et fidélité exemplaire, recevant la promesse d'être gardée de l'heure de l'épreuve mondiale (3.7-⁠13); Laodicée, la pire des sept assemblées, ne reçoit aucun éloge : tiède, satisfaite d'elle-même et apostate, elle laisse son Seigneur dehors en train de frapper à sa porte (3.14-⁠22).</p></div>
+</article>
+<div class="ev-divider" aria-hidden="true"><span>◆</span></div>
+<article class="section" id="arriere-plan" tabindex="-1">
+  <header class="sec-head">
+    <p class="kicker"><span class="sec-num">02</span>Monde du texte</p>
+    <h2 class="sec-title">Arrière-plan historique et culturel</h2>
+    <p class="ref">Apocalypse 3</p>
+  </header>
+  <p class="lead">Les trois dernières cités prolongent vers le sud-est le circuit postal impérial de la province romaine d'Asie, vers 94-⁠96 apr. J.-C. Sardes, située à trente milles au sud-est de Thyatire, ancienne capitale du riche royaume de Lydie sous Crésus, était connue pour le travail de la laine, ses teintureries, son temple à César et Livie, et des sources chaudes à deux milles réputées redonner vie (66-⁠11). Bâtie sur une acropole haute de mille cinq cents pieds aux falaises escarpées, elle se croyait imprenable, mais cette assurance trompeuse causa sa chute deux fois, devant Cyrus en 549 av. J.-C. puis devant Antiochus le Grand en 195 av. J.-C. (notes du professeur Thomas du Master's Seminary citées en 66-⁠11). La ville donnera plus tard Méliton, auteur du plus ancien commentaire connu sur l'Apocalypse (66-⁠11).</p><div class="body"><p>À trente milles au sud-est de Sardes, Philadelphie avait été fondée vers 189-⁠190 av. J.-C. par Attale II Philadelphe de Pergame comme avant-poste de culture grecque sur la grande route postale impériale (66-⁠12). Riche d'un sol volcanique fertile, elle subissait des tremblements de terre fréquents : le grand séisme de 17 apr. J.-C. qui ravagea douze cités la marqua profondément, et l'empereur Tibère contribua à sa reconstruction (66-⁠12). Une synagogue juive locale y opposait une hostilité acharnée à la petite Église chrétienne (66-⁠12).</p><p>Quarante-cinq milles plus au sud-est dans la vallée du Lycus, Laodicée (aujourd'hui Eskihisar), fondée avant 240 av. J.-C. par Antiochus II, formait une triade avec Hiérapolis (six milles au nord, aux sources chaudes médicinales) et Colosses (dix milles au sud-est, irriguée par une eau froide de montagne) (66-⁠14). L'Église y avait vraisemblablement été implantée par Épaphras durant le ministère de Paul à Éphèse (Colossiens 1.7; 4.16) et comptait une importante population juive aisée dans la cité (en 62 av. J.-C., Flaccus y confisqua environ vingt livres d'or d'impôt du temple) (66-⁠14). Centre bancaire opulent capable de se rebâtir sans aide romaine après le séisme de 60 apr. J.-C. (Tacite cité en 66-⁠14), célèbre pour sa laine noire lustrée et pour une école médicale produisant un collyre renommé, Laodicée dépendait en revanche d'un aqueduc souterrain de pierres amenant sur cinq milles depuis le sud une eau tiède, chargée de dépôts minéraux et nauséabonde (66-⁠14).</p></div><h3 class="marge__titre">Trois détails échappent au lecteur moderne.</h3><ul class="points"><li><b>Les deux chutes par surprise de Sardes.</b> MacArthur cite les notes historiques du professeur Thomas du Master's Seminary pour éclairer l'ordre « Sois vigilant » et la menace de venir « comme un voleur » (3.2-⁠3) : confiante dans les falaises de son acropole, Sardes négligea d'y poster des gardes et fut prise par escalade nocturne en 549 av. J.-C. par les troupes de Cyrus, puis de nouveau par la même négligence en 195 av. J.-C. par Antiochus le Grand (66-⁠11).</li><li><b>Séismes et colonne stable à Philadelphie.</b> Les habitants de Philadelphie, traumatisés par le tremblement de terre de 17 apr. J.-C. et des secousses répétées qui avaient fait s'effondrer des édifices et contraint des habitants à quitter leurs maisons, percevaient toute la portée de la promesse du verset 12 : le vainqueur deviendra « une colonne dans le temple de mon Dieu, et il n’en sortira plus », image de stabilité définitive (66-⁠12, 66-⁠13).</li><li><b>Eau tiède, richesse, laine noire et collyre à Laodicée.</b> Chaque trait des versets 15 à 18 vise un emblème de Laodicée (66-⁠14) : son eau tiède et vomitive acheminée par aqueduc depuis les sources du sud (près de Denizli), contrastant avec les eaux chaudes de Hiérapolis et froides de Colosses; son opulence bancaire suffisante après le séisme de 60 apr. J.-C.; son industrie textile de laine noire brillante; et le collyre en poudre phrygienne issu de l'école médicale liée à Asclépios située à treize milles au nord.</li></ul>
+</article>
+<div class="ev-divider" aria-hidden="true"><span>◆</span></div>
+<article class="section" id="texte" tabindex="-1">
+  <header class="sec-head">
+    <p class="kicker"><span class="sec-num">03</span>Établir le texte</p>
+    <h2 class="sec-title">État du texte</h2>
+    <p class="ref">Apocalypse 3</p>
+  </header>
+  <div class="grille grille--apparat"><div class="grille__tete"><p class="lead">Les variantes qui touchent le sens, la leçon que suit la NEG79 et leur portée, puis les témoins consultés et la numérotation.</p></div><div class="grille__texte"><h3 class="marge__titre">Variantes</h3><section class="variante"><h4 class="variante__ref">Apocalypse 3.7</h4><dl class="rangs"><div><dt class="mot__label">Leçons</dt><dd><i lang="el">kai kleiōn kai oudeis anoigei</i> (indicatif présent, « et personne n’ouvre », SBLGNT, Westcott et Hort, Tregelles, NA28, Nestle 1904) ou <i lang="el">autēn ei mē ho anoigōn; kai oudeis anoixei</i> (indicatif futur <i lang="el">anoixei</i>, texte byzantin 2005), ou encore <i lang="el">kleiei kai oudeis anoigei</i> (Textus Receptus); le verbe précédent oscille de même entre le futur <i lang="el">kleisei</i> (SBLGNT, Westcott et Hort, Tregelles, NA28, texte byzantin) et le présent <i lang="el">kleiei</i> (Textus Receptus).</dd></div><div><dt class="mot__label">NEG79</dt><dd>« celui qui ouvre, et personne ne fermera, celui qui ferme, et personne n’ouvrira » : la NEG79 suit les futurs (avec la LSG et la Darby; la S21 rend « ne pourra fermer [...] ne pourra ouvrir », tandis que la NBS rend le présent « personne ne ferme [...] personne n’ouvre »).</dd></div><div><dt class="mot__label">Portée</dt><dd class="rangs__portee">Présent à valeur permanente ou futur d'irrévocabilité : le sens reste identique et affirme la souveraineté absolue et incontestable de Christ sur l'accès au royaume et à ses bénédictions (66-⁠12).</dd></div></dl></section><section class="variante"><h4 class="variante__ref">Apocalypse 3.2</h4><dl class="rangs"><div><dt class="mot__label">Leçons</dt><dd><i lang="el">ha emellon apothanein</i> (« qui est près de mourir », SBLGNT, Westcott et Hort, Tregelles, NA28; <i lang="el">mellei apothanein</i> dans le Textus Receptus) ou <i lang="el">ha emelles apoballein</i> (« que tu étais sur le point de rejeter » ou « de perdre », texte byzantin 2005).</dd></div><div><dt class="mot__label">NEG79</dt><dd>« qui est près de mourir » (suivie par la LSG, la S21, la Darby et la NBS).</dd></div><div><dt class="mot__label">Portée</dt><dd class="rangs__portee">La leçon retenue par les éditions critiques et les cinq versions françaises prolonge directement le diagnostic « tu es mort » du verset 1 en soulignant l'état moribond de ce qui subsiste à Sardes (66-⁠11).</dd></div></dl></section><section class="variante"><h4 class="variante__ref">Apocalypse 3.5</h4><dl class="rangs"><div><dt class="mot__label">Leçons</dt><dd><i lang="el">houtōs</i> (adverbe, « ainsi », SBLGNT, Westcott et Hort, Tregelles, NA28) ou <i lang="el">houtos</i> (pronom démonstratif, « celui-là », texte byzantin 2005, Textus Receptus).</dd></div><div><dt class="mot__label">NEG79</dt><dd>« Celui qui vaincra sera ainsi revêtu de vêtements blancs » (suit <i lang="el">houtōs</i> avec la LSG et la NBS; la Darby suit <i lang="el">houtos</i> avec « celui-là »).</dd></div><div><dt class="mot__label">Portée</dt><dd class="rangs__portee">Variation d'une seule lettre (<i lang="el">ō</i>/<i lang="el">o</i>) rattachant la promesse soit à la manière décrite au verset 4 (« ainsi »), soit par insistance au sujet (« celui-là ») : aucune incidence sur le sens de la promesse.</dd></div></dl></section><section class="variante"><h4 class="variante__ref">Apocalypse 3.9 et 3.19</h4><dl class="rangs"><div><dt class="mot__label">Leçons</dt><dd>Au verset 9, indicatif futur <i lang="el">hēxousin kai proskynēsousin</i> (SBLGNT, Westcott et Hort, Tregelles, NA28) contre subjonctif aoriste <i lang="el">hēxōsin kai proskynēsōsin</i> (texte byzantin, Textus Receptus). Au verset 19, impératif présent <i lang="el">zēleue</i> (SBLGNT, Westcott et Hort, Tregelles, NA28) contre impératif aoriste <i lang="el">zēlōson</i> (texte byzantin, Textus Receptus).</dd></div><div><dt class="mot__label">NEG79</dt><dd>« je les ferai venir se prosterner à tes pieds » (3.9) et « Aie donc du zèle » (3.19) : la traduction française ne distingue pas ces nuances morphologiques.</dd></div><div><dt class="mot__label">Portée</dt><dd class="rangs__portee">Aucun effet sur l'interprétation : la certitude de la promesse au verset 9 et l'urgence de l'appel à la repentance au verset 19 restent inchangées.</dd></div></dl></section></div><div class="grille__marge"><h3 class="marge__titre">Témoins consultés</h3><ul class="temoins" role="list"><li>grec : SBLGNT et son apparat (comparant Westcott et Hort, Tregelles, NA28 et le texte byzantin de Robinson et Pierpont), lus sur les vingt-deux versets</li><li>éditions grecques Nestle 1904, texte byzantin 2005 et Textus Receptus (Scrivener 1894 et Stephanus 1550) vérifiées aux versets à variantes</li><li>cinq versions françaises (NEG79, LSG, S21, Darby, NBS) lues verset par verset</li></ul><div class="encadre"><h3 class="marge__titre">Numérotation</h3><p>Aucun écart constaté : la NEG79, le SBLGNT, les autres versions françaises et la traduction anglaise suivie par MacArthur (NASB) numérotent Apocalypse 3.1-⁠22 de la même façon (vingt-deux versets).</p></div></div></div>
+</article>
+<div class="ev-divider" aria-hidden="true"><span>◆</span></div>
+<article class="section" id="structure" tabindex="-1">
+  <header class="sec-head">
+    <p class="kicker"><span class="sec-num">04</span>Lire le texte</p>
+    <h2 class="sec-title">Structure et grammaire</h2>
+    <p class="ref">Apocalypse 3</p>
+  </header>
+  <div class="grille grille--apparat"><div class="grille__tete"><p class="lead">Le plan de la péricope, appuyé sur les marqueurs du texte, puis les observations grammaticales qui portent le sens.</p></div><div class="grille__texte"><h3 class="marge__titre">Plan de la péricope</h3><ol class="plan" role="list"><li><p class="plan__ref"><span>Apocalypse</span> <span>3.1-⁠6</span></p><div class="plan__corps"><p class="plan__titre">Lettre à l'Église de Sardes : mort spirituelle sous une réputation vivante, cinq ordres de réveil et sécurité du vainqueur</p><p class="plan__marqueur"><span class="mot__label">Marqueur</span> l'adresse à Sardes (3.1), l'opposition abrupte <i lang="el">onoma echeis hoti zēs, kai nekros ei</i> (3.1), la série d'impératifs de 3.2-⁠3 et la double négation d'assurance <i lang="el">ou mē exaleipsō</i> (3.5).</p></div></li><li><p class="plan__ref"><span>Apocalypse</span> <span>3.7-⁠13</span></p><div class="plan__corps"><p class="plan__titre">Lettre à l'Église de Philadelphie : souveraineté messianique, porte ouverte, promesse face à l'épreuve mondiale et stabilité éternelle</p><p class="plan__marqueur"><span class="mot__label">Marqueur</span> la présentation messianique tirée d'Ésaïe 22.22 (3.7), l'absence de reproche, les promesses introduites par <i lang="el">idou</i> (3.8-⁠9) et <i lang="el">hoti etērēsas</i> (3.10), puis l'impératif <i lang="el">kratei</i> (3.11) et la promesse de la colonne (3.12).</p></div></li><li><p class="plan__ref"><span>Apocalypse</span> <span>3.14-⁠22</span></p><div class="plan__corps"><p class="plan__titre">Lettre à l'Église de Laodicée : condamnation sans éloge de la tiédeur apostate, conseil gracieux, Christ à la porte et trône promis</p><p class="plan__marqueur"><span class="mot__label">Marqueur</span> la triple titulature christologique de 3.14, l'absence de toute louange, l'arrêt sévère <i lang="el">mellō se emesai</i> (3.16), l'appel <i lang="el">symbouleuō soi</i> (3.18) et l'invitation ouverte <i lang="el">Idou hestēka epi tēn thyran kai krouō</i> (3.20).</p></div></li></ol></div><div class="grille__marge"><h3 class="marge__titre">Observations grammaticales</h3><dl class="observations"><div><dt>Apocalypse 3.2-⁠3</dt><dd>L'appel au réveil enchaîne cinq impératifs : la périphrase au présent <i lang="el">ginou grēgorōn</i> (« sois vigilant »), les impératifs aoristes <i lang="el">stērison</i> (« affermis ») et <i lang="el">metanoēson</i> (« repens-toi »), ainsi que les impératifs présents <i lang="el">mnēmoneue</i> (« rappelle-toi ») et <i lang="el">tērei</i> (« garde »). Au verset 2, le participe parfait passif <i lang="el">peplērōmena</i> constate que les œuvres de Sardes sont demeurées inachevées devant Dieu (66-⁠11).</dd></div><div><dt>Apocalypse 3.5</dt><dd>La promesse <i lang="el">ou mē exaleipsō to onoma autou ek tēs biblou tēs zōēs</i> emploie la double négation emphatique <i lang="el">ou mē</i> suivie du futur (ou subjonctif aoriste dans le registre néotestamentaire) : c'est la forme grecque la plus énergique d'assurance négative, appuyant la lecture de sécurité éternelle que retient MacArthur (66-⁠11).</dd></div><div><dt>Apocalypse 3.8</dt><dd>Le parfait actif <i lang="el">dedōka</i> (« j’ai mis devant toi ») combiné au participe parfait passif <i lang="el">ēneōgmenēn</i> (« ouverte ») présente la porte comme un fait accompli aux effets durables, impossible à refermer. Les aoristes <i lang="el">etērēsas</i> (« tu as gardé ») et <i lang="el">ouk ērnēsō</i> (« tu n’as pas renié ») résument en bloc la fidélité avérée de Philadelphie.</dd></div><div><dt>Apocalypse 3.10</dt><dd>La promesse <i lang="el">tērēsō ek tēs hōras tou peirasmou</i> joint le verbe <i lang="el">tēreō</i> (« garder ») à la préposition <i lang="el">ek</i> (« hors de »), et non <i lang="el">en</i> (« au milieu de »), et porte sur l'« heure » même (<i lang="el">tēs hōras</i>) destinée à éprouver le monde entier (<i lang="el">tēs oikoumenēs holēs</i>), c'est-à-dire « les habitants de la terre » (<i lang="el">tous katoikountas epi tēs gēs</i>, participe présent devenu dans l'Apocalypse la désignation fixe des incroyants, voir 6.10; 8.13; 13.8, 12, 14; 17.8) (66-⁠13).</dd></div><div><dt>Apocalypse 3.19-⁠20</dt><dd>Au verset 19, les deux présents <i lang="el">elenchō kai paideuō</i> (« je reprends et je châtie ») précèdent les impératifs <i lang="el">zēleue</i> (présent) et <i lang="el">metanoēson</i> (aoriste). Au verset 20, le parfait à valeur d'état présent <i lang="el">hestēka</i> (« je me tiens ») s'unit au présent <i lang="el">krouō</i> (« je frappe ») et à la conditionnelle générale au subjonctif aoriste <i lang="el">ean tis akousē [...] kai anoixē</i> (« si quelqu’un entend [...] et ouvre »), ouvrant un appel personnel à l'intérieur d'une Église collectivement fermée à Christ (66-⁠15).</dd></div></dl></div></div>
+</article>
+<div class="ev-divider" aria-hidden="true"><span>◆</span></div>
+<article class="section" id="mots-cles" tabindex="-1">
+  <header class="sec-head">
+    <p class="kicker"><span class="sec-num">05</span>Vocabulaire</p>
+    <h2 class="sec-title">Étude des mots-clés</h2>
+    <p class="ref">Cinq mots-clés</p>
+  </header>
+  <p class="lead">Cinq mots portent le poids théologique du passage. Le sens vient du lexique; les versions montrent des rendus, non le sens.</p><nav class="mots-index" aria-label="Mots étudiés"><a href="#mot-1">vigilant</a><a href="#mot-2">Véritable</a><a href="#mot-3">garderai</a><a href="#mot-4">principe</a><a href="#mot-5">tiède</a></nav><p class="mots-legende">Traductions comparées : en relief, les versions qui s'écartent de la NEG79.</p><div class="mots-cartes"><article class="mot" id="mot-1"><header class="mot__tete"><h3 class="mot__fr">vigilant</h3><p class="mot__translit" lang="el">grēgorōn (grēgoreō)</p></header><p class="mot__sens"><span class="mot__label">Sens littéral</span>veiller, se tenir éveillé</p><p class="mot__lexique"><span class="mot__label">Lexique · Thayer</span>Thayer définit <i lang="el">grēgoreō</i> au propre comme « veiller, rester éveillé », et au figuré comme « prêter une attention stricte, être circonspect, actif » (trad.), en rangeant Apocalypse 3.2-⁠3 (avec 1 Thessaloniciens 5.6) sous l'avertissement contre le risque de tomber dans le péché par négligence, tandis que Matthieu 24.42 et Apocalypse 16.15 visent le risque d'être surpris par un malheur destructeur.</p><p class="mot__lecture"><span class="mot__label">Lecture retenue</span>MacArthur voit dans l'ordre « Sois vigilant » (<i lang="el">ginou grēgorōn</i>) le premier des cinq pas vers le réveil adressés aux quelques croyants vivants de Sardes, leur enjoignant de secouer leur torpeur spirituelle avant que le Seigneur ne vienne surprendre l'assemblée comme un voleur (66-⁠11). Le lexique et la lecture concordent.</p><ul class="mot__trad" aria-label="Traductions comparées"><li><b>S21</b> vigilant</li><li><b>NEG79</b> vigilant</li><li><b>Darby</b> vigilant</li><li><b>LSG</b> vigilant</li><li><b>NBS</b> vigilant</li></ul></article><article class="mot" id="mot-2"><header class="mot__tete"><h3 class="mot__fr">Véritable</h3><p class="mot__translit" lang="el">alēthinos</p></header><p class="mot__sens"><span class="mot__label">Sens littéral</span>authentique, vrai en nature</p><p class="mot__lexique"><span class="mot__label">Lexique · Thayer</span>Thayer définit <i lang="el">alēthinos</i> comme « ce qui possède non seulement le nom et l’apparence, mais la nature réelle correspondant au nom », donc « authentique, véritable », par opposition à ce qui est fictif, contrefait, imaginaire ou simulé (trad.), et classe Apocalypse 3.7 (Jésus comme vrai Messie), 3.14, 6.10 et 19.11 sous le sens de « véridique, vrai, qui répond à la réalité ».</p><p class="mot__lecture"><span class="mot__label">Lecture retenue</span>MacArthur relève que cet attribut distingue Jésus comme le Messie authentique et auteur de la vérité, face aux adversaires de la « synagogue de Satan » qui usurpent le nom de Juifs et « mentent » au verset 9 (66-⁠12). Le lexique et l'exposition concordent pleinement.</p><ul class="mot__trad" aria-label="Traductions comparées"><li><b>S21</b> Véritable</li><li><b>NEG79</b> Véritable</li><li><b>Darby</b> véritable</li><li><b>LSG</b> Véritable</li><li class="ecart"><b>NBS</b> Vrai</li></ul></article><article class="mot" id="mot-3"><header class="mot__tete"><h3 class="mot__fr">garderai</h3><p class="mot__translit" lang="el">tērēsō ek (tēreō)</p></header><p class="mot__sens"><span class="mot__label">Sens littéral</span>garder hors de, préserver de</p><p class="mot__lexique"><span class="mot__label">Lexique · Thayer</span>Thayer définit <i lang="el">tēreō</i> comme « veiller sur, garder », et précise pour la construction avec la préposition <i lang="el">ek</i> (<i lang="el">tērein tina ek tinos</i>, en citant explicitement Jean 17.15 et Apocalypse 3.10) : « en gardant, faire échapper quelqu’un sain et sauf hors de » (trad.). Quant au nom <i lang="el">peirasmos</i> (« tentation » NEG79, « épreuve » Darby et NBS), Thayer le définit ici comme une calamité ou une affliction qui met les hommes à l'épreuve.</p><p class="mot__lecture"><span class="mot__label">Lecture retenue</span>MacArthur oppose l'expression <i lang="el">tēreō ek</i> (« garder hors de », exemption, comme en Jean 12.27 et 17.15) à <i lang="el">tēreō en</i> (« garder dans », Actes 12.5; 25.4; 1 Pierre 1.4; Jude 21), et souligne que la promesse porte sur l'« heure » mondiale à venir sur les incroyants (« les habitants de la terre ») : il y lit la délivrance de l'Église avant la Grande Tribulation, c'est-à-dire avant la soixante-dixième semaine de Daniel (66-⁠13). Si le lexique appuie l'idée d'échapper sain et sauf hors du péril, identifier cette heure à la Tribulation eschatologique et cette préservation à l'enlèvement pré-tribulationnel de l'Église constitue une décision d'interprétation fondée sur la lecture futuriste d'ensemble du livre.</p><ul class="mot__trad" aria-label="Traductions comparées"><li><b>S21</b> garderai aussi à l'heure de la tentation</li><li><b>NEG79</b> garderai aussi à l'heure de la tentation</li><li class="ecart"><b>Darby</b> garderai de l'heure de l'épreuve</li><li><b>LSG</b> garderai aussi à l'heure de la tentation</li><li class="ecart"><b>NBS</b> garderai moi-même de l'heure de l'épreuve</li></ul></article><article class="mot" id="mot-4"><header class="mot__tete"><h3 class="mot__fr">principe</h3><p class="mot__translit" lang="el">archē</p></header><p class="mot__sens"><span class="mot__label">Sens littéral</span>principe, origine, cause active</p><p class="mot__lexique"><span class="mot__label">Lexique · Thayer</span>À côté du sens de commencement temporel, Thayer donne comme troisième sens majeur « ce par quoi une chose commence à être, l’origine, la cause active » (trad.), en rangeant explicitement Apocalypse 3.14 sous cette acception d'auteur actif de la création de Dieu, ainsi que le sens de primauté ou de souveraineté.</p><p class="mot__lecture"><span class="mot__label">Lecture retenue</span>MacArthur adopte exactement ce sens actif, éclairé par Colossiens 1.15-⁠18 (épître envoyée à dix milles de là et destinée à être lue à Laodicée selon Colossiens 4.16) : Christ n'est pas le premier être créé, mais le Créateur souverain de qui procède toute la création (66-⁠14). Le lexique et la lecture concordent.</p><ul class="mot__trad" aria-label="Traductions comparées"><li class="ecart"><b>S21</b> auteur</li><li><b>NEG79</b> principe</li><li class="ecart"><b>Darby</b> commencement</li><li class="ecart"><b>LSG</b> commencement</li><li class="ecart"><b>NBS</b> commencement même</li></ul></article><article class="mot" id="mot-5"><header class="mot__tete"><h3 class="mot__fr">tiède</h3><p class="mot__translit" lang="el">chliaros</p></header><p class="mot__sens"><span class="mot__label">Sens littéral</span>tiède</p><p class="mot__lexique"><span class="mot__label">Lexique · Thayer</span>Unique emploi du mot dans le Nouveau Testament. Thayer définit <i lang="el">chliaros</i> au propre comme « tiède » et, au figuré en Apocalypse 3.16, comme « l’état d’âme qui oscille misérablement entre la ferveur et la froideur » (trad.). Le lexique rend l'image de tiédeur sans trancher à lui seul le statut spirituel des destinataires.</p><p class="mot__lecture"><span class="mot__label">Lecture retenue</span>Éclairé par l'eau tiède et nauséabonde de l'aqueduc de Laodicée et par le diagnostic des versets 17 à 20 (ils manquent d'or, de vêtements blancs et de vue, et Christ se tient hors de l'Église), MacArthur comprend les « tièdes » non comme des chrétiens simplement relâchés, mais comme des membres religieux non régénérés et apostats, aveuglés par leur autosuffisance et plus difficiles à atteindre que les « froids » ouvertement incrédules (66-⁠14). Identifier le « froid » à l'incroyant déclaré et le « tiède » à l'apostat nominal est une décision d'interprétation appuyée sur le contexte immédiat de 3.17-⁠20.</p><ul class="mot__trad" aria-label="Traductions comparées"><li><b>S21</b> tiède</li><li><b>NEG79</b> tiède</li><li><b>Darby</b> tiède</li><li><b>LSG</b> tiède</li><li><b>NBS</b> tiède</li></ul></article></div>
+</article>
+<div class="ev-divider" aria-hidden="true"><span>◆</span></div>
+<article class="section" id="commentateurs" tabindex="-1">
+  <header class="sec-head">
+    <p class="kicker"><span class="sec-num">06</span>Perspective MacArthur</p>
+    <h2 class="sec-title">Apports des commentateurs</h2>
+    <p class="ref">Apocalypse 3</p>
+  </header>
+  <p class="lead">Les trois dernières lettres d'Apocalypse 3 portent l'examen des Églises à son point culminant : entre la mort spirituelle de Sardes et la tiédeur apostate de Laodicée brille la fidélité humble mais irréprochable de Philadelphie. Dans les sermons 66-⁠11 à 66-⁠15, John MacArthur montre que le Seigneur discerne avec une précision infaillible la vie véritable sous la faiblesse apparente et la mort réelle sous le prestige extérieur.</p><nav class="sommaire" aria-label="Dans cette section"><p class="sommaire__titre">Dans cette section</p><ol><li><a href="#t1-apocalypse-3-1-6-sardes-une-eglise-morte-appelee-au-reveil"><span class="sommaire__ref">Apocalypse 3.1-⁠6</span><span class="sommaire__lib">Sardes : une Église morte appelée au réveil</span></a></li><li><a href="#t2-apocalypse-3-7-13-philadelphie-l-eglise-fidele-gardee-de-l-epreuve"><span class="sommaire__ref">Apocalypse 3.7-⁠13</span><span class="sommaire__lib">Philadelphie : l'Église fidèle gardée de l'épreuve</span></a></li><li><a href="#t3-apocalypse-3-14-22-laodicee-l-eglise-tiede-et-le-christ-a-la-porte"><span class="sommaire__ref">Apocalypse 3.14-⁠22</span><span class="sommaire__lib">Laodicée : l'Église tiède et le Christ à la porte</span></a></li></ol></nav><details class="sources"><summary><span class="sources__niveau">Niveau 1</span><span>Sources de l'exposition : cinq sermons <span lang="en">Grace to You</span></span></summary><div class="sources__corps"><p>Niveau 1 : sermons Grace to You sur Apocalypse 3.1-⁠22 (66-⁠11 à 66-⁠15)</p><p class="mot__label">Couverture des sources</p><p>Les cinq sermons 66-⁠11 à 66-⁠15 couvrent l'ensemble des vingt-deux versets d'Apocalypse 3. Le sermon 66-⁠11 expose Sardes (3.1-⁠6). Pour Philadelphie (3.7-⁠13), un écart notable existe entre l'étiquette GTY et la portée réelle : le sermon 66-⁠12, affiché sur 3.7 seul, couvre en fait les versets 3.7-⁠9 (jusqu'à la promesse sur la synagogue de Satan) et s'arrête juste avant 3.10; le sermon 66-⁠13 (affiché sur 3.7-⁠13) reprend brièvement 3.7-⁠9 et expose les versets 3.10-⁠13. La lettre à Laodicée (3.14-⁠22) est exposée en deux sermons : 66-⁠14 (3.14-⁠18) et 66-⁠15 (3.19-⁠22, précédé d'un court rappel de 3.14-⁠18). Aucun verset du chapitre n'est omis.</p><div class="table-wrap" tabindex="0" role="region" aria-labelledby="cap-sermons-gty"><table class="ev-table"><caption id="cap-sermons-gty">Sermons <span lang="en">Grace to You</span></caption><thead><tr><th scope="col">Code</th><th scope="col">Sermon</th><th scope="col">Passage</th></tr></thead><tbody><tr><th scope="row">66-11</th><td data-label="Sermon"><a href="https://www.gty.org/sermons/66-11" target="_blank" rel="noopener" lang="en">Sardis: The Dead Church</a></td><td data-label="Passage">Ap 3.1-⁠6</td></tr><tr><th scope="row">66-12</th><td data-label="Sermon"><a href="https://www.gty.org/sermons/66-12" target="_blank" rel="noopener" lang="en">Philadelphia: The Faithful Church, Part 1</a></td><td data-label="Passage">Ap 3.7-⁠9</td></tr><tr><th scope="row">66-13</th><td data-label="Sermon"><a href="https://www.gty.org/sermons/66-13" target="_blank" rel="noopener" lang="en">Philadelphia: The Faithful Church, Part 2</a></td><td data-label="Passage">Ap 3.7-⁠13</td></tr><tr><th scope="row">66-14</th><td data-label="Sermon"><a href="https://www.gty.org/sermons/66-14" target="_blank" rel="noopener" lang="en">Laodicea: The Lukewarm Church, Part 1</a></td><td data-label="Passage">Ap 3.14-⁠18</td></tr><tr><th scope="row">66-15</th><td data-label="Sermon"><a href="https://www.gty.org/sermons/66-15" target="_blank" rel="noopener" lang="en">Laodicea: The Lukewarm Church, Part 2</a></td><td data-label="Passage">Ap 3.19-⁠22</td></tr></tbody></table></div></div></details><div class="body"><h3 class="intertitre" id="t1-apocalypse-3-1-6-sardes-une-eglise-morte-appelee-au-reveil"><span class="intertitre__ref">Apocalypse 3.1-⁠6</span>Sardes : une Église morte appelée au réveil</h3><p>Dans le sermon 66-⁠11, MacArthur appelle Sardes la « première Église de l’ivraie » et cite Marcus Loane pour souligner qu'elle est l'exact opposé de Smyrne. Christ s'y présente comme celui qui possède « les sept esprits de Dieu » (la plénitude du Saint-Esprit) et « les sept étoiles » (les pasteurs fidèles), rappelant à l'assemblée les deux sources de vie qu'elle a perdues (3.1). Elle garde un renom d'Église vivante (comme une étoile déjà éteinte dont la lumière parvient encore), mais elle est morte dans le péché (Éphésiens 2.1), composée d'une majorité non régénérée et de croyants engourdis dont les œuvres restent incomplètes devant Dieu (3.1-⁠2). Seuls « quelques hommes » (littéralement « quelques noms », <i lang="el">oliga onomata</i>) n'ont pas souillé leurs vêtements (leur caractère moral) et marcheront avec lui en vêtements blancs de pureté parfaite (3.4). Aux quelques croyants vivants, Christ trace un chemin de réveil en cinq ordres : veiller, affermir ce qui menace de mourir, se souvenir de la vérité apostolique reçue, la garder et se repentir, sans quoi il viendra comme un voleur exercer un jugement soudain (3.2-⁠3). Au vainqueur, Christ promet les vêtements blancs (fête, victoire, pureté), la confession de son nom devant le Père et les anges (Matthieu 10.32) et l'assurance absolue que son nom ne sera jamais effacé du livre de vie : MacArthur souligne que le verset 5 est une promesse de sécurité éternelle et non une menace, en distinguant le livre de vie éternel des registres civiques terrestres qui rayaient les défunts ou les criminels et du livre des vivants terrestres en Exode 32.33 (66-⁠11).</p><h3 class="intertitre" id="t2-apocalypse-3-7-13-philadelphie-l-eglise-fidele-gardee-de-l-epreuve"><span class="intertitre__ref">Apocalypse 3.7-⁠13</span>Philadelphie : l'Église fidèle gardée de l'épreuve</h3><p>Les sermons 66-⁠12 (couvrant 3.7-⁠9) et 66-⁠13 (couvrant 3.10-⁠13) exposent la seconde des deux Églises sans reproche. Fait unique dans les sept lettres, Christ se présente ici par des titres tirés non du chapitre 1 mais directement de l'Ancien Testament : « le Saint » (titre de l'Éternel et du Messie, Ésaïe 6.3; Marc 1.24), « le Véritable » (l'authentique) et « celui qui a la clé de David », allusion directe à Éliakim, intendant du trésor royal en Ésaïe 22.22, affirmant son autorité souveraine et irrévocable sur le salut, les bénédictions du royaume et les occasions de témoignage (3.7) (66-⁠12). Il loue Philadelphie pour quatre traits : sa « peu de puissance » (une petite assemblée mais dotée d'une réelle force spirituelle), son obéissance à sa parole, sa loyauté à son nom et sa persévérance fidèle (3.8, 10). En retour, il lui accorde trois promesses : une porte ouverte que nul ne peut fermer (accès au royaume, bénédiction et surtout porte ouverte pour l'Évangile selon 1 Corinthiens 16.9 et Colossiens 4.3, 3.8); la conversion de membres de la « synagogue de Satan » venant se prosterner à ses pieds, renversement frappant des promesses d'Ésaïe 45.14, 49.23 et 60.14 qui s'accomplit d'abord à Philadelphie, à travers l'histoire de l'Église et ultimement lors du salut d'Israël selon Romains 11 et Zacharie 12 (3.9) (66-⁠12); enfin, au verset 10, la délivrance hors de l'heure de l'épreuve mondiale qui va venir sur les habitants de la terre (la Grande Tribulation, soixante-dixième semaine de Daniel), appuyée sur la préposition <i lang="el">ek</i> (« hors de ») et l'annonce « Je viens bientôt » (3.10-⁠11) (66-⁠13). L'ordre « Retiens ce que tu as, afin que personne ne prenne ta couronne » (3.11) rappelle que Dieu garde les siens en les affermissant dans la persévérance; puis le verset 12 promet au vainqueur quatre biens éternels : devenir une colonne inébranlable dans le temple de Dieu, porter le nom de Dieu (appartenance), le nom de la nouvelle Jérusalem (citoyenneté céleste) et le nom nouveau de Christ (sa pleine gloire dévoilée) (66-⁠13).</p><h3 class="intertitre" id="t3-apocalypse-3-14-22-laodicee-l-eglise-tiede-et-le-christ-a-la-porte"><span class="intertitre__ref">Apocalypse 3.14-⁠22</span>Laodicée : l'Église tiède et le Christ à la porte</h3><p>Dans 66-⁠14 et 66-⁠15, MacArthur décrit Laodicée comme la pire des sept Églises, entièrement apostate et sans un seul mot d'éloge. Christ s'y présente comme « l’Amen » (le Dieu de vérité d'Ésaïe 65.16 et garant de toutes les promesses en 2 Corinthiens 1.20), « le témoin fidèle et véritable » dont le diagnostic est infaillible, et « le principe de la création de Dieu » (le Créateur actif, en écho à Colossiens 1.15-⁠18 face à l'erreur christologique voisine) (3.14) (66-⁠14). Il dénonce sa tiédeur écœurante : ni froide (incroyance franche, plus accessible à l'Évangile) ni bouillante (foi vivante et zélée), mais nominalement religieuse et remplie d'orgueil (« Je suis riche [...] je n’ai besoin de rien »), ignorant qu'elle est « malheureux, misérable, pauvre, aveugle et nu » (3.15-⁠17; citant John Stott) (66-⁠14). Pourtant, la grâce répond encore à l'apostasie : au verset 18, Christ invite à « acheter » sans argent (Ésaïe 55.1, au prix du renoncement à soi dans la repentance et la foi) l'or éprouvé par le feu (une vraie foi qui sauve, 1 Pierre 1.7), les vêtements blancs (la justice reçue en Christ, Ésaïe 61.10) et le collyre (la vue spirituelle de la vérité) (66-⁠14). Au verset 19, MacArthur note que le contexte d'incrédulité de 3.18 et 3.20 montre que Christ s'adresse à des non-convertis identifiés extérieurement à son Église : mû par son amour compatissant pour le monde (Jean 3.16), il expose leur péché (<i lang="el">elenchō</i>) et exerce le châtiment qui corrige (<i lang="el">paideuō</i>, Luc 23.16, 22; 2 Timothée 2.25) en les pressant de se repentir (66-⁠15). Au verset 20, Christ se tient non d'abord à la porte d'un cœur isolé, mais à l'extérieur de sa propre Église qui l'a exclu, et frappe par cette lettre afin que quiconque entend sa voix et ouvre entre dans la communion du souper du soir (<i lang="el">deipnon</i>) avant que ne tombe la nuit du jugement, prémices du festin des noces de l'Agneau (19.9). Enfin, au verset 21, le vainqueur (tout vrai croyant) reçoit la promesse de s'asseoir avec Christ sur son trône pour partager son règne messianique et éternel (Matthieu 19.28) (66-⁠15).</p></div><h3 class="marge__titre">Indices du texte</h3><ul class="points"><li><b>Apocalypse 3.1-⁠4.</b> Le texte oppose frontalement le renom extérieur de Sardes (« tu passes pour être vivant ») au verdict de Christ (« tu es mort »), tout en distinguant avec précision « quelques hommes » (littéralement « quelques noms ») qui « n’ont pas souillé leurs vêtements » : le Seigneur ne confond jamais le reste fidèle avec la masse morte.</li><li><b>Apocalypse 3.5.</b> La formule « je n’effacerai point son nom du livre de vie » (double négation <i lang="el">ou mē</i>) fait partie des trois promesses d'encouragement adressées au vainqueur, à côté des vêtements blancs et de la confession devant le Père : sa grammaire est celle d'une assurance, non d'une menace.</li><li><b>Apocalypse 3.7-⁠8.</b> La souveraineté absolue de Christ (« celui qui ouvre, et personne ne fermera ») fonde immédiatement la consolation d'une assemblée qui a « peu de puissance » : l'efficacité de la porte ouverte repose sur la clé de David, non sur la taille de l'Église.</li><li><b>Apocalypse 3.10.</b> L'épreuve annoncée est qualifiée d'universelle (« qui va venir sur le monde entier ») et ciblée (« pour éprouver les habitants de la terre »), tandis que la promesse garantit une garde « hors de » (<i lang="el">ek</i>) cette heure elle-même.</li><li><b>Apocalypse 3.17-⁠18.</b> Le contraste mot pour mot entre l'autoévaluation de Laodicée (« Je suis riche [...] je n’ai besoin de rien ») et le verdict du Témoin véritable (« pauvre, aveugle et nu ») établit que le besoin de cette assemblée est d'abord celui du salut lui-même (or, vêtements blancs, collyre).</li><li><b>Apocalypse 3.20.</b> Christ se présente debout et frappant à la porte d'une Église, puis formule un appel individuel (« si quelqu’un entend ma voix et ouvre la porte ») : même au sein d'une assemblée collectivement apostate, l'invitation au salut demeure ouverte à chacun.</li></ul>
+</article>
+<div class="ev-divider" aria-hidden="true"><span>◆</span></div>
+<article class="section" id="renvois" tabindex="-1">
+  <header class="sec-head">
+    <p class="kicker"><span class="sec-num">07</span>Échos bibliques</p>
+    <h2 class="sec-title">Renvois et passages parallèles</h2>
+    <p class="ref">Huit passages</p>
+  </header>
+  <p class="lead">Huit passages éclairent le texte.</p><div class="renvois"><article class="renvoi"><div class="renvoi__head"><span class="renvoi__ref">Exode 32.32-⁠33 et Psaume 69.29</span><span class="renvoi__tag">Arrière-plan AT</span></div><p class="renvoi__desc">L'image du « livre » où Dieu inscrit les vivants et d'où les pécheurs sont effacés (Exode 32.32-⁠33, cité par MacArthur en 66-⁠11; voir aussi Psaume 69.29 NEG79, 69.28 en numérotation anglaise) constitue l'arrière-plan vétérotestamentaire de la promesse d'Apocalypse 3.5 que le nom du vainqueur ne sera jamais effacé du livre de vie.</p></article><article class="renvoi"><div class="renvoi__head"><span class="renvoi__ref">Matthieu 24.42-⁠44 et 1 Thessaloniciens 5.2-⁠4</span><span class="renvoi__tag">Parallèle direct</span></div><p class="renvoi__desc">L'avertissement de Jésus (« Veillez donc [...] le maître de la maison [...] le voleur doit venir », NEG79) et sa reprise par Paul (« le jour du Seigneur viendra comme un voleur dans la nuit ») éclairent directement l'appel à Sardes en Apocalypse 3.2-⁠3 (66-⁠11).</p></article><article class="renvoi"><div class="renvoi__head"><span class="renvoi__ref">Matthieu 10.32</span><span class="renvoi__tag">Parallèle direct</span></div><p class="renvoi__desc">« Quiconque se déclarera publiquement pour moi, je me déclarerai moi aussi pour lui devant mon Père qui est dans les cieux » (NEG79). Apocalypse 3.5 reprend presque mot pour mot cette promesse en y ajoutant « et devant ses anges » (66-⁠11).</p></article><article class="renvoi"><div class="renvoi__head"><span class="renvoi__ref">Ésaïe 22.22</span><span class="renvoi__tag">Citation ou allusion</span></div><p class="renvoi__desc">« Je mettrai sur son épaule la clé de la maison de David: Quand il ouvrira, nul ne fermera; Quand il fermera, nul n’ouvrira » (NEG79). Apocalypse 3.7 suit le texte hébreu massorétique (là où la Septante lit « je lui donnerai la gloire de David, et il dominera, et il n’y aura personne qui contredise », omettant la clé et l'antithèse ouvrir/fermer) pour transférer à Jésus-Christ l'autorité messianique souveraine préfigurée par Éliakim (66-⁠12).</p></article><article class="renvoi"><div class="renvoi__head"><span class="renvoi__ref">Ésaïe 45.14, 49.23 et 60.14</span><span class="renvoi__tag">Citation ou allusion</span></div><p class="renvoi__desc">Ces trois oracles d'Ésaïe (où 45.14 et 49.23 concordent entre l'hébreu massorétique et la Septante, tandis que la clause « se prosterneront à tes pieds » en 60.14 suit le texte hébreu massorétique et manque dans la Septante) annoncent que les nations et les oppresseurs s'humilieront devant Israël (NEG79). Apocalypse 3.9 reprend ce langage en le renversant : des Juifs incrédules de la synagogue de Satan viendront se prosterner aux pieds de l'Église fidèle et reconnaître l'amour de Christ (66-⁠12).</p></article><article class="renvoi"><div class="renvoi__head"><span class="renvoi__ref">Jean 17.15</span><span class="renvoi__tag">Parallèle direct</span></div><p class="renvoi__desc">« Je ne te prie pas de les ôter du monde, mais de les préserver du malin » (NEG79) : seul autre passage du Nouveau Testament employant exactement la locution johannique <i lang="el">tēreō ek</i> (« garder hors de »), rapproché d'Apocalypse 3.10 par Thayer et par MacArthur (66-⁠13).</p></article><article class="renvoi"><div class="renvoi__head"><span class="renvoi__ref">Colossiens 1.15-⁠18 et 4.16</span><span class="renvoi__tag">Parallèle direct</span></div><p class="renvoi__desc">Paul avait expressément ordonné que son épître aux Colossiens fût lue « dans l’Eglise des Laodicéens » (4.16, NEG79), où il présentait le Fils comme le Créateur par qui et pour qui tout a été créé et « le commencement » (<i lang="el">archē</i>, 1.16-⁠18), titre repris en Apocalypse 3.14 (66-⁠14).</p></article><article class="renvoi"><div class="renvoi__head"><span class="renvoi__ref">Ésaïe 55.1 et 65.16</span><span class="renvoi__tag">Arrière-plan AT</span></div><p class="renvoi__desc">Ésaïe 65.16 nomme l'Éternel « le Dieu de vérité » (en hébreu, le Dieu d'<i lang="el">Amen</i>, NEG79), éclairant le titre « l’Amen » en 3.14 (66-⁠14); Ésaïe 55.1 lance l'appel gracieux « Venez, achetez [...] sans argent, sans rien payer! » (NEG79), qui fonde l'invitation d'Apocalypse 3.18 (66-⁠14).</p></article></div>
+</article>
+<div class="ev-divider" aria-hidden="true"><span>◆</span></div>
+<article class="section" id="themes" tabindex="-1">
+  <header class="sec-head">
+    <p class="kicker"><span class="sec-num">08</span>Doctrine</p>
+    <h2 class="sec-title">Thèmes théologiques</h2>
+    <p class="ref">Quatre axes</p>
+  </header>
+  <p class="lead">Pour chaque thème, ce que le texte affirme, puis ce qu'il demande à l'assemblée.</p><div class="themes"><section class="theme"><h3 class="theme__title">L'apparence trompeuse, l'appel au réveil et la sécurité du croyant</h3><div class="theme__grid"><div class="theme__part"><p class="theme__label">Dans le texte</p><p>Sardes passe « pour être vivant », mais Christ déclare « tu es mort » et trouve ses œuvres inachevées devant Dieu (3.1-⁠2); pourtant il distingue « quelques hommes » (3.4) qui « n’ont pas souillé leurs vêtements » et assure au vainqueur : « je n’effacerai point son nom du livre de vie, et je confesserai son nom devant mon Père et devant ses anges » (3.5).</p></div><div class="theme__part"><p class="theme__label">Ancrage doctrinal</p><p>Ecclésiologie et sotériologie : distinction entre l'Église visible mêlée d'ivraie et les vrais régénérés, et sécurité éternelle des croyants (<i lang="en">Biblical Doctrine</i>), par rattachement; MacArthur lit 3.5 comme une promesse inconditionnelle faite au vrai croyant (66-⁠11).</p></div><div class="theme__part"><p class="theme__label">Révélation progressive</p><p>L'avertissement de Jésus sur le voleur (Matthieu 24.42-⁠44) et sa promesse de confesser les siens devant le Père (Matthieu 10.32) se rejoignent ici; le livre de vie annoncé dès Exode 32.32-⁠33 s'ouvre définitivement en Apocalypse 20.12-⁠15 et 21.27.</p></div><div class="theme__part theme__part--app"><p class="theme__label">Pour votre assemblée</p><p>La réputation passée ou l'activité extérieure d'une assemblée ne prouvent pas qu'elle vit devant Dieu : votre ministère doit appeler sans cesse au réveil véritable tout en rassurant les croyants fidèles par la certitude de la grâce.</p></div></div></section><section class="theme"><h3 class="theme__title">La souveraineté messianique envers une Église faible mais fidèle</h3><div class="theme__grid"><div class="theme__part"><p class="theme__label">Dans le texte</p><p>« Le Saint, le Véritable, celui qui a la clé de David, celui qui ouvre, et personne ne fermera » (3.7) met devant Philadelphie une porte ouverte parce qu'elle a « peu de puissance », qu'elle a gardé sa parole et n'a pas renié son nom (3.8), et promet de faire venir des membres de la synagogue de Satan se prosterner à ses pieds (3.9).</p></div><div class="theme__part"><p class="theme__label">Ancrage doctrinal</p><p>Christologie et missiologie : souveraineté messianique de Christ sur l'accès au salut et sur l'avancement de l'Évangile (<i lang="en">Biblical Doctrine</i>), par rattachement; MacArthur rattache la clé de David d'Ésaïe 22.22 à l'autorité de Christ sur le trésor des bénédictions et des occasions missionnaires (66-⁠12).</p></div><div class="theme__part"><p class="theme__label">Révélation progressive</p><p>L'office d'intendant confié à Éliakim en Ésaïe 22.22 trouve son plein accomplissement dans le Fils de David ressuscité, dont la fidélité suscite déjà la conversion d'adversaires avant le salut final d'Israël (Romains 11.25-⁠27).</p></div><div class="theme__part theme__part--app"><p class="theme__label">Pour votre assemblée</p><p>Une assemblée modeste par ses effectifs ou ses moyens n'a pas à envier le prestige des grandes Églises : c'est la fidélité à la Parole et au nom de Christ qui ouvre des portes que nul adversaire ne peut refermer.</p></div></div></section><section class="theme"><h3 class="theme__title">La préservation promise face à l'heure de l'épreuve mondiale</h3><div class="theme__grid"><div class="theme__part"><p class="theme__label">Dans le texte</p><p>« Parce que tu as gardé la parole de la persévérance en moi, je te garderai aussi à l’heure de la tentation qui va venir sur le monde entier, pour éprouver les habitants de la terre. Je viens bientôt » (3.10-⁠11).</p></div><div class="theme__part"><p class="theme__label">Ancrage doctrinal</p><p>Eschatologie : enlèvement pré-tribulationnel de l'Église avant la Grande Tribulation mondiale et persévérance des saints (<i lang="en">Biblical Doctrine</i>), par rattachement; MacArthur appuie sur <i lang="el">tēreō ek</i> (« hors de ») et sur le caractère mondial de cette heure visant les incroyants pour y lire la délivrance de l'Église avant la soixante-dixième semaine de Daniel (66-⁠13).</p></div><div class="theme__part"><p class="theme__label">Révélation progressive</p><p>La promesse donnée à l'Église fidèle à la fin du chapitre 3 fait directement charnière avec la scène céleste du chapitre 4 et précède les jugements mondiaux décrits des chapitres 6 à 18 sur les « habitants de la terre ».</p></div><div class="theme__part theme__part--app"><p class="theme__label">Pour votre assemblée</p><p>Cette promesse n'encourage pas la passivité : elle est immédiatement suivie de l'ordre « Retiens ce que tu as » (3.11), liant l'espérance joyeuse du retour imminent de Christ à la fidélité persévérante d'aujourd'hui.</p></div></div></section><section class="theme"><h3 class="theme__title">L'aveuglement de la tiédeur et la miséricorde du Christ qui frappe</h3><div class="theme__grid"><div class="theme__part"><p class="theme__label">Dans le texte</p><p>Laodicée, « ni froid ni bouillant » (3.15), se croit riche et ne manquer de rien alors qu'elle est « malheureux, misérable, pauvre, aveugle et nu » (3.17); Christ l'exhorte à acheter de lui l'or éprouvé par le feu, des vêtements blancs et un collyre (3.18), puis se tient à la porte et frappe afin d'entrer souper avec quiconque entend sa voix et ouvre (3.20).</p></div><div class="theme__part"><p class="theme__label">Ancrage doctrinal</p><p>Sotériologie : diagnostic de l'apostasie nominale, suffisance de la grâce de Christ pour le salut et appel universel à la repentance (<i lang="en">Biblical Doctrine</i>), par rattachement; MacArthur y lit un appel évangélique compatissant adressé aux membres non convertis d'une Église apostate (66-⁠14, 66-⁠15).</p></div><div class="theme__part"><p class="theme__label">Révélation progressive</p><p>L'offre gratuite d'Ésaïe 55.1 et la justice promise en Ésaïe 61.10 convergent sur le Christ qui frappe à la porte, offrant la communion immédiate en gage du festin des noces de l'Agneau (Apocalypse 19.9) et du partage de son trône (3.21).</p></div><div class="theme__part theme__part--app"><p class="theme__label">Pour votre assemblée</p><p>Dans un contexte d'aisance matérielle et de christianisme nominal, le plus grand péril est l'autosuffisance qui laisse Christ dehors : votre prédication doit unir la lucidité tranchante du diagnostic et la compassion patiente de l'appel à ouvrir la porte.</p></div></div></section></div>
+</article>
+<div class="ev-divider" aria-hidden="true"><span>◆</span></div>
+<article class="section" id="reflexion" tabindex="-1">
+  <header class="sec-head">
+    <p class="kicker"><span class="sec-num">09</span>Vers la chaire</p>
+    <h2 class="sec-title">Pistes de réflexion</h2>
+    <p class="ref">Six questions</p>
+  </header>
+  <p class="lead">Non des réponses toutes faites, mais les tensions que la prédication devra tenir.</p><ol class="questions"><li>Comment aiderez-vous votre assemblée à distinguer, à la lumière de Sardes (3.1-⁠4), entre une réputation de vitalité religieuse et une vie spirituelle réelle aux yeux de Christ?</li><li>Beaucoup d'auditeurs lisent Apocalypse 3.5 (« je n’effacerai point son nom du livre de vie ») comme une menace de perdre le salut : comment présenterez-vous sa construction emphatique comme une promesse d'assurance sans affaiblir l'appel à la vigilance des versets 2 et 3?</li><li>À Philadelphie, Christ loue une assemblée qui a « peu de puissance » mais qui garde sa parole (3.8) : quels critères de réussite ecclésiale devez-vous corriger chez vos auditeurs à partir de ce texte?</li><li>Au verset 3.10, la NEG79 rend « à l’heure de la tentation » là où la Darby et la NBS traduisent « de l’heure de l’épreuve » (<i lang="el">ek tēs hōras tou peirasmou</i>) : comment expliquerez-vous ce choix de traduction et la décision d'interprétation de MacArthur avec clarté et simplicité en chaire?</li><li>Apocalypse 3.20 est souvent prêché comme un simple appel à ouvrir son cœur individuel, alors que le texte montre Christ dehors, frappant à la porte d'une Église entière : comment restaurerez-vous ce cadre ecclésial tout en gardant la force personnelle du « si quelqu’un entend ma voix »?</li><li>Au terme des sept lettres (chapitres 2 et 3), comment résumerez-vous pour votre assemblée la progression qui mène de la perte du premier amour à Éphèse jusqu'à la tiédeur apostate de Laodicée, afin de préparer le passage au trône céleste du chapitre 4?</li></ol>
+</article>
+  </main>
+</div>
 
 <!-- SS:PAGER:START -->
 <nav class="ss-pager" aria-label="Navigation entre pages">
@@ -826,79 +224,83 @@
 <footer class="footer">
   <p class="footer__church">André-Guy Bruneau</p>
   <p class="footer__line">Recherche exégétique · Apocalypse 3 · 5 décembre 2026</p>
-  <p class="footer__line">Série «&nbsp;L'Apocalypse&nbsp;»</p>
-  <p class="footer__line">Citations bibliques : Nouvelle Édition de Genève 1979 (NEG)</p>
-  <p class="footer__line"><a href="Recherche-MacArthur-Apocalypse-3.pdf" target="_blank" rel="noopener">Version PDF&nbsp;↗</a></p>
-  <p class="footer__sdg">Soli Deo Gloria</p>
+  <p class="footer__line">Série « L'Apocalypse »</p>
+  <p class="footer__line">Citations bibliques : Nouvelle Édition de Genève 1979 (NEG79)</p>
+  <div class="footer__retour">
+    <a class="ev-btn ev-btn--compact" href="Recherche-MacArthur-Apocalypse-3.pdf" target="_blank" rel="noopener">Version PDF ↗</a>
+    <a class="ev-btn ev-btn--compact" href="Recherche-MacArthur-Apocalypse-3.md">Markdown (.md)</a>
+    <a class="ev-btn ev-btn--compact" href="../index.html">Portail d'Apocalypse</a>
+    <a class="ev-btn ev-btn--compact" href="#hero">Haut de page</a>
+  </div>
+  <p class="footer__sdg" lang="la">Soli Deo Gloria</p>
 </footer>
 
-<script>
-  // Barre de progression de lecture
-  var progress = document.getElementById('progress');
-  var navProgress = document.getElementById('navProgress');
-  var nav = document.getElementById('nav');
-  var hero = document.getElementById('hero');
+<dialog class="ev-dialog ev-dialog--drawer" id="ev-toc-dialog" closedby="any" aria-labelledby="ev-toc-dialog-title">
+  <div class="ev-dialog__head">
+    <h2 class="ev-dialog__title" id="ev-toc-dialog-title">Plan de la recherche</h2>
+    <button class="ev-dialog__close" type="button" data-ev-close-dialog aria-label="Fermer">&times;</button>
+  </div>
+  <div class="ev-dialog__body">
+    <ul class="ev-toc__list" role="list">
+        <li><a class="ev-toc__link" href="#contexte"><span class="ev-toc__num">01</span><span>Contexte</span></a></li>
+        <li><a class="ev-toc__link" href="#arriere-plan"><span class="ev-toc__num">02</span><span>Arrière-plan</span></a></li>
+        <li><a class="ev-toc__link" href="#texte"><span class="ev-toc__num">03</span><span>Texte</span></a></li>
+        <li><a class="ev-toc__link" href="#structure"><span class="ev-toc__num">04</span><span>Structure</span></a></li>
+        <li><a class="ev-toc__link" href="#mots-cles"><span class="ev-toc__num">05</span><span>Mots-clés</span></a></li>
+        <li><a class="ev-toc__link" href="#commentateurs"><span class="ev-toc__num">06</span><span>Commentateurs</span></a></li>
+        <li><a class="ev-toc__link" href="#renvois"><span class="ev-toc__num">07</span><span>Parallèles</span></a></li>
+        <li><a class="ev-toc__link" href="#themes"><span class="ev-toc__num">08</span><span>Thèmes</span></a></li>
+        <li><a class="ev-toc__link" href="#reflexion"><span class="ev-toc__num">09</span><span>Réflexion</span></a></li>
+    </ul>
+    <div class="ev-toc__formats">
+      <a class="ev-btn ev-btn--compact" href="Recherche-MacArthur-Apocalypse-3.pdf" target="_blank" rel="noopener">PDF</a>
+      <a class="ev-btn ev-btn--compact" href="Recherche-MacArthur-Apocalypse-3.md">Markdown</a>
+    </div>
+  </div>
+</dialog>
 
-  function onScroll(){
-    var h = document.documentElement;
-    var max = h.scrollHeight - h.clientHeight;
-    var pct = max > 0 ? (h.scrollTop || document.body.scrollTop) / max * 100 : 0;
-    progress.style.width = pct + '%';
-    if (navProgress) navProgress.style.width = pct + '%';
-  }
-  window.addEventListener('scroll', onScroll, {passive:true});
-  onScroll();
+<dialog class="ev-dialog" id="ev-chapters-dialog" closedby="any" aria-labelledby="ev-chapters-title">
+  <div class="ev-dialog__head">
+    <h2 class="ev-dialog__title" id="ev-chapters-title">Chapitres d'Apocalypse</h2>
+    <button class="ev-dialog__close" type="button" data-ev-close-dialog aria-label="Fermer">&times;</button>
+  </div>
+  <div class="ev-dialog__body">
+    <div class="ev-dialog__filter">
+      <label class="vh" for="ev-chap-filter">Filtrer les chapitres</label>
+      <input class="ev-dialog__input" id="ev-chap-filter" type="search" data-ev-dialog-filter placeholder="Filtrer un chapitre ou un titre...">
+    </div>
+    <ul class="ev-chapters" role="list">
+      <li data-ev-dialog-item data-search="portail accueil plan serie Apocalypse"><a class="ev-chapters__item" href="../index.html"><span class="ev-chapters__num" aria-hidden="true">P</span><span class="ev-chapters__label">Portail · Apocalypse</span></a></li>
+      <li data-ev-dialog-item data-search="sommaire livre entier Apocalypse 1-22"><a class="ev-chapters__item" href="../Sommaire/Recherche-MacArthur-Apocalypse-1-22.html"><span class="ev-chapters__num" aria-hidden="true">S</span><span class="ev-chapters__label">Sommaire · Apocalypse 1-22</span></a></li>
+      <li data-ev-dialog-item data-search="1 Apocalypse 1 La révélation de Jésus-Christ et la vision du Fils glorifié"><a class="ev-chapters__item" href="../01-Apocalypse-1/Recherche-MacArthur-Apocalypse-1.html"><span class="ev-chapters__num" aria-hidden="true">1</span><span class="ev-chapters__label">Apocalypse 1 · La révélation de Jésus-Christ et la vision du Fils…</span></a></li>
+      <li data-ev-dialog-item data-search="2 Apocalypse 2 Lettres aux quatre premières Églises : Éphèse, Smyrne, Pergame et Thyatire"><a class="ev-chapters__item" href="../02-Apocalypse-2/Recherche-MacArthur-Apocalypse-2.html"><span class="ev-chapters__num" aria-hidden="true">2</span><span class="ev-chapters__label">Apocalypse 2 · Lettres aux quatre premières Églises</span></a></li>
+      <li data-ev-dialog-item data-search="3 Apocalypse 3 Lettres aux trois dernières Églises : Sardes, Philadelphie et Laodicée"><a class="ev-chapters__item" href="../03-Apocalypse-3/Recherche-MacArthur-Apocalypse-3.html" aria-current="page"><span class="ev-chapters__num" aria-hidden="true">3</span><span class="ev-chapters__label">Apocalypse 3 · Lettres aux trois dernières Églises</span></a></li>
+      <li data-ev-dialog-item data-search="4 Apocalypse 4 Le trône dans le ciel : souveraineté, sainteté et adoration du Dieu Créateur"><a class="ev-chapters__item" href="../04-Apocalypse-4/Recherche-MacArthur-Apocalypse-4.html"><span class="ev-chapters__num" aria-hidden="true">4</span><span class="ev-chapters__label">Apocalypse 4 · Le trône dans le ciel</span></a></li>
+      <li data-ev-dialog-item data-search="5 Apocalypse 5 L&#x27;Agneau immolé et le livre scellé : le seul Rédempteur digne d&#x27;ouvrir les sceaux"><a class="ev-chapters__item" href="../05-Apocalypse-5/Recherche-MacArthur-Apocalypse-5.html"><span class="ev-chapters__num" aria-hidden="true">5</span><span class="ev-chapters__label">Apocalypse 5 · L'Agneau immolé et le livre scellé</span></a></li>
+      <li data-ev-dialog-item data-search="6 Apocalypse 6 L&#x27;ouverture des six premiers sceaux : la colère de l&#x27;Agneau sur la terre"><a class="ev-chapters__item" href="../06-Apocalypse-6/Recherche-MacArthur-Apocalypse-6.html"><span class="ev-chapters__num" aria-hidden="true">6</span><span class="ev-chapters__label">Apocalypse 6 · L'ouverture des six premiers sceaux</span></a></li>
+      <li data-ev-dialog-item data-search="7 Apocalypse 7 La grâce au cœur de la colère : les 144 000 scellés d&#x27;Israël et la grande foule des rachetés"><a class="ev-chapters__item" href="../07-Apocalypse-7/Recherche-MacArthur-Apocalypse-7.html"><span class="ev-chapters__num" aria-hidden="true">7</span><span class="ev-chapters__label">Apocalypse 7 · La grâce au cœur de la colère</span></a></li>
+      <li data-ev-dialog-item data-search="8 Apocalypse 8 Le septième sceau et les quatre premières trompettes : silence céleste et jugement de la création"><a class="ev-chapters__item" href="../08-Apocalypse-8/Recherche-MacArthur-Apocalypse-8.html"><span class="ev-chapters__num" aria-hidden="true">8</span><span class="ev-chapters__label">Apocalypse 8 · Le septième sceau et les quatre premières trompettes</span></a></li>
+      <li data-ev-dialog-item data-search="9 Apocalypse 9 Cinquième et sixième trompettes : l&#x27;abîme ouvert, le carnage démoniaque et l&#x27;impénitence finale"><a class="ev-chapters__item" href="../09-Apocalypse-9/Recherche-MacArthur-Apocalypse-9.html"><span class="ev-chapters__num" aria-hidden="true">9</span><span class="ev-chapters__label">Apocalypse 9 · Cinquième et sixième trompettes</span></a></li>
+      <li data-ev-dialog-item data-search="10 Apocalypse 10 L&#x27;ange puissant et le petit livre ouvert : fin du délai et mandat prophétique"><a class="ev-chapters__item" href="../10-Apocalypse-10/Recherche-MacArthur-Apocalypse-10.html"><span class="ev-chapters__num" aria-hidden="true">10</span><span class="ev-chapters__label">Apocalypse 10 · L'ange puissant et le petit livre ouvert</span></a></li>
+      <li data-ev-dialog-item data-search="11 Apocalypse 11 Le temple mesuré, les deux témoins et la septième trompette : le royaume remis à Christ"><a class="ev-chapters__item" href="../11-Apocalypse-11/Recherche-MacArthur-Apocalypse-11.html"><span class="ev-chapters__num" aria-hidden="true">11</span><span class="ev-chapters__label">Apocalypse 11 · Le temple mesuré, les deux témoins et la septième…</span></a></li>
+      <li data-ev-dialog-item data-search="12 Apocalypse 12 La femme, l&#x27;enfant mâle et le dragon : la guerre des âges dévoilée"><a class="ev-chapters__item" href="../12-Apocalypse-12/Recherche-MacArthur-Apocalypse-12.html"><span class="ev-chapters__num" aria-hidden="true">12</span><span class="ev-chapters__label">Apocalypse 12 · La femme, l'enfant mâle et le dragon</span></a></li>
+      <li data-ev-dialog-item data-search="13 Apocalypse 13 La bête de la mer et la bête de la terre : le règne de l&#x27;Antéchrist et du faux prophète"><a class="ev-chapters__item" href="../13-Apocalypse-13/Recherche-MacArthur-Apocalypse-13.html"><span class="ev-chapters__num" aria-hidden="true">13</span><span class="ev-chapters__label">Apocalypse 13 · La bête de la mer et la bête de la terre</span></a></li>
+      <li data-ev-dialog-item data-search="14 Apocalypse 14 L&#x27;Agneau sur Sion, les trois anges et la moisson de la terre"><a class="ev-chapters__item" href="../14-Apocalypse-14/Recherche-MacArthur-Apocalypse-14.html"><span class="ev-chapters__num" aria-hidden="true">14</span><span class="ev-chapters__label">Apocalypse 14 · L'Agneau sur Sion, les trois anges et la moisson de la…</span></a></li>
+      <li data-ev-dialog-item data-search="15 Apocalypse 15 Le prélude des sept coupes et le cantique de Moïse et de l&#x27;Agneau"><a class="ev-chapters__item" href="../15-Apocalypse-15/Recherche-MacArthur-Apocalypse-15.html"><span class="ev-chapters__num" aria-hidden="true">15</span><span class="ev-chapters__label">Apocalypse 15 · Le prélude des sept coupes et le cantique de Moïse et…</span></a></li>
+      <li data-ev-dialog-item data-search="16 Apocalypse 16 Les sept coupes de la colère de Dieu et Harmaguédon"><a class="ev-chapters__item" href="../16-Apocalypse-16/Recherche-MacArthur-Apocalypse-16.html"><span class="ev-chapters__num" aria-hidden="true">16</span><span class="ev-chapters__label">Apocalypse 16 · Les sept coupes de la colère de Dieu et Harmaguédon</span></a></li>
+      <li data-ev-dialog-item data-search="17 Apocalypse 17 La grande prostituée, la bête et la chute de Babylone religieuse"><a class="ev-chapters__item" href="../17-Apocalypse-17/Recherche-MacArthur-Apocalypse-17.html"><span class="ev-chapters__num" aria-hidden="true">17</span><span class="ev-chapters__label">Apocalypse 17 · La grande prostituée, la bête et la chute de Babylone…</span></a></li>
+      <li data-ev-dialog-item data-search="18 Apocalypse 18 La chute de Babylone commerciale et le deuil des nations"><a class="ev-chapters__item" href="../18-Apocalypse-18/Recherche-MacArthur-Apocalypse-18.html"><span class="ev-chapters__num" aria-hidden="true">18</span><span class="ev-chapters__label">Apocalypse 18 · La chute de Babylone commerciale et le deuil des nations</span></a></li>
+      <li data-ev-dialog-item data-search="19 Apocalypse 19 Les Alléluia célestes, les noces de l&#x27;Agneau et le retour glorieux du Roi"><a class="ev-chapters__item" href="../19-Apocalypse-19/Recherche-MacArthur-Apocalypse-19.html"><span class="ev-chapters__num" aria-hidden="true">19</span><span class="ev-chapters__label">Apocalypse 19 · Les Alléluia célestes, les noces de l'Agneau et le…</span></a></li>
+      <li data-ev-dialog-item data-search="20 Apocalypse 20 Le règne millénaire de Christ, la défaite finale de Satan et le Grand Trône Blanc"><a class="ev-chapters__item" href="../20-Apocalypse-20/Recherche-MacArthur-Apocalypse-20.html"><span class="ev-chapters__num" aria-hidden="true">20</span><span class="ev-chapters__label">Apocalypse 20 · Le règne millénaire de Christ, la défaite finale de…</span></a></li>
+      <li data-ev-dialog-item data-search="21 Apocalypse 21 Un nouveau ciel, une nouvelle terre et la Nouvelle Jérusalem"><a class="ev-chapters__item" href="../21-Apocalypse-21/Recherche-MacArthur-Apocalypse-21.html"><span class="ev-chapters__num" aria-hidden="true">21</span><span class="ev-chapters__label">Apocalypse 21 · Un nouveau ciel, une nouvelle terre et la Nouvelle…</span></a></li>
+      <li data-ev-dialog-item data-search="22 Apocalypse 22 Le fleuve de vie, le retour imminent et l&#x27;invitation finale"><a class="ev-chapters__item" href="../22-Apocalypse-22/Recherche-MacArthur-Apocalypse-22.html"><span class="ev-chapters__num" aria-hidden="true">22</span><span class="ev-chapters__label">Apocalypse 22 · Le fleuve de vie, le retour imminent et l'invitation…</span></a></li>
+    </ul>
+  </div>
+</dialog>
 
-  // Apparition de la navigation après le hero
-  if ('IntersectionObserver' in window){
-    var navObs = new IntersectionObserver(function(entries){
-      entries.forEach(function(e){
-        if (e.isIntersecting) nav.classList.remove('show');
-        else nav.classList.add('show');
-      });
-    }, {rootMargin:'-70px 0px 0px 0px'});
-    navObs.observe(hero);
-
-    // Révélation au défilement
-    var revObs = new IntersectionObserver(function(entries){
-      entries.forEach(function(e){
-        if (e.isIntersecting){ e.target.classList.add('in'); revObs.unobserve(e.target); }
-      });
-    }, {rootMargin:'0px 0px -12% 0px'}); // pas de threshold : une section plus haute que 8 écrans n'atteindrait jamais 12 %
-    document.querySelectorAll('.reveal').forEach(function(el){ revObs.observe(el); });
-
-    // Section en cours : lien de navigation marqué (classe « actif », mise en forme par la page)
-    var liens = {};
-    document.querySelectorAll('.nav__links a').forEach(function(a){ liens[a.getAttribute('href').slice(1)] = a; });
-    var secObs = new IntersectionObserver(function(entries){
-      entries.forEach(function(e){
-        var a = liens[e.target.id];
-        if (!e.isIntersecting || !a) return;
-        Object.keys(liens).forEach(function(k){ liens[k].classList.remove('actif'); liens[k].removeAttribute('aria-current'); });
-        a.classList.add('actif'); a.setAttribute('aria-current', 'location');
-        var barre = a.parentNode;
-        barre.scrollLeft = a.offsetLeft - (barre.clientWidth - a.offsetWidth) / 2;
-      });
-    }, {rootMargin:'-40% 0px -55% 0px'});
-    document.querySelectorAll('main > article[id]').forEach(function(s){ secObs.observe(s); });
-
-    // Intertitre en cours : entrée du sommaire local marquée (classe « actif »)
-    var entrees = {};
-    document.querySelectorAll('.sommaire a').forEach(function(a){ entrees[a.getAttribute('href').slice(1)] = a; });
-    var titObs = new IntersectionObserver(function(entries){
-      entries.forEach(function(e){
-        if (!e.isIntersecting) return;
-        Object.keys(entrees).forEach(function(k){ entrees[k].classList.remove('actif'); });
-        entrees[e.target.id].classList.add('actif');
-      });
-    }, {rootMargin:'0px 0px -70% 0px'});
-    document.querySelectorAll('.intertitre[id]').forEach(function(t){ if (entrees[t.id]) titObs.observe(t); });
-  } else {
-    document.querySelectorAll('.reveal').forEach(function(el){ el.classList.add('in'); });
-  }
-</script>
 <!-- SS:SCRIPT:START -->
 <script src="../../../assets/nav.js" defer></script>
+<script src="../../assets/evangile.js" defer></script>
 <!-- SS:SCRIPT:END -->
 </body>
 </html>

@@ -3,696 +3,19 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
+<meta name="text-scale" content="scale">
 <title>Apocalypse 21 · Un nouveau ciel, une nouvelle terre et la Nouvelle Jérusalem · Recherche exégétique</title>
 <meta name="description" content="Recherche exégétique de Apocalypse 21 dans la perspective de John MacArthur : Un nouveau ciel, une nouvelle terre et la Nouvelle Jérusalem.">
 <meta name="author" content="André-Guy Bruneau">
-<meta name="color-scheme" content="dark">
-<style>
-  :root{
-    /* ---- Palette Noir + orange ---- */
-    --nuit:#0a0a0a;        /* fond noir profond */
-    --nuit-1:#121212;
-    --nuit-2:#1b1b1b;      /* panneaux */
-    --encre:#f3f0ec;       /* texte principal, contraste élevé */
-    --encre-doux:#c9c2ba;  /* texte secondaire, demeure lisible */
-    --or:#e8843c;          /* orange chaud (accent principal) */
-    --or-clair:#f6a85c;
-    --feuille:#f0b659;     /* ambre lumineux (accent secondaire) */
-    --feuille-vif:#f7c97a;
-    --filet:rgba(232,132,60,.28);
-    --filet-fort:rgba(232,132,60,.52);
-    /* Largeur de contenu proportionnelle : ~80% de l'écran sur grand écran,
-       plancher 58rem pour que mobile/tablette gardent une lecture confortable */
-    --max:max(58rem,80vw);
-  }
-
-  *{box-sizing:border-box;}
-  html{
-    scroll-behavior:smooth;-webkit-text-size-adjust:100%;
-    scrollbar-color:var(--or) var(--nuit);scrollbar-width:thin;
-  }
-
-  body{
-    margin:0;
-    font-family:"EB Garamond",Georgia,"Times New Roman",serif;
-    /* Lecture confortable pour personnes aînées : grands caractères, interligne aéré */
-    font-size:clamp(1.2rem,.95rem + .85vw,1.45rem);
-    line-height:1.85;
-    color:var(--encre);
-    background:var(--nuit);
-    background-image:
-      radial-gradient(120% 80% at 50% -10%, rgba(240,182,89,.10), transparent 55%),
-      radial-gradient(90% 60% at 85% 8%, rgba(232,132,60,.06), transparent 60%),
-      radial-gradient(100% 70% at 12% 35%, rgba(232,132,60,.05), transparent 58%);
-    background-attachment:fixed;
-    overflow-x:hidden;
-  }
-
-  /* Grain de parchemin, très discret pour ne pas gêner la lecture */
-  .grain{
-    position:fixed;inset:0;z-index:3;pointer-events:none;
-    opacity:.03;mix-blend-mode:overlay;
-    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
-  }
-  /* Voile sombre sur les bords, pour la profondeur */
-  .vignette{
-    position:fixed;inset:0;z-index:1;pointer-events:none;
-    background:radial-gradient(135% 105% at 50% 35%, transparent 56%, rgba(0,0,0,.42) 100%);
-  }
-
-  a{color:var(--feuille);text-decoration:none;}
-  a:focus-visible,.nav__links a:focus-visible{outline:2px solid var(--or);outline-offset:3px;border-radius:3px;}
-
-  ::selection{background:rgba(232,132,60,.34);color:#fff;}
-  ::-webkit-scrollbar{width:12px;}
-  ::-webkit-scrollbar-track{background:var(--nuit);}
-  ::-webkit-scrollbar-thumb{background:linear-gradient(var(--or),#7a4218);border:3px solid var(--nuit);border-radius:10px;}
-  ::-webkit-scrollbar-thumb:hover{background:var(--or-clair);}
-
-  /* ---- Barre de progression ---- */
-  .progress{
-    position:fixed;top:0;left:0;height:3px;width:0;z-index:60;
-    background:linear-gradient(90deg,var(--or),var(--or-clair),var(--feuille));
-    box-shadow:0 0 12px rgba(232,132,60,.6);
-    transition:width .1s linear;
-  }
-
-  /* ---- Navigation ---- */
-  .nav{
-    position:fixed;top:0;left:0;right:0;z-index:50;
-    display:flex;align-items:center;gap:1.5rem;
-    padding:.85rem clamp(1rem,4vw,2.5rem);
-    background:rgba(10,10,10,.82);
-    backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);
-    border-bottom:1px solid var(--filet);
-    transform:translateY(-110%);
-    transition:transform .45s cubic-bezier(.2,.7,.2,1);
-  }
-  .nav.show{transform:translateY(0);}
-  /* Barre de progression de lecture, intégrée au bas de la navigation */
-  .nav__progress{
-    position:absolute;left:0;bottom:-1px;height:2px;width:0;
-    background:linear-gradient(90deg,var(--or),var(--or-clair),var(--feuille));
-    box-shadow:0 0 10px rgba(232,132,60,.55);
-    transition:width .1s linear;
-  }
-  .nav__logo{
-    flex:none;display:block;
-  }
-  .nav__logo img{height:clamp(2.2rem,2rem + 1vw,2.9rem);width:auto;display:block;}
-  .nav__brand{
-    font-family:"Cormorant Garamond",serif;font-size:1.55rem;font-weight:600;
-    letter-spacing:.16em;text-transform:uppercase;color:var(--or-clair);
-    white-space:nowrap;
-  }
-  .nav__links{
-    display:flex;gap:.15rem;margin-left:auto;
-    overflow-x:auto;scrollbar-width:none;-ms-overflow-style:none;
-  }
-  .nav__links::-webkit-scrollbar{display:none;}
-  .nav__links a{
-    position:relative;
-    font-size:.86rem;letter-spacing:.14em;text-transform:uppercase;
-    color:var(--encre-doux);padding:.5rem .8rem;border-radius:2px;
-    white-space:nowrap;transition:color .25s;
-  }
-  .nav__links a::after{
-    content:"";position:absolute;left:.8rem;right:.8rem;bottom:.18rem;height:1px;
-    background:var(--or);transform:scaleX(0);transform-origin:left;transition:transform .3s;
-  }
-  .nav__links a:hover{color:var(--or-clair);}
-  .nav__links a:hover::after{transform:scaleX(1);}
-
-  /* ---- Hero / page-titre ---- */
-  .hero{
-    position:relative;min-height:100svh;
-    display:flex;flex-direction:column;align-items:center;justify-content:center;
-    text-align:center;padding:6rem 1.4rem 4rem;
-  }
-  .hero__frame{
-    position:absolute;inset:clamp(.9rem,3.5vw,2.4rem);
-    border:1px solid var(--filet);pointer-events:none;
-    opacity:0;animation:frameIn 1.5s ease .15s forwards;
-  }
-  .hero__frame::before,.hero__frame::after{
-    content:"";position:absolute;width:16px;height:16px;
-  }
-  .hero__frame::before{top:-1px;left:-1px;border-top:2px solid var(--or);border-left:2px solid var(--or);}
-  .hero__frame::after{bottom:-1px;right:-1px;border-bottom:2px solid var(--or);border-right:2px solid var(--or);}
-
-  .hero__kicker{
-    font-size:clamp(.85rem,.65rem + .6vw,1rem);
-    letter-spacing:.42em;text-transform:uppercase;
-    color:var(--or);margin:0 0 .2em .42em;
-  }
-  .hero__title{
-    font-family:"Cormorant Garamond",serif;
-    font-weight:600;
-    font-size:clamp(3.8rem,8vw + 1rem,9rem);
-    line-height:1;letter-spacing:.04em;margin:0;
-    /* Espace bas/côtés pour que les jambages du J et du q ne soient pas rognés par background-clip:text */
-    padding:.06em .08em .2em;
-    background:linear-gradient(176deg,#f9e1bb 0%,var(--or-clair) 45%,var(--or) 100%);
-    -webkit-background-clip:text;background-clip:text;
-    color:transparent;-webkit-text-fill-color:transparent;
-    filter:drop-shadow(0 0 34px rgba(240,182,89,.30)) drop-shadow(0 2px 3px rgba(0,0,0,.5));
-  }
-  .ornament{
-    display:flex;align-items:center;justify-content:center;gap:1rem;
-    margin:1.7rem 0;color:var(--or);width:min(22rem,80%);
-  }
-  .ornament::before,.ornament::after{
-    content:"";height:1px;flex:1;
-    background:linear-gradient(90deg,transparent,var(--filet-fort),transparent);
-  }
-  .ornament span{font-size:.8rem;}
-
-  .hero__verse{
-    font-family:"Cormorant Garamond",serif;font-style:italic;
-    font-weight:500;
-    font-size:clamp(1.5rem,1.1rem + 1.5vw,2.25rem);
-    line-height:1.55;color:var(--encre);
-    max-width:max(46rem,72vw);margin:0 auto;
-    text-wrap:balance;
-  }
-  .hero__verse .q{color:var(--or);font-style:normal;}
-  .hero__ref{
-    margin-top:1.7rem;font-size:.95rem;letter-spacing:.28em;
-    text-transform:uppercase;color:var(--or);
-  }
-  .hero__series{
-    margin-top:2.6rem;font-size:.88rem;letter-spacing:.28em;
-    text-transform:uppercase;color:var(--encre-doux);
-  }
-  .hero__series b{color:var(--feuille);font-weight:600;}
-  .scrollcue{
-    position:absolute;bottom:1.7rem;left:50%;transform:translateX(-50%);
-    color:var(--or);font-size:1.3rem;opacity:.75;
-    animation:bob 2.4s ease-in-out infinite;
-  }
-  @keyframes bob{0%,100%{transform:translate(-50%,0);}50%{transform:translate(-50%,7px);}}
-
-  /* Entrée orchestrée du hero (douce) */
-  @keyframes riseIn{from{opacity:0;transform:translateY(18px);}to{opacity:1;transform:none;}}
-  @keyframes frameIn{from{opacity:0;}to{opacity:1;}}
-  .hero__kicker,.hero__title,.ornament,.hero__verse,.hero__ref,.hero__series,.hero__meta{
-    opacity:0;animation:riseIn .95s cubic-bezier(.2,.7,.2,1) forwards;
-  }
-  .hero__kicker{animation-delay:.15s;}
-  .hero__title{animation-delay:.3s;}
-  .ornament{animation-delay:.6s;}
-  .hero__verse{animation-delay:.75s;}
-  .hero__ref{animation-delay:1s;}
-  .hero__series{animation-delay:1.15s;}
-  .hero__meta{animation-delay:1.3s;}
-
-  /* ---- Sections ---- */
-  main{position:relative;z-index:2;}
-  .section{
-    max-width:var(--max);margin:0 auto;
-    padding:clamp(3.5rem,9vw,7rem) clamp(1.4rem,5vw,2rem);
-    scroll-margin-top:5rem;
-  }
-  .sec-head{text-align:center;margin-bottom:2.8rem;}
-  .sec-num{
-    display:flex;align-items:center;justify-content:center;gap:1rem;
-    font-family:"Cormorant Garamond",serif;font-weight:500;
-    font-size:clamp(2.8rem,2rem + 3vw,4.2rem);line-height:1;
-    color:var(--or);letter-spacing:.05em;margin-bottom:.4rem;
-    filter:drop-shadow(0 0 22px rgba(232,132,60,.28));
-  }
-  .sec-num::before,.sec-num::after{
-    content:"";width:clamp(1.6rem,6vw,3rem);height:1px;
-    background:linear-gradient(90deg,transparent,var(--filet-fort));
-  }
-  .sec-num::after{background:linear-gradient(90deg,var(--filet-fort),transparent);}
-  .kicker{
-    font-size:.95rem;letter-spacing:.3em;text-transform:uppercase;
-    color:var(--or);margin:0 0 .65rem;
-  }
-  .sec-title{
-    font-family:"Cormorant Garamond",serif;font-weight:600;
-    font-size:clamp(2.1rem,1.4rem + 2.6vw,3.2rem);line-height:1.12;
-    color:var(--encre);margin:0;text-wrap:balance;
-  }
-  .sec-head .sec-title::after{
-    content:"";display:block;width:2.6rem;height:1px;
-    background:var(--filet-fort);margin:1.2rem auto 0;
-  }
-  .ref{
-    margin:1rem 0 0;font-size:.92rem;letter-spacing:.2em;
-    text-transform:uppercase;color:var(--encre-doux);
-  }
-
-  .lead{
-    font-size:1.22em;line-height:1.72;color:#faf3ec;
-    font-weight:500;
-    border-left:3px solid var(--or);
-    padding-left:1.3rem;margin:0 0 2.2rem;
-    text-wrap:pretty;
-  }
-  .section p{margin:0 0 1.45rem;text-wrap:pretty;}
-  .section .body p:first-of-type::first-letter{
-    font-family:"Cormorant Garamond",serif;font-weight:600;
-    float:left;font-size:3.6em;line-height:.66;
-    padding:.06em .14em 0 0;margin-top:.04em;
-    color:var(--or-clair);
-    text-shadow:0 0 22px rgba(232,132,60,.32);
-  }
-
-  /* ---- Points de forme structurés (repérage rapide) ---- */
-  .points{list-style:none;margin:0 0 2.2rem;padding:0;}
-  .points li{
-    position:relative;margin:0 0 1.5rem;padding-left:2rem;
-    text-wrap:pretty;
-  }
-  .points li:last-child{margin-bottom:0;}
-  .points li::before{
-    content:"\25C6";position:absolute;left:.2rem;top:.55em;
-    font-size:.6em;color:var(--or);
-    filter:drop-shadow(0 0 8px rgba(232,132,60,.4));
-  }
-  .points b{color:var(--or-clair);font-weight:600;}
-
-  /* ---- Texte souligné (mise en évidence) ; ajouter .italique pour l'italique ---- */
-  .surligne{
-    text-decoration:underline;
-    text-decoration-color:var(--or);
-    text-decoration-thickness:.08em;
-    text-underline-offset:.18em;
-  }
-  .surligne.italique{font-style:italic;}
-
-  /* ---- Texte justifié (lecture confortable, gauche et droite) ----
-     `.section > p` et `.section .body p` visent le corps du texte sans
-     toucher aux titres : les <p> de .sec-head sont des petits-enfants
-     de .section et restent donc centrés. */
-  .lead,.points li,.section > p,.section .body p{
-    text-align:justify;-webkit-hyphens:auto;hyphens:auto;
-  }
-
-  /* ---- Versets ---- */
-  .verses{margin:2.4rem 0;}
-  .verse{
-    position:relative;margin:0 0 1.1rem;
-    padding:1.3rem 1.4rem 1.3rem 1.6rem;
-    background:linear-gradient(180deg,rgba(232,132,60,.07),rgba(232,132,60,.03));
-    border:1px solid var(--filet);border-left:3px solid var(--or);
-    border-radius:0 5px 5px 0;
-    transition:border-left-color .3s,transform .3s,background .3s;
-  }
-  .verse:hover{border-left-color:var(--or-clair);transform:translateX(3px);}
-  .verse__text{
-    font-family:"Cormorant Garamond",serif;font-style:italic;
-    font-size:1.25em;line-height:1.55;color:var(--encre);margin:0;
-  }
-  .verse__text::before{content:"\201C";color:var(--or);font-size:1.1em;}
-  .verse__text::after{content:"\201D";color:var(--or);font-size:1.1em;}
-  .verse__ref{
-    display:block;margin-top:.8rem;
-    font-family:"EB Garamond",serif;font-style:normal;
-    font-size:.82rem;letter-spacing:.2em;text-transform:uppercase;
-    color:var(--or);
-  }
-
-  /* ---- Séparateur ---- */
-  .divider{
-    display:flex;align-items:center;justify-content:center;gap:1.4rem;
-    max-width:var(--max);margin:0 auto;
-    padding:0 2rem;color:var(--or);
-  }
-  .divider::before,.divider::after{
-    content:"";height:1px;width:min(7rem,22%);
-    background:linear-gradient(90deg,transparent,var(--filet-fort),transparent);
-  }
-  .divider span{font-size:.8rem;}
-
-  /* Variantes intro / conclusion */
-  .section--intro .sec-title,.section--conclusion .sec-title{color:var(--or-clair);}
-
-  /* ---- Pied de page ---- */
-  .footer{
-    position:relative;z-index:2;text-align:center;
-    border-top:1px solid var(--filet);
-    margin-top:2rem;padding:3.6rem 1.4rem 3.2rem;
-    background:linear-gradient(180deg,transparent,rgba(16,16,16,.7));
-  }
-  .footer__logo{
-    display:block;width:auto;
-    height:clamp(5rem,12vw,7rem);
-    margin:0 auto 1.6rem;
-  }
-  .footer__church{
-    font-family:"Cormorant Garamond",serif;font-size:1.7rem;font-weight:600;
-    letter-spacing:.04em;color:var(--encre);margin:0 0 .3rem;
-  }
-  .footer__line{font-size:1rem;color:var(--encre-doux);margin:.2rem 0;}
-  .footer__sdg{
-    margin-top:1.8rem;font-size:.86rem;letter-spacing:.36em;
-    text-transform:uppercase;color:var(--or);
-  }
-
-  /* ---- Révélation au défilement (groupes de contenu en cascade douce) ---- */
-  .reveal > *{
-    opacity:0;transform:translateY(16px);
-    transition:opacity .75s ease,transform .75s cubic-bezier(.2,.7,.2,1);
-  }
-  .reveal.in > *{opacity:1;transform:none;}
-  .reveal.in > *:nth-child(1){transition-delay:.04s;}
-  .reveal.in > *:nth-child(2){transition-delay:.13s;}
-  .reveal.in > *:nth-child(3){transition-delay:.22s;}
-  .reveal.in > *:nth-child(4){transition-delay:.31s;}
-  .reveal.in > *:nth-child(5){transition-delay:.40s;}
-  .reveal.in > *:nth-child(6){transition-delay:.49s;}
-
-  @media (max-width:560px){
-    .nav__brand{font-size:1.3rem;}
-    .lead{padding-left:1rem;}
-  }
-  @media (prefers-reduced-motion:reduce){
-    html{scroll-behavior:auto;}
-    .reveal > *{opacity:1;transform:none;transition:none;}
-    .scrollcue{animation:none;}
-    .hero__kicker,.hero__title,.ornament,.hero__verse,.hero__ref,.hero__series,.hero__meta,.hero__frame{
-      opacity:1;animation:none;
-    }
-  }
-
-  /* ============================================================
-     COMPOSANTS PROPRES À LA PAGE DE RECHERCHE
-     (s'ajoutent au gabarit, dans le même langage visuel)
-     ============================================================ */
-
-  /* Titre-héros thématique (plus long) + marque de nav (référence) */
-  .hero__title{font-size:clamp(3rem,5vw + 1.4rem,6rem);text-wrap:balance;}
-  .nav__brand{font-size:clamp(1.05rem,.9rem + .55vw,1.4rem);letter-spacing:.08em;}
-  .hero__meta{
-    margin-top:1.4rem;font-size:.8rem;letter-spacing:.26em;
-    text-transform:uppercase;color:var(--encre-doux);
-  }
-
-  /* ---- Tableau des mots-clés ---- */
-  .table-wrap{
-    margin:2.4rem 0 0;overflow-x:auto;-webkit-overflow-scrolling:touch;
-    border:1px solid var(--filet);border-radius:6px;
-  }
-  .mots{border-collapse:collapse;width:100%;min-width:52rem;}
-  .mots th,.mots td{
-    padding:1rem 1.15rem;text-align:left;vertical-align:top;
-    border-bottom:1px solid var(--filet);
-  }
-  .mots thead th{
-    background:var(--nuit-2);
-    font-family:"Cormorant Garamond",serif;font-weight:600;
-    font-size:.82rem;letter-spacing:.14em;text-transform:uppercase;
-    color:var(--or);border-bottom:1px solid var(--filet-fort);
-    white-space:nowrap;
-  }
-  .mots tbody tr:last-child td{border-bottom:none;}
-  .mots tbody tr:hover{background:rgba(232,132,60,.045);}
-  .mots td{font-size:.98rem;line-height:1.6;color:var(--encre-doux);}
-  .mot-fr{display:block;font-weight:600;color:var(--encre);}
-  .mot-gr{
-    display:block;margin-top:.25rem;
-    font-family:"Cormorant Garamond",serif;font-style:italic;
-    font-size:1.12em;color:var(--or-clair);
-  }
-  .col-sens{min-width:12rem;color:var(--encre);}
-  .trad{display:flex;flex-direction:column;gap:.3rem;font-size:.84rem;white-space:nowrap;}
-  .trad b{color:var(--or-clair);font-weight:600;letter-spacing:.03em;}
-
-  /* ---- Renvois / passages parallèles ---- */
-  .renvois{display:grid;gap:1.1rem;margin:2.4rem 0 0;grid-template-columns:1fr;}
-  @media (min-width:48rem){.renvois{grid-template-columns:1fr 1fr;}}
-  .renvoi{
-    border:1px solid var(--filet);border-left:3px solid var(--or);
-    border-radius:0 6px 6px 0;padding:1.1rem 1.3rem;
-    background:linear-gradient(180deg,rgba(232,132,60,.06),rgba(232,132,60,.015));
-  }
-  .renvoi__head{
-    display:flex;align-items:baseline;justify-content:space-between;
-    gap:.7rem;flex-wrap:wrap;margin-bottom:.55rem;
-  }
-  .renvoi__ref{
-    font-family:"Cormorant Garamond",serif;font-weight:600;
-    font-size:1.2rem;color:var(--or-clair);letter-spacing:.02em;
-  }
-  .renvoi__tag{
-    font-size:.66rem;letter-spacing:.16em;text-transform:uppercase;
-    color:var(--or);border:1px solid var(--filet-fort);
-    border-radius:999px;padding:.22rem .65rem;white-space:nowrap;
-  }
-  .renvoi__desc{margin:0;font-size:.95rem;line-height:1.6;color:var(--encre-doux);text-align:justify;hyphens:auto;}
-
-  /* ---- Thèmes théologiques (deux volets : texte / assemblée) ---- */
-  .theme{
-    margin:0;padding:1.6rem 1.7rem 1.5rem;
-    border:1px solid var(--filet);border-radius:9px;
-    background:linear-gradient(180deg,rgba(27,27,27,.55),rgba(18,18,18,.35));
-  }
-  .theme + .theme{margin-top:1.6rem;}
-  .theme__title{
-    display:flex;align-items:center;gap:.75rem;margin:0 0 1.2rem;
-    font-family:"Cormorant Garamond",serif;font-weight:600;
-    font-size:clamp(1.4rem,1.1rem + .9vw,1.8rem);color:var(--or-clair);
-  }
-  .theme__title::before{
-    content:"\25C6";font-size:.52em;color:var(--or);
-    filter:drop-shadow(0 0 8px rgba(232,132,60,.4));
-  }
-  .theme__grid{display:grid;gap:1.2rem;}
-  @media (min-width:47rem){.theme__grid{grid-template-columns:1fr 1fr;align-items:start;}}
-  .theme__label{
-    display:flex;align-items:center;gap:.6rem;margin:0 0 .55rem;
-    font-size:.74rem;letter-spacing:.2em;text-transform:uppercase;color:var(--or);
-  }
-  .theme__label::after{content:"";flex:1;height:1px;background:var(--filet);}
-  .theme__part p{margin:0;font-size:.95rem;line-height:1.64;color:var(--encre-doux);text-align:justify;hyphens:auto;}
-  .theme__part--app{
-    padding:1.05rem 1.15rem;border:1px solid var(--filet);border-radius:6px;
-    background:linear-gradient(180deg,rgba(232,132,60,.07),transparent);
-  }
-
-  /* ---- Pistes de réflexion (questions numérotées) ---- */
-  .questions{list-style:none;counter-reset:q;margin:2.4rem 0 0;padding:0;display:grid;gap:1.5rem;}
-  .questions li{
-    position:relative;counter-increment:q;padding-left:3.6rem;
-    text-align:justify;-webkit-hyphens:auto;hyphens:auto;
-  }
-  .questions li::before{
-    content:counter(q);position:absolute;left:0;top:-.15rem;
-    width:2.5rem;height:2.5rem;display:flex;align-items:center;justify-content:center;
-    font-family:"Cormorant Garamond",serif;font-weight:600;font-size:1.35rem;
-    color:var(--or);border:1px solid var(--filet-fort);border-radius:50%;
-    background:rgba(232,132,60,.06);
-    filter:drop-shadow(0 0 10px rgba(232,132,60,.18));
-  }
-
-  /* ============================================================
-     PAGE DE RECHERCHE : ERGONOMIE DE LECTURE (body.recherche)
-     Mêmes grands caractères, mais une colonne de texte d'environ
-     70 caractères; cartes, grilles et tableaux gardent plus de
-     largeur. Sans effet sur les autres pages du gabarit.
-     ============================================================ */
-  .recherche{--max:66rem;--colonne:44rem;}
-  .recherche .section > .lead,.recherche .section > .body,.recherche .section > p,
-  .recherche .verses,.recherche .points,.recherche .questions,
-  .recherche .sommaire,.recherche .sources,.recherche .mots-index,.recherche .mots-legende{
-    max-width:var(--colonne);margin-left:auto;margin-right:auto;
-  }
-  .recherche .lead{font-size:1.12em;}
-  .recherche .verse__text::before{content:"\00AB\00A0";}
-  .recherche .verse__text::after{content:"\00A0\00BB";}
-  .recherche .renvoi__desc,.recherche .theme__part p{font-size:1.04rem;line-height:1.7;}
-  .recherche .nav__links a.actif{color:var(--or-clair);}
-  .recherche .nav__links a.actif::after{transform:scaleX(1);}
-
-  /* Intertitres du corps (un par texte étudié) */
-  .intertitre{
-    font-family:"Cormorant Garamond",serif;font-weight:600;
-    font-size:clamp(1.55rem,1.2rem + 1vw,2rem);line-height:1.15;color:var(--or-clair);
-    margin:3.4rem 0 1.2rem;padding-top:1.6rem;border-top:1px solid var(--filet);
-    scroll-margin-top:5.5rem;text-wrap:balance;
-  }
-  .intertitre__ref{
-    display:block;margin-bottom:.45rem;
-    font-family:"EB Garamond",serif;font-weight:500;font-size:.46em;
-    letter-spacing:.24em;text-transform:uppercase;color:var(--or);
-  }
-  .recherche .body p.p-cle{margin-top:2.2rem;}
-  .recherche .body p.p-cle > b:first-child{color:var(--or-clair);}
-
-  /* Sommaire local d'une section */
-  .sommaire{margin-bottom:2.2rem;padding:1.15rem 1.3rem 1.3rem;border:1px solid var(--filet);border-radius:8px;
-    background:linear-gradient(180deg,rgba(27,27,27,.6),rgba(18,18,18,.3));}
-  .sommaire__titre{margin:0 0 .8rem !important;font-size:.74rem;letter-spacing:.24em;text-transform:uppercase;color:var(--or);text-align:left !important;}
-  .sommaire ol{list-style:none;margin:0;padding:0;counter-reset:s;
-    display:grid;gap:.55rem;grid-template-columns:repeat(auto-fill,minmax(12.5rem,1fr));}
-  .sommaire li{counter-increment:s;}
-  .sommaire a{position:relative;display:flex;flex-direction:column;height:100%;
-    padding:.55rem .8rem .6rem 2.3rem;border:1px solid var(--filet);border-radius:6px;
-    color:var(--encre);line-height:1.3;transition:border-color .25s,background .25s;}
-  .sommaire a::before{content:counter(s);position:absolute;left:.8rem;top:.5rem;
-    font-family:"Cormorant Garamond",serif;font-weight:600;font-size:1.15rem;color:var(--or);}
-  .sommaire a:hover{border-color:var(--or);background:rgba(232,132,60,.07);}
-  .sommaire__ref{font-size:.68rem;letter-spacing:.16em;text-transform:uppercase;color:var(--or);}
-  .sommaire__lib{font-size:1.02rem;}
-
-  /* Sources repliables : le niveau reste visible */
-  .sources{margin-bottom:2.6rem;border:1px solid var(--filet);border-radius:8px;background:rgba(18,18,18,.35);}
-  .sources > summary{
-    cursor:pointer;list-style:none;display:flex;align-items:center;gap:.8rem;
-    padding:.85rem 1.2rem;font-size:1rem;color:var(--encre-doux);
-  }
-  .sources > summary::-webkit-details-marker{display:none;}
-  .sources > summary::after{content:"+";margin-left:auto;font-size:1.4rem;line-height:1;color:var(--or);}
-  .sources[open] > summary::after{content:"\2212";}
-  .sources > summary:hover{color:var(--encre);}
-  .sources__niveau{
-    flex:none;padding:.18rem .7rem;border-radius:999px;background:var(--or);color:var(--nuit);
-    font-size:.72rem;font-weight:600;letter-spacing:.16em;text-transform:uppercase;
-  }
-  .sources__corps{padding:0 1.2rem 1.2rem;}
-  .sources__corps p{font-size:1rem;line-height:1.65;color:var(--encre-doux);text-align:justify;hyphens:auto;}
-  .sources .table-wrap{margin-top:1rem;}
-  .sources .mots{min-width:0;}
-
-  /* Mots-clés : une carte par mot (fiche de dictionnaire) */
-  .mots-index{display:flex;flex-wrap:wrap;justify-content:center;gap:.5rem;margin-bottom:1rem;}
-  .mots-index a{padding:.3rem .9rem;border:1px solid var(--filet-fort);border-radius:999px;
-    font-size:.95rem;color:var(--encre);transition:border-color .25s,color .25s;}
-  .mots-index a:hover{border-color:var(--or);color:var(--or-clair);}
-  .mots-legende{margin-bottom:2rem !important;font-size:.92rem;font-style:italic;color:var(--encre-doux);text-align:center !important;}
-  .mots-cartes{display:grid;gap:1.4rem;}
-  .mot{
-    display:grid;gap:1rem 2.2rem;align-content:start;padding:1.5rem 1.6rem;
-    border:1px solid var(--filet);border-left:3px solid var(--or);border-radius:0 8px 8px 0;
-    background:linear-gradient(180deg,rgba(27,27,27,.6),rgba(18,18,18,.35));scroll-margin-top:5.5rem;
-  }
-  @media (min-width:56rem){
-    .mot{grid-template-columns:15rem 1fr;grid-template-rows:auto auto 1fr;}
-    .mot__champ{grid-column:2;grid-row:1 / span 3;}
-  }
-  .mot__fr{margin:0;font-family:"Cormorant Garamond",serif;font-weight:600;font-size:1.75rem;line-height:1.15;color:var(--or-clair);}
-  .mot__translit{margin:.25rem 0 0 !important;font-family:"Cormorant Garamond",serif;font-style:italic;font-size:1.3rem;color:var(--feuille);}
-  .mot__sens{margin:0 !important;font-size:1rem;line-height:1.5;color:var(--encre);}
-  .mot__label{display:block;margin-bottom:.2rem;font-size:.7rem;letter-spacing:.2em;text-transform:uppercase;color:var(--or);}
-  .mot__champ{margin:0 !important;font-size:1.04rem;line-height:1.72;color:var(--encre-doux);text-align:justify;hyphens:auto;}
-  .mot__trad{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:.4rem;align-self:start;}
-  .mot__trad li{padding:.15rem .55rem;border:1px solid var(--filet);border-radius:4px;font-size:.86rem;color:var(--encre-doux);}
-  .mot__trad b{margin-right:.3rem;font-size:.86em;font-weight:600;letter-spacing:.04em;color:var(--or);}
-  .mot__trad li.ecart{border-color:var(--or);background:rgba(232,132,60,.12);color:var(--encre);}
-  @media (max-width:560px){.mot{padding:1.2rem 1.1rem;}}
-
-  /* Texte et marge : une colonne sur petit écran (ordre de lecture du balisage);
-     sur grand écran, texte à gauche (~75 caractères), marge à droite
-     (versets, détails, sommaire), collante quand elle accompagne un long texte. */
-  .recherche .grille{max-width:var(--colonne);margin:0 auto;}
-  .sommaire a.actif{border-color:var(--or);background:rgba(232,132,60,.13);}
-  .marge__titre{
-    margin:0 0 1.2rem !important;font-size:.8rem;letter-spacing:.2em;
-    text-transform:uppercase;color:var(--or);
-  }
-
-  /* État du texte, Structure et grammaire : variantes en fiches (comme .mot), témoins
-     et observations entre filets, plan à gouttière de références. Ces blocs, chargés
-     de translittérations, sont alignés à gauche : pas de rivières. */
-  h3.marge__titre{font-family:inherit;font-weight:500;line-height:1.4;}
-  h3.marge__titre:not(:first-child){margin-top:2.6rem !important;}
-  .critique{max-width:var(--colonne,46rem);margin:0 auto;}  /* sermon-series : section sans grille */
-  .grille--apparat > .grille__texte + .grille__marge{margin-top:2.6rem;}  /* une colonne : la marge suit le texte */
-  .grille--apparat > .grille__texte{padding-top:1.2rem;}
-  .grille--apparat .lead,.critique .lead{text-align:left;}
-  .rangs dd,.temoins li,.encadre p,.section .plan p,.observations dd{
-    margin:0;text-align:left;-webkit-hyphens:auto;hyphens:auto;overflow-wrap:break-word;text-wrap:pretty;
-  }
-  .variante{padding:1.2rem 1.5rem .5rem;border:1px solid var(--filet);border-left:3px solid var(--or);
-    border-radius:0 8px 8px 0;background:linear-gradient(180deg,rgba(27,27,27,.6),rgba(18,18,18,.35));}
-  .variante + .variante{margin-top:1.3rem;}
-  .variante__ref,.observations dt{font-family:"Cormorant Garamond",serif;font-weight:600;line-height:1.2;color:var(--or-clair);}
-  .variante__ref{margin:0 0 .6rem;font-size:1.45rem;}
-  .rangs{margin:0;}
-  .rangs > div{display:grid;grid-template-columns:5.6rem minmax(0,1fr);column-gap:1.2rem;padding:.75rem 0;border-top:1px solid var(--filet);}
-  .rangs dt{padding-top:.3rem;}
-  .rangs dd{font-size:.9em;line-height:1.7;color:var(--encre-doux);}
-  .rangs .rangs__portee{color:var(--encre);}
-  .temoins{list-style:none;margin:0 0 2.2rem;padding:0;border-bottom:1px solid var(--filet);}
-  .temoins li{padding:.75rem 0;border-top:1px solid var(--filet);font-size:.9em;line-height:1.62;color:var(--encre-doux);}
-  .encadre{padding:1.15rem 1.3rem 1.3rem;border:1px solid var(--filet);border-radius:8px;
-    background:linear-gradient(180deg,rgba(27,27,27,.6),rgba(18,18,18,.3));}
-  .encadre .marge__titre{margin-bottom:.7rem !important;}
-  .encadre p{font-size:.9em;line-height:1.65;color:var(--encre-doux);}
-  /* Plan : références en gouttière, un filet et un losange par mouvement, le marqueur sous son titre */
-  .plan{--gouttiere:9.6rem;--ecart:1.3rem;list-style:none;margin:0;padding:0;}
-  .plan li{position:relative;display:grid;grid-template-columns:var(--gouttiere) minmax(0,1fr);column-gap:var(--ecart);}
-  .plan li::before{content:"";position:absolute;left:calc(var(--gouttiere) + var(--ecart) - .22rem);top:.62rem;
-    width:.45rem;height:.45rem;background:var(--or);transform:rotate(45deg);}
-  .section .plan .plan__ref{padding-top:.05rem;text-align:right;font-family:"Cormorant Garamond",serif;font-weight:600;
-    font-size:1.25rem;line-height:1.2;color:var(--or-clair);}
-  .plan__ref span{white-space:nowrap;}
-  .plan__corps{padding:0 0 1.6rem 1.5rem;border-left:1px solid var(--filet-fort);}
-  .plan li:last-child .plan__corps{padding-bottom:.2rem;}
-  .plan li:first-child,.plan li:first-child .plan__corps{border-image:linear-gradient(transparent .7rem,var(--filet-fort) 0) 1;}
-  .section .plan .plan__titre{margin-bottom:.55rem;font-family:"Cormorant Garamond",serif;font-weight:600;
-    font-size:1.3rem;line-height:1.3;color:var(--encre);text-wrap:balance;}
-  .section .plan .plan__marqueur{font-size:.9em;line-height:1.62;color:var(--encre-doux);}
-  .rangs dt,.plan__marqueur .mot__label{font-size:.8rem;}
-  .observations{margin:0;}
-  .observations > div + div{margin-top:1.4rem;padding-top:1.3rem;border-top:1px solid var(--filet);}
-  .observations dt{margin-bottom:.4rem;font-size:1.25rem;}
-  .observations dd{font-size:.9em;line-height:1.72;color:var(--encre-doux);}
-  @media (max-width:35rem){
-    .rangs > div{grid-template-columns:1fr;}
-    .rangs dt{padding-top:0;}
-    .variante{padding:1rem 1.1rem .4rem;}
-    .plan li{display:block;padding:0 0 1.4rem 1.3rem;border-left:1px solid var(--filet-fort);}
-    .plan li:last-child{padding-bottom:.2rem;}
-    .plan li::before{left:-.25rem;top:.45rem;}
-    .section .plan .plan__ref{margin-bottom:.25rem;text-align:left;}
-    .plan__corps,.plan li:last-child .plan__corps{padding:0;border:0;}
-  }
-  @media (min-width:72rem){
-    .recherche{--max:min(96vw,100rem);--large:96rem;}
-    /* Sections à grille : l'exergue, l'index et la légende s'alignent sur la grille */
-    .recherche .section > .lead,.recherche .mots-index,.recherche .mots-legende{max-width:var(--large);}
-    .recherche .mots-index{justify-content:flex-start;}
-    .recherche .mots-legende{text-align:left !important;}
-    .recherche .grille{
-      max-width:var(--large);display:grid;align-items:start;
-      grid-template-columns:minmax(0,48rem) minmax(18rem,1fr);
-      grid-template-rows:auto 1fr;grid-template-areas:"tete marge" "texte marge";
-      column-gap:clamp(2.5rem,4vw,4.5rem);
-    }
-    .recherche .grille--apparat{grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);}
-    .grille--apparat > .grille__texte + .grille__marge{margin-top:0;}
-    .grille__tete{grid-area:tete;}
-    .grille__texte{grid-area:texte;}
-    .grille__marge{grid-area:marge;}
-    .grille__marge > :first-child{margin-top:0;}
-    .grille__marge--collante{
-      position:sticky;top:5.5rem;max-height:calc(100vh - 7rem);
-      overflow-y:auto;scrollbar-width:thin;
-    }
-    .grille__marge .sommaire ol{grid-template-columns:1fr;}
-    .recherche .mots-cartes{max-width:var(--large);margin:0 auto;grid-template-columns:1fr 1fr;}
-    .recherche .mot{grid-template-columns:1fr;grid-template-rows:none;}
-    .recherche .mot__champ{grid-column:auto;grid-row:auto;}
-    .recherche .renvois{max-width:var(--large);margin-left:auto;margin-right:auto;grid-template-columns:repeat(3,1fr);}
-    /* Thèmes : trois fiches par rangée, volets empilés (lignes d'environ 60 caractères) */
-    .recherche .themes{max-width:var(--large);margin:0 auto;display:grid;gap:1.6rem;grid-template-columns:repeat(3,1fr);}
-    .recherche .themes .theme + .theme{margin-top:0;}
-    .recherche .themes .theme__grid{grid-template-columns:1fr;}
-    .recherche .themes .theme__title{align-items:baseline;line-height:1.25;}
-    .recherche .questions{max-width:var(--large);grid-template-columns:1fr 1fr;column-gap:3.5rem;}
-  }
-</style>
 <!-- SS:HEAD:START -->
 <link rel="stylesheet" href="../../../assets/nav.css">
+<link rel="stylesheet" href="../../assets/evangile.css">
 <!-- SS:HEAD:END -->
 </head>
-<body class="recherche">
+<body class="ev-leaf">
 <!-- SS:BAR:START -->
-<a class="ss-skip" href="#hero">Aller au contenu</a>
+<a class="ss-skip" href="#contenu">Aller au contenu</a>
 <nav class="ss-bar" aria-label="Navigation du site">
   <div class="ss-bar__in">
     <a class="ss-bar__brand" href="../../../index.html" aria-label="Sola Scriptura : accueil du site">
@@ -720,15 +43,18 @@
   </div>
 </nav>
 <!-- SS:BAR:END -->
-<div class="grain" aria-hidden="true"></div>
-<div class="vignette" aria-hidden="true"></div>
-<div class="progress" id="progress" aria-hidden="true"></div>
-
-<header class="nav" id="nav">
-  <div class="nav__progress" id="navProgress" aria-hidden="true"></div>
-  <a class="nav__brand" href="#hero">Apocalypse 21</a>
-  <nav class="nav__links" aria-label="Sections"><a href="#contexte">Contexte</a><a href="#arriere-plan">Arrière-plan</a><a href="#texte">Texte</a><a href="#structure">Structure</a><a href="#mots-cles">Mots-clés</a><a href="#commentateurs">Commentateurs</a><a href="#renvois">Parallèles</a><a href="#themes">Thèmes</a><a href="#reflexion">Réflexion</a></nav>
-</header>
+<div class="ev-progress" aria-hidden="true"></div>
+<div class="ev-subbar" role="region" aria-label="Navigation de l'étude">
+  <div class="ev-subbar__in">
+    <a class="ev-subbar__brand" href="#hero">Apocalypse 21</a>
+    <div class="ev-subbar__group">
+      <button class="ev-btn ev-btn--compact ev-subbar__toc-btn" type="button" data-ev-open-dialog="ev-toc-dialog">Plan (9)</button>
+      <button class="ev-btn ev-btn--compact" type="button" data-ev-open-dialog="ev-chapters-dialog">Chapitres</button>
+      <a class="ev-btn ev-btn--compact" href="Recherche-MacArthur-Apocalypse-21.pdf" target="_blank" rel="noopener">PDF</a>
+      <a class="ev-btn ev-btn--compact" href="Recherche-MacArthur-Apocalypse-21.md">MD</a>
+    </div>
+  </div>
+</div>
 
 <!-- SS:CRUMB:START -->
 <nav class="ss-crumb" aria-label="Fil d'Ariane">
@@ -744,65 +70,137 @@
 </nav>
 <!-- SS:CRUMB:END -->
 
-<main>
-  <section class="hero" id="hero">
-    <div class="hero__frame" aria-hidden="true"></div>
-    <p class="hero__kicker">Recherche · <span style="white-space:nowrap">Apocalypse 21</span></p>
-    <h1 class="hero__title">Un nouveau ciel, une nouvelle terre et la Nouvelle Jérusalem</h1>
-    <div class="ornament" aria-hidden="true"><span>◆</span></div>
-    <p class="hero__verse"><span class="q">«</span>&nbsp;J’entendis du trône une forte voix qui disait: Voici le tabernacle de Dieu avec les hommes! Il habitera avec eux, et ils seront son peuple, et Dieu lui-même sera avec eux.&nbsp;<span class="q">»</span></p>
-    <p class="hero__ref">Apocalypse 21.3 · NEG</p>
-    <p class="hero__series">Série : <b>L'Apocalypse</b></p>
-    <p class="hero__meta">Recherche exégétique · 5 décembre 2026 · André-Guy Bruneau</p>
-    <div class="scrollcue" aria-hidden="true">↓</div>
-  </section>
+<div class="ev-shell">
+  <aside class="ev-toc" aria-label="Plan de la recherche">
+    <p class="ev-toc__title">Sections</p>
+    <ul class="ev-toc__list" role="list">
+        <li><a class="ev-toc__link" href="#contexte"><span class="ev-toc__num">01</span><span>Contexte</span></a></li>
+        <li><a class="ev-toc__link" href="#arriere-plan"><span class="ev-toc__num">02</span><span>Arrière-plan</span></a></li>
+        <li><a class="ev-toc__link" href="#texte"><span class="ev-toc__num">03</span><span>Texte</span></a></li>
+        <li><a class="ev-toc__link" href="#structure"><span class="ev-toc__num">04</span><span>Structure</span></a></li>
+        <li><a class="ev-toc__link" href="#mots-cles"><span class="ev-toc__num">05</span><span>Mots-clés</span></a></li>
+        <li><a class="ev-toc__link" href="#commentateurs"><span class="ev-toc__num">06</span><span>Commentateurs</span></a></li>
+        <li><a class="ev-toc__link" href="#renvois"><span class="ev-toc__num">07</span><span>Parallèles</span></a></li>
+        <li><a class="ev-toc__link" href="#themes"><span class="ev-toc__num">08</span><span>Thèmes</span></a></li>
+        <li><a class="ev-toc__link" href="#reflexion"><span class="ev-toc__num">09</span><span>Réflexion</span></a></li>
+    </ul>
+    <div class="ev-toc__formats">
+      <a class="ev-btn ev-btn--compact" href="Recherche-MacArthur-Apocalypse-21.pdf" target="_blank" rel="noopener">PDF</a>
+      <a class="ev-btn ev-btn--compact" href="Recherche-MacArthur-Apocalypse-21.md">Markdown</a>
+    </div>
+  </aside>
 
-<article class="section section--intro reveal" id="contexte">
-<header class="sec-head"><p class="kicker">Le passage</p><h2 class="sec-title">Contexte du passage</h2><p class="ref">Apocalypse 21</p></header>
-<div class="grille"><div class="grille__tete"><p class="lead">Dans le plan général de l'Apocalypse établi par MacArthur (introduction de la <i>MacArthur Study Bible</i>), Apocalypse 21 relève du genre prophétique et apocalyptique et inaugure la sixième et dernière grande division de la section prophétique : III.F. L'État éternel (21.1-⁠22.21). L'enchaînement narratif avec le chapitre 20 est direct et irréversible : au verset 20.11, la terre et le ciel s'étaient enfuis devant la face de celui qui siège sur le grand trône blanc, et il ne s'était plus trouvé de place pour eux; au verset 20.15, la mort, le séjour des morts et tous ceux qui n'étaient pas inscrits dans le livre de vie avaient été jetés dans l'étang de feu. C'est sur cette toile de fond d'un univers ancien dissous et d'un jugement définitivement clos que Jean ouvre le chapitre 21 par une nouvelle vision (<i>Kai eidon</i>) : un nouveau ciel, une nouvelle terre et la cité sainte qui descend d'auprès de Dieu.</p></div><aside class="grille__marge"><div class="verses"><figure class="verse"><p class="verse__text">Puis je vis un nouveau ciel et une nouvelle terre; car le premier ciel et la première terre avaient disparu, et la mer n’était plus.</p><cite class="verse__ref">Apocalypse 21.1 · NEG</cite></figure><figure class="verse"><p class="verse__text">Et je vis descendre du ciel, d’auprès de Dieu, la ville sainte, la nouvelle Jérusalem, préparée comme une épouse qui s’est parée pour son époux.</p><cite class="verse__ref">Apocalypse 21.2 · NEG</cite></figure><figure class="verse"><p class="verse__text">J’entendis du trône une forte voix qui disait: Voici le tabernacle de Dieu avec les hommes! Il habitera avec eux, et ils seront son peuple, et Dieu lui-même sera avec eux.</p><cite class="verse__ref">Apocalypse 21.3 · NEG</cite></figure><figure class="verse"><p class="verse__text">Il essuiera toute larme de leurs yeux, et la mort ne sera plus; il n’y aura plus ni deuil, ni cri, ni douleur, car les premières choses ont disparu.</p><cite class="verse__ref">Apocalypse 21.4 · NEG</cite></figure><figure class="verse"><p class="verse__text">Et celui qui était assis sur le trône dit: Voici, je fais toutes choses nouvelles. Et il dit: Ecris; car ces paroles sont certaines et véritables.</p><cite class="verse__ref">Apocalypse 21.5 · NEG</cite></figure><figure class="verse"><p class="verse__text">Et il me dit: C’est fait! Je suis l’alpha et l’oméga, le commencement et la fin. A celui qui a soif, je donnerai de la source de l’eau de la vie, gratuitement.</p><cite class="verse__ref">Apocalypse 21.6 · NEG</cite></figure><figure class="verse"><p class="verse__text">Celui qui vaincra héritera ces choses; je serai son Dieu, et il sera mon fils.</p><cite class="verse__ref">Apocalypse 21.7 · NEG</cite></figure><figure class="verse"><p class="verse__text">Mais pour les lâches, les incrédules, les abominables, les meurtriers, les débauchés, les magiciens, les idolâtres, et tous les menteurs, leur part sera dans l’étang ardent de feu et de soufre, ce qui est la seconde mort.</p><cite class="verse__ref">Apocalypse 21.8 · NEG</cite></figure><figure class="verse"><p class="verse__text">Puis un des sept anges qui tenaient les sept coupes remplies des sept derniers fléaux vint, et il m’adressa la parole, en disant: Viens, je te montrerai l’épouse, la femme de l’Agneau.</p><cite class="verse__ref">Apocalypse 21.9 · NEG</cite></figure><figure class="verse"><p class="verse__text">Il me transporta en esprit sur une grande et haute montagne. Et il me montra la ville sainte, Jérusalem, qui descendait du ciel d’auprès de Dieu, ayant la gloire de Dieu.</p><cite class="verse__ref">Apocalypse 21.10 · NEG</cite></figure><figure class="verse"><p class="verse__text">Son éclat était semblable à celui d’une pierre très précieuse, d’une pierre de jaspe transparente comme du cristal.</p><cite class="verse__ref">Apocalypse 21.11 · NEG</cite></figure><figure class="verse"><p class="verse__text">Elle avait une grande et haute muraille. Elle avait douze portes, et aux portes douze anges, et des noms écrits, ceux des douze tribus des fils d’Israël:</p><cite class="verse__ref">Apocalypse 21.12 · NEG</cite></figure><figure class="verse"><p class="verse__text">à l’orient trois portes, au nord trois portes, au midi trois portes, et à l’occident trois portes.</p><cite class="verse__ref">Apocalypse 21.13 · NEG</cite></figure><figure class="verse"><p class="verse__text">La muraille de la ville avait douze fondements, et sur eux les douze noms des douze apôtres de l’Agneau.</p><cite class="verse__ref">Apocalypse 21.14 · NEG</cite></figure><figure class="verse"><p class="verse__text">Celui qui me parlait avait pour mesure un roseau d’or, afin de mesurer la ville, ses portes, et sa muraille.</p><cite class="verse__ref">Apocalypse 21.15 · NEG</cite></figure><figure class="verse"><p class="verse__text">La ville avait la forme d’un carré, et sa longueur était égale à sa largeur. Il mesura la ville avec le roseau, et trouva douze mille stades; la longueur, la largeur et la hauteur en étaient égales.</p><cite class="verse__ref">Apocalypse 21.16 · NEG</cite></figure><figure class="verse"><p class="verse__text">Il mesura la muraille, et trouva cent quarante-quatre coudées, mesure d’homme, qui était celle de l’ange.</p><cite class="verse__ref">Apocalypse 21.17 · NEG</cite></figure><figure class="verse"><p class="verse__text">La muraille était construite en jaspe, et la ville était d’or pur, semblable à du verre pur.</p><cite class="verse__ref">Apocalypse 21.18 · NEG</cite></figure><figure class="verse"><p class="verse__text">Les fondements de la muraille de la ville étaient ornés de pierres précieuses de toute espèce: le premier fondement était de jaspe, le second de saphir, le troisième de calcédoine, le quatrième d’émeraude,</p><cite class="verse__ref">Apocalypse 21.19 · NEG</cite></figure><figure class="verse"><p class="verse__text">le cinquième de sardonyx, le sixième de sardoine, le septième de chrysolithe, le huitième de béryl, le neuvième de topaze, le dixième de chrysoprase, le onzième d’hyacinthe, le douzième d’améthyste.</p><cite class="verse__ref">Apocalypse 21.20 · NEG</cite></figure><figure class="verse"><p class="verse__text">Les douze portes étaient douze perles; chaque porte était d’une seule perle. La place de la ville était d’or pur, comme du verre transparent.</p><cite class="verse__ref">Apocalypse 21.21 · NEG</cite></figure><figure class="verse"><p class="verse__text">Je ne vis point de temple dans la ville; car le Seigneur Dieu tout-puissant est son temple, ainsi que l’Agneau.</p><cite class="verse__ref">Apocalypse 21.22 · NEG</cite></figure><figure class="verse"><p class="verse__text">La ville n’a besoin ni du soleil ni de la lune pour l’éclairer; car la gloire de Dieu l’éclaire, et l’Agneau est son flambeau.</p><cite class="verse__ref">Apocalypse 21.23 · NEG</cite></figure><figure class="verse"><p class="verse__text">Les nations marcheront à sa lumière, et les rois de la terre y apporteront leur gloire.</p><cite class="verse__ref">Apocalypse 21.24 · NEG</cite></figure><figure class="verse"><p class="verse__text">Ses portes ne se fermeront point le jour, car là il n’y aura point de nuit.</p><cite class="verse__ref">Apocalypse 21.25 · NEG</cite></figure><figure class="verse"><p class="verse__text">On y apportera la gloire et l’honneur des nations.</p><cite class="verse__ref">Apocalypse 21.26 · NEG</cite></figure><figure class="verse"><p class="verse__text">Il n’entrera chez elle rien de souillé, ni personne qui se livre à l’abomination et au mensonge; il n’entrera que ceux qui sont écrits dans le livre de vie de l’Agneau.</p><cite class="verse__ref">Apocalypse 21.27 · NEG</cite></figure></div></aside><div class="grille__texte"><div class="body"><h3 class="intertitre" id="t1-un-diptyque-d-ouverture-et-de-contemplation-21-1-27">Un diptyque d'ouverture et de contemplation (21.1-⁠27)</h3><p>Le chapitre s'organise en deux grands volets complémentaires. Les versets 1 à 8 livrent le panorama inaugural de l'état éternel : la disparition de l'ordre ancien et de la mer (21.1), la descente de la Nouvelle Jérusalem parée comme une épouse (21.2), la proclamation venue du trône qui place la demeure de Dieu au milieu des hommes (21.3), la suppression définitive des larmes, de la mort, du deuil, du cri et de la douleur (21.4), puis les deux seules paroles directes de Dieu le Père dans toute l'Apocalypse, attestant la recréation totale, la gratuité de l'eau de la vie pour les assoiffés, l'héritage des vainqueurs et l'exclusion définitive des méchants dans la seconde mort (21.5-⁠8).</p><h3 class="intertitre" id="t2-de-la-cite-capitale-vers-l-epilogue-du-livre-21-9-22-5">De la cité capitale vers l'épilogue du livre (21.9-⁠22.5)</h3><p>À partir du verset 9, l'un des sept anges aux coupes de colère (qui avait montré à Jean la grande prostituée Babylone en 17.1) revient pour lui montrer son antithèse absolue : l'épouse, la femme de l'Agneau, la cité sainte (21.9-⁠10). La vision embrasse son rayonnement de jaspe cristallin (21.11), sa muraille percée de douze portes aux noms des tribus d'Israël et assise sur douze fondements aux noms des apôtres de l'Agneau (21.12-⁠14), ses dimensions colossales mesurées au roseau d'or et ses matériaux précieux (21.15-⁠21), puis sa vie intérieure sans temple ni luminaire créé, éclairée par la gloire de Dieu et l'Agneau (21.22-⁠26), et son étanchéité morale absolue (21.27). Cette description de la cité se prolonge sans rupture dans les cinq premiers versets du chapitre 22 (fleuve de vie, arbre de vie, abolition de la malédiction et vision de la face de Dieu), ce qui explique que MacArthur regroupe 21.22 à 22.5 dans le sermon charnière 66-⁠84 avant de revenir expressément sur 21.27 en conclusion.</p></div></div></div>
-</article>
-<div class="divider" aria-hidden="true"><span>◆</span></div>
-<article class="section reveal" id="arriere-plan">
-<header class="sec-head"><p class="kicker">Monde du texte</p><h2 class="sec-title">Arrière-plan historique et culturel</h2><p class="ref">Apocalypse 21</p></header>
-<div class="grille"><div class="grille__texte"><p class="lead">Les premiers destinataires de l'Apocalypse, sept Églises d'Asie Mineure soumises à la pression économique, sociale et religieuse de l'Empire romain (Ap 2-⁠3), vivaient entourés de cités qui tiraient leur prestige de sanctuaires monumentaux, de murailles fortifiées et de cultes impériaux. Pour des croyants exposés à la persécution et à la tentation du compromis, la vision de la Nouvelle Jérusalem renverse chaque repère de l'architecture et de l'expérience humaines : la vraie cité éternelle ne repose pas sur la puissance militaire de Babylone (Ap 17-⁠18), mais descend d'auprès de Dieu, réunissant sur ses portes et ses fondements la continuité de la révélation confiée à Israël et aux apôtres de l'Agneau (21.12-⁠14). Sur le plan biblique, cette vision accomplit les promesses majeures de l'Ancien Testament relatives à la création de nouveaux cieux et d'une nouvelle terre (És 65.17; 66.22), à la demeure permanente de Dieu au milieu de son peuple (Lv 26.11-⁠12; Éz 37.27), à la suppression de la mort et des larmes (És 25.8) et à l'afflux des nations vers une Jérusalem illuminée par l'Éternel lui-même (És 60.1-⁠3, 11, 19-⁠20).</p><div class="body"><h3 class="intertitre" id="t1-le-modele-veterotestamentaire-du-sanctuaire-et-de-la-cite">Le modèle vétérotestamentaire du sanctuaire et de la cité</h3><p>Les mesures et matériaux de la Nouvelle Jérusalem s'enracinent directement dans l'univers du tabernacle et du temple de Salomon. Comme MacArthur le souligne dans le sermon 66-⁠83, le lieu très saint du temple construit par Salomon présentait la forme d'un cube parfait de vingt coudées de côté (1 R 6.20), abritant la présence manifestée de Dieu; en Apocalypse 21.16, la cité tout entière adopte cette géométrie cubique à une échelle prodigieuse de douze mille stades, parce que la présence divine remplit désormais toute la cité et rend superflu tout sanctuaire séparé (21.22). De même, les douze pierres précieuses des fondements (21.19-⁠20) font écho aux douze pierres enchâssées sur le pectoral du souverain sacrificateur portant les noms des tribus d'Israël devant l'Éternel (Ex 28.17-⁠20), tandis que la disposition des douze portes trois par point cardinal reprend le plan de la ville prophétique d'Ézéchiel 48.30-⁠35.</p></div></div><aside class="grille__marge"><p class="marge__titre">Trois détails échappent au lecteur moderne.</p><ul class="points"><li><b>Le modèle cubique du lieu très saint (21.16).</b> Dans le temple de Salomon, le sanctuaire intérieur (le lieu très saint, où résidait la gloire de Dieu au-dessus de l'arche) mesurait vingt coudées de longueur, vingt de largeur et vingt de hauteur (1 R 6.20). MacArthur (66-⁠83) relève que la Nouvelle Jérusalem reproduit cette forme de cube parfait à l'échelle de douze mille stades de côté (environ 2 200 kilomètres, soit 1 500 milles dans sa conversion) : la cité entière devient ainsi le lieu très saint éternel.</li><li><b>Les douze pierres et le pectoral sacerdotal (21.19-⁠20).</b> Les douze pierres précieuses qui ornent les douze fondements apostoliques de la cité rappellent les douze pierres montées en quatre rangées sur le pectoral du souverain sacrificateur en Exode 28.17-⁠20. Dans le sermon 66-⁠83, MacArthur observe que huit des douze pierres se recoupent directement (en tenant compte des équivalences anciennes des noms minéralogiques) et souligne que leur fonction première en Apocalypse 21 est optique : réfracter en un spectre éblouissant la gloire lumineuse de Dieu qui rayonne depuis le centre de la cité.</li><li><b>Le contraste avec Babylone et l'architecture des cités antiques (21.9-⁠26).</b> Dans le monde gréco-romain, une cité digne de ce nom se définissait par son temple central, ses remparts défensifs et la fermeture nocturne de ses portes contre les pillards et les armées ennemies. À l'opposé de la Babylone jugée des chapitres 17 et 18 (dont le même ange aux coupes avait annoncé la ruine en 17.1), la Nouvelle Jérusalem n'a plus besoin de sanctuaire distinct (21.22), ni de soleil ou de lune (21.23), et ses portes de perle demeurent perpétuellement ouvertes dans un jour sans nuit (21.25).</li></ul></aside></div>
-</article>
-<div class="divider" aria-hidden="true"><span>◆</span></div>
-<article class="section reveal" id="texte">
-<header class="sec-head"><p class="kicker">Établir le texte</p><h2 class="sec-title">État du texte</h2><p class="ref">Apocalypse 21</p></header>
-<div class="grille grille--apparat"><div class="grille__tete"><p class="lead">Les variantes qui touchent le sens, la leçon que suit la NEG79 et leur portée, puis les témoins consultés et la numérotation.</p></div><div class="grille__texte"><h3 class="marge__titre">Variantes</h3><section class="variante"><h4 class="variante__ref">Apocalypse 21.3</h4><dl class="rangs"><div><dt class="mot__label">Leçons</dt><dd>Triple variante dans le même verset : (1) <i>ek tou thronou</i> (« du trône » : SBLGNT, WH, NA28) contre <i>ek tou ouranou</i> (« du ciel » : Tregelles, RP 2005, TR); (2) <i>laoi autou</i> (« ses peuples », pluriel : SBLGNT, WH, Tregelles, NA28, TR) contre <i>laos autou</i> (« son peuple », singulier : RP 2005); (3) omission finale de <i>autōn theos</i> (SBLGNT, WH, Tregelles, RP 2005) contre l'ajout <i>autōn theos</i> (NA28) ou <i>Theos autōn</i> (TR).</dd></div><div><dt class="mot__label">NEG79</dt><dd>La NEG79 suit « du trône » (avec LSG, NBS et MacArthur; contre « du ciel » en S21 et Darby), traduit le singulier « son peuple » (avec LSG, S21 et Darby; contre le pluriel « ses peuples » en NBS) et omet l'ajout final « leur Dieu » (avec LSG; contre NBS, Darby et S21 qui le place entre crochets « [il sera leur Dieu] »).</dd></div><div><dt class="mot__label">Portée</dt><dd class="rangs__portee">La lecture « du trône » est mieux attestée et cohérente avec les voix issues du trône dans l'Apocalypse (16.17; 19.5); le pluriel <i>laoi</i> reflète la multitude rachetée issue de toute nation (5.9; 7.9). L'ajout final « leur Dieu » explicite l'écho vétérotestamentaire sans modifier la portée théologique de la présence personnelle de Dieu au milieu des siens.</dd></div></dl></section><section class="variante"><h4 class="variante__ref">Apocalypse 21.6</h4><dl class="rangs"><div><dt class="mot__label">Leçons</dt><dd><i>Gegonan. Egō [eimi] to Alpha kai to Ō</i> (SBLGNT et WH sans <i>eimi</i>; Tregelles et NA28 avec <i>eimi</i>) contre <i>Gegona to Alpha kai to Ō</i> (RP 2005, sans <i>egō</i>) et <i>Gegone. Egō eimi to A kai to Ō</i> (TR).</dd></div><div><dt class="mot__label">NEG79</dt><dd>La NEG79 traduit « C’est fait! Je suis l’alpha et l’oméga » (en accord avec LSG, Darby et NBS), alors que la Segond 21 omet « C’est fait! » et passe directement à « Je suis l’Alpha et l’Oméga ».</dd></div><div><dt class="mot__label">Portée</dt><dd class="rangs__portee">Le parfait troisième personne du pluriel <i>Gegonan</i> (« elles sont accomplies », renvoyant aux « paroles » du verset 5 ou aux décrets divins) est la lecture la plus ancienne et la plus difficile; les variantes <i>Gegone</i> et <i>Gegona</i> sont des simplifications grammaticales ou de copie qui n'altèrent pas l'achèvement souverain de l'histoire rédemptrice.</dd></div></dl></section><section class="variante"><h4 class="variante__ref">Apocalypse 21.8</h4><dl class="rangs"><div><dt class="mot__label">Leçons</dt><dd>Huit catégories de personnes exclues sans <i>hamartōlois</i> (SBLGNT, WH, Tregelles, NA28, TR) contre l'insertion de <i>kai hamartōlois</i> (« et aux pécheurs ») après <i>apistois</i> dans le texte majoritaire byzantin (RP 2005).</dd></div><div><dt class="mot__label">NEG79</dt><dd>La NEG79 retient les huit catégories sans « aux pécheurs », en accord avec LSG, Darby et NBS; seule la Segond 21 mentionne la variante entre crochets (« [aux pécheurs] »).</dd></div><div><dt class="mot__label">Portée</dt><dd class="rangs__portee">L'omission est solidement soutenue par les témoins anciens et même par le Textus Receptus; l'insertion byzantine apparaît comme une glose de généralisation qui ne modifie pas la portée solennelle de l'avertissement contre les vies caractérisées par l'incrédulité et le péché impénitent.</dd></div></dl></section><section class="variante"><h4 class="variante__ref">Apocalypse 21.24</h4><dl class="rangs"><div><dt class="mot__label">Leçons</dt><dd><i>kai peripatēsousin ta ethnē dia tou phōtos autēs, kai hoi basileis tēs gēs pherousin tēn doxan autōn eis autēn</i> (SBLGNT, WH, Tregelles, NA28) contre le Textus Receptus qui ajoute <i>tōn sōzomenōn</i> (« les nations de ceux qui sont sauvés ») et <i>kai tēn timēn</i> (« et l’honneur »), et contre RP 2005 qui lit <i>autō doxan kai timēn tōn ethnōn</i>.</dd></div><div><dt class="mot__label">NEG79</dt><dd>La NEG79 suit le texte critique sans les ajouts du Textus Receptus (« Les nations marcheront à sa lumière, et les rois de la terre y apporteront leur gloire »), en accord avec LSG, S21, Darby, NBS et le texte commenté par MacArthur.</dd></div><div><dt class="mot__label">Portée</dt><dd class="rangs__portee">L'ajout <i>tōn sōzomenōn</i> du Textus Receptus constitue une glose explicative visant à préciser que les nations présentes dans la Nouvelle Jérusalem sont les nations rachetées, vérité déjà explicitée par le contexte immédiat au verset 27 (seuls ceux dont le nom est inscrit dans le livre de vie de l'Agneau y entrent).</dd></div></dl></section><section class="variante"><h4 class="variante__ref">Apocalypse 21.27</h4><dl class="rangs"><div><dt class="mot__label">Leçons</dt><dd><i>pan koinon kai [ho] poiōn bdelygma kai pseudos</i> (SBLGNT sans article; WH, Tregelles, NA28 avec <i>ho</i>) contre RP 2005 (<i>koinon kai poioun</i>, participe neutre) et TR (<i>koinoun kai poioun</i>, « rien qui souille et qui fasse »).</dd></div><div><dt class="mot__label">NEG79</dt><dd>La NEG79 rend le texte critique « rien de souillé, ni personne qui se livre à l’abomination et au mensonge » (avec LSG, S21 et NBS), tandis que Darby reflète le neutre <i>poioun</i> (« ni ce qui fait une abomination et un mensonge »).</dd></div><div><dt class="mot__label">Portée</dt><dd class="rangs__portee">La lecture ancienne <i>koinon</i> (« souillé, impur ») avec le participe masculin <i>[ho] poiōn</i> (« celui qui pratique ») unit la souillure générale à la responsabilité personnelle de quiconque pratique l'abomination et le mensonge, sans modifier l'exclusion totale du péché hors de la cité.</dd></div></dl></section></div><div class="grille__marge"><h3 class="marge__titre">Témoins consultés</h3><ul class="temoins" role="list"><li>grec : SBLGNT (2010) et son apparat critique sur les 27 versets d'Apocalypse 21</li><li>éditions grecques comparées sur Bible Hub (Nestle 1904, Westcott-Hort 1881, texte byzantin Robinson-Pierpont 2005, Église orthodoxe grecque 1904, Textus Receptus de Scrivener 1894 et de Stephanus 1550)</li><li>versions françaises NEG79, LSG, Segond 21, Darby et NBS vérifiées verset par verset</li></ul><div class="encadre"><h3 class="marge__titre">Numérotation</h3><p>Aucune divergence de numérotation des versets entre les éditions grecques et les versions françaises dans Apocalypse 21 (27 versets). On note une légère variation de découpage de phrase entre 21.10 et 21.11 : NEG79 et LSG rattachent « ayant la gloire de Dieu » à la fin du verset 10, alors que S21, Darby et NBS placent cette proposition au début du verset 11 (conforme au découpage grec SBLGNT/NA28).</p></div></div></div>
-</article>
-<div class="divider" aria-hidden="true"><span>◆</span></div>
-<article class="section reveal" id="structure">
-<header class="sec-head"><p class="kicker">Lire le texte</p><h2 class="sec-title">Structure et grammaire</h2><p class="ref">Apocalypse 21</p></header>
-<div class="grille grille--apparat"><div class="grille__tete"><p class="lead">Le plan de la péricope, appuyé sur les marqueurs du texte, puis les observations grammaticales qui portent le sens.</p></div><div class="grille__texte"><h3 class="marge__titre">Plan de la péricope</h3><ol class="plan" role="list"><li><p class="plan__ref"><span>Apocalypse</span> <span>21.1-⁠4</span></p><div class="plan__corps"><p class="plan__titre">Vision du nouveau ciel, de la nouvelle terre, de la Nouvelle Jérusalem et de la demeure de Dieu parmi les hommes</p><p class="plan__marqueur"><span class="mot__label">Marqueur</span> ouverture visionnaire <i>Kai eidon ouranon kainon</i> (21.1), répétition de <i>eidon</i> (21.2), voix forte du trône <i>Idou hē skēnē tou Theou</i> (21.3) et quadruple négation de la souffrance ancienne (21.4)</p></div></li><li><p class="plan__ref"><span>Apocalypse</span> <span>21.5-⁠8</span></p><div class="plan__corps"><p class="plan__titre">Déclaration solennelle de celui qui siège sur le trône : recréation totale, promesse aux assoiffés et aux vainqueurs, exclusion des impies</p><p class="plan__marqueur"><span class="mot__label">Marqueur</span> prise de parole directe de Dieu le Père <i>Kai eipen ho kathēmenos epi tō thronō</i> (21.5), impératif <i>Grapson</i> (21.5), parfait <i>Gegonan</i> et autoproclamation <i>Alpha [...] Ō</i> (21.6), antithèse <i>ho nikōn</i> (21.7) contre <i>tois de deilois</i> (21.8)</p></div></li><li><p class="plan__ref"><span>Apocalypse</span> <span>21.9-⁠14</span></p><div class="plan__corps"><p class="plan__titre">Présentation angélique de la cité-épouse, de sa gloire cristalline, de sa muraille, de ses douze portes et de ses douze fondements</p><p class="plan__marqueur"><span class="mot__label">Marqueur</span> entrée en scène de l'un des sept anges aux coupes <i>Kai ēlthen heis ek tōn hepta angelōn</i> (21.9), transport en esprit sur une haute montagne (21.10) et série structurante autour du nombre douze (21.12-⁠14)</p></div></li><li><p class="plan__ref"><span>Apocalypse</span> <span>21.15-⁠21</span></p><div class="plan__corps"><p class="plan__titre">Mesure de la cité cubique et de sa muraille au roseau d'or, éclat de l'or pur, des douze pierres précieuses et des douze portes de perle</p><p class="plan__marqueur"><span class="mot__label">Marqueur</span> action de mesurer au roseau d'or <i>emetrēsen</i> (21.15-⁠17), inventaire ordonné des douze fondements précieux (21.19-⁠20) et description des portes de perle et de la place d'or transparent (21.21)</p></div></li><li><p class="plan__ref"><span>Apocalypse</span> <span>21.22-⁠27</span></p><div class="plan__corps"><p class="plan__titre">Vie intérieure de la cité sans temple ni astres créés, marche des nations dans la lumière divine et pureté absolue des habitants</p><p class="plan__marqueur"><span class="mot__label">Marqueur</span> constat négatif <i>Kai naon ouk eidon</i> (21.22), remplacement des luminaires par la gloire de Dieu et l'Agneau (21.23), ouverture perpétuelle des portes (21.25) et clôture exclusive par double négation <i>ou mē eiselthē</i> (21.27)</p></div></li></ol></div><div class="grille__marge"><h3 class="marge__titre">Observations grammaticales</h3><dl class="observations"><div><dt>Apocalypse 21.1, 4</dt><dd>Le verbe <i>apēlthan</i> (aoriste indicatif actif de <i>aperchomai</i>, « s’en aller, disparaître ») encadre le premier mouvement au verset 1 (le premier ciel et la première terre ont disparu) et au verset 4 (les premières choses ont disparu), accompagné trois fois de la formule négative <i>ouk estin/estai eti</i> (« n’est plus » ou « ne sera plus »). L'aoriste présente cette disparition comme un fait global et définitivement accompli, ouvrant un état sans retour en arrière.</dd></div><div><dt>Apocalypse 21.2</dt><dd>Les deux participes parfaits passifs <i>hētoimasmenēn</i> (« préparée », de <i>hetoimazō</i>) et <i>kekosmēmenēn</i> (« parée », de <i>kosmeō</i>) décrivent l'état durable et achevé de la Nouvelle Jérusalem au moment où Jean la voit descendre (<i>katabainousan</i>, participe présent). La préparation promise par Jésus en Jean 14.2-⁠3 parvient ici à son aboutissement visible.</dd></div><div><dt>Apocalypse 21.3</dt><dd>La préposition <i>meta</i> (« avec », suivie du génitif) est martelée trois fois en un seul verset (<i>meta tōn anthrōpōn</i>, <i>met’ autōn</i>, <i>met’ autōn</i>), renforcée par la figure étymologique <i>hē skēnē [...] kai skēnōsei</i> (« le tabernacle [...] habitera ») et par le pronom intensif <i>autos ho Theos</i> (« Dieu lui-même »). Cette accumulation syntaxique souligne la proximité immédiate et personnelle de Dieu au milieu des rachetés.</dd></div><div><dt>Apocalypse 21.6</dt><dd>Le parfait <i>Gegonan</i> (« c’est fait, elles sont accomplies », de <i>ginomai</i>) présente l'accomplissement du plan rédempteur et créateur de Dieu comme un fait achevé dont l'état résultant est désormais établi. L'adverbe <i>dōrean</i> (« gratuitement, sans cause, en pur don ») placé en fin de phrase reçoit une position emphatique, qualifiant le don de la source de l'eau de la vie accordé « à celui qui a soif » (<i>tō dipsōnti</i>, participe présent substantivé).</dd></div><div><dt>Apocalypse 21.7-⁠8</dt><dd>L'antithèse est marquée par la particule <i>de</i> (« mais ») entre le singulier personnalisé du verset 7 (<i>ho nikōn</i>, « celui qui vaincra », au participe présent substantivé, qui héritera et aura une relation filiale directe : « je serai son Dieu, et il sera mon fils ») et le datif pluriel massif du verset 8 (<i>tois de deilois...</i>) énumérant huit groupes sans verbe principal conjugué, concentrant toute la sentence sur <i>to meros autōn</i> (« leur part ») dans la seconde mort. Dans 21.8, <i>ebdelygmenois</i> (participe parfait passif de <i>bdelyssomai</i>) désigne ceux qui se sont rendus abominables et souillés.</dd></div><div><dt>Apocalypse 21.25, 27</dt><dd>La double négation emphatique <i>ou mē</i> suivie du subjonctif aoriste apparaît deux fois en clôture de chapitre : <i>ou mē kleisthōsin</i> (« ne se fermeront absolument jamais », 21.25) et <i>ou mē eiselthē</i> (« il n’entrera absolument jamais », 21.27). En grec du Nouveau Testament, cette construction formule la négation la plus catégorique possible quant à l'avenir, garantissant à la fois la sécurité perpétuelle et la sainteté inviolable de la cité.</dd></div></dl></div></div>
-</article>
-<div class="divider" aria-hidden="true"><span>◆</span></div>
-<article class="section reveal" id="mots-cles">
-<header class="sec-head"><p class="kicker">Vocabulaire</p><h2 class="sec-title">Étude des mots-clés</h2><p class="ref">Cinq mots-clés</p></header>
-<p class="lead">Cinq mots portent le poids théologique du passage. Le sens vient du lexique; les versions montrent des rendus, non le sens.</p><nav class="mots-index" aria-label="Mots étudiés"><a href="#mot-1">nouveau</a><a href="#mot-2">tabernacle / habitera</a><a href="#mot-3">alpha et oméga</a><a href="#mot-4">celui qui vaincra</a><a href="#mot-5">temple</a></nav><p class="mots-legende">Traductions comparées : en relief, les versions qui s'écartent de la NEG79.</p><div class="mots-cartes"><article class="mot" id="mot-1"><header class="mot__tete"><h3 class="mot__fr">nouveau</h3><p class="mot__translit">kainon / kainēn / kaina (kainos)</p></header><p class="mot__sens"><span class="mot__label">Sens littéral</span>nouveau quant à la qualité, renouvelé, d'un genre inédit et supérieur</p><p class="mot__champ"><span class="mot__label">Lexique · Thayer</span>Thayer distingue deux nuances majeures pour <i>kainos</i> (G2537, correspondant à l'hébreu <i>chadash</i> dans la Septante) : (a) quant à la forme, fraîchement fait, neuf, supérieur à ce qu'il remplace (opposé à <i>palaios</i> « ancien, usé »), employé pour la nouvelle alliance (1 Co 11.25; Hé 8.8), les nouveaux cieux et la nouvelle terre (2 Pi 3.13; Ap 21.1), la nouvelle Jérusalem (Ap 3.12; 21.2) et la formule <i>kaina panta poiō</i> en 21.5 (« j’amène toutes choses dans un état nouveau et meilleur »); (b) quant à la substance, d'une espèce nouvelle, sans précédent, inouï (Mc 1.27; Jn 13.34).<span class="mot__label" style="margin-top:.9rem">Lecture retenue</span>Dans le sermon 66-⁠80, MacArthur souligne que Jean n'emploie pas <i>neos</i> (qui marque principalement la nouveauté chronologique ou récente) mais <i>kainos</i>, qui désigne une nouveauté de qualité et de nature : non pas une simple retouche cosmétique de l'univers déchu, mais un ciel, une terre et une cité d'un ordre entièrement nouveau, affranchis de toute corruption et de toute trace de la malédiction (décision d'interprétation reliée à 20.11 et 2 Pi 3.10-⁠13).</p><ul class="mot__trad" aria-label="Traductions comparées"><li><b>S21</b> nouveau / nouvelle / nouvelles</li><li><b>NEG79</b> nouveau / nouvelle / nouvelles</li><li><b>Darby</b> nouveau / nouvelle / nouvelles</li><li><b>LSG</b> nouveau / nouvelle / nouvelles</li><li class="ecart"><b>NBS</b> nouveau / nouvelle / du nouveau</li></ul></article><article class="mot" id="mot-2"><header class="mot__tete"><h3 class="mot__fr">tabernacle / habitera</h3><p class="mot__translit">skēnē / skēnōsei (skēnē, skēnoō)</p></header><p class="mot__sens"><span class="mot__label">Sens littéral</span>tente, demeure / dresser sa tente, habiter avec</p><p class="mot__champ"><span class="mot__label">Lexique · Thayer</span>Thayer indique que <i>skēnē</i> (G4633, traduisant surtout <i>ohel</i> et <i>mishkan</i> dans la Septante) désigne une tente ou un tabernacle, en particulier le sanctuaire mobile de l'exode (Hé 8.5; Ac 7.44), puis par transfert le ciel comme véritable demeure de Dieu (Hé 8.2; 9.11; Ap 13.6) et enfin la demeure de Dieu au milieu des hommes lorsque son royaume est parfaitement établi (Ap 21.3). Le verbe apparenté <i>skēnoō</i> (G4637) signifie « fixer sa tente, demeurer » (employé de l'incarnation en Jn 1.14, de la protection divine en Ap 7.15 et de la cohabitation permanente avec Dieu en Ap 21.3).<span class="mot__label" style="margin-top:.9rem">Lecture retenue</span>En 66-⁠80, MacArthur relève le lien direct entre <i>skēnē</i>, le verbe <i>skēnōsei</i> et le vocabulaire vétérotestamentaire de la demeure divine (<i>shekinah</i>, Dt 12.5; Lv 26.11-⁠12) : Dieu n'est plus distant, voilé derrière un rideau de sanctuaire ou manifesté temporairement dans une nuée, mais il fait de la Nouvelle Jérusalem la maison du Père (Jn 14.2) où il vit personnellement et immédiatement avec tous les rachetés.</p><ul class="mot__trad" aria-label="Traductions comparées"><li><b>S21</b> tabernacle [...] Il habitera</li><li><b>NEG79</b> tabernacle [...] Il habitera</li><li class="ecart"><b>Darby</b> habitation [...] il habitera</li><li><b>LSG</b> tabernacle [...] Il habitera</li><li class="ecart"><b>NBS</b> demeure [...] Il aura sa demeure</li></ul></article><article class="mot" id="mot-3"><header class="mot__tete"><h3 class="mot__fr">alpha et oméga</h3><p class="mot__translit">to Alpha kai to Ō (Alpha, Ō)</p></header><p class="mot__sens"><span class="mot__label">Sens littéral</span>la première et la dernière (24e) lettres de l'alphabet grec</p><p class="mot__champ"><span class="mot__label">Lexique · Thayer</span>Thayer note que <i>Alpha</i> (G1) ouvre l'alphabet grec que la lettre <i>Ō</i> (<i>omega</i>, G5598) clôture, et que l'expression <i>egō eimi to Alpha kai to Ō</i> (Ap 1.8; 21.6; 22.13) est immédiatement expliquée par l'apposition <i>hē archē kai to telos</i> (« le commencement et la fin », 21.6) et complétée par <i>ho prōtos kai ho eschatos</i> (« le premier et le dernier », 22.13), en écho aux déclarations divines d'Ésaïe 41.4, 44.6 et 48.12.<span class="mot__label" style="margin-top:.9rem">Lecture retenue</span>Dans le sermon 66-⁠82, MacArthur observe que cette autoproclamation, prononcée par celui qui siège sur le trône (21.5-⁠6) et reprise par Jésus-Christ lui-même en 22.13, atteste la souveraineté absolue et éternelle de Dieu sur toute la trajectoire de l'histoire : celui qui a inauguré la création et l'histoire rédemptrice en garantit l'achèvement irrévocable (« C’est fait! »).</p><ul class="mot__trad" aria-label="Traductions comparées"><li><b>S21</b> l'Alpha et l'Oméga</li><li><b>NEG79</b> l'alpha et l'oméga</li><li><b>Darby</b> l'alpha et l'oméga</li><li><b>LSG</b> l'alpha et l'oméga</li><li><b>NBS</b> l'alpha et l'oméga</li></ul></article><article class="mot" id="mot-4"><header class="mot__tete"><h3 class="mot__fr">celui qui vaincra</h3><p class="mot__translit">ho nikōn (nikaō)</p></header><p class="mot__sens"><span class="mot__label">Sens littéral</span>le vainqueur, celui qui remporte la victoire</p><p class="mot__champ"><span class="mot__label">Lexique · Thayer</span>Thayer définit <i>nikaō</i> (G3528) par « vaincre, triompher, remporter la victoire »; employé absolument, le verbe qualifie Christ victorieux de ses ennemis (Ap 3.21; 5.5) et les chrétiens qui gardent fermement leur foi jusque dans l'épreuve et la persécution, dans chacune des sept lettres aux Églises (Ap 2.7, 11, 17, 26; 3.5, 12, 21) puis en synthèse finale en Apocalypse 21.7.<span class="mot__label" style="margin-top:.9rem">Lecture retenue</span>En 66-⁠82, MacArthur montre que le participe présent substantivé <i>ho nikōn</i> ne désigne pas une élite spirituelle parmi les chrétiens, mais tout véritable croyant, en citant explicitement la définition de Jean lui-même en 1 Jean 5.4-⁠5 (« Qui est celui qui a triomphé du monde, sinon celui qui croit que Jésus est le Fils de Dieu? »). Sur le plan grammatical, le participe substantivé caractérise globalement l'identité du croyant qui persévère dans la foi, par contraste direct avec les lâches et les incrédules du verset 8.</p><ul class="mot__trad" aria-label="Traductions comparées"><li class="ecart"><b>S21</b> Le vainqueur</li><li><b>NEG79</b> Celui qui vaincra</li><li><b>Darby</b> Celui qui vaincra</li><li><b>LSG</b> Celui qui vaincra</li><li class="ecart"><b>NBS</b> du vainqueur</li></ul></article><article class="mot" id="mot-5"><header class="mot__tete"><h3 class="mot__fr">temple</h3><p class="mot__translit">naon / naos (naos)</p></header><p class="mot__sens"><span class="mot__label">Sens littéral</span>le sanctuaire intérieur lui-même (par opposition à l'enceinte globale)</p><p class="mot__champ"><span class="mot__label">Lexique · Thayer</span>Thayer précise que <i>naos</i> (G3485, correspondant à l'hébreu <i>hekal</i> dans la Septante) désigne spécifiquement l'édifice sacré intérieur (le lieu saint et le lieu très saint où Dieu demeure), par opposition à <i>hieron</i>, qui englobe toute l'esplanade et les parvis du temple. Dans les visions de l'Apocalypse, <i>naos</i> désigne le sanctuaire céleste (Ap 3.12; 7.15; 11.19; 14.15, 17; 15.5, 6, 8; 16.1, 17) avant de recevoir en 21.22 un accomplissement personnel : Dieu et l'Agneau eux-mêmes sont le sanctuaire de la cité.<span class="mot__label" style="margin-top:.9rem">Lecture retenue</span>Dans les sermons 66-⁠80, 66-⁠83 et 66-⁠84, MacArthur souligne le paradoxe volontaire de 21.22 : un temple matériel supposait la distance entre un Dieu saint et des hommes pécheurs qui devaient se rendre dans un lieu délimité pour s'approcher de lui. Dans la Nouvelle Jérusalem, la présence directe et indivise du Seigneur Dieu tout-puissant et de l'Agneau rend tout sanctuaire localisé inutile, car toute la cité est désormais le lieu de la présence immédiate de Dieu.</p><ul class="mot__trad" aria-label="Traductions comparées"><li><b>S21</b> temple</li><li><b>NEG79</b> temple</li><li><b>Darby</b> temple</li><li><b>LSG</b> temple</li><li class="ecart"><b>NBS</b> sanctuaire</li></ul></article></div>
-</article>
-<div class="divider" aria-hidden="true"><span>◆</span></div>
-<article class="section reveal" id="commentateurs">
-<header class="sec-head"><p class="kicker">Perspective MacArthur</p><h2 class="sec-title">Apports des commentateurs</h2><p class="ref">Apocalypse 21</p></header>
-<div class="grille"><div class="grille__tete"><p class="lead">L'enjeu exégétique central d'Apocalypse 21 tient à la nature réelle de la nouvelle création et de la Nouvelle Jérusalem ainsi qu'à la façon dont Dieu y manifeste sa présence éternelle au milieu de tous les rachetés. Dans ses cinq sermons (66-⁠80 à 66-⁠84), MacArthur adopte une lecture grammatico-historique et futuriste qui prend au sérieux la réalité concrète de cet état éternel tout en reconnaissant que Jean décrit par des comparaisons sensibles des réalités célestes qui dépassent l'expérience présente.</p></div><aside class="grille__marge grille__marge--collante"><nav class="sommaire" aria-label="Dans cette section"><p class="sommaire__titre">Dans cette section</p><ol><li><a href="#t1-un-univers-entierement-nouveau-sans-mer-21-1-2-66-80"><span class="sommaire__lib">Un univers entièrement nouveau sans mer (21.1-⁠2, 66-⁠80)</span></a></li><li><a href="#t2-vivre-dans-la-presence-immediate-de-dieu-21-3-8-66-80-66-81-66-82"><span class="sommaire__lib">Vivre dans la présence immédiate de Dieu (21.3-⁠8, 66-⁠80, 66-⁠81, 66-⁠82)</span></a></li><li><a href="#t3-architecture-celeste-et-vie-interieure-de-la-cite-21-9-27-66-83-et-66-84"><span class="sommaire__lib">Architecture céleste et vie intérieure de la cité (21.9-⁠27, 66-⁠83 et 66-⁠84)</span></a></li></ol></nav><details class="sources"><summary><span class="sources__niveau">Niveau 1</span>Sources de l'exposition : cinq sermons Grace to You</summary><div class="sources__corps"><p>Niveau 1 : sermons Grace to You sur Apocalypse 21 (66-⁠80 à 66-⁠83 et charnière 66-⁠84) et introduction de la MacArthur Study Bible</p><div class="table-wrap"><table class="mots"><thead><tr><th scope="col">Code</th><th scope="col">Sermon</th><th scope="col">Passage</th></tr></thead><tbody><tr><th scope="row"><span class="mot-fr">66-80</span></th><td><a href="https://www.gty.org/sermons/66-80" target="_blank" rel="noopener">The New Heaven and the New Earth, Part 1</a></td><td>Ap 21.1-⁠3</td></tr><tr><th scope="row"><span class="mot-fr">66-81</span></th><td><a href="https://www.gty.org/sermons/66-81" target="_blank" rel="noopener">The New Heaven and the New Earth, Part 2</a></td><td>Ap 21.3</td></tr><tr><th scope="row"><span class="mot-fr">66-82</span></th><td><a href="https://www.gty.org/sermons/66-82" target="_blank" rel="noopener">The New Heaven and the New Earth, Part 3</a></td><td>Ap 21.4-⁠8</td></tr><tr><th scope="row"><span class="mot-fr">66-83</span></th><td><a href="https://www.gty.org/sermons/66-83" target="_blank" rel="noopener">The Capital City of Heaven, Part 1</a></td><td>Ap 21.9-⁠21</td></tr><tr><th scope="row"><span class="mot-fr">66-84</span></th><td><a href="https://www.gty.org/sermons/66-84" target="_blank" rel="noopener">The Capital City of Heaven, Part 2</a></td><td>Ap 21.22-⁠22.5</td></tr></tbody></table></div></div></details></aside><div class="grille__texte"><div class="body"><h3 class="intertitre" id="t1-un-univers-entierement-nouveau-sans-mer-21-1-2-66-80">Un univers entièrement nouveau sans mer (21.1-⁠2, 66-⁠80)</h3><p>MacArthur relie directement 21.1 à la fuite du ciel et de la terre en 20.11 (66-⁠80) ainsi qu'à la dissolution par le feu annoncée en 2 Pierre 3.10-⁠13 (66-⁠82, dans la continuité de 66-⁠77 et 66-⁠78) : le « nouveau ciel » et la « nouvelle terre » (<i>kainos</i>, nouveau en nature et en qualité) constituent une création entièrement nouvelle et non une simple restauration superficielle du monde actuel (décision d'interprétation appuyée sur 20.11 et 2 Pi 3.10-⁠13). Quant à la mention « et la mer n’était plus », MacArthur (66-⁠80 et 66-⁠84) la comprend d'abord sur un plan réel et cosmologique : l'existence présente repose sur un cycle hydrique dont les océans sont le moteur, tandis que l'état éternel inaugurera un ordre physique entièrement différent, affranchi de cette économie présente (tout en rappelant que, dans l'expérience antique et prophétique, la mer évoquait aussi la séparation et le trouble; décision d'interprétation). La Nouvelle Jérusalem qui descend d'auprès de Dieu est la cité capitale de cet univers éternel, préparée par le Christ conformément à Jean 14.2-⁠3. Si l'Église seule est présentée comme l'épouse aux noces de l'Agneau en 19.7-⁠9, MacArthur explique en 66-⁠80 que dans l'état éternel la métaphore nuptiale s'élargit à la cité qui rassemble tous les rachetés de tous les âges (saints de l'Ancien Testament, Église, rachetés de la tribulation et croyants du millénium), unis à Dieu pour toujours (décision d'interprétation, en lien avec 1 Co 15.28 et la présence conjointe des douze tribus et des douze apôtres en 21.12-⁠14).</p><h3 class="intertitre" id="t2-vivre-dans-la-presence-immediate-de-dieu-21-3-8-66-80-66-81-66-82">Vivre dans la présence immédiate de Dieu (21.3-⁠8, 66-⁠80, 66-⁠81, 66-⁠82)</h3><p>Pour MacArthur, le sommet absolu du chapitre se trouve en 21.3 : ce qui fait du ciel le ciel, c'est la personne suprême de Dieu habitant lui-même avec son peuple (Ps 73.25; 16.11). Dans sa méditation de Sainte-Cène sur 21.3 (66-⁠81), il détaille cinq réalités de cette présence immédiate : nous serons en communion intime avec Dieu sans voile ni crainte; nous le verrons face à face dans la justice (Mt 5.8; Ps 17.15), Christ glorifié constituant le foyer rayonnant de la gloire visible de Dieu (Ps 104.2; MacArthur présente toutefois l'identification de la figure d'Ézéchiel 1.26-⁠28 au Christ comme une hypothèse prudente); nous l'adorerons sans interruption; nous le servirons avec des capacités créatives pleinement glorifiées (en liaison avec 22.3); et, merveille suprême, le Seigneur lui-même nous servira selon la promesse de Luc 12.35-⁠40. En 66-⁠82, MacArthur montre que le verset 4 énumère par négation tout ce qui disparaît avec l'ordre ancien (larmes, mort, deuil, cri, douleur), avant que Dieu le Père lui-même ne prenne la parole (21.5-⁠8) pour certifier la véracité de l'Écriture (« Ecris; car ces paroles sont certaines et véritables »), offrir gratuitement l'eau de la vie à quiconque ressent sa soif spirituelle (És 55.1), assurer l'héritage filial aux vainqueurs par la foi (1 Jn 5.4-⁠5) et prononcer un dernier avertissement solennel contre huit catégories dont le mode de vie habituel et impénitent révèle l'incrédulité : lâches (ceux qui reculent devant la confession de Christ par crainte), incrédules, abominables, meurtriers, débauchés, magiciens (<i>pharmakoi</i>, liés à la sorcellerie, aux enchantements et aux drogues associées aux pratiques occultes), idolâtres et tous les menteurs. MacArthur précise explicitement en 66-⁠82 qu'il ne s'agit pas de croyants qui chutent ponctuellement (1 Co 6.9-⁠11 : « c’est là ce que vous étiez »), mais de personnes dont la vie entière demeure caractérisée par ces pratiques.</p><h3 class="intertitre" id="t3-architecture-celeste-et-vie-interieure-de-la-cite-21-9-27-66-83-et-66-84">Architecture céleste et vie intérieure de la cité (21.9-⁠27, 66-⁠83 et 66-⁠84)</h3><p>Dans le sermon 66-⁠83, MacArthur expose la visite guidée conduite par l'un des sept anges aux coupes (21.9-⁠21). Il lit les douze portes portant les noms des douze tribus d'Israël (21.12-⁠13) et les douze fondements portant ceux des douze apôtres de l'Agneau (21.14) comme le témoignage éternel de la fidélité de Dieu envers Israël et envers l'Église, sans effacer la distinction des deux programmes dans l'histoire, tout en les réunissant dans une même cité éternelle. Concernant les dimensions de 21.16 (12 000 stades de longueur, largeur et hauteur, soit environ 1 500 milles ou 2 200 kilomètres de côté), MacArthur mentionne que la géométrie du texte pourrait autoriser l'image d'une pyramide, mais retient clairement la forme d'un cube parfait comme décision d'interprétation fondée sur le modèle du lieu très saint en 1 Rois 6.20. Pour les 144 coudées de la muraille en 21.17 (environ 216 pieds ou 72 yards), il propose d'y voir l'épaisseur de la muraille plutôt que sa hauteur, par cohérence avec l'échelle gigantesque d'une cité de 1 500 milles de haut (décision d'interprétation explicitement signalée comme telle). Il insiste sur la transparence cristalline de l'ensemble : jaspe semblable au cristal de diamant (21.11, 18), or pur transparent comme du verre (21.18, 21), douze strates de pierres précieuses et douze portes formées chacune d'une perle unique, l'ensemble agissant comme un prisme colossal qui diffuse dans toute la nouvelle création l'éclat de la gloire de Dieu.</p><p>Dans le sermon charnière 66-⁠84 (21.22-⁠22.5), MacArthur aborde enfin la vie intérieure de la cité : absence de temple matériel parce que Dieu tout-puissant et l'Agneau sont son sanctuaire (21.22); absence de besoin du soleil et de la lune parce que la gloire de Dieu éclaire la cité et que l'Agneau est son flambeau (21.23); circulation libre des nations et des rois rachetés (c'est-à-dire tous les sauvés issus de tous les peuples et de tous les rangs de l'histoire; décision d'interprétation), qui marchent à sa lumière et y apportent louange, gloire et honneur par des portes qui ne se ferment jamais (21.24-⁠26). Après avoir exposé 22.1-⁠5, MacArthur revient délibérément à la fin de 66-⁠84 sur le verset 21.27 qu'il avait mis de côté : l'accès à la cité est fermé de manière absolue à toute souillure, abomination et mensonge, et réservé exclusivement aux élus dont les noms sont écrits dès avant la fondation du monde dans le livre de vie de l'Agneau (cf. 13.8; 17.8; 22.14, 17).</p></div><p class="marge__titre">Indices du texte</p><ul class="points"><li><b>Apocalypse 21.1.</b> Le triple constat (un nouveau ciel et une nouvelle terre, <i>kainon / kainēn</i>; la disparition du premier ciel et de la première terre, <i>apēlthan</i>; et l'absence de mer) relie directement ce verset à 20.11 et marque l'entrée dans un ordre cosmique radicalement nouveau.</li><li><b>Apocalypse 21.3.</b> La triple répétition de <i>meta</i> (« avec les hommes », « avec eux », « avec eux ») jointe à <i>hē skēnē tou Theou</i>, <i>skēnōsei</i> et <i>autos ho Theos</i> concentre toute la félicité de l'état éternel sur la présence immédiate et personnelle de Dieu.</li><li><b>Apocalypse 21.5-⁠6.</b> La prise de parole directe de celui qui siège sur le trône, l'ordre solennel d'écrire (« car ces paroles sont certaines et véritables »), le parfait <i>Gegonan</i> (« C’est fait! ») et le titre <i>Alpha [...] Ō</i> scellent la certitude absolue de la recréation et de l'offre gratuite de l'eau de la vie.</li><li><b>Apocalypse 21.7-⁠8.</b> La symétrie contrastée entre <i>ho nikōn</i> (héritier et fils de Dieu) et la liste des huit catégories destinées à l'étang ardent de feu et de soufre (la seconde mort) établit une séparation éternelle et sans zone grise entre rachetés et impénitents.</li><li><b>Apocalypse 21.12-⁠16.</b> La récurrence systématique du nombre douze (douze portes aux noms des tribus d'Israël, douze anges, douze fondements aux noms des apôtres de l'Agneau, douze mille stades de côté) et l'égalité des trois dimensions (longueur, largeur, hauteur) évoquent à la fois l'unité de tous les rachetés et la géométrie cubique du lieu très saint (1 R 6.20).</li><li><b>Apocalypse 21.22-⁠27.</b> La série de négations absolues (aucun temple, aucun besoin de soleil ni de lune, aucune fermeture des portes, aucune nuit, et double négation <i>ou mē eiselthē</i> contre toute souillure) démontre que la présence de Dieu et de l'Agneau suffit pleinement à la communion, à la lumière, à la sécurité et à la sainteté de la cité.</li></ul></div></div>
-</article>
-<div class="divider" aria-hidden="true"><span>◆</span></div>
-<article class="section reveal" id="renvois">
-<header class="sec-head"><p class="kicker">Échos bibliques</p><h2 class="sec-title">Renvois et passages parallèles</h2><p class="ref">Huit passages</p></header>
-<p class="lead">Huit passages éclairent le texte.</p><div class="renvois"><article class="renvoi"><div class="renvoi__head"><span class="renvoi__ref">Ésaïe 65.17; 66.22</span><span class="renvoi__tag">Citation ou allusion</span></div><p class="renvoi__desc">Annonce prophétique fondatrice de la création de nouveaux cieux et d'une nouvelle terre qui subsisteront devant l'Éternel; Apocalypse 21.1 suit de près le singulier de la Septante d'Ésaïe 65.17 (<i>ho ouranos kainos kai hē gē kainē</i>) plutôt que le pluriel de l'hébreu massorétique (« de nouveaux cieux et une nouvelle terre »), dans une forme propre à l'auteur (<i>ouranon kainon kai gēn kainēn</i>).</p></article><article class="renvoi"><div class="renvoi__head"><span class="renvoi__ref">Lévitique 26.11-⁠12; Ézéchiel 37.27</span><span class="renvoi__tag">Citation ou allusion</span></div><p class="renvoi__desc">Formule d'alliance de la demeure de Dieu au milieu de son peuple : en Lévitique 26.11, Apocalypse 21.3 rejoint l'hébreu massorétique (« ma demeure », là où la Septante lit <i>diathēkēn</i> « mon alliance ») et l'écho direct de la Septante d'Ézéchiel 37.27 (<i>hē kataskēnōsis mou en autois, kai esomai autois theos, kai autoi mou esontai laos</i>), remodelés dans une forme propre à l'auteur avec <i>skēnē</i>, <i>skēnōsei</i> et le pluriel <i>laoi</i>.</p></article><article class="renvoi"><div class="renvoi__head"><span class="renvoi__ref">Ésaïe 25.8</span><span class="renvoi__tag">Citation ou allusion</span></div><p class="renvoi__desc">Promesse que le Seigneur engloutit la mort pour toujours et essuie les larmes de tous les visages : Apocalypse 21.4 suit l'hébreu massorétique quant à l'abolition de la mort (alors que la Septante traduit « la mort victorieuse a englouti »), tout en partageant avec la Septante l'expression <i>pan dakryon</i> (« toute larme »), intégrée dans une forme propre à l'auteur (<i>exaleipsei pan dakryon ek tōn ophthalmōn autōn</i>).</p></article><article class="renvoi"><div class="renvoi__head"><span class="renvoi__ref">Ésaïe 55.1; 2 Samuel 7.14</span><span class="renvoi__tag">Citation ou allusion</span></div><p class="renvoi__desc">Appel gratuit à ceux qui ont soif (Ésaïe 55.1, commun à l'hébreu massorétique et à la Septante <i>Hoi dipsōntes, poreuesthe eph' hydōr [...] aneu argyriou</i>) et promesse filiale davidique (2 Samuel 7.14, hébreu massorétique et Septante <i>egō esomai autō eis patera kai autos estai moi eis huion</i>), condensés dans une forme propre à l'auteur en Apocalypse 21.6-⁠7 (<i>dōrean</i> et <i>esomai autō theos kai autos estai moi huios</i>).</p></article><article class="renvoi"><div class="renvoi__head"><span class="renvoi__ref">Ézéchiel 48.30-⁠35</span><span class="renvoi__tag">Citation ou allusion</span></div><p class="renvoi__desc">Répartition des douze portes de la cité portant les noms des douze tribus d'Israël, trois sur chacun des quatre points cardinaux, conforme à l'hébreu massorétique et à la Septante (<i>hai pylai tēs poleōs ep' onomasin phylōn tou Israēl</i>), reprise dans une forme propre à l'auteur en Apocalypse 21.12-⁠13 (avec le terme <i>pylōnas</i> et l'ordre orient, nord, midi, occident).</p></article><article class="renvoi"><div class="renvoi__head"><span class="renvoi__ref">1 Rois 6.20; Exode 28.17-⁠20</span><span class="renvoi__tag">Arrière-plan AT</span></div><p class="renvoi__desc">Arrière-plan vétérotestamentaire cité par MacArthur (66-⁠83) pour éclairer la forme cubique de la cité (analogue au lieu très saint de vingt coudées de côté) et les douze pierres précieuses des fondements (en écho au pectoral du souverain sacrificateur).</p></article><article class="renvoi"><div class="renvoi__head"><span class="renvoi__ref">Ésaïe 60.1-⁠3, 11, 19-⁠20</span><span class="renvoi__tag">Citation ou allusion</span></div><p class="renvoi__desc">Prophétie de la lumière éternelle de l'Éternel remplaçant le soleil et la lune, de la marche des nations et des rois vers cette clarté et des portes ouvertes, conforme à l'hébreu massorétique et à la Septante (<i>hēmeras kai nyktos ou kleisthēsontai</i> en 60.11; <i>Kyrios phōs aiōnion</i> en 60.19), réélaborée dans une forme propre à l'auteur en Apocalypse 21.23-⁠26 (qui ajoute que là il n'y aura plus de nuit).</p></article><article class="renvoi"><div class="renvoi__head"><span class="renvoi__ref">2 Pierre 3.10-⁠13; Jean 14.2-⁠3</span><span class="renvoi__tag">Lien thématique</span></div><p class="renvoi__desc">Dissolution des cieux et des éléments anciens précédant de nouveaux cieux et une nouvelle terre où la justice habitera (2 Pierre 3.10-⁠13, cité en 66-⁠82, 66-⁠77 et 66-⁠78), et promesse de Jésus de préparer une place dans la maison du Père (Jean 14.2-⁠3, cité en 66-⁠80 et 66-⁠83).</p></article></div>
-</article>
-<div class="divider" aria-hidden="true"><span>◆</span></div>
-<article class="section reveal" id="themes">
-<header class="sec-head"><p class="kicker">Doctrine</p><h2 class="sec-title">Thèmes théologiques</h2><p class="ref">Cinq axes</p></header>
-<p class="lead">Pour chaque thème, ce que le texte affirme, puis ce qu'il demande à l'assemblée.</p><div class="themes"><section class="theme"><h3 class="theme__title">Recréation cosmique et fin de l'ordre ancien</h3><div class="theme__grid"><div class="theme__part"><p class="theme__label">Dans le texte</p><p>Jean voit un nouveau ciel et une nouvelle terre, car le premier ciel et la première terre ont disparu et la mer n'est plus (21.1), et celui qui siège sur le trône proclame : « Voici, je fais toutes choses nouvelles » (21.5).</p></div><div class="theme__part"><p class="theme__label">Ancrage doctrinal</p><p>Dans <i>Biblical Doctrine</i> (section sur l'eschatologie et l'état éternel), cette recréation manifeste la toute-puissance créatrice de Dieu qui ne se borne pas à réparer un cosmos marqué par le péché, mais instaure un univers entièrement renouvelé et incorruptible.</p></div><div class="theme__part"><p class="theme__label">Révélation progressive</p><p>Le chapitre 21 répond symétriquement à Genèse 1-⁠3 : la création originelle soumise à la malédiction cède la place à une création nouvelle et définitive qui accomplit Ésaïe 65.17, 66.22 et 2 Pierre 3.13.</p></div><div class="theme__part theme__part--app"><p class="theme__label">Pour votre assemblée</p><p>Détacher son cœur des biens éphémères de l'ordre présent qui passe et investir son énergie dans les réalités éternelles qui subsisteront devant Dieu.</p></div></div></section><section class="theme"><h3 class="theme__title">La présence immédiate de Dieu comme sommet du salut</h3><div class="theme__grid"><div class="theme__part"><p class="theme__label">Dans le texte</p><p>La voix du trône proclame que le tabernacle de Dieu est avec les hommes, qu'il habitera avec eux et sera lui-même avec eux (21.3); il n'y a plus de temple dans la ville, car le Seigneur Dieu tout-puissant et l'Agneau sont son temple et sa lumière (21.22-⁠23).</p></div><div class="theme__part"><p class="theme__label">Ancrage doctrinal</p><p>Dans <i>Biblical Doctrine</i> (théologie propre et eschatologie), le but ultime de la rédemption est la gloire de Dieu et la communion directe des rachetés avec le Dieu trine, sans plus aucun obstacle causé par le péché.</p></div><div class="theme__part"><p class="theme__label">Révélation progressive</p><p>Du jardin d'Éden au tabernacle du désert, du temple de Jérusalem à l'incarnation du Fils qui a dressé sa tente parmi nous (Jn 1.14) et à l'habitation de l'Esprit dans l'Église, la présence de Dieu atteint ici sa plénitude immédiate et éternelle.</p></div><div class="theme__part theme__part--app"><p class="theme__label">Pour votre assemblée</p><p>Cultiver dès maintenant le désir de connaître Dieu lui-même plutôt que de réduire le ciel à ses seuls bienfaits extérieurs, en faisant de l'adoration le centre de la vie chrétienne.</p></div></div></section><section class="theme"><h3 class="theme__title">Suppression définitive de la souffrance et de la mort</h3><div class="theme__grid"><div class="theme__part"><p class="theme__label">Dans le texte</p><p>Dieu essuie toute larme des yeux des siens; la mort ne sera plus, et il n'y aura plus ni deuil, ni cri, ni douleur, car les premières choses ont disparu (21.4).</p></div><div class="theme__part"><p class="theme__label">Ancrage doctrinal</p><p>Dans <i>Biblical Doctrine</i> (sotériologie et glorification), la rédemption accomplie par Christ ne sauve pas seulement l'âme, mais abolit toutes les conséquences spirituelles, émotionnelles et physiques de la chute et de la mort.</p></div><div class="theme__part"><p class="theme__label">Révélation progressive</p><p>La mort entrée en Genèse 3 et jetée dans l'étang de feu en Apocalypse 20.14 est ici déclarée à jamais révolue, accomplissant Ésaïe 25.8 et 1 Corinthiens 15.26, 54.</p></div><div class="theme__part theme__part--app"><p class="theme__label">Pour votre assemblée</p><p>Traverser les deuils, la maladie et les épreuves actuelles avec une espérance ferme et sobre, sachant que chaque larme des croyants a une fin assurée par la promesse divine.</p></div></div></section><section class="theme"><h3 class="theme__title">Gratuité de la grâce, persévérance du vainqueur et sainteté exclusive de la cité</h3><div class="theme__grid"><div class="theme__part"><p class="theme__label">Dans le texte</p><p>Celui qui siège sur le trône donne gratuitement de la source de l'eau de la vie à celui qui a soif (21.6), accorde l'héritage filial à celui qui vaincra (21.7), assigne aux huit catégories d'impénitents la seconde mort dans l'étang de feu (21.8) et ferme l'entrée de la cité à toute souillure, n'y admettant que ceux qui sont écrits dans le livre de vie de l'Agneau (21.27).</p></div><div class="theme__part"><p class="theme__label">Ancrage doctrinal</p><p>Dans <i>Biblical Doctrine</i> (sotériologie : élection, justification par la foi seule, sanctification et persévérance des saints; jugement éternel), le salut est un don entièrement gratuit accordé aux élus par la foi, mais cette foi authentique produit une vie transformée qui rompt avec la pratique habituelle du péché.</p></div><div class="theme__part"><p class="theme__label">Révélation progressive</p><p>L'invitation gratuite d'Ésaïe 55.1 et de Jean 4.10-⁠14 s'articule avec les promesses faites aux vainqueurs en Apocalypse 2-⁠3 et les avertissements apostoliques de 1 Corinthiens 6.9-⁠11 et Galates 5.19-⁠21.</p></div><div class="theme__part theme__part--app"><p class="theme__label">Pour votre assemblée</p><p>S'examiner avec honnêteté à la lumière des avertissements de 21.8 et 21.27, se reposer uniquement sur la grâce gratuite offerte en Christ et proclamer l'Évangile avec urgence et compassion.</p></div></div></section><section class="theme"><h3 class="theme__title">Unité éternelle des rachetés d'Israël et des nations dans la cité sainte</h3><div class="theme__grid"><div class="theme__part"><p class="theme__label">Dans le texte</p><p>La Nouvelle Jérusalem porte sur ses douze portes les noms des douze tribus des fils d'Israël (21.12), sur ses douze fondements les douze noms des douze apôtres de l'Agneau (21.14), et les nations marchent à sa lumière tandis que les rois de la terre y apportent leur gloire (21.24-⁠26).</p></div><div class="theme__part"><p class="theme__label">Ancrage doctrinal</p><p>Dans <i>Biblical Doctrine</i> (ecclésiologie et eschatologie), Dieu honore distinctement ses alliances avec Israël et son œuvre dans l'Église tout au long de l'histoire, puis rassemble tous les rachetés de tous les âges et de toutes les nations dans la communion éternelle de son royaume.</p></div><div class="theme__part"><p class="theme__label">Révélation progressive</p><p>La promesse faite à Abraham de bénir toutes les familles de la terre (Gn 12.3) et les visions prophétiques d'Ésaïe 60 et d'Ézéchiel 48 convergent ici dans l'harmonie de la cité céleste.</p></div><div class="theme__part theme__part--app"><p class="theme__label">Pour votre assemblée</p><p>Se réjouir de l'ampleur universelle de la grâce divine et aimer l'ensemble du peuple de Dieu au-delà des frontières culturelles et nationales.</p></div></div></section></div>
-</article>
-<div class="divider" aria-hidden="true"><span>◆</span></div>
-<article class="section section--conclusion reveal" id="reflexion">
-<header class="sec-head"><p class="kicker">Vers la chaire</p><h2 class="sec-title">Pistes de réflexion</h2><p class="ref">Six questions</p></header>
-<p class="lead">Non des réponses toutes faites, mais les tensions que la prédication devra tenir.</p><ol class="questions"><li>Si le sommet du ciel en Apocalypse 21.3 est que Dieu lui-même habitera avec son peuple, qu'est-ce qui occupe réellement la première place dans votre espérance du ciel aujourd'hui : la personne de Dieu ou simplement la fin de vos difficultés?</li><li>Comment la certitude que Dieu essuiera toute larme et que les premières choses auront disparu (21.4) peut-elle transformer votre manière de traverser une souffrance ou un deuil précis cette semaine?</li><li>Lorsque Dieu déclare « ces paroles sont certaines et véritables » (21.5), quels choix concrets dans votre emploi du temps, vos finances ou vos ambitions révéleraient que vous tenez réellement ce monde présent pour passager?</li><li>En relisant la liste de 21.8, qui s'ouvre de manière frappante par les lâches et les incrédules, comment pouvez-vous vérifier que votre foi est une confiance authentique et persévérante en Christ plutôt qu'une simple adhésion de surface?</li><li>Comment la gratuité de la source de l'eau de la vie (21.6) et la gravité de l'exclusion décrite en 21.8 et 21.27 devraient-elles nourrir à la fois votre reconnaissance personnelle et votre compassion évangélique envers les personnes qui ne connaissent pas encore Christ autour de vous?</li><li>Puisque toute la Nouvelle Jérusalem est illuminée par la gloire de Dieu et l'Agneau sans temple séparé ni porte fermée (21.22-⁠25), comment pouvez-vous cultiver dès maintenant une vie d'adoration et de service consacrée à sa gloire dans votre quotidien?</li></ol>
-</article>
+  <main class="ev-main" id="contenu" tabindex="-1">
+    <section class="hero" id="hero">
+      <p class="hero__kicker">Recherche · <span class="nw">Apocalypse 21</span></p>
+      <h1 class="hero__title">Un nouveau ciel, une nouvelle terre et la Nouvelle Jérusalem</h1>
+      <p class="hero__verse"><span class="q">«</span> J’entendis du trône une forte voix qui disait: Voici le tabernacle de Dieu avec les hommes! Il habitera avec eux, et ils seront son peuple, et Dieu lui-même sera avec eux. <span class="q">»</span></p>
+      <p class="hero__ref">Apocalypse 21.3 · NEG79</p>
+      <p class="hero__meta">Recherche exégétique · Série : L'Apocalypse · 5 décembre 2026 · André-Guy Bruneau</p>
+      <div class="hero__actions">
+        <a class="ev-btn ev-btn--primary ev-btn--compact" href="#contexte">Commencer la lecture</a>
+        <a class="ev-btn ev-btn--compact" href="../index.html">Portail d'Apocalypse</a>
+        <a class="ev-btn ev-btn--compact" href="Recherche-MacArthur-Apocalypse-21.pdf" target="_blank" rel="noopener">Version PDF</a>
+        <a class="ev-btn ev-btn--compact" href="Recherche-MacArthur-Apocalypse-21.md">Markdown</a>
+      </div>
+    </section>
 
-</main>
+<article class="section" id="contexte" tabindex="-1">
+  <header class="sec-head">
+    <p class="kicker"><span class="sec-num">01</span>Le passage</p>
+    <h2 class="sec-title">Contexte du passage</h2>
+    <p class="ref">Apocalypse 21</p>
+  </header>
+  <p class="lead">Dans le plan général de l'Apocalypse établi par MacArthur (introduction de la <i lang="en">MacArthur Study Bible</i>), Apocalypse 21 relève du genre prophétique et apocalyptique et inaugure la sixième et dernière grande division de la section prophétique : III.F. L'État éternel (21.1-⁠22.21). L'enchaînement narratif avec le chapitre 20 est direct et irréversible : au verset 20.11, la terre et le ciel s'étaient enfuis devant la face de celui qui siège sur le grand trône blanc, et il ne s'était plus trouvé de place pour eux; au verset 20.15, la mort, le séjour des morts et tous ceux qui n'étaient pas inscrits dans le livre de vie avaient été jetés dans l'étang de feu. C'est sur cette toile de fond d'un univers ancien dissous et d'un jugement définitivement clos que Jean ouvre le chapitre 21 par une nouvelle vision (<i lang="el">Kai eidon</i>) : un nouveau ciel, une nouvelle terre et la cité sainte qui descend d'auprès de Dieu.</p><details class="ev-passage-box" data-view="flow">
+  <summary>
+    <span class="ev-passage-box__ref">Texte du passage · Apocalypse 21.1-27</span>
+    <span class="ev-passage-box__meta">27 versets · NEG79</span>
+  </summary>
+  <div class="ev-passage-box__body">
+    <div class="ev-passage-box__tools" role="group" aria-label="Mode d'affichage des versets">
+      <button class="ev-chip" type="button" data-ev-passage-view="flow" aria-pressed="true">Lecture continue</button>
+      <button class="ev-chip" type="button" data-ev-passage-view="list" aria-pressed="false">Verset par verset</button>
+    </div>
+    <div class="ev-passage-box__scroll" tabindex="0" aria-label="Texte biblique du passage">
+      <p class="ev-passage__flow"><span class="ev-passage__v"><sup class="ev-vnum">1</sup>Puis je vis un nouveau ciel et une nouvelle terre; car le premier ciel et la première terre avaient disparu, et la mer n’était plus.</span><span class="ev-passage__v"><sup class="ev-vnum">2</sup>Et je vis descendre du ciel, d’auprès de Dieu, la ville sainte, la nouvelle Jérusalem, préparée comme une épouse qui s’est parée pour son époux.</span><span class="ev-passage__v"><sup class="ev-vnum">3</sup>J’entendis du trône une forte voix qui disait: Voici le tabernacle de Dieu avec les hommes! Il habitera avec eux, et ils seront son peuple, et Dieu lui-même sera avec eux.</span><span class="ev-passage__v"><sup class="ev-vnum">4</sup>Il essuiera toute larme de leurs yeux, et la mort ne sera plus; il n’y aura plus ni deuil, ni cri, ni douleur, car les premières choses ont disparu.</span><span class="ev-passage__v"><sup class="ev-vnum">5</sup>Et celui qui était assis sur le trône dit: Voici, je fais toutes choses nouvelles. Et il dit: Ecris; car ces paroles sont certaines et véritables.</span><span class="ev-passage__v"><sup class="ev-vnum">6</sup>Et il me dit: C’est fait! Je suis l’alpha et l’oméga, le commencement et la fin. A celui qui a soif, je donnerai de la source de l’eau de la vie, gratuitement.</span><span class="ev-passage__v"><sup class="ev-vnum">7</sup>Celui qui vaincra héritera ces choses; je serai son Dieu, et il sera mon fils.</span><span class="ev-passage__v"><sup class="ev-vnum">8</sup>Mais pour les lâches, les incrédules, les abominables, les meurtriers, les débauchés, les magiciens, les idolâtres, et tous les menteurs, leur part sera dans l’étang ardent de feu et de soufre, ce qui est la seconde mort.</span><span class="ev-passage__v"><sup class="ev-vnum">9</sup>Puis un des sept anges qui tenaient les sept coupes remplies des sept derniers fléaux vint, et il m’adressa la parole, en disant: Viens, je te montrerai l’épouse, la femme de l’Agneau.</span><span class="ev-passage__v"><sup class="ev-vnum">10</sup>Il me transporta en esprit sur une grande et haute montagne. Et il me montra la ville sainte, Jérusalem, qui descendait du ciel d’auprès de Dieu, ayant la gloire de Dieu.</span><span class="ev-passage__v"><sup class="ev-vnum">11</sup>Son éclat était semblable à celui d’une pierre très précieuse, d’une pierre de jaspe transparente comme du cristal.</span><span class="ev-passage__v"><sup class="ev-vnum">12</sup>Elle avait une grande et haute muraille. Elle avait douze portes, et aux portes douze anges, et des noms écrits, ceux des douze tribus des fils d’Israël:</span><span class="ev-passage__v"><sup class="ev-vnum">13</sup>à l’orient trois portes, au nord trois portes, au midi trois portes, et à l’occident trois portes.</span><span class="ev-passage__v"><sup class="ev-vnum">14</sup>La muraille de la ville avait douze fondements, et sur eux les douze noms des douze apôtres de l’Agneau.</span><span class="ev-passage__v"><sup class="ev-vnum">15</sup>Celui qui me parlait avait pour mesure un roseau d’or, afin de mesurer la ville, ses portes, et sa muraille.</span><span class="ev-passage__v"><sup class="ev-vnum">16</sup>La ville avait la forme d’un carré, et sa longueur était égale à sa largeur. Il mesura la ville avec le roseau, et trouva douze mille stades; la longueur, la largeur et la hauteur en étaient égales.</span><span class="ev-passage__v"><sup class="ev-vnum">17</sup>Il mesura la muraille, et trouva cent quarante-quatre coudées, mesure d’homme, qui était celle de l’ange.</span><span class="ev-passage__v"><sup class="ev-vnum">18</sup>La muraille était construite en jaspe, et la ville était d’or pur, semblable à du verre pur.</span><span class="ev-passage__v"><sup class="ev-vnum">19</sup>Les fondements de la muraille de la ville étaient ornés de pierres précieuses de toute espèce: le premier fondement était de jaspe, le second de saphir, le troisième de calcédoine, le quatrième d’émeraude,</span><span class="ev-passage__v"><sup class="ev-vnum">20</sup>le cinquième de sardonyx, le sixième de sardoine, le septième de chrysolithe, le huitième de béryl, le neuvième de topaze, le dixième de chrysoprase, le onzième d’hyacinthe, le douzième d’améthyste.</span><span class="ev-passage__v"><sup class="ev-vnum">21</sup>Les douze portes étaient douze perles; chaque porte était d’une seule perle. La place de la ville était d’or pur, comme du verre transparent.</span><span class="ev-passage__v"><sup class="ev-vnum">22</sup>Je ne vis point de temple dans la ville; car le Seigneur Dieu tout-puissant est son temple, ainsi que l’Agneau.</span><span class="ev-passage__v"><sup class="ev-vnum">23</sup>La ville n’a besoin ni du soleil ni de la lune pour l’éclairer; car la gloire de Dieu l’éclaire, et l’Agneau est son flambeau.</span><span class="ev-passage__v"><sup class="ev-vnum">24</sup>Les nations marcheront à sa lumière, et les rois de la terre y apporteront leur gloire.</span><span class="ev-passage__v"><sup class="ev-vnum">25</sup>Ses portes ne se fermeront point le jour, car là il n’y aura point de nuit.</span><span class="ev-passage__v"><sup class="ev-vnum">26</sup>On y apportera la gloire et l’honneur des nations.</span><span class="ev-passage__v"><sup class="ev-vnum">27</sup>Il n’entrera chez elle rien de souillé, ni personne qui se livre à l’abomination et au mensonge; il n’entrera que ceux qui sont écrits dans le livre de vie de l’Agneau.</span></p>
+    </div>
+  </div>
+</details><div class="body"><h3 class="intertitre" id="t1-un-diptyque-d-ouverture-et-de-contemplation-21-1-27">Un diptyque d'ouverture et de contemplation (21.1-⁠27)</h3><p>Le chapitre s'organise en deux grands volets complémentaires. Les versets 1 à 8 livrent le panorama inaugural de l'état éternel : la disparition de l'ordre ancien et de la mer (21.1), la descente de la Nouvelle Jérusalem parée comme une épouse (21.2), la proclamation venue du trône qui place la demeure de Dieu au milieu des hommes (21.3), la suppression définitive des larmes, de la mort, du deuil, du cri et de la douleur (21.4), puis les deux seules paroles directes de Dieu le Père dans toute l'Apocalypse, attestant la recréation totale, la gratuité de l'eau de la vie pour les assoiffés, l'héritage des vainqueurs et l'exclusion définitive des méchants dans la seconde mort (21.5-⁠8).</p><h3 class="intertitre" id="t2-de-la-cite-capitale-vers-l-epilogue-du-livre-21-9-22-5">De la cité capitale vers l'épilogue du livre (21.9-⁠22.5)</h3><p>À partir du verset 9, l'un des sept anges aux coupes de colère (qui avait montré à Jean la grande prostituée Babylone en 17.1) revient pour lui montrer son antithèse absolue : l'épouse, la femme de l'Agneau, la cité sainte (21.9-⁠10). La vision embrasse son rayonnement de jaspe cristallin (21.11), sa muraille percée de douze portes aux noms des tribus d'Israël et assise sur douze fondements aux noms des apôtres de l'Agneau (21.12-⁠14), ses dimensions colossales mesurées au roseau d'or et ses matériaux précieux (21.15-⁠21), puis sa vie intérieure sans temple ni luminaire créé, éclairée par la gloire de Dieu et l'Agneau (21.22-⁠26), et son étanchéité morale absolue (21.27). Cette description de la cité se prolonge sans rupture dans les cinq premiers versets du chapitre 22 (fleuve de vie, arbre de vie, abolition de la malédiction et vision de la face de Dieu), ce qui explique que MacArthur regroupe 21.22 à 22.5 dans le sermon charnière 66-⁠84 avant de revenir expressément sur 21.27 en conclusion.</p></div>
+</article>
+<div class="ev-divider" aria-hidden="true"><span>◆</span></div>
+<article class="section" id="arriere-plan" tabindex="-1">
+  <header class="sec-head">
+    <p class="kicker"><span class="sec-num">02</span>Monde du texte</p>
+    <h2 class="sec-title">Arrière-plan historique et culturel</h2>
+    <p class="ref">Apocalypse 21</p>
+  </header>
+  <p class="lead">Les premiers destinataires de l'Apocalypse, sept Églises d'Asie Mineure soumises à la pression économique, sociale et religieuse de l'Empire romain (Ap 2-⁠3), vivaient entourés de cités qui tiraient leur prestige de sanctuaires monumentaux, de murailles fortifiées et de cultes impériaux. Pour des croyants exposés à la persécution et à la tentation du compromis, la vision de la Nouvelle Jérusalem renverse chaque repère de l'architecture et de l'expérience humaines : la vraie cité éternelle ne repose pas sur la puissance militaire de Babylone (Ap 17-⁠18), mais descend d'auprès de Dieu, réunissant sur ses portes et ses fondements la continuité de la révélation confiée à Israël et aux apôtres de l'Agneau (21.12-⁠14). Sur le plan biblique, cette vision accomplit les promesses majeures de l'Ancien Testament relatives à la création de nouveaux cieux et d'une nouvelle terre (És 65.17; 66.22), à la demeure permanente de Dieu au milieu de son peuple (Lv 26.11-⁠12; Éz 37.27), à la suppression de la mort et des larmes (És 25.8) et à l'afflux des nations vers une Jérusalem illuminée par l'Éternel lui-même (És 60.1-⁠3, 11, 19-⁠20).</p><div class="body"><h3 class="intertitre" id="t1-le-modele-veterotestamentaire-du-sanctuaire-et-de-la-cite">Le modèle vétérotestamentaire du sanctuaire et de la cité</h3><p>Les mesures et matériaux de la Nouvelle Jérusalem s'enracinent directement dans l'univers du tabernacle et du temple de Salomon. Comme MacArthur le souligne dans le sermon 66-⁠83, le lieu très saint du temple construit par Salomon présentait la forme d'un cube parfait de vingt coudées de côté (1 R 6.20), abritant la présence manifestée de Dieu; en Apocalypse 21.16, la cité tout entière adopte cette géométrie cubique à une échelle prodigieuse de douze mille stades, parce que la présence divine remplit désormais toute la cité et rend superflu tout sanctuaire séparé (21.22). De même, les douze pierres précieuses des fondements (21.19-⁠20) font écho aux douze pierres enchâssées sur le pectoral du souverain sacrificateur portant les noms des tribus d'Israël devant l'Éternel (Ex 28.17-⁠20), tandis que la disposition des douze portes trois par point cardinal reprend le plan de la ville prophétique d'Ézéchiel 48.30-⁠35.</p></div><h3 class="marge__titre">Trois détails échappent au lecteur moderne.</h3><ul class="points"><li><b>Le modèle cubique du lieu très saint (21.16).</b> Dans le temple de Salomon, le sanctuaire intérieur (le lieu très saint, où résidait la gloire de Dieu au-dessus de l'arche) mesurait vingt coudées de longueur, vingt de largeur et vingt de hauteur (1 R 6.20). MacArthur (66-⁠83) relève que la Nouvelle Jérusalem reproduit cette forme de cube parfait à l'échelle de douze mille stades de côté (environ 2 200 kilomètres, soit 1 500 milles dans sa conversion) : la cité entière devient ainsi le lieu très saint éternel.</li><li><b>Les douze pierres et le pectoral sacerdotal (21.19-⁠20).</b> Les douze pierres précieuses qui ornent les douze fondements apostoliques de la cité rappellent les douze pierres montées en quatre rangées sur le pectoral du souverain sacrificateur en Exode 28.17-⁠20. Dans le sermon 66-⁠83, MacArthur observe que huit des douze pierres se recoupent directement (en tenant compte des équivalences anciennes des noms minéralogiques) et souligne que leur fonction première en Apocalypse 21 est optique : réfracter en un spectre éblouissant la gloire lumineuse de Dieu qui rayonne depuis le centre de la cité.</li><li><b>Le contraste avec Babylone et l'architecture des cités antiques (21.9-⁠26).</b> Dans le monde gréco-romain, une cité digne de ce nom se définissait par son temple central, ses remparts défensifs et la fermeture nocturne de ses portes contre les pillards et les armées ennemies. À l'opposé de la Babylone jugée des chapitres 17 et 18 (dont le même ange aux coupes avait annoncé la ruine en 17.1), la Nouvelle Jérusalem n'a plus besoin de sanctuaire distinct (21.22), ni de soleil ou de lune (21.23), et ses portes de perle demeurent perpétuellement ouvertes dans un jour sans nuit (21.25).</li></ul>
+</article>
+<div class="ev-divider" aria-hidden="true"><span>◆</span></div>
+<article class="section" id="texte" tabindex="-1">
+  <header class="sec-head">
+    <p class="kicker"><span class="sec-num">03</span>Établir le texte</p>
+    <h2 class="sec-title">État du texte</h2>
+    <p class="ref">Apocalypse 21</p>
+  </header>
+  <div class="grille grille--apparat"><div class="grille__tete"><p class="lead">Les variantes qui touchent le sens, la leçon que suit la NEG79 et leur portée, puis les témoins consultés et la numérotation.</p></div><div class="grille__texte"><h3 class="marge__titre">Variantes</h3><section class="variante"><h4 class="variante__ref">Apocalypse 21.3</h4><dl class="rangs"><div><dt class="mot__label">Leçons</dt><dd>Triple variante dans le même verset : (1) <i lang="el">ek tou thronou</i> (« du trône » : SBLGNT, WH, NA28) contre <i lang="el">ek tou ouranou</i> (« du ciel » : Tregelles, RP 2005, TR); (2) <i lang="el">laoi autou</i> (« ses peuples », pluriel : SBLGNT, WH, Tregelles, NA28, TR) contre <i lang="el">laos autou</i> (« son peuple », singulier : RP 2005); (3) omission finale de <i lang="el">autōn theos</i> (SBLGNT, WH, Tregelles, RP 2005) contre l'ajout <i lang="el">autōn theos</i> (NA28) ou <i lang="el">Theos autōn</i> (TR).</dd></div><div><dt class="mot__label">NEG79</dt><dd>La NEG79 suit « du trône » (avec LSG, NBS et MacArthur; contre « du ciel » en S21 et Darby), traduit le singulier « son peuple » (avec LSG, S21 et Darby; contre le pluriel « ses peuples » en NBS) et omet l'ajout final « leur Dieu » (avec LSG; contre NBS, Darby et S21 qui le place entre crochets « [il sera leur Dieu] »).</dd></div><div><dt class="mot__label">Portée</dt><dd class="rangs__portee">La lecture « du trône » est mieux attestée et cohérente avec les voix issues du trône dans l'Apocalypse (16.17; 19.5); le pluriel <i lang="el">laoi</i> reflète la multitude rachetée issue de toute nation (5.9; 7.9). L'ajout final « leur Dieu » explicite l'écho vétérotestamentaire sans modifier la portée théologique de la présence personnelle de Dieu au milieu des siens.</dd></div></dl></section><section class="variante"><h4 class="variante__ref">Apocalypse 21.6</h4><dl class="rangs"><div><dt class="mot__label">Leçons</dt><dd><i lang="el">Gegonan. Egō [eimi] to Alpha kai to Ō</i> (SBLGNT et WH sans <i lang="el">eimi</i>; Tregelles et NA28 avec <i lang="el">eimi</i>) contre <i lang="el">Gegona to Alpha kai to Ō</i> (RP 2005, sans <i lang="el">egō</i>) et <i lang="el">Gegone. Egō eimi to A kai to Ō</i> (TR).</dd></div><div><dt class="mot__label">NEG79</dt><dd>La NEG79 traduit « C’est fait! Je suis l’alpha et l’oméga » (en accord avec LSG, Darby et NBS), alors que la Segond 21 omet « C’est fait! » et passe directement à « Je suis l’Alpha et l’Oméga ».</dd></div><div><dt class="mot__label">Portée</dt><dd class="rangs__portee">Le parfait troisième personne du pluriel <i lang="el">Gegonan</i> (« elles sont accomplies », renvoyant aux « paroles » du verset 5 ou aux décrets divins) est la lecture la plus ancienne et la plus difficile; les variantes <i lang="el">Gegone</i> et <i lang="el">Gegona</i> sont des simplifications grammaticales ou de copie qui n'altèrent pas l'achèvement souverain de l'histoire rédemptrice.</dd></div></dl></section><section class="variante"><h4 class="variante__ref">Apocalypse 21.8</h4><dl class="rangs"><div><dt class="mot__label">Leçons</dt><dd>Huit catégories de personnes exclues sans <i lang="el">hamartōlois</i> (SBLGNT, WH, Tregelles, NA28, TR) contre l'insertion de <i lang="el">kai hamartōlois</i> (« et aux pécheurs ») après <i lang="el">apistois</i> dans le texte majoritaire byzantin (RP 2005).</dd></div><div><dt class="mot__label">NEG79</dt><dd>La NEG79 retient les huit catégories sans « aux pécheurs », en accord avec LSG, Darby et NBS; seule la Segond 21 mentionne la variante entre crochets (« [aux pécheurs] »).</dd></div><div><dt class="mot__label">Portée</dt><dd class="rangs__portee">L'omission est solidement soutenue par les témoins anciens et même par le Textus Receptus; l'insertion byzantine apparaît comme une glose de généralisation qui ne modifie pas la portée solennelle de l'avertissement contre les vies caractérisées par l'incrédulité et le péché impénitent.</dd></div></dl></section><section class="variante"><h4 class="variante__ref">Apocalypse 21.24</h4><dl class="rangs"><div><dt class="mot__label">Leçons</dt><dd><i lang="el">kai peripatēsousin ta ethnē dia tou phōtos autēs, kai hoi basileis tēs gēs pherousin tēn doxan autōn eis autēn</i> (SBLGNT, WH, Tregelles, NA28) contre le Textus Receptus qui ajoute <i lang="el">tōn sōzomenōn</i> (« les nations de ceux qui sont sauvés ») et <i lang="el">kai tēn timēn</i> (« et l’honneur »), et contre RP 2005 qui lit <i lang="el">autō doxan kai timēn tōn ethnōn</i>.</dd></div><div><dt class="mot__label">NEG79</dt><dd>La NEG79 suit le texte critique sans les ajouts du Textus Receptus (« Les nations marcheront à sa lumière, et les rois de la terre y apporteront leur gloire »), en accord avec LSG, S21, Darby, NBS et le texte commenté par MacArthur.</dd></div><div><dt class="mot__label">Portée</dt><dd class="rangs__portee">L'ajout <i lang="el">tōn sōzomenōn</i> du Textus Receptus constitue une glose explicative visant à préciser que les nations présentes dans la Nouvelle Jérusalem sont les nations rachetées, vérité déjà explicitée par le contexte immédiat au verset 27 (seuls ceux dont le nom est inscrit dans le livre de vie de l'Agneau y entrent).</dd></div></dl></section><section class="variante"><h4 class="variante__ref">Apocalypse 21.27</h4><dl class="rangs"><div><dt class="mot__label">Leçons</dt><dd><i lang="el">pan koinon kai [ho] poiōn bdelygma kai pseudos</i> (SBLGNT sans article; WH, Tregelles, NA28 avec <i lang="el">ho</i>) contre RP 2005 (<i lang="el">koinon kai poioun</i>, participe neutre) et TR (<i lang="el">koinoun kai poioun</i>, « rien qui souille et qui fasse »).</dd></div><div><dt class="mot__label">NEG79</dt><dd>La NEG79 rend le texte critique « rien de souillé, ni personne qui se livre à l’abomination et au mensonge » (avec LSG, S21 et NBS), tandis que Darby reflète le neutre <i lang="el">poioun</i> (« ni ce qui fait une abomination et un mensonge »).</dd></div><div><dt class="mot__label">Portée</dt><dd class="rangs__portee">La lecture ancienne <i lang="el">koinon</i> (« souillé, impur ») avec le participe masculin <i lang="el">[ho] poiōn</i> (« celui qui pratique ») unit la souillure générale à la responsabilité personnelle de quiconque pratique l'abomination et le mensonge, sans modifier l'exclusion totale du péché hors de la cité.</dd></div></dl></section></div><div class="grille__marge"><h3 class="marge__titre">Témoins consultés</h3><ul class="temoins" role="list"><li>grec : SBLGNT (2010) et son apparat critique sur les 27 versets d'Apocalypse 21</li><li>éditions grecques comparées sur Bible Hub (Nestle 1904, Westcott-Hort 1881, texte byzantin Robinson-Pierpont 2005, Église orthodoxe grecque 1904, Textus Receptus de Scrivener 1894 et de Stephanus 1550)</li><li>versions françaises NEG79, LSG, Segond 21, Darby et NBS vérifiées verset par verset</li></ul><div class="encadre"><h3 class="marge__titre">Numérotation</h3><p>Aucune divergence de numérotation des versets entre les éditions grecques et les versions françaises dans Apocalypse 21 (27 versets). On note une légère variation de découpage de phrase entre 21.10 et 21.11 : NEG79 et LSG rattachent « ayant la gloire de Dieu » à la fin du verset 10, alors que S21, Darby et NBS placent cette proposition au début du verset 11 (conforme au découpage grec SBLGNT/NA28).</p></div></div></div>
+</article>
+<div class="ev-divider" aria-hidden="true"><span>◆</span></div>
+<article class="section" id="structure" tabindex="-1">
+  <header class="sec-head">
+    <p class="kicker"><span class="sec-num">04</span>Lire le texte</p>
+    <h2 class="sec-title">Structure et grammaire</h2>
+    <p class="ref">Apocalypse 21</p>
+  </header>
+  <div class="grille grille--apparat"><div class="grille__tete"><p class="lead">Le plan de la péricope, appuyé sur les marqueurs du texte, puis les observations grammaticales qui portent le sens.</p></div><div class="grille__texte"><h3 class="marge__titre">Plan de la péricope</h3><ol class="plan" role="list"><li><p class="plan__ref"><span>Apocalypse</span> <span>21.1-⁠4</span></p><div class="plan__corps"><p class="plan__titre">Vision du nouveau ciel, de la nouvelle terre, de la Nouvelle Jérusalem et de la demeure de Dieu parmi les hommes</p><p class="plan__marqueur"><span class="mot__label">Marqueur</span> ouverture visionnaire <i lang="el">Kai eidon ouranon kainon</i> (21.1), répétition de <i lang="el">eidon</i> (21.2), voix forte du trône <i lang="el">Idou hē skēnē tou Theou</i> (21.3) et quadruple négation de la souffrance ancienne (21.4)</p></div></li><li><p class="plan__ref"><span>Apocalypse</span> <span>21.5-⁠8</span></p><div class="plan__corps"><p class="plan__titre">Déclaration solennelle de celui qui siège sur le trône : recréation totale, promesse aux assoiffés et aux vainqueurs, exclusion des impies</p><p class="plan__marqueur"><span class="mot__label">Marqueur</span> prise de parole directe de Dieu le Père <i lang="el">Kai eipen ho kathēmenos epi tō thronō</i> (21.5), impératif <i lang="el">Grapson</i> (21.5), parfait <i lang="el">Gegonan</i> et autoproclamation <i lang="el">Alpha [...] Ō</i> (21.6), antithèse <i lang="el">ho nikōn</i> (21.7) contre <i lang="el">tois de deilois</i> (21.8)</p></div></li><li><p class="plan__ref"><span>Apocalypse</span> <span>21.9-⁠14</span></p><div class="plan__corps"><p class="plan__titre">Présentation angélique de la cité-épouse, de sa gloire cristalline, de sa muraille, de ses douze portes et de ses douze fondements</p><p class="plan__marqueur"><span class="mot__label">Marqueur</span> entrée en scène de l'un des sept anges aux coupes <i lang="el">Kai ēlthen heis ek tōn hepta angelōn</i> (21.9), transport en esprit sur une haute montagne (21.10) et série structurante autour du nombre douze (21.12-⁠14)</p></div></li><li><p class="plan__ref"><span>Apocalypse</span> <span>21.15-⁠21</span></p><div class="plan__corps"><p class="plan__titre">Mesure de la cité cubique et de sa muraille au roseau d'or, éclat de l'or pur, des douze pierres précieuses et des douze portes de perle</p><p class="plan__marqueur"><span class="mot__label">Marqueur</span> action de mesurer au roseau d'or <i lang="el">emetrēsen</i> (21.15-⁠17), inventaire ordonné des douze fondements précieux (21.19-⁠20) et description des portes de perle et de la place d'or transparent (21.21)</p></div></li><li><p class="plan__ref"><span>Apocalypse</span> <span>21.22-⁠27</span></p><div class="plan__corps"><p class="plan__titre">Vie intérieure de la cité sans temple ni astres créés, marche des nations dans la lumière divine et pureté absolue des habitants</p><p class="plan__marqueur"><span class="mot__label">Marqueur</span> constat négatif <i lang="el">Kai naon ouk eidon</i> (21.22), remplacement des luminaires par la gloire de Dieu et l'Agneau (21.23), ouverture perpétuelle des portes (21.25) et clôture exclusive par double négation <i lang="el">ou mē eiselthē</i> (21.27)</p></div></li></ol></div><div class="grille__marge"><h3 class="marge__titre">Observations grammaticales</h3><dl class="observations"><div><dt>Apocalypse 21.1, 4</dt><dd>Le verbe <i lang="el">apēlthan</i> (aoriste indicatif actif de <i lang="el">aperchomai</i>, « s’en aller, disparaître ») encadre le premier mouvement au verset 1 (le premier ciel et la première terre ont disparu) et au verset 4 (les premières choses ont disparu), accompagné trois fois de la formule négative <i lang="el">ouk estin/estai eti</i> (« n’est plus » ou « ne sera plus »). L'aoriste présente cette disparition comme un fait global et définitivement accompli, ouvrant un état sans retour en arrière.</dd></div><div><dt>Apocalypse 21.2</dt><dd>Les deux participes parfaits passifs <i lang="el">hētoimasmenēn</i> (« préparée », de <i lang="el">hetoimazō</i>) et <i lang="el">kekosmēmenēn</i> (« parée », de <i lang="el">kosmeō</i>) décrivent l'état durable et achevé de la Nouvelle Jérusalem au moment où Jean la voit descendre (<i lang="el">katabainousan</i>, participe présent). La préparation promise par Jésus en Jean 14.2-⁠3 parvient ici à son aboutissement visible.</dd></div><div><dt>Apocalypse 21.3</dt><dd>La préposition <i lang="el">meta</i> (« avec », suivie du génitif) est martelée trois fois en un seul verset (<i lang="el">meta tōn anthrōpōn</i>, <i lang="el">met’ autōn</i>, <i lang="el">met’ autōn</i>), renforcée par la figure étymologique <i lang="el">hē skēnē [...] kai skēnōsei</i> (« le tabernacle [...] habitera ») et par le pronom intensif <i lang="el">autos ho Theos</i> (« Dieu lui-même »). Cette accumulation syntaxique souligne la proximité immédiate et personnelle de Dieu au milieu des rachetés.</dd></div><div><dt>Apocalypse 21.6</dt><dd>Le parfait <i lang="el">Gegonan</i> (« c’est fait, elles sont accomplies », de <i lang="el">ginomai</i>) présente l'accomplissement du plan rédempteur et créateur de Dieu comme un fait achevé dont l'état résultant est désormais établi. L'adverbe <i lang="el">dōrean</i> (« gratuitement, sans cause, en pur don ») placé en fin de phrase reçoit une position emphatique, qualifiant le don de la source de l'eau de la vie accordé « à celui qui a soif » (<i lang="el">tō dipsōnti</i>, participe présent substantivé).</dd></div><div><dt>Apocalypse 21.7-⁠8</dt><dd>L'antithèse est marquée par la particule <i lang="el">de</i> (« mais ») entre le singulier personnalisé du verset 7 (<i lang="el">ho nikōn</i>, « celui qui vaincra », au participe présent substantivé, qui héritera et aura une relation filiale directe : « je serai son Dieu, et il sera mon fils ») et le datif pluriel massif du verset 8 (<i lang="el">tois de deilois...</i>) énumérant huit groupes sans verbe principal conjugué, concentrant toute la sentence sur <i lang="el">to meros autōn</i> (« leur part ») dans la seconde mort. Dans 21.8, <i lang="el">ebdelygmenois</i> (participe parfait passif de <i lang="el">bdelyssomai</i>) désigne ceux qui se sont rendus abominables et souillés.</dd></div><div><dt>Apocalypse 21.25, 27</dt><dd>La double négation emphatique <i lang="el">ou mē</i> suivie du subjonctif aoriste apparaît deux fois en clôture de chapitre : <i lang="el">ou mē kleisthōsin</i> (« ne se fermeront absolument jamais », 21.25) et <i lang="el">ou mē eiselthē</i> (« il n’entrera absolument jamais », 21.27). En grec du Nouveau Testament, cette construction formule la négation la plus catégorique possible quant à l'avenir, garantissant à la fois la sécurité perpétuelle et la sainteté inviolable de la cité.</dd></div></dl></div></div>
+</article>
+<div class="ev-divider" aria-hidden="true"><span>◆</span></div>
+<article class="section" id="mots-cles" tabindex="-1">
+  <header class="sec-head">
+    <p class="kicker"><span class="sec-num">05</span>Vocabulaire</p>
+    <h2 class="sec-title">Étude des mots-clés</h2>
+    <p class="ref">Cinq mots-clés</p>
+  </header>
+  <p class="lead">Cinq mots portent le poids théologique du passage. Le sens vient du lexique; les versions montrent des rendus, non le sens.</p><nav class="mots-index" aria-label="Mots étudiés"><a href="#mot-1">nouveau</a><a href="#mot-2">tabernacle / habitera</a><a href="#mot-3">alpha et oméga</a><a href="#mot-4">celui qui vaincra</a><a href="#mot-5">temple</a></nav><p class="mots-legende">Traductions comparées : en relief, les versions qui s'écartent de la NEG79.</p><div class="mots-cartes"><article class="mot" id="mot-1"><header class="mot__tete"><h3 class="mot__fr">nouveau</h3><p class="mot__translit" lang="el">kainon / kainēn / kaina (kainos)</p></header><p class="mot__sens"><span class="mot__label">Sens littéral</span>nouveau quant à la qualité, renouvelé, d'un genre inédit et supérieur</p><p class="mot__lexique"><span class="mot__label">Lexique · Thayer</span>Thayer distingue deux nuances majeures pour <i lang="el">kainos</i> (G2537, correspondant à l'hébreu <i lang="el">chadash</i> dans la Septante) : (a) quant à la forme, fraîchement fait, neuf, supérieur à ce qu'il remplace (opposé à <i lang="el">palaios</i> « ancien, usé »), employé pour la nouvelle alliance (1 Co 11.25; Hé 8.8), les nouveaux cieux et la nouvelle terre (2 Pi 3.13; Ap 21.1), la nouvelle Jérusalem (Ap 3.12; 21.2) et la formule <i lang="el">kaina panta poiō</i> en 21.5 (« j’amène toutes choses dans un état nouveau et meilleur »); (b) quant à la substance, d'une espèce nouvelle, sans précédent, inouï (Mc 1.27; Jn 13.34).</p><p class="mot__lecture"><span class="mot__label">Lecture retenue</span>Dans le sermon 66-⁠80, MacArthur souligne que Jean n'emploie pas <i lang="el">neos</i> (qui marque principalement la nouveauté chronologique ou récente) mais <i lang="el">kainos</i>, qui désigne une nouveauté de qualité et de nature : non pas une simple retouche cosmétique de l'univers déchu, mais un ciel, une terre et une cité d'un ordre entièrement nouveau, affranchis de toute corruption et de toute trace de la malédiction (décision d'interprétation reliée à 20.11 et 2 Pi 3.10-⁠13).</p><ul class="mot__trad" aria-label="Traductions comparées"><li><b>S21</b> nouveau / nouvelle / nouvelles</li><li><b>NEG79</b> nouveau / nouvelle / nouvelles</li><li><b>Darby</b> nouveau / nouvelle / nouvelles</li><li><b>LSG</b> nouveau / nouvelle / nouvelles</li><li class="ecart"><b>NBS</b> nouveau / nouvelle / du nouveau</li></ul></article><article class="mot" id="mot-2"><header class="mot__tete"><h3 class="mot__fr">tabernacle / habitera</h3><p class="mot__translit" lang="el">skēnē / skēnōsei (skēnē, skēnoō)</p></header><p class="mot__sens"><span class="mot__label">Sens littéral</span>tente, demeure / dresser sa tente, habiter avec</p><p class="mot__lexique"><span class="mot__label">Lexique · Thayer</span>Thayer indique que <i lang="el">skēnē</i> (G4633, traduisant surtout <i lang="el">ohel</i> et <i lang="el">mishkan</i> dans la Septante) désigne une tente ou un tabernacle, en particulier le sanctuaire mobile de l'exode (Hé 8.5; Ac 7.44), puis par transfert le ciel comme véritable demeure de Dieu (Hé 8.2; 9.11; Ap 13.6) et enfin la demeure de Dieu au milieu des hommes lorsque son royaume est parfaitement établi (Ap 21.3). Le verbe apparenté <i lang="el">skēnoō</i> (G4637) signifie « fixer sa tente, demeurer » (employé de l'incarnation en Jn 1.14, de la protection divine en Ap 7.15 et de la cohabitation permanente avec Dieu en Ap 21.3).</p><p class="mot__lecture"><span class="mot__label">Lecture retenue</span>En 66-⁠80, MacArthur relève le lien direct entre <i lang="el">skēnē</i>, le verbe <i lang="el">skēnōsei</i> et le vocabulaire vétérotestamentaire de la demeure divine (<i lang="he">shekinah</i>, Dt 12.5; Lv 26.11-⁠12) : Dieu n'est plus distant, voilé derrière un rideau de sanctuaire ou manifesté temporairement dans une nuée, mais il fait de la Nouvelle Jérusalem la maison du Père (Jn 14.2) où il vit personnellement et immédiatement avec tous les rachetés.</p><ul class="mot__trad" aria-label="Traductions comparées"><li><b>S21</b> tabernacle [...] Il habitera</li><li><b>NEG79</b> tabernacle [...] Il habitera</li><li class="ecart"><b>Darby</b> habitation [...] il habitera</li><li><b>LSG</b> tabernacle [...] Il habitera</li><li class="ecart"><b>NBS</b> demeure [...] Il aura sa demeure</li></ul></article><article class="mot" id="mot-3"><header class="mot__tete"><h3 class="mot__fr">alpha et oméga</h3><p class="mot__translit" lang="el">to Alpha kai to Ō (Alpha, Ō)</p></header><p class="mot__sens"><span class="mot__label">Sens littéral</span>la première et la dernière (24e) lettres de l'alphabet grec</p><p class="mot__lexique"><span class="mot__label">Lexique · Thayer</span>Thayer note que <i lang="el">Alpha</i> (G1) ouvre l'alphabet grec que la lettre <i lang="el">Ō</i> (<i lang="el">omega</i>, G5598) clôture, et que l'expression <i lang="el">egō eimi to Alpha kai to Ō</i> (Ap 1.8; 21.6; 22.13) est immédiatement expliquée par l'apposition <i lang="el">hē archē kai to telos</i> (« le commencement et la fin », 21.6) et complétée par <i lang="el">ho prōtos kai ho eschatos</i> (« le premier et le dernier », 22.13), en écho aux déclarations divines d'Ésaïe 41.4, 44.6 et 48.12.</p><p class="mot__lecture"><span class="mot__label">Lecture retenue</span>Dans le sermon 66-⁠82, MacArthur observe que cette autoproclamation, prononcée par celui qui siège sur le trône (21.5-⁠6) et reprise par Jésus-Christ lui-même en 22.13, atteste la souveraineté absolue et éternelle de Dieu sur toute la trajectoire de l'histoire : celui qui a inauguré la création et l'histoire rédemptrice en garantit l'achèvement irrévocable (« C’est fait! »).</p><ul class="mot__trad" aria-label="Traductions comparées"><li><b>S21</b> l'Alpha et l'Oméga</li><li><b>NEG79</b> l'alpha et l'oméga</li><li><b>Darby</b> l'alpha et l'oméga</li><li><b>LSG</b> l'alpha et l'oméga</li><li><b>NBS</b> l'alpha et l'oméga</li></ul></article><article class="mot" id="mot-4"><header class="mot__tete"><h3 class="mot__fr">celui qui vaincra</h3><p class="mot__translit" lang="el">ho nikōn (nikaō)</p></header><p class="mot__sens"><span class="mot__label">Sens littéral</span>le vainqueur, celui qui remporte la victoire</p><p class="mot__lexique"><span class="mot__label">Lexique · Thayer</span>Thayer définit <i lang="el">nikaō</i> (G3528) par « vaincre, triompher, remporter la victoire »; employé absolument, le verbe qualifie Christ victorieux de ses ennemis (Ap 3.21; 5.5) et les chrétiens qui gardent fermement leur foi jusque dans l'épreuve et la persécution, dans chacune des sept lettres aux Églises (Ap 2.7, 11, 17, 26; 3.5, 12, 21) puis en synthèse finale en Apocalypse 21.7.</p><p class="mot__lecture"><span class="mot__label">Lecture retenue</span>En 66-⁠82, MacArthur montre que le participe présent substantivé <i lang="el">ho nikōn</i> ne désigne pas une élite spirituelle parmi les chrétiens, mais tout véritable croyant, en citant explicitement la définition de Jean lui-même en 1 Jean 5.4-⁠5 (« Qui est celui qui a triomphé du monde, sinon celui qui croit que Jésus est le Fils de Dieu? »). Sur le plan grammatical, le participe substantivé caractérise globalement l'identité du croyant qui persévère dans la foi, par contraste direct avec les lâches et les incrédules du verset 8.</p><ul class="mot__trad" aria-label="Traductions comparées"><li class="ecart"><b>S21</b> Le vainqueur</li><li><b>NEG79</b> Celui qui vaincra</li><li><b>Darby</b> Celui qui vaincra</li><li><b>LSG</b> Celui qui vaincra</li><li class="ecart"><b>NBS</b> du vainqueur</li></ul></article><article class="mot" id="mot-5"><header class="mot__tete"><h3 class="mot__fr">temple</h3><p class="mot__translit" lang="el">naon / naos (naos)</p></header><p class="mot__sens"><span class="mot__label">Sens littéral</span>le sanctuaire intérieur lui-même (par opposition à l'enceinte globale)</p><p class="mot__lexique"><span class="mot__label">Lexique · Thayer</span>Thayer précise que <i lang="el">naos</i> (G3485, correspondant à l'hébreu <i lang="el">hekal</i> dans la Septante) désigne spécifiquement l'édifice sacré intérieur (le lieu saint et le lieu très saint où Dieu demeure), par opposition à <i lang="el">hieron</i>, qui englobe toute l'esplanade et les parvis du temple. Dans les visions de l'Apocalypse, <i lang="el">naos</i> désigne le sanctuaire céleste (Ap 3.12; 7.15; 11.19; 14.15, 17; 15.5, 6, 8; 16.1, 17) avant de recevoir en 21.22 un accomplissement personnel : Dieu et l'Agneau eux-mêmes sont le sanctuaire de la cité.</p><p class="mot__lecture"><span class="mot__label">Lecture retenue</span>Dans les sermons 66-⁠80, 66-⁠83 et 66-⁠84, MacArthur souligne le paradoxe volontaire de 21.22 : un temple matériel supposait la distance entre un Dieu saint et des hommes pécheurs qui devaient se rendre dans un lieu délimité pour s'approcher de lui. Dans la Nouvelle Jérusalem, la présence directe et indivise du Seigneur Dieu tout-puissant et de l'Agneau rend tout sanctuaire localisé inutile, car toute la cité est désormais le lieu de la présence immédiate de Dieu.</p><ul class="mot__trad" aria-label="Traductions comparées"><li><b>S21</b> temple</li><li><b>NEG79</b> temple</li><li><b>Darby</b> temple</li><li><b>LSG</b> temple</li><li class="ecart"><b>NBS</b> sanctuaire</li></ul></article></div>
+</article>
+<div class="ev-divider" aria-hidden="true"><span>◆</span></div>
+<article class="section" id="commentateurs" tabindex="-1">
+  <header class="sec-head">
+    <p class="kicker"><span class="sec-num">06</span>Perspective MacArthur</p>
+    <h2 class="sec-title">Apports des commentateurs</h2>
+    <p class="ref">Apocalypse 21</p>
+  </header>
+  <p class="lead">L'enjeu exégétique central d'Apocalypse 21 tient à la nature réelle de la nouvelle création et de la Nouvelle Jérusalem ainsi qu'à la façon dont Dieu y manifeste sa présence éternelle au milieu de tous les rachetés. Dans ses cinq sermons (66-⁠80 à 66-⁠84), MacArthur adopte une lecture grammatico-historique et futuriste qui prend au sérieux la réalité concrète de cet état éternel tout en reconnaissant que Jean décrit par des comparaisons sensibles des réalités célestes qui dépassent l'expérience présente.</p><nav class="sommaire" aria-label="Dans cette section"><p class="sommaire__titre">Dans cette section</p><ol><li><a href="#t1-un-univers-entierement-nouveau-sans-mer-21-1-2-66-80"><span class="sommaire__lib">Un univers entièrement nouveau sans mer (21.1-⁠2, 66-⁠80)</span></a></li><li><a href="#t2-vivre-dans-la-presence-immediate-de-dieu-21-3-8-66-80-66-81-66-82"><span class="sommaire__lib">Vivre dans la présence immédiate de Dieu (21.3-⁠8, 66-⁠80, 66-⁠81, 66-⁠82)</span></a></li><li><a href="#t3-architecture-celeste-et-vie-interieure-de-la-cite-21-9-27-66-83-et-66-84"><span class="sommaire__lib">Architecture céleste et vie intérieure de la cité (21.9-⁠27, 66-⁠83 et 66-⁠84)</span></a></li></ol></nav><details class="sources"><summary><span class="sources__niveau">Niveau 1</span><span>Sources de l'exposition : cinq sermons <span lang="en">Grace to You</span></span></summary><div class="sources__corps"><p>Niveau 1 : sermons Grace to You sur Apocalypse 21 (66-⁠80 à 66-⁠83 et charnière 66-⁠84) et introduction de la MacArthur Study Bible</p><p class="mot__label">Couverture des sources</p><p>Couverture complète et suivie des vingt-sept versets d'Apocalypse 21 par cinq sermons Grace to You prêchés par John MacArthur entre janvier et février 1995 (volume 66V7). Le sermon 66-⁠80 expose 21.1-⁠3 (le nouveau ciel, la nouvelle terre, la descente de la Nouvelle Jérusalem et l'annonce de la demeure de Dieu). Le sermon 66-⁠81, méditation de Sainte-Cène centrée sur 21.3, détaille les cinq réalités de la vie dans la présence immédiate de Dieu. Le sermon 66-⁠82 couvre 21.4-⁠8 (l'abolition des larmes et de la mort, le décret créateur, les héritiers vainqueurs et les huit catégories exclues). Le sermon 66-⁠83 expose 21.9-⁠21 (l'apparence et l'architecture extérieure de la cité capitale). Enfin, le sermon charnière 66-⁠84 couvre 21.22 à 22.5 : il expose l'absence de temple, la lumière divine et l'ouverture des portes en 21.22-⁠26, poursuit sur le fleuve, l'arbre de vie et le service éternel en 22.1-⁠5, puis revient explicitement en fin de message sur le verset 21.27 qu'il avait réservé pour conclure sur l'identité des habitants de la cité.</p><div class="table-wrap" tabindex="0" role="region" aria-labelledby="cap-sermons-gty"><table class="ev-table"><caption id="cap-sermons-gty">Sermons <span lang="en">Grace to You</span></caption><thead><tr><th scope="col">Code</th><th scope="col">Sermon</th><th scope="col">Passage</th></tr></thead><tbody><tr><th scope="row">66-80</th><td data-label="Sermon"><a href="https://www.gty.org/sermons/66-80" target="_blank" rel="noopener" lang="en">The New Heaven and the New Earth, Part 1</a></td><td data-label="Passage">Ap 21.1-⁠3</td></tr><tr><th scope="row">66-81</th><td data-label="Sermon"><a href="https://www.gty.org/sermons/66-81" target="_blank" rel="noopener" lang="en">The New Heaven and the New Earth, Part 2</a></td><td data-label="Passage">Ap 21.3</td></tr><tr><th scope="row">66-82</th><td data-label="Sermon"><a href="https://www.gty.org/sermons/66-82" target="_blank" rel="noopener" lang="en">The New Heaven and the New Earth, Part 3</a></td><td data-label="Passage">Ap 21.4-⁠8</td></tr><tr><th scope="row">66-83</th><td data-label="Sermon"><a href="https://www.gty.org/sermons/66-83" target="_blank" rel="noopener" lang="en">The Capital City of Heaven, Part 1</a></td><td data-label="Passage">Ap 21.9-⁠21</td></tr><tr><th scope="row">66-84</th><td data-label="Sermon"><a href="https://www.gty.org/sermons/66-84" target="_blank" rel="noopener" lang="en">The Capital City of Heaven, Part 2</a></td><td data-label="Passage">Ap 21.22-⁠22.5</td></tr></tbody></table></div></div></details><div class="body"><h3 class="intertitre" id="t1-un-univers-entierement-nouveau-sans-mer-21-1-2-66-80">Un univers entièrement nouveau sans mer (21.1-⁠2, 66-⁠80)</h3><p>MacArthur relie directement 21.1 à la fuite du ciel et de la terre en 20.11 (66-⁠80) ainsi qu'à la dissolution par le feu annoncée en 2 Pierre 3.10-⁠13 (66-⁠82, dans la continuité de 66-⁠77 et 66-⁠78) : le « nouveau ciel » et la « nouvelle terre » (<i lang="el">kainos</i>, nouveau en nature et en qualité) constituent une création entièrement nouvelle et non une simple restauration superficielle du monde actuel (décision d'interprétation appuyée sur 20.11 et 2 Pi 3.10-⁠13). Quant à la mention « et la mer n’était plus », MacArthur (66-⁠80 et 66-⁠84) la comprend d'abord sur un plan réel et cosmologique : l'existence présente repose sur un cycle hydrique dont les océans sont le moteur, tandis que l'état éternel inaugurera un ordre physique entièrement différent, affranchi de cette économie présente (tout en rappelant que, dans l'expérience antique et prophétique, la mer évoquait aussi la séparation et le trouble; décision d'interprétation). La Nouvelle Jérusalem qui descend d'auprès de Dieu est la cité capitale de cet univers éternel, préparée par le Christ conformément à Jean 14.2-⁠3. Si l'Église seule est présentée comme l'épouse aux noces de l'Agneau en 19.7-⁠9, MacArthur explique en 66-⁠80 que dans l'état éternel la métaphore nuptiale s'élargit à la cité qui rassemble tous les rachetés de tous les âges (saints de l'Ancien Testament, Église, rachetés de la tribulation et croyants du millénium), unis à Dieu pour toujours (décision d'interprétation, en lien avec 1 Co 15.28 et la présence conjointe des douze tribus et des douze apôtres en 21.12-⁠14).</p><h3 class="intertitre" id="t2-vivre-dans-la-presence-immediate-de-dieu-21-3-8-66-80-66-81-66-82">Vivre dans la présence immédiate de Dieu (21.3-⁠8, 66-⁠80, 66-⁠81, 66-⁠82)</h3><p>Pour MacArthur, le sommet absolu du chapitre se trouve en 21.3 : ce qui fait du ciel le ciel, c'est la personne suprême de Dieu habitant lui-même avec son peuple (Ps 73.25; 16.11). Dans sa méditation de Sainte-Cène sur 21.3 (66-⁠81), il détaille cinq réalités de cette présence immédiate : nous serons en communion intime avec Dieu sans voile ni crainte; nous le verrons face à face dans la justice (Mt 5.8; Ps 17.15), Christ glorifié constituant le foyer rayonnant de la gloire visible de Dieu (Ps 104.2; MacArthur présente toutefois l'identification de la figure d'Ézéchiel 1.26-⁠28 au Christ comme une hypothèse prudente); nous l'adorerons sans interruption; nous le servirons avec des capacités créatives pleinement glorifiées (en liaison avec 22.3); et, merveille suprême, le Seigneur lui-même nous servira selon la promesse de Luc 12.35-⁠40. En 66-⁠82, MacArthur montre que le verset 4 énumère par négation tout ce qui disparaît avec l'ordre ancien (larmes, mort, deuil, cri, douleur), avant que Dieu le Père lui-même ne prenne la parole (21.5-⁠8) pour certifier la véracité de l'Écriture (« Ecris; car ces paroles sont certaines et véritables »), offrir gratuitement l'eau de la vie à quiconque ressent sa soif spirituelle (És 55.1), assurer l'héritage filial aux vainqueurs par la foi (1 Jn 5.4-⁠5) et prononcer un dernier avertissement solennel contre huit catégories dont le mode de vie habituel et impénitent révèle l'incrédulité : lâches (ceux qui reculent devant la confession de Christ par crainte), incrédules, abominables, meurtriers, débauchés, magiciens (<i lang="el">pharmakoi</i>, liés à la sorcellerie, aux enchantements et aux drogues associées aux pratiques occultes), idolâtres et tous les menteurs. MacArthur précise explicitement en 66-⁠82 qu'il ne s'agit pas de croyants qui chutent ponctuellement (1 Co 6.9-⁠11 : « c’est là ce que vous étiez »), mais de personnes dont la vie entière demeure caractérisée par ces pratiques.</p><h3 class="intertitre" id="t3-architecture-celeste-et-vie-interieure-de-la-cite-21-9-27-66-83-et-66-84">Architecture céleste et vie intérieure de la cité (21.9-⁠27, 66-⁠83 et 66-⁠84)</h3><p>Dans le sermon 66-⁠83, MacArthur expose la visite guidée conduite par l'un des sept anges aux coupes (21.9-⁠21). Il lit les douze portes portant les noms des douze tribus d'Israël (21.12-⁠13) et les douze fondements portant ceux des douze apôtres de l'Agneau (21.14) comme le témoignage éternel de la fidélité de Dieu envers Israël et envers l'Église, sans effacer la distinction des deux programmes dans l'histoire, tout en les réunissant dans une même cité éternelle. Concernant les dimensions de 21.16 (12 000 stades de longueur, largeur et hauteur, soit environ 1 500 milles ou 2 200 kilomètres de côté), MacArthur mentionne que la géométrie du texte pourrait autoriser l'image d'une pyramide, mais retient clairement la forme d'un cube parfait comme décision d'interprétation fondée sur le modèle du lieu très saint en 1 Rois 6.20. Pour les 144 coudées de la muraille en 21.17 (environ 216 pieds ou 72 yards), il propose d'y voir l'épaisseur de la muraille plutôt que sa hauteur, par cohérence avec l'échelle gigantesque d'une cité de 1 500 milles de haut (décision d'interprétation explicitement signalée comme telle). Il insiste sur la transparence cristalline de l'ensemble : jaspe semblable au cristal de diamant (21.11, 18), or pur transparent comme du verre (21.18, 21), douze strates de pierres précieuses et douze portes formées chacune d'une perle unique, l'ensemble agissant comme un prisme colossal qui diffuse dans toute la nouvelle création l'éclat de la gloire de Dieu.</p><p>Dans le sermon charnière 66-⁠84 (21.22-⁠22.5), MacArthur aborde enfin la vie intérieure de la cité : absence de temple matériel parce que Dieu tout-puissant et l'Agneau sont son sanctuaire (21.22); absence de besoin du soleil et de la lune parce que la gloire de Dieu éclaire la cité et que l'Agneau est son flambeau (21.23); circulation libre des nations et des rois rachetés (c'est-à-dire tous les sauvés issus de tous les peuples et de tous les rangs de l'histoire; décision d'interprétation), qui marchent à sa lumière et y apportent louange, gloire et honneur par des portes qui ne se ferment jamais (21.24-⁠26). Après avoir exposé 22.1-⁠5, MacArthur revient délibérément à la fin de 66-⁠84 sur le verset 21.27 qu'il avait mis de côté : l'accès à la cité est fermé de manière absolue à toute souillure, abomination et mensonge, et réservé exclusivement aux élus dont les noms sont écrits dès avant la fondation du monde dans le livre de vie de l'Agneau (cf. 13.8; 17.8; 22.14, 17).</p></div><h3 class="marge__titre">Indices du texte</h3><ul class="points"><li><b>Apocalypse 21.1.</b> Le triple constat (un nouveau ciel et une nouvelle terre, <i lang="el">kainon / kainēn</i>; la disparition du premier ciel et de la première terre, <i lang="el">apēlthan</i>; et l'absence de mer) relie directement ce verset à 20.11 et marque l'entrée dans un ordre cosmique radicalement nouveau.</li><li><b>Apocalypse 21.3.</b> La triple répétition de <i lang="el">meta</i> (« avec les hommes », « avec eux », « avec eux ») jointe à <i lang="el">hē skēnē tou Theou</i>, <i lang="el">skēnōsei</i> et <i lang="el">autos ho Theos</i> concentre toute la félicité de l'état éternel sur la présence immédiate et personnelle de Dieu.</li><li><b>Apocalypse 21.5-⁠6.</b> La prise de parole directe de celui qui siège sur le trône, l'ordre solennel d'écrire (« car ces paroles sont certaines et véritables »), le parfait <i lang="el">Gegonan</i> (« C’est fait! ») et le titre <i lang="el">Alpha [...] Ō</i> scellent la certitude absolue de la recréation et de l'offre gratuite de l'eau de la vie.</li><li><b>Apocalypse 21.7-⁠8.</b> La symétrie contrastée entre <i lang="el">ho nikōn</i> (héritier et fils de Dieu) et la liste des huit catégories destinées à l'étang ardent de feu et de soufre (la seconde mort) établit une séparation éternelle et sans zone grise entre rachetés et impénitents.</li><li><b>Apocalypse 21.12-⁠16.</b> La récurrence systématique du nombre douze (douze portes aux noms des tribus d'Israël, douze anges, douze fondements aux noms des apôtres de l'Agneau, douze mille stades de côté) et l'égalité des trois dimensions (longueur, largeur, hauteur) évoquent à la fois l'unité de tous les rachetés et la géométrie cubique du lieu très saint (1 R 6.20).</li><li><b>Apocalypse 21.22-⁠27.</b> La série de négations absolues (aucun temple, aucun besoin de soleil ni de lune, aucune fermeture des portes, aucune nuit, et double négation <i lang="el">ou mē eiselthē</i> contre toute souillure) démontre que la présence de Dieu et de l'Agneau suffit pleinement à la communion, à la lumière, à la sécurité et à la sainteté de la cité.</li></ul>
+</article>
+<div class="ev-divider" aria-hidden="true"><span>◆</span></div>
+<article class="section" id="renvois" tabindex="-1">
+  <header class="sec-head">
+    <p class="kicker"><span class="sec-num">07</span>Échos bibliques</p>
+    <h2 class="sec-title">Renvois et passages parallèles</h2>
+    <p class="ref">Huit passages</p>
+  </header>
+  <p class="lead">Huit passages éclairent le texte.</p><div class="renvois"><article class="renvoi"><div class="renvoi__head"><span class="renvoi__ref">Ésaïe 65.17; 66.22</span><span class="renvoi__tag">Citation ou allusion</span></div><p class="renvoi__desc">Annonce prophétique fondatrice de la création de nouveaux cieux et d'une nouvelle terre qui subsisteront devant l'Éternel; Apocalypse 21.1 suit de près le singulier de la Septante d'Ésaïe 65.17 (<i lang="el">ho ouranos kainos kai hē gē kainē</i>) plutôt que le pluriel de l'hébreu massorétique (« de nouveaux cieux et une nouvelle terre »), dans une forme propre à l'auteur (<i lang="el">ouranon kainon kai gēn kainēn</i>).</p></article><article class="renvoi"><div class="renvoi__head"><span class="renvoi__ref">Lévitique 26.11-⁠12; Ézéchiel 37.27</span><span class="renvoi__tag">Citation ou allusion</span></div><p class="renvoi__desc">Formule d'alliance de la demeure de Dieu au milieu de son peuple : en Lévitique 26.11, Apocalypse 21.3 rejoint l'hébreu massorétique (« ma demeure », là où la Septante lit <i lang="el">diathēkēn</i> « mon alliance ») et l'écho direct de la Septante d'Ézéchiel 37.27 (<i lang="el">hē kataskēnōsis mou en autois, kai esomai autois theos, kai autoi mou esontai laos</i>), remodelés dans une forme propre à l'auteur avec <i lang="el">skēnē</i>, <i lang="el">skēnōsei</i> et le pluriel <i lang="el">laoi</i>.</p></article><article class="renvoi"><div class="renvoi__head"><span class="renvoi__ref">Ésaïe 25.8</span><span class="renvoi__tag">Citation ou allusion</span></div><p class="renvoi__desc">Promesse que le Seigneur engloutit la mort pour toujours et essuie les larmes de tous les visages : Apocalypse 21.4 suit l'hébreu massorétique quant à l'abolition de la mort (alors que la Septante traduit « la mort victorieuse a englouti »), tout en partageant avec la Septante l'expression <i lang="el">pan dakryon</i> (« toute larme »), intégrée dans une forme propre à l'auteur (<i lang="el">exaleipsei pan dakryon ek tōn ophthalmōn autōn</i>).</p></article><article class="renvoi"><div class="renvoi__head"><span class="renvoi__ref">Ésaïe 55.1; 2 Samuel 7.14</span><span class="renvoi__tag">Citation ou allusion</span></div><p class="renvoi__desc">Appel gratuit à ceux qui ont soif (Ésaïe 55.1, commun à l'hébreu massorétique et à la Septante <i lang="el">Hoi dipsōntes, poreuesthe eph' hydōr [...] aneu argyriou</i>) et promesse filiale davidique (2 Samuel 7.14, hébreu massorétique et Septante <i lang="el">egō esomai autō eis patera kai autos estai moi eis huion</i>), condensés dans une forme propre à l'auteur en Apocalypse 21.6-⁠7 (<i lang="el">dōrean</i> et <i lang="el">esomai autō theos kai autos estai moi huios</i>).</p></article><article class="renvoi"><div class="renvoi__head"><span class="renvoi__ref">Ézéchiel 48.30-⁠35</span><span class="renvoi__tag">Citation ou allusion</span></div><p class="renvoi__desc">Répartition des douze portes de la cité portant les noms des douze tribus d'Israël, trois sur chacun des quatre points cardinaux, conforme à l'hébreu massorétique et à la Septante (<i lang="el">hai pylai tēs poleōs ep' onomasin phylōn tou Israēl</i>), reprise dans une forme propre à l'auteur en Apocalypse 21.12-⁠13 (avec le terme <i lang="el">pylōnas</i> et l'ordre orient, nord, midi, occident).</p></article><article class="renvoi"><div class="renvoi__head"><span class="renvoi__ref">1 Rois 6.20; Exode 28.17-⁠20</span><span class="renvoi__tag">Arrière-plan AT</span></div><p class="renvoi__desc">Arrière-plan vétérotestamentaire cité par MacArthur (66-⁠83) pour éclairer la forme cubique de la cité (analogue au lieu très saint de vingt coudées de côté) et les douze pierres précieuses des fondements (en écho au pectoral du souverain sacrificateur).</p></article><article class="renvoi"><div class="renvoi__head"><span class="renvoi__ref">Ésaïe 60.1-⁠3, 11, 19-⁠20</span><span class="renvoi__tag">Citation ou allusion</span></div><p class="renvoi__desc">Prophétie de la lumière éternelle de l'Éternel remplaçant le soleil et la lune, de la marche des nations et des rois vers cette clarté et des portes ouvertes, conforme à l'hébreu massorétique et à la Septante (<i lang="el">hēmeras kai nyktos ou kleisthēsontai</i> en 60.11; <i lang="el">Kyrios phōs aiōnion</i> en 60.19), réélaborée dans une forme propre à l'auteur en Apocalypse 21.23-⁠26 (qui ajoute que là il n'y aura plus de nuit).</p></article><article class="renvoi"><div class="renvoi__head"><span class="renvoi__ref">2 Pierre 3.10-⁠13; Jean 14.2-⁠3</span><span class="renvoi__tag">Lien thématique</span></div><p class="renvoi__desc">Dissolution des cieux et des éléments anciens précédant de nouveaux cieux et une nouvelle terre où la justice habitera (2 Pierre 3.10-⁠13, cité en 66-⁠82, 66-⁠77 et 66-⁠78), et promesse de Jésus de préparer une place dans la maison du Père (Jean 14.2-⁠3, cité en 66-⁠80 et 66-⁠83).</p></article></div>
+</article>
+<div class="ev-divider" aria-hidden="true"><span>◆</span></div>
+<article class="section" id="themes" tabindex="-1">
+  <header class="sec-head">
+    <p class="kicker"><span class="sec-num">08</span>Doctrine</p>
+    <h2 class="sec-title">Thèmes théologiques</h2>
+    <p class="ref">Cinq axes</p>
+  </header>
+  <p class="lead">Pour chaque thème, ce que le texte affirme, puis ce qu'il demande à l'assemblée.</p><div class="themes"><section class="theme"><h3 class="theme__title">Recréation cosmique et fin de l'ordre ancien</h3><div class="theme__grid"><div class="theme__part"><p class="theme__label">Dans le texte</p><p>Jean voit un nouveau ciel et une nouvelle terre, car le premier ciel et la première terre ont disparu et la mer n'est plus (21.1), et celui qui siège sur le trône proclame : « Voici, je fais toutes choses nouvelles » (21.5).</p></div><div class="theme__part"><p class="theme__label">Ancrage doctrinal</p><p>Dans <i lang="en">Biblical Doctrine</i> (section sur l'eschatologie et l'état éternel), cette recréation manifeste la toute-puissance créatrice de Dieu qui ne se borne pas à réparer un cosmos marqué par le péché, mais instaure un univers entièrement renouvelé et incorruptible.</p></div><div class="theme__part"><p class="theme__label">Révélation progressive</p><p>Le chapitre 21 répond symétriquement à Genèse 1-⁠3 : la création originelle soumise à la malédiction cède la place à une création nouvelle et définitive qui accomplit Ésaïe 65.17, 66.22 et 2 Pierre 3.13.</p></div><div class="theme__part theme__part--app"><p class="theme__label">Pour votre assemblée</p><p>Détacher son cœur des biens éphémères de l'ordre présent qui passe et investir son énergie dans les réalités éternelles qui subsisteront devant Dieu.</p></div></div></section><section class="theme"><h3 class="theme__title">La présence immédiate de Dieu comme sommet du salut</h3><div class="theme__grid"><div class="theme__part"><p class="theme__label">Dans le texte</p><p>La voix du trône proclame que le tabernacle de Dieu est avec les hommes, qu'il habitera avec eux et sera lui-même avec eux (21.3); il n'y a plus de temple dans la ville, car le Seigneur Dieu tout-puissant et l'Agneau sont son temple et sa lumière (21.22-⁠23).</p></div><div class="theme__part"><p class="theme__label">Ancrage doctrinal</p><p>Dans <i lang="en">Biblical Doctrine</i> (théologie propre et eschatologie), le but ultime de la rédemption est la gloire de Dieu et la communion directe des rachetés avec le Dieu trine, sans plus aucun obstacle causé par le péché.</p></div><div class="theme__part"><p class="theme__label">Révélation progressive</p><p>Du jardin d'Éden au tabernacle du désert, du temple de Jérusalem à l'incarnation du Fils qui a dressé sa tente parmi nous (Jn 1.14) et à l'habitation de l'Esprit dans l'Église, la présence de Dieu atteint ici sa plénitude immédiate et éternelle.</p></div><div class="theme__part theme__part--app"><p class="theme__label">Pour votre assemblée</p><p>Cultiver dès maintenant le désir de connaître Dieu lui-même plutôt que de réduire le ciel à ses seuls bienfaits extérieurs, en faisant de l'adoration le centre de la vie chrétienne.</p></div></div></section><section class="theme"><h3 class="theme__title">Suppression définitive de la souffrance et de la mort</h3><div class="theme__grid"><div class="theme__part"><p class="theme__label">Dans le texte</p><p>Dieu essuie toute larme des yeux des siens; la mort ne sera plus, et il n'y aura plus ni deuil, ni cri, ni douleur, car les premières choses ont disparu (21.4).</p></div><div class="theme__part"><p class="theme__label">Ancrage doctrinal</p><p>Dans <i lang="en">Biblical Doctrine</i> (sotériologie et glorification), la rédemption accomplie par Christ ne sauve pas seulement l'âme, mais abolit toutes les conséquences spirituelles, émotionnelles et physiques de la chute et de la mort.</p></div><div class="theme__part"><p class="theme__label">Révélation progressive</p><p>La mort entrée en Genèse 3 et jetée dans l'étang de feu en Apocalypse 20.14 est ici déclarée à jamais révolue, accomplissant Ésaïe 25.8 et 1 Corinthiens 15.26, 54.</p></div><div class="theme__part theme__part--app"><p class="theme__label">Pour votre assemblée</p><p>Traverser les deuils, la maladie et les épreuves actuelles avec une espérance ferme et sobre, sachant que chaque larme des croyants a une fin assurée par la promesse divine.</p></div></div></section><section class="theme"><h3 class="theme__title">Gratuité de la grâce, persévérance du vainqueur et sainteté exclusive de la cité</h3><div class="theme__grid"><div class="theme__part"><p class="theme__label">Dans le texte</p><p>Celui qui siège sur le trône donne gratuitement de la source de l'eau de la vie à celui qui a soif (21.6), accorde l'héritage filial à celui qui vaincra (21.7), assigne aux huit catégories d'impénitents la seconde mort dans l'étang de feu (21.8) et ferme l'entrée de la cité à toute souillure, n'y admettant que ceux qui sont écrits dans le livre de vie de l'Agneau (21.27).</p></div><div class="theme__part"><p class="theme__label">Ancrage doctrinal</p><p>Dans <i lang="en">Biblical Doctrine</i> (sotériologie : élection, justification par la foi seule, sanctification et persévérance des saints; jugement éternel), le salut est un don entièrement gratuit accordé aux élus par la foi, mais cette foi authentique produit une vie transformée qui rompt avec la pratique habituelle du péché.</p></div><div class="theme__part"><p class="theme__label">Révélation progressive</p><p>L'invitation gratuite d'Ésaïe 55.1 et de Jean 4.10-⁠14 s'articule avec les promesses faites aux vainqueurs en Apocalypse 2-⁠3 et les avertissements apostoliques de 1 Corinthiens 6.9-⁠11 et Galates 5.19-⁠21.</p></div><div class="theme__part theme__part--app"><p class="theme__label">Pour votre assemblée</p><p>S'examiner avec honnêteté à la lumière des avertissements de 21.8 et 21.27, se reposer uniquement sur la grâce gratuite offerte en Christ et proclamer l'Évangile avec urgence et compassion.</p></div></div></section><section class="theme"><h3 class="theme__title">Unité éternelle des rachetés d'Israël et des nations dans la cité sainte</h3><div class="theme__grid"><div class="theme__part"><p class="theme__label">Dans le texte</p><p>La Nouvelle Jérusalem porte sur ses douze portes les noms des douze tribus des fils d'Israël (21.12), sur ses douze fondements les douze noms des douze apôtres de l'Agneau (21.14), et les nations marchent à sa lumière tandis que les rois de la terre y apportent leur gloire (21.24-⁠26).</p></div><div class="theme__part"><p class="theme__label">Ancrage doctrinal</p><p>Dans <i lang="en">Biblical Doctrine</i> (ecclésiologie et eschatologie), Dieu honore distinctement ses alliances avec Israël et son œuvre dans l'Église tout au long de l'histoire, puis rassemble tous les rachetés de tous les âges et de toutes les nations dans la communion éternelle de son royaume.</p></div><div class="theme__part"><p class="theme__label">Révélation progressive</p><p>La promesse faite à Abraham de bénir toutes les familles de la terre (Gn 12.3) et les visions prophétiques d'Ésaïe 60 et d'Ézéchiel 48 convergent ici dans l'harmonie de la cité céleste.</p></div><div class="theme__part theme__part--app"><p class="theme__label">Pour votre assemblée</p><p>Se réjouir de l'ampleur universelle de la grâce divine et aimer l'ensemble du peuple de Dieu au-delà des frontières culturelles et nationales.</p></div></div></section></div>
+</article>
+<div class="ev-divider" aria-hidden="true"><span>◆</span></div>
+<article class="section" id="reflexion" tabindex="-1">
+  <header class="sec-head">
+    <p class="kicker"><span class="sec-num">09</span>Vers la chaire</p>
+    <h2 class="sec-title">Pistes de réflexion</h2>
+    <p class="ref">Six questions</p>
+  </header>
+  <p class="lead">Non des réponses toutes faites, mais les tensions que la prédication devra tenir.</p><ol class="questions"><li>Si le sommet du ciel en Apocalypse 21.3 est que Dieu lui-même habitera avec son peuple, qu'est-ce qui occupe réellement la première place dans votre espérance du ciel aujourd'hui : la personne de Dieu ou simplement la fin de vos difficultés?</li><li>Comment la certitude que Dieu essuiera toute larme et que les premières choses auront disparu (21.4) peut-elle transformer votre manière de traverser une souffrance ou un deuil précis cette semaine?</li><li>Lorsque Dieu déclare « ces paroles sont certaines et véritables » (21.5), quels choix concrets dans votre emploi du temps, vos finances ou vos ambitions révéleraient que vous tenez réellement ce monde présent pour passager?</li><li>En relisant la liste de 21.8, qui s'ouvre de manière frappante par les lâches et les incrédules, comment pouvez-vous vérifier que votre foi est une confiance authentique et persévérante en Christ plutôt qu'une simple adhésion de surface?</li><li>Comment la gratuité de la source de l'eau de la vie (21.6) et la gravité de l'exclusion décrite en 21.8 et 21.27 devraient-elles nourrir à la fois votre reconnaissance personnelle et votre compassion évangélique envers les personnes qui ne connaissent pas encore Christ autour de vous?</li><li>Puisque toute la Nouvelle Jérusalem est illuminée par la gloire de Dieu et l'Agneau sans temple séparé ni porte fermée (21.22-⁠25), comment pouvez-vous cultiver dès maintenant une vie d'adoration et de service consacrée à sa gloire dans votre quotidien?</li></ol>
+</article>
+  </main>
+</div>
 
 <!-- SS:PAGER:START -->
 <nav class="ss-pager" aria-label="Navigation entre pages">
@@ -826,79 +224,83 @@
 <footer class="footer">
   <p class="footer__church">André-Guy Bruneau</p>
   <p class="footer__line">Recherche exégétique · Apocalypse 21 · 5 décembre 2026</p>
-  <p class="footer__line">Série «&nbsp;L'Apocalypse&nbsp;»</p>
-  <p class="footer__line">Citations bibliques : Nouvelle Édition de Genève 1979 (NEG)</p>
-  <p class="footer__line"><a href="Recherche-MacArthur-Apocalypse-21.pdf" target="_blank" rel="noopener">Version PDF&nbsp;↗</a></p>
-  <p class="footer__sdg">Soli Deo Gloria</p>
+  <p class="footer__line">Série « L'Apocalypse »</p>
+  <p class="footer__line">Citations bibliques : Nouvelle Édition de Genève 1979 (NEG79)</p>
+  <div class="footer__retour">
+    <a class="ev-btn ev-btn--compact" href="Recherche-MacArthur-Apocalypse-21.pdf" target="_blank" rel="noopener">Version PDF ↗</a>
+    <a class="ev-btn ev-btn--compact" href="Recherche-MacArthur-Apocalypse-21.md">Markdown (.md)</a>
+    <a class="ev-btn ev-btn--compact" href="../index.html">Portail d'Apocalypse</a>
+    <a class="ev-btn ev-btn--compact" href="#hero">Haut de page</a>
+  </div>
+  <p class="footer__sdg" lang="la">Soli Deo Gloria</p>
 </footer>
 
-<script>
-  // Barre de progression de lecture
-  var progress = document.getElementById('progress');
-  var navProgress = document.getElementById('navProgress');
-  var nav = document.getElementById('nav');
-  var hero = document.getElementById('hero');
+<dialog class="ev-dialog ev-dialog--drawer" id="ev-toc-dialog" closedby="any" aria-labelledby="ev-toc-dialog-title">
+  <div class="ev-dialog__head">
+    <h2 class="ev-dialog__title" id="ev-toc-dialog-title">Plan de la recherche</h2>
+    <button class="ev-dialog__close" type="button" data-ev-close-dialog aria-label="Fermer">&times;</button>
+  </div>
+  <div class="ev-dialog__body">
+    <ul class="ev-toc__list" role="list">
+        <li><a class="ev-toc__link" href="#contexte"><span class="ev-toc__num">01</span><span>Contexte</span></a></li>
+        <li><a class="ev-toc__link" href="#arriere-plan"><span class="ev-toc__num">02</span><span>Arrière-plan</span></a></li>
+        <li><a class="ev-toc__link" href="#texte"><span class="ev-toc__num">03</span><span>Texte</span></a></li>
+        <li><a class="ev-toc__link" href="#structure"><span class="ev-toc__num">04</span><span>Structure</span></a></li>
+        <li><a class="ev-toc__link" href="#mots-cles"><span class="ev-toc__num">05</span><span>Mots-clés</span></a></li>
+        <li><a class="ev-toc__link" href="#commentateurs"><span class="ev-toc__num">06</span><span>Commentateurs</span></a></li>
+        <li><a class="ev-toc__link" href="#renvois"><span class="ev-toc__num">07</span><span>Parallèles</span></a></li>
+        <li><a class="ev-toc__link" href="#themes"><span class="ev-toc__num">08</span><span>Thèmes</span></a></li>
+        <li><a class="ev-toc__link" href="#reflexion"><span class="ev-toc__num">09</span><span>Réflexion</span></a></li>
+    </ul>
+    <div class="ev-toc__formats">
+      <a class="ev-btn ev-btn--compact" href="Recherche-MacArthur-Apocalypse-21.pdf" target="_blank" rel="noopener">PDF</a>
+      <a class="ev-btn ev-btn--compact" href="Recherche-MacArthur-Apocalypse-21.md">Markdown</a>
+    </div>
+  </div>
+</dialog>
 
-  function onScroll(){
-    var h = document.documentElement;
-    var max = h.scrollHeight - h.clientHeight;
-    var pct = max > 0 ? (h.scrollTop || document.body.scrollTop) / max * 100 : 0;
-    progress.style.width = pct + '%';
-    if (navProgress) navProgress.style.width = pct + '%';
-  }
-  window.addEventListener('scroll', onScroll, {passive:true});
-  onScroll();
+<dialog class="ev-dialog" id="ev-chapters-dialog" closedby="any" aria-labelledby="ev-chapters-title">
+  <div class="ev-dialog__head">
+    <h2 class="ev-dialog__title" id="ev-chapters-title">Chapitres d'Apocalypse</h2>
+    <button class="ev-dialog__close" type="button" data-ev-close-dialog aria-label="Fermer">&times;</button>
+  </div>
+  <div class="ev-dialog__body">
+    <div class="ev-dialog__filter">
+      <label class="vh" for="ev-chap-filter">Filtrer les chapitres</label>
+      <input class="ev-dialog__input" id="ev-chap-filter" type="search" data-ev-dialog-filter placeholder="Filtrer un chapitre ou un titre...">
+    </div>
+    <ul class="ev-chapters" role="list">
+      <li data-ev-dialog-item data-search="portail accueil plan serie Apocalypse"><a class="ev-chapters__item" href="../index.html"><span class="ev-chapters__num" aria-hidden="true">P</span><span class="ev-chapters__label">Portail · Apocalypse</span></a></li>
+      <li data-ev-dialog-item data-search="sommaire livre entier Apocalypse 1-22"><a class="ev-chapters__item" href="../Sommaire/Recherche-MacArthur-Apocalypse-1-22.html"><span class="ev-chapters__num" aria-hidden="true">S</span><span class="ev-chapters__label">Sommaire · Apocalypse 1-22</span></a></li>
+      <li data-ev-dialog-item data-search="1 Apocalypse 1 La révélation de Jésus-Christ et la vision du Fils glorifié"><a class="ev-chapters__item" href="../01-Apocalypse-1/Recherche-MacArthur-Apocalypse-1.html"><span class="ev-chapters__num" aria-hidden="true">1</span><span class="ev-chapters__label">Apocalypse 1 · La révélation de Jésus-Christ et la vision du Fils…</span></a></li>
+      <li data-ev-dialog-item data-search="2 Apocalypse 2 Lettres aux quatre premières Églises : Éphèse, Smyrne, Pergame et Thyatire"><a class="ev-chapters__item" href="../02-Apocalypse-2/Recherche-MacArthur-Apocalypse-2.html"><span class="ev-chapters__num" aria-hidden="true">2</span><span class="ev-chapters__label">Apocalypse 2 · Lettres aux quatre premières Églises</span></a></li>
+      <li data-ev-dialog-item data-search="3 Apocalypse 3 Lettres aux trois dernières Églises : Sardes, Philadelphie et Laodicée"><a class="ev-chapters__item" href="../03-Apocalypse-3/Recherche-MacArthur-Apocalypse-3.html"><span class="ev-chapters__num" aria-hidden="true">3</span><span class="ev-chapters__label">Apocalypse 3 · Lettres aux trois dernières Églises</span></a></li>
+      <li data-ev-dialog-item data-search="4 Apocalypse 4 Le trône dans le ciel : souveraineté, sainteté et adoration du Dieu Créateur"><a class="ev-chapters__item" href="../04-Apocalypse-4/Recherche-MacArthur-Apocalypse-4.html"><span class="ev-chapters__num" aria-hidden="true">4</span><span class="ev-chapters__label">Apocalypse 4 · Le trône dans le ciel</span></a></li>
+      <li data-ev-dialog-item data-search="5 Apocalypse 5 L&#x27;Agneau immolé et le livre scellé : le seul Rédempteur digne d&#x27;ouvrir les sceaux"><a class="ev-chapters__item" href="../05-Apocalypse-5/Recherche-MacArthur-Apocalypse-5.html"><span class="ev-chapters__num" aria-hidden="true">5</span><span class="ev-chapters__label">Apocalypse 5 · L'Agneau immolé et le livre scellé</span></a></li>
+      <li data-ev-dialog-item data-search="6 Apocalypse 6 L&#x27;ouverture des six premiers sceaux : la colère de l&#x27;Agneau sur la terre"><a class="ev-chapters__item" href="../06-Apocalypse-6/Recherche-MacArthur-Apocalypse-6.html"><span class="ev-chapters__num" aria-hidden="true">6</span><span class="ev-chapters__label">Apocalypse 6 · L'ouverture des six premiers sceaux</span></a></li>
+      <li data-ev-dialog-item data-search="7 Apocalypse 7 La grâce au cœur de la colère : les 144 000 scellés d&#x27;Israël et la grande foule des rachetés"><a class="ev-chapters__item" href="../07-Apocalypse-7/Recherche-MacArthur-Apocalypse-7.html"><span class="ev-chapters__num" aria-hidden="true">7</span><span class="ev-chapters__label">Apocalypse 7 · La grâce au cœur de la colère</span></a></li>
+      <li data-ev-dialog-item data-search="8 Apocalypse 8 Le septième sceau et les quatre premières trompettes : silence céleste et jugement de la création"><a class="ev-chapters__item" href="../08-Apocalypse-8/Recherche-MacArthur-Apocalypse-8.html"><span class="ev-chapters__num" aria-hidden="true">8</span><span class="ev-chapters__label">Apocalypse 8 · Le septième sceau et les quatre premières trompettes</span></a></li>
+      <li data-ev-dialog-item data-search="9 Apocalypse 9 Cinquième et sixième trompettes : l&#x27;abîme ouvert, le carnage démoniaque et l&#x27;impénitence finale"><a class="ev-chapters__item" href="../09-Apocalypse-9/Recherche-MacArthur-Apocalypse-9.html"><span class="ev-chapters__num" aria-hidden="true">9</span><span class="ev-chapters__label">Apocalypse 9 · Cinquième et sixième trompettes</span></a></li>
+      <li data-ev-dialog-item data-search="10 Apocalypse 10 L&#x27;ange puissant et le petit livre ouvert : fin du délai et mandat prophétique"><a class="ev-chapters__item" href="../10-Apocalypse-10/Recherche-MacArthur-Apocalypse-10.html"><span class="ev-chapters__num" aria-hidden="true">10</span><span class="ev-chapters__label">Apocalypse 10 · L'ange puissant et le petit livre ouvert</span></a></li>
+      <li data-ev-dialog-item data-search="11 Apocalypse 11 Le temple mesuré, les deux témoins et la septième trompette : le royaume remis à Christ"><a class="ev-chapters__item" href="../11-Apocalypse-11/Recherche-MacArthur-Apocalypse-11.html"><span class="ev-chapters__num" aria-hidden="true">11</span><span class="ev-chapters__label">Apocalypse 11 · Le temple mesuré, les deux témoins et la septième…</span></a></li>
+      <li data-ev-dialog-item data-search="12 Apocalypse 12 La femme, l&#x27;enfant mâle et le dragon : la guerre des âges dévoilée"><a class="ev-chapters__item" href="../12-Apocalypse-12/Recherche-MacArthur-Apocalypse-12.html"><span class="ev-chapters__num" aria-hidden="true">12</span><span class="ev-chapters__label">Apocalypse 12 · La femme, l'enfant mâle et le dragon</span></a></li>
+      <li data-ev-dialog-item data-search="13 Apocalypse 13 La bête de la mer et la bête de la terre : le règne de l&#x27;Antéchrist et du faux prophète"><a class="ev-chapters__item" href="../13-Apocalypse-13/Recherche-MacArthur-Apocalypse-13.html"><span class="ev-chapters__num" aria-hidden="true">13</span><span class="ev-chapters__label">Apocalypse 13 · La bête de la mer et la bête de la terre</span></a></li>
+      <li data-ev-dialog-item data-search="14 Apocalypse 14 L&#x27;Agneau sur Sion, les trois anges et la moisson de la terre"><a class="ev-chapters__item" href="../14-Apocalypse-14/Recherche-MacArthur-Apocalypse-14.html"><span class="ev-chapters__num" aria-hidden="true">14</span><span class="ev-chapters__label">Apocalypse 14 · L'Agneau sur Sion, les trois anges et la moisson de la…</span></a></li>
+      <li data-ev-dialog-item data-search="15 Apocalypse 15 Le prélude des sept coupes et le cantique de Moïse et de l&#x27;Agneau"><a class="ev-chapters__item" href="../15-Apocalypse-15/Recherche-MacArthur-Apocalypse-15.html"><span class="ev-chapters__num" aria-hidden="true">15</span><span class="ev-chapters__label">Apocalypse 15 · Le prélude des sept coupes et le cantique de Moïse et…</span></a></li>
+      <li data-ev-dialog-item data-search="16 Apocalypse 16 Les sept coupes de la colère de Dieu et Harmaguédon"><a class="ev-chapters__item" href="../16-Apocalypse-16/Recherche-MacArthur-Apocalypse-16.html"><span class="ev-chapters__num" aria-hidden="true">16</span><span class="ev-chapters__label">Apocalypse 16 · Les sept coupes de la colère de Dieu et Harmaguédon</span></a></li>
+      <li data-ev-dialog-item data-search="17 Apocalypse 17 La grande prostituée, la bête et la chute de Babylone religieuse"><a class="ev-chapters__item" href="../17-Apocalypse-17/Recherche-MacArthur-Apocalypse-17.html"><span class="ev-chapters__num" aria-hidden="true">17</span><span class="ev-chapters__label">Apocalypse 17 · La grande prostituée, la bête et la chute de Babylone…</span></a></li>
+      <li data-ev-dialog-item data-search="18 Apocalypse 18 La chute de Babylone commerciale et le deuil des nations"><a class="ev-chapters__item" href="../18-Apocalypse-18/Recherche-MacArthur-Apocalypse-18.html"><span class="ev-chapters__num" aria-hidden="true">18</span><span class="ev-chapters__label">Apocalypse 18 · La chute de Babylone commerciale et le deuil des nations</span></a></li>
+      <li data-ev-dialog-item data-search="19 Apocalypse 19 Les Alléluia célestes, les noces de l&#x27;Agneau et le retour glorieux du Roi"><a class="ev-chapters__item" href="../19-Apocalypse-19/Recherche-MacArthur-Apocalypse-19.html"><span class="ev-chapters__num" aria-hidden="true">19</span><span class="ev-chapters__label">Apocalypse 19 · Les Alléluia célestes, les noces de l'Agneau et le…</span></a></li>
+      <li data-ev-dialog-item data-search="20 Apocalypse 20 Le règne millénaire de Christ, la défaite finale de Satan et le Grand Trône Blanc"><a class="ev-chapters__item" href="../20-Apocalypse-20/Recherche-MacArthur-Apocalypse-20.html"><span class="ev-chapters__num" aria-hidden="true">20</span><span class="ev-chapters__label">Apocalypse 20 · Le règne millénaire de Christ, la défaite finale de…</span></a></li>
+      <li data-ev-dialog-item data-search="21 Apocalypse 21 Un nouveau ciel, une nouvelle terre et la Nouvelle Jérusalem"><a class="ev-chapters__item" href="../21-Apocalypse-21/Recherche-MacArthur-Apocalypse-21.html" aria-current="page"><span class="ev-chapters__num" aria-hidden="true">21</span><span class="ev-chapters__label">Apocalypse 21 · Un nouveau ciel, une nouvelle terre et la Nouvelle…</span></a></li>
+      <li data-ev-dialog-item data-search="22 Apocalypse 22 Le fleuve de vie, le retour imminent et l&#x27;invitation finale"><a class="ev-chapters__item" href="../22-Apocalypse-22/Recherche-MacArthur-Apocalypse-22.html"><span class="ev-chapters__num" aria-hidden="true">22</span><span class="ev-chapters__label">Apocalypse 22 · Le fleuve de vie, le retour imminent et l'invitation…</span></a></li>
+    </ul>
+  </div>
+</dialog>
 
-  // Apparition de la navigation après le hero
-  if ('IntersectionObserver' in window){
-    var navObs = new IntersectionObserver(function(entries){
-      entries.forEach(function(e){
-        if (e.isIntersecting) nav.classList.remove('show');
-        else nav.classList.add('show');
-      });
-    }, {rootMargin:'-70px 0px 0px 0px'});
-    navObs.observe(hero);
-
-    // Révélation au défilement
-    var revObs = new IntersectionObserver(function(entries){
-      entries.forEach(function(e){
-        if (e.isIntersecting){ e.target.classList.add('in'); revObs.unobserve(e.target); }
-      });
-    }, {rootMargin:'0px 0px -12% 0px'}); // pas de threshold : une section plus haute que 8 écrans n'atteindrait jamais 12 %
-    document.querySelectorAll('.reveal').forEach(function(el){ revObs.observe(el); });
-
-    // Section en cours : lien de navigation marqué (classe « actif », mise en forme par la page)
-    var liens = {};
-    document.querySelectorAll('.nav__links a').forEach(function(a){ liens[a.getAttribute('href').slice(1)] = a; });
-    var secObs = new IntersectionObserver(function(entries){
-      entries.forEach(function(e){
-        var a = liens[e.target.id];
-        if (!e.isIntersecting || !a) return;
-        Object.keys(liens).forEach(function(k){ liens[k].classList.remove('actif'); liens[k].removeAttribute('aria-current'); });
-        a.classList.add('actif'); a.setAttribute('aria-current', 'location');
-        var barre = a.parentNode;
-        barre.scrollLeft = a.offsetLeft - (barre.clientWidth - a.offsetWidth) / 2;
-      });
-    }, {rootMargin:'-40% 0px -55% 0px'});
-    document.querySelectorAll('main > article[id]').forEach(function(s){ secObs.observe(s); });
-
-    // Intertitre en cours : entrée du sommaire local marquée (classe « actif »)
-    var entrees = {};
-    document.querySelectorAll('.sommaire a').forEach(function(a){ entrees[a.getAttribute('href').slice(1)] = a; });
-    var titObs = new IntersectionObserver(function(entries){
-      entries.forEach(function(e){
-        if (!e.isIntersecting) return;
-        Object.keys(entrees).forEach(function(k){ entrees[k].classList.remove('actif'); });
-        entrees[e.target.id].classList.add('actif');
-      });
-    }, {rootMargin:'0px 0px -70% 0px'});
-    document.querySelectorAll('.intertitre[id]').forEach(function(t){ if (entrees[t.id]) titObs.observe(t); });
-  } else {
-    document.querySelectorAll('.reveal').forEach(function(el){ el.classList.add('in'); });
-  }
-</script>
 <!-- SS:SCRIPT:START -->
 <script src="../../../assets/nav.js" defer></script>
+<script src="../../assets/evangile.js" defer></script>
 <!-- SS:SCRIPT:END -->
 </body>
 </html>

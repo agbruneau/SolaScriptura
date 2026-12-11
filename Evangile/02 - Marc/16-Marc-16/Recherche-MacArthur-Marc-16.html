@@ -3,696 +3,19 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
+<meta name="text-scale" content="scale">
 <title>Marc 16 · La résurrection au tombeau vide et la finale de l&#x27;Évangile selon Marc · Recherche exégétique</title>
 <meta name="description" content="Recherche exégétique de Marc 16 dans la perspective de John MacArthur : La résurrection au tombeau vide et la finale de l&#x27;Évangile selon Marc.">
 <meta name="author" content="André-Guy Bruneau">
-<meta name="color-scheme" content="dark">
-<style>
-  :root{
-    /* ---- Palette Noir + orange ---- */
-    --nuit:#0a0a0a;        /* fond noir profond */
-    --nuit-1:#121212;
-    --nuit-2:#1b1b1b;      /* panneaux */
-    --encre:#f3f0ec;       /* texte principal, contraste élevé */
-    --encre-doux:#c9c2ba;  /* texte secondaire, demeure lisible */
-    --or:#e8843c;          /* orange chaud (accent principal) */
-    --or-clair:#f6a85c;
-    --feuille:#f0b659;     /* ambre lumineux (accent secondaire) */
-    --feuille-vif:#f7c97a;
-    --filet:rgba(232,132,60,.28);
-    --filet-fort:rgba(232,132,60,.52);
-    /* Largeur de contenu proportionnelle : ~80% de l'écran sur grand écran,
-       plancher 58rem pour que mobile/tablette gardent une lecture confortable */
-    --max:max(58rem,80vw);
-  }
-
-  *{box-sizing:border-box;}
-  html{
-    scroll-behavior:smooth;-webkit-text-size-adjust:100%;
-    scrollbar-color:var(--or) var(--nuit);scrollbar-width:thin;
-  }
-
-  body{
-    margin:0;
-    font-family:"EB Garamond",Georgia,"Times New Roman",serif;
-    /* Lecture confortable pour personnes aînées : grands caractères, interligne aéré */
-    font-size:clamp(1.2rem,.95rem + .85vw,1.45rem);
-    line-height:1.85;
-    color:var(--encre);
-    background:var(--nuit);
-    background-image:
-      radial-gradient(120% 80% at 50% -10%, rgba(240,182,89,.10), transparent 55%),
-      radial-gradient(90% 60% at 85% 8%, rgba(232,132,60,.06), transparent 60%),
-      radial-gradient(100% 70% at 12% 35%, rgba(232,132,60,.05), transparent 58%);
-    background-attachment:fixed;
-    overflow-x:hidden;
-  }
-
-  /* Grain de parchemin, très discret pour ne pas gêner la lecture */
-  .grain{
-    position:fixed;inset:0;z-index:3;pointer-events:none;
-    opacity:.03;mix-blend-mode:overlay;
-    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
-  }
-  /* Voile sombre sur les bords, pour la profondeur */
-  .vignette{
-    position:fixed;inset:0;z-index:1;pointer-events:none;
-    background:radial-gradient(135% 105% at 50% 35%, transparent 56%, rgba(0,0,0,.42) 100%);
-  }
-
-  a{color:var(--feuille);text-decoration:none;}
-  a:focus-visible,.nav__links a:focus-visible{outline:2px solid var(--or);outline-offset:3px;border-radius:3px;}
-
-  ::selection{background:rgba(232,132,60,.34);color:#fff;}
-  ::-webkit-scrollbar{width:12px;}
-  ::-webkit-scrollbar-track{background:var(--nuit);}
-  ::-webkit-scrollbar-thumb{background:linear-gradient(var(--or),#7a4218);border:3px solid var(--nuit);border-radius:10px;}
-  ::-webkit-scrollbar-thumb:hover{background:var(--or-clair);}
-
-  /* ---- Barre de progression ---- */
-  .progress{
-    position:fixed;top:0;left:0;height:3px;width:0;z-index:60;
-    background:linear-gradient(90deg,var(--or),var(--or-clair),var(--feuille));
-    box-shadow:0 0 12px rgba(232,132,60,.6);
-    transition:width .1s linear;
-  }
-
-  /* ---- Navigation ---- */
-  .nav{
-    position:fixed;top:0;left:0;right:0;z-index:50;
-    display:flex;align-items:center;gap:1.5rem;
-    padding:.85rem clamp(1rem,4vw,2.5rem);
-    background:rgba(10,10,10,.82);
-    backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);
-    border-bottom:1px solid var(--filet);
-    transform:translateY(-110%);
-    transition:transform .45s cubic-bezier(.2,.7,.2,1);
-  }
-  .nav.show{transform:translateY(0);}
-  /* Barre de progression de lecture, intégrée au bas de la navigation */
-  .nav__progress{
-    position:absolute;left:0;bottom:-1px;height:2px;width:0;
-    background:linear-gradient(90deg,var(--or),var(--or-clair),var(--feuille));
-    box-shadow:0 0 10px rgba(232,132,60,.55);
-    transition:width .1s linear;
-  }
-  .nav__logo{
-    flex:none;display:block;
-  }
-  .nav__logo img{height:clamp(2.2rem,2rem + 1vw,2.9rem);width:auto;display:block;}
-  .nav__brand{
-    font-family:"Cormorant Garamond",serif;font-size:1.55rem;font-weight:600;
-    letter-spacing:.16em;text-transform:uppercase;color:var(--or-clair);
-    white-space:nowrap;
-  }
-  .nav__links{
-    display:flex;gap:.15rem;margin-left:auto;
-    overflow-x:auto;scrollbar-width:none;-ms-overflow-style:none;
-  }
-  .nav__links::-webkit-scrollbar{display:none;}
-  .nav__links a{
-    position:relative;
-    font-size:.86rem;letter-spacing:.14em;text-transform:uppercase;
-    color:var(--encre-doux);padding:.5rem .8rem;border-radius:2px;
-    white-space:nowrap;transition:color .25s;
-  }
-  .nav__links a::after{
-    content:"";position:absolute;left:.8rem;right:.8rem;bottom:.18rem;height:1px;
-    background:var(--or);transform:scaleX(0);transform-origin:left;transition:transform .3s;
-  }
-  .nav__links a:hover{color:var(--or-clair);}
-  .nav__links a:hover::after{transform:scaleX(1);}
-
-  /* ---- Hero / page-titre ---- */
-  .hero{
-    position:relative;min-height:100svh;
-    display:flex;flex-direction:column;align-items:center;justify-content:center;
-    text-align:center;padding:6rem 1.4rem 4rem;
-  }
-  .hero__frame{
-    position:absolute;inset:clamp(.9rem,3.5vw,2.4rem);
-    border:1px solid var(--filet);pointer-events:none;
-    opacity:0;animation:frameIn 1.5s ease .15s forwards;
-  }
-  .hero__frame::before,.hero__frame::after{
-    content:"";position:absolute;width:16px;height:16px;
-  }
-  .hero__frame::before{top:-1px;left:-1px;border-top:2px solid var(--or);border-left:2px solid var(--or);}
-  .hero__frame::after{bottom:-1px;right:-1px;border-bottom:2px solid var(--or);border-right:2px solid var(--or);}
-
-  .hero__kicker{
-    font-size:clamp(.85rem,.65rem + .6vw,1rem);
-    letter-spacing:.42em;text-transform:uppercase;
-    color:var(--or);margin:0 0 .2em .42em;
-  }
-  .hero__title{
-    font-family:"Cormorant Garamond",serif;
-    font-weight:600;
-    font-size:clamp(3.8rem,8vw + 1rem,9rem);
-    line-height:1;letter-spacing:.04em;margin:0;
-    /* Espace bas/côtés pour que les jambages du J et du q ne soient pas rognés par background-clip:text */
-    padding:.06em .08em .2em;
-    background:linear-gradient(176deg,#f9e1bb 0%,var(--or-clair) 45%,var(--or) 100%);
-    -webkit-background-clip:text;background-clip:text;
-    color:transparent;-webkit-text-fill-color:transparent;
-    filter:drop-shadow(0 0 34px rgba(240,182,89,.30)) drop-shadow(0 2px 3px rgba(0,0,0,.5));
-  }
-  .ornament{
-    display:flex;align-items:center;justify-content:center;gap:1rem;
-    margin:1.7rem 0;color:var(--or);width:min(22rem,80%);
-  }
-  .ornament::before,.ornament::after{
-    content:"";height:1px;flex:1;
-    background:linear-gradient(90deg,transparent,var(--filet-fort),transparent);
-  }
-  .ornament span{font-size:.8rem;}
-
-  .hero__verse{
-    font-family:"Cormorant Garamond",serif;font-style:italic;
-    font-weight:500;
-    font-size:clamp(1.5rem,1.1rem + 1.5vw,2.25rem);
-    line-height:1.55;color:var(--encre);
-    max-width:max(46rem,72vw);margin:0 auto;
-    text-wrap:balance;
-  }
-  .hero__verse .q{color:var(--or);font-style:normal;}
-  .hero__ref{
-    margin-top:1.7rem;font-size:.95rem;letter-spacing:.28em;
-    text-transform:uppercase;color:var(--or);
-  }
-  .hero__series{
-    margin-top:2.6rem;font-size:.88rem;letter-spacing:.28em;
-    text-transform:uppercase;color:var(--encre-doux);
-  }
-  .hero__series b{color:var(--feuille);font-weight:600;}
-  .scrollcue{
-    position:absolute;bottom:1.7rem;left:50%;transform:translateX(-50%);
-    color:var(--or);font-size:1.3rem;opacity:.75;
-    animation:bob 2.4s ease-in-out infinite;
-  }
-  @keyframes bob{0%,100%{transform:translate(-50%,0);}50%{transform:translate(-50%,7px);}}
-
-  /* Entrée orchestrée du hero (douce) */
-  @keyframes riseIn{from{opacity:0;transform:translateY(18px);}to{opacity:1;transform:none;}}
-  @keyframes frameIn{from{opacity:0;}to{opacity:1;}}
-  .hero__kicker,.hero__title,.ornament,.hero__verse,.hero__ref,.hero__series,.hero__meta{
-    opacity:0;animation:riseIn .95s cubic-bezier(.2,.7,.2,1) forwards;
-  }
-  .hero__kicker{animation-delay:.15s;}
-  .hero__title{animation-delay:.3s;}
-  .ornament{animation-delay:.6s;}
-  .hero__verse{animation-delay:.75s;}
-  .hero__ref{animation-delay:1s;}
-  .hero__series{animation-delay:1.15s;}
-  .hero__meta{animation-delay:1.3s;}
-
-  /* ---- Sections ---- */
-  main{position:relative;z-index:2;}
-  .section{
-    max-width:var(--max);margin:0 auto;
-    padding:clamp(3.5rem,9vw,7rem) clamp(1.4rem,5vw,2rem);
-    scroll-margin-top:5rem;
-  }
-  .sec-head{text-align:center;margin-bottom:2.8rem;}
-  .sec-num{
-    display:flex;align-items:center;justify-content:center;gap:1rem;
-    font-family:"Cormorant Garamond",serif;font-weight:500;
-    font-size:clamp(2.8rem,2rem + 3vw,4.2rem);line-height:1;
-    color:var(--or);letter-spacing:.05em;margin-bottom:.4rem;
-    filter:drop-shadow(0 0 22px rgba(232,132,60,.28));
-  }
-  .sec-num::before,.sec-num::after{
-    content:"";width:clamp(1.6rem,6vw,3rem);height:1px;
-    background:linear-gradient(90deg,transparent,var(--filet-fort));
-  }
-  .sec-num::after{background:linear-gradient(90deg,var(--filet-fort),transparent);}
-  .kicker{
-    font-size:.95rem;letter-spacing:.3em;text-transform:uppercase;
-    color:var(--or);margin:0 0 .65rem;
-  }
-  .sec-title{
-    font-family:"Cormorant Garamond",serif;font-weight:600;
-    font-size:clamp(2.1rem,1.4rem + 2.6vw,3.2rem);line-height:1.12;
-    color:var(--encre);margin:0;text-wrap:balance;
-  }
-  .sec-head .sec-title::after{
-    content:"";display:block;width:2.6rem;height:1px;
-    background:var(--filet-fort);margin:1.2rem auto 0;
-  }
-  .ref{
-    margin:1rem 0 0;font-size:.92rem;letter-spacing:.2em;
-    text-transform:uppercase;color:var(--encre-doux);
-  }
-
-  .lead{
-    font-size:1.22em;line-height:1.72;color:#faf3ec;
-    font-weight:500;
-    border-left:3px solid var(--or);
-    padding-left:1.3rem;margin:0 0 2.2rem;
-    text-wrap:pretty;
-  }
-  .section p{margin:0 0 1.45rem;text-wrap:pretty;}
-  .section .body p:first-of-type::first-letter{
-    font-family:"Cormorant Garamond",serif;font-weight:600;
-    float:left;font-size:3.6em;line-height:.66;
-    padding:.06em .14em 0 0;margin-top:.04em;
-    color:var(--or-clair);
-    text-shadow:0 0 22px rgba(232,132,60,.32);
-  }
-
-  /* ---- Points de forme structurés (repérage rapide) ---- */
-  .points{list-style:none;margin:0 0 2.2rem;padding:0;}
-  .points li{
-    position:relative;margin:0 0 1.5rem;padding-left:2rem;
-    text-wrap:pretty;
-  }
-  .points li:last-child{margin-bottom:0;}
-  .points li::before{
-    content:"\25C6";position:absolute;left:.2rem;top:.55em;
-    font-size:.6em;color:var(--or);
-    filter:drop-shadow(0 0 8px rgba(232,132,60,.4));
-  }
-  .points b{color:var(--or-clair);font-weight:600;}
-
-  /* ---- Texte souligné (mise en évidence) ; ajouter .italique pour l'italique ---- */
-  .surligne{
-    text-decoration:underline;
-    text-decoration-color:var(--or);
-    text-decoration-thickness:.08em;
-    text-underline-offset:.18em;
-  }
-  .surligne.italique{font-style:italic;}
-
-  /* ---- Texte justifié (lecture confortable, gauche et droite) ----
-     `.section > p` et `.section .body p` visent le corps du texte sans
-     toucher aux titres : les <p> de .sec-head sont des petits-enfants
-     de .section et restent donc centrés. */
-  .lead,.points li,.section > p,.section .body p{
-    text-align:justify;-webkit-hyphens:auto;hyphens:auto;
-  }
-
-  /* ---- Versets ---- */
-  .verses{margin:2.4rem 0;}
-  .verse{
-    position:relative;margin:0 0 1.1rem;
-    padding:1.3rem 1.4rem 1.3rem 1.6rem;
-    background:linear-gradient(180deg,rgba(232,132,60,.07),rgba(232,132,60,.03));
-    border:1px solid var(--filet);border-left:3px solid var(--or);
-    border-radius:0 5px 5px 0;
-    transition:border-left-color .3s,transform .3s,background .3s;
-  }
-  .verse:hover{border-left-color:var(--or-clair);transform:translateX(3px);}
-  .verse__text{
-    font-family:"Cormorant Garamond",serif;font-style:italic;
-    font-size:1.25em;line-height:1.55;color:var(--encre);margin:0;
-  }
-  .verse__text::before{content:"\201C";color:var(--or);font-size:1.1em;}
-  .verse__text::after{content:"\201D";color:var(--or);font-size:1.1em;}
-  .verse__ref{
-    display:block;margin-top:.8rem;
-    font-family:"EB Garamond",serif;font-style:normal;
-    font-size:.82rem;letter-spacing:.2em;text-transform:uppercase;
-    color:var(--or);
-  }
-
-  /* ---- Séparateur ---- */
-  .divider{
-    display:flex;align-items:center;justify-content:center;gap:1.4rem;
-    max-width:var(--max);margin:0 auto;
-    padding:0 2rem;color:var(--or);
-  }
-  .divider::before,.divider::after{
-    content:"";height:1px;width:min(7rem,22%);
-    background:linear-gradient(90deg,transparent,var(--filet-fort),transparent);
-  }
-  .divider span{font-size:.8rem;}
-
-  /* Variantes intro / conclusion */
-  .section--intro .sec-title,.section--conclusion .sec-title{color:var(--or-clair);}
-
-  /* ---- Pied de page ---- */
-  .footer{
-    position:relative;z-index:2;text-align:center;
-    border-top:1px solid var(--filet);
-    margin-top:2rem;padding:3.6rem 1.4rem 3.2rem;
-    background:linear-gradient(180deg,transparent,rgba(16,16,16,.7));
-  }
-  .footer__logo{
-    display:block;width:auto;
-    height:clamp(5rem,12vw,7rem);
-    margin:0 auto 1.6rem;
-  }
-  .footer__church{
-    font-family:"Cormorant Garamond",serif;font-size:1.7rem;font-weight:600;
-    letter-spacing:.04em;color:var(--encre);margin:0 0 .3rem;
-  }
-  .footer__line{font-size:1rem;color:var(--encre-doux);margin:.2rem 0;}
-  .footer__sdg{
-    margin-top:1.8rem;font-size:.86rem;letter-spacing:.36em;
-    text-transform:uppercase;color:var(--or);
-  }
-
-  /* ---- Révélation au défilement (groupes de contenu en cascade douce) ---- */
-  .reveal > *{
-    opacity:0;transform:translateY(16px);
-    transition:opacity .75s ease,transform .75s cubic-bezier(.2,.7,.2,1);
-  }
-  .reveal.in > *{opacity:1;transform:none;}
-  .reveal.in > *:nth-child(1){transition-delay:.04s;}
-  .reveal.in > *:nth-child(2){transition-delay:.13s;}
-  .reveal.in > *:nth-child(3){transition-delay:.22s;}
-  .reveal.in > *:nth-child(4){transition-delay:.31s;}
-  .reveal.in > *:nth-child(5){transition-delay:.40s;}
-  .reveal.in > *:nth-child(6){transition-delay:.49s;}
-
-  @media (max-width:560px){
-    .nav__brand{font-size:1.3rem;}
-    .lead{padding-left:1rem;}
-  }
-  @media (prefers-reduced-motion:reduce){
-    html{scroll-behavior:auto;}
-    .reveal > *{opacity:1;transform:none;transition:none;}
-    .scrollcue{animation:none;}
-    .hero__kicker,.hero__title,.ornament,.hero__verse,.hero__ref,.hero__series,.hero__meta,.hero__frame{
-      opacity:1;animation:none;
-    }
-  }
-
-  /* ============================================================
-     COMPOSANTS PROPRES À LA PAGE DE RECHERCHE
-     (s'ajoutent au gabarit, dans le même langage visuel)
-     ============================================================ */
-
-  /* Titre-héros thématique (plus long) + marque de nav (référence) */
-  .hero__title{font-size:clamp(3rem,5vw + 1.4rem,6rem);text-wrap:balance;}
-  .nav__brand{font-size:clamp(1.05rem,.9rem + .55vw,1.4rem);letter-spacing:.08em;}
-  .hero__meta{
-    margin-top:1.4rem;font-size:.8rem;letter-spacing:.26em;
-    text-transform:uppercase;color:var(--encre-doux);
-  }
-
-  /* ---- Tableau des mots-clés ---- */
-  .table-wrap{
-    margin:2.4rem 0 0;overflow-x:auto;-webkit-overflow-scrolling:touch;
-    border:1px solid var(--filet);border-radius:6px;
-  }
-  .mots{border-collapse:collapse;width:100%;min-width:52rem;}
-  .mots th,.mots td{
-    padding:1rem 1.15rem;text-align:left;vertical-align:top;
-    border-bottom:1px solid var(--filet);
-  }
-  .mots thead th{
-    background:var(--nuit-2);
-    font-family:"Cormorant Garamond",serif;font-weight:600;
-    font-size:.82rem;letter-spacing:.14em;text-transform:uppercase;
-    color:var(--or);border-bottom:1px solid var(--filet-fort);
-    white-space:nowrap;
-  }
-  .mots tbody tr:last-child td{border-bottom:none;}
-  .mots tbody tr:hover{background:rgba(232,132,60,.045);}
-  .mots td{font-size:.98rem;line-height:1.6;color:var(--encre-doux);}
-  .mot-fr{display:block;font-weight:600;color:var(--encre);}
-  .mot-gr{
-    display:block;margin-top:.25rem;
-    font-family:"Cormorant Garamond",serif;font-style:italic;
-    font-size:1.12em;color:var(--or-clair);
-  }
-  .col-sens{min-width:12rem;color:var(--encre);}
-  .trad{display:flex;flex-direction:column;gap:.3rem;font-size:.84rem;white-space:nowrap;}
-  .trad b{color:var(--or-clair);font-weight:600;letter-spacing:.03em;}
-
-  /* ---- Renvois / passages parallèles ---- */
-  .renvois{display:grid;gap:1.1rem;margin:2.4rem 0 0;grid-template-columns:1fr;}
-  @media (min-width:48rem){.renvois{grid-template-columns:1fr 1fr;}}
-  .renvoi{
-    border:1px solid var(--filet);border-left:3px solid var(--or);
-    border-radius:0 6px 6px 0;padding:1.1rem 1.3rem;
-    background:linear-gradient(180deg,rgba(232,132,60,.06),rgba(232,132,60,.015));
-  }
-  .renvoi__head{
-    display:flex;align-items:baseline;justify-content:space-between;
-    gap:.7rem;flex-wrap:wrap;margin-bottom:.55rem;
-  }
-  .renvoi__ref{
-    font-family:"Cormorant Garamond",serif;font-weight:600;
-    font-size:1.2rem;color:var(--or-clair);letter-spacing:.02em;
-  }
-  .renvoi__tag{
-    font-size:.66rem;letter-spacing:.16em;text-transform:uppercase;
-    color:var(--or);border:1px solid var(--filet-fort);
-    border-radius:999px;padding:.22rem .65rem;white-space:nowrap;
-  }
-  .renvoi__desc{margin:0;font-size:.95rem;line-height:1.6;color:var(--encre-doux);text-align:justify;hyphens:auto;}
-
-  /* ---- Thèmes théologiques (deux volets : texte / assemblée) ---- */
-  .theme{
-    margin:0;padding:1.6rem 1.7rem 1.5rem;
-    border:1px solid var(--filet);border-radius:9px;
-    background:linear-gradient(180deg,rgba(27,27,27,.55),rgba(18,18,18,.35));
-  }
-  .theme + .theme{margin-top:1.6rem;}
-  .theme__title{
-    display:flex;align-items:center;gap:.75rem;margin:0 0 1.2rem;
-    font-family:"Cormorant Garamond",serif;font-weight:600;
-    font-size:clamp(1.4rem,1.1rem + .9vw,1.8rem);color:var(--or-clair);
-  }
-  .theme__title::before{
-    content:"\25C6";font-size:.52em;color:var(--or);
-    filter:drop-shadow(0 0 8px rgba(232,132,60,.4));
-  }
-  .theme__grid{display:grid;gap:1.2rem;}
-  @media (min-width:47rem){.theme__grid{grid-template-columns:1fr 1fr;align-items:start;}}
-  .theme__label{
-    display:flex;align-items:center;gap:.6rem;margin:0 0 .55rem;
-    font-size:.74rem;letter-spacing:.2em;text-transform:uppercase;color:var(--or);
-  }
-  .theme__label::after{content:"";flex:1;height:1px;background:var(--filet);}
-  .theme__part p{margin:0;font-size:.95rem;line-height:1.64;color:var(--encre-doux);text-align:justify;hyphens:auto;}
-  .theme__part--app{
-    padding:1.05rem 1.15rem;border:1px solid var(--filet);border-radius:6px;
-    background:linear-gradient(180deg,rgba(232,132,60,.07),transparent);
-  }
-
-  /* ---- Pistes de réflexion (questions numérotées) ---- */
-  .questions{list-style:none;counter-reset:q;margin:2.4rem 0 0;padding:0;display:grid;gap:1.5rem;}
-  .questions li{
-    position:relative;counter-increment:q;padding-left:3.6rem;
-    text-align:justify;-webkit-hyphens:auto;hyphens:auto;
-  }
-  .questions li::before{
-    content:counter(q);position:absolute;left:0;top:-.15rem;
-    width:2.5rem;height:2.5rem;display:flex;align-items:center;justify-content:center;
-    font-family:"Cormorant Garamond",serif;font-weight:600;font-size:1.35rem;
-    color:var(--or);border:1px solid var(--filet-fort);border-radius:50%;
-    background:rgba(232,132,60,.06);
-    filter:drop-shadow(0 0 10px rgba(232,132,60,.18));
-  }
-
-  /* ============================================================
-     PAGE DE RECHERCHE : ERGONOMIE DE LECTURE (body.recherche)
-     Mêmes grands caractères, mais une colonne de texte d'environ
-     70 caractères; cartes, grilles et tableaux gardent plus de
-     largeur. Sans effet sur les autres pages du gabarit.
-     ============================================================ */
-  .recherche{--max:66rem;--colonne:44rem;}
-  .recherche .section > .lead,.recherche .section > .body,.recherche .section > p,
-  .recherche .verses,.recherche .points,.recherche .questions,
-  .recherche .sommaire,.recherche .sources,.recherche .mots-index,.recherche .mots-legende{
-    max-width:var(--colonne);margin-left:auto;margin-right:auto;
-  }
-  .recherche .lead{font-size:1.12em;}
-  .recherche .verse__text::before{content:"\00AB\00A0";}
-  .recherche .verse__text::after{content:"\00A0\00BB";}
-  .recherche .renvoi__desc,.recherche .theme__part p{font-size:1.04rem;line-height:1.7;}
-  .recherche .nav__links a.actif{color:var(--or-clair);}
-  .recherche .nav__links a.actif::after{transform:scaleX(1);}
-
-  /* Intertitres du corps (un par texte étudié) */
-  .intertitre{
-    font-family:"Cormorant Garamond",serif;font-weight:600;
-    font-size:clamp(1.55rem,1.2rem + 1vw,2rem);line-height:1.15;color:var(--or-clair);
-    margin:3.4rem 0 1.2rem;padding-top:1.6rem;border-top:1px solid var(--filet);
-    scroll-margin-top:5.5rem;text-wrap:balance;
-  }
-  .intertitre__ref{
-    display:block;margin-bottom:.45rem;
-    font-family:"EB Garamond",serif;font-weight:500;font-size:.46em;
-    letter-spacing:.24em;text-transform:uppercase;color:var(--or);
-  }
-  .recherche .body p.p-cle{margin-top:2.2rem;}
-  .recherche .body p.p-cle > b:first-child{color:var(--or-clair);}
-
-  /* Sommaire local d'une section */
-  .sommaire{margin-bottom:2.2rem;padding:1.15rem 1.3rem 1.3rem;border:1px solid var(--filet);border-radius:8px;
-    background:linear-gradient(180deg,rgba(27,27,27,.6),rgba(18,18,18,.3));}
-  .sommaire__titre{margin:0 0 .8rem !important;font-size:.74rem;letter-spacing:.24em;text-transform:uppercase;color:var(--or);text-align:left !important;}
-  .sommaire ol{list-style:none;margin:0;padding:0;counter-reset:s;
-    display:grid;gap:.55rem;grid-template-columns:repeat(auto-fill,minmax(12.5rem,1fr));}
-  .sommaire li{counter-increment:s;}
-  .sommaire a{position:relative;display:flex;flex-direction:column;height:100%;
-    padding:.55rem .8rem .6rem 2.3rem;border:1px solid var(--filet);border-radius:6px;
-    color:var(--encre);line-height:1.3;transition:border-color .25s,background .25s;}
-  .sommaire a::before{content:counter(s);position:absolute;left:.8rem;top:.5rem;
-    font-family:"Cormorant Garamond",serif;font-weight:600;font-size:1.15rem;color:var(--or);}
-  .sommaire a:hover{border-color:var(--or);background:rgba(232,132,60,.07);}
-  .sommaire__ref{font-size:.68rem;letter-spacing:.16em;text-transform:uppercase;color:var(--or);}
-  .sommaire__lib{font-size:1.02rem;}
-
-  /* Sources repliables : le niveau reste visible */
-  .sources{margin-bottom:2.6rem;border:1px solid var(--filet);border-radius:8px;background:rgba(18,18,18,.35);}
-  .sources > summary{
-    cursor:pointer;list-style:none;display:flex;align-items:center;gap:.8rem;
-    padding:.85rem 1.2rem;font-size:1rem;color:var(--encre-doux);
-  }
-  .sources > summary::-webkit-details-marker{display:none;}
-  .sources > summary::after{content:"+";margin-left:auto;font-size:1.4rem;line-height:1;color:var(--or);}
-  .sources[open] > summary::after{content:"\2212";}
-  .sources > summary:hover{color:var(--encre);}
-  .sources__niveau{
-    flex:none;padding:.18rem .7rem;border-radius:999px;background:var(--or);color:var(--nuit);
-    font-size:.72rem;font-weight:600;letter-spacing:.16em;text-transform:uppercase;
-  }
-  .sources__corps{padding:0 1.2rem 1.2rem;}
-  .sources__corps p{font-size:1rem;line-height:1.65;color:var(--encre-doux);text-align:justify;hyphens:auto;}
-  .sources .table-wrap{margin-top:1rem;}
-  .sources .mots{min-width:0;}
-
-  /* Mots-clés : une carte par mot (fiche de dictionnaire) */
-  .mots-index{display:flex;flex-wrap:wrap;justify-content:center;gap:.5rem;margin-bottom:1rem;}
-  .mots-index a{padding:.3rem .9rem;border:1px solid var(--filet-fort);border-radius:999px;
-    font-size:.95rem;color:var(--encre);transition:border-color .25s,color .25s;}
-  .mots-index a:hover{border-color:var(--or);color:var(--or-clair);}
-  .mots-legende{margin-bottom:2rem !important;font-size:.92rem;font-style:italic;color:var(--encre-doux);text-align:center !important;}
-  .mots-cartes{display:grid;gap:1.4rem;}
-  .mot{
-    display:grid;gap:1rem 2.2rem;align-content:start;padding:1.5rem 1.6rem;
-    border:1px solid var(--filet);border-left:3px solid var(--or);border-radius:0 8px 8px 0;
-    background:linear-gradient(180deg,rgba(27,27,27,.6),rgba(18,18,18,.35));scroll-margin-top:5.5rem;
-  }
-  @media (min-width:56rem){
-    .mot{grid-template-columns:15rem 1fr;grid-template-rows:auto auto 1fr;}
-    .mot__champ{grid-column:2;grid-row:1 / span 3;}
-  }
-  .mot__fr{margin:0;font-family:"Cormorant Garamond",serif;font-weight:600;font-size:1.75rem;line-height:1.15;color:var(--or-clair);}
-  .mot__translit{margin:.25rem 0 0 !important;font-family:"Cormorant Garamond",serif;font-style:italic;font-size:1.3rem;color:var(--feuille);}
-  .mot__sens{margin:0 !important;font-size:1rem;line-height:1.5;color:var(--encre);}
-  .mot__label{display:block;margin-bottom:.2rem;font-size:.7rem;letter-spacing:.2em;text-transform:uppercase;color:var(--or);}
-  .mot__champ{margin:0 !important;font-size:1.04rem;line-height:1.72;color:var(--encre-doux);text-align:justify;hyphens:auto;}
-  .mot__trad{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:.4rem;align-self:start;}
-  .mot__trad li{padding:.15rem .55rem;border:1px solid var(--filet);border-radius:4px;font-size:.86rem;color:var(--encre-doux);}
-  .mot__trad b{margin-right:.3rem;font-size:.86em;font-weight:600;letter-spacing:.04em;color:var(--or);}
-  .mot__trad li.ecart{border-color:var(--or);background:rgba(232,132,60,.12);color:var(--encre);}
-  @media (max-width:560px){.mot{padding:1.2rem 1.1rem;}}
-
-  /* Texte et marge : une colonne sur petit écran (ordre de lecture du balisage);
-     sur grand écran, texte à gauche (~75 caractères), marge à droite
-     (versets, détails, sommaire), collante quand elle accompagne un long texte. */
-  .recherche .grille{max-width:var(--colonne);margin:0 auto;}
-  .sommaire a.actif{border-color:var(--or);background:rgba(232,132,60,.13);}
-  .marge__titre{
-    margin:0 0 1.2rem !important;font-size:.8rem;letter-spacing:.2em;
-    text-transform:uppercase;color:var(--or);
-  }
-
-  /* État du texte, Structure et grammaire : variantes en fiches (comme .mot), témoins
-     et observations entre filets, plan à gouttière de références. Ces blocs, chargés
-     de translittérations, sont alignés à gauche : pas de rivières. */
-  h3.marge__titre{font-family:inherit;font-weight:500;line-height:1.4;}
-  h3.marge__titre:not(:first-child){margin-top:2.6rem !important;}
-  .critique{max-width:var(--colonne,46rem);margin:0 auto;}  /* sermon-series : section sans grille */
-  .grille--apparat > .grille__texte + .grille__marge{margin-top:2.6rem;}  /* une colonne : la marge suit le texte */
-  .grille--apparat > .grille__texte{padding-top:1.2rem;}
-  .grille--apparat .lead,.critique .lead{text-align:left;}
-  .rangs dd,.temoins li,.encadre p,.section .plan p,.observations dd{
-    margin:0;text-align:left;-webkit-hyphens:auto;hyphens:auto;overflow-wrap:break-word;text-wrap:pretty;
-  }
-  .variante{padding:1.2rem 1.5rem .5rem;border:1px solid var(--filet);border-left:3px solid var(--or);
-    border-radius:0 8px 8px 0;background:linear-gradient(180deg,rgba(27,27,27,.6),rgba(18,18,18,.35));}
-  .variante + .variante{margin-top:1.3rem;}
-  .variante__ref,.observations dt{font-family:"Cormorant Garamond",serif;font-weight:600;line-height:1.2;color:var(--or-clair);}
-  .variante__ref{margin:0 0 .6rem;font-size:1.45rem;}
-  .rangs{margin:0;}
-  .rangs > div{display:grid;grid-template-columns:5.6rem minmax(0,1fr);column-gap:1.2rem;padding:.75rem 0;border-top:1px solid var(--filet);}
-  .rangs dt{padding-top:.3rem;}
-  .rangs dd{font-size:.9em;line-height:1.7;color:var(--encre-doux);}
-  .rangs .rangs__portee{color:var(--encre);}
-  .temoins{list-style:none;margin:0 0 2.2rem;padding:0;border-bottom:1px solid var(--filet);}
-  .temoins li{padding:.75rem 0;border-top:1px solid var(--filet);font-size:.9em;line-height:1.62;color:var(--encre-doux);}
-  .encadre{padding:1.15rem 1.3rem 1.3rem;border:1px solid var(--filet);border-radius:8px;
-    background:linear-gradient(180deg,rgba(27,27,27,.6),rgba(18,18,18,.3));}
-  .encadre .marge__titre{margin-bottom:.7rem !important;}
-  .encadre p{font-size:.9em;line-height:1.65;color:var(--encre-doux);}
-  /* Plan : références en gouttière, un filet et un losange par mouvement, le marqueur sous son titre */
-  .plan{--gouttiere:9.6rem;--ecart:1.3rem;list-style:none;margin:0;padding:0;}
-  .plan li{position:relative;display:grid;grid-template-columns:var(--gouttiere) minmax(0,1fr);column-gap:var(--ecart);}
-  .plan li::before{content:"";position:absolute;left:calc(var(--gouttiere) + var(--ecart) - .22rem);top:.62rem;
-    width:.45rem;height:.45rem;background:var(--or);transform:rotate(45deg);}
-  .section .plan .plan__ref{padding-top:.05rem;text-align:right;font-family:"Cormorant Garamond",serif;font-weight:600;
-    font-size:1.25rem;line-height:1.2;color:var(--or-clair);}
-  .plan__ref span{white-space:nowrap;}
-  .plan__corps{padding:0 0 1.6rem 1.5rem;border-left:1px solid var(--filet-fort);}
-  .plan li:last-child .plan__corps{padding-bottom:.2rem;}
-  .plan li:first-child,.plan li:first-child .plan__corps{border-image:linear-gradient(transparent .7rem,var(--filet-fort) 0) 1;}
-  .section .plan .plan__titre{margin-bottom:.55rem;font-family:"Cormorant Garamond",serif;font-weight:600;
-    font-size:1.3rem;line-height:1.3;color:var(--encre);text-wrap:balance;}
-  .section .plan .plan__marqueur{font-size:.9em;line-height:1.62;color:var(--encre-doux);}
-  .rangs dt,.plan__marqueur .mot__label{font-size:.8rem;}
-  .observations{margin:0;}
-  .observations > div + div{margin-top:1.4rem;padding-top:1.3rem;border-top:1px solid var(--filet);}
-  .observations dt{margin-bottom:.4rem;font-size:1.25rem;}
-  .observations dd{font-size:.9em;line-height:1.72;color:var(--encre-doux);}
-  @media (max-width:35rem){
-    .rangs > div{grid-template-columns:1fr;}
-    .rangs dt{padding-top:0;}
-    .variante{padding:1rem 1.1rem .4rem;}
-    .plan li{display:block;padding:0 0 1.4rem 1.3rem;border-left:1px solid var(--filet-fort);}
-    .plan li:last-child{padding-bottom:.2rem;}
-    .plan li::before{left:-.25rem;top:.45rem;}
-    .section .plan .plan__ref{margin-bottom:.25rem;text-align:left;}
-    .plan__corps,.plan li:last-child .plan__corps{padding:0;border:0;}
-  }
-  @media (min-width:72rem){
-    .recherche{--max:min(96vw,100rem);--large:96rem;}
-    /* Sections à grille : l'exergue, l'index et la légende s'alignent sur la grille */
-    .recherche .section > .lead,.recherche .mots-index,.recherche .mots-legende{max-width:var(--large);}
-    .recherche .mots-index{justify-content:flex-start;}
-    .recherche .mots-legende{text-align:left !important;}
-    .recherche .grille{
-      max-width:var(--large);display:grid;align-items:start;
-      grid-template-columns:minmax(0,48rem) minmax(18rem,1fr);
-      grid-template-rows:auto 1fr;grid-template-areas:"tete marge" "texte marge";
-      column-gap:clamp(2.5rem,4vw,4.5rem);
-    }
-    .recherche .grille--apparat{grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);}
-    .grille--apparat > .grille__texte + .grille__marge{margin-top:0;}
-    .grille__tete{grid-area:tete;}
-    .grille__texte{grid-area:texte;}
-    .grille__marge{grid-area:marge;}
-    .grille__marge > :first-child{margin-top:0;}
-    .grille__marge--collante{
-      position:sticky;top:5.5rem;max-height:calc(100vh - 7rem);
-      overflow-y:auto;scrollbar-width:thin;
-    }
-    .grille__marge .sommaire ol{grid-template-columns:1fr;}
-    .recherche .mots-cartes{max-width:var(--large);margin:0 auto;grid-template-columns:1fr 1fr;}
-    .recherche .mot{grid-template-columns:1fr;grid-template-rows:none;}
-    .recherche .mot__champ{grid-column:auto;grid-row:auto;}
-    .recherche .renvois{max-width:var(--large);margin-left:auto;margin-right:auto;grid-template-columns:repeat(3,1fr);}
-    /* Thèmes : trois fiches par rangée, volets empilés (lignes d'environ 60 caractères) */
-    .recherche .themes{max-width:var(--large);margin:0 auto;display:grid;gap:1.6rem;grid-template-columns:repeat(3,1fr);}
-    .recherche .themes .theme + .theme{margin-top:0;}
-    .recherche .themes .theme__grid{grid-template-columns:1fr;}
-    .recherche .themes .theme__title{align-items:baseline;line-height:1.25;}
-    .recherche .questions{max-width:var(--large);grid-template-columns:1fr 1fr;column-gap:3.5rem;}
-  }
-</style>
 <!-- SS:HEAD:START -->
 <link rel="stylesheet" href="../../../assets/nav.css">
+<link rel="stylesheet" href="../../assets/evangile.css">
 <!-- SS:HEAD:END -->
 </head>
-<body class="recherche">
+<body class="ev-leaf">
 <!-- SS:BAR:START -->
-<a class="ss-skip" href="#hero">Aller au contenu</a>
+<a class="ss-skip" href="#contenu">Aller au contenu</a>
 <nav class="ss-bar" aria-label="Navigation du site">
   <div class="ss-bar__in">
     <a class="ss-bar__brand" href="../../../index.html" aria-label="Sola Scriptura : accueil du site">
@@ -720,15 +43,18 @@
   </div>
 </nav>
 <!-- SS:BAR:END -->
-<div class="grain" aria-hidden="true"></div>
-<div class="vignette" aria-hidden="true"></div>
-<div class="progress" id="progress" aria-hidden="true"></div>
-
-<header class="nav" id="nav">
-  <div class="nav__progress" id="navProgress" aria-hidden="true"></div>
-  <a class="nav__brand" href="#hero">Marc 16</a>
-  <nav class="nav__links" aria-label="Sections"><a href="#contexte">Contexte</a><a href="#arriere-plan">Arrière-plan</a><a href="#texte">Texte</a><a href="#structure">Structure</a><a href="#mots-cles">Mots-clés</a><a href="#commentateurs">Commentateurs</a><a href="#renvois">Parallèles</a><a href="#themes">Thèmes</a><a href="#reflexion">Réflexion</a></nav>
-</header>
+<div class="ev-progress" aria-hidden="true"></div>
+<div class="ev-subbar" role="region" aria-label="Navigation de l'étude">
+  <div class="ev-subbar__in">
+    <a class="ev-subbar__brand" href="#hero">Marc 16</a>
+    <div class="ev-subbar__group">
+      <button class="ev-btn ev-btn--compact ev-subbar__toc-btn" type="button" data-ev-open-dialog="ev-toc-dialog">Plan (9)</button>
+      <button class="ev-btn ev-btn--compact" type="button" data-ev-open-dialog="ev-chapters-dialog">Chapitres</button>
+      <a class="ev-btn ev-btn--compact" href="Recherche-MacArthur-Marc-16.pdf" target="_blank" rel="noopener">PDF</a>
+      <a class="ev-btn ev-btn--compact" href="Recherche-MacArthur-Marc-16.md">MD</a>
+    </div>
+  </div>
+</div>
 
 <!-- SS:CRUMB:START -->
 <nav class="ss-crumb" aria-label="Fil d'Ariane">
@@ -744,65 +70,137 @@
 </nav>
 <!-- SS:CRUMB:END -->
 
-<main>
-  <section class="hero" id="hero">
-    <div class="hero__frame" aria-hidden="true"></div>
-    <p class="hero__kicker">Recherche · <span style="white-space:nowrap">Marc 16</span></p>
-    <h1 class="hero__title">La résurrection au tombeau vide et la finale de l'Évangile selon Marc</h1>
-    <div class="ornament" aria-hidden="true"><span>◆</span></div>
-    <p class="hero__verse"><span class="q">«</span>&nbsp;Il leur dit: Ne vous épouvantez pas; vous cherchez Jésus de Nazareth, qui a été crucifié; il est ressuscité, il n’est point ici; voici le lieu où on l’avait mis.&nbsp;<span class="q">»</span></p>
-    <p class="hero__ref">Marc 16.6 · NEG</p>
-    <p class="hero__series">Série : <b>L'Évangile selon Marc</b></p>
-    <p class="hero__meta">Recherche exégétique · 5 décembre 2026 · André-Guy Bruneau</p>
-    <div class="scrollcue" aria-hidden="true">↓</div>
-  </section>
+<div class="ev-shell">
+  <aside class="ev-toc" aria-label="Plan de la recherche">
+    <p class="ev-toc__title">Sections</p>
+    <ul class="ev-toc__list" role="list">
+        <li><a class="ev-toc__link" href="#contexte"><span class="ev-toc__num">01</span><span>Contexte</span></a></li>
+        <li><a class="ev-toc__link" href="#arriere-plan"><span class="ev-toc__num">02</span><span>Arrière-plan</span></a></li>
+        <li><a class="ev-toc__link" href="#texte"><span class="ev-toc__num">03</span><span>Texte</span></a></li>
+        <li><a class="ev-toc__link" href="#structure"><span class="ev-toc__num">04</span><span>Structure</span></a></li>
+        <li><a class="ev-toc__link" href="#mots-cles"><span class="ev-toc__num">05</span><span>Mots-clés</span></a></li>
+        <li><a class="ev-toc__link" href="#commentateurs"><span class="ev-toc__num">06</span><span>Commentateurs</span></a></li>
+        <li><a class="ev-toc__link" href="#renvois"><span class="ev-toc__num">07</span><span>Parallèles</span></a></li>
+        <li><a class="ev-toc__link" href="#themes"><span class="ev-toc__num">08</span><span>Thèmes</span></a></li>
+        <li><a class="ev-toc__link" href="#reflexion"><span class="ev-toc__num">09</span><span>Réflexion</span></a></li>
+    </ul>
+    <div class="ev-toc__formats">
+      <a class="ev-btn ev-btn--compact" href="Recherche-MacArthur-Marc-16.pdf" target="_blank" rel="noopener">PDF</a>
+      <a class="ev-btn ev-btn--compact" href="Recherche-MacArthur-Marc-16.md">Markdown</a>
+    </div>
+  </aside>
 
-<article class="section section--intro reveal" id="contexte">
-<header class="sec-head"><p class="kicker">Le passage</p><h2 class="sec-title">Contexte du passage</h2><p class="ref">Marc 16</p></header>
-<div class="grille"><div class="grille__tete"><p class="lead">Marc 16 couronne l'Évangile du Serviteur souffrant par l'événement décisif de toute l'histoire rédemptrice : la résurrection corporelle de Jésus au matin du premier jour de la semaine (16.1-⁠8), suivie dans la tradition manuscrite ultérieure par la finale longue (16.9-⁠20) placée entre crochets dans la NEG79. En huit versets d'une concision saisissante, Marc clôt la démonstration ouverte dès 1.1 (« Évangile de Jésus-Christ, Fils de Dieu ») : la tombe vide, l'annonce angélique et la stupeur émerveillée des femmes valident définitivement l'identité divine du Crucifié (41-⁠84, 41-⁠85).</p></div><aside class="grille__marge"><div class="verses"><figure class="verse"><p class="verse__text">Lorsque le sabbat fut passé, Marie de Magdala, Marie, mère de Jacques, et Salomé, achetèrent des aromates, afin d’aller embaumer Jésus.</p><cite class="verse__ref">Marc 16.1 · NEG</cite></figure><figure class="verse"><p class="verse__text">Le premier jour de la semaine, elles se rendirent au sépulcre, de grand matin, comme le soleil venait de se lever.</p><cite class="verse__ref">Marc 16.2 · NEG</cite></figure><figure class="verse"><p class="verse__text">Elles disaient entre elles: Qui nous roulera la pierre loin de l’entrée du sépulcre?</p><cite class="verse__ref">Marc 16.3 · NEG</cite></figure><figure class="verse"><p class="verse__text">Et, levant les yeux, elles aperçurent que la pierre, qui était très grande, avait été roulée.</p><cite class="verse__ref">Marc 16.4 · NEG</cite></figure><figure class="verse"><p class="verse__text">Elles entrèrent dans le sépulcre, virent un jeune homme assis à droite vêtu d’une robe blanche, et elles furent épouvantées.</p><cite class="verse__ref">Marc 16.5 · NEG</cite></figure><figure class="verse"><p class="verse__text">Il leur dit: Ne vous épouvantez pas; vous cherchez Jésus de Nazareth, qui a été crucifié; il est ressuscité, il n’est point ici; voici le lieu où on l’avait mis.</p><cite class="verse__ref">Marc 16.6 · NEG</cite></figure><figure class="verse"><p class="verse__text">Mais allez dire à ses disciples et à Pierre qu’il vous précède en Galilée: c’est là que vous le verrez, comme il vous l’a dit.</p><cite class="verse__ref">Marc 16.7 · NEG</cite></figure><figure class="verse"><p class="verse__text">Elles sortirent du sépulcre et s’enfuirent. La peur et le trouble les avaient saisies; et elles ne dirent rien à personne, à cause de leur effroi.</p><cite class="verse__ref">Marc 16.8 · NEG</cite></figure><figure class="verse"><p class="verse__text">[Jésus, étant ressuscité le matin du premier jour de la semaine, apparut d’abord à Marie de Magdala, de laquelle il avait chassé sept démons.</p><cite class="verse__ref">Marc 16.9 · NEG</cite></figure><figure class="verse"><p class="verse__text">Elle alla en porter la nouvelle à ceux qui avaient été avec lui, et qui s’affligeaient et pleuraient.</p><cite class="verse__ref">Marc 16.10 · NEG</cite></figure><figure class="verse"><p class="verse__text">Quand ils entendirent qu’il vivait, et qu’elle l’avait vu, ils ne le crurent point.</p><cite class="verse__ref">Marc 16.11 · NEG</cite></figure><figure class="verse"><p class="verse__text">Après cela, il apparut, sous une autre forme, à deux d’entre eux qui étaient en chemin pour aller à la campagne.</p><cite class="verse__ref">Marc 16.12 · NEG</cite></figure><figure class="verse"><p class="verse__text">Ils revinrent l’annoncer aux autres, qui ne les crurent pas non plus.</p><cite class="verse__ref">Marc 16.13 · NEG</cite></figure><figure class="verse"><p class="verse__text">Enfin, il apparut aux onze, pendant qu’ils étaient à table; et il leur reprocha leur incrédulité et la dureté de leur cœur, parce qu’ils n’avaient pas cru ceux qui l’avaient vu ressuscité.</p><cite class="verse__ref">Marc 16.14 · NEG</cite></figure><figure class="verse"><p class="verse__text">Puis il leur dit: Allez par tout le monde, et prêchez la bonne nouvelle à toute la création.</p><cite class="verse__ref">Marc 16.15 · NEG</cite></figure><figure class="verse"><p class="verse__text">Celui qui croira et qui sera baptisé sera sauvé, mais celui qui ne croira pas sera condamné.</p><cite class="verse__ref">Marc 16.16 · NEG</cite></figure><figure class="verse"><p class="verse__text">Voici les miracles qui accompagneront ceux qui auront cru: en mon nom, ils chasseront les démons; ils parleront de nouvelles langues;</p><cite class="verse__ref">Marc 16.17 · NEG</cite></figure><figure class="verse"><p class="verse__text">ils saisiront des serpents; s’ils boivent quelque breuvage mortel, il ne leur fera point de mal; ils imposeront les mains aux malades, et les malades seront guéris.</p><cite class="verse__ref">Marc 16.18 · NEG</cite></figure><figure class="verse"><p class="verse__text">Le Seigneur, après leur avoir parlé, fut enlevé au ciel, et il s’assit à la droite de Dieu.</p><cite class="verse__ref">Marc 16.19 · NEG</cite></figure><figure class="verse"><p class="verse__text">Et ils s’en allèrent prêcher partout. Le Seigneur travaillait avec eux, et confirmait la parole par les miracles qui l’accompagnaient.]</p><cite class="verse__ref">Marc 16.20 · NEG</cite></figure></div></aside><div class="grille__texte"><div class="body"><p>Selon l'introduction de la <i>MacArthur Study Bible</i>, Jean Marc écrit vers les années 50 pour un public païen romain en s'appuyant sur la prédication de l'apôtre Pierre. Cette destination explique à la fois la rapidité nerveuse de tout le livre (qui s'ouvre brusquement au baptême de Jésus sans récit d'enfance, 1.1-⁠9) et l'accent particulier du verset 7 (« allez dire à ses disciples et à Pierre »), parole de restauration personnelle adressée à l'apôtre qui venait de renier trois fois son Maître en 14.66-⁠72 (41-⁠84). Comme le relève MacArthur, Marc ne cherche pas à épuiser les apparitions post-pascales largement développées par Matthieu, Luc et Jean : il lui suffit d'établir le fait historique de la résurrection et de laisser son lecteur dans l'émerveillement qui ponctue tout son Évangile (41-⁠84, 41-⁠85).</p><p>Le genre est celui du récit évangélique de la résurrection, d'une sobriété remarquable : aucun des quatre évangélistes ne décrit le phénomène même de la résurrection, demeuré invisible et surnaturel comme la création, mais tous attestent les faits historiques vérifiables qui le prouvent (41-⁠84). Les versets 9 à 20 relèvent en outre d'un cas majeur de critique textuelle néotestamentaire, où les preuves externes et internes convergent pour distinguer le texte autographe de Marc (16.1-⁠8) d'un sommaire postérieur compilé à partir des autres Évangiles et des Actes (41-⁠85). L'interprétation doit donc respecter rigoureusement la frontière entre les versets 1 à 8 (texte inspiré de Marc) et les versets 9 à 20 (appendice ancien dont les vérités confirmées ailleurs dans l'Écriture ne fondent aucune doctrine propre hors des passages incontestés).</p><p>Les bornes du chapitre s'ouvrent immédiatement après le repos du sabbat juif (samedi soir après 18 h, 16.1), reprenant les mêmes femmes laissées en observation devant le tombeau en 15.47, et s'achèvent dans les plus anciens manuscrits au verset 8 sur leur fuite silencieuse et émerveillée au matin de Pâques, avant que la tradition manuscrite postérieure ne prolonge le chapitre jusqu'à l'ascension et la mission apostolique (16.9-⁠20).</p></div></div></div>
-</article>
-<div class="divider" aria-hidden="true"><span>◆</span></div>
-<article class="section reveal" id="arriere-plan">
-<header class="sec-head"><p class="kicker">Monde du texte</p><h2 class="sec-title">Arrière-plan historique et culturel</h2><p class="ref">Marc 16</p></header>
-<div class="grille"><div class="grille__texte"><p class="lead">Le récit s'ouvre « lorsque le sabbat fut passé » (16.1). Comme le rappelle MacArthur, le calendrier juif comptait les jours d'un coucher de soleil à l'autre et ne nommait pas les jours de la semaine autrement que par leur rang après le sabbat : le sabbat prenait fin le samedi vers 18 h, moment où les boutiques rouvraient et où les femmes purent acheter leurs aromates avant de se rendre au tombeau « très tôt le premier jour de la semaine » (dimanche matin, environ douze heures après la clôture du sabbat; 41-⁠84). Dans le comput inclusif juif où toute fraction de jour compte pour un jour, le séjour de Jésus dans le tombeau du vendredi après-midi au dimanche matin accomplit exactement sa promesse répétée de ressusciter « le troisième jour » (Marc 8.31; 9.31; 10.34; 41-⁠84). Ce dimanche matin marque en outre un basculement historique définitif pour le peuple de Dieu : désormais, le premier jour de la semaine devient le jour de rassemblement de l'Église (Actes 20.7; 1 Corinthiens 16.2), désigné à la fin du premier siècle comme « le jour du Seigneur » (Apocalypse 1.10; 41-⁠84).</p><div class="body"><p>Les usages funéraires juifs n'impliquaient pas d'embaumement à l'égyptienne, mais l'application généreuse d'aromates et d'huiles parfumées sur le corps enveloppé de lin pour honorer le défunt et atténuer l'odeur de la décomposition dans un climat chaud (41-⁠84). Joseph d'Arimathée et Nicodème avaient déjà procédé à une première préparation rapide le vendredi soir avant le sabbat (15.46; Jean 19.39), mais les femmes galiléennes, qui avaient observé la mise au tombeau à distance (15.47) et s'étaient abstenues de tout déplacement et de tout contact avec un mort durant le sabbat, reviennent accomplir ce dernier geste d'affection (41-⁠84). Leur souci pratique en chemin (« Qui nous roulera la pierre ? », 16.3) s'explique par la taille de la lourde dalle circulaire scellant l'entrée basse du tombeau taillé dans le roc; elles ignorent d'ailleurs complètement que les chefs juifs ont obtenu de Pilate, le samedi même, une garde romaine et un sceau officiel sur la pierre (Matthieu 27.62-⁠66; 41-⁠84).</p><p>Sur le plan de l'histoire du texte biblique (au cœur de 41-⁠85), la question de Marc 16.9-⁠20 s'éclaire par les conditions de copie manuscrite avant l'invention de l'imprimerie vers 1500. Durant les IIe et IIIe siècles, malgré les persécutions visant à détruire les chrétiens et leurs Écritures, des copies sur papyrus circulèrent très tôt (comme le papyrus P52 daté de 100-⁠150, les papyrus Bodmer de 175-⁠225 et Chester Beatty vers 200). Après la légalisation du christianisme sous Constantin vers 325, les grands codex reliés se multiplièrent, notamment les codex Vaticanus (vers 325) et Sinaiticus (vers 350), accompagnés plus tard de milliers de témoins grecs, de 8 000 copies de la Vulgate latine (382-⁠405), de plus de 350 copies syriaques et de 32 000 citations chez les Pères anténicéens. C'est dans ce cadre que des copistes anciens, déconcertés par la clôture abrupte de 16.8, virent circuler dès le IIe siècle une finale courte et une finale longue afin de donner à l'Évangile une conclusion plus attendue (41-⁠85).</p></div></div><aside class="grille__marge"><p class="marge__titre">Trois détails échappent au lecteur moderne.</p><ul class="points"><li><b>Le lever du soleil et la topographie de Jérusalem (16.2).</b> Marc situe l'arrivée des femmes « de grand matin, comme le soleil venait de se lever » (16.2), alors que Jean 20.1 mentionne Marie de Magdala venue « alors qu'il faisait encore obscur ». MacArthur relève deux facteurs historiques et géographiques parfaitement naturels : le mont des Oliviers domine le flanc oriental de Jérusalem, créant une pénombre dans la ville même lorsque l'aube rougeoie déjà au-dessus de la crête; de plus, Marie de Magdala, partie en tête dans la pénombre, arrive la première, voit la pierre déplacée et court avertir Pierre et Jean, tandis que les autres femmes arrivent peu après au lever du soleil (41-⁠84).</li><li><b>La fiabilité exceptionnelle de la transmission du Nouveau Testament (16.9-⁠20).</b> Dans son exposition de 16.9-⁠20, MacArthur compare les 25 000 manuscrits anciens du Nouveau Testament (dont environ 5 600 manuscrits grecs) aux textes classiques les mieux attestés de l'Antiquité : 643 manuscrits pour l'<i>Iliade</i> d'Homère (le plus ancien du XIIIe siècle apr. J.-C.), 10 pour la <i>Guerre des Gaules</i> de César (mille ans d'écart), 8 pour Hérodote et 8 pour Thucydide (mille trois cents ans d'écart). Cette abondance exceptionnelle, jointe aux quelque 19 000 citations évangéliques des Pères, permet selon A. T. Robertson de reconstituer le texte original avec plus de 99,9 % d'exactitude et d'identifier précisément les ajouts tardifs tels que 16.9-⁠20 (41-⁠85).</li><li><b>Les deux témoins angéliques dans le tombeau (16.5-⁠6).</b> Alors que Marc (comme Matthieu) focalise son récit sur le seul « jeune homme vêtu d'une robe blanche » qui prend la parole, Luc 24.4 et Jean 20.12 précisent que deux anges se manifestèrent en vêtements resplendissants, se tenant ensuite à la tête et aux pieds de la dalle funéraire. MacArthur note que cette présence de deux messagers célestes satisfait le principe biblique de Deutéronome 19.15, selon lequel toute vérité est établie sur la déposition de deux témoins (41-⁠84).</li></ul></aside></div>
-</article>
-<div class="divider" aria-hidden="true"><span>◆</span></div>
-<article class="section reveal" id="texte">
-<header class="sec-head"><p class="kicker">Établir le texte</p><h2 class="sec-title">État du texte</h2><p class="ref">Marc 16</p></header>
-<div class="grille grille--apparat"><div class="grille__tete"><p class="lead">Les variantes qui touchent le sens, la leçon que suit la NEG79 et leur portée, puis les témoins consultés et la numérotation.</p></div><div class="grille__texte"><h3 class="marge__titre">Variantes</h3><section class="variante"><h4 class="variante__ref">Marc 16.8-⁠20 (Finale longue et finale courte)</h4><dl class="rangs"><div><dt class="mot__label">Leçons</dt><dd>L'apparat SBLGNT sur Marc 16.8 enregistre la coupure majeure exactement après <i>ephobounto gar</i> : Westcott-Hort (WH) et NA28 terminent le texte authentique de Marc en 16.8 (et mettent 16.9-⁠20 entre doubles crochets dans SBLGNT et Nestle 1904), tandis que Tregelles et le texte byzantin RP 2005 (suivis par l'Église orthodoxe 1904 et les Textus Receptus 1550 et 1894) ajoutent 16.9-⁠20, et que l'apparat SBLGNT signale en outre la présence combinée de la finale intermédiaire (courte) et de 16.9-⁠20 dans la NIV. Comme le documente MacArthur dans 41-⁠85, les deux plus importants codex grecs anciens, le Codex Vaticanus (vers 325) et le Codex Sinaiticus (vers 350), se terminent tous deux en 16.8; au IVe siècle, Eusèbe et Jérôme attestent que la quasi-totalité des manuscrits grecs s'arrêtent au verset 8, même si des finales ajoutées circulaient déjà tôt (Justin Martyr, Tatien et Irénée entre 150 et 200, ce dernier citant le verset 19). Une finale courte s'est également greffée après le verset 8 (« Mais elles annoncèrent brièvement aux compagnons de Pierre... », reprise entre crochets dans la NBS après 16.20).</dd></div><div><dt class="mot__label">NEG79</dt><dd>La NEG79 place l'ensemble des versets 9 à 20 entre crochets (« [Jésus, étant ressuscité... par les miracles qui l'accompagnaient.] »), tout comme la S21 et la NBS (qui ajoute de surcroît la finale courte entre crochets à la suite de 16.20); la LSG et la Darby impriment 16.9-⁠20 sans crochets. MacArthur expose longuement en 41-⁠84 et 41-⁠85 que les preuves externes et internes (transition brisée entre 16.8 et 16.9, participe masculin sans antécédent, présentation tardive de Marie de Magdala déjà citée trois fois, apparitions à Jérusalem après la promesse de la Galilée, omission de Pierre, 18 mots étrangers au vocabulaire de Marc, titre « Seigneur Jésus » inédit chez Marc, et caractère de compilation tirée des autres Évangiles et des Actes) établissent que Marc a volontairement terminé son Évangile au verset 8.</dd></div><div><dt class="mot__label">Portée</dt><dd class="rangs__portee">Portée exégétique et méthodologique considérable, sans menace pour la foi chrétienne : aucun dogme fondamental ne dépend de 16.9-⁠20 (la résurrection, les apparitions, la Grande Commission et l'ascension sont pleinement attestées dans des passages incontestés), mais on ne doit pas fonder sur 16.17-⁠18 une pratique normative de manipulation de serpents ou d'ingestion de poison (41-⁠85). Surtout, l'arrêt authentique en 16.8 préserve l'intention littéraire propre de Marc : laisser le lecteur dans l'émerveillement révérenciel devant le Ressuscité.</dd></div></dl></section><section class="variante"><h4 class="variante__ref">Marc 16.4 et 16.8 (Variantes mineures dans 16.1-⁠8)</h4><dl class="rangs"><div><dt class="mot__label">Leçons</dt><dd>En 16.4, le parfait passif <i>apokekylistai</i> (« a été roulée loin de », SBLGNT, NA28, texte byzantin RP) alterne avec <i>anakekylistai</i> (« a été roulée en haut / déplacée », Westcott-Hort, Tregelles). En 16.8, SBLGNT, WH, Tregelles et NA28 lisent la conjonction causale <i>eichen gar autas</i> (« car le tremblement... les tenait »), alors que RP, Église orthodoxe 1904 et les Textus Receptus lisent <i>de</i>; les Textus Receptus (1550 et 1894) ajoutent également l'adverbe <i>tachy</i> (« promptement ») avant <i>ephygon</i> (« elles s'enfuirent »).</dd></div><div><dt class="mot__label">NEG79</dt><dd>En 16.4, la NEG79 rend « avait été roulée » (comme LSG, S21, Darby et NBS); en 16.8, elle omet « promptement » conformément au texte critique et traduit « La peur et le trouble les avaient saisies », sans conjonction apparente en tête de phrase.</dd></div><div><dt class="mot__label">Portée</dt><dd class="rangs__portee">Variantes strictement stylistiques sans aucun effet sur le sens historique ou théologique du récit.</dd></div></dl></section><section class="variante"><h4 class="variante__ref">Marc 16.19-⁠20 (Variantes internes à la finale longue)</h4><dl class="rangs"><div><dt class="mot__label">Leçons</dt><dd>Au verset 19, SBLGNT, Westcott-Hort (entre doubles crochets), Tregelles et NA28 lisent le titre double <i>ho men oun kyrios Iēsous</i> (« le Seigneur Jésus »), tandis que le texte byzantin RP 2005, l'Église orthodoxe 1904, Tischendorf et les Textus Receptus 1550/1894 omettent <i>Iēsous</i> (« le Seigneur »). Au verset 20, SBLGNT, WH, Tregelles et NA28 (ainsi que Nestle 1904 et Tischendorf) omettent <i>Amēn</i> après <i>sēmeiōn</i> (WH 1881 poursuivant ensuite avec la finale courte, <i>Panta de ta parēngelmena...</i>), alors que RP, l'Église orthodoxe 1904 et les Textus Receptus 1550 et 1894 ajoutent l'acclamation liturgique <i>Amēn</i>.</dd></div><div><dt class="mot__label">NEG79</dt><dd>En 16.19, la NEG79 (comme LSG, S21 et Darby) suit la leçon courte « Le Seigneur », alors que la NBS traduit « Le Seigneur Jésus » d'après le texte critique (leçon commentée par MacArthur en 41-⁠85 d'après la NASB comme étrangère au style de Marc). En 16.20, les cinq versions françaises omettent « Amen » à la fin de la finale longue (seule la finale courte ajoutée entre crochets en NBS se clôt par « Amen »).</dd></div><div><dt class="mot__label">Portée</dt><dd class="rangs__portee">Ces divergences internes confirment la fluidité textuelle caractéristique d'un appendice ajouté après coup; l'usage du titre « Seigneur Jésus » en 16.19 dans le texte critique constitue précisément l'un des indices stylistiques relevés par MacArthur contre l'authenticité marcienne de 16.9-⁠20 (41-⁠85).</dd></div></dl></section></div><div class="grille__marge"><h3 class="marge__titre">Témoins consultés</h3><ul class="temoins" role="list"><li>grec : SBLGNT et son apparat (sblgntapp_Mark.txt), vérifiés sur l'ensemble des versets 1 à 20</li><li>éditions grecques comparées dans verses_data.json (Nestle 1904, Westcott-Hort 1881, Tischendorf 8e éd., texte byzantin RP 2005, Église orthodoxe grecque 1904, Textus Receptus de Scrivener 1894 et Stephanus 1550)</li><li>témoins manuscrits et patristiques tels que documentés dans sblgntapp_Mark.txt et dans le sermon 41-⁠85</li><li>versions françaises NEG79, LSG, S21, Darby et NBS vérifiées mot pour mot</li></ul><div class="encadre"><h3 class="marge__titre">Numérotation</h3><p>Les cinq versions françaises et le SBLGNT numérotent de 16.1 à 16.20, mais avec une démarcation critique majeure après 16.8 : le SBLGNT et Nestle 1904 encadrent 16.9-⁠20 de doubles crochets (⟦...⟧ / [[...]]), la NEG79 et la S21 les encadrent de crochets simples [...], la LSG et la Darby les impriment sans crochets, et la NBS place entre crochets la finale longue (16.9-⁠20) suivie immédiatement, entre crochets également, de la finale courte à la fin de 16.20.</p></div></div></div>
-</article>
-<div class="divider" aria-hidden="true"><span>◆</span></div>
-<article class="section reveal" id="structure">
-<header class="sec-head"><p class="kicker">Lire le texte</p><h2 class="sec-title">Structure et grammaire</h2><p class="ref">Marc 16</p></header>
-<div class="grille grille--apparat"><div class="grille__tete"><p class="lead">Le plan de la péricope, appuyé sur les marqueurs du texte, puis les observations grammaticales qui portent le sens.</p></div><div class="grille__texte"><h3 class="marge__titre">Plan de la péricope</h3><ol class="plan" role="list"><li><p class="plan__ref"><span>Marc</span> <span>16.1-⁠4</span></p><div class="plan__corps"><p class="plan__titre">Le témoignage du tombeau vide : venue des femmes au matin du premier jour et découverte de la très grande pierre déjà roulée</p><p class="plan__marqueur"><span class="mot__label">Marqueur</span> repère chronologique double (« Lorsque le sabbat fut passé », 16.1; « Le premier jour de la semaine, de grand matin, comme le soleil venait de se lever », 16.2), ouvert par l'inquiétude des femmes (16.3) et renversé par le constat visuel <i>theōrousin hoti apokekylistai ho lithos</i> (16.4).</p></div></li><li><p class="plan__ref"><span>Marc</span> <span>16.5-⁠6</span></p><div class="plan__corps"><p class="plan__titre">Le témoignage céleste de l'ange : stupeur des femmes dans le tombeau et proclamation pascale « Il est ressuscité »</p><p class="plan__marqueur"><span class="mot__label">Marqueur</span> entrée dans le sépulcre (<i>eiselthousai eis to mnēmeion</i>, 16.5), apparition du jeune homme en robe blanche et déclaration centrale articulée autour de l'aoriste passif <i>ēgerthē</i> (« il est ressuscité », 16.6).</p></div></li><li><p class="plan__ref"><span>Marc</span> <span>16.7-⁠8</span></p><div class="plan__corps"><p class="plan__titre">Le mandat apostolique et la clôture originale de Marc : promesse du rendez-vous en Galilée (avec mention de Pierre) et fuite silencieuse dans l'émerveillement</p><p class="plan__marqueur"><span class="mot__label">Marqueur</span> conjonction adversative <i>alla</i> (« Mais allez dire à ses disciples et à Pierre », 16.7) suivie de la sortie précipitée et de la clôture abrupte <i>ephobounto gar</i> (« à cause de leur effroi », 16.8).</p></div></li><li><p class="plan__ref"><span>Marc</span> <span>16.9-⁠20</span></p><div class="plan__corps"><p class="plan__titre">La finale longue (appendice ancien entre crochets) : sommaire d'apparitions à Jérusalem, reproche d'incrédulité, envoi missionnaire avec signes et ascension</p><p class="plan__marqueur"><span class="mot__label">Marqueur</span> rupture syntaxique et thématique au verset 9 (<i>Anastas de</i> au masculin singulier reprenant la matinée depuis le début), série de trois apparitions face à l'incrédulité (16.9-⁠14), discours d'envoi (16.15-⁠18) et conclusion solennelle (16.19-⁠20).</p></div></li></ol></div><div class="grille__marge"><h3 class="marge__titre">Observations grammaticales</h3><dl class="observations"><div><dt>Marc 16.2-⁠4</dt><dd>Marc alterne avec précision les aspects verbaux : deux présents historiques vifs (<i>erchontai</i>, « elles viennent », 16.2; <i>theōrousin</i>, « elles observent », 16.4) encadrent l'imparfait <i>elegon</i> (« elles se disaient en chemin », 16.3) qui prolonge leur inquiétude face à la pierre. Au verset 4, le parfait passif <i>apokekylistai</i> (« a été roulée ») indique un événement déjà accompli avant leur arrivée et dont l'effet demeure visible : l'entrée du tombeau est grande ouverte.</dd></div><div><dt>Marc 16.6</dt><dd>La déclaration de l'ange rassemble quatre formes verbales d'une densité remarquable : l'impératif présent négatif <i>Mē ekthambeisthe</i> (« cessez d'être épouvantées »), le participe parfait passif substantivé <i>ton estaurōmenon</i> (« celui qui a été crucifié », marquant l'identité permanente du Crucifié), l'aoriste indicatif passif en un seul mot <i>ēgerthē</i> (« Il a été ressuscité », passif divin souligné par MacArthur dans 41-⁠84 : Dieu le Père l'a relevé des morts), et l'impératif démonstratif <i>ide ho topos</i> (« voici l'endroit où on l'avait mis »).</dd></div><div><dt>Marc 16.7</dt><dd>L'ordre <i>hypagete eipate</i> (« allez, dites ») précise deux destinataires coordonnés : <i>tois mathētais autou kai tō Petrō</i> (« à ses disciples et à Pierre »). L'ajout distinctif de l'article défini et du datif <i>tō Petrō</i> met à part le disciple tombé pour l'assurer de sa réintégration, tandis que le présent actif <i>Proagei</i> (« il vous précède ») et le futur moyen <i>opsesthe</i> (« vous le verrez ») renvoient mot pour mot à la promesse faite par Jésus avant Gethsémané (<i>kathōs eipen hymin</i>, cf. 14.28; 41-⁠84).</dd></div><div><dt>Marc 16.8</dt><dd>La finale originale de Marc s'achève par une construction grammaticale saisissante : après les aoristes d'action rapide (<i>exelthousai ephygon</i>, « sorties, elles s'enfuirent »), l'imparfait <i>eichen gar autas tromos kai ekstasis</i> fait des deux substantifs abstraits (« tremblement et stupeur ») les sujets qui « tenaient » les femmes sous leur emprise. Après la double négation renforcée <i>oudeni ouden eipan</i> (« elles ne dirent absolument rien à personne »), le livre se clôt brusquement sur l'imparfait suivi de la conjonction postpositive <i>ephobounto gar</i> (« car elles étaient saisies d'effroi »), laissant résonner leur stupeur révérencielle (41-⁠84, 41-⁠85).</dd></div><div><dt>Marc 16.9, 14, 19-⁠20</dt><dd>Dans la finale longue, la syntaxe rompt immédiatement avec 16.8 : le participe aoriste masculin singulier <i>Anastas de</i> (« Or, étant ressuscité », 16.9) n'a aucun antécédent masculin dans le verset précédent, dont les sujets étaient les femmes (41-⁠85). On relève ensuite des tournures inhabituelles chez Marc : le plus-que-parfait <i>ekbeblēkei</i> (16.9), le verbe <i>ephanerōthē</i> (« il se manifesta », 16.12, 14), la particule solennelle <i>Ho men oun Kyrios Iēsous ... anelēmphthē</i> (16.19) et les deux génitifs absolus présents <i>tou Kyriou synergountos kai ton logon bebaiountos</i> (16.20), confirmant sur le plan grammatical une main différente (41-⁠85).</dd></div></dl></div></div>
-</article>
-<div class="divider" aria-hidden="true"><span>◆</span></div>
-<article class="section reveal" id="mots-cles">
-<header class="sec-head"><p class="kicker">Vocabulaire</p><h2 class="sec-title">Étude des mots-clés</h2><p class="ref">Cinq mots-clés</p></header>
-<p class="lead">Cinq mots portent le poids théologique du passage. Le sens vient du lexique; les versions montrent des rendus, non le sens.</p><nav class="mots-index" aria-label="Mots étudiés"><a href="#mot-1">épouvantées</a><a href="#mot-2">ressuscité</a><a href="#mot-3">peur</a><a href="#mot-4">trouble</a><a href="#mot-5">effroi</a></nav><p class="mots-legende">Traductions comparées : en relief, les versions qui s'écartent de la NEG79.</p><div class="mots-cartes"><article class="mot" id="mot-1"><header class="mot__tete"><h3 class="mot__fr">épouvantées</h3><p class="mot__translit">exethambēthēsan (ekthambeō)</p></header><p class="mot__sens"><span class="mot__label">Sens littéral</span>être frappé d'une stupeur profonde, saisi d'effroi</p><p class="mot__champ"><span class="mot__label">Lexique · Thayer</span>Thayer note que <i>ekthambeō</i> signifie au transitif « jeter dans la stupeur ou l'effroi » (sens 1) et à l'intransitif « être frappé d'une stupeur intense, être saisi d'émerveillement ou de terreur » (sens 2). Il souligne que dans le Nouveau Testament le verbe n'apparaît qu'au passif et exclusivement chez Marc : émerveillement joyeux devant l'apparition soudaine de Jésus (9.15), effroi intense à Gethsémané joint à <i>adēmonein</i> (14.33), et saisissement devant l'ange au tombeau (16.5-⁠6).<span class="mot__label" style="margin-top:.9rem">Lecture retenue</span>MacArthur définit <i>ekthambeō</i> en 16.5-⁠6 comme une stupeur bouleversante devant une réalité surnaturelle que l'intelligence humaine ne parvient pas à saisir rationnellement : les femmes pénètrent pour la première fois de leur vie dans la présence éclatante d'un messager céleste auprès d'un tombeau ouvert et vide (41-⁠84). Le lexique et l'exposition de MacArthur concordent pleinement.</p><ul class="mot__trad" aria-label="Traductions comparées"><li><b>S21</b> épouvantées</li><li><b>NEG79</b> épouvantées</li><li class="ecart"><b>Darby</b> s’épouvantèrent</li><li><b>LSG</b> épouvantées</li><li class="ecart"><b>NBS</b> effrayées</li></ul></article><article class="mot" id="mot-2"><header class="mot__tete"><h3 class="mot__fr">ressuscité</h3><p class="mot__translit">ēgerthē (egeirō)</p></header><p class="mot__sens"><span class="mot__label">Sens littéral</span>éveiller, relever (passif : il a été relevé / ressuscité)</p><p class="mot__champ"><span class="mot__label">Lexique · Thayer</span>Thayer distingue : (1) éveiller du sommeil (Marc 4.27; 14.42; au figuré Romains 13.11); (2) éveiller du sommeil de la mort, rappeler un mort à la vie (Marc 5.41; Jean 5.21; 1 Corinthiens 15.15-⁠16), très souvent employé au passif à propos de Jésus relevé des morts par la puissance de Dieu (Actes 3.15; Romains 4.24; 8.11).<span class="mot__label" style="margin-top:.9rem">Lecture retenue</span>MacArthur attire l'attention sur la force concentrée de ce mot unique dans la bouche de l'ange en 16.6 : <i>ēgerthē</i>, un seul verbe grec à l'aoriste passif (« Il a été ressuscité »), qui constitue la toute première proclamation céleste de la résurrection et attribue l'acte souverain à Dieu (41-⁠84). Le rendu de la NBS (« il s'est réveillé ») garde la métaphore du sommeil relevée par Thayer, tandis que les quatre autres versions explicitent la résurrection corporelle.</p><ul class="mot__trad" aria-label="Traductions comparées"><li><b>S21</b> est ressuscité</li><li><b>NEG79</b> est ressuscité</li><li><b>Darby</b> est ressuscité</li><li><b>LSG</b> est ressuscité</li><li class="ecart"><b>NBS</b> s'est réveillé</li></ul></article><article class="mot" id="mot-3"><header class="mot__tete"><h3 class="mot__fr">peur</h3><p class="mot__translit">tromos</p></header><p class="mot__sens"><span class="mot__label">Sens littéral</span>tremblement, frémissement physique</p><p class="mot__champ"><span class="mot__label">Lexique · Thayer</span>Thayer définit <i>tromos</i> comme un tremblement ou un frémissement causé par une forte crainte, citant expressément Marc 16.8 ainsi que l'expression fréquente « avec crainte et tremblement » dans les épîtres (1 Corinthiens 2.3; 2 Corinthiens 7.15; Éphésiens 6.5; Philippiens 2.12), héritée de la Septante (Genèse 9.2; Exode 15.16; Psaume 2.11).<span class="mot__label" style="margin-top:.9rem">Lecture retenue</span>En Marc 16.8, la NEG79 et la LSG atténuent légèrement la physicalité du terme en le traduisant par « peur », alors que S21, NBS (« tremblantes ») et Darby (« tremblement ») conservent l'image concrète du corps saisi de frémissement. MacArthur relie <i>tromos</i> à <i>ekstasis</i> et <i>phobeō</i> pour décrire la commotion tout entière qui saisit les femmes au moment où la réalité de la résurrection commence à poindre dans leur esprit (41-⁠84, 41-⁠85).</p><ul class="mot__trad" aria-label="Traductions comparées"><li class="ecart"><b>S21</b> tremblantes</li><li><b>NEG79</b> peur</li><li class="ecart"><b>Darby</b> tremblement</li><li><b>LSG</b> peur</li><li class="ecart"><b>NBS</b> tremblantes</li></ul></article><article class="mot" id="mot-4"><header class="mot__tete"><h3 class="mot__fr">trouble</h3><p class="mot__translit">ekstasis</p></header><p class="mot__sens"><span class="mot__label">Sens littéral</span>déplacement hors de soi, stupeur, émerveillement</p><p class="mot__champ"><span class="mot__label">Lexique · Thayer</span>Thayer distingue trois sens : (1) en grec profane, tout déplacement d'une chose hors de son état normal; (2) un transport de l'esprit hors de son état ordinaire, en particulier l'extase ou le ravissement visionnaire (Actes 10.10; 11.5; 22.17); (3) dans l'Ancien et le Nouveau Testament, la stupeur et l'émerveillement d'une personne jetée dans un état mêlant crainte et admiration devant la grandeur ou la nouveauté d'un événement : Thayer cite explicitement <i>eichen autas tromos kai ekstasis</i> en Marc 16.8 (aux côtés de Marc 5.42; Luc 5.26; Actes 3.10).<span class="mot__label" style="margin-top:.9rem">Lecture retenue</span>MacArthur reprend précisément cette troisième nuance : <i>ekstasis</i> exprime un saisissement transcendant, un état où les femmes sont comme arrachées aux repères ordinaires devant un prodige qui dépasse toute explication humaine (41-⁠84, 41-⁠85). La traduction de la NBS (« stupéfaites ») et de la S21 (« bouleversées ») rejoint étroitement la définition de Thayer et la lecture de MacArthur.</p><ul class="mot__trad" aria-label="Traductions comparées"><li class="ecart"><b>S21</b> bouleversées</li><li><b>NEG79</b> trouble</li><li><b>Darby</b> trouble</li><li><b>LSG</b> trouble</li><li class="ecart"><b>NBS</b> stupéfaites</li></ul></article><article class="mot" id="mot-5"><header class="mot__tete"><h3 class="mot__fr">effroi</h3><p class="mot__translit">ephobounto (phobeō)</p></header><p class="mot__sens"><span class="mot__label">Sens littéral</span>craindre, être saisi de peur ou de stupeur révérencielle</p><p class="mot__champ"><span class="mot__label">Lexique · Thayer</span>Thayer note au passif : (1) être mis en fuite (sens homérique); (2) craindre, être saisi de peur (traduisant très souvent l'hébreu <i>yare</i> dans la Septante), tantôt devant un danger (Thayer classe Marc 16.8 dans ce premier sous-groupe d'alarme), tantôt pour ceux qui sont saisis devant une manifestation surnaturelle ou frappés de stupeur révérencielle (Matthieu 17.6; 27.54; Marc 4.41; 5.15; Luc 5.10; 8.25).<span class="mot__label" style="margin-top:.9rem">Lecture retenue</span>Alors que Thayer range Marc 16.8 parmi les emplois d'alarme, MacArthur lit le dernier verbe de l'Évangile (<i>ephobounto</i>) à la lumière du champ de la stupeur révérencielle que Marc déploie d'un bout à l'autre de son livre (1.22, 27; 2.12; 4.41; 5.15, 33, 42; 6.51; 9.6, 15, 32; 10.24, 32; 11.18; 12.17; 15.5; 16.5) : il ne s'agit pas chez les femmes d'une peur qu'on leur fasse du mal, mais d'une crainte bouleversée et admirative devant l'inexplicable gloire de la résurrection, qui se fond bientôt en « une grande joie » (Matthieu 28.8; 41-⁠84, 41-⁠85). Il est donc juste de signaler ce choix contextuel de MacArthur par rapport au classement plus étroit de Thayer.</p><ul class="mot__trad" aria-label="Traductions comparées"><li class="ecart"><b>S21</b> effrayées</li><li><b>NEG79</b> effroi</li><li class="ecart"><b>Darby</b> avaient peur</li><li><b>LSG</b> effroi</li><li class="ecart"><b>NBS</b> avaient peur</li></ul></article></div>
-</article>
-<div class="divider" aria-hidden="true"><span>◆</span></div>
-<article class="section reveal" id="commentateurs">
-<header class="sec-head"><p class="kicker">Perspective MacArthur</p><h2 class="sec-title">Apports des commentateurs</h2><p class="ref">Marc 16</p></header>
-<div class="grille"><div class="grille__tete"><p class="lead">Les deux derniers sermons de John MacArthur sur l'Évangile selon Marc (41-⁠84 et 41-⁠85, prêchés le 5 juin 2011 au terme de quarante-trois années d'exposition suivie du Nouveau Testament) forment un diptyque indissociable : le premier contemple la gloire historique et salvatrice de la résurrection en Marc 16.1-⁠8; le second aborde de front la question textuelle de Marc 16.9-⁠20 pour affermir la confiance de l'assemblée dans la préservation infaillible des Écritures et montrer pourquoi le verset 8 constitue la conclusion voulue et parfaite de Marc.</p></div><aside class="grille__marge grille__marge--collante"><nav class="sommaire" aria-label="Dans cette section"><p class="sommaire__titre">Dans cette section</p><ol><li><a href="#t1-marc-16-1-8-l-emerveillement-devant-le-tombeau-vide"><span class="sommaire__ref">Marc 16.1-⁠8</span><span class="sommaire__lib">L'émerveillement devant le tombeau vide</span></a></li><li><a href="#t2-marc-16-9-20-critique-textuelle-et-preservation-des-ecritures"><span class="sommaire__ref">Marc 16.9-⁠20</span><span class="sommaire__lib">Critique textuelle et préservation des Écritures</span></a></li><li><a href="#t3-pourquoi-marc-16-8-est-la-finale-parfaite-de-l-evangile"><span class="sommaire__lib">Pourquoi Marc 16.8 est la finale parfaite de l'Évangile</span></a></li></ol></nav><details class="sources"><summary><span class="sources__niveau">Niveau 1</span>Sources de l'exposition : deux sermons Grace to You</summary><div class="sources__corps"><p>Niveau 1 : sermons Grace to You sur Marc 16 (41-⁠84 et 41-⁠85) et introduction de la MacArthur Study Bible</p><div class="table-wrap"><table class="mots"><thead><tr><th scope="col">Code</th><th scope="col">Sermon</th><th scope="col">Passage</th></tr></thead><tbody><tr><th scope="row"><span class="mot-fr">41-84</span></th><td><a href="https://www.gty.org/sermons/41-84" target="_blank" rel="noopener">Amazement at the Empty Tomb</a></td><td>Mc 16.1-⁠8</td></tr><tr><th scope="row"><span class="mot-fr">41-85</span></th><td><a href="https://www.gty.org/sermons/41-85" target="_blank" rel="noopener">The Fitting End to Mark’s Gospel</a></td><td>Mc 16.9-⁠20</td></tr></tbody></table></div></div></details></aside><div class="grille__texte"><div class="body"><h3 class="intertitre" id="t1-marc-16-1-8-l-emerveillement-devant-le-tombeau-vide"><span class="intertitre__ref">Marc 16.1-⁠8</span>L'émerveillement devant le tombeau vide</h3><p>MacArthur ouvre le sermon 41-⁠84 par 1 Corinthiens 15.1-⁠8 et 14-⁠20 pour situer l'enjeu : la résurrection n'est ni un appendice ni un simple détail de l'Évangile, mais l'événement central de la vie de Christ et de toute l'histoire humaine. Sans elle, la croix, la foi et la prédication seraient vaines; par elle, les croyants sont justifiés et reçoivent la promesse unique au christianisme d'une résurrection corporelle, physique et éternelle (41-⁠84). C'est pourquoi l'Église s'est toujours réunie le premier jour de la semaine, devenu « le jour du Seigneur » (Actes 20.7; 1 Corinthiens 16.2; Apocalypse 1.10), marquant la fin définitive du sabbat et de la Pâque de l'Ancienne Alliance (41-⁠84).</p><p>MacArthur souligne que les quatre Évangiles n'ont pas été fabriqués par un comité uniformisant un document unique : leurs différences de perspective dans le choc du matin de Pâques attestent la véracité de témoins oculaires réels dont la providence du Saint-Esprit harmonise parfaitement les récits (41-⁠84). Marc rassemble ainsi trois lignes de preuves décisives en huit versets. Premièrement, le témoignage historique du <i>tombeau vide</i> (16.1-⁠4) : les femmes galiléennes (Marie de Magdala, Marie mère de Jacques, Salomé, rejointes par Jeanne en Luc 24.10) viennent par amour embaumer un corps mort, preuve manifeste qu'elles n'attendaient aucune résurrection. MacArthur harmonise l'aube encore sombre de Jean 20.1 (Marie de Magdala devançant le groupe et courant avertir Pierre et Jean qu'on a enlevé le corps) et le lever du soleil de Marc 16.2 (l'arrivée des autres femmes alors que le mont des Oliviers projette encore son ombre sur la ville). Elles ignorent le sceau et la garde romaine posés le samedi (Matthieu 27.62-⁠66) ainsi que le tremblement de terre et l'ange qui a terrassé les soldats et roulé la pierre (« non pour laisser sortir Jésus, mais pour laisser entrer les femmes », 41-⁠84, trad.). Ni les disciples (qui n'auraient jamais consenti au martyre pour un mensonge), ni les femmes, ni les soldats, ni même le sanhédrin soudoyant les gardes (Matthieu 28.11-⁠15) n'ont jamais pu nier le fait du tombeau vide (41-⁠84).</p><p>Deuxièmement, le témoignage céleste des <i>anges</i> (16.5-⁠6) : deux messagers en vêtements éclatants (Deutéronome 19.15; Luc 24.4; Jean 20.12), dont Marc rapporte les paroles de celui qui s'adresse aux femmes frappées de stupeur (<i>ekthambeō</i>). L'ange délivre la première annonce pascale en un seul verbe grec passif : <i>ēgerthē</i> (« Il a été ressuscité »), suivi de la preuve tangible : « il n'est point ici; voici le lieu où on l'avait mis » (16.6; 41-⁠84). Troisièmement, le témoignage des <i>témoins oculaires</i> (16.7-⁠8) : l'ange envoie les femmes annoncer aux disciples « et à Pierre » (touche exquise de grâce et de restauration après ses reniements) que Jésus les précède en Galilée comme il l'avait annoncé en 14.28. Saisies de tremblement (<i>tromos</i>), de stupeur transcendante (<i>ekstasis</i>) et d'effroi révérenciel (<i>phobeō</i>), les femmes sortent sans voix, avant que leur frayeur ne se change en grande joie lorsque Jésus lui-même les rencontre sur le chemin (Matthieu 28.8-⁠9). Les apôtres, plus lents à croire, resteront huit jours à Jérusalem avant de se rendre finalement en Galilée (Jean 21; 1 Corinthiens 15.6; 41-⁠84).</p><h3 class="intertitre" id="t2-marc-16-9-20-critique-textuelle-et-preservation-des-ecritures"><span class="intertitre__ref">Marc 16.9-⁠20</span>Critique textuelle et préservation des Écritures</h3><p>Dans le sermon 41-⁠85, MacArthur saisit l'occasion de la finale longue placée entre crochets pour initier l'assemblée à l'histoire des manuscrits et à la critique textuelle (« lower criticism ») : le Saint-Esprit qui a inspiré les auteurs bibliques a aussi veillé providentiellement sur la transmission du texte (41-⁠85). Avec 25 000 manuscrits anciens du Nouveau Testament (environ 5 600 grecs remontant jusqu'au IIe siècle : P52, Bodmer, Chester Beatty, puis les grands codex du IVe siècle Vaticanus vers 325 et Sinaiticus vers 350, 8 000 copies de la Vulgate, plus de 350 témoins syriaques et 32 000 citations chez les Pères anténicéens), la tradition biblique surclasse de loin Homère, César, Hérodote ou Thucydide et permet, selon A. T. Robertson cité par MacArthur, de reconstituer le texte original avec plus de 99,9 % d'exactitude (41-⁠85).</p><p>Cette richesse manuscrite permet précisément de reconnaître que Marc 16.9-⁠20 (comme la finale courte attestée en marge de certaines traductions) n'appartenait pas à l'autographe de Marc. MacArthur présente d'abord les <i>preuves externes</i> : les deux codex les plus importants, Sinaiticus et Vaticanus, se terminent en 16.8; au IVe siècle, Eusèbe et Jérôme écrivent que la quasi-totalité des manuscrits grecs s'arrêtent au verset 8 (même si Justin Martyr, Tatien et Irénée au IIe siècle connaissaient déjà des finales ajoutées); si la King James et la New King James impriment 16.9-⁠20 sans crochets, c'est qu'elles reposent sur des manuscrits médiévaux plus tardifs, alors que les traductions modernes fondées sur les témoins les plus anciens placent cette section entre crochets (41-⁠85). Il détaille ensuite les <i>preuves internes</i> : la transition de 16.8 à 16.9 est abrupte et brisée (un participe masculin « étant ressuscité » surgit sans antécédent après un verset consacré aux femmes); Marie de Magdala est réintroduite comme si le lecteur ne la connaissait pas (« de laquelle il avait chassé sept démons ») alors qu'elle a déjà été nommée trois fois; toutes les apparitions relatées ont lieu à Jérusalem sans mention de Pierre, alors que 16.7 annonçait la Galilée et nommait Pierre; 18 mots de 16.9-⁠20 n'apparaissent nulle part ailleurs chez Marc, pas plus que le titre « Seigneur Jésus » (16.19) ni ces thèmes étrangers à la trame marcienne. En réalité, 16.9-⁠20 forme un « patchwork collage » (41-⁠85) composé d'emprunts aux autres Évangiles et aux Actes (Luc 8.1-⁠3; Jean 20.18; Luc 24.13-⁠38; Matthieu 28.19; Jean 20.23; signes apostoliques des Actes, y compris la morsure de serpent de Paul en Actes 28.3-⁠6, tandis que boire un poison mortel n'apparaît nulle part ailleurs dans l'Écriture). L'enjeu n'est pas de savoir si la plupart de ces affirmations sont vraies ailleurs dans l'Écriture, mais si elles font partie de l'Évangile écrit par Marc : les preuves externes et internes répondent non (41-⁠85).</p><h3 class="intertitre" id="t3-pourquoi-marc-16-8-est-la-finale-parfaite-de-l-evangile">Pourquoi Marc 16.8 est la finale parfaite de l'Évangile</h3><p>Écartant toute spéculation non fondée (un accord hypothétique entre Marc et Luc à Rome, l'arrestation de Pierre interrompant la rédaction, la perte supposée d'une dernière feuille ou un pur artifice rhétorique moderne), MacArthur revient au texte lui-même pour démontrer que 16.8 est non pas une coupure inachevée, mais une fin pleinement cohérente (41-⁠85). Tout comme Marc a ouvert son livre abruptement au baptême de Jésus sans récits de naissance (1.1-⁠9), il s'arrête aussitôt sa thèse établie : prouver que Jésus est le Fils de Dieu (1.1), confessé pour la première fois par un homme au pied de la croix (15.39) et démontré avec puissance par la résurrection (Romains 1.4; 41-⁠84). Surtout, MacArthur retrace à travers tout l'Évangile le fil rouge de l'émerveillement et de la stupeur révérencielle (1.22, 27; 2.12; 4.41; 5.15, 33, 42; 6.51; 9.6, 15, 32; 10.24, 32; 11.18; 12.17; 15.5; 16.5) : à chaque étape, la personne, les paroles et les œuvres de Jésus laissent témoins et disciples dans une crainte admirative qui dépasse l'entendement. Il est donc souverainement juste que Marc achève « l'histoire du Jésus merveilleux » (« The Amazing Jesus », 41-⁠85) sans voix tout comme les femmes, laissant chaque lecteur dans l'émerveillement et l'adoration devant le Fils de Dieu ressuscité (41-⁠84, 41-⁠85).</p></div><p class="marge__titre">Indices du texte</p><ul class="points"><li><b>Marc 16.1-⁠4.</b> Les femmes achètent des aromates pour embaumer un corps mort et s'inquiètent de savoir qui roulera la très grande pierre : le texte établit d'emblée qu'elles ne s'attendaient pas à une résurrection et n'ont rien fabriqué, puis constate que la pierre avait déjà été roulée (41-⁠84).</li><li><b>Marc 16.5-⁠6.</b> Le messager en robe blanche identifie expressément le Ressuscité comme « Jésus de Nazareth, qui a été crucifié » et unit l'annonce céleste (« il est ressuscité ») à une vérification matérielle immédiate (« il n'est point ici; voici le lieu où on l'avait mis »; 41-⁠84).</li><li><b>Marc 16.7.</b> La mention explicite « à ses disciples et à Pierre » et le rappel « comme il vous l'a dit » rattachent directement le matin de Pâques à la prophétie de Marc 14.28 et à la restauration personnelle de Pierre après son triple reniement (14.66-⁠72; 41-⁠84).</li><li><b>Marc 16.8.</b> La triple notation de stupeur (<i>tromos</i>, <i>ekstasis</i>, <i>ephobounto</i>) fait écho au motif constant de l'émerveillement qui ponctue tout l'Évangile de Marc depuis le chapitre 1, marquant une conclusion théologique délibérée plutôt qu'un texte interrompu par accident (41-⁠84, 41-⁠85).</li><li><b>Marc 16.9-⁠20.</b> Les ruptures internes du texte lui-même (changement brutal de sujet au masculin en 16.9, présentation redondante de Marie de Magdala déjà citée en 15.40, 15.47 et 16.1, apparitions localisées à Jérusalem sans mention de Pierre ni de la Galilée promise en 16.7, vocabulaire et titre « Seigneur Jésus » étrangers à Marc) corroborent le témoignage des plus anciens manuscrits qui s'arrêtent en 16.8 (41-⁠85).</li></ul></div></div>
-</article>
-<div class="divider" aria-hidden="true"><span>◆</span></div>
-<article class="section reveal" id="renvois">
-<header class="sec-head"><p class="kicker">Échos bibliques</p><h2 class="sec-title">Renvois et passages parallèles</h2><p class="ref">Six passages</p></header>
-<p class="lead">Six passages éclairent le texte.</p><div class="renvois"><article class="renvoi"><div class="renvoi__head"><span class="renvoi__ref">Matthieu 28.1-⁠15</span><span class="renvoi__tag">Parallèle direct</span></div><p class="renvoi__desc">Complète Marc 16.1-⁠8 en rapportant le tremblement de terre, la descente de l'ange qui roule la pierre et frappe de stupeur la garde romaine, le complot du sanhédrin soudoyant les soldats pour répandre la rumeur du vol du corps, ainsi que la frayeur des femmes mêlée d'une « grande joie » lorsqu'elles rencontrent Jésus sur le chemin (41-⁠84).</p></article><article class="renvoi"><div class="renvoi__head"><span class="renvoi__ref">Luc 24.1-⁠49</span><span class="renvoi__tag">Parallèle direct</span></div><p class="renvoi__desc">Précise la présence de deux anges en vêtements resplendissants (« Pourquoi cherchez-vous parmi les morts celui qui est vivant ? »), nomme Jeanne parmi les femmes, souligne l'incrédulité initiale des apôtres face à leur témoignage et rapporte les apparitions sur le chemin d'Emmaüs et dans la chambre haute, dont s'inspire le sommaire de 16.12-⁠14 (41-⁠84, 41-⁠85).</p></article><article class="renvoi"><div class="renvoi__head"><span class="renvoi__ref">Jean 20.1-⁠29; 21.1-⁠25</span><span class="renvoi__tag">Parallèle direct</span></div><p class="renvoi__desc">Décrit l'arrivée de Marie de Magdala avant le lever du soleil, la course de Pierre et Jean au tombeau vide, les apparitions à Jérusalem sur huit jours puis la rencontre en Galilée où Jésus restaure publiquement Pierre, accomplissant la promesse de Marc 16.7 (41-⁠84, 41-⁠85).</p></article><article class="renvoi"><div class="renvoi__head"><span class="renvoi__ref">Marc 1.1; 14.28; 15.39</span><span class="renvoi__tag">Lien thématique</span></div><p class="renvoi__desc">Arc théologique de tout l'Évangile : la parole de l'ange en 16.7 cite l'annonce faite par Jésus en 14.28 (« après que je serai ressuscité, je vous précéderai en Galilée »), et la résurrection au tombeau vide fournit la preuve souveraine du titre « Fils de Dieu » posé en 1.1 et confessé par le centenier en 15.39 (41-⁠84, 41-⁠85).</p></article><article class="renvoi"><div class="renvoi__head"><span class="renvoi__ref">1 Corinthiens 15.1-⁠20</span><span class="renvoi__tag">Lien thématique</span></div><p class="renvoi__desc">Passage d'ouverture de MacArthur dans 41-⁠84 : Paul place la résurrection corporelle au troisième jour « selon les Écritures » et la chaîne des témoins oculaires au cœur absolu de l'Évangile, montrant que sans elle la foi est vaine, tandis qu'avec elle la résurrection future des croyants est garantie (cf. aussi Romains 1.4; 41-⁠84).</p></article><article class="renvoi"><div class="renvoi__head"><span class="renvoi__ref">Psaume 16.10 et Psaume 110.1</span><span class="renvoi__tag">Citation ou allusion</span></div><p class="renvoi__desc">Arrière-plan vétérotestamentaire de la victoire sur la mort et de l'exaltation : dans le texte hébreu massorétique et la Septante (Psaume 15.10 et 109.1 LXX), la promesse que le Saint de Dieu ne verrait pas la corruption fonde l'annonce « il est ressuscité » (16.6), tandis que la session « à la droite de Dieu » mentionnée dans la finale longue (16.19) fait allusion à Psaume 110.1. Quant à la présence de deux messagers célestes rapportée par Luc 24.4 et Jean 20.12, MacArthur y relève le principe du double témoignage de Deutéronome 19.15 (41-⁠84).</p></article></div>
-</article>
-<div class="divider" aria-hidden="true"><span>◆</span></div>
-<article class="section reveal" id="themes">
-<header class="sec-head"><p class="kicker">Doctrine</p><h2 class="sec-title">Thèmes théologiques</h2><p class="ref">Quatre axes</p></header>
-<p class="lead">Pour chaque thème, ce que le texte affirme, puis ce qu'il demande à l'assemblée.</p><div class="themes"><section class="theme"><h3 class="theme__title">La réalité historique et corporelle de la résurrection du Crucifié</h3><div class="theme__grid"><div class="theme__part"><p class="theme__label">Dans le texte</p><p>Les femmes trouvent la très grande pierre déjà roulée et le sépulcre vide (16.4-⁠5), puis l'ange déclare au sujet de « Jésus de Nazareth, qui a été crucifié » : « il est ressuscité, il n'est point ici; voici le lieu où on l'avait mis » (16.6).</p></div><div class="theme__part"><p class="theme__label">Ancrage doctrinal</p><p>Christologie et sotériologie : résurrection physique, littérale et corporelle du Christ comme sceau de sa filiation divine (Romains 1.4), fondement de la justification et prémices de la résurrection corporelle des croyants (<i>Biblical Doctrine</i>; 41-⁠84).</p></div><div class="theme__part"><p class="theme__label">Révélation progressive</p><p>Annoncée par les prophéties de l'Ancien Testament (Psaume 16.10) et par les trois prédictions explicites de Jésus dans Marc (8.31; 9.31; 10.34), la résurrection au premier jour de la semaine fonde le rassemblement de l'Église au jour du Seigneur (Actes 20.7; Apocalypse 1.10) et le message apostolique de 1 Corinthiens 15.</p></div><div class="theme__part theme__part--app"><p class="theme__label">Pour votre assemblée</p><p>La foi chrétienne ne repose pas sur un mythe mais sur un fait historique attesté par le tombeau vide, la révélation céleste et des témoins oculaires : parce que le Crucifié vit réellement, le croyant possède une espérance invincible devant la mort.</p></div></div></section><section class="theme"><h3 class="theme__title">La grâce qui relève les disciples défaillants</h3><div class="theme__grid"><div class="theme__part"><p class="theme__label">Dans le texte</p><p>L'ange mandate les femmes fidèles qui avaient suivi Jésus jusqu'à la croix et au tombeau : « Mais allez dire à ses disciples et à Pierre qu'il vous précède en Galilée : c'est là que vous le verrez, comme il vous l'a dit » (16.7).</p></div><div class="theme__part"><p class="theme__label">Ancrage doctrinal</p><p>Sotériologie : fidélité persévérante du Christ envers les siens et restauration par grâce du croyant tombé (<i>Biblical Doctrine</i>; 41-⁠84).</p></div><div class="theme__part"><p class="theme__label">Révélation progressive</p><p>Répondant directement à la promesse de rassemblement faite avant Gethsémané (14.28) et aux larmes de Pierre après ses trois reniements (14.72), cette parole prépare la rencontre en Galilée où Jésus rétablit Pierre dans le ministère (Jean 21.15-⁠19).</p></div><div class="theme__part theme__part--app"><p class="theme__label">Pour votre assemblée</p><p>Aucune chute sincèrement repentie n'annule la promesse du Christ ressuscité : l'assemblée doit proclamer à la fois la gravité de l'infidélité et la tendresse personnelle du Sauveur qui nomme encore « Pierre » parmi les siens.</p></div></div></section><section class="theme"><h3 class="theme__title">L'émerveillement révérenciel face à la gloire du Fils de Dieu</h3><div class="theme__grid"><div class="theme__part"><p class="theme__label">Dans le texte</p><p>Devant l'ange, les femmes sont « épouvantées » (16.5), puis elles sortent et s'enfuient du sépulcre, saisies de tremblement et de stupeur (<i>tromos kai ekstasis</i>), ne disant rien à personne à cause de leur effroi (<i>ephobounto gar</i>, 16.8).</p></div><div class="theme__part"><p class="theme__label">Ancrage doctrinal</p><p>Théologie propre et piété biblique : la crainte révérencielle et l'émerveillement adorateur constituent la réponse juste de la créature devant la manifestation souveraine de la puissance divine (<i>Biblical Doctrine</i>; 41-⁠84, 41-⁠85).</p></div><div class="theme__part"><p class="theme__label">Révélation progressive</p><p>En achevant son récit sur la même note de stupeur qui avait accompagné chaque enseignement et chaque miracle de Jésus depuis 1.22, Marc conduit tout son Évangile vers l'adoration silencieuse du Fils de Dieu ressuscité, bientôt transformée en joie et en témoignage intrépide (Matthieu 28.8-⁠9; Actes 2 à 4).</p></div><div class="theme__part theme__part--app"><p class="theme__label">Pour votre assemblée</p><p>Prêcher et méditer l'Évangile selon Marc ne doit jamais banaliser Christ : la connaissance de sa personne et de sa résurrection doit entretenir dans le cœur du croyant un émerveillement vivant et une adoration renouvelée.</p></div></div></section><section class="theme"><h3 class="theme__title">La préservation providentielle des Écritures et la rigueur de la critique textuelle</h3><div class="theme__grid"><div class="theme__part"><p class="theme__label">Dans le texte</p><p>Les versets 9 à 20 apparaissent entre crochets dans la NEG79 après la clôture originale de 16.8, présentant une rupture stylistique et narrative nette avec le récit des versets 1 à 8.</p></div><div class="theme__part"><p class="theme__label">Ancrage doctrinal</p><p>Bibliologie : inspiration verbale et plénière des autographes et préservation providentielle du texte biblique par le Saint-Esprit au fil de la transmission manuscrite (<i>Biblical Doctrine</i>; 41-⁠85).</p></div><div class="theme__part"><p class="theme__label">Révélation progressive</p><p>L'abondance inégalée des manuscrits anciens, des versions et des citations patristiques permet de distinguer avec une certitude remarquable le texte inspiré original (16.1-⁠8) des ajouts postérieurs (finale longue et finale courte) sans jamais ébranler la cohérence de la révélation biblique.</p></div><div class="theme__part theme__part--app"><p class="theme__label">Pour votre assemblée</p><p>Loin d'affaiblir la confiance de l'assemblée dans la Bible, l'examen honnête des crochets de Marc 16.9-⁠20 démontre la transparence de la critique textuelle et fortifie la certitude que nous possédons fidèlement la Parole vivante de Dieu.</p></div></div></section></div>
-</article>
-<div class="divider" aria-hidden="true"><span>◆</span></div>
-<article class="section section--conclusion reveal" id="reflexion">
-<header class="sec-head"><p class="kicker">Vers la chaire</p><h2 class="sec-title">Pistes de réflexion</h2><p class="ref">Six questions</p></header>
-<p class="lead">Non des réponses toutes faites, mais les tensions que la prédication devra tenir.</p><ol class="questions"><li>En quoi la démarche des femmes venues acheter des aromates pour embaumer un corps mort (16.1-⁠3) renforce-t-elle la crédibilité historique de la découverte du tombeau vide ?</li><li>Comment expliquer à votre assemblée l'importance du passif divin <i>ēgerthē</i> (« Il a été ressuscité », 16.6) et la place centrale que Paul accorde à la résurrection corporelle en 1 Corinthiens 15 ?</li><li>Que révèle la précision de l'ange « allez dire à ses disciples et à Pierre » (16.7) sur la manière dont le Christ ressuscité relève un croyant brisé par sa propre chute ?</li><li>Pourquoi MacArthur considère-t-il que l'arrêt abrupt en Marc 16.8 (« car elles étaient saisies d'effroi ») est non pas une fin inachevée, mais l'aboutissement cohérent du thème de l'émerveillement à travers tout l'Évangile ?</li><li>Comment aborder pastoralement les crochets autour de Marc 16.9-⁠20 (et la finale courte mentionnée dans certaines Bibles comme la NBS) de sorte que l'étude de la critique textuelle affermisse la confiance de l'assemblée dans la Bible plutôt que de la troubler ?</li><li>Si la résurrection au premier jour de la semaine a instauré le rassemblement chrétien au « jour du Seigneur », comment notre culte dominical peut-il refléter davantage la crainte révérencielle et l'émerveillement des témoins du matin de Pâques ?</li></ol>
-</article>
+  <main class="ev-main" id="contenu" tabindex="-1">
+    <section class="hero" id="hero">
+      <p class="hero__kicker">Recherche · <span class="nw">Marc 16</span></p>
+      <h1 class="hero__title">La résurrection au tombeau vide et la finale de l'Évangile selon Marc</h1>
+      <p class="hero__verse"><span class="q">«</span> Il leur dit: Ne vous épouvantez pas; vous cherchez Jésus de Nazareth, qui a été crucifié; il est ressuscité, il n’est point ici; voici le lieu où on l’avait mis. <span class="q">»</span></p>
+      <p class="hero__ref">Marc 16.6 · NEG79</p>
+      <p class="hero__meta">Recherche exégétique · Série : L'Évangile selon Marc · 5 décembre 2026 · André-Guy Bruneau</p>
+      <div class="hero__actions">
+        <a class="ev-btn ev-btn--primary ev-btn--compact" href="#contexte">Commencer la lecture</a>
+        <a class="ev-btn ev-btn--compact" href="../index.html">Portail de Marc</a>
+        <a class="ev-btn ev-btn--compact" href="Recherche-MacArthur-Marc-16.pdf" target="_blank" rel="noopener">Version PDF</a>
+        <a class="ev-btn ev-btn--compact" href="Recherche-MacArthur-Marc-16.md">Markdown</a>
+      </div>
+    </section>
 
-</main>
+<article class="section" id="contexte" tabindex="-1">
+  <header class="sec-head">
+    <p class="kicker"><span class="sec-num">01</span>Le passage</p>
+    <h2 class="sec-title">Contexte du passage</h2>
+    <p class="ref">Marc 16</p>
+  </header>
+  <p class="lead">Marc 16 couronne l'Évangile du Serviteur souffrant par l'événement décisif de toute l'histoire rédemptrice : la résurrection corporelle de Jésus au matin du premier jour de la semaine (16.1-⁠8), suivie dans la tradition manuscrite ultérieure par la finale longue (16.9-⁠20) placée entre crochets dans la NEG79. En huit versets d'une concision saisissante, Marc clôt la démonstration ouverte dès 1.1 (« Évangile de Jésus-Christ, Fils de Dieu ») : la tombe vide, l'annonce angélique et la stupeur émerveillée des femmes valident définitivement l'identité divine du Crucifié (41-⁠84, 41-⁠85).</p><details class="ev-passage-box" data-view="flow">
+  <summary>
+    <span class="ev-passage-box__ref">Texte du passage · Marc 16.1-20</span>
+    <span class="ev-passage-box__meta">20 versets · NEG79</span>
+  </summary>
+  <div class="ev-passage-box__body">
+    <div class="ev-passage-box__tools" role="group" aria-label="Mode d'affichage des versets">
+      <button class="ev-chip" type="button" data-ev-passage-view="flow" aria-pressed="true">Lecture continue</button>
+      <button class="ev-chip" type="button" data-ev-passage-view="list" aria-pressed="false">Verset par verset</button>
+    </div>
+    <div class="ev-passage-box__scroll" tabindex="0" aria-label="Texte biblique du passage">
+      <p class="ev-passage__flow"><span class="ev-passage__v"><sup class="ev-vnum">1</sup>Lorsque le sabbat fut passé, Marie de Magdala, Marie, mère de Jacques, et Salomé, achetèrent des aromates, afin d’aller embaumer Jésus.</span><span class="ev-passage__v"><sup class="ev-vnum">2</sup>Le premier jour de la semaine, elles se rendirent au sépulcre, de grand matin, comme le soleil venait de se lever.</span><span class="ev-passage__v"><sup class="ev-vnum">3</sup>Elles disaient entre elles: Qui nous roulera la pierre loin de l’entrée du sépulcre?</span><span class="ev-passage__v"><sup class="ev-vnum">4</sup>Et, levant les yeux, elles aperçurent que la pierre, qui était très grande, avait été roulée.</span><span class="ev-passage__v"><sup class="ev-vnum">5</sup>Elles entrèrent dans le sépulcre, virent un jeune homme assis à droite vêtu d’une robe blanche, et elles furent épouvantées.</span><span class="ev-passage__v"><sup class="ev-vnum">6</sup>Il leur dit: Ne vous épouvantez pas; vous cherchez Jésus de Nazareth, qui a été crucifié; il est ressuscité, il n’est point ici; voici le lieu où on l’avait mis.</span><span class="ev-passage__v"><sup class="ev-vnum">7</sup>Mais allez dire à ses disciples et à Pierre qu’il vous précède en Galilée: c’est là que vous le verrez, comme il vous l’a dit.</span><span class="ev-passage__v"><sup class="ev-vnum">8</sup>Elles sortirent du sépulcre et s’enfuirent. La peur et le trouble les avaient saisies; et elles ne dirent rien à personne, à cause de leur effroi.</span><span class="ev-passage__v"><sup class="ev-vnum">9</sup>[Jésus, étant ressuscité le matin du premier jour de la semaine, apparut d’abord à Marie de Magdala, de laquelle il avait chassé sept démons.</span><span class="ev-passage__v"><sup class="ev-vnum">10</sup>Elle alla en porter la nouvelle à ceux qui avaient été avec lui, et qui s’affligeaient et pleuraient.</span><span class="ev-passage__v"><sup class="ev-vnum">11</sup>Quand ils entendirent qu’il vivait, et qu’elle l’avait vu, ils ne le crurent point.</span><span class="ev-passage__v"><sup class="ev-vnum">12</sup>Après cela, il apparut, sous une autre forme, à deux d’entre eux qui étaient en chemin pour aller à la campagne.</span><span class="ev-passage__v"><sup class="ev-vnum">13</sup>Ils revinrent l’annoncer aux autres, qui ne les crurent pas non plus.</span><span class="ev-passage__v"><sup class="ev-vnum">14</sup>Enfin, il apparut aux onze, pendant qu’ils étaient à table; et il leur reprocha leur incrédulité et la dureté de leur cœur, parce qu’ils n’avaient pas cru ceux qui l’avaient vu ressuscité.</span><span class="ev-passage__v"><sup class="ev-vnum">15</sup>Puis il leur dit: Allez par tout le monde, et prêchez la bonne nouvelle à toute la création.</span><span class="ev-passage__v"><sup class="ev-vnum">16</sup>Celui qui croira et qui sera baptisé sera sauvé, mais celui qui ne croira pas sera condamné.</span><span class="ev-passage__v"><sup class="ev-vnum">17</sup>Voici les miracles qui accompagneront ceux qui auront cru: en mon nom, ils chasseront les démons; ils parleront de nouvelles langues;</span><span class="ev-passage__v"><sup class="ev-vnum">18</sup>ils saisiront des serpents; s’ils boivent quelque breuvage mortel, il ne leur fera point de mal; ils imposeront les mains aux malades, et les malades seront guéris.</span><span class="ev-passage__v"><sup class="ev-vnum">19</sup>Le Seigneur, après leur avoir parlé, fut enlevé au ciel, et il s’assit à la droite de Dieu.</span><span class="ev-passage__v"><sup class="ev-vnum">20</sup>Et ils s’en allèrent prêcher partout. Le Seigneur travaillait avec eux, et confirmait la parole par les miracles qui l’accompagnaient.]</span></p>
+    </div>
+  </div>
+</details><div class="body"><p>Selon l'introduction de la <i lang="en">MacArthur Study Bible</i>, Jean Marc écrit vers les années 50 pour un public païen romain en s'appuyant sur la prédication de l'apôtre Pierre. Cette destination explique à la fois la rapidité nerveuse de tout le livre (qui s'ouvre brusquement au baptême de Jésus sans récit d'enfance, 1.1-⁠9) et l'accent particulier du verset 7 (« allez dire à ses disciples et à Pierre »), parole de restauration personnelle adressée à l'apôtre qui venait de renier trois fois son Maître en 14.66-⁠72 (41-⁠84). Comme le relève MacArthur, Marc ne cherche pas à épuiser les apparitions post-pascales largement développées par Matthieu, Luc et Jean : il lui suffit d'établir le fait historique de la résurrection et de laisser son lecteur dans l'émerveillement qui ponctue tout son Évangile (41-⁠84, 41-⁠85).</p><p>Le genre est celui du récit évangélique de la résurrection, d'une sobriété remarquable : aucun des quatre évangélistes ne décrit le phénomène même de la résurrection, demeuré invisible et surnaturel comme la création, mais tous attestent les faits historiques vérifiables qui le prouvent (41-⁠84). Les versets 9 à 20 relèvent en outre d'un cas majeur de critique textuelle néotestamentaire, où les preuves externes et internes convergent pour distinguer le texte autographe de Marc (16.1-⁠8) d'un sommaire postérieur compilé à partir des autres Évangiles et des Actes (41-⁠85). L'interprétation doit donc respecter rigoureusement la frontière entre les versets 1 à 8 (texte inspiré de Marc) et les versets 9 à 20 (appendice ancien dont les vérités confirmées ailleurs dans l'Écriture ne fondent aucune doctrine propre hors des passages incontestés).</p><p>Les bornes du chapitre s'ouvrent immédiatement après le repos du sabbat juif (samedi soir après 18 h, 16.1), reprenant les mêmes femmes laissées en observation devant le tombeau en 15.47, et s'achèvent dans les plus anciens manuscrits au verset 8 sur leur fuite silencieuse et émerveillée au matin de Pâques, avant que la tradition manuscrite postérieure ne prolonge le chapitre jusqu'à l'ascension et la mission apostolique (16.9-⁠20).</p></div>
+</article>
+<div class="ev-divider" aria-hidden="true"><span>◆</span></div>
+<article class="section" id="arriere-plan" tabindex="-1">
+  <header class="sec-head">
+    <p class="kicker"><span class="sec-num">02</span>Monde du texte</p>
+    <h2 class="sec-title">Arrière-plan historique et culturel</h2>
+    <p class="ref">Marc 16</p>
+  </header>
+  <p class="lead">Le récit s'ouvre « lorsque le sabbat fut passé » (16.1). Comme le rappelle MacArthur, le calendrier juif comptait les jours d'un coucher de soleil à l'autre et ne nommait pas les jours de la semaine autrement que par leur rang après le sabbat : le sabbat prenait fin le samedi vers 18 h, moment où les boutiques rouvraient et où les femmes purent acheter leurs aromates avant de se rendre au tombeau « très tôt le premier jour de la semaine » (dimanche matin, environ douze heures après la clôture du sabbat; 41-⁠84). Dans le comput inclusif juif où toute fraction de jour compte pour un jour, le séjour de Jésus dans le tombeau du vendredi après-midi au dimanche matin accomplit exactement sa promesse répétée de ressusciter « le troisième jour » (Marc 8.31; 9.31; 10.34; 41-⁠84). Ce dimanche matin marque en outre un basculement historique définitif pour le peuple de Dieu : désormais, le premier jour de la semaine devient le jour de rassemblement de l'Église (Actes 20.7; 1 Corinthiens 16.2), désigné à la fin du premier siècle comme « le jour du Seigneur » (Apocalypse 1.10; 41-⁠84).</p><div class="body"><p>Les usages funéraires juifs n'impliquaient pas d'embaumement à l'égyptienne, mais l'application généreuse d'aromates et d'huiles parfumées sur le corps enveloppé de lin pour honorer le défunt et atténuer l'odeur de la décomposition dans un climat chaud (41-⁠84). Joseph d'Arimathée et Nicodème avaient déjà procédé à une première préparation rapide le vendredi soir avant le sabbat (15.46; Jean 19.39), mais les femmes galiléennes, qui avaient observé la mise au tombeau à distance (15.47) et s'étaient abstenues de tout déplacement et de tout contact avec un mort durant le sabbat, reviennent accomplir ce dernier geste d'affection (41-⁠84). Leur souci pratique en chemin (« Qui nous roulera la pierre ? », 16.3) s'explique par la taille de la lourde dalle circulaire scellant l'entrée basse du tombeau taillé dans le roc; elles ignorent d'ailleurs complètement que les chefs juifs ont obtenu de Pilate, le samedi même, une garde romaine et un sceau officiel sur la pierre (Matthieu 27.62-⁠66; 41-⁠84).</p><p>Sur le plan de l'histoire du texte biblique (au cœur de 41-⁠85), la question de Marc 16.9-⁠20 s'éclaire par les conditions de copie manuscrite avant l'invention de l'imprimerie vers 1500. Durant les IIe et IIIe siècles, malgré les persécutions visant à détruire les chrétiens et leurs Écritures, des copies sur papyrus circulèrent très tôt (comme le papyrus P52 daté de 100-⁠150, les papyrus Bodmer de 175-⁠225 et Chester Beatty vers 200). Après la légalisation du christianisme sous Constantin vers 325, les grands codex reliés se multiplièrent, notamment les codex Vaticanus (vers 325) et Sinaiticus (vers 350), accompagnés plus tard de milliers de témoins grecs, de 8 000 copies de la Vulgate latine (382-⁠405), de plus de 350 copies syriaques et de 32 000 citations chez les Pères anténicéens. C'est dans ce cadre que des copistes anciens, déconcertés par la clôture abrupte de 16.8, virent circuler dès le IIe siècle une finale courte et une finale longue afin de donner à l'Évangile une conclusion plus attendue (41-⁠85).</p></div><h3 class="marge__titre">Trois détails échappent au lecteur moderne.</h3><ul class="points"><li><b>Le lever du soleil et la topographie de Jérusalem (16.2).</b> Marc situe l'arrivée des femmes « de grand matin, comme le soleil venait de se lever » (16.2), alors que Jean 20.1 mentionne Marie de Magdala venue « alors qu'il faisait encore obscur ». MacArthur relève deux facteurs historiques et géographiques parfaitement naturels : le mont des Oliviers domine le flanc oriental de Jérusalem, créant une pénombre dans la ville même lorsque l'aube rougeoie déjà au-dessus de la crête; de plus, Marie de Magdala, partie en tête dans la pénombre, arrive la première, voit la pierre déplacée et court avertir Pierre et Jean, tandis que les autres femmes arrivent peu après au lever du soleil (41-⁠84).</li><li><b>La fiabilité exceptionnelle de la transmission du Nouveau Testament (16.9-⁠20).</b> Dans son exposition de 16.9-⁠20, MacArthur compare les 25 000 manuscrits anciens du Nouveau Testament (dont environ 5 600 manuscrits grecs) aux textes classiques les mieux attestés de l'Antiquité : 643 manuscrits pour l'<i lang="el">Iliade</i> d'Homère (le plus ancien du XIIIe siècle apr. J.-C.), 10 pour la <i>Guerre des Gaules</i> de César (mille ans d'écart), 8 pour Hérodote et 8 pour Thucydide (mille trois cents ans d'écart). Cette abondance exceptionnelle, jointe aux quelque 19 000 citations évangéliques des Pères, permet selon A. T. Robertson de reconstituer le texte original avec plus de 99,9 % d'exactitude et d'identifier précisément les ajouts tardifs tels que 16.9-⁠20 (41-⁠85).</li><li><b>Les deux témoins angéliques dans le tombeau (16.5-⁠6).</b> Alors que Marc (comme Matthieu) focalise son récit sur le seul « jeune homme vêtu d'une robe blanche » qui prend la parole, Luc 24.4 et Jean 20.12 précisent que deux anges se manifestèrent en vêtements resplendissants, se tenant ensuite à la tête et aux pieds de la dalle funéraire. MacArthur note que cette présence de deux messagers célestes satisfait le principe biblique de Deutéronome 19.15, selon lequel toute vérité est établie sur la déposition de deux témoins (41-⁠84).</li></ul>
+</article>
+<div class="ev-divider" aria-hidden="true"><span>◆</span></div>
+<article class="section" id="texte" tabindex="-1">
+  <header class="sec-head">
+    <p class="kicker"><span class="sec-num">03</span>Établir le texte</p>
+    <h2 class="sec-title">État du texte</h2>
+    <p class="ref">Marc 16</p>
+  </header>
+  <div class="grille grille--apparat"><div class="grille__tete"><p class="lead">Les variantes qui touchent le sens, la leçon que suit la NEG79 et leur portée, puis les témoins consultés et la numérotation.</p></div><div class="grille__texte"><h3 class="marge__titre">Variantes</h3><section class="variante"><h4 class="variante__ref">Marc 16.8-⁠20 (Finale longue et finale courte)</h4><dl class="rangs"><div><dt class="mot__label">Leçons</dt><dd>L'apparat SBLGNT sur Marc 16.8 enregistre la coupure majeure exactement après <i lang="el">ephobounto gar</i> : Westcott-Hort (WH) et NA28 terminent le texte authentique de Marc en 16.8 (et mettent 16.9-⁠20 entre doubles crochets dans SBLGNT et Nestle 1904), tandis que Tregelles et le texte byzantin RP 2005 (suivis par l'Église orthodoxe 1904 et les Textus Receptus 1550 et 1894) ajoutent 16.9-⁠20, et que l'apparat SBLGNT signale en outre la présence combinée de la finale intermédiaire (courte) et de 16.9-⁠20 dans la NIV. Comme le documente MacArthur dans 41-⁠85, les deux plus importants codex grecs anciens, le Codex Vaticanus (vers 325) et le Codex Sinaiticus (vers 350), se terminent tous deux en 16.8; au IVe siècle, Eusèbe et Jérôme attestent que la quasi-totalité des manuscrits grecs s'arrêtent au verset 8, même si des finales ajoutées circulaient déjà tôt (Justin Martyr, Tatien et Irénée entre 150 et 200, ce dernier citant le verset 19). Une finale courte s'est également greffée après le verset 8 (« Mais elles annoncèrent brièvement aux compagnons de Pierre... », reprise entre crochets dans la NBS après 16.20).</dd></div><div><dt class="mot__label">NEG79</dt><dd>La NEG79 place l'ensemble des versets 9 à 20 entre crochets (« [Jésus, étant ressuscité... par les miracles qui l'accompagnaient.] »), tout comme la S21 et la NBS (qui ajoute de surcroît la finale courte entre crochets à la suite de 16.20); la LSG et la Darby impriment 16.9-⁠20 sans crochets. MacArthur expose longuement en 41-⁠84 et 41-⁠85 que les preuves externes et internes (transition brisée entre 16.8 et 16.9, participe masculin sans antécédent, présentation tardive de Marie de Magdala déjà citée trois fois, apparitions à Jérusalem après la promesse de la Galilée, omission de Pierre, 18 mots étrangers au vocabulaire de Marc, titre « Seigneur Jésus » inédit chez Marc, et caractère de compilation tirée des autres Évangiles et des Actes) établissent que Marc a volontairement terminé son Évangile au verset 8.</dd></div><div><dt class="mot__label">Portée</dt><dd class="rangs__portee">Portée exégétique et méthodologique considérable, sans menace pour la foi chrétienne : aucun dogme fondamental ne dépend de 16.9-⁠20 (la résurrection, les apparitions, la Grande Commission et l'ascension sont pleinement attestées dans des passages incontestés), mais on ne doit pas fonder sur 16.17-⁠18 une pratique normative de manipulation de serpents ou d'ingestion de poison (41-⁠85). Surtout, l'arrêt authentique en 16.8 préserve l'intention littéraire propre de Marc : laisser le lecteur dans l'émerveillement révérenciel devant le Ressuscité.</dd></div></dl></section><section class="variante"><h4 class="variante__ref">Marc 16.4 et 16.8 (Variantes mineures dans 16.1-⁠8)</h4><dl class="rangs"><div><dt class="mot__label">Leçons</dt><dd>En 16.4, le parfait passif <i lang="el">apokekylistai</i> (« a été roulée loin de », SBLGNT, NA28, texte byzantin RP) alterne avec <i lang="el">anakekylistai</i> (« a été roulée en haut / déplacée », Westcott-Hort, Tregelles). En 16.8, SBLGNT, WH, Tregelles et NA28 lisent la conjonction causale <i lang="el">eichen gar autas</i> (« car le tremblement... les tenait »), alors que RP, Église orthodoxe 1904 et les Textus Receptus lisent <i lang="el">de</i>; les Textus Receptus (1550 et 1894) ajoutent également l'adverbe <i lang="el">tachy</i> (« promptement ») avant <i lang="el">ephygon</i> (« elles s'enfuirent »).</dd></div><div><dt class="mot__label">NEG79</dt><dd>En 16.4, la NEG79 rend « avait été roulée » (comme LSG, S21, Darby et NBS); en 16.8, elle omet « promptement » conformément au texte critique et traduit « La peur et le trouble les avaient saisies », sans conjonction apparente en tête de phrase.</dd></div><div><dt class="mot__label">Portée</dt><dd class="rangs__portee">Variantes strictement stylistiques sans aucun effet sur le sens historique ou théologique du récit.</dd></div></dl></section><section class="variante"><h4 class="variante__ref">Marc 16.19-⁠20 (Variantes internes à la finale longue)</h4><dl class="rangs"><div><dt class="mot__label">Leçons</dt><dd>Au verset 19, SBLGNT, Westcott-Hort (entre doubles crochets), Tregelles et NA28 lisent le titre double <i lang="el">ho men oun kyrios Iēsous</i> (« le Seigneur Jésus »), tandis que le texte byzantin RP 2005, l'Église orthodoxe 1904, Tischendorf et les Textus Receptus 1550/1894 omettent <i lang="el">Iēsous</i> (« le Seigneur »). Au verset 20, SBLGNT, WH, Tregelles et NA28 (ainsi que Nestle 1904 et Tischendorf) omettent <i lang="el">Amēn</i> après <i lang="el">sēmeiōn</i> (WH 1881 poursuivant ensuite avec la finale courte, <i lang="el">Panta de ta parēngelmena...</i>), alors que RP, l'Église orthodoxe 1904 et les Textus Receptus 1550 et 1894 ajoutent l'acclamation liturgique <i lang="el">Amēn</i>.</dd></div><div><dt class="mot__label">NEG79</dt><dd>En 16.19, la NEG79 (comme LSG, S21 et Darby) suit la leçon courte « Le Seigneur », alors que la NBS traduit « Le Seigneur Jésus » d'après le texte critique (leçon commentée par MacArthur en 41-⁠85 d'après la NASB comme étrangère au style de Marc). En 16.20, les cinq versions françaises omettent « Amen » à la fin de la finale longue (seule la finale courte ajoutée entre crochets en NBS se clôt par « Amen »).</dd></div><div><dt class="mot__label">Portée</dt><dd class="rangs__portee">Ces divergences internes confirment la fluidité textuelle caractéristique d'un appendice ajouté après coup; l'usage du titre « Seigneur Jésus » en 16.19 dans le texte critique constitue précisément l'un des indices stylistiques relevés par MacArthur contre l'authenticité marcienne de 16.9-⁠20 (41-⁠85).</dd></div></dl></section></div><div class="grille__marge"><h3 class="marge__titre">Témoins consultés</h3><ul class="temoins" role="list"><li>grec : SBLGNT et son apparat (sblgntapp_Mark.txt), vérifiés sur l'ensemble des versets 1 à 20</li><li>éditions grecques comparées dans verses_data.json (Nestle 1904, Westcott-Hort 1881, Tischendorf 8e éd., texte byzantin RP 2005, Église orthodoxe grecque 1904, Textus Receptus de Scrivener 1894 et Stephanus 1550)</li><li>témoins manuscrits et patristiques tels que documentés dans sblgntapp_Mark.txt et dans le sermon 41-⁠85</li><li>versions françaises NEG79, LSG, S21, Darby et NBS vérifiées mot pour mot</li></ul><div class="encadre"><h3 class="marge__titre">Numérotation</h3><p>Les cinq versions françaises et le SBLGNT numérotent de 16.1 à 16.20, mais avec une démarcation critique majeure après 16.8 : le SBLGNT et Nestle 1904 encadrent 16.9-⁠20 de doubles crochets (⟦...⟧ / [[...]]), la NEG79 et la S21 les encadrent de crochets simples [...], la LSG et la Darby les impriment sans crochets, et la NBS place entre crochets la finale longue (16.9-⁠20) suivie immédiatement, entre crochets également, de la finale courte à la fin de 16.20.</p></div></div></div>
+</article>
+<div class="ev-divider" aria-hidden="true"><span>◆</span></div>
+<article class="section" id="structure" tabindex="-1">
+  <header class="sec-head">
+    <p class="kicker"><span class="sec-num">04</span>Lire le texte</p>
+    <h2 class="sec-title">Structure et grammaire</h2>
+    <p class="ref">Marc 16</p>
+  </header>
+  <div class="grille grille--apparat"><div class="grille__tete"><p class="lead">Le plan de la péricope, appuyé sur les marqueurs du texte, puis les observations grammaticales qui portent le sens.</p></div><div class="grille__texte"><h3 class="marge__titre">Plan de la péricope</h3><ol class="plan" role="list"><li><p class="plan__ref"><span>Marc</span> <span>16.1-⁠4</span></p><div class="plan__corps"><p class="plan__titre">Le témoignage du tombeau vide : venue des femmes au matin du premier jour et découverte de la très grande pierre déjà roulée</p><p class="plan__marqueur"><span class="mot__label">Marqueur</span> repère chronologique double (« Lorsque le sabbat fut passé », 16.1; « Le premier jour de la semaine, de grand matin, comme le soleil venait de se lever », 16.2), ouvert par l'inquiétude des femmes (16.3) et renversé par le constat visuel <i lang="el">theōrousin hoti apokekylistai ho lithos</i> (16.4).</p></div></li><li><p class="plan__ref"><span>Marc</span> <span>16.5-⁠6</span></p><div class="plan__corps"><p class="plan__titre">Le témoignage céleste de l'ange : stupeur des femmes dans le tombeau et proclamation pascale « Il est ressuscité »</p><p class="plan__marqueur"><span class="mot__label">Marqueur</span> entrée dans le sépulcre (<i lang="el">eiselthousai eis to mnēmeion</i>, 16.5), apparition du jeune homme en robe blanche et déclaration centrale articulée autour de l'aoriste passif <i lang="el">ēgerthē</i> (« il est ressuscité », 16.6).</p></div></li><li><p class="plan__ref"><span>Marc</span> <span>16.7-⁠8</span></p><div class="plan__corps"><p class="plan__titre">Le mandat apostolique et la clôture originale de Marc : promesse du rendez-vous en Galilée (avec mention de Pierre) et fuite silencieuse dans l'émerveillement</p><p class="plan__marqueur"><span class="mot__label">Marqueur</span> conjonction adversative <i lang="el">alla</i> (« Mais allez dire à ses disciples et à Pierre », 16.7) suivie de la sortie précipitée et de la clôture abrupte <i lang="el">ephobounto gar</i> (« à cause de leur effroi », 16.8).</p></div></li><li><p class="plan__ref"><span>Marc</span> <span>16.9-⁠20</span></p><div class="plan__corps"><p class="plan__titre">La finale longue (appendice ancien entre crochets) : sommaire d'apparitions à Jérusalem, reproche d'incrédulité, envoi missionnaire avec signes et ascension</p><p class="plan__marqueur"><span class="mot__label">Marqueur</span> rupture syntaxique et thématique au verset 9 (<i lang="el">Anastas de</i> au masculin singulier reprenant la matinée depuis le début), série de trois apparitions face à l'incrédulité (16.9-⁠14), discours d'envoi (16.15-⁠18) et conclusion solennelle (16.19-⁠20).</p></div></li></ol></div><div class="grille__marge"><h3 class="marge__titre">Observations grammaticales</h3><dl class="observations"><div><dt>Marc 16.2-⁠4</dt><dd>Marc alterne avec précision les aspects verbaux : deux présents historiques vifs (<i lang="el">erchontai</i>, « elles viennent », 16.2; <i lang="el">theōrousin</i>, « elles observent », 16.4) encadrent l'imparfait <i lang="el">elegon</i> (« elles se disaient en chemin », 16.3) qui prolonge leur inquiétude face à la pierre. Au verset 4, le parfait passif <i lang="el">apokekylistai</i> (« a été roulée ») indique un événement déjà accompli avant leur arrivée et dont l'effet demeure visible : l'entrée du tombeau est grande ouverte.</dd></div><div><dt>Marc 16.6</dt><dd>La déclaration de l'ange rassemble quatre formes verbales d'une densité remarquable : l'impératif présent négatif <i lang="el">Mē ekthambeisthe</i> (« cessez d'être épouvantées »), le participe parfait passif substantivé <i lang="el">ton estaurōmenon</i> (« celui qui a été crucifié », marquant l'identité permanente du Crucifié), l'aoriste indicatif passif en un seul mot <i lang="el">ēgerthē</i> (« Il a été ressuscité », passif divin souligné par MacArthur dans 41-⁠84 : Dieu le Père l'a relevé des morts), et l'impératif démonstratif <i lang="el">ide ho topos</i> (« voici l'endroit où on l'avait mis »).</dd></div><div><dt>Marc 16.7</dt><dd>L'ordre <i lang="el">hypagete eipate</i> (« allez, dites ») précise deux destinataires coordonnés : <i lang="el">tois mathētais autou kai tō Petrō</i> (« à ses disciples et à Pierre »). L'ajout distinctif de l'article défini et du datif <i lang="el">tō Petrō</i> met à part le disciple tombé pour l'assurer de sa réintégration, tandis que le présent actif <i lang="el">Proagei</i> (« il vous précède ») et le futur moyen <i lang="el">opsesthe</i> (« vous le verrez ») renvoient mot pour mot à la promesse faite par Jésus avant Gethsémané (<i lang="el">kathōs eipen hymin</i>, cf. 14.28; 41-⁠84).</dd></div><div><dt>Marc 16.8</dt><dd>La finale originale de Marc s'achève par une construction grammaticale saisissante : après les aoristes d'action rapide (<i lang="el">exelthousai ephygon</i>, « sorties, elles s'enfuirent »), l'imparfait <i lang="el">eichen gar autas tromos kai ekstasis</i> fait des deux substantifs abstraits (« tremblement et stupeur ») les sujets qui « tenaient » les femmes sous leur emprise. Après la double négation renforcée <i lang="el">oudeni ouden eipan</i> (« elles ne dirent absolument rien à personne »), le livre se clôt brusquement sur l'imparfait suivi de la conjonction postpositive <i lang="el">ephobounto gar</i> (« car elles étaient saisies d'effroi »), laissant résonner leur stupeur révérencielle (41-⁠84, 41-⁠85).</dd></div><div><dt>Marc 16.9, 14, 19-⁠20</dt><dd>Dans la finale longue, la syntaxe rompt immédiatement avec 16.8 : le participe aoriste masculin singulier <i lang="el">Anastas de</i> (« Or, étant ressuscité », 16.9) n'a aucun antécédent masculin dans le verset précédent, dont les sujets étaient les femmes (41-⁠85). On relève ensuite des tournures inhabituelles chez Marc : le plus-que-parfait <i lang="el">ekbeblēkei</i> (16.9), le verbe <i lang="el">ephanerōthē</i> (« il se manifesta », 16.12, 14), la particule solennelle <i lang="el">Ho men oun Kyrios Iēsous ... anelēmphthē</i> (16.19) et les deux génitifs absolus présents <i lang="el">tou Kyriou synergountos kai ton logon bebaiountos</i> (16.20), confirmant sur le plan grammatical une main différente (41-⁠85).</dd></div></dl></div></div>
+</article>
+<div class="ev-divider" aria-hidden="true"><span>◆</span></div>
+<article class="section" id="mots-cles" tabindex="-1">
+  <header class="sec-head">
+    <p class="kicker"><span class="sec-num">05</span>Vocabulaire</p>
+    <h2 class="sec-title">Étude des mots-clés</h2>
+    <p class="ref">Cinq mots-clés</p>
+  </header>
+  <p class="lead">Cinq mots portent le poids théologique du passage. Le sens vient du lexique; les versions montrent des rendus, non le sens.</p><nav class="mots-index" aria-label="Mots étudiés"><a href="#mot-1">épouvantées</a><a href="#mot-2">ressuscité</a><a href="#mot-3">peur</a><a href="#mot-4">trouble</a><a href="#mot-5">effroi</a></nav><p class="mots-legende">Traductions comparées : en relief, les versions qui s'écartent de la NEG79.</p><div class="mots-cartes"><article class="mot" id="mot-1"><header class="mot__tete"><h3 class="mot__fr">épouvantées</h3><p class="mot__translit" lang="el">exethambēthēsan (ekthambeō)</p></header><p class="mot__sens"><span class="mot__label">Sens littéral</span>être frappé d'une stupeur profonde, saisi d'effroi</p><p class="mot__lexique"><span class="mot__label">Lexique · Thayer</span>Thayer note que <i lang="el">ekthambeō</i> signifie au transitif « jeter dans la stupeur ou l'effroi » (sens 1) et à l'intransitif « être frappé d'une stupeur intense, être saisi d'émerveillement ou de terreur » (sens 2). Il souligne que dans le Nouveau Testament le verbe n'apparaît qu'au passif et exclusivement chez Marc : émerveillement joyeux devant l'apparition soudaine de Jésus (9.15), effroi intense à Gethsémané joint à <i lang="el">adēmonein</i> (14.33), et saisissement devant l'ange au tombeau (16.5-⁠6).</p><p class="mot__lecture"><span class="mot__label">Lecture retenue</span>MacArthur définit <i lang="el">ekthambeō</i> en 16.5-⁠6 comme une stupeur bouleversante devant une réalité surnaturelle que l'intelligence humaine ne parvient pas à saisir rationnellement : les femmes pénètrent pour la première fois de leur vie dans la présence éclatante d'un messager céleste auprès d'un tombeau ouvert et vide (41-⁠84). Le lexique et l'exposition de MacArthur concordent pleinement.</p><ul class="mot__trad" aria-label="Traductions comparées"><li><b>S21</b> épouvantées</li><li><b>NEG79</b> épouvantées</li><li class="ecart"><b>Darby</b> s’épouvantèrent</li><li><b>LSG</b> épouvantées</li><li class="ecart"><b>NBS</b> effrayées</li></ul></article><article class="mot" id="mot-2"><header class="mot__tete"><h3 class="mot__fr">ressuscité</h3><p class="mot__translit" lang="el">ēgerthē (egeirō)</p></header><p class="mot__sens"><span class="mot__label">Sens littéral</span>éveiller, relever (passif : il a été relevé / ressuscité)</p><p class="mot__lexique"><span class="mot__label">Lexique · Thayer</span>Thayer distingue : (1) éveiller du sommeil (Marc 4.27; 14.42; au figuré Romains 13.11); (2) éveiller du sommeil de la mort, rappeler un mort à la vie (Marc 5.41; Jean 5.21; 1 Corinthiens 15.15-⁠16), très souvent employé au passif à propos de Jésus relevé des morts par la puissance de Dieu (Actes 3.15; Romains 4.24; 8.11).</p><p class="mot__lecture"><span class="mot__label">Lecture retenue</span>MacArthur attire l'attention sur la force concentrée de ce mot unique dans la bouche de l'ange en 16.6 : <i lang="el">ēgerthē</i>, un seul verbe grec à l'aoriste passif (« Il a été ressuscité »), qui constitue la toute première proclamation céleste de la résurrection et attribue l'acte souverain à Dieu (41-⁠84). Le rendu de la NBS (« il s'est réveillé ») garde la métaphore du sommeil relevée par Thayer, tandis que les quatre autres versions explicitent la résurrection corporelle.</p><ul class="mot__trad" aria-label="Traductions comparées"><li><b>S21</b> est ressuscité</li><li><b>NEG79</b> est ressuscité</li><li><b>Darby</b> est ressuscité</li><li><b>LSG</b> est ressuscité</li><li class="ecart"><b>NBS</b> s'est réveillé</li></ul></article><article class="mot" id="mot-3"><header class="mot__tete"><h3 class="mot__fr">peur</h3><p class="mot__translit" lang="el">tromos</p></header><p class="mot__sens"><span class="mot__label">Sens littéral</span>tremblement, frémissement physique</p><p class="mot__lexique"><span class="mot__label">Lexique · Thayer</span>Thayer définit <i lang="el">tromos</i> comme un tremblement ou un frémissement causé par une forte crainte, citant expressément Marc 16.8 ainsi que l'expression fréquente « avec crainte et tremblement » dans les épîtres (1 Corinthiens 2.3; 2 Corinthiens 7.15; Éphésiens 6.5; Philippiens 2.12), héritée de la Septante (Genèse 9.2; Exode 15.16; Psaume 2.11).</p><p class="mot__lecture"><span class="mot__label">Lecture retenue</span>En Marc 16.8, la NEG79 et la LSG atténuent légèrement la physicalité du terme en le traduisant par « peur », alors que S21, NBS (« tremblantes ») et Darby (« tremblement ») conservent l'image concrète du corps saisi de frémissement. MacArthur relie <i lang="el">tromos</i> à <i lang="el">ekstasis</i> et <i lang="el">phobeō</i> pour décrire la commotion tout entière qui saisit les femmes au moment où la réalité de la résurrection commence à poindre dans leur esprit (41-⁠84, 41-⁠85).</p><ul class="mot__trad" aria-label="Traductions comparées"><li class="ecart"><b>S21</b> tremblantes</li><li><b>NEG79</b> peur</li><li class="ecart"><b>Darby</b> tremblement</li><li><b>LSG</b> peur</li><li class="ecart"><b>NBS</b> tremblantes</li></ul></article><article class="mot" id="mot-4"><header class="mot__tete"><h3 class="mot__fr">trouble</h3><p class="mot__translit" lang="el">ekstasis</p></header><p class="mot__sens"><span class="mot__label">Sens littéral</span>déplacement hors de soi, stupeur, émerveillement</p><p class="mot__lexique"><span class="mot__label">Lexique · Thayer</span>Thayer distingue trois sens : (1) en grec profane, tout déplacement d'une chose hors de son état normal; (2) un transport de l'esprit hors de son état ordinaire, en particulier l'extase ou le ravissement visionnaire (Actes 10.10; 11.5; 22.17); (3) dans l'Ancien et le Nouveau Testament, la stupeur et l'émerveillement d'une personne jetée dans un état mêlant crainte et admiration devant la grandeur ou la nouveauté d'un événement : Thayer cite explicitement <i lang="el">eichen autas tromos kai ekstasis</i> en Marc 16.8 (aux côtés de Marc 5.42; Luc 5.26; Actes 3.10).</p><p class="mot__lecture"><span class="mot__label">Lecture retenue</span>MacArthur reprend précisément cette troisième nuance : <i lang="el">ekstasis</i> exprime un saisissement transcendant, un état où les femmes sont comme arrachées aux repères ordinaires devant un prodige qui dépasse toute explication humaine (41-⁠84, 41-⁠85). La traduction de la NBS (« stupéfaites ») et de la S21 (« bouleversées ») rejoint étroitement la définition de Thayer et la lecture de MacArthur.</p><ul class="mot__trad" aria-label="Traductions comparées"><li class="ecart"><b>S21</b> bouleversées</li><li><b>NEG79</b> trouble</li><li><b>Darby</b> trouble</li><li><b>LSG</b> trouble</li><li class="ecart"><b>NBS</b> stupéfaites</li></ul></article><article class="mot" id="mot-5"><header class="mot__tete"><h3 class="mot__fr">effroi</h3><p class="mot__translit" lang="el">ephobounto (phobeō)</p></header><p class="mot__sens"><span class="mot__label">Sens littéral</span>craindre, être saisi de peur ou de stupeur révérencielle</p><p class="mot__lexique"><span class="mot__label">Lexique · Thayer</span>Thayer note au passif : (1) être mis en fuite (sens homérique); (2) craindre, être saisi de peur (traduisant très souvent l'hébreu <i lang="el">yare</i> dans la Septante), tantôt devant un danger (Thayer classe Marc 16.8 dans ce premier sous-groupe d'alarme), tantôt pour ceux qui sont saisis devant une manifestation surnaturelle ou frappés de stupeur révérencielle (Matthieu 17.6; 27.54; Marc 4.41; 5.15; Luc 5.10; 8.25).</p><p class="mot__lecture"><span class="mot__label">Lecture retenue</span>Alors que Thayer range Marc 16.8 parmi les emplois d'alarme, MacArthur lit le dernier verbe de l'Évangile (<i lang="el">ephobounto</i>) à la lumière du champ de la stupeur révérencielle que Marc déploie d'un bout à l'autre de son livre (1.22, 27; 2.12; 4.41; 5.15, 33, 42; 6.51; 9.6, 15, 32; 10.24, 32; 11.18; 12.17; 15.5; 16.5) : il ne s'agit pas chez les femmes d'une peur qu'on leur fasse du mal, mais d'une crainte bouleversée et admirative devant l'inexplicable gloire de la résurrection, qui se fond bientôt en « une grande joie » (Matthieu 28.8; 41-⁠84, 41-⁠85). Il est donc juste de signaler ce choix contextuel de MacArthur par rapport au classement plus étroit de Thayer.</p><ul class="mot__trad" aria-label="Traductions comparées"><li class="ecart"><b>S21</b> effrayées</li><li><b>NEG79</b> effroi</li><li class="ecart"><b>Darby</b> avaient peur</li><li><b>LSG</b> effroi</li><li class="ecart"><b>NBS</b> avaient peur</li></ul></article></div>
+</article>
+<div class="ev-divider" aria-hidden="true"><span>◆</span></div>
+<article class="section" id="commentateurs" tabindex="-1">
+  <header class="sec-head">
+    <p class="kicker"><span class="sec-num">06</span>Perspective MacArthur</p>
+    <h2 class="sec-title">Apports des commentateurs</h2>
+    <p class="ref">Marc 16</p>
+  </header>
+  <p class="lead">Les deux derniers sermons de John MacArthur sur l'Évangile selon Marc (41-⁠84 et 41-⁠85, prêchés le 5 juin 2011 au terme de quarante-trois années d'exposition suivie du Nouveau Testament) forment un diptyque indissociable : le premier contemple la gloire historique et salvatrice de la résurrection en Marc 16.1-⁠8; le second aborde de front la question textuelle de Marc 16.9-⁠20 pour affermir la confiance de l'assemblée dans la préservation infaillible des Écritures et montrer pourquoi le verset 8 constitue la conclusion voulue et parfaite de Marc.</p><nav class="sommaire" aria-label="Dans cette section"><p class="sommaire__titre">Dans cette section</p><ol><li><a href="#t1-marc-16-1-8-l-emerveillement-devant-le-tombeau-vide"><span class="sommaire__ref">Marc 16.1-⁠8</span><span class="sommaire__lib">L'émerveillement devant le tombeau vide</span></a></li><li><a href="#t2-marc-16-9-20-critique-textuelle-et-preservation-des-ecritures"><span class="sommaire__ref">Marc 16.9-⁠20</span><span class="sommaire__lib">Critique textuelle et préservation des Écritures</span></a></li><li><a href="#t3-pourquoi-marc-16-8-est-la-finale-parfaite-de-l-evangile"><span class="sommaire__lib">Pourquoi Marc 16.8 est la finale parfaite de l'Évangile</span></a></li></ol></nav><details class="sources"><summary><span class="sources__niveau">Niveau 1</span><span>Sources de l'exposition : deux sermons <span lang="en">Grace to You</span></span></summary><div class="sources__corps"><p>Niveau 1 : sermons Grace to You sur Marc 16 (41-⁠84 et 41-⁠85) et introduction de la MacArthur Study Bible</p><p class="mot__label">Couverture des sources</p><p>Les deux derniers sermons de la série suivie (41-⁠84 et 41-⁠85) couvrent l'intégralité des 20 versets de Marc 16 : 41-⁠84 expose la péricope authentique de la résurrection en 16.1-⁠8 à travers le triple témoignage du tombeau vide, de l'ange et des témoins oculaires; 41-⁠85 examine en détail la critique textuelle de la finale longue (16.9-⁠20) et de la finale courte, l'histoire de la transmission manuscrite du Nouveau Testament, et la pertinence théologique et littéraire de la clôture originale en 16.8.</p><div class="table-wrap" tabindex="0" role="region" aria-labelledby="cap-sermons-gty"><table class="ev-table"><caption id="cap-sermons-gty">Sermons <span lang="en">Grace to You</span></caption><thead><tr><th scope="col">Code</th><th scope="col">Sermon</th><th scope="col">Passage</th></tr></thead><tbody><tr><th scope="row">41-84</th><td data-label="Sermon"><a href="https://www.gty.org/sermons/41-84" target="_blank" rel="noopener" lang="en">Amazement at the Empty Tomb</a></td><td data-label="Passage">Mc 16.1-⁠8</td></tr><tr><th scope="row">41-85</th><td data-label="Sermon"><a href="https://www.gty.org/sermons/41-85" target="_blank" rel="noopener" lang="en">The Fitting End to Mark’s Gospel</a></td><td data-label="Passage">Mc 16.9-⁠20</td></tr></tbody></table></div></div></details><div class="body"><h3 class="intertitre" id="t1-marc-16-1-8-l-emerveillement-devant-le-tombeau-vide"><span class="intertitre__ref">Marc 16.1-⁠8</span>L'émerveillement devant le tombeau vide</h3><p>MacArthur ouvre le sermon 41-⁠84 par 1 Corinthiens 15.1-⁠8 et 14-⁠20 pour situer l'enjeu : la résurrection n'est ni un appendice ni un simple détail de l'Évangile, mais l'événement central de la vie de Christ et de toute l'histoire humaine. Sans elle, la croix, la foi et la prédication seraient vaines; par elle, les croyants sont justifiés et reçoivent la promesse unique au christianisme d'une résurrection corporelle, physique et éternelle (41-⁠84). C'est pourquoi l'Église s'est toujours réunie le premier jour de la semaine, devenu « le jour du Seigneur » (Actes 20.7; 1 Corinthiens 16.2; Apocalypse 1.10), marquant la fin définitive du sabbat et de la Pâque de l'Ancienne Alliance (41-⁠84).</p><p>MacArthur souligne que les quatre Évangiles n'ont pas été fabriqués par un comité uniformisant un document unique : leurs différences de perspective dans le choc du matin de Pâques attestent la véracité de témoins oculaires réels dont la providence du Saint-Esprit harmonise parfaitement les récits (41-⁠84). Marc rassemble ainsi trois lignes de preuves décisives en huit versets. Premièrement, le témoignage historique du <i lang="el">tombeau vide</i> (16.1-⁠4) : les femmes galiléennes (Marie de Magdala, Marie mère de Jacques, Salomé, rejointes par Jeanne en Luc 24.10) viennent par amour embaumer un corps mort, preuve manifeste qu'elles n'attendaient aucune résurrection. MacArthur harmonise l'aube encore sombre de Jean 20.1 (Marie de Magdala devançant le groupe et courant avertir Pierre et Jean qu'on a enlevé le corps) et le lever du soleil de Marc 16.2 (l'arrivée des autres femmes alors que le mont des Oliviers projette encore son ombre sur la ville). Elles ignorent le sceau et la garde romaine posés le samedi (Matthieu 27.62-⁠66) ainsi que le tremblement de terre et l'ange qui a terrassé les soldats et roulé la pierre (« non pour laisser sortir Jésus, mais pour laisser entrer les femmes », 41-⁠84, trad.). Ni les disciples (qui n'auraient jamais consenti au martyre pour un mensonge), ni les femmes, ni les soldats, ni même le sanhédrin soudoyant les gardes (Matthieu 28.11-⁠15) n'ont jamais pu nier le fait du tombeau vide (41-⁠84).</p><p>Deuxièmement, le témoignage céleste des <i lang="el">anges</i> (16.5-⁠6) : deux messagers en vêtements éclatants (Deutéronome 19.15; Luc 24.4; Jean 20.12), dont Marc rapporte les paroles de celui qui s'adresse aux femmes frappées de stupeur (<i lang="el">ekthambeō</i>). L'ange délivre la première annonce pascale en un seul verbe grec passif : <i lang="el">ēgerthē</i> (« Il a été ressuscité »), suivi de la preuve tangible : « il n'est point ici; voici le lieu où on l'avait mis » (16.6; 41-⁠84). Troisièmement, le témoignage des <i>témoins oculaires</i> (16.7-⁠8) : l'ange envoie les femmes annoncer aux disciples « et à Pierre » (touche exquise de grâce et de restauration après ses reniements) que Jésus les précède en Galilée comme il l'avait annoncé en 14.28. Saisies de tremblement (<i lang="el">tromos</i>), de stupeur transcendante (<i lang="el">ekstasis</i>) et d'effroi révérenciel (<i lang="el">phobeō</i>), les femmes sortent sans voix, avant que leur frayeur ne se change en grande joie lorsque Jésus lui-même les rencontre sur le chemin (Matthieu 28.8-⁠9). Les apôtres, plus lents à croire, resteront huit jours à Jérusalem avant de se rendre finalement en Galilée (Jean 21; 1 Corinthiens 15.6; 41-⁠84).</p><h3 class="intertitre" id="t2-marc-16-9-20-critique-textuelle-et-preservation-des-ecritures"><span class="intertitre__ref">Marc 16.9-⁠20</span>Critique textuelle et préservation des Écritures</h3><p>Dans le sermon 41-⁠85, MacArthur saisit l'occasion de la finale longue placée entre crochets pour initier l'assemblée à l'histoire des manuscrits et à la critique textuelle (« lower criticism ») : le Saint-Esprit qui a inspiré les auteurs bibliques a aussi veillé providentiellement sur la transmission du texte (41-⁠85). Avec 25 000 manuscrits anciens du Nouveau Testament (environ 5 600 grecs remontant jusqu'au IIe siècle : P52, Bodmer, Chester Beatty, puis les grands codex du IVe siècle Vaticanus vers 325 et Sinaiticus vers 350, 8 000 copies de la Vulgate, plus de 350 témoins syriaques et 32 000 citations chez les Pères anténicéens), la tradition biblique surclasse de loin Homère, César, Hérodote ou Thucydide et permet, selon A. T. Robertson cité par MacArthur, de reconstituer le texte original avec plus de 99,9 % d'exactitude (41-⁠85).</p><p>Cette richesse manuscrite permet précisément de reconnaître que Marc 16.9-⁠20 (comme la finale courte attestée en marge de certaines traductions) n'appartenait pas à l'autographe de Marc. MacArthur présente d'abord les <i lang="el">preuves externes</i> : les deux codex les plus importants, Sinaiticus et Vaticanus, se terminent en 16.8; au IVe siècle, Eusèbe et Jérôme écrivent que la quasi-totalité des manuscrits grecs s'arrêtent au verset 8 (même si Justin Martyr, Tatien et Irénée au IIe siècle connaissaient déjà des finales ajoutées); si la King James et la New King James impriment 16.9-⁠20 sans crochets, c'est qu'elles reposent sur des manuscrits médiévaux plus tardifs, alors que les traductions modernes fondées sur les témoins les plus anciens placent cette section entre crochets (41-⁠85). Il détaille ensuite les <i lang="el">preuves internes</i> : la transition de 16.8 à 16.9 est abrupte et brisée (un participe masculin « étant ressuscité » surgit sans antécédent après un verset consacré aux femmes); Marie de Magdala est réintroduite comme si le lecteur ne la connaissait pas (« de laquelle il avait chassé sept démons ») alors qu'elle a déjà été nommée trois fois; toutes les apparitions relatées ont lieu à Jérusalem sans mention de Pierre, alors que 16.7 annonçait la Galilée et nommait Pierre; 18 mots de 16.9-⁠20 n'apparaissent nulle part ailleurs chez Marc, pas plus que le titre « Seigneur Jésus » (16.19) ni ces thèmes étrangers à la trame marcienne. En réalité, 16.9-⁠20 forme un « patchwork collage » (41-⁠85) composé d'emprunts aux autres Évangiles et aux Actes (Luc 8.1-⁠3; Jean 20.18; Luc 24.13-⁠38; Matthieu 28.19; Jean 20.23; signes apostoliques des Actes, y compris la morsure de serpent de Paul en Actes 28.3-⁠6, tandis que boire un poison mortel n'apparaît nulle part ailleurs dans l'Écriture). L'enjeu n'est pas de savoir si la plupart de ces affirmations sont vraies ailleurs dans l'Écriture, mais si elles font partie de l'Évangile écrit par Marc : les preuves externes et internes répondent non (41-⁠85).</p><h3 class="intertitre" id="t3-pourquoi-marc-16-8-est-la-finale-parfaite-de-l-evangile">Pourquoi Marc 16.8 est la finale parfaite de l'Évangile</h3><p>Écartant toute spéculation non fondée (un accord hypothétique entre Marc et Luc à Rome, l'arrestation de Pierre interrompant la rédaction, la perte supposée d'une dernière feuille ou un pur artifice rhétorique moderne), MacArthur revient au texte lui-même pour démontrer que 16.8 est non pas une coupure inachevée, mais une fin pleinement cohérente (41-⁠85). Tout comme Marc a ouvert son livre abruptement au baptême de Jésus sans récits de naissance (1.1-⁠9), il s'arrête aussitôt sa thèse établie : prouver que Jésus est le Fils de Dieu (1.1), confessé pour la première fois par un homme au pied de la croix (15.39) et démontré avec puissance par la résurrection (Romains 1.4; 41-⁠84). Surtout, MacArthur retrace à travers tout l'Évangile le fil rouge de l'émerveillement et de la stupeur révérencielle (1.22, 27; 2.12; 4.41; 5.15, 33, 42; 6.51; 9.6, 15, 32; 10.24, 32; 11.18; 12.17; 15.5; 16.5) : à chaque étape, la personne, les paroles et les œuvres de Jésus laissent témoins et disciples dans une crainte admirative qui dépasse l'entendement. Il est donc souverainement juste que Marc achève « l'histoire du Jésus merveilleux » (« The Amazing Jesus », 41-⁠85) sans voix tout comme les femmes, laissant chaque lecteur dans l'émerveillement et l'adoration devant le Fils de Dieu ressuscité (41-⁠84, 41-⁠85).</p></div><h3 class="marge__titre">Indices du texte</h3><ul class="points"><li><b>Marc 16.1-⁠4.</b> Les femmes achètent des aromates pour embaumer un corps mort et s'inquiètent de savoir qui roulera la très grande pierre : le texte établit d'emblée qu'elles ne s'attendaient pas à une résurrection et n'ont rien fabriqué, puis constate que la pierre avait déjà été roulée (41-⁠84).</li><li><b>Marc 16.5-⁠6.</b> Le messager en robe blanche identifie expressément le Ressuscité comme « Jésus de Nazareth, qui a été crucifié » et unit l'annonce céleste (« il est ressuscité ») à une vérification matérielle immédiate (« il n'est point ici; voici le lieu où on l'avait mis »; 41-⁠84).</li><li><b>Marc 16.7.</b> La mention explicite « à ses disciples et à Pierre » et le rappel « comme il vous l'a dit » rattachent directement le matin de Pâques à la prophétie de Marc 14.28 et à la restauration personnelle de Pierre après son triple reniement (14.66-⁠72; 41-⁠84).</li><li><b>Marc 16.8.</b> La triple notation de stupeur (<i lang="el">tromos</i>, <i lang="el">ekstasis</i>, <i lang="el">ephobounto</i>) fait écho au motif constant de l'émerveillement qui ponctue tout l'Évangile de Marc depuis le chapitre 1, marquant une conclusion théologique délibérée plutôt qu'un texte interrompu par accident (41-⁠84, 41-⁠85).</li><li><b>Marc 16.9-⁠20.</b> Les ruptures internes du texte lui-même (changement brutal de sujet au masculin en 16.9, présentation redondante de Marie de Magdala déjà citée en 15.40, 15.47 et 16.1, apparitions localisées à Jérusalem sans mention de Pierre ni de la Galilée promise en 16.7, vocabulaire et titre « Seigneur Jésus » étrangers à Marc) corroborent le témoignage des plus anciens manuscrits qui s'arrêtent en 16.8 (41-⁠85).</li></ul>
+</article>
+<div class="ev-divider" aria-hidden="true"><span>◆</span></div>
+<article class="section" id="renvois" tabindex="-1">
+  <header class="sec-head">
+    <p class="kicker"><span class="sec-num">07</span>Échos bibliques</p>
+    <h2 class="sec-title">Renvois et passages parallèles</h2>
+    <p class="ref">Six passages</p>
+  </header>
+  <p class="lead">Six passages éclairent le texte.</p><div class="renvois"><article class="renvoi"><div class="renvoi__head"><span class="renvoi__ref">Matthieu 28.1-⁠15</span><span class="renvoi__tag">Parallèle direct</span></div><p class="renvoi__desc">Complète Marc 16.1-⁠8 en rapportant le tremblement de terre, la descente de l'ange qui roule la pierre et frappe de stupeur la garde romaine, le complot du sanhédrin soudoyant les soldats pour répandre la rumeur du vol du corps, ainsi que la frayeur des femmes mêlée d'une « grande joie » lorsqu'elles rencontrent Jésus sur le chemin (41-⁠84).</p></article><article class="renvoi"><div class="renvoi__head"><span class="renvoi__ref">Luc 24.1-⁠49</span><span class="renvoi__tag">Parallèle direct</span></div><p class="renvoi__desc">Précise la présence de deux anges en vêtements resplendissants (« Pourquoi cherchez-vous parmi les morts celui qui est vivant ? »), nomme Jeanne parmi les femmes, souligne l'incrédulité initiale des apôtres face à leur témoignage et rapporte les apparitions sur le chemin d'Emmaüs et dans la chambre haute, dont s'inspire le sommaire de 16.12-⁠14 (41-⁠84, 41-⁠85).</p></article><article class="renvoi"><div class="renvoi__head"><span class="renvoi__ref">Jean 20.1-⁠29; 21.1-⁠25</span><span class="renvoi__tag">Parallèle direct</span></div><p class="renvoi__desc">Décrit l'arrivée de Marie de Magdala avant le lever du soleil, la course de Pierre et Jean au tombeau vide, les apparitions à Jérusalem sur huit jours puis la rencontre en Galilée où Jésus restaure publiquement Pierre, accomplissant la promesse de Marc 16.7 (41-⁠84, 41-⁠85).</p></article><article class="renvoi"><div class="renvoi__head"><span class="renvoi__ref">Marc 1.1; 14.28; 15.39</span><span class="renvoi__tag">Lien thématique</span></div><p class="renvoi__desc">Arc théologique de tout l'Évangile : la parole de l'ange en 16.7 cite l'annonce faite par Jésus en 14.28 (« après que je serai ressuscité, je vous précéderai en Galilée »), et la résurrection au tombeau vide fournit la preuve souveraine du titre « Fils de Dieu » posé en 1.1 et confessé par le centenier en 15.39 (41-⁠84, 41-⁠85).</p></article><article class="renvoi"><div class="renvoi__head"><span class="renvoi__ref">1 Corinthiens 15.1-⁠20</span><span class="renvoi__tag">Lien thématique</span></div><p class="renvoi__desc">Passage d'ouverture de MacArthur dans 41-⁠84 : Paul place la résurrection corporelle au troisième jour « selon les Écritures » et la chaîne des témoins oculaires au cœur absolu de l'Évangile, montrant que sans elle la foi est vaine, tandis qu'avec elle la résurrection future des croyants est garantie (cf. aussi Romains 1.4; 41-⁠84).</p></article><article class="renvoi"><div class="renvoi__head"><span class="renvoi__ref">Psaume 16.10 et Psaume 110.1</span><span class="renvoi__tag">Citation ou allusion</span></div><p class="renvoi__desc">Arrière-plan vétérotestamentaire de la victoire sur la mort et de l'exaltation : dans le texte hébreu massorétique et la Septante (Psaume 15.10 et 109.1 LXX), la promesse que le Saint de Dieu ne verrait pas la corruption fonde l'annonce « il est ressuscité » (16.6), tandis que la session « à la droite de Dieu » mentionnée dans la finale longue (16.19) fait allusion à Psaume 110.1. Quant à la présence de deux messagers célestes rapportée par Luc 24.4 et Jean 20.12, MacArthur y relève le principe du double témoignage de Deutéronome 19.15 (41-⁠84).</p></article></div>
+</article>
+<div class="ev-divider" aria-hidden="true"><span>◆</span></div>
+<article class="section" id="themes" tabindex="-1">
+  <header class="sec-head">
+    <p class="kicker"><span class="sec-num">08</span>Doctrine</p>
+    <h2 class="sec-title">Thèmes théologiques</h2>
+    <p class="ref">Quatre axes</p>
+  </header>
+  <p class="lead">Pour chaque thème, ce que le texte affirme, puis ce qu'il demande à l'assemblée.</p><div class="themes"><section class="theme"><h3 class="theme__title">La réalité historique et corporelle de la résurrection du Crucifié</h3><div class="theme__grid"><div class="theme__part"><p class="theme__label">Dans le texte</p><p>Les femmes trouvent la très grande pierre déjà roulée et le sépulcre vide (16.4-⁠5), puis l'ange déclare au sujet de « Jésus de Nazareth, qui a été crucifié » : « il est ressuscité, il n'est point ici; voici le lieu où on l'avait mis » (16.6).</p></div><div class="theme__part"><p class="theme__label">Ancrage doctrinal</p><p>Christologie et sotériologie : résurrection physique, littérale et corporelle du Christ comme sceau de sa filiation divine (Romains 1.4), fondement de la justification et prémices de la résurrection corporelle des croyants (<i lang="en">Biblical Doctrine</i>; 41-⁠84).</p></div><div class="theme__part"><p class="theme__label">Révélation progressive</p><p>Annoncée par les prophéties de l'Ancien Testament (Psaume 16.10) et par les trois prédictions explicites de Jésus dans Marc (8.31; 9.31; 10.34), la résurrection au premier jour de la semaine fonde le rassemblement de l'Église au jour du Seigneur (Actes 20.7; Apocalypse 1.10) et le message apostolique de 1 Corinthiens 15.</p></div><div class="theme__part theme__part--app"><p class="theme__label">Pour votre assemblée</p><p>La foi chrétienne ne repose pas sur un mythe mais sur un fait historique attesté par le tombeau vide, la révélation céleste et des témoins oculaires : parce que le Crucifié vit réellement, le croyant possède une espérance invincible devant la mort.</p></div></div></section><section class="theme"><h3 class="theme__title">La grâce qui relève les disciples défaillants</h3><div class="theme__grid"><div class="theme__part"><p class="theme__label">Dans le texte</p><p>L'ange mandate les femmes fidèles qui avaient suivi Jésus jusqu'à la croix et au tombeau : « Mais allez dire à ses disciples et à Pierre qu'il vous précède en Galilée : c'est là que vous le verrez, comme il vous l'a dit » (16.7).</p></div><div class="theme__part"><p class="theme__label">Ancrage doctrinal</p><p>Sotériologie : fidélité persévérante du Christ envers les siens et restauration par grâce du croyant tombé (<i lang="en">Biblical Doctrine</i>; 41-⁠84).</p></div><div class="theme__part"><p class="theme__label">Révélation progressive</p><p>Répondant directement à la promesse de rassemblement faite avant Gethsémané (14.28) et aux larmes de Pierre après ses trois reniements (14.72), cette parole prépare la rencontre en Galilée où Jésus rétablit Pierre dans le ministère (Jean 21.15-⁠19).</p></div><div class="theme__part theme__part--app"><p class="theme__label">Pour votre assemblée</p><p>Aucune chute sincèrement repentie n'annule la promesse du Christ ressuscité : l'assemblée doit proclamer à la fois la gravité de l'infidélité et la tendresse personnelle du Sauveur qui nomme encore « Pierre » parmi les siens.</p></div></div></section><section class="theme"><h3 class="theme__title">L'émerveillement révérenciel face à la gloire du Fils de Dieu</h3><div class="theme__grid"><div class="theme__part"><p class="theme__label">Dans le texte</p><p>Devant l'ange, les femmes sont « épouvantées » (16.5), puis elles sortent et s'enfuient du sépulcre, saisies de tremblement et de stupeur (<i lang="el">tromos kai ekstasis</i>), ne disant rien à personne à cause de leur effroi (<i lang="el">ephobounto gar</i>, 16.8).</p></div><div class="theme__part"><p class="theme__label">Ancrage doctrinal</p><p>Théologie propre et piété biblique : la crainte révérencielle et l'émerveillement adorateur constituent la réponse juste de la créature devant la manifestation souveraine de la puissance divine (<i lang="en">Biblical Doctrine</i>; 41-⁠84, 41-⁠85).</p></div><div class="theme__part"><p class="theme__label">Révélation progressive</p><p>En achevant son récit sur la même note de stupeur qui avait accompagné chaque enseignement et chaque miracle de Jésus depuis 1.22, Marc conduit tout son Évangile vers l'adoration silencieuse du Fils de Dieu ressuscité, bientôt transformée en joie et en témoignage intrépide (Matthieu 28.8-⁠9; Actes 2 à 4).</p></div><div class="theme__part theme__part--app"><p class="theme__label">Pour votre assemblée</p><p>Prêcher et méditer l'Évangile selon Marc ne doit jamais banaliser Christ : la connaissance de sa personne et de sa résurrection doit entretenir dans le cœur du croyant un émerveillement vivant et une adoration renouvelée.</p></div></div></section><section class="theme"><h3 class="theme__title">La préservation providentielle des Écritures et la rigueur de la critique textuelle</h3><div class="theme__grid"><div class="theme__part"><p class="theme__label">Dans le texte</p><p>Les versets 9 à 20 apparaissent entre crochets dans la NEG79 après la clôture originale de 16.8, présentant une rupture stylistique et narrative nette avec le récit des versets 1 à 8.</p></div><div class="theme__part"><p class="theme__label">Ancrage doctrinal</p><p>Bibliologie : inspiration verbale et plénière des autographes et préservation providentielle du texte biblique par le Saint-Esprit au fil de la transmission manuscrite (<i lang="en">Biblical Doctrine</i>; 41-⁠85).</p></div><div class="theme__part"><p class="theme__label">Révélation progressive</p><p>L'abondance inégalée des manuscrits anciens, des versions et des citations patristiques permet de distinguer avec une certitude remarquable le texte inspiré original (16.1-⁠8) des ajouts postérieurs (finale longue et finale courte) sans jamais ébranler la cohérence de la révélation biblique.</p></div><div class="theme__part theme__part--app"><p class="theme__label">Pour votre assemblée</p><p>Loin d'affaiblir la confiance de l'assemblée dans la Bible, l'examen honnête des crochets de Marc 16.9-⁠20 démontre la transparence de la critique textuelle et fortifie la certitude que nous possédons fidèlement la Parole vivante de Dieu.</p></div></div></section></div>
+</article>
+<div class="ev-divider" aria-hidden="true"><span>◆</span></div>
+<article class="section" id="reflexion" tabindex="-1">
+  <header class="sec-head">
+    <p class="kicker"><span class="sec-num">09</span>Vers la chaire</p>
+    <h2 class="sec-title">Pistes de réflexion</h2>
+    <p class="ref">Six questions</p>
+  </header>
+  <p class="lead">Non des réponses toutes faites, mais les tensions que la prédication devra tenir.</p><ol class="questions"><li>En quoi la démarche des femmes venues acheter des aromates pour embaumer un corps mort (16.1-⁠3) renforce-t-elle la crédibilité historique de la découverte du tombeau vide ?</li><li>Comment expliquer à votre assemblée l'importance du passif divin <i lang="el">ēgerthē</i> (« Il a été ressuscité », 16.6) et la place centrale que Paul accorde à la résurrection corporelle en 1 Corinthiens 15 ?</li><li>Que révèle la précision de l'ange « allez dire à ses disciples et à Pierre » (16.7) sur la manière dont le Christ ressuscité relève un croyant brisé par sa propre chute ?</li><li>Pourquoi MacArthur considère-t-il que l'arrêt abrupt en Marc 16.8 (« car elles étaient saisies d'effroi ») est non pas une fin inachevée, mais l'aboutissement cohérent du thème de l'émerveillement à travers tout l'Évangile ?</li><li>Comment aborder pastoralement les crochets autour de Marc 16.9-⁠20 (et la finale courte mentionnée dans certaines Bibles comme la NBS) de sorte que l'étude de la critique textuelle affermisse la confiance de l'assemblée dans la Bible plutôt que de la troubler ?</li><li>Si la résurrection au premier jour de la semaine a instauré le rassemblement chrétien au « jour du Seigneur », comment notre culte dominical peut-il refléter davantage la crainte révérencielle et l'émerveillement des témoins du matin de Pâques ?</li></ol>
+</article>
+  </main>
+</div>
 
 <!-- SS:PAGER:START -->
 <nav class="ss-pager" aria-label="Navigation entre pages">
@@ -826,79 +224,77 @@
 <footer class="footer">
   <p class="footer__church">André-Guy Bruneau</p>
   <p class="footer__line">Recherche exégétique · Marc 16 · 5 décembre 2026</p>
-  <p class="footer__line">Série «&nbsp;L'Évangile selon Marc&nbsp;»</p>
-  <p class="footer__line">Citations bibliques : Nouvelle Édition de Genève 1979 (NEG)</p>
-  <p class="footer__line"><a href="Recherche-MacArthur-Marc-16.pdf" target="_blank" rel="noopener">Version PDF&nbsp;↗</a></p>
-  <p class="footer__sdg">Soli Deo Gloria</p>
+  <p class="footer__line">Série « L'Évangile selon Marc »</p>
+  <p class="footer__line">Citations bibliques : Nouvelle Édition de Genève 1979 (NEG79)</p>
+  <div class="footer__retour">
+    <a class="ev-btn ev-btn--compact" href="Recherche-MacArthur-Marc-16.pdf" target="_blank" rel="noopener">Version PDF ↗</a>
+    <a class="ev-btn ev-btn--compact" href="Recherche-MacArthur-Marc-16.md">Markdown (.md)</a>
+    <a class="ev-btn ev-btn--compact" href="../index.html">Portail de Marc</a>
+    <a class="ev-btn ev-btn--compact" href="#hero">Haut de page</a>
+  </div>
+  <p class="footer__sdg" lang="la">Soli Deo Gloria</p>
 </footer>
 
-<script>
-  // Barre de progression de lecture
-  var progress = document.getElementById('progress');
-  var navProgress = document.getElementById('navProgress');
-  var nav = document.getElementById('nav');
-  var hero = document.getElementById('hero');
+<dialog class="ev-dialog ev-dialog--drawer" id="ev-toc-dialog" closedby="any" aria-labelledby="ev-toc-dialog-title">
+  <div class="ev-dialog__head">
+    <h2 class="ev-dialog__title" id="ev-toc-dialog-title">Plan de la recherche</h2>
+    <button class="ev-dialog__close" type="button" data-ev-close-dialog aria-label="Fermer">&times;</button>
+  </div>
+  <div class="ev-dialog__body">
+    <ul class="ev-toc__list" role="list">
+        <li><a class="ev-toc__link" href="#contexte"><span class="ev-toc__num">01</span><span>Contexte</span></a></li>
+        <li><a class="ev-toc__link" href="#arriere-plan"><span class="ev-toc__num">02</span><span>Arrière-plan</span></a></li>
+        <li><a class="ev-toc__link" href="#texte"><span class="ev-toc__num">03</span><span>Texte</span></a></li>
+        <li><a class="ev-toc__link" href="#structure"><span class="ev-toc__num">04</span><span>Structure</span></a></li>
+        <li><a class="ev-toc__link" href="#mots-cles"><span class="ev-toc__num">05</span><span>Mots-clés</span></a></li>
+        <li><a class="ev-toc__link" href="#commentateurs"><span class="ev-toc__num">06</span><span>Commentateurs</span></a></li>
+        <li><a class="ev-toc__link" href="#renvois"><span class="ev-toc__num">07</span><span>Parallèles</span></a></li>
+        <li><a class="ev-toc__link" href="#themes"><span class="ev-toc__num">08</span><span>Thèmes</span></a></li>
+        <li><a class="ev-toc__link" href="#reflexion"><span class="ev-toc__num">09</span><span>Réflexion</span></a></li>
+    </ul>
+    <div class="ev-toc__formats">
+      <a class="ev-btn ev-btn--compact" href="Recherche-MacArthur-Marc-16.pdf" target="_blank" rel="noopener">PDF</a>
+      <a class="ev-btn ev-btn--compact" href="Recherche-MacArthur-Marc-16.md">Markdown</a>
+    </div>
+  </div>
+</dialog>
 
-  function onScroll(){
-    var h = document.documentElement;
-    var max = h.scrollHeight - h.clientHeight;
-    var pct = max > 0 ? (h.scrollTop || document.body.scrollTop) / max * 100 : 0;
-    progress.style.width = pct + '%';
-    if (navProgress) navProgress.style.width = pct + '%';
-  }
-  window.addEventListener('scroll', onScroll, {passive:true});
-  onScroll();
+<dialog class="ev-dialog" id="ev-chapters-dialog" closedby="any" aria-labelledby="ev-chapters-title">
+  <div class="ev-dialog__head">
+    <h2 class="ev-dialog__title" id="ev-chapters-title">Chapitres de Marc</h2>
+    <button class="ev-dialog__close" type="button" data-ev-close-dialog aria-label="Fermer">&times;</button>
+  </div>
+  <div class="ev-dialog__body">
+    <div class="ev-dialog__filter">
+      <label class="vh" for="ev-chap-filter">Filtrer les chapitres</label>
+      <input class="ev-dialog__input" id="ev-chap-filter" type="search" data-ev-dialog-filter placeholder="Filtrer un chapitre ou un titre...">
+    </div>
+    <ul class="ev-chapters" role="list">
+      <li data-ev-dialog-item data-search="portail accueil plan serie Marc"><a class="ev-chapters__item" href="../index.html"><span class="ev-chapters__num" aria-hidden="true">P</span><span class="ev-chapters__label">Portail · Marc</span></a></li>
+      <li data-ev-dialog-item data-search="sommaire livre entier Marc 1-16"><a class="ev-chapters__item" href="../Sommaire/Recherche-MacArthur-Marc-1-16.html"><span class="ev-chapters__num" aria-hidden="true">S</span><span class="ev-chapters__label">Sommaire · Marc 1-16</span></a></li>
+      <li data-ev-dialog-item data-search="1 Marc 1 L&#x27;avènement du nouveau Roi et son autorité souveraine"><a class="ev-chapters__item" href="../01-Marc-1/Recherche-MacArthur-Marc-1.html"><span class="ev-chapters__num" aria-hidden="true">1</span><span class="ev-chapters__label">Marc 1 · L'avènement du nouveau Roi et son autorité souveraine</span></a></li>
+      <li data-ev-dialog-item data-search="2 Marc 2 L&#x27;autorité de pardonner et le Seigneur du sabbat"><a class="ev-chapters__item" href="../02-Marc-2/Recherche-MacArthur-Marc-2.html"><span class="ev-chapters__num" aria-hidden="true">2</span><span class="ev-chapters__label">Marc 2 · L'autorité de pardonner et le Seigneur du sabbat</span></a></li>
+      <li data-ev-dialog-item data-search="3 Marc 3 Complot mortel, institution des Douze et blasphème contre l&#x27;Esprit"><a class="ev-chapters__item" href="../03-Marc-3/Recherche-MacArthur-Marc-3.html"><span class="ev-chapters__num" aria-hidden="true">3</span><span class="ev-chapters__label">Marc 3 · Complot mortel, institution des Douze et blasphème…</span></a></li>
+      <li data-ev-dialog-item data-search="4 Marc 4 Les paraboles du royaume et le Maître des éléments"><a class="ev-chapters__item" href="../04-Marc-4/Recherche-MacArthur-Marc-4.html"><span class="ev-chapters__num" aria-hidden="true">4</span><span class="ev-chapters__label">Marc 4 · Les paraboles du royaume et le Maître des éléments</span></a></li>
+      <li data-ev-dialog-item data-search="5 Marc 5 Puissance souveraine et compassion face aux démons, à la maladie et à la mort"><a class="ev-chapters__item" href="../05-Marc-5/Recherche-MacArthur-Marc-5.html"><span class="ev-chapters__num" aria-hidden="true">5</span><span class="ev-chapters__label">Marc 5 · Puissance souveraine et compassion face aux démons, à…</span></a></li>
+      <li data-ev-dialog-item data-search="6 Marc 6 Rejet, mission apostolique, martyre et provision du Bon Berger"><a class="ev-chapters__item" href="../06-Marc-6/Recherche-MacArthur-Marc-6.html"><span class="ev-chapters__num" aria-hidden="true">6</span><span class="ev-chapters__label">Marc 6 · Rejet, mission apostolique, martyre et provision du…</span></a></li>
+      <li data-ev-dialog-item data-search="7 Marc 7 Pureté du cœur, ruine de la tradition humaine et grâce étendue aux nations"><a class="ev-chapters__item" href="../07-Marc-7/Recherche-MacArthur-Marc-7.html"><span class="ev-chapters__num" aria-hidden="true">7</span><span class="ev-chapters__label">Marc 7 · Pureté du cœur, ruine de la tradition humaine et grâce…</span></a></li>
+      <li data-ev-dialog-item data-search="8 Marc 8 Compassion, aveuglement, confession du Christ et coût du discipulat"><a class="ev-chapters__item" href="../08-Marc-8/Recherche-MacArthur-Marc-8.html"><span class="ev-chapters__num" aria-hidden="true">8</span><span class="ev-chapters__label">Marc 8 · Compassion, aveuglement, confession du Christ et coût…</span></a></li>
+      <li data-ev-dialog-item data-search="9 Marc 9 La gloire dévoilée du Fils et l&#x27;école du disciple"><a class="ev-chapters__item" href="../09-Marc-9/Recherche-MacArthur-Marc-9.html"><span class="ev-chapters__num" aria-hidden="true">9</span><span class="ev-chapters__label">Marc 9 · La gloire dévoilée du Fils et l'école du disciple</span></a></li>
+      <li data-ev-dialog-item data-search="10 Marc 10 Sur la route de Jérusalem : le Serviteur venu donner sa vie en rançon"><a class="ev-chapters__item" href="../10-Marc-10/Recherche-MacArthur-Marc-10.html"><span class="ev-chapters__num" aria-hidden="true">10</span><span class="ev-chapters__label">Marc 10 · Sur la route de Jérusalem</span></a></li>
+      <li data-ev-dialog-item data-search="11 Marc 11 L&#x27;entrée à Jérusalem, le jugement du temple et l&#x27;autorité du Fils"><a class="ev-chapters__item" href="../11-Marc-11/Recherche-MacArthur-Marc-11.html"><span class="ev-chapters__num" aria-hidden="true">11</span><span class="ev-chapters__label">Marc 11 · L'entrée à Jérusalem, le jugement du temple et…</span></a></li>
+      <li data-ev-dialog-item data-search="12 Marc 12 La pierre rejetée, les pièges du sanhédrin et le Seigneur de David"><a class="ev-chapters__item" href="../12-Marc-12/Recherche-MacArthur-Marc-12.html"><span class="ev-chapters__num" aria-hidden="true">12</span><span class="ev-chapters__label">Marc 12 · La pierre rejetée, les pièges du sanhédrin et le…</span></a></li>
+      <li data-ev-dialog-item data-search="13 Marc 13 Les douleurs de la fin et le retour du Fils de l&#x27;homme"><a class="ev-chapters__item" href="../13-Marc-13/Recherche-MacArthur-Marc-13.html"><span class="ev-chapters__num" aria-hidden="true">13</span><span class="ev-chapters__label">Marc 13 · Les douleurs de la fin et le retour du Fils de l'homme</span></a></li>
+      <li data-ev-dialog-item data-search="14 Marc 14 De la dernière Pâque à l&#x27;agonie de Gethsémané et au procès nocturne"><a class="ev-chapters__item" href="../14-Marc-14/Recherche-MacArthur-Marc-14.html"><span class="ev-chapters__num" aria-hidden="true">14</span><span class="ev-chapters__label">Marc 14 · De la dernière Pâque à l'agonie de Gethsémané et au…</span></a></li>
+      <li data-ev-dialog-item data-search="15 Marc 15 La condamnation, la crucifixion et l&#x27;ensevelissement du Fils de Dieu"><a class="ev-chapters__item" href="../15-Marc-15/Recherche-MacArthur-Marc-15.html"><span class="ev-chapters__num" aria-hidden="true">15</span><span class="ev-chapters__label">Marc 15 · La condamnation, la crucifixion et l'ensevelissement…</span></a></li>
+      <li data-ev-dialog-item data-search="16 Marc 16 La résurrection au tombeau vide et la finale de l&#x27;Évangile selon Marc"><a class="ev-chapters__item" href="../16-Marc-16/Recherche-MacArthur-Marc-16.html" aria-current="page"><span class="ev-chapters__num" aria-hidden="true">16</span><span class="ev-chapters__label">Marc 16 · La résurrection au tombeau vide et la finale de…</span></a></li>
+    </ul>
+  </div>
+</dialog>
 
-  // Apparition de la navigation après le hero
-  if ('IntersectionObserver' in window){
-    var navObs = new IntersectionObserver(function(entries){
-      entries.forEach(function(e){
-        if (e.isIntersecting) nav.classList.remove('show');
-        else nav.classList.add('show');
-      });
-    }, {rootMargin:'-70px 0px 0px 0px'});
-    navObs.observe(hero);
-
-    // Révélation au défilement
-    var revObs = new IntersectionObserver(function(entries){
-      entries.forEach(function(e){
-        if (e.isIntersecting){ e.target.classList.add('in'); revObs.unobserve(e.target); }
-      });
-    }, {rootMargin:'0px 0px -12% 0px'}); // pas de threshold : une section plus haute que 8 écrans n'atteindrait jamais 12 %
-    document.querySelectorAll('.reveal').forEach(function(el){ revObs.observe(el); });
-
-    // Section en cours : lien de navigation marqué (classe « actif », mise en forme par la page)
-    var liens = {};
-    document.querySelectorAll('.nav__links a').forEach(function(a){ liens[a.getAttribute('href').slice(1)] = a; });
-    var secObs = new IntersectionObserver(function(entries){
-      entries.forEach(function(e){
-        var a = liens[e.target.id];
-        if (!e.isIntersecting || !a) return;
-        Object.keys(liens).forEach(function(k){ liens[k].classList.remove('actif'); liens[k].removeAttribute('aria-current'); });
-        a.classList.add('actif'); a.setAttribute('aria-current', 'location');
-        var barre = a.parentNode;
-        barre.scrollLeft = a.offsetLeft - (barre.clientWidth - a.offsetWidth) / 2;
-      });
-    }, {rootMargin:'-40% 0px -55% 0px'});
-    document.querySelectorAll('main > article[id]').forEach(function(s){ secObs.observe(s); });
-
-    // Intertitre en cours : entrée du sommaire local marquée (classe « actif »)
-    var entrees = {};
-    document.querySelectorAll('.sommaire a').forEach(function(a){ entrees[a.getAttribute('href').slice(1)] = a; });
-    var titObs = new IntersectionObserver(function(entries){
-      entries.forEach(function(e){
-        if (!e.isIntersecting) return;
-        Object.keys(entrees).forEach(function(k){ entrees[k].classList.remove('actif'); });
-        entrees[e.target.id].classList.add('actif');
-      });
-    }, {rootMargin:'0px 0px -70% 0px'});
-    document.querySelectorAll('.intertitre[id]').forEach(function(t){ if (entrees[t.id]) titObs.observe(t); });
-  } else {
-    document.querySelectorAll('.reveal').forEach(function(el){ el.classList.add('in'); });
-  }
-</script>
 <!-- SS:SCRIPT:START -->
 <script src="../../../assets/nav.js" defer></script>
+<script src="../../assets/evangile.js" defer></script>
 <!-- SS:SCRIPT:END -->
 </body>
 </html>

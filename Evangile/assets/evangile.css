@@ -1,0 +1,3854 @@
+/* ==========================================================================
+   Sola Scriptura · Evangile : Design System Modern Web Guidance
+   Theme canonique « Black Dark Orange Brulee » (WCAG AA/AAA, lecture ainee)
+   S'applique a : body.ev-home, body.ev-portal, body.ev-leaf,
+   body.cd-treatise, body.cd-intro, body.cd-pericope.
+   Charge APRES assets/nav.css : zero impact sur CoramDeo/ (924 pages).
+   Zero dependance reseau : autonome en file://, localhost et GitHub Pages.
+   ========================================================================== */
+
+/* --------------------------------------------------------------------------
+   1. Jetons canoniques « Black Dark Orange Brulee » & mappage retrocompatible
+   -------------------------------------------------------------------------- */
+:root {
+  color-scheme: dark;
+
+  /* Surfaces noir profond obsidienne a sous-ton braise (anti-halation) */
+  --ev-bg: #080706;
+  --ev-bg-1: #110f0d;
+  --ev-bg-2: #1a1613;
+  --ev-bg-3: #251f1a;
+  --ev-bg-bar: rgb(17 15 13 / 0.94);
+  --ev-bg-subbar: rgb(22 18 15 / 0.95);
+  --ev-bg-quote: #1f140d;
+  --ev-bg-tint: rgb(242 118 54 / 0.1);
+  --ev-bg-tint-strong: rgb(242 118 54 / 0.18);
+
+  /* Encres (AAA >= 10:1 sur toutes les surfaces) */
+  --ev-ink: #f3ede4;
+  --ev-ink-strong: #fbf7f1;
+  --ev-ink-soft: #cec4b8;
+  --ev-ink-muted: #a89c8e;
+
+  /* Accents Orange Brulee, Braise & Ambre */
+  --ev-accent: #f27636;
+  --ev-accent-deep: #b33f0d;
+  --ev-accent-deep-hover: #963208;
+  --ev-accent-bright: #f79852;
+  --ev-amber: #f5b864;
+  --ev-focus: #ffd085;
+  --ev-on-accent: #080706;
+  --ev-on-deep: #fbf7f1;
+
+  /* Bordures & chrome UI (contours interactifs >= 3.3:1 WCAG 1.4.11) */
+  --ev-border: #3e291c;
+  --ev-border-ui: #ae5a2c;
+  --ev-scroll-thumb: #c25d27;
+  --ev-scroll-track: #110f0d;
+  --ev-sel-bg: #7a2b09;
+  --ev-sel-fg: #fbf7f1;
+  --ev-shadow: 0 12px 32px rgb(0 0 0 / 0.55);
+
+  /* Typographie : serif de lecture + sans-serif systeme pour UI/badges */
+  --ev-font-display: "Cormorant Garamond", "EB Garamond", Georgia, "Times New Roman", serif;
+  --ev-font-body: "EB Garamond", Georgia, "Times New Roman", serif;
+  --ev-font-ui: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --ev-font-mono: ui-monospace, Consolas, "Cascadia Mono", monospace;
+
+  /* Echelles & rythme */
+  --ev-max: 84rem;
+  --ev-measure: min(65ch, 46rem);
+  --ev-gutter: clamp(1rem, 3.6vw, 2.25rem);
+  --ev-label-size: max(0.875rem, 0.72em); /* jamais sous 14 px */
+  --ev-target: 2.75rem; /* 44 px minimum pour lecteurs aines et tactile */
+  --ev-radius-sm: 6px;
+  --ev-radius: 10px;
+  --ev-radius-lg: 14px;
+
+  /* Hauteurs dynamiques pilotees par evangile.js */
+  --ev-bar-offset: var(--ss-bar-h, 3.25rem);
+  --ev-subbar-h: 0px;
+  --ev-sticky-h: calc(var(--ev-bar-offset) + var(--ev-subbar-h));
+
+  /* Mappage complet des anciens jetons (--nuit.. / --ss-*) pour coherence totale */
+  --nuit: var(--ev-bg);
+  --nuit-1: var(--ev-bg-1);
+  --nuit-2: var(--ev-bg-2);
+  --encre: var(--ev-ink);
+  --encre-doux: var(--ev-ink-soft);
+  --or: var(--ev-accent);
+  --or-clair: var(--ev-accent-bright);
+  --feuille: var(--ev-amber);
+  --feuille-vif: var(--ev-focus);
+  --filet: var(--ev-border);
+  --filet-fort: var(--ev-border-ui);
+  --etiq: var(--ev-label-size);
+  --titre: var(--ev-font-display);
+  --texte: var(--ev-font-body);
+  --max: var(--ev-max);
+  --colonne: var(--ev-measure);
+  --gout: var(--ev-gutter);
+
+  --ss-nuit: var(--ev-bg);
+  --ss-nuit-1: var(--ev-bg-1);
+  --ss-nuit-2: var(--ev-bg-2);
+  --ss-encre: var(--ev-ink);
+  --ss-encre-doux: var(--ev-ink-soft);
+  --ss-or: var(--ev-accent);
+  --ss-or-clair: var(--ev-accent-bright);
+  --ss-feuille: var(--ev-amber);
+  --ss-feuille-vif: var(--ev-focus);
+  --ss-filet: var(--ev-border);
+  --ss-filet-fort: var(--ev-border-ui);
+  --ss-titre: var(--ev-font-display);
+  --ss-texte: var(--ev-font-ui);
+
+  accent-color: var(--ev-accent);
+  interpolate-size: allow-keywords;
+}
+
+/* Declinaison Parchemin (sepia) : contrastes WCAG AA/AAA verifies */
+html[data-ss-theme="sepia"] {
+  color-scheme: light;
+  --ev-bg: #f5efe2;
+  --ev-bg-1: #ede4d1;
+  --ev-bg-2: #e5d8bf;
+  --ev-bg-3: #dccba9;
+  --ev-bg-bar: rgb(245 239 226 / 0.96);
+  --ev-bg-subbar: rgb(237 228 209 / 0.96);
+  --ev-bg-quote: #efe4ce;
+  --ev-bg-tint: rgb(150 56 10 / 0.08);
+  --ev-bg-tint-strong: rgb(150 56 10 / 0.16);
+  --ev-ink: #1f1710;
+  --ev-ink-strong: #120d08;
+  --ev-ink-soft: #4a3c2f;
+  --ev-ink-muted: #594a3c;
+  --ev-accent: #96380a;
+  --ev-accent-deep: #742905;
+  --ev-accent-deep-hover: #581e03;
+  --ev-accent-bright: #742905;
+  --ev-amber: #742905;
+  --ev-focus: #742905;
+  --ev-on-accent: #fdf9f2;
+  --ev-on-deep: #fdf9f2;
+  --ev-border: #cbb99d;
+  --ev-border-ui: #8f4518;
+  --ev-scroll-thumb: #8f4518;
+  --ev-scroll-track: #ede4d1;
+  --ev-sel-bg: #742905;
+  --ev-sel-fg: #fdf9f2;
+  --ev-shadow: 0 10px 28px rgb(31 23 16 / 0.16);
+}
+
+/* Declinaison Clair (light) : contrastes WCAG AA/AAA verifies */
+html[data-ss-theme="light"] {
+  color-scheme: light;
+  --ev-bg: #faf8f5;
+  --ev-bg-1: #f2eee8;
+  --ev-bg-2: #e8e2d8;
+  --ev-bg-3: #ded6ca;
+  --ev-bg-bar: rgb(250 248 245 / 0.96);
+  --ev-bg-subbar: rgb(242 238 232 / 0.96);
+  --ev-bg-quote: #f5ece3;
+  --ev-bg-tint: rgb(156 56 8 / 0.07);
+  --ev-bg-tint-strong: rgb(156 56 8 / 0.14);
+  --ev-ink: #161310;
+  --ev-ink-strong: #0c0a08;
+  --ev-ink-soft: #474039;
+  --ev-ink-muted: #575049;
+  --ev-accent: #9c3808;
+  --ev-accent-deep: #732804;
+  --ev-accent-deep-hover: #571d03;
+  --ev-accent-bright: #732804;
+  --ev-amber: #7d2d06;
+  --ev-focus: #732804;
+  --ev-on-accent: #ffffff;
+  --ev-on-deep: #ffffff;
+  --ev-border: #d0c6b8;
+  --ev-border-ui: #944719;
+  --ev-scroll-thumb: #944719;
+  --ev-scroll-track: #f2eee8;
+  --ev-sel-bg: #732804;
+  --ev-sel-fg: #ffffff;
+  --ev-shadow: 0 10px 28px rgb(22 19 16 / 0.14);
+}
+
+/* Contraste eleve systeme */
+@media (prefers-contrast: more) {
+  :root:not([data-ss-theme="sepia"]):not([data-ss-theme="light"]) {
+    --ev-bg: #000000;
+    --ev-bg-1: #0c0a09;
+    --ev-bg-2: #14110e;
+    --ev-bg-3: #221c17;
+    --ev-ink: #ffffff;
+    --ev-ink-strong: #ffffff;
+    --ev-ink-soft: #e8e2da;
+    --ev-ink-muted: #d4cbc0;
+    --ev-border: #8c4a25;
+    --ev-border-ui: #f27636;
+    --ev-scroll-thumb: #ff9b4a;
+    --ev-scroll-track: #000000;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   2. Base document, typographie ainee, scrollbars & suppression des couts GPU
+   -------------------------------------------------------------------------- */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+  scroll-padding-top: calc(var(--ev-sticky-h) + 1.15rem);
+  scrollbar-color: var(--ev-scroll-thumb) var(--ev-scroll-track);
+  scrollbar-width: thin;
+}
+
+@supports not (scrollbar-color: auto) {
+  html {
+    scrollbar-width: auto;
+  }
+  ::-webkit-scrollbar {
+    width: 12px;
+    height: 12px;
+  }
+  ::-webkit-scrollbar-track {
+    background: var(--ev-scroll-track);
+  }
+  ::-webkit-scrollbar-thumb {
+    background: var(--ev-scroll-thumb);
+    border: 2px solid var(--ev-scroll-track);
+    border-radius: 999px;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+  @view-transition {
+    navigation: auto;
+  }
+}
+
+body:is(.ev-home, .ev-portal, .ev-leaf, .cd-treatise, .cd-intro, .cd-pericope) {
+  margin: 0;
+  font-family: var(--ev-font-body);
+  font-size: clamp(1.18rem, 1.02rem + 0.55vw, 1.42rem);
+  line-height: 1.75;
+  color: var(--ev-ink);
+  background-color: var(--ev-bg);
+  background-image:
+    radial-gradient(100% 52% at 50% 0%, rgb(242 118 54 / 0.08), transparent 62%),
+    radial-gradient(60% 40% at 88% 4%, rgb(179 63 13 / 0.07), transparent 60%);
+  background-repeat: no-repeat;
+  background-attachment: scroll;
+  overflow-x: clip;
+  overflow-wrap: break-word;
+  text-align: start;
+}
+
+html[data-ss-theme="sepia"] body:is(.ev-home, .ev-portal, .ev-leaf, .cd-treatise, .cd-intro, .cd-pericope),
+html[data-ss-theme="light"] body:is(.ev-home, .ev-portal, .ev-leaf, .cd-treatise, .cd-intro, .cd-pericope) {
+  background-image:
+    radial-gradient(100% 45% at 50% 0%, rgb(150 56 10 / 0.055), transparent 60%);
+}
+
+/* Logo Scriptura (texte blanc) : capsule sombre elegante en modes Parchemin et Clair */
+html[data-ss-theme="sepia"] body:is(.ev-home, .ev-portal, .ev-leaf, .cd-treatise, .cd-intro, .cd-pericope) img[src*="LogoScriptura"],
+html[data-ss-theme="light"] body:is(.ev-home, .ev-portal, .ev-leaf, .cd-treatise, .cd-intro, .cd-pericope) img[src*="LogoScriptura"] {
+  background: #14100d;
+  padding: 0.35rem 0.7rem;
+  border-radius: var(--ev-radius-sm);
+  border: 1px solid var(--ev-border-ui);
+}
+
+/* Tailles A- / A / A+ gerees par assets/nav.js */
+html[data-ss-size="sm"] body:is(.ev-home, .ev-portal, .ev-leaf, .cd-treatise, .cd-intro, .cd-pericope) {
+  font-size: clamp(1.04rem, 0.92rem + 0.45vw, 1.24rem);
+}
+html[data-ss-size="lg"] body:is(.ev-home, .ev-portal, .ev-leaf, .cd-treatise, .cd-intro, .cd-pericope) {
+  font-size: clamp(1.34rem, 1.15rem + 0.65vw, 1.66rem);
+}
+
+/* Suppression definitive des overlays GPU couteux, contenu masque et rebond infini */
+body:is(.ev-home, .ev-portal, .ev-leaf, .cd-treatise, .cd-intro, .cd-pericope) .grain,
+body:is(.ev-home, .ev-portal, .ev-leaf, .cd-treatise, .cd-intro, .cd-pericope) .vignette,
+body:is(.ev-home, .ev-portal, .ev-leaf, .cd-treatise, .cd-intro, .cd-pericope) .scrollcue,
+body:is(.ev-home, .ev-portal, .ev-leaf, .cd-treatise, .cd-intro, .cd-pericope) .evitement {
+  display: none !important;
+}
+
+body:is(.ev-home, .ev-portal, .ev-leaf, .cd-treatise, .cd-intro, .cd-pericope) .reveal,
+body:is(.ev-home, .ev-portal, .ev-leaf, .cd-treatise, .cd-intro, .cd-pericope) .reveal > * {
+  opacity: 1 !important;
+  transform: none !important;
+  transition: none !important;
+}
+
+/* Liens, focus, selection, media */
+body:is(.ev-home, .ev-portal, .ev-leaf, .cd-treatise, .cd-intro, .cd-pericope) a {
+  color: var(--ev-amber);
+  text-underline-offset: 0.2em;
+  text-decoration-thickness: 1.5px;
+}
+body:is(.ev-home, .ev-portal, .ev-leaf, .cd-treatise, .cd-intro, .cd-pericope) main a:not(.btn):not(.mini-btn):not(.ev-btn):not(.ev-chip):not(.ss-pager__link):not(.ss-resume__go):not(.ev-toc__link):not(.acces__link):not(.sommaire__link):not(.rappel__link) {
+  text-decoration: underline;
+  text-decoration-color: var(--ev-border-ui);
+}
+body:is(.ev-home, .ev-portal, .ev-leaf, .cd-treatise, .cd-intro, .cd-pericope) main a:hover {
+  color: var(--ev-accent-bright);
+  text-decoration-color: var(--ev-accent-bright);
+}
+
+body:is(.ev-home, .ev-portal, .ev-leaf, .cd-treatise, .cd-intro, .cd-pericope) :focus-visible {
+  outline: 3px solid var(--ev-focus);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+body:is(.ev-home, .ev-portal, .ev-leaf, .cd-treatise, .cd-intro, .cd-pericope) ::selection {
+  background: var(--ev-sel-bg);
+  color: var(--ev-sel-fg);
+}
+
+:where(body:is(.ev-home, .ev-portal, .ev-leaf, .cd-treatise, .cd-intro, .cd-pericope)) :where(img, video, svg) {
+  max-inline-size: 100%;
+  block-size: auto;
+}
+
+body:is(.ev-home, .ev-portal, .ev-leaf, .cd-treatise, .cd-intro, .cd-pericope) code {
+  font-family: var(--ev-font-mono);
+  font-size: 0.86em;
+  color: var(--ev-amber);
+  overflow-wrap: anywhere;
+}
+
+body:is(.ev-home, .ev-portal, .ev-leaf, .cd-treatise, .cd-intro, .cd-pericope) .nw {
+  white-space: nowrap;
+}
+
+body:is(.ev-home, .ev-portal, .ev-leaf, .cd-treatise, .cd-intro, .cd-pericope) .vh,
+body:is(.ev-home, .ev-portal, .ev-leaf, .cd-treatise, .cd-intro, .cd-pericope) .ss-vh {
+  position: absolute !important;
+  width: 1px !important;
+  height: 1px !important;
+  padding: 0 !important;
+  margin: -1px !important;
+  overflow: hidden !important;
+  clip-path: inset(50%) !important;
+  white-space: nowrap !important;
+  border: 0 !important;
+}
+
+body:is(.ev-home, .ev-portal, .ev-leaf, .cd-treatise, .cd-intro, .cd-pericope) abbr[title] {
+  text-decoration: underline dotted;
+  text-decoration-thickness: 1.5px;
+  text-underline-offset: 0.2em;
+  cursor: help;
+}
+
+/* Surcharge propre de la justification forcee dans assets/nav.css (zero rivieres) */
+body:is(.ev-home, .ev-portal, .ev-leaf, .cd-treatise, .cd-intro, .cd-pericope) :is(
+  p, li, dd, blockquote, .lead, .note, .question, .idee,
+  .maitre__texte, .carte__texte, .carte__question, .carte__duree,
+  .livre__theme, .bloc__intro, .e-meta, .e-note, .recherche__statut,
+  .mv__lib, .etape__nom, .s-phrase, .transition__texte, .repli__note,
+  .renvoi__desc, .theme__part p, .sources__corps p, .mot__sens, .mot__champ,
+  .rangs dd, .temoins li, .encadre p, .plan__titre, .plan__marqueur,
+  .observations dd, .pole-tete__sous, .verse__text, .mots td
+) {
+  text-align: start;
+  text-justify: auto;
+  -webkit-hyphens: auto;
+  hyphens: auto;
+  overflow-wrap: break-word;
+}
+
+/* Habillage typographique cible (MWG : balance sur titres, pretty sur corps, jamais *) */
+body:is(.ev-home, .ev-portal, .ev-leaf, .cd-treatise, .cd-intro, .cd-pericope) :is(h1, h2, h3, h4, th, .sec-title, .intertitre) {
+  text-wrap: balance;
+}
+body:is(.ev-home, .ev-portal, .ev-leaf, .cd-treatise, .cd-intro, .cd-pericope) :is(p, blockquote, li, dd) {
+  text-wrap: pretty;
+}
+
+/* H1 & titres nobles en couleur solide contraste AAA (jamais background-clip: text transparent) */
+body:is(.ev-home, .ev-portal, .ev-leaf, .cd-treatise, .cd-intro, .cd-pericope) :is(h1, .hero__title, .pole-tete__titre) {
+  font-family: var(--ev-font-display);
+  font-weight: 600;
+  background: none !important;
+  -webkit-background-clip: border-box !important;
+  background-clip: border-box !important;
+  -webkit-text-fill-color: var(--ev-accent-bright) !important;
+  color: var(--ev-accent-bright) !important;
+  filter: none !important;
+}
+
+/* Plancher >= 14 px + police UI sans-serif pour etiquettes, badges, kickers */
+body:is(.ev-home, .ev-portal, .ev-leaf, .cd-treatise, .cd-intro, .cd-pericope) :is(
+  .etiquette, .kicker, .hero__kicker, .tete__kicker, .hero__meta, .hero__ref,
+  .s-kicker, .e-kicker, .bloc__ch, .mv__ref, .sommaire__ch, .sommaire__ref,
+  .sommaire__titre, .marge__titre, .mot__label, .theme__label, .renvoi__tag,
+  .sources__niveau, .verse__ref, .intertitre__ref, .ref, .livre__num,
+  .livre__badge, .livre__ref, .acces__date, .ss-resume__kicker, .ss-pager__label,
+  .ss-prefs__label, .ss-modal__meta, .ev-kicker, .ev-badge
+) {
+  font-family: var(--ev-font-ui);
+  font-size: var(--ev-label-size);
+  line-height: 1.4;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  text-align: start;
+  -webkit-hyphens: none;
+  hyphens: none;
+}
+
+/* Langues etrangeres / grec / hebreu */
+body:is(.ev-home, .ev-portal, .ev-leaf, .cd-treatise, .cd-intro, .cd-pericope) :is(i[lang="el"], span[lang="el"], .mot__translit, .mot-gr) {
+  color: var(--ev-accent-bright);
+  font-weight: 500;
+}
+body:is(.ev-home, .ev-portal, .ev-leaf, .cd-treatise, .cd-intro, .cd-pericope) :is(i[lang="he"], span[lang="he"]) {
+  color: var(--ev-amber);
+  font-weight: 500;
+}
+
+/* Masquage filtrage uniquement a l'ecran */
+@media screen {
+  body:is(.ev-home, .ev-portal, .ev-leaf, .cd-treatise, .cd-intro, .cd-pericope) .is-hidden {
+    display: none !important;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   3. Barre de progression unique (compositor-only, scroll-driven + fallback)
+   -------------------------------------------------------------------------- */
+body:is(.ev-home, .ev-portal, .ev-leaf, .cd-treatise, .cd-intro, .cd-pericope) .ev-progress,
+body:is(.ev-home, .ev-portal, .ev-leaf, .cd-treatise, .cd-intro, .cd-pericope) #progress {
+  position: fixed;
+  inset-block-start: 0;
+  inset-inline: 0;
+  z-index: 90;
+  block-size: 3px;
+  inline-size: 100%;
+  pointer-events: none;
+  background: linear-gradient(90deg, var(--ev-accent-deep), var(--ev-accent) 55%, var(--ev-amber));
+  transform-origin: 0 50%;
+  transform: scaleX(0);
+  transition: none;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: scroll()) {
+    @keyframes ev-grow-progress {
+      from { transform: scaleX(0); }
+      to   { transform: scaleX(1); }
+    }
+    body:is(.ev-home, .ev-portal, .ev-leaf, .cd-treatise, .cd-intro, .cd-pericope) .ev-progress,
+    body:is(.ev-home, .ev-portal, .ev-leaf, .cd-treatise, .cd-intro, .cd-pericope) #progress {
+      animation: ev-grow-progress auto linear;
+      animation-timeline: scroll(root block);
+    }
+  }
+}
+
+/* --------------------------------------------------------------------------
+   4. Surcharge propre de la barre globale (.ss-bar), .ss-crumb, .ss-pager,
+      .ss-prefs, .ss-modal, .ss-top (cibles >= 44 px, zero collision sticky)
+   -------------------------------------------------------------------------- */
+body:is(.ev-home, .ev-portal, .ev-leaf, .cd-treatise, .cd-intro, .cd-pericope) .ss-skip {
+  font-family: var(--ev-font-ui);
+  background: var(--ev-focus);
+  color: var(--ev-bg);
+  min-block-size: var(--ev-target);
+  display: inline-flex;
+  align-items: center;
+  padding: 0.5rem 1.15rem;
+  font-weight: 700;
+}
+
+body:is(.ev-home, .ev-portal, .ev-leaf, .cd-treatise, .cd-intro, .cd-pericope) .ss-bar {
+  position: sticky;
+  inset-block-start: 0;
+  z-index: 60;
+  background: var(--ev-bg-bar);
+  border-bottom: 1px solid var(--ev-border);
+  font-family: var(--ev-font-ui);
+  padding-inline: env(safe-area-inset-left, 0px) env(safe-area-inset-right, 0px);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  body:is(.ev-home, .ev-portal, .ev-leaf, .cd-treatise, .cd-intro, .cd-pericope) .ss-bar {
+    transition: transform 0.24s ease;
+  }
+}
+
+/* Auto-masquage doux de .ss-bar au defilement bas (sauf focus clavier ou menu ouvert) */
+html.ev-bar-hidden body:is(.ev-portal, .ev-leaf, .cd-treatise, .cd-intro, .cd-pericope) .ss-bar:not(:focus-within):not(.is-open) {
+  transform: translateY(-105%);
+}
+
+body:is(.ev-home, .ev-portal, .ev-leaf, .cd-treatise, .cd-intro, .cd-pericope) .ss-bar__in {
+  max-inline-size: var(--ev-max);
+  min-block-size: 3.35rem;
+  padding: 0.25rem var(--ev-gutter);
+}
+
+body:is(.ev-home, .ev-portal, .ev-leaf, .cd-treatise, .cd-intro, .cd-pericope) .ss-bar__brand {
+  min-block-size: var(--ev-target);
+  color: var(--ev-accent-bright);
+  font-family: var(--ev-font-display);
+  font-size: 1.24rem;
+}
+body:is(.ev-home, .ev-portal, .ev-leaf, .cd-treatise, .cd-intro, .cd-pericope) .ss-bar__brand img {
+  block-size: 1.8rem;
+  max-block-size: 1.8rem;
+  inline-size: auto;
+  flex: none;
+}
+body:is(.ev-home, .ev-portal, .ev-leaf, .cd-treatise, .cd-intro, .cd-pericope) .ss-bar__jump svg {
+  inline-size: 1em;
+  block-size: 1em;
+}
+body:is(.ev-home, .ev-portal, .ev-leaf, .cd-treatise, .cd-intro, .cd-pericope) .ss-bar__toggle svg {
+  inline-size: 1.2rem;
+  block-size: 1.2rem;
+}
+@media (max-width: 30rem) {
+  body:is(.ev-home, .ev-portal, .ev-leaf, .cd-treatise, .cd-intro, .cd-pericope) .ss-bar__in {
+    flex-wrap: nowrap;
+    gap: 0.25rem;
+    padding-inline: 0.65rem;
+  }
+  body:is(.ev-home, .ev-portal, .ev-leaf, .cd-treatise, .cd-intro, .cd-pericope) .ss-bar__brand {
+    font-size: 0.94rem;
+    letter-spacing: 0.03em;
+    gap: 0.35rem;
+    min-inline-size: 0;
+    overflow: hidden;
+  }
+  body:is(.ev-home, .ev-portal, .ev-leaf, .cd-treatise, .cd-intro, .cd-pericope) .ss-bar__brand span {
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  body:is(.ev-home, .ev-portal, .ev-leaf, .cd-treatise, .cd-intro, .cd-pericope) .ss-bar__brand img {
+    block-size: 1.5rem;
+    max-block-size: 1.5rem;
+  }
+  body:is(.ev-home, .ev-portal, .ev-leaf, .cd-treatise, .cd-intro, .cd-pericope) .ss-bar__actions {
+    gap: 0.25rem;
+    flex-shrink: 0;
+  }
+  body:is(.ev-home, .ev-portal, .ev-leaf, .cd-treatise, .cd-intro, .cd-pericope) .ss-bar__prefs,
+  body:is(.ev-home, .ev-portal, .ev-leaf, .cd-treatise, .cd-intro, .cd-pericope) .ss-bar__jump,
+  body:is(.ev-home, .ev-portal, .ev-leaf, .cd-treatise, .cd-intro, .cd-pericope) .ss-bar__toggle {
+    padding: 0.2rem;
+  }
+  body:is(.ev-home, .ev-portal, .ev-leaf, .cd-treatise, .cd-intro, .cd-pericope) .ss-bar.is-open .ss-bar__in {
+    flex-wrap: wrap;
+  }
+}
+
+body:is(.ev-home, .ev-portal, .ev-leaf, .cd-treatise, .cd-intro, .cd-pericope) .ss-bar__links a,
+body:is(.ev-home, .ev-portal, .ev-leaf, .cd-treatise, .cd-intro, .cd-pericope) .ss-bar__prefs,
+body:is(.ev-home, .ev-portal, .ev-leaf, .cd-treatise, .cd-intro, .cd-pericope) .ss-bar__jump,
+body:is(.ev-home, .ev-portal, .ev-leaf, .cd-treatise, .cd-intro, .cd-pericope) .ss-bar__toggle {
+  min-block-size: var(--ev-target);
+  min-inline-size: var(--ev-target);
+  font-family: var(--ev-font-ui);
+  font-size: 0.92rem;
+}
+
+body:is(.ev-home, .ev-portal, .ev-leaf, .cd-treatise, .cd-intro, .cd-pericope) .ss-bar__links a {
+  padding: 0.35rem 0.65rem;
+  color: var(--ev-ink);
+}
+body:is(.ev-home, .ev-portal, .ev-leaf, .cd-treatise, .cd-intro, .cd-pericope) .ss-bar__links a:hover {
+  color: var(--ev-accent-bright);
+  background: var(--ev-bg-tint);
+}
+body.ev-home .ss-bar__links {
+  scroll-target-group: auto;
+}
+body:is(.ev-home, .ev-portal, .ev-leaf, .cd-treatise, .cd-intro, .cd-pericope) .ss-bar__links a:is(:target-current, .is-active, [aria-current="page"], [aria-current="location"]) {
+  color: var(--ev-accent-bright);
+  background: var(--ev-bg-tint-strong);
+  box-shadow: inset 0 -3px 0 var(--ev-accent);
+  font-weight: 600;
+}
+/* Sur la page d'accueil, un seul lien actif a la fois quand :target-current est actif */
+body.ev-home .ss-bar__links:has(a:target-current) a:not(:target-current) {
+  color: var(--ev-ink);
+  background: transparent;
+  box-shadow: none;
+  font-weight: 400;
+}
+body.ev-home .ss-bar__links:has(a:target-current) a:not(:target-current):hover {
+  color: var(--ev-accent-bright);
+  background: var(--ev-bg-tint);
+}
+
+body:is(.ev-home, .ev-portal, .ev-leaf, .cd-treatise, .cd-intro, .cd-pericope) .ss-bar__prefs,
+body:is(.ev-home, .ev-portal, .ev-leaf, .cd-treatise, .cd-intro, .cd-pericope) .ss-bar__jump,
+body:is(.ev-home, .ev-portal, .ev-leaf, .cd-treatise, .cd-intro, .cd-pericope) .ss-bar__toggle {
+  background: var(--ev-bg-2);
+  border-color: var(--ev-border-ui);
+  color: var(--ev-ink);
+}
+body:is(.ev-home, .ev-portal, .ev-leaf, .cd-treatise, .cd-intro, .cd-pericope) .ss-bar__prefs:hover,
+body:is(.ev-home, .ev-portal, .ev-leaf, .cd-treatise, .cd-intro, .cd-pericope) .ss-bar__jump:hover,
+body:is(.ev-home, .ev-portal, .ev-leaf, .cd-treatise, .cd-intro, .cd-pericope) .ss-bar__toggle:hover {
+  background: var(--ev-bg-3);
+  border-color: var(--ev-accent);
+  color: var(--ev-accent-bright);
+}
+body:is(.ev-home, .ev-portal, .ev-leaf, .cd-treatise, .cd-intro, .cd-pericope) .ss-bar__kbd {
+  border-color: var(--ev-border-ui);
+  color: var(--ev-ink-soft);
+}
+
+/* Popover Aa & modale Ctrl+K harmonises Black Dark Orange Brulee + cibles 44 px */
+body:is(.ev-home, .ev-portal, .ev-leaf, .cd-treatise, .cd-intro, .cd-pericope) .ss-prefs {
+  background: var(--ev-bg-2);
+  border-color: var(--ev-border-ui);
+  color: var(--ev-ink);
+  box-shadow: var(--ev-shadow);
+  font-family: var(--ev-font-ui);
+}
+body:is(.ev-home, .ev-portal, .ev-leaf, .cd-treatise, .cd-intro, .cd-pericope) .ss-prefs__btn {
+  min-block-size: var(--ev-target);
+  background: var(--ev-bg-1);
+  border-color: var(--ev-border-ui);
+  color: var(--ev-ink);
+  font-family: var(--ev-font-ui);
+}
+body:is(.ev-home, .ev-portal, .ev-leaf, .cd-treatise, .cd-intro, .cd-pericope) .ss-prefs__btn[aria-pressed="true"] {
+  background: var(--ev-accent);
+  border-color: var(--ev-accent);
+  color: var(--ev-on-accent);
+}
+
+body:is(.ev-home, .ev-portal, .ev-leaf, .cd-treatise, .cd-intro, .cd-pericope) .ss-modal {
+  font-family: var(--ev-font-ui);
+}
+body:is(.ev-home, .ev-portal, .ev-leaf, .cd-treatise, .cd-intro, .cd-pericope) .ss-modal__panel {
+  background: var(--ev-bg-1);
+  border-color: var(--ev-border-ui);
+  color: var(--ev-ink);
+  box-shadow: var(--ev-shadow);
+}
+body:is(.ev-home, .ev-portal, .ev-leaf, .cd-treatise, .cd-intro, .cd-pericope) .ss-modal__head,
+body:is(.ev-home, .ev-portal, .ev-leaf, .cd-treatise, .cd-intro, .cd-pericope) .ss-modal__foot {
+  background: var(--ev-bg-2);
+  border-color: var(--ev-border);
+}
+body:is(.ev-home, .ev-portal, .ev-leaf, .cd-treatise, .cd-intro, .cd-pericope) .ss-modal__input {
+  min-block-size: var(--ev-target);
+  background: var(--ev-bg);
+  border-color: var(--ev-border-ui);
+  color: var(--ev-ink);
+  font-family: var(--ev-font-ui);
+}
+body:is(.ev-home, .ev-portal, .ev-leaf, .cd-treatise, .cd-intro, .cd-pericope) .ss-modal__close,
+body:is(.ev-home, .ev-portal, .ev-leaf, .cd-treatise, .cd-intro, .cd-pericope) .ss-modal__tab,
+body:is(.ev-home, .ev-portal, .ev-leaf, .cd-treatise, .cd-intro, .cd-pericope) .ss-modal__pill {
+  min-block-size: var(--ev-target);
+  min-inline-size: var(--ev-target);
+  font-family: var(--ev-font-ui);
+}
+body:is(.ev-home, .ev-portal, .ev-leaf, .cd-treatise, .cd-intro, .cd-pericope) .ss-modal__tab[aria-pressed="true"],
+body:is(.ev-home, .ev-portal, .ev-leaf, .cd-treatise, .cd-intro, .cd-pericope) .ss-modal__pill--primary {
+  background: var(--ev-accent);
+  border-color: var(--ev-accent);
+  color: var(--ev-on-accent);
+}
+
+/* Fil d'Ariane (.ss-crumb) : cibles 44 px, contraste AAA */
+body:is(.ev-home, .ev-portal, .ev-leaf, .cd-treatise, .cd-intro, .cd-pericope) .ss-crumb {
+  background: var(--ev-bg-1);
+  border-bottom: 1px solid var(--ev-border);
+  font-family: var(--ev-font-ui);
+}
+body:is(.ev-home, .ev-portal, .ev-leaf, .cd-treatise, .cd-intro, .cd-pericope) .ss-crumb__in {
+  max-inline-size: var(--ev-max);
+  padding: 0.25rem var(--ev-gutter);
+}
+body:is(.ev-home, .ev-portal, .ev-leaf, .cd-treatise, .cd-intro, .cd-pericope) .ss-crumb__list {
+  font-size: 0.9rem;
+  gap: 0.1rem 0.25rem;
+  color: var(--ev-ink-soft);
+}
+body:is(.ev-home, .ev-portal, .ev-leaf, .cd-treatise, .cd-intro, .cd-pericope) .ss-crumb__list a {
+  display: inline-flex;
+  align-items: center;
+  min-block-size: var(--ev-target);
+  padding: 0.2rem 0.35rem;
+  color: var(--ev-amber);
+  text-decoration: underline;
+  text-decoration-color: var(--ev-border-ui);
+}
+body:is(.ev-home, .ev-portal, .ev-leaf, .cd-treatise, .cd-intro, .cd-pericope) .ss-crumb__list a:hover {
+  color: var(--ev-accent-bright);
+  text-decoration-color: var(--ev-accent-bright);
+}
+body:is(.ev-home, .ev-portal, .ev-leaf, .cd-treatise, .cd-intro, .cd-pericope) .ss-crumb__list [aria-current="page"] {
+  color: var(--ev-ink-strong);
+  font-weight: 600;
+}
+body:is(.ev-home, .ev-portal, .ev-leaf, .cd-treatise, .cd-intro, .cd-pericope) .ss-crumb__rtime {
+  font-size: 0.875rem;
+  color: var(--ev-ink-muted);
+}
+body:is(.ev-home, .ev-portal, .ev-leaf, .cd-treatise, .cd-intro, .cd-pericope) .ss-crumb__cross {
+  min-block-size: var(--ev-target);
+  padding: 0.25rem 0.85rem;
+  border: 1px solid var(--ev-border-ui);
+  background: var(--ev-bg-2);
+  color: var(--ev-amber);
+  font-family: var(--ev-font-ui);
+  font-size: 0.88rem;
+  font-weight: 500;
+}
+body:is(.ev-home, .ev-portal, .ev-leaf, .cd-treatise, .cd-intro, .cd-pericope) .ss-crumb__cross:hover {
+  background: var(--ev-bg-3);
+  border-color: var(--ev-accent);
+  color: var(--ev-accent-bright);
+}
+
+/* Bandeau Reprendre la lecture (.ss-resume) */
+body:is(.ev-home, .ev-portal, .ev-leaf, .cd-treatise, .cd-intro, .cd-pericope) .ss-resume {
+  background: var(--ev-bg-2);
+  border: 1px solid var(--ev-border-ui);
+  border-inline-start: 4px solid var(--ev-accent);
+  border-radius: 0 var(--ev-radius) var(--ev-radius) 0;
+  padding: 0.75rem 1rem;
+}
+body:is(.ev-home, .ev-portal, .ev-leaf, .cd-treatise, .cd-intro, .cd-pericope) .ss-resume__go,
+body:is(.ev-home, .ev-portal, .ev-leaf, .cd-treatise, .cd-intro, .cd-pericope) .ss-resume__clear {
+  min-block-size: var(--ev-target);
+  min-inline-size: var(--ev-target);
+  font-family: var(--ev-font-ui);
+}
+body:is(.ev-home, .ev-portal, .ev-leaf, .cd-treatise, .cd-intro, .cd-pericope) .ss-resume__go {
+  background: var(--ev-accent);
+  color: var(--ev-on-accent);
+  padding: 0.35rem 0.95rem;
+}
+body:is(.ev-home, .ev-portal, .ev-leaf, .cd-treatise, .cd-intro, .cd-pericope) .ss-resume__go:hover {
+  background: var(--ev-accent-bright);
+}
+
+/* Pagination contextuelle (.ss-pager) */
+body:is(.ev-home, .ev-portal, .ev-leaf, .cd-treatise, .cd-intro, .cd-pericope) .ss-pager {
+  max-inline-size: var(--ev-max);
+  padding: 0 var(--ev-gutter);
+}
+body:is(.ev-home, .ev-portal, .ev-leaf, .cd-treatise, .cd-intro, .cd-pericope) .ss-pager__grid {
+  border-top: 1px solid var(--ev-border);
+}
+body:is(.ev-home, .ev-portal, .ev-leaf, .cd-treatise, .cd-intro, .cd-pericope) .ss-pager__link {
+  background: var(--ev-bg-2);
+  border: 1px solid var(--ev-border-ui);
+  border-radius: var(--ev-radius);
+  color: var(--ev-ink);
+  min-block-size: 4.25rem;
+  text-decoration: none;
+}
+body:is(.ev-home, .ev-portal, .ev-leaf, .cd-treatise, .cd-intro, .cd-pericope) .ss-pager__link--prev {
+  border-inline-start: 4px solid var(--ev-accent);
+}
+body:is(.ev-home, .ev-portal, .ev-leaf, .cd-treatise, .cd-intro, .cd-pericope) .ss-pager__link--next {
+  border-inline-end: 4px solid var(--ev-accent);
+}
+body:is(.ev-home, .ev-portal, .ev-leaf, .cd-treatise, .cd-intro, .cd-pericope) .ss-pager__link:hover {
+  background: var(--ev-bg-3);
+  border-color: var(--ev-accent);
+}
+body:is(.ev-home, .ev-portal, .ev-leaf, .cd-treatise, .cd-intro, .cd-pericope) .ss-pager__title {
+  color: var(--ev-ink-strong);
+}
+
+/* Bouton flottant Retour en haut (.ss-top) : 44x44 px + safe-area */
+body:is(.ev-home, .ev-portal, .ev-leaf, .cd-treatise, .cd-intro, .cd-pericope) .ss-top {
+  min-inline-size: var(--ev-target);
+  min-block-size: var(--ev-target);
+  inline-size: var(--ev-target);
+  block-size: var(--ev-target);
+  inset-inline-end: max(0.85rem, env(safe-area-inset-right, 0px));
+  inset-block-end: max(0.85rem, env(safe-area-inset-bottom, 0px));
+  background: var(--ev-bg-2);
+  border: 1.5px solid var(--ev-border-ui);
+  color: var(--ev-accent-bright);
+  box-shadow: var(--ev-shadow);
+}
+body:is(.ev-home, .ev-portal, .ev-leaf, .cd-treatise, .cd-intro, .cd-pericope) .ss-top.is-visible {
+  opacity: 0.96;
+}
+body:is(.ev-home, .ev-portal, .ev-leaf, .cd-treatise, .cd-intro, .cd-pericope) .ss-top:hover {
+  background: var(--ev-accent);
+  border-color: var(--ev-accent);
+  color: var(--ev-on-accent);
+}
+
+/* --------------------------------------------------------------------------
+   5. Barre contextuelle unifiee (.ev-subbar) : zero double-barre cisaillee
+   -------------------------------------------------------------------------- */
+.ev-subbar {
+  position: sticky;
+  inset-block-start: var(--ev-bar-offset, 0px);
+  z-index: 50;
+  background: var(--ev-bg-subbar);
+  border-bottom: 1px solid var(--ev-border);
+  font-family: var(--ev-font-ui);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .ev-subbar {
+    transition: inset-block-start 0.24s ease;
+  }
+}
+
+@media (max-height: 28rem) {
+  .ev-subbar {
+    position: relative;
+    inset-block-start: auto;
+  }
+}
+
+.ev-subbar__in {
+  max-inline-size: var(--ev-max);
+  margin: 0 auto;
+  padding: 0.28rem var(--ev-gutter);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.35rem 0.65rem;
+}
+
+.ev-subbar__brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  min-block-size: var(--ev-target);
+  font-family: var(--ev-font-display);
+  font-weight: 600;
+  font-size: 1.2rem;
+  color: var(--ev-accent-bright);
+  text-decoration: none;
+  margin-inline-end: auto;
+  white-space: nowrap;
+}
+.ev-subbar__brand:hover {
+  color: var(--ev-focus);
+}
+
+.ev-subbar__group {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.35rem;
+}
+
+.ev-subbar__links {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  align-items: center;
+  gap: 0.2rem;
+  scroll-target-group: auto;
+}
+.ev-subbar__links a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-block-size: var(--ev-target);
+  padding: 0.25rem 0.7rem;
+  border-radius: var(--ev-radius-sm);
+  font-size: 0.9rem;
+  color: var(--ev-ink);
+  text-decoration: none;
+  white-space: nowrap;
+}
+.ev-subbar__links a:hover {
+  background: var(--ev-bg-tint);
+  color: var(--ev-accent-bright);
+}
+.ev-subbar__links a:is(:target-current, .is-active, [aria-current="location"]) {
+  color: var(--ev-accent-bright);
+  background: var(--ev-bg-tint-strong);
+  box-shadow: inset 0 -3px 0 var(--ev-accent);
+  font-weight: 600;
+}
+
+/* Bouton TOC mobile masque sur grand ecran (TOC laterale persistante active) */
+@media (min-width: 74rem) {
+  .ev-subbar__toc-btn {
+    display: none;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   6. Boutons, puces, badges & composants interactifs (>= 44 px)
+   -------------------------------------------------------------------------- */
+body:is(.ev-home, .ev-portal, .ev-leaf, .cd-treatise, .cd-intro, .cd-pericope) :is(.btn, .ev-btn) {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45rem;
+  min-block-size: var(--ev-target);
+  min-inline-size: var(--ev-target);
+  padding: 0.4rem 1rem;
+  border: 1px solid var(--ev-border-ui);
+  border-radius: var(--ev-radius-sm);
+  background: var(--ev-bg-2);
+  color: var(--ev-ink);
+  font-family: var(--ev-font-ui);
+  font-size: 0.94rem;
+  font-weight: 500;
+  line-height: 1.25;
+  text-align: center;
+  text-decoration: none;
+  cursor: pointer;
+}
+body:is(.ev-home, .ev-portal, .ev-leaf, .cd-treatise, .cd-intro, .cd-pericope) :is(.btn, .ev-btn):hover {
+  background: var(--ev-bg-3);
+  border-color: var(--ev-accent);
+  color: var(--ev-accent-bright);
+}
+
+body:is(.ev-home, .ev-portal, .ev-leaf, .cd-treatise, .cd-intro, .cd-pericope) :is(.btn--plein, .ev-btn--primary) {
+  background: var(--ev-accent);
+  border-color: var(--ev-accent);
+  color: var(--ev-on-accent);
+  font-weight: 700;
+}
+body:is(.ev-home, .ev-portal, .ev-leaf, .cd-treatise, .cd-intro, .cd-pericope) :is(.btn--plein, .ev-btn--primary):hover {
+  background: var(--ev-accent-bright);
+  border-color: var(--ev-accent-bright);
+  color: var(--ev-on-accent);
+}
+
+body:is(.ev-home, .ev-portal, .ev-leaf, .cd-treatise, .cd-intro, .cd-pericope) :is(.btn--jumeau, .ev-btn--ghost) {
+  background: transparent;
+  border-style: dashed;
+  border-color: var(--ev-border-ui);
+  color: var(--ev-amber);
+}
+body:is(.ev-home, .ev-portal, .ev-leaf, .cd-treatise, .cd-intro, .cd-pericope) :is(.btn--jumeau, .ev-btn--ghost):hover {
+  border-style: solid;
+  border-color: var(--ev-accent);
+  background: var(--ev-bg-tint);
+  color: var(--ev-accent-bright);
+}
+
+body:is(.ev-home, .ev-portal, .ev-leaf, .cd-treatise, .cd-intro, .cd-pericope) .ev-btn--compact {
+  padding: 0.3rem 0.78rem;
+  font-size: 0.88rem;
+}
+
+body:is(.ev-home, .ev-portal, .ev-leaf, .cd-treatise, .cd-intro, .cd-pericope) .mini-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.3rem;
+  min-block-size: var(--ev-target);
+  min-inline-size: var(--ev-target);
+  padding: 0.3rem 0.75rem;
+  border: 1px solid var(--ev-border-ui);
+  border-radius: var(--ev-radius-sm);
+  background: var(--ev-bg-2);
+  color: var(--ev-ink);
+  font-family: var(--ev-font-ui);
+  font-size: 0.88rem;
+  font-weight: 500;
+  line-height: 1.25;
+  text-decoration: none;
+  cursor: pointer;
+}
+body:is(.ev-home, .ev-portal, .ev-leaf, .cd-treatise, .cd-intro, .cd-pericope) .mini-btn:hover {
+  background: var(--ev-bg-3);
+  border-color: var(--ev-accent);
+  color: var(--ev-accent-bright);
+}
+body:is(.ev-home, .ev-portal, .ev-leaf, .cd-treatise, .cd-intro, .cd-pericope) .mini-btn--plein {
+  background: var(--ev-accent);
+  border-color: var(--ev-accent);
+  color: var(--ev-on-accent);
+  font-weight: 700;
+}
+body:is(.ev-home, .ev-portal, .ev-leaf, .cd-treatise, .cd-intro, .cd-pericope) .mini-btn--plein:hover {
+  background: var(--ev-accent-bright);
+  border-color: var(--ev-accent-bright);
+  color: var(--ev-on-accent);
+}
+body:is(.ev-home, .ev-portal, .ev-leaf, .cd-treatise, .cd-intro, .cd-pericope) .mini-btn--pont {
+  border-style: dashed;
+  color: var(--ev-amber);
+}
+body:is(.ev-home, .ev-portal, .ev-leaf, .cd-treatise, .cd-intro, .cd-pericope) .mini-btn--pont:hover {
+  border-style: solid;
+  border-color: var(--ev-accent);
+  color: var(--ev-accent-bright);
+}
+
+body:is(.ev-home, .ev-portal, .ev-leaf, .cd-treatise, .cd-intro, .cd-pericope) .actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.55rem;
+}
+
+.ev-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.2rem 0.65rem;
+  border-radius: 999px;
+  background: var(--ev-accent-deep);
+  color: var(--ev-on-deep);
+  font-weight: 600;
+  letter-spacing: 0.08em;
+}
+
+.ev-chip {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.35rem;
+  min-block-size: var(--ev-target);
+  padding: 0.3rem 0.85rem;
+  border: 1px solid var(--ev-border-ui);
+  border-radius: 999px;
+  background: var(--ev-bg-1);
+  color: var(--ev-ink);
+  font-family: var(--ev-font-ui);
+  font-size: 0.9rem;
+  font-weight: 500;
+  text-decoration: none;
+  cursor: pointer;
+}
+.ev-chip:hover {
+  background: var(--ev-bg-3);
+  border-color: var(--ev-accent);
+  color: var(--ev-accent-bright);
+}
+.ev-chip[aria-pressed="true"],
+.ev-chip[aria-current="page"],
+.ev-chip.is-active {
+  background: var(--ev-accent);
+  border-color: var(--ev-accent);
+  color: var(--ev-on-accent);
+  font-weight: 700;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  body:is(.ev-home, .ev-portal, .ev-leaf, .cd-treatise, .cd-intro, .cd-pericope) :is(.btn, .ev-btn, .mini-btn, .ev-chip, .filtre-btn) {
+    transition: background-color 0.18s ease, border-color 0.18s ease, color 0.18s ease;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   7. Dialogues natifs (<dialog class="ev-dialog" closedby="any">)
+      Selecteur rapide de chapitres & tiroir TOC mobile
+   -------------------------------------------------------------------------- */
+.ev-dialog {
+  margin: auto;
+  padding: 0;
+  inline-size: min(44rem, calc(100dvw - 1.5rem));
+  max-block-size: min(84dvh, 46rem);
+  border: 1px solid var(--ev-border-ui);
+  border-radius: var(--ev-radius-lg);
+  background: var(--ev-bg-1);
+  color: var(--ev-ink);
+  box-shadow: var(--ev-shadow);
+  font-family: var(--ev-font-ui);
+  overflow: hidden;
+}
+
+.ev-dialog[open] {
+  display: flex;
+  flex-direction: column;
+}
+
+.ev-dialog:modal {
+  overscroll-behavior: contain;
+}
+
+.ev-dialog::backdrop {
+  background: rgb(4 3 2 / 0.78);
+  overflow: hidden;
+  overscroll-behavior: contain;
+}
+
+/* Variante tiroir lateral pour TOC mobile */
+.ev-dialog--drawer {
+  margin: 0 auto 0 0;
+  inline-size: min(22rem, 88dvw);
+  max-block-size: 100svh;
+  block-size: 100svh;
+  border-radius: 0 var(--ev-radius-lg) var(--ev-radius-lg) 0;
+  border-inline-start: 0;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .ev-dialog {
+    opacity: 0;
+    transform: translateY(8px);
+    transition: opacity 0.2s ease, transform 0.2s ease, display 0.2s, overlay 0.2s;
+    transition-behavior: allow-discrete;
+  }
+  .ev-dialog[open] {
+    opacity: 1;
+    transform: none;
+  }
+  @starting-style {
+    .ev-dialog[open] {
+      opacity: 0;
+      transform: translateY(8px);
+    }
+  }
+  .ev-dialog--drawer {
+    transform: translateX(-100%);
+  }
+  .ev-dialog--drawer[open] {
+    transform: none;
+  }
+  @starting-style {
+    .ev-dialog--drawer[open] {
+      transform: translateX(-100%);
+    }
+  }
+}
+
+.ev-dialog__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding: 0.85rem 1.1rem;
+  background: var(--ev-bg-2);
+  border-bottom: 1px solid var(--ev-border);
+}
+
+.ev-dialog__title {
+  margin: 0;
+  font-family: var(--ev-font-display);
+  font-size: 1.45rem;
+  font-weight: 600;
+  color: var(--ev-accent-bright);
+  line-height: 1.2;
+}
+
+.ev-dialog__close {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-inline-size: var(--ev-target);
+  min-block-size: var(--ev-target);
+  padding: 0.25rem 0.6rem;
+  border: 1px solid var(--ev-border-ui);
+  border-radius: var(--ev-radius-sm);
+  background: var(--ev-bg-1);
+  color: var(--ev-ink);
+  font-size: 1.25rem;
+  line-height: 1;
+  cursor: pointer;
+}
+.ev-dialog__close:hover {
+  background: var(--ev-accent);
+  border-color: var(--ev-accent);
+  color: var(--ev-on-accent);
+}
+
+.ev-dialog__body {
+  padding: 1rem 1.1rem 1.25rem;
+  overflow-y: auto;
+  flex: 1 1 auto;
+}
+
+.ev-dialog__filter {
+  margin-block-end: 0.85rem;
+}
+.ev-dialog__input {
+  inline-size: 100%;
+  min-block-size: var(--ev-target);
+  padding: 0.45rem 0.85rem;
+  border: 1px solid var(--ev-border-ui);
+  border-radius: var(--ev-radius-sm);
+  background: var(--ev-bg);
+  color: var(--ev-ink);
+  font-family: var(--ev-font-ui);
+  font-size: 0.96rem;
+}
+
+/* Grille du selecteur de chapitres dans <dialog> */
+.ev-chapters {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 0.55rem;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 14.5rem), 1fr));
+}
+
+.ev-chapters__item {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  min-block-size: var(--ev-target);
+  padding: 0.5rem 0.75rem;
+  border: 1px solid var(--ev-border-ui);
+  border-radius: var(--ev-radius-sm);
+  background: var(--ev-bg-2);
+  color: var(--ev-ink);
+  text-decoration: none;
+  line-height: 1.3;
+}
+.ev-chapters__item:hover {
+  background: var(--ev-bg-3);
+  border-color: var(--ev-accent);
+  color: var(--ev-accent-bright);
+}
+.ev-chapters__item[aria-current="page"] {
+  background: var(--ev-accent);
+  border-color: var(--ev-accent);
+  color: var(--ev-on-accent);
+  font-weight: 700;
+}
+.ev-chapters__num {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-inline-size: 2rem;
+  min-block-size: 2rem;
+  padding: 0 0.3rem;
+  border-radius: 999px;
+  background: var(--ev-bg-1);
+  border: 1px solid var(--ev-border-ui);
+  color: var(--ev-accent-bright);
+  font-family: var(--ev-font-ui);
+  font-weight: 700;
+  font-size: 0.88rem;
+}
+.ev-chapters__item[aria-current="page"] .ev-chapters__num {
+  background: var(--ev-on-accent);
+  border-color: var(--ev-on-accent);
+  color: var(--ev-accent);
+}
+.ev-chapters__label {
+  font-size: 0.92rem;
+}
+
+/* --------------------------------------------------------------------------
+   8. Accordeons natifs (<details>) : chevron masque a GAUCHE + ::details-content
+   -------------------------------------------------------------------------- */
+body:is(.ev-home, .ev-portal, .ev-leaf, .cd-treatise, .cd-intro, .cd-pericope) details:is(.repli, .sources, .ev-details, .ev-passage-box) {
+  border: 1px solid var(--ev-border);
+  border-radius: var(--ev-radius);
+  background: var(--ev-bg-1);
+}
+
+body:is(.ev-home, .ev-portal, .ev-leaf, .cd-treatise, .cd-intro, .cd-pericope) details:is(.repli, .sources, .ev-details, .ev-passage-box) > summary {
+  list-style: none;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  min-block-size: var(--ev-target);
+  padding: 0.6rem 1rem;
+  font-family: var(--ev-font-ui);
+  font-size: 0.96rem;
+  font-weight: 600;
+  color: var(--ev-amber);
+  border-radius: var(--ev-radius);
+}
+
+body:is(.ev-home, .ev-portal, .ev-leaf, .cd-treatise, .cd-intro, .cd-pericope) details:is(.repli, .sources, .ev-details, .ev-passage-box) > summary::-webkit-details-marker {
+  display: none;
+}
+
+/* Marqueur chevron a gauche du texte (jamais repousse au bord oppose) */
+body:is(.ev-home, .ev-portal, .ev-leaf, .cd-treatise, .cd-intro, .cd-pericope) details:is(.repli, .sources, .ev-details, .ev-passage-box) > summary::before {
+  content: "";
+  inline-size: 1.05em;
+  block-size: 1.05em;
+  flex: none;
+  background-color: var(--ev-accent);
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath fill='none' stroke='%23000' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round' d='M3.5 6l4.5 4.5L12.5 6'/%3E%3C/svg%3E") no-repeat center / contain;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath fill='none' stroke='%23000' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round' d='M3.5 6l4.5 4.5L12.5 6'/%3E%3C/svg%3E") no-repeat center / contain;
+  rotate: -90deg;
+}
+
+body:is(.ev-home, .ev-portal, .ev-leaf, .cd-treatise, .cd-intro, .cd-pericope) details:is(.repli, .sources, .ev-details, .ev-passage-box) > summary::after {
+  content: none !important;
+}
+
+body:is(.ev-home, .ev-portal, .ev-leaf, .cd-treatise, .cd-intro, .cd-pericope) details:is(.repli, .sources, .ev-details, .ev-passage-box)[open] > summary::before {
+  rotate: 0deg;
+}
+
+body:is(.ev-home, .ev-portal, .ev-leaf, .cd-treatise, .cd-intro, .cd-pericope) details:is(.repli, .sources, .ev-details, .ev-passage-box) > summary:hover {
+  background: var(--ev-bg-tint);
+  color: var(--ev-accent-bright);
+}
+
+/* Animation progressive ::details-content (Baseline 2025 + interpolate-size) */
+body:is(.ev-home, .ev-portal, .ev-leaf, .cd-treatise, .cd-intro, .cd-pericope) details:is(.repli, .sources, .ev-details, .ev-passage-box)::details-content {
+  overflow: clip;
+  contain: layout;
+}
+body:is(.ev-home, .ev-portal, .ev-leaf, .cd-treatise, .cd-intro, .cd-pericope) details:is(.repli, .sources, .ev-details, .ev-passage-box):not([open])::details-content {
+  block-size: 0;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  body:is(.ev-home, .ev-portal, .ev-leaf, .cd-treatise, .cd-intro, .cd-pericope) details:is(.repli, .sources, .ev-details, .ev-passage-box) > summary::before {
+    transition: rotate 0.2s ease;
+  }
+  body:is(.ev-home, .ev-portal, .ev-leaf, .cd-treatise, .cd-intro, .cd-pericope) details:is(.repli, .sources, .ev-details, .ev-passage-box)::details-content {
+    transition: block-size 0.28s ease, content-visibility 0.28s ease, display 0.28s ease;
+    transition-behavior: allow-discrete;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   9. Tableaux responsives (@container < 40rem -> fiches empilees)
+   -------------------------------------------------------------------------- */
+body:is(.ev-home, .ev-portal, .ev-leaf, .cd-treatise, .cd-intro, .cd-pericope) .table-wrap {
+  container-type: inline-size;
+  margin-block: 1.5rem 0;
+  overflow-x: auto;
+  max-inline-size: 100%;
+  border: 1px solid var(--ev-border);
+  border-radius: var(--ev-radius);
+  background: var(--ev-bg-1);
+}
+
+body:is(.ev-home, .ev-portal, .ev-leaf, .cd-treatise, .cd-intro, .cd-pericope) .table-wrap:focus-visible {
+  outline: 3px solid var(--ev-focus);
+  outline-offset: 2px;
+}
+
+body:is(.ev-home, .ev-portal, .ev-leaf, .cd-treatise, .cd-intro, .cd-pericope) :is(.mots, .ev-table) {
+  border-collapse: separate;
+  border-spacing: 0;
+  inline-size: 100%;
+  min-inline-size: 0;
+  font-size: 0.96rem;
+}
+
+body:is(.ev-home, .ev-portal, .ev-leaf, .cd-treatise, .cd-intro, .cd-pericope) :is(.mots, .ev-table) caption {
+  padding: 0.7rem 1rem;
+  text-align: start;
+  font-family: var(--ev-font-ui);
+  font-size: var(--ev-label-size);
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--ev-accent);
+  background: var(--ev-bg-2);
+  border-bottom: 1px solid var(--ev-border);
+}
+
+body:is(.ev-home, .ev-portal, .ev-leaf, .cd-treatise, .cd-intro, .cd-pericope) :is(.mots, .ev-table) th,
+body:is(.ev-home, .ev-portal, .ev-leaf, .cd-treatise, .cd-intro, .cd-pericope) :is(.mots, .ev-table) td {
+  padding: 0.8rem 1rem;
+  text-align: start;
+  vertical-align: top;
+  border-bottom: 1px solid var(--ev-border);
+  color: var(--ev-ink);
+  line-height: 1.58;
+}
+
+body:is(.ev-home, .ev-portal, .ev-leaf, .cd-treatise, .cd-intro, .cd-pericope) :is(.mots, .ev-table) thead {
+  position: sticky;
+  inset-block-start: 0;
+  z-index: 2;
+}
+
+body:is(.ev-home, .ev-portal, .ev-leaf, .cd-treatise, .cd-intro, .cd-pericope) :is(.mots, .ev-table) thead th {
+  background: var(--ev-bg-2);
+  color: var(--ev-accent-bright);
+  font-family: var(--ev-font-ui);
+  font-size: var(--ev-label-size);
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  border-bottom: 1px solid var(--ev-border-ui);
+}
+
+body:is(.ev-home, .ev-portal, .ev-leaf, .cd-treatise, .cd-intro, .cd-pericope) :is(.mots, .ev-table) tbody th[scope="row"] {
+  position: sticky;
+  inset-inline-start: 0;
+  z-index: 1;
+  background: var(--ev-bg-1);
+  color: var(--ev-ink-strong);
+  font-weight: 600;
+}
+
+body:is(.ev-home, .ev-portal, .ev-leaf, .cd-treatise, .cd-intro, .cd-pericope) :is(.mots, .ev-table) tbody tr:last-child :is(th, td) {
+  border-bottom: 0;
+}
+
+body:is(.ev-home, .ev-portal, .ev-leaf, .cd-treatise, .cd-intro, .cd-pericope) :is(.mots, .ev-table) tbody tr:hover :is(th, td) {
+  background: var(--ev-bg-2);
+}
+
+@container (inline-size < 40rem) {
+  body:is(.ev-home, .ev-portal, .ev-leaf, .cd-treatise, .cd-intro, .cd-pericope) :is(.mots, .ev-table),
+  body:is(.ev-home, .ev-portal, .ev-leaf, .cd-treatise, .cd-intro, .cd-pericope) :is(.mots, .ev-table) :is(thead, tbody, tr, th, td) {
+    display: block;
+    inline-size: 100%;
+  }
+  body:is(.ev-home, .ev-portal, .ev-leaf, .cd-treatise, .cd-intro, .cd-pericope) :is(.mots, .ev-table) thead {
+    display: none;
+  }
+  body:is(.ev-home, .ev-portal, .ev-leaf, .cd-treatise, .cd-intro, .cd-pericope) :is(.mots, .ev-table) tbody tr {
+    margin: 0.75rem;
+    padding: 0.75rem 0.9rem;
+    border: 1px solid var(--ev-border);
+    border-inline-start: 3px solid var(--ev-accent);
+    border-radius: 0 var(--ev-radius-sm) var(--ev-radius-sm) 0;
+    background: var(--ev-bg-2);
+  }
+  body:is(.ev-home, .ev-portal, .ev-leaf, .cd-treatise, .cd-intro, .cd-pericope) :is(.mots, .ev-table) tbody th[scope="row"] {
+    position: static;
+    background: transparent;
+    padding: 0 0 0.45rem;
+    margin-block-end: 0.45rem;
+    border-bottom: 1px solid var(--ev-border);
+    color: var(--ev-accent-bright);
+  }
+  body:is(.ev-home, .ev-portal, .ev-leaf, .cd-treatise, .cd-intro, .cd-pericope) :is(.mots, .ev-table) tbody td {
+    padding: 0.35rem 0;
+    border-bottom: 0;
+  }
+  body:is(.ev-home, .ev-portal, .ev-leaf, .cd-treatise, .cd-intro, .cd-pericope) :is(.mots, .ev-table) tbody td + td {
+    margin-block-start: 0.35rem;
+    padding-block-start: 0.45rem;
+    border-top: 1px solid var(--ev-border);
+  }
+  body:is(.ev-home, .ev-portal, .ev-leaf, .cd-treatise, .cd-intro, .cd-pericope) :is(.mots, .ev-table) tbody td[data-label]::before {
+    content: attr(data-label);
+    display: block;
+    margin-block-end: 0.2rem;
+    font-family: var(--ev-font-ui);
+    font-size: var(--ev-label-size);
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--ev-accent);
+  }
+}
+
+/* --------------------------------------------------------------------------
+   10. Citations bibliques & lecteur biblique continu repliable (.ev-passage-box)
+   -------------------------------------------------------------------------- */
+body:is(.ev-home, .ev-portal, .ev-leaf, .cd-treatise, .cd-intro, .cd-pericope) :is(.verse, .verset) {
+  margin: 0 0 1.1rem;
+  padding: 1.15rem 1.35rem;
+  background: var(--ev-bg-quote);
+  border: 1px solid var(--ev-border);
+  border-inline-start: 4px solid var(--ev-accent);
+  border-radius: 0 var(--ev-radius) var(--ev-radius) 0;
+  transform: none !important; /* zero decalage trompeur au survol */
+}
+body:is(.ev-home, .ev-portal, .ev-leaf, .cd-treatise, .cd-intro, .cd-pericope) :is(.verse, .verset):hover {
+  transform: none !important;
+  border-inline-start-color: var(--ev-accent);
+}
+body:is(.ev-home, .ev-portal, .ev-leaf, .cd-treatise, .cd-intro, .cd-pericope) :is(.verse, .verset) blockquote {
+  margin: 0;
+}
+body:is(.ev-home, .ev-portal, .ev-leaf, .cd-treatise, .cd-intro, .cd-pericope) .verse__text,
+body:is(.ev-home, .ev-portal, .ev-leaf, .cd-treatise, .cd-intro, .cd-pericope) .verset p {
+  margin: 0;
+  font-family: var(--ev-font-display);
+  font-style: italic;
+  font-weight: 500;
+  font-size: 1.18em;
+  line-height: 1.58;
+  color: var(--ev-ink-strong);
+}
+body:is(.ev-home, .ev-portal, .ev-leaf, .cd-treatise, .cd-intro, .cd-pericope) .verse__ref,
+body:is(.ev-home, .ev-portal, .ev-leaf, .cd-treatise, .cd-intro, .cd-pericope) .verset figcaption {
+  display: block;
+  margin-block-start: 0.65rem;
+  color: var(--ev-accent);
+}
+
+/* Lecteur biblique continu repliable (elimine les murs de 10 000 px) */
+.ev-passage-box {
+  margin: 0 0 2rem;
+  border: 1px solid var(--ev-border-ui);
+  border-inline-start: 4px solid var(--ev-accent);
+  border-radius: 0 var(--ev-radius) var(--ev-radius) 0;
+  background: var(--ev-bg-quote);
+}
+
+.ev-passage-box > summary {
+  justify-content: flex-start;
+  flex-wrap: wrap;
+}
+.ev-passage-box__ref {
+  font-family: var(--ev-font-display);
+  font-size: 1.25rem;
+  font-weight: 600;
+  color: var(--ev-ink-strong);
+  text-transform: none;
+  letter-spacing: 0;
+}
+.ev-passage-box__meta {
+  margin-inline-start: auto;
+  font-family: var(--ev-font-ui);
+  font-size: var(--ev-label-size);
+  font-weight: 500;
+  color: var(--ev-ink-soft);
+}
+
+.ev-passage-box__body {
+  padding: 0 1.25rem 1.25rem;
+  border-top: 1px solid var(--ev-border);
+}
+
+.ev-passage-box__tools {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 0.5rem;
+  padding: 0.75rem 0;
+  border-bottom: 1px solid var(--ev-border);
+  margin-block-end: 0.9rem;
+}
+
+.ev-passage-box__scroll {
+  max-block-size: min(56dvh, 30rem);
+  overflow-y: auto;
+  padding-inline-end: 0.45rem;
+  scrollbar-color: var(--ev-scroll-thumb) var(--ev-bg-quote);
+  scrollbar-width: thin;
+}
+
+.ev-passage__flow {
+  margin: 0;
+  font-family: var(--ev-font-body);
+  font-size: 1.05em;
+  line-height: 1.8;
+  color: var(--ev-ink-strong);
+}
+
+.ev-passage__v {
+  display: inline;
+}
+.ev-passage__v + .ev-passage__v::before {
+  content: " ";
+}
+.ev-vnum {
+  font-family: var(--ev-font-ui);
+  font-size: 0.72em;
+  font-weight: 700;
+  line-height: 0;
+  vertical-align: super;
+  color: var(--ev-accent);
+  margin-inline-end: 0.25em;
+}
+
+/* Mode verset par verset (bascule par evangile.js) */
+.ev-passage-box[data-view="list"] .ev-passage__v {
+  display: block;
+  padding: 0.45rem 0 0.45rem 0.85rem;
+  border-inline-start: 2px solid var(--ev-border);
+  margin-block-end: 0.45rem;
+}
+.ev-passage-box[data-view="list"] .ev-passage__v + .ev-passage__v::before {
+  content: none;
+}
+
+/* --------------------------------------------------------------------------
+   11. En-tete editorial commun & separateurs
+   -------------------------------------------------------------------------- */
+.ev-divider,
+body:is(.ev-home, .ev-portal, .ev-leaf, .cd-treatise, .cd-intro, .cd-pericope) .divider {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1.2rem;
+  margin: clamp(1.8rem, 4vw, 2.8rem) auto 0;
+  color: var(--ev-accent);
+}
+.ev-divider::before,
+.ev-divider::after,
+body:is(.ev-home, .ev-portal, .ev-leaf, .cd-treatise, .cd-intro, .cd-pericope) .divider::before,
+body:is(.ev-home, .ev-portal, .ev-leaf, .cd-treatise, .cd-intro, .cd-pericope) .divider::after {
+  content: "";
+  block-size: 1px;
+  inline-size: min(7rem, 22%);
+  background: linear-gradient(90deg, transparent, var(--ev-border-ui), transparent);
+}
+
+.ornement {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1rem;
+  inline-size: min(18rem, 78%);
+  margin: 1rem auto;
+  color: var(--ev-accent);
+}
+.ornement::before,
+.ornement::after {
+  content: "";
+  block-size: 1px;
+  flex: 1;
+  background: linear-gradient(90deg, transparent, var(--ev-border-ui), transparent);
+}
+
+.kicker::before,
+.bloc__ch::before {
+  content: "\25C6";
+  content: "\25C6" / "";
+  margin-inline-end: 0.55em;
+  font-size: 0.72em;
+  vertical-align: 0.1em;
+}
+
+/* --------------------------------------------------------------------------
+   12. MODE 1 : Feuilles de recherche & Sommaires (body.ev-leaf)
+   -------------------------------------------------------------------------- */
+body.ev-leaf .ev-shell {
+  max-inline-size: var(--ev-max);
+  margin: 0 auto;
+  padding: 0 var(--ev-gutter);
+}
+
+@media (min-width: 74rem) {
+  body.ev-leaf .ev-shell {
+    display: grid;
+    grid-template-columns: 16.5rem minmax(0, 1fr);
+    column-gap: clamp(2rem, 3.5vw, 3.5rem);
+    align-items: start;
+  }
+}
+
+/* TOC laterale persistante (>= 74rem) */
+.ev-toc {
+  display: none;
+}
+
+@media (min-width: 74rem) {
+  body.ev-leaf .ev-toc {
+    display: block;
+    position: sticky;
+    inset-block-start: calc(var(--ev-sticky-h) + 1rem);
+    max-block-size: calc(100dvh - var(--ev-sticky-h) - 2rem);
+    overflow-y: auto;
+    padding: 1rem 0.9rem;
+    margin-block-start: 1.5rem;
+    border: 1px solid var(--ev-border);
+    border-radius: var(--ev-radius);
+    background: var(--ev-bg-1);
+    scrollbar-width: thin;
+    scrollbar-color: var(--ev-scroll-thumb) var(--ev-bg-1);
+  }
+}
+
+.ev-toc__title {
+  margin: 0 0 0.75rem;
+  font-family: var(--ev-font-ui);
+  font-size: var(--ev-label-size);
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--ev-accent);
+}
+
+.ev-toc__list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 0.25rem;
+  scroll-target-group: auto;
+}
+
+.ev-toc__link {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  min-block-size: var(--ev-target);
+  padding: 0.35rem 0.65rem;
+  border-inline-start: 3px solid transparent;
+  border-radius: 0 var(--ev-radius-sm) var(--ev-radius-sm) 0;
+  font-family: var(--ev-font-ui);
+  font-size: 0.92rem;
+  line-height: 1.3;
+  color: var(--ev-ink-soft);
+  text-decoration: none;
+}
+.ev-toc__link:hover {
+  background: var(--ev-bg-2);
+  color: var(--ev-ink-strong);
+}
+.ev-toc__link:is(:target-current, .is-active, [aria-current="location"]) {
+  border-inline-start-color: var(--ev-accent);
+  background: var(--ev-bg-tint);
+  color: var(--ev-accent-bright);
+  font-weight: 700;
+}
+.ev-toc__list:has(a:target-current) a:not(:target-current) {
+  border-inline-start-color: transparent;
+  background: transparent;
+  color: var(--ev-ink-soft);
+  font-weight: 400;
+}
+.ev-toc__list:has(a:target-current) a:not(:target-current):hover {
+  background: var(--ev-bg-2);
+  color: var(--ev-ink-strong);
+}
+.ev-toc__num {
+  flex: none;
+  font-family: var(--ev-font-mono);
+  font-size: 0.8rem;
+  color: var(--ev-accent);
+}
+
+.ev-toc__formats {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+  margin-block-start: 1rem;
+  padding-block-start: 0.9rem;
+  border-top: 1px solid var(--ev-border);
+}
+
+/* Colonne principale des feuilles */
+body.ev-leaf .ev-main {
+  min-inline-size: 0;
+}
+
+/* Hero compact des feuilles (acces immediat au contenu) */
+body.ev-leaf .hero {
+  position: relative;
+  min-block-size: auto;
+  margin-block-start: 1.25rem;
+  padding: clamp(1.5rem, 3.5vw, 2.6rem) clamp(1.1rem, 3.5vw, 2.4rem);
+  border: 1px solid var(--ev-border);
+  border-inline-start: 4px solid var(--ev-accent);
+  border-radius: 0 var(--ev-radius-lg) var(--ev-radius-lg) 0;
+  background: var(--ev-bg-1);
+  text-align: start;
+}
+body.ev-leaf .hero__kicker {
+  margin: 0 0 0.4rem;
+  color: var(--ev-accent);
+}
+body.ev-leaf .hero__title {
+  margin: 0 0 0.75rem;
+  font-size: clamp(2rem, 1.4rem + 2.4vw, 3.4rem);
+  line-height: 1.1;
+  max-inline-size: 24ch;
+}
+body.ev-leaf .hero__verse {
+  margin: 1rem 0 0;
+  padding: 0.9rem 1.15rem;
+  background: var(--ev-bg-quote);
+  border-inline-start: 3px solid var(--ev-accent);
+  border-radius: 0 var(--ev-radius-sm) var(--ev-radius-sm) 0;
+  font-family: var(--ev-font-display);
+  font-style: italic;
+  font-size: clamp(1.22rem, 1.05rem + 0.6vw, 1.55rem);
+  line-height: 1.52;
+  color: var(--ev-ink-strong);
+  max-inline-size: var(--ev-measure);
+}
+body.ev-leaf .hero__ref {
+  margin: 0.55rem 0 0;
+  color: var(--ev-accent);
+}
+body.ev-leaf .hero__meta {
+  margin: 0.75rem 0 0;
+  color: var(--ev-ink-muted);
+}
+body.ev-leaf .hero__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-block-start: 1.15rem;
+}
+
+/* Sections des feuilles : content-visibility: auto sous la ligne de flottaison */
+body.ev-leaf main > article.section {
+  max-inline-size: none;
+  margin: 0;
+  padding: clamp(2.2rem, 5vw, 3.6rem) 0;
+  scroll-margin-top: calc(var(--ev-sticky-h) + 1.15rem);
+}
+body.ev-leaf main > article.section:nth-of-type(n+2) {
+  content-visibility: auto;
+  contain-intrinsic-block-size: auto 32rem;
+}
+
+body.ev-leaf .sec-head {
+  text-align: start;
+  margin-block-end: 1.65rem;
+  padding-block-end: 0.9rem;
+  border-bottom: 1px solid var(--ev-border);
+}
+body.ev-leaf .sec-num {
+  display: inline-block;
+  font-family: var(--ev-font-mono);
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: var(--ev-accent);
+  margin-inline-end: 0.5rem;
+}
+body.ev-leaf .sec-title {
+  margin: 0.2rem 0 0;
+  font-family: var(--ev-font-display);
+  font-weight: 600;
+  font-size: clamp(1.85rem, 1.35rem + 1.6vw, 2.65rem);
+  line-height: 1.14;
+  color: var(--ev-ink-strong);
+}
+body.ev-leaf .ref {
+  margin: 0.45rem 0 0;
+  color: var(--ev-ink-muted);
+}
+
+body.ev-leaf .lead {
+  max-inline-size: var(--ev-measure);
+  margin: 0 0 1.6rem;
+  padding: 0.85rem 1.15rem;
+  border-inline-start: 4px solid var(--ev-accent);
+  background: var(--ev-bg-1);
+  border-radius: 0 var(--ev-radius-sm) var(--ev-radius-sm) 0;
+  font-size: 1.08em;
+  line-height: 1.68;
+  color: var(--ev-ink-strong);
+}
+
+body.ev-leaf .body,
+body.ev-leaf .section > p,
+body.ev-leaf .points,
+body.ev-leaf .questions,
+body.ev-leaf .critique,
+body.ev-leaf .sources {
+  max-inline-size: var(--ev-measure);
+}
+
+body.ev-leaf .section p {
+  margin: 0 0 1.25rem;
+}
+
+/* Desactive la lettrine flottante instable sur petits ecrans et la rend propre sinon */
+body.ev-leaf .section .body p:first-of-type::first-letter {
+  float: none;
+  font-size: inherit;
+  line-height: inherit;
+  padding: 0;
+  margin: 0;
+  color: inherit;
+  text-shadow: none;
+}
+
+/* Points cles */
+body.ev-leaf .points {
+  list-style: none;
+  margin: 0 0 1.6rem;
+  padding: 0;
+  display: grid;
+  gap: 0.95rem;
+}
+body.ev-leaf .points li {
+  position: relative;
+  padding: 0.85rem 1rem 0.85rem 1.85rem;
+  border: 1px solid var(--ev-border);
+  border-radius: var(--ev-radius-sm);
+  background: var(--ev-bg-1);
+}
+body.ev-leaf .points li::before {
+  content: "\25C6";
+  content: "\25C6" / "";
+  position: absolute;
+  inset-inline-start: 0.7rem;
+  inset-block-start: 1.05rem;
+  font-size: 0.65em;
+  color: var(--ev-accent);
+}
+body.ev-leaf .points b {
+  color: var(--ev-accent-bright);
+}
+
+/* Grille texte + marge sur feuilles */
+body.ev-leaf .grille {
+  display: grid;
+  gap: 1.75rem;
+  grid-template-columns: minmax(0, 1fr);
+}
+@media (min-width: 60rem) {
+  body.ev-leaf .grille--apparat {
+    grid-template-columns: minmax(0, 1.25fr) minmax(17rem, 0.9fr);
+    align-items: start;
+  }
+  body.ev-leaf .grille--apparat .grille__tete {
+    grid-column: 1 / -1;
+  }
+}
+
+/* Variantes textuelles, temoins, encadre, plan, observations */
+body.ev-leaf .variante {
+  padding: 1.1rem 1.25rem;
+  border: 1px solid var(--ev-border);
+  border-inline-start: 3px solid var(--ev-accent);
+  border-radius: 0 var(--ev-radius) var(--ev-radius) 0;
+  background: var(--ev-bg-1);
+  margin-block-end: 1.1rem;
+}
+body.ev-leaf .variante__ref {
+  margin: 0 0 0.55rem;
+  font-family: var(--ev-font-display);
+  font-size: 1.38rem;
+  font-weight: 600;
+  color: var(--ev-accent-bright);
+}
+body.ev-leaf .rangs {
+  margin: 0;
+}
+body.ev-leaf .rangs > div {
+  display: grid;
+  grid-template-columns: 6.5rem minmax(0, 1fr);
+  column-gap: 1rem;
+  padding: 0.6rem 0;
+  border-top: 1px solid var(--ev-border);
+}
+@media (max-width: 34rem) {
+  body.ev-leaf .rangs > div {
+    grid-template-columns: minmax(0, 1fr);
+    row-gap: 0.2rem;
+  }
+}
+body.ev-leaf .rangs dt {
+  color: var(--ev-accent);
+}
+body.ev-leaf .rangs dd {
+  margin: 0;
+  color: var(--ev-ink-soft);
+}
+body.ev-leaf .rangs .rangs__portee {
+  color: var(--ev-ink);
+}
+
+body.ev-leaf .temoins {
+  list-style: none;
+  margin: 0 0 1.4rem;
+  padding: 0;
+  border-bottom: 1px solid var(--ev-border);
+}
+body.ev-leaf .temoins li {
+  padding: 0.65rem 0;
+  border-top: 1px solid var(--ev-border);
+  color: var(--ev-ink-soft);
+}
+body.ev-leaf .encadre {
+  padding: 1rem 1.2rem;
+  border: 1px solid var(--ev-border);
+  border-radius: var(--ev-radius);
+  background: var(--ev-bg-2);
+}
+body.ev-leaf .encadre p {
+  margin: 0.45rem 0 0;
+  color: var(--ev-ink-soft);
+}
+
+/* Plan de la pericope */
+body.ev-leaf .plan {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 1rem;
+}
+body.ev-leaf .plan li {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 0.35rem 1.2rem;
+  padding: 0.95rem 1.15rem;
+  border: 1px solid var(--ev-border);
+  border-inline-start: 3px solid var(--ev-accent);
+  border-radius: 0 var(--ev-radius) var(--ev-radius) 0;
+  background: var(--ev-bg-1);
+}
+@media (min-width: 44rem) {
+  body.ev-leaf .plan li {
+    grid-template-columns: 9.5rem minmax(0, 1fr);
+  }
+}
+body.ev-leaf .plan__ref {
+  margin: 0;
+  font-family: var(--ev-font-display);
+  font-weight: 600;
+  font-size: 1.2rem;
+  color: var(--ev-accent-bright);
+}
+body.ev-leaf .plan__titre {
+  margin: 0 0 0.45rem;
+  font-family: var(--ev-font-display);
+  font-weight: 600;
+  font-size: 1.28rem;
+  color: var(--ev-ink-strong);
+}
+body.ev-leaf .plan__marqueur {
+  margin: 0;
+  color: var(--ev-ink-soft);
+}
+
+body.ev-leaf .observations {
+  margin: 0;
+}
+body.ev-leaf .observations > div {
+  padding: 0.9rem 0;
+  border-top: 1px solid var(--ev-border);
+}
+body.ev-leaf .observations dt {
+  font-family: var(--ev-font-display);
+  font-weight: 600;
+  font-size: 1.26rem;
+  color: var(--ev-accent-bright);
+  margin-block-end: 0.35rem;
+}
+body.ev-leaf .observations dd {
+  margin: 0;
+  color: var(--ev-ink-soft);
+}
+
+/* Fiches mots-cles (lexique + lecture retenue separes proprement) */
+body.ev-leaf .mots-index {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+  margin-block-end: 0.9rem;
+}
+body.ev-leaf .mots-index a {
+  display: inline-flex;
+  align-items: center;
+  min-block-size: var(--ev-target);
+  padding: 0.25rem 0.85rem;
+  border: 1px solid var(--ev-border-ui);
+  border-radius: 999px;
+  background: var(--ev-bg-1);
+  color: var(--ev-ink);
+  font-family: var(--ev-font-ui);
+  font-size: 0.92rem;
+  text-decoration: none;
+}
+body.ev-leaf .mots-index a:hover {
+  border-color: var(--ev-accent);
+  background: var(--ev-bg-3);
+  color: var(--ev-accent-bright);
+}
+body.ev-leaf .mots-legende {
+  margin: 0 0 1.4rem;
+  font-style: italic;
+  color: var(--ev-ink-soft);
+}
+body.ev-leaf .mots-cartes {
+  display: grid;
+  gap: 1.25rem;
+  grid-template-columns: minmax(0, 1fr);
+}
+@media (min-width: 58rem) {
+  body.ev-leaf .mots-cartes {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+body.ev-leaf .mot {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  padding: 1.25rem 1.35rem;
+  border: 1px solid var(--ev-border);
+  border-inline-start: 4px solid var(--ev-accent);
+  border-radius: 0 var(--ev-radius) var(--ev-radius) 0;
+  background: var(--ev-bg-1);
+  scroll-margin-top: calc(var(--ev-sticky-h) + 1.15rem);
+}
+body.ev-leaf .mot__fr {
+  margin: 0;
+  font-family: var(--ev-font-display);
+  font-size: 1.65rem;
+  font-weight: 600;
+  line-height: 1.15;
+  color: var(--ev-accent-bright);
+}
+body.ev-leaf .mot__translit {
+  margin: 0.2rem 0 0;
+  font-family: var(--ev-font-display);
+  font-style: italic;
+  font-size: 1.25rem;
+}
+body.ev-leaf .mot__sens,
+body.ev-leaf .mot__champ,
+body.ev-leaf .mot__lexique,
+body.ev-leaf .mot__lecture {
+  margin: 0;
+  color: var(--ev-ink);
+  line-height: 1.66;
+}
+body.ev-leaf .mot__lecture {
+  padding-block-start: 0.65rem;
+  border-top: 1px solid var(--ev-border);
+}
+body.ev-leaf .mot__label {
+  display: block;
+  margin-block-end: 0.2rem;
+  color: var(--ev-accent);
+}
+body.ev-leaf .mot__trad {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+body.ev-leaf .mot__trad li {
+  padding: 0.2rem 0.6rem;
+  border: 1px solid var(--ev-border);
+  border-radius: var(--ev-radius-sm);
+  background: var(--ev-bg-2);
+  font-family: var(--ev-font-ui);
+  font-size: 0.88rem;
+  color: var(--ev-ink-soft);
+}
+body.ev-leaf .mot__trad li.ecart {
+  border-color: var(--ev-accent);
+  background: var(--ev-bg-tint);
+  color: var(--ev-ink-strong);
+}
+body.ev-leaf .mot__trad b {
+  color: var(--ev-accent-bright);
+  margin-inline-end: 0.25rem;
+}
+
+/* Intertitres, sommaire local & sources des commentateurs */
+body.ev-leaf .intertitre {
+  margin: 2.6rem 0 1rem;
+  padding-block-start: 1.25rem;
+  border-top: 1px solid var(--ev-border);
+  font-family: var(--ev-font-display);
+  font-size: clamp(1.5rem, 1.2rem + 0.9vw, 1.95rem);
+  font-weight: 600;
+  color: var(--ev-accent-bright);
+  scroll-margin-top: calc(var(--ev-sticky-h) + 1.15rem);
+}
+body.ev-leaf .intertitre__ref {
+  display: block;
+  margin-block-end: 0.3rem;
+  color: var(--ev-accent);
+}
+
+body.ev-leaf .sommaire {
+  margin: 0 0 1.6rem;
+  padding: 1rem 1.15rem;
+  border: 1px solid var(--ev-border);
+  border-radius: var(--ev-radius);
+  background: var(--ev-bg-1);
+}
+body.ev-leaf .sommaire__titre {
+  margin: 0 0 0.7rem;
+  color: var(--ev-accent);
+}
+body.ev-leaf .sommaire ol {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  counter-reset: s;
+  display: grid;
+  gap: 0.5rem;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 14rem), 1fr));
+}
+body.ev-leaf .sommaire li {
+  counter-increment: s;
+}
+body.ev-leaf .sommaire a {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  min-block-size: var(--ev-target);
+  padding: 0.5rem 0.8rem 0.5rem 2.35rem;
+  border: 1px solid var(--ev-border);
+  border-radius: var(--ev-radius-sm);
+  background: var(--ev-bg-2);
+  color: var(--ev-ink);
+  text-decoration: none;
+}
+body.ev-leaf .sommaire a::before {
+  content: counter(s);
+  position: absolute;
+  inset-inline-start: 0.8rem;
+  inset-block-start: 0.55rem;
+  font-family: var(--ev-font-ui);
+  font-weight: 700;
+  font-size: 0.9rem;
+  color: var(--ev-accent);
+}
+body.ev-leaf .sommaire a:hover,
+body.ev-leaf .sommaire a.actif {
+  border-color: var(--ev-accent);
+  background: var(--ev-bg-tint);
+  color: var(--ev-accent-bright);
+}
+body.ev-leaf .sommaire__ref {
+  color: var(--ev-accent);
+}
+body.ev-leaf .sommaire__lib {
+  font-size: 0.98rem;
+}
+
+body.ev-leaf .sources {
+  margin-block-end: 1.6rem;
+}
+body.ev-leaf .sources__niveau {
+  padding: 0.18rem 0.65rem;
+  border-radius: 999px;
+  background: var(--ev-accent-deep);
+  color: var(--ev-on-deep);
+  font-weight: 700;
+}
+body.ev-leaf .sources__corps {
+  padding: 0 1.15rem 1.15rem;
+}
+
+/* Renvois & passages paralleles */
+body.ev-leaf .renvois {
+  display: grid;
+  gap: 1.1rem;
+  grid-template-columns: minmax(0, 1fr);
+}
+@media (min-width: 50rem) {
+  body.ev-leaf .renvois {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+body.ev-leaf .renvoi {
+  padding: 1.1rem 1.25rem;
+  border: 1px solid var(--ev-border);
+  border-inline-start: 4px solid var(--ev-accent);
+  border-radius: 0 var(--ev-radius) var(--ev-radius) 0;
+  background: var(--ev-bg-1);
+}
+body.ev-leaf .renvoi__head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.5rem;
+  margin-block-end: 0.5rem;
+}
+body.ev-leaf .renvoi__ref {
+  font-family: var(--ev-font-display);
+  font-size: 1.28rem;
+  font-weight: 600;
+  color: var(--ev-accent-bright);
+}
+body.ev-leaf .renvoi__tag {
+  padding: 0.16rem 0.62rem;
+  border: 1px solid var(--ev-border-ui);
+  border-radius: 999px;
+  background: var(--ev-bg-2);
+  color: var(--ev-amber);
+}
+body.ev-leaf .renvoi__desc {
+  margin: 0;
+  color: var(--ev-ink-soft);
+}
+
+/* Themes theologiques : 2 colonnes equilibrees sur bureau (jamais 3 colonnes ecrasees) */
+body.ev-leaf .themes {
+  display: grid;
+  gap: 1.35rem;
+  grid-template-columns: minmax(0, 1fr);
+}
+@media (min-width: 58rem) {
+  body.ev-leaf .themes {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+body.ev-leaf .theme {
+  margin: 0;
+  padding: 1.35rem 1.45rem;
+  border: 1px solid var(--ev-border);
+  border-top: 3px solid var(--ev-accent);
+  border-radius: var(--ev-radius);
+  background: var(--ev-bg-1);
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+body.ev-leaf .theme__title {
+  margin: 0;
+  font-family: var(--ev-font-display);
+  font-size: clamp(1.38rem, 1.15rem + 0.7vw, 1.72rem);
+  font-weight: 600;
+  line-height: 1.2;
+  color: var(--ev-accent-bright);
+}
+body.ev-leaf .theme__grid {
+  display: grid;
+  gap: 1rem;
+  grid-template-columns: minmax(0, 1fr);
+}
+body.ev-leaf .theme__label {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  margin: 0 0 0.4rem;
+  color: var(--ev-accent);
+}
+body.ev-leaf .theme__label::after {
+  content: "";
+  flex: 1;
+  block-size: 1px;
+  background: var(--ev-border);
+}
+body.ev-leaf .theme__part p {
+  margin: 0;
+  color: var(--ev-ink);
+  line-height: 1.65;
+}
+body.ev-leaf .theme__part--app {
+  padding: 0.95rem 1.05rem;
+  border: 1px solid var(--ev-border);
+  border-radius: var(--ev-radius-sm);
+  background: var(--ev-bg-2);
+}
+
+/* Questions / Pistes de reflexion */
+body.ev-leaf .questions {
+  list-style: none;
+  counter-reset: q;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 1.15rem;
+}
+body.ev-leaf .questions li {
+  position: relative;
+  counter-increment: q;
+  padding: 1rem 1.15rem 1rem 3.8rem;
+  border: 1px solid var(--ev-border);
+  border-radius: var(--ev-radius);
+  background: var(--ev-bg-1);
+}
+body.ev-leaf .questions li::before {
+  content: counter(q);
+  position: absolute;
+  inset-inline-start: 0.9rem;
+  inset-block-start: 0.95rem;
+  inline-size: 2.2rem;
+  block-size: 2.2rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  border: 1.5px solid var(--ev-border-ui);
+  background: var(--ev-bg-2);
+  font-family: var(--ev-font-ui);
+  font-weight: 700;
+  font-size: 0.95rem;
+  color: var(--ev-accent-bright);
+}
+
+/* --------------------------------------------------------------------------
+   13. MODE 2 : Portails de livres (body.ev-portal)
+   -------------------------------------------------------------------------- */
+body.ev-portal .tete,
+body.ev-portal main {
+  max-inline-size: var(--ev-max);
+  margin: 0 auto;
+  padding: 0 var(--ev-gutter);
+}
+
+body.ev-portal .tete {
+  padding-block-start: clamp(0.9rem, 2.2vw, 1.5rem);
+}
+
+body.ev-portal .tete__cadre {
+  position: relative;
+  padding: clamp(1.4rem, 3.4vw, 2.5rem) clamp(1.1rem, 3.5vw, 2.6rem);
+  border: 1px solid var(--ev-border);
+  border-inline-start: 4px solid var(--ev-accent);
+  border-radius: 0 var(--ev-radius-lg) var(--ev-radius-lg) 0;
+  background: var(--ev-bg-1);
+  text-align: start;
+}
+
+body.ev-portal .tete__kicker {
+  margin: 0 0 0.35rem;
+  color: var(--ev-accent);
+}
+body.ev-portal h1 {
+  margin: 0 0 0.75rem;
+  max-inline-size: 24ch;
+  font-size: clamp(2.1rem, 1.45rem + 2.6vw, 3.6rem);
+  line-height: 1.08;
+}
+body.ev-portal .tete__verset {
+  margin: 1rem 0 0;
+  max-inline-size: var(--ev-measure);
+  padding: 0.95rem 1.2rem;
+  background: var(--ev-bg-quote);
+  border-inline-start: 3px solid var(--ev-accent);
+  border-radius: 0 var(--ev-radius-sm) var(--ev-radius-sm) 0;
+}
+body.ev-portal .tete__verset blockquote {
+  margin: 0;
+}
+body.ev-portal .tete__verset p {
+  margin: 0;
+  font-family: var(--ev-font-display);
+  font-style: italic;
+  font-size: clamp(1.2rem, 1.02rem + 0.65vw, 1.55rem);
+  line-height: 1.52;
+  color: var(--ev-ink-strong);
+}
+body.ev-portal .tete__verset figcaption {
+  margin-block-start: 0.6rem;
+  color: var(--ev-accent);
+}
+body.ev-portal .tete__serie {
+  margin: 1.15rem 0 0;
+}
+body.ev-portal .tete__phrase {
+  display: block;
+  font-family: var(--ev-font-display);
+  font-weight: 600;
+  font-size: clamp(1.3rem, 1.1rem + 0.75vw, 1.75rem);
+  color: var(--ev-amber);
+  line-height: 1.3;
+}
+body.ev-portal .tete__meta {
+  margin: 0.75rem 0 0;
+  color: var(--ev-ink-muted);
+  font-family: var(--ev-font-ui);
+  font-size: 0.92rem;
+}
+body.ev-portal .tete__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.55rem;
+  margin-block-start: 1.25rem;
+}
+
+/* Sections & cartes du portail */
+body.ev-portal .sec {
+  padding-block-start: clamp(2rem, 4.5vw, 3.2rem);
+  scroll-margin-top: calc(var(--ev-sticky-h) + 1.15rem);
+}
+body.ev-portal .sec-tete {
+  text-align: start;
+  margin-block-end: 1.35rem;
+  padding-block-end: 0.75rem;
+  border-bottom: 1px solid var(--ev-border);
+}
+body.ev-portal h2 {
+  margin: 0.2rem 0 0;
+  font-family: var(--ev-font-display);
+  font-weight: 600;
+  font-size: clamp(1.85rem, 1.35rem + 1.6vw, 2.65rem);
+  line-height: 1.12;
+  color: var(--ev-ink-strong);
+}
+body.ev-portal .lead {
+  max-inline-size: var(--ev-measure);
+  margin: 0 0 1rem;
+  padding-inline-start: 1.1rem;
+  border-inline-start: 4px solid var(--ev-accent);
+  color: var(--ev-ink-strong);
+}
+body.ev-portal .question {
+  max-inline-size: var(--ev-measure);
+  margin: 0 0 1.4rem;
+  color: var(--ev-ink-soft);
+}
+body.ev-portal .question strong,
+body.ev-portal .carte__question strong {
+  color: var(--ev-amber);
+  font-weight: 600;
+}
+
+body.ev-portal .livre {
+  display: grid;
+  gap: 1.25rem;
+  grid-template-columns: minmax(0, 1fr);
+}
+@media (min-width: 60rem) {
+  body.ev-portal .livre {
+    grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+  }
+}
+
+body.ev-portal .carte {
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+  padding: clamp(1.15rem, 2.8vw, 1.6rem);
+  border: 1px solid var(--ev-border);
+  border-inline-start: 4px solid var(--ev-accent);
+  border-radius: 0 var(--ev-radius) var(--ev-radius) 0;
+  background: var(--ev-bg-1);
+}
+body.ev-portal .carte p { margin: 0; }
+body.ev-portal .carte h3 {
+  margin: 0;
+  font-family: var(--ev-font-display);
+  font-weight: 600;
+  font-size: clamp(1.5rem, 1.25rem + 0.8vw, 2rem);
+  color: var(--ev-accent-bright);
+}
+body.ev-portal .carte__question {
+  padding: 0.75rem 0 0 0.95rem;
+  border-top: 1px solid var(--ev-border);
+  border-inline-start: 2px solid var(--ev-border-ui);
+}
+body.ev-portal .carte__duree {
+  padding: 0.75rem 0.95rem;
+  border: 1px solid var(--ev-border);
+  border-radius: var(--ev-radius-sm);
+  background: var(--ev-bg-2);
+}
+body.ev-portal .rubriques {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 0.25rem 1.2rem;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 12rem), 1fr));
+}
+body.ev-portal .rubriques li {
+  position: relative;
+  padding-inline-start: 1.15rem;
+}
+body.ev-portal .rubriques li::before {
+  content: "\25C6";
+  content: "\25C6" / "";
+  position: absolute;
+  inset-inline-start: 0;
+  inset-block-start: 0.55em;
+  font-size: 0.55em;
+  color: var(--ev-accent);
+}
+body.ev-portal .sections {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+}
+body.ev-portal .sections a {
+  display: inline-flex;
+  align-items: center;
+  min-block-size: var(--ev-target);
+  padding: 0.25rem 0.85rem;
+  border: 1px solid var(--ev-border-ui);
+  border-radius: 999px;
+  background: var(--ev-bg-2);
+  color: var(--ev-ink);
+  font-family: var(--ev-font-ui);
+  font-size: 0.88rem;
+  text-decoration: none;
+}
+body.ev-portal .sections a:hover {
+  border-color: var(--ev-accent);
+  background: var(--ev-bg-3);
+  color: var(--ev-accent-bright);
+}
+
+/* Mouvements de la lettre */
+body.ev-portal .mouvements {
+  margin-block-start: 1.25rem;
+  padding: clamp(1.15rem, 2.8vw, 1.55rem);
+  border: 1px solid var(--ev-border);
+  border-radius: var(--ev-radius);
+  background: var(--ev-bg-1);
+}
+body.ev-portal .mouvements__tete {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.4rem 1rem;
+  margin-block-end: 1rem;
+}
+body.ev-portal .mouvements h3 {
+  margin: 0;
+  font-family: var(--ev-font-display);
+  font-size: clamp(1.45rem, 1.2rem + 0.8vw, 1.85rem);
+  color: var(--ev-accent-bright);
+}
+body.ev-portal .mv {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  counter-reset: mv;
+  display: grid;
+  gap: 0.75rem 2rem;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 24rem), 1fr));
+}
+body.ev-portal .mv li {
+  counter-increment: mv;
+  position: relative;
+  padding: 0.65rem 0.2rem 0.4rem 3rem;
+  border-top: 1px solid var(--ev-border);
+}
+body.ev-portal .mv li::before {
+  content: counter(mv);
+  position: absolute;
+  inset-inline-start: 0;
+  inset-block-start: 0.65rem;
+  inline-size: 2.15rem;
+  block-size: 2.15rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 1.5px solid var(--ev-border-ui);
+  border-radius: 50%;
+  background: var(--ev-bg-2);
+  font-family: var(--ev-font-ui);
+  font-weight: 700;
+  font-size: 0.92rem;
+  color: var(--ev-accent-bright);
+}
+body.ev-portal .mv__ref {
+  display: block;
+  color: var(--ev-accent);
+}
+
+/* Barre d'outils / filtre des sermons sur les portails (.ev-portal-tools) */
+.ev-portal-tools {
+  margin: 1.4rem 0 1.6rem;
+  padding: 1rem 1.15rem;
+  border: 1px solid var(--ev-border-ui);
+  border-radius: var(--ev-radius);
+  background: var(--ev-bg-1);
+  font-family: var(--ev-font-ui);
+}
+.ev-portal-tools__row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.6rem;
+}
+.ev-portal-tools__search {
+  flex: 1 1 16rem;
+  min-block-size: var(--ev-target);
+  padding: 0.45rem 0.85rem;
+  border: 1px solid var(--ev-border-ui);
+  border-radius: var(--ev-radius-sm);
+  background: var(--ev-bg);
+  color: var(--ev-ink);
+  font-family: var(--ev-font-ui);
+  font-size: 0.96rem;
+}
+.ev-portal-tools__search::placeholder {
+  color: var(--ev-ink-muted);
+}
+.ev-portal-tools__blocs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  margin-block-start: 0.75rem;
+}
+.ev-portal-tools__status {
+  margin: 0.7rem 0 0;
+  font-size: 0.92rem;
+  color: var(--ev-ink-soft);
+}
+.ev-portal-tools__status strong {
+  color: var(--ev-amber);
+}
+
+/* Sommaire de la serie & blocs de sermons */
+body.ev-portal .sommaire {
+  list-style: none;
+  margin: 1.25rem 0;
+  padding: 0;
+  display: grid;
+  gap: 1rem 1.35rem;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 19rem), 1fr));
+}
+body.ev-portal .sommaire__nom {
+  margin: 0 0 0.5rem;
+}
+body.ev-portal .sommaire__ch {
+  display: block;
+  color: var(--ev-accent);
+}
+body.ev-portal .sommaire__titre {
+  font-family: var(--ev-font-display);
+  font-size: 1.25rem;
+  font-weight: 600;
+  color: var(--ev-accent-bright);
+  text-transform: none;
+  letter-spacing: 0;
+}
+body.ev-portal .sommaire ol {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 0.45rem;
+}
+body.ev-portal .sommaire a {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  min-block-size: 3.6rem;
+  padding: 0.5rem 0.85rem 0.5rem 3.35rem;
+  border: 1px solid var(--ev-border-ui);
+  border-radius: var(--ev-radius-sm);
+  background: var(--ev-bg-1);
+  color: var(--ev-ink);
+  text-decoration: none;
+}
+body.ev-portal .sommaire a:hover {
+  border-color: var(--ev-accent);
+  background: var(--ev-bg-2);
+}
+body.ev-portal .sommaire__n {
+  position: absolute;
+  inset-inline-start: 0.7rem;
+  inset-block-start: 50%;
+  transform: translateY(-50%);
+  inline-size: 2.1rem;
+  block-size: 2.1rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 1.5px solid var(--ev-border-ui);
+  border-radius: 50%;
+  font-family: var(--ev-font-ui);
+  font-weight: 700;
+  font-size: 0.9rem;
+  color: var(--ev-accent-bright);
+}
+body.ev-portal .sommaire__lib {
+  font-family: var(--ev-font-display);
+  font-weight: 600;
+  font-size: 1.15rem;
+}
+
+body.ev-portal .bloc {
+  margin-block-start: clamp(1.8rem, 3.8vw, 2.5rem);
+  scroll-margin-top: calc(var(--ev-sticky-h) + 1.15rem);
+}
+body.ev-portal .bloc__titre {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.2rem 1rem;
+  margin: 0 0 1rem;
+  padding: 0.65rem 0.9rem;
+  border-bottom: 2px solid var(--ev-border-ui);
+  background: var(--ev-bg-1);
+  border-radius: var(--ev-radius-sm) var(--ev-radius-sm) 0 0;
+}
+body.ev-portal .bloc__ch { color: var(--ev-accent); }
+body.ev-portal .bloc__nom {
+  font-family: var(--ev-font-display);
+  font-weight: 600;
+  font-size: clamp(1.65rem, 1.35rem + 1.1vw, 2.25rem);
+  color: var(--ev-accent-bright);
+}
+
+body.ev-portal .sermons {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 1.25rem;
+}
+body.ev-portal .sermon {
+  display: grid;
+  column-gap: 1rem;
+  row-gap: 0.75rem;
+  grid-template-columns: auto minmax(0, 1fr);
+  grid-template-areas: "n titre" "gty gty" "phrase phrase" "docs docs" "corps corps" "pied pied";
+  align-items: start;
+  padding: clamp(1.1rem, 2.8vw, 1.55rem);
+  border: 1px solid var(--ev-border);
+  border-inline-start: 4px solid var(--ev-accent);
+  border-radius: 0 var(--ev-radius) var(--ev-radius) 0;
+  background: var(--ev-bg-1);
+  scroll-margin-top: calc(var(--ev-sticky-h) + 1.15rem);
+  content-visibility: auto;
+  contain-intrinsic-block-size: auto 460px;
+}
+body.ev-portal .sermon:target {
+  border-color: var(--ev-accent);
+  box-shadow: 0 0 0 2px var(--ev-accent);
+}
+body.ev-portal .sermon > * { margin: 0; min-inline-size: 0; }
+body.ev-portal .s-n {
+  grid-area: n;
+  inline-size: 2.75rem;
+  block-size: 2.75rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 1.5px solid var(--ev-border-ui);
+  border-radius: 50%;
+  background: var(--ev-bg-2);
+  font-family: var(--ev-font-ui);
+  font-weight: 700;
+  font-size: 1.1rem;
+  color: var(--ev-accent-bright);
+}
+body.ev-portal .s-titre { grid-area: titre; }
+body.ev-portal .s-kicker { display: block; color: var(--ev-accent); }
+body.ev-portal .s-titre a {
+  font-family: var(--ev-font-display);
+  font-weight: 600;
+  font-size: clamp(1.5rem, 1.25rem + 0.8vw, 1.95rem);
+  line-height: 1.15;
+  color: var(--ev-ink-strong);
+  text-decoration: underline;
+  text-decoration-color: var(--ev-border-ui);
+}
+body.ev-portal .s-titre a:hover {
+  color: var(--ev-accent-bright);
+  text-decoration-color: var(--ev-accent);
+}
+body.ev-portal .s-gty {
+  grid-area: gty;
+  font-family: var(--ev-font-ui);
+  font-size: 0.9rem;
+  color: var(--ev-ink-muted);
+}
+body.ev-portal .s-phrase { grid-area: phrase; }
+body.ev-portal .s-phrase__txt {
+  font-family: var(--ev-font-display);
+  font-style: italic;
+  font-size: 1.2em;
+  color: var(--ev-ink-strong);
+}
+body.ev-portal .s-docs {
+  grid-area: docs;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+body.ev-portal .corps {
+  grid-area: corps;
+  display: grid;
+  gap: 1.15rem 2rem;
+  grid-template-columns: minmax(0, 1fr);
+  padding-block-start: 0.95rem;
+  border-top: 1px solid var(--ev-border);
+}
+@media (min-width: 56rem) {
+  body.ev-portal .corps {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.08fr);
+  }
+}
+@media (min-width: 64rem) {
+  body.ev-portal .sermon {
+    grid-template-columns: 3.1rem minmax(0, 1fr) 16.5rem;
+    grid-template-areas: "n titre docs" "n gty docs" "n phrase docs" ". corps corps" ". pied pied";
+  }
+  body.ev-portal .s-docs {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+body.ev-portal .etapes {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 0.55rem;
+}
+body.ev-portal .etapes li {
+  display: grid;
+  grid-template-columns: 2.3em minmax(0, 1fr);
+  column-gap: 0.3rem;
+}
+body.ev-portal .etape__num {
+  font-family: var(--ev-font-ui);
+  font-weight: 700;
+  color: var(--ev-accent);
+}
+body.ev-portal .etape__nom {
+  display: block;
+  font-weight: 600;
+  color: var(--ev-ink-strong);
+}
+body.ev-portal .etape__ref {
+  display: block;
+  font-family: var(--ev-font-ui);
+  font-size: 0.88rem;
+  color: var(--ev-ink-muted);
+}
+
+body.ev-portal .pied-fiche {
+  grid-area: pied;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: 0.65rem;
+  padding-block-start: 0.95rem;
+  border-top: 1px solid var(--ev-border);
+}
+body.ev-portal .repli { flex: 0 1 auto; min-inline-size: 0; }
+body.ev-portal .repli[open] { flex-basis: 100%; }
+body.ev-portal .repli__corps {
+  padding: 0.9rem 1.05rem;
+  border-top: 1px solid var(--ev-border);
+  background: var(--ev-bg-2);
+}
+body.ev-portal .gty {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 0.5rem 1.6rem;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 20rem), 1fr));
+}
+body.ev-portal .gty li {
+  display: grid;
+  grid-template-columns: 4.2em minmax(0, 1fr);
+  column-gap: 0.5rem;
+}
+body.ev-portal .gty__code {
+  font-family: var(--ev-font-mono);
+  font-weight: 700;
+  color: var(--ev-accent-bright);
+}
+body.ev-portal .gty__ref {
+  display: block;
+  font-family: var(--ev-font-ui);
+  font-size: 0.88rem;
+  color: var(--ev-ink-muted);
+}
+body.ev-portal .transition {
+  flex-basis: 100%;
+  padding: 0.8rem 1rem;
+  border-inline-start: 3px solid var(--ev-border-ui);
+  background: var(--ev-bg-2);
+  border-radius: 0 var(--ev-radius-sm) var(--ev-radius-sm) 0;
+}
+body.ev-portal .transition p { margin: 0; }
+body.ev-portal .transition__lien {
+  display: inline-flex;
+  align-items: center;
+  min-block-size: var(--ev-target);
+  font-weight: 600;
+}
+body.ev-portal .retour {
+  display: inline-flex;
+  align-items: center;
+  min-block-size: var(--ev-target);
+  margin-inline-start: auto;
+  font-family: var(--ev-font-ui);
+  font-size: 0.9rem;
+}
+
+/* Conclusion portail */
+body.ev-portal .conclusion { text-align: start; }
+body.ev-portal .rappel {
+  list-style: none;
+  margin: 0 0 1.4rem;
+  padding: 0;
+  display: grid;
+  gap: 0.55rem;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 19rem), 1fr));
+}
+body.ev-portal .rappel a {
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+  min-block-size: 3.4rem;
+  padding: 0.5rem 0.9rem;
+  border: 1px solid var(--ev-border-ui);
+  border-radius: var(--ev-radius-sm);
+  background: var(--ev-bg-1);
+  color: var(--ev-ink);
+  text-decoration: none;
+}
+body.ev-portal .rappel a:hover {
+  border-color: var(--ev-accent);
+  background: var(--ev-bg-2);
+}
+body.ev-portal .rappel__n {
+  flex: none;
+  inline-size: 2.1rem;
+  block-size: 2.1rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 1.5px solid var(--ev-border-ui);
+  border-radius: 50%;
+  font-family: var(--ev-font-ui);
+  font-weight: 700;
+  color: var(--ev-accent-bright);
+}
+body.ev-portal .conclusion__phrase {
+  margin: 0.5rem 0 1.25rem;
+  font-family: var(--ev-font-display);
+  font-weight: 600;
+  font-size: clamp(1.6rem, 1.3rem + 1.2vw, 2.25rem);
+  color: var(--ev-amber);
+}
+body.ev-portal .benediction { max-inline-size: var(--ev-measure); }
+
+/* Adaptation propre des livres a chapitre unique (Philemon, 2 Jn, 3 Jn, Jude) */
+body.ev-portal[data-ev-single="true"] .ev-portal-tools,
+body.ev-portal[data-ev-single="true"] .sommaire-nav .sommaire,
+body.ev-portal[data-ev-single="true"] .conclusion .rappel,
+body.ev-portal[data-ev-single="true"] .ev-subbar__chapters-btn {
+  display: none;
+}
+
+/* --------------------------------------------------------------------------
+   14. MODE 3 : Portail racine (body.ev-home : index.html)
+   -------------------------------------------------------------------------- */
+body.ev-home .tete,
+body.ev-home main {
+  max-inline-size: var(--ev-max);
+  margin: 0 auto;
+  padding: 0 var(--ev-gutter);
+}
+
+body.ev-home .tete {
+  padding-block-start: clamp(0.8rem, 2vw, 1.35rem);
+}
+
+/* Hero compact a fort impact : CTA visibles au-dessus de la ligne de flottaison */
+body.ev-home .hero {
+  position: relative;
+  padding: clamp(1.25rem, 3vw, 2.2rem) clamp(1.1rem, 3.2vw, 2.4rem);
+  border: 1px solid var(--ev-border);
+  border-inline-start: 4px solid var(--ev-accent);
+  border-radius: 0 var(--ev-radius-lg) var(--ev-radius-lg) 0;
+  background: var(--ev-bg-1);
+  text-align: center;
+}
+body.ev-home .logos {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(1rem, 3vw, 2.2rem);
+  flex-wrap: wrap;
+  margin-block-end: 0.75rem;
+}
+body.ev-home .logos a {
+  display: inline-flex;
+  align-items: center;
+  min-block-size: var(--ev-target);
+  padding: 0.25rem;
+}
+body.ev-home .hero__logo {
+  block-size: clamp(3rem, 5.5vw, 4.1rem);
+  inline-size: auto;
+}
+body.ev-home .logos__fts {
+  block-size: clamp(1.85rem, 3.6vw, 2.6rem);
+  inline-size: auto;
+}
+body.ev-home .hero__kicker {
+  margin: 0 0 0.25rem;
+  text-align: center;
+  color: var(--ev-accent);
+}
+body.ev-home h1 {
+  margin: 0 auto;
+  max-inline-size: 20ch;
+  font-size: clamp(2.1rem, 1.45rem + 2.8vw, 3.7rem);
+  line-height: 1.06;
+}
+body.ev-home .hero__sous-titre {
+  margin: 0.45rem auto 0;
+  max-inline-size: 46rem;
+  font-family: var(--ev-font-display);
+  font-weight: 600;
+  font-size: clamp(1.15rem, 0.95rem + 0.7vw, 1.55rem);
+  line-height: 1.3;
+  color: var(--ev-amber);
+  text-align: center;
+}
+body.ev-home .ev-hero-cta {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.6rem;
+  margin: 1.15rem auto 0;
+}
+body.ev-home .hero__pano {
+  display: block;
+  inline-size: min(100%, 54rem);
+  max-block-size: clamp(8rem, 19vw, 14rem);
+  object-fit: cover;
+  margin: 1.15rem auto 0;
+  border: 1px solid var(--ev-border);
+  border-radius: var(--ev-radius-sm);
+}
+
+/* Citation Ephesiens 1.3-14 en bloc repliable / compact pour garder le hero court */
+body.ev-home .ev-hero-verse {
+  max-inline-size: 54rem;
+  margin: 1.1rem auto 0;
+  text-align: start;
+  background: var(--ev-bg-quote);
+  border-color: var(--ev-border);
+}
+body.ev-home .ev-hero-verse .hero__verset {
+  padding: 0 1.15rem 1.1rem;
+  margin: 0;
+}
+body.ev-home .hero__verset blockquote {
+  margin: 0;
+}
+body.ev-home .hero__verset p {
+  margin: 0;
+  font-family: var(--ev-font-display);
+  font-style: italic;
+  font-size: clamp(1.12rem, 0.98rem + 0.4vw, 1.34rem);
+  line-height: 1.62;
+  color: var(--ev-ink-strong);
+}
+body.ev-home .hero__verset p + p {
+  margin-block-start: 0.65rem;
+}
+body.ev-home .hero__v {
+  font-family: var(--ev-font-ui);
+  font-style: normal;
+  font-weight: 700;
+  font-size: 0.68em;
+  line-height: 0;
+  vertical-align: super;
+  color: var(--ev-accent);
+  margin-inline-end: 0.2em;
+}
+
+/* Sections & poles du portail racine */
+body.ev-home :is(.sec, .sous-sec, .pole) {
+  padding-block-start: clamp(1.75rem, 4vw, 2.8rem);
+  scroll-margin-top: calc(var(--ev-sticky-h) + 1.15rem);
+}
+body.ev-home .pole-tete {
+  padding: clamp(1rem, 2.4vw, 1.5rem) clamp(1rem, 2.8vw, 1.8rem);
+  margin-block-end: 1.25rem;
+  border: 1px solid var(--ev-border);
+  border-inline-start: 4px solid var(--ev-accent);
+  border-radius: 0 var(--ev-radius) var(--ev-radius) 0;
+  background: var(--ev-bg-1);
+  text-align: start;
+}
+body.ev-home .pole-tete__titre {
+  margin: 0.15rem 0 0;
+  font-size: clamp(2rem, 1.4rem + 2.1vw, 3rem);
+  line-height: 1.08;
+}
+body.ev-home .pole-tete__sous {
+  margin: 0.55rem 0 0;
+  max-inline-size: var(--ev-measure);
+  color: var(--ev-ink-soft);
+}
+body.ev-home :is(.sec-tete, .sous-sec__tete) {
+  text-align: start;
+  margin-block-end: 1.1rem;
+  padding-block-end: 0.65rem;
+  border-bottom: 1px solid var(--ev-border);
+}
+body.ev-home h2,
+body.ev-home .sec-tete h3 {
+  margin: 0.15rem 0 0;
+  font-family: var(--ev-font-display);
+  font-weight: 600;
+  font-size: clamp(1.75rem, 1.3rem + 1.5vw, 2.45rem);
+  color: var(--ev-ink-strong);
+}
+body.ev-home .sec-tete h4,
+body.ev-home .sous-sec__tete h4 {
+  margin: 0.15rem 0 0;
+  font-family: var(--ev-font-display);
+  font-weight: 600;
+  font-size: clamp(1.5rem, 1.2rem + 1vw, 2rem);
+  color: var(--ev-accent-bright);
+}
+body.ev-home .lead {
+  max-inline-size: var(--ev-measure);
+  margin: 0 0 1rem;
+  padding-inline-start: 1.05rem;
+  border-inline-start: 4px solid var(--ev-accent);
+  color: var(--ev-ink-strong);
+}
+body.ev-home .note {
+  max-inline-size: var(--ev-measure);
+  margin: 0 0 1rem;
+  color: var(--ev-ink-soft);
+}
+
+/* Cartes maitresses (Coram Deo / Evangile) */
+body.ev-home .maitres {
+  display: grid;
+  gap: 1.25rem;
+  grid-template-columns: minmax(0, 1fr);
+  margin-block-end: 1.5rem;
+}
+@media (min-width: 54rem) {
+  body.ev-home .maitres {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+body.ev-home .maitre {
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+  padding: clamp(1.2rem, 2.8vw, 1.75rem);
+  border: 1px solid var(--ev-border-ui);
+  border-inline-start: 4px solid var(--ev-accent);
+  border-radius: 0 var(--ev-radius-lg) var(--ev-radius-lg) 0;
+  background: var(--ev-bg-1);
+}
+body.ev-home .maitre h3 {
+  margin: 0;
+  font-family: var(--ev-font-display);
+  font-size: clamp(1.75rem, 1.4rem + 1.1vw, 2.35rem);
+  color: var(--ev-accent-bright);
+}
+body.ev-home .maitre h3 a {
+  color: inherit;
+  text-decoration: none;
+}
+body.ev-home .maitre h3 a:hover {
+  text-decoration: underline;
+}
+body.ev-home .maitre__stats {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+body.ev-home .maitre__stats li {
+  padding: 0.18rem 0.65rem;
+  border: 1px solid var(--ev-border);
+  border-radius: 999px;
+  background: var(--ev-bg-2);
+  font-family: var(--ev-font-ui);
+  font-size: var(--ev-label-size);
+  color: var(--ev-amber);
+}
+body.ev-home .maitre__texte { margin: 0; }
+body.ev-home .maitre .actions { margin-block-start: auto; }
+
+/* Barre de recherche & filtres sur index.html */
+body.ev-home .recherche {
+  padding: clamp(1rem, 2.4vw, 1.4rem);
+  border: 1px solid var(--ev-border-ui);
+  border-radius: var(--ev-radius);
+  background: var(--ev-bg-1);
+  scroll-margin-top: calc(var(--ev-sticky-h) + 1rem);
+}
+body.ev-home .recherche__ligne {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.6rem;
+}
+body.ev-home .recherche__champ-wrap {
+  flex: 1 1 18rem;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+body.ev-home .recherche__input {
+  inline-size: 100%;
+  min-block-size: var(--ev-target);
+  padding: 0.45rem 0.9rem;
+  border: 1px solid var(--ev-border-ui);
+  border-radius: var(--ev-radius-sm);
+  background: var(--ev-bg);
+  color: var(--ev-ink);
+  font-family: var(--ev-font-ui);
+  font-size: 0.98rem;
+}
+body.ev-home .recherche__input::placeholder {
+  color: var(--ev-ink-muted);
+}
+body.ev-home .recherche__effacer {
+  min-block-size: var(--ev-target);
+  padding: 0.35rem 0.9rem;
+  border: 1px solid var(--ev-border-ui);
+  border-radius: var(--ev-radius-sm);
+  background: var(--ev-bg-2);
+  color: var(--ev-ink);
+  font-family: var(--ev-font-ui);
+  font-size: 0.92rem;
+  cursor: pointer;
+}
+body.ev-home .recherche__effacer:hover {
+  border-color: var(--ev-accent);
+  color: var(--ev-accent-bright);
+}
+body.ev-home .recherche__filtres {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+  margin-block-start: 0.8rem;
+}
+body.ev-home .filtre-btn {
+  min-block-size: var(--ev-target);
+  padding: 0.3rem 0.9rem;
+  border: 1px solid var(--ev-border-ui);
+  border-radius: 999px;
+  background: var(--ev-bg-2);
+  color: var(--ev-ink);
+  font-family: var(--ev-font-ui);
+  font-size: 0.9rem;
+  font-weight: 500;
+  cursor: pointer;
+}
+body.ev-home .filtre-btn:hover {
+  border-color: var(--ev-accent);
+  background: var(--ev-bg-3);
+  color: var(--ev-accent-bright);
+}
+body.ev-home .filtre-btn[aria-pressed="true"] {
+  background: var(--ev-accent);
+  border-color: var(--ev-accent);
+  color: var(--ev-on-accent);
+  font-weight: 700;
+}
+body.ev-home .recherche__statut {
+  margin: 0.75rem 0 0;
+  font-family: var(--ev-font-ui);
+  font-size: 0.92rem;
+  color: var(--ev-ink-soft);
+}
+body.ev-home .recherche__statut strong {
+  color: var(--ev-amber);
+}
+
+/* Grilles de cartes Coram Deo & 27 livres Evangile */
+body.ev-home .carte {
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+  padding: clamp(1.05rem, 2.5vw, 1.45rem);
+  border: 1px solid var(--ev-border);
+  border-inline-start: 4px solid var(--ev-accent);
+  border-radius: 0 var(--ev-radius) var(--ev-radius) 0;
+  background: var(--ev-bg-1);
+}
+body.ev-home .carte p { margin: 0; }
+body.ev-home .carte :is(h3, h4, .carte__titre) {
+  margin: 0;
+  font-family: var(--ev-font-display);
+  font-size: clamp(1.4rem, 1.2rem + 0.7vw, 1.8rem);
+  color: var(--ev-accent-bright);
+}
+
+body.ev-home .livres {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 0.9rem;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 19rem), 1fr));
+}
+body.ev-home .livre { display: flex; margin: 0; }
+body.ev-home .livre__carte {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+  padding: 1rem 1.1rem;
+  border: 1px solid var(--ev-border);
+  border-inline-start: 3px solid var(--ev-accent);
+  border-radius: 0 var(--ev-radius-sm) var(--ev-radius-sm) 0;
+  background: var(--ev-bg-1);
+}
+body.ev-home .livre__carte:hover,
+body.ev-home .epitre:hover {
+  border-color: var(--ev-border-ui);
+}
+body.ev-home .livre__haut {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.25rem 0.5rem;
+}
+body.ev-home .livre__num { color: var(--ev-accent); }
+body.ev-home .livre__badge {
+  padding: 0.1rem 0.55rem;
+  border: 1px solid var(--ev-border);
+  border-radius: 999px;
+  background: var(--ev-bg-2);
+  color: var(--ev-amber);
+}
+body.ev-home .livre__titre {
+  margin: 0.1rem 0 0;
+  font-family: var(--ev-font-display);
+  font-size: 1.48rem;
+  font-weight: 600;
+  color: var(--ev-ink-strong);
+}
+body.ev-home .livre__titre-lien {
+  color: inherit;
+  text-decoration: underline;
+  text-decoration-color: var(--ev-border-ui);
+}
+body.ev-home .livre__titre-lien:hover {
+  color: var(--ev-accent-bright);
+  text-decoration-color: var(--ev-accent);
+}
+body.ev-home .livre__theme {
+  margin: 0;
+  font-style: italic;
+  color: var(--ev-ink-soft);
+}
+body.ev-home .livre__ref {
+  margin: 0.1rem 0 0;
+  color: var(--ev-ink-muted);
+}
+body.ev-home .livre__actions {
+  margin-block-start: auto;
+  padding-block-start: 0.55rem;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+}
+
+body.ev-home .docs-grille {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 1rem;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 22rem), 1fr));
+}
+body.ev-home .doc-card { display: flex; }
+body.ev-home .doc-card .carte { flex: 1; }
+
+/* Schema SVG Trinite */
+body.ev-home .schema { margin: 1.25rem auto 0; max-inline-size: 58rem; }
+body.ev-home .schema .trait { fill: none; stroke: var(--ev-accent); stroke-width: 2.6; stroke-linejoin: round; stroke-linecap: round; }
+body.ev-home .schema .trait-fin { fill: none; stroke: var(--ev-border-ui); stroke-width: 2; stroke-linecap: round; }
+body.ev-home .schema .croix { fill: var(--ev-focus); }
+body.ev-home .schema text { font-family: var(--ev-font-display); fill: var(--ev-ink); }
+body.ev-home .schema .personne { fill: var(--ev-accent-bright); font-size: 34px; font-weight: 600; }
+body.ev-home .schema .renvoi { fill: var(--ev-ink-soft); font-size: 26px; font-style: italic; }
+body.ev-home .schema .axe { fill: var(--ev-amber); font-size: 28px; font-weight: 600; }
+body.ev-home .schema .vertu { font-size: 26px; }
+body.ev-home .schema .marge { fill: var(--ev-accent); font-size: 54px; font-weight: 600; letter-spacing: 0.5em; }
+
+/* Piliers, acces 27 livres & fiches .epitre */
+body.ev-home .piliers {
+  list-style: none;
+  margin: 0 0 1.35rem;
+  padding: 0;
+  display: grid;
+  gap: 1.1rem;
+  grid-template-columns: minmax(0, 1fr);
+}
+@media (min-width: 48rem) {
+  body.ev-home .piliers { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+body.ev-home .piliers > li { display: flex; }
+body.ev-home .piliers .carte { flex: 1; }
+
+body.ev-home .acces {
+  list-style: none;
+  margin: 1.2rem 0 0;
+  padding: 0;
+  display: grid;
+  gap: 0.5rem;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 15rem), 1fr));
+}
+body.ev-home .acces li { display: flex; }
+body.ev-home .acces a {
+  position: relative;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  min-block-size: 3.7rem;
+  padding: 0.45rem 0.8rem 0.45rem 3.35rem;
+  border: 1px solid var(--ev-border-ui);
+  border-radius: var(--ev-radius-sm);
+  background: var(--ev-bg-1);
+  color: var(--ev-ink);
+  text-decoration: none;
+}
+body.ev-home .acces a:hover {
+  border-color: var(--ev-accent);
+  background: var(--ev-bg-2);
+}
+body.ev-home .acces__n {
+  position: absolute;
+  inset-inline-start: 0.65rem;
+  inset-block-start: 50%;
+  transform: translateY(-50%);
+  inline-size: 2.1rem;
+  block-size: 2.1rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 1.5px solid var(--ev-border-ui);
+  border-radius: 50%;
+  font-family: var(--ev-font-ui);
+  font-weight: 700;
+  font-size: 0.88rem;
+  color: var(--ev-accent-bright);
+}
+body.ev-home .acces__nom {
+  font-family: var(--ev-font-display);
+  font-weight: 600;
+  font-size: 1.18rem;
+}
+body.ev-home .acces__date { color: var(--ev-ink-muted); }
+
+body.ev-home .bloc {
+  margin-block-start: clamp(1.8rem, 4vw, 2.5rem);
+  scroll-margin-top: calc(var(--ev-sticky-h) + 1.15rem);
+}
+body.ev-home .bloc__titre {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.2rem 1rem;
+  margin: 0 0 0.9rem;
+  padding: 0.6rem 0.85rem;
+  border-bottom: 2px solid var(--ev-border-ui);
+  background: var(--ev-bg-1);
+  border-radius: var(--ev-radius-sm) var(--ev-radius-sm) 0 0;
+}
+body.ev-home .bloc__ch { color: var(--ev-accent); }
+body.ev-home .bloc__nom {
+  font-family: var(--ev-font-display);
+  font-weight: 600;
+  font-size: clamp(1.6rem, 1.3rem + 1.1vw, 2.25rem);
+  color: var(--ev-accent-bright);
+}
+body.ev-home .bloc__intro {
+  max-inline-size: var(--ev-measure);
+  margin: 0 0 1rem;
+  padding-inline-start: 1rem;
+  border-inline-start: 3px solid var(--ev-border-ui);
+}
+
+body.ev-home .epitres {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 1rem;
+}
+body.ev-home .epitre {
+  display: grid;
+  column-gap: 0.9rem;
+  row-gap: 0.55rem;
+  grid-template-columns: auto minmax(0, 1fr);
+  grid-template-areas: "n tete" "meta meta" "note note" "docs docs";
+  align-items: start;
+  padding: clamp(1rem, 2.4vw, 1.35rem);
+  border: 1px solid var(--ev-border);
+  border-inline-start: 4px solid var(--ev-accent);
+  border-radius: 0 var(--ev-radius) var(--ev-radius) 0;
+  background: var(--ev-bg-1);
+  scroll-margin-top: calc(var(--ev-sticky-h) + 1.15rem);
+  content-visibility: auto;
+  contain-intrinsic-block-size: auto 280px;
+}
+body.ev-home .epitre:target {
+  border-color: var(--ev-accent);
+  box-shadow: 0 0 0 2px var(--ev-accent);
+}
+body.ev-home .epitre > * { margin: 0; min-inline-size: 0; }
+body.ev-home .e-n {
+  grid-area: n;
+  inline-size: 2.75rem;
+  block-size: 2.75rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 1.5px solid var(--ev-border-ui);
+  border-radius: 50%;
+  background: var(--ev-bg-2);
+  font-family: var(--ev-font-ui);
+  font-weight: 700;
+  font-size: 1.05rem;
+  color: var(--ev-accent-bright);
+}
+body.ev-home .e-tete { grid-area: tete; }
+body.ev-home .e-kicker { color: var(--ev-accent); }
+body.ev-home .e-titre {
+  margin: 0.1rem 0 0.15rem;
+  font-family: var(--ev-font-display);
+  font-size: clamp(1.5rem, 1.25rem + 0.8vw, 1.95rem);
+  color: var(--ev-ink-strong);
+}
+body.ev-home .e-titre a {
+  color: inherit;
+  text-decoration: underline;
+  text-decoration-color: var(--ev-border-ui);
+}
+body.ev-home .e-titre a:hover {
+  color: var(--ev-accent-bright);
+  text-decoration-color: var(--ev-accent);
+}
+body.ev-home .e-serie {
+  font-family: var(--ev-font-display);
+  font-style: italic;
+  font-size: 1.12rem;
+  color: var(--ev-ink-strong);
+}
+body.ev-home .e-meta {
+  grid-area: meta;
+  font-family: var(--ev-font-ui);
+  font-size: 0.9rem;
+  color: var(--ev-ink-soft);
+}
+body.ev-home .e-note {
+  grid-area: note;
+  padding-block-start: 0.6rem;
+  border-top: 1px solid var(--ev-border);
+  color: var(--ev-ink);
+}
+body.ev-home .e-docs {
+  grid-area: docs;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+@media (min-width: 66rem) {
+  body.ev-home .epitre {
+    grid-template-columns: 3.1rem minmax(0, 1fr) 16.5rem;
+    grid-template-areas: "n tete docs" "n meta docs" ". note docs";
+  }
+  body.ev-home .e-docs {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* --------------------------------------------------------------------------
+   15. Pieds de page unifies (.footer & .pied)
+   -------------------------------------------------------------------------- */
+body:is(.ev-home, .ev-portal, .ev-leaf, .cd-treatise, .cd-intro, .cd-pericope) :is(.footer, .pied) {
+  margin-block-start: clamp(2.4rem, 5vw, 3.6rem);
+  padding: 2.2rem var(--ev-gutter) 2.8rem;
+  text-align: center;
+  border-top: 1px solid var(--ev-border);
+  background: var(--ev-bg-1);
+}
+body:is(.ev-home, .ev-portal, .ev-leaf, .cd-treatise, .cd-intro, .cd-pericope) :is(.footer__church, .pied__nom) {
+  font-family: var(--ev-font-display);
+  font-size: 1.65rem;
+  font-weight: 600;
+  color: var(--ev-ink-strong);
+  margin: 0.3rem 0 0.25rem;
+}
+body:is(.ev-home, .ev-portal, .ev-leaf, .cd-treatise, .cd-intro, .cd-pericope) :is(.footer__line, .pied p) {
+  font-family: var(--ev-font-ui);
+  font-size: 0.92rem;
+  color: var(--ev-ink-soft);
+  margin: 0.25rem auto;
+  max-inline-size: 54rem;
+  text-align: center;
+}
+body:is(.ev-home, .ev-portal, .ev-leaf, .cd-treatise, .cd-intro, .cd-pericope) .footer__ia {
+  margin-block-start: 0.8rem;
+  padding: 0.55rem 1rem;
+  border: 1px solid var(--ev-border);
+  border-radius: var(--ev-radius-sm);
+  background: var(--ev-bg-2);
+  display: inline-block;
+}
+body:is(.ev-home, .ev-portal, .ev-leaf, .cd-treatise, .cd-intro, .cd-pericope) .footer__retour {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.55rem;
+  margin: 1.35rem 0 0.4rem;
+}
+body:is(.ev-home, .ev-portal, .ev-leaf, .cd-treatise, .cd-intro, .cd-pericope) :is(.footer__sdg, .pied__sdg) {
+  margin-block-start: 1.35rem;
+  font-family: var(--ev-font-ui);
+  font-size: var(--ev-label-size);
+  letter-spacing: 0.32em;
+  text-transform: uppercase;
+  color: var(--ev-accent);
+  text-align: center;
+}
+
+/* --------------------------------------------------------------------------
+   16. Fort zoom / 320 px (WCAG 1.4.10 Reflow : zero debordement horizontal)
+   -------------------------------------------------------------------------- */
+@media (max-width: 24rem) {
+  body:is(.ev-home, .ev-portal, .ev-leaf, .cd-treatise, .cd-intro, .cd-pericope) .nw {
+    white-space: normal;
+  }
+  body:is(.ev-home, .ev-portal, .ev-leaf, .cd-treatise, .cd-intro, .cd-pericope) :is(.btn, .ev-btn, .mini-btn, .ev-chip, .filtre-btn, .sections a, .acces a, .sommaire a) {
+    min-inline-size: 0;
+    overflow-wrap: anywhere;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   17. Forced Colors Mode (Windows High Contrast)
+   -------------------------------------------------------------------------- */
+@media (forced-colors: active) {
+  body:is(.ev-home, .ev-portal, .ev-leaf, .cd-treatise, .cd-intro, .cd-pericope) :is(h1, .hero__title, .pole-tete__titre) {
+    color: CanvasText !important;
+    -webkit-text-fill-color: CanvasText !important;
+    background: none !important;
+  }
+  body:is(.ev-home, .ev-portal, .ev-leaf, .cd-treatise, .cd-intro, .cd-pericope) :focus-visible {
+    outline: 3px solid Highlight;
+    outline-offset: 3px;
+  }
+  body:is(.ev-home, .ev-portal, .ev-leaf, .cd-treatise, .cd-intro, .cd-pericope) :is(.btn, .ev-btn, .mini-btn, .ev-chip, .filtre-btn, .carte, .sermon, .epitre, .mot, .theme, .verse, .ev-dialog) {
+    border: 1px solid ButtonBorder;
+  }
+  body:is(.ev-home, .ev-portal, .ev-leaf, .cd-treatise, .cd-intro, .cd-pericope) :is(a[aria-current], .ev-toc__link.is-active, .ev-toc__link:target-current) {
+    border-bottom: 3px solid Highlight;
+    forced-color-adjust: auto;
+  }
+  body:is(.ev-home, .ev-portal, .ev-leaf, .cd-treatise, .cd-intro, .cd-pericope) details > summary::before {
+    background-color: ButtonText;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   18. Impression (@media print) : noir & orange brulee sur papier blanc
+   -------------------------------------------------------------------------- */
+@media print {
+  :root,
+  html[data-ss-theme="sepia"],
+  html[data-ss-theme="light"] {
+    color-scheme: light;
+    --ev-bg: #ffffff;
+    --ev-bg-1: #ffffff;
+    --ev-bg-2: #ffffff;
+    --ev-bg-3: #ffffff;
+    --ev-bg-quote: #ffffff;
+    --ev-ink: #14110f;
+    --ev-ink-strong: #000000;
+    --ev-ink-soft: #4a423b;
+    --ev-ink-muted: #4a423b;
+    --ev-accent: #8c3208;
+    --ev-accent-deep: #8c3208;
+    --ev-accent-bright: #8c3208;
+    --ev-amber: #8c3208;
+    --ev-border: #bbbbbb;
+    --ev-border-ui: #777777;
+  }
+
+  html,
+  body:is(.ev-home, .ev-portal, .ev-leaf, .cd-treatise, .cd-intro, .cd-pericope) {
+    background: #ffffff !important;
+    background-image: none !important;
+    color: #14110f !important;
+    font-size: 11pt !important;
+    line-height: 1.5 !important;
+  }
+
+  .ss-skip,
+  .ss-bar,
+  .ss-crumb,
+  .ss-pager,
+  .ss-prefs,
+  .ss-resume,
+  .ss-top,
+  .ss-modal,
+  .ev-subbar,
+  .ev-toc,
+  .ev-dialog,
+  .ev-progress,
+  #progress,
+  .ev-portal-tools,
+  .ev-hero-cta,
+  .ev-passage-box__tools,
+  .hero__actions,
+  .tete__actions,
+  .recherche,
+  .e-docs,
+  .s-docs,
+  .livre__actions,
+  .maitre .actions,
+  .footer__retour,
+  .retour,
+  .divider,
+  .ev-divider,
+  header.nav,
+  nav.barre {
+    display: none !important;
+  }
+
+  body.ev-leaf .ev-shell {
+    display: block !important;
+    padding: 0 !important;
+    max-inline-size: 100% !important;
+  }
+
+  body.ev-leaf main > article.section:nth-of-type(n+2),
+  body.ev-portal .sermon,
+  body.ev-home .epitre {
+    content-visibility: visible !important;
+    contain-intrinsic-block-size: auto !important;
+  }
+
+  .ev-passage-box__scroll {
+    max-block-size: none !important;
+    overflow: visible !important;
+  }
+
+  *,
+  *::before,
+  *::after {
+    box-shadow: none !important;
+    text-shadow: none !important;
+    animation: none !important;
+    transition: none !important;
+  }
+
+  h1, h2, h3, h4 {
+    break-after: avoid;
+    color: #14110f !important;
+    -webkit-text-fill-color: #14110f !important;
+  }
+
+  .verse, .verset, .mot, .theme, .variante, .sermon, .epitre, .renvoi, .carte, .maitre, .livre__carte, figure {
+    break-inside: avoid;
+    background: #ffffff !important;
+  }
+
+  .verse, .verset, .ev-passage-box {
+    border-inline-start: 2.5pt solid #8c3208 !important;
+  }
+
+  a {
+    color: #14110f !important;
+    text-decoration: underline !important;
+  }
+
+  p, li, dd, blockquote {
+    orphans: 3;
+    widows: 3;
+  }
+}

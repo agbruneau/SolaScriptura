@@ -3,696 +3,19 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
+<meta name="text-scale" content="scale">
 <title>Matthieu 11 · Doute, jugement et appel au repos du Roi · Recherche exégétique</title>
 <meta name="description" content="Recherche exégétique de Matthieu 11 dans la perspective de John MacArthur : Doute, jugement et appel au repos du Roi.">
 <meta name="author" content="André-Guy Bruneau">
-<meta name="color-scheme" content="dark">
-<style>
-  :root{
-    /* ---- Palette Noir + orange ---- */
-    --nuit:#0a0a0a;        /* fond noir profond */
-    --nuit-1:#121212;
-    --nuit-2:#1b1b1b;      /* panneaux */
-    --encre:#f3f0ec;       /* texte principal, contraste élevé */
-    --encre-doux:#c9c2ba;  /* texte secondaire, demeure lisible */
-    --or:#e8843c;          /* orange chaud (accent principal) */
-    --or-clair:#f6a85c;
-    --feuille:#f0b659;     /* ambre lumineux (accent secondaire) */
-    --feuille-vif:#f7c97a;
-    --filet:rgba(232,132,60,.28);
-    --filet-fort:rgba(232,132,60,.52);
-    /* Largeur de contenu proportionnelle : ~80% de l'écran sur grand écran,
-       plancher 58rem pour que mobile/tablette gardent une lecture confortable */
-    --max:max(58rem,80vw);
-  }
-
-  *{box-sizing:border-box;}
-  html{
-    scroll-behavior:smooth;-webkit-text-size-adjust:100%;
-    scrollbar-color:var(--or) var(--nuit);scrollbar-width:thin;
-  }
-
-  body{
-    margin:0;
-    font-family:"EB Garamond",Georgia,"Times New Roman",serif;
-    /* Lecture confortable pour personnes aînées : grands caractères, interligne aéré */
-    font-size:clamp(1.2rem,.95rem + .85vw,1.45rem);
-    line-height:1.85;
-    color:var(--encre);
-    background:var(--nuit);
-    background-image:
-      radial-gradient(120% 80% at 50% -10%, rgba(240,182,89,.10), transparent 55%),
-      radial-gradient(90% 60% at 85% 8%, rgba(232,132,60,.06), transparent 60%),
-      radial-gradient(100% 70% at 12% 35%, rgba(232,132,60,.05), transparent 58%);
-    background-attachment:fixed;
-    overflow-x:hidden;
-  }
-
-  /* Grain de parchemin, très discret pour ne pas gêner la lecture */
-  .grain{
-    position:fixed;inset:0;z-index:3;pointer-events:none;
-    opacity:.03;mix-blend-mode:overlay;
-    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
-  }
-  /* Voile sombre sur les bords, pour la profondeur */
-  .vignette{
-    position:fixed;inset:0;z-index:1;pointer-events:none;
-    background:radial-gradient(135% 105% at 50% 35%, transparent 56%, rgba(0,0,0,.42) 100%);
-  }
-
-  a{color:var(--feuille);text-decoration:none;}
-  a:focus-visible,.nav__links a:focus-visible{outline:2px solid var(--or);outline-offset:3px;border-radius:3px;}
-
-  ::selection{background:rgba(232,132,60,.34);color:#fff;}
-  ::-webkit-scrollbar{width:12px;}
-  ::-webkit-scrollbar-track{background:var(--nuit);}
-  ::-webkit-scrollbar-thumb{background:linear-gradient(var(--or),#7a4218);border:3px solid var(--nuit);border-radius:10px;}
-  ::-webkit-scrollbar-thumb:hover{background:var(--or-clair);}
-
-  /* ---- Barre de progression ---- */
-  .progress{
-    position:fixed;top:0;left:0;height:3px;width:0;z-index:60;
-    background:linear-gradient(90deg,var(--or),var(--or-clair),var(--feuille));
-    box-shadow:0 0 12px rgba(232,132,60,.6);
-    transition:width .1s linear;
-  }
-
-  /* ---- Navigation ---- */
-  .nav{
-    position:fixed;top:0;left:0;right:0;z-index:50;
-    display:flex;align-items:center;gap:1.5rem;
-    padding:.85rem clamp(1rem,4vw,2.5rem);
-    background:rgba(10,10,10,.82);
-    backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);
-    border-bottom:1px solid var(--filet);
-    transform:translateY(-110%);
-    transition:transform .45s cubic-bezier(.2,.7,.2,1);
-  }
-  .nav.show{transform:translateY(0);}
-  /* Barre de progression de lecture, intégrée au bas de la navigation */
-  .nav__progress{
-    position:absolute;left:0;bottom:-1px;height:2px;width:0;
-    background:linear-gradient(90deg,var(--or),var(--or-clair),var(--feuille));
-    box-shadow:0 0 10px rgba(232,132,60,.55);
-    transition:width .1s linear;
-  }
-  .nav__logo{
-    flex:none;display:block;
-  }
-  .nav__logo img{height:clamp(2.2rem,2rem + 1vw,2.9rem);width:auto;display:block;}
-  .nav__brand{
-    font-family:"Cormorant Garamond",serif;font-size:1.55rem;font-weight:600;
-    letter-spacing:.16em;text-transform:uppercase;color:var(--or-clair);
-    white-space:nowrap;
-  }
-  .nav__links{
-    display:flex;gap:.15rem;margin-left:auto;
-    overflow-x:auto;scrollbar-width:none;-ms-overflow-style:none;
-  }
-  .nav__links::-webkit-scrollbar{display:none;}
-  .nav__links a{
-    position:relative;
-    font-size:.86rem;letter-spacing:.14em;text-transform:uppercase;
-    color:var(--encre-doux);padding:.5rem .8rem;border-radius:2px;
-    white-space:nowrap;transition:color .25s;
-  }
-  .nav__links a::after{
-    content:"";position:absolute;left:.8rem;right:.8rem;bottom:.18rem;height:1px;
-    background:var(--or);transform:scaleX(0);transform-origin:left;transition:transform .3s;
-  }
-  .nav__links a:hover{color:var(--or-clair);}
-  .nav__links a:hover::after{transform:scaleX(1);}
-
-  /* ---- Hero / page-titre ---- */
-  .hero{
-    position:relative;min-height:100svh;
-    display:flex;flex-direction:column;align-items:center;justify-content:center;
-    text-align:center;padding:6rem 1.4rem 4rem;
-  }
-  .hero__frame{
-    position:absolute;inset:clamp(.9rem,3.5vw,2.4rem);
-    border:1px solid var(--filet);pointer-events:none;
-    opacity:0;animation:frameIn 1.5s ease .15s forwards;
-  }
-  .hero__frame::before,.hero__frame::after{
-    content:"";position:absolute;width:16px;height:16px;
-  }
-  .hero__frame::before{top:-1px;left:-1px;border-top:2px solid var(--or);border-left:2px solid var(--or);}
-  .hero__frame::after{bottom:-1px;right:-1px;border-bottom:2px solid var(--or);border-right:2px solid var(--or);}
-
-  .hero__kicker{
-    font-size:clamp(.85rem,.65rem + .6vw,1rem);
-    letter-spacing:.42em;text-transform:uppercase;
-    color:var(--or);margin:0 0 .2em .42em;
-  }
-  .hero__title{
-    font-family:"Cormorant Garamond",serif;
-    font-weight:600;
-    font-size:clamp(3.8rem,8vw + 1rem,9rem);
-    line-height:1;letter-spacing:.04em;margin:0;
-    /* Espace bas/côtés pour que les jambages du J et du q ne soient pas rognés par background-clip:text */
-    padding:.06em .08em .2em;
-    background:linear-gradient(176deg,#f9e1bb 0%,var(--or-clair) 45%,var(--or) 100%);
-    -webkit-background-clip:text;background-clip:text;
-    color:transparent;-webkit-text-fill-color:transparent;
-    filter:drop-shadow(0 0 34px rgba(240,182,89,.30)) drop-shadow(0 2px 3px rgba(0,0,0,.5));
-  }
-  .ornament{
-    display:flex;align-items:center;justify-content:center;gap:1rem;
-    margin:1.7rem 0;color:var(--or);width:min(22rem,80%);
-  }
-  .ornament::before,.ornament::after{
-    content:"";height:1px;flex:1;
-    background:linear-gradient(90deg,transparent,var(--filet-fort),transparent);
-  }
-  .ornament span{font-size:.8rem;}
-
-  .hero__verse{
-    font-family:"Cormorant Garamond",serif;font-style:italic;
-    font-weight:500;
-    font-size:clamp(1.5rem,1.1rem + 1.5vw,2.25rem);
-    line-height:1.55;color:var(--encre);
-    max-width:max(46rem,72vw);margin:0 auto;
-    text-wrap:balance;
-  }
-  .hero__verse .q{color:var(--or);font-style:normal;}
-  .hero__ref{
-    margin-top:1.7rem;font-size:.95rem;letter-spacing:.28em;
-    text-transform:uppercase;color:var(--or);
-  }
-  .hero__series{
-    margin-top:2.6rem;font-size:.88rem;letter-spacing:.28em;
-    text-transform:uppercase;color:var(--encre-doux);
-  }
-  .hero__series b{color:var(--feuille);font-weight:600;}
-  .scrollcue{
-    position:absolute;bottom:1.7rem;left:50%;transform:translateX(-50%);
-    color:var(--or);font-size:1.3rem;opacity:.75;
-    animation:bob 2.4s ease-in-out infinite;
-  }
-  @keyframes bob{0%,100%{transform:translate(-50%,0);}50%{transform:translate(-50%,7px);}}
-
-  /* Entrée orchestrée du hero (douce) */
-  @keyframes riseIn{from{opacity:0;transform:translateY(18px);}to{opacity:1;transform:none;}}
-  @keyframes frameIn{from{opacity:0;}to{opacity:1;}}
-  .hero__kicker,.hero__title,.ornament,.hero__verse,.hero__ref,.hero__series,.hero__meta{
-    opacity:0;animation:riseIn .95s cubic-bezier(.2,.7,.2,1) forwards;
-  }
-  .hero__kicker{animation-delay:.15s;}
-  .hero__title{animation-delay:.3s;}
-  .ornament{animation-delay:.6s;}
-  .hero__verse{animation-delay:.75s;}
-  .hero__ref{animation-delay:1s;}
-  .hero__series{animation-delay:1.15s;}
-  .hero__meta{animation-delay:1.3s;}
-
-  /* ---- Sections ---- */
-  main{position:relative;z-index:2;}
-  .section{
-    max-width:var(--max);margin:0 auto;
-    padding:clamp(3.5rem,9vw,7rem) clamp(1.4rem,5vw,2rem);
-    scroll-margin-top:5rem;
-  }
-  .sec-head{text-align:center;margin-bottom:2.8rem;}
-  .sec-num{
-    display:flex;align-items:center;justify-content:center;gap:1rem;
-    font-family:"Cormorant Garamond",serif;font-weight:500;
-    font-size:clamp(2.8rem,2rem + 3vw,4.2rem);line-height:1;
-    color:var(--or);letter-spacing:.05em;margin-bottom:.4rem;
-    filter:drop-shadow(0 0 22px rgba(232,132,60,.28));
-  }
-  .sec-num::before,.sec-num::after{
-    content:"";width:clamp(1.6rem,6vw,3rem);height:1px;
-    background:linear-gradient(90deg,transparent,var(--filet-fort));
-  }
-  .sec-num::after{background:linear-gradient(90deg,var(--filet-fort),transparent);}
-  .kicker{
-    font-size:.95rem;letter-spacing:.3em;text-transform:uppercase;
-    color:var(--or);margin:0 0 .65rem;
-  }
-  .sec-title{
-    font-family:"Cormorant Garamond",serif;font-weight:600;
-    font-size:clamp(2.1rem,1.4rem + 2.6vw,3.2rem);line-height:1.12;
-    color:var(--encre);margin:0;text-wrap:balance;
-  }
-  .sec-head .sec-title::after{
-    content:"";display:block;width:2.6rem;height:1px;
-    background:var(--filet-fort);margin:1.2rem auto 0;
-  }
-  .ref{
-    margin:1rem 0 0;font-size:.92rem;letter-spacing:.2em;
-    text-transform:uppercase;color:var(--encre-doux);
-  }
-
-  .lead{
-    font-size:1.22em;line-height:1.72;color:#faf3ec;
-    font-weight:500;
-    border-left:3px solid var(--or);
-    padding-left:1.3rem;margin:0 0 2.2rem;
-    text-wrap:pretty;
-  }
-  .section p{margin:0 0 1.45rem;text-wrap:pretty;}
-  .section .body p:first-of-type::first-letter{
-    font-family:"Cormorant Garamond",serif;font-weight:600;
-    float:left;font-size:3.6em;line-height:.66;
-    padding:.06em .14em 0 0;margin-top:.04em;
-    color:var(--or-clair);
-    text-shadow:0 0 22px rgba(232,132,60,.32);
-  }
-
-  /* ---- Points de forme structurés (repérage rapide) ---- */
-  .points{list-style:none;margin:0 0 2.2rem;padding:0;}
-  .points li{
-    position:relative;margin:0 0 1.5rem;padding-left:2rem;
-    text-wrap:pretty;
-  }
-  .points li:last-child{margin-bottom:0;}
-  .points li::before{
-    content:"\25C6";position:absolute;left:.2rem;top:.55em;
-    font-size:.6em;color:var(--or);
-    filter:drop-shadow(0 0 8px rgba(232,132,60,.4));
-  }
-  .points b{color:var(--or-clair);font-weight:600;}
-
-  /* ---- Texte souligné (mise en évidence) ; ajouter .italique pour l'italique ---- */
-  .surligne{
-    text-decoration:underline;
-    text-decoration-color:var(--or);
-    text-decoration-thickness:.08em;
-    text-underline-offset:.18em;
-  }
-  .surligne.italique{font-style:italic;}
-
-  /* ---- Texte justifié (lecture confortable, gauche et droite) ----
-     `.section > p` et `.section .body p` visent le corps du texte sans
-     toucher aux titres : les <p> de .sec-head sont des petits-enfants
-     de .section et restent donc centrés. */
-  .lead,.points li,.section > p,.section .body p{
-    text-align:justify;-webkit-hyphens:auto;hyphens:auto;
-  }
-
-  /* ---- Versets ---- */
-  .verses{margin:2.4rem 0;}
-  .verse{
-    position:relative;margin:0 0 1.1rem;
-    padding:1.3rem 1.4rem 1.3rem 1.6rem;
-    background:linear-gradient(180deg,rgba(232,132,60,.07),rgba(232,132,60,.03));
-    border:1px solid var(--filet);border-left:3px solid var(--or);
-    border-radius:0 5px 5px 0;
-    transition:border-left-color .3s,transform .3s,background .3s;
-  }
-  .verse:hover{border-left-color:var(--or-clair);transform:translateX(3px);}
-  .verse__text{
-    font-family:"Cormorant Garamond",serif;font-style:italic;
-    font-size:1.25em;line-height:1.55;color:var(--encre);margin:0;
-  }
-  .verse__text::before{content:"\201C";color:var(--or);font-size:1.1em;}
-  .verse__text::after{content:"\201D";color:var(--or);font-size:1.1em;}
-  .verse__ref{
-    display:block;margin-top:.8rem;
-    font-family:"EB Garamond",serif;font-style:normal;
-    font-size:.82rem;letter-spacing:.2em;text-transform:uppercase;
-    color:var(--or);
-  }
-
-  /* ---- Séparateur ---- */
-  .divider{
-    display:flex;align-items:center;justify-content:center;gap:1.4rem;
-    max-width:var(--max);margin:0 auto;
-    padding:0 2rem;color:var(--or);
-  }
-  .divider::before,.divider::after{
-    content:"";height:1px;width:min(7rem,22%);
-    background:linear-gradient(90deg,transparent,var(--filet-fort),transparent);
-  }
-  .divider span{font-size:.8rem;}
-
-  /* Variantes intro / conclusion */
-  .section--intro .sec-title,.section--conclusion .sec-title{color:var(--or-clair);}
-
-  /* ---- Pied de page ---- */
-  .footer{
-    position:relative;z-index:2;text-align:center;
-    border-top:1px solid var(--filet);
-    margin-top:2rem;padding:3.6rem 1.4rem 3.2rem;
-    background:linear-gradient(180deg,transparent,rgba(16,16,16,.7));
-  }
-  .footer__logo{
-    display:block;width:auto;
-    height:clamp(5rem,12vw,7rem);
-    margin:0 auto 1.6rem;
-  }
-  .footer__church{
-    font-family:"Cormorant Garamond",serif;font-size:1.7rem;font-weight:600;
-    letter-spacing:.04em;color:var(--encre);margin:0 0 .3rem;
-  }
-  .footer__line{font-size:1rem;color:var(--encre-doux);margin:.2rem 0;}
-  .footer__sdg{
-    margin-top:1.8rem;font-size:.86rem;letter-spacing:.36em;
-    text-transform:uppercase;color:var(--or);
-  }
-
-  /* ---- Révélation au défilement (groupes de contenu en cascade douce) ---- */
-  .reveal > *{
-    opacity:0;transform:translateY(16px);
-    transition:opacity .75s ease,transform .75s cubic-bezier(.2,.7,.2,1);
-  }
-  .reveal.in > *{opacity:1;transform:none;}
-  .reveal.in > *:nth-child(1){transition-delay:.04s;}
-  .reveal.in > *:nth-child(2){transition-delay:.13s;}
-  .reveal.in > *:nth-child(3){transition-delay:.22s;}
-  .reveal.in > *:nth-child(4){transition-delay:.31s;}
-  .reveal.in > *:nth-child(5){transition-delay:.40s;}
-  .reveal.in > *:nth-child(6){transition-delay:.49s;}
-
-  @media (max-width:560px){
-    .nav__brand{font-size:1.3rem;}
-    .lead{padding-left:1rem;}
-  }
-  @media (prefers-reduced-motion:reduce){
-    html{scroll-behavior:auto;}
-    .reveal > *{opacity:1;transform:none;transition:none;}
-    .scrollcue{animation:none;}
-    .hero__kicker,.hero__title,.ornament,.hero__verse,.hero__ref,.hero__series,.hero__meta,.hero__frame{
-      opacity:1;animation:none;
-    }
-  }
-
-  /* ============================================================
-     COMPOSANTS PROPRES À LA PAGE DE RECHERCHE
-     (s'ajoutent au gabarit, dans le même langage visuel)
-     ============================================================ */
-
-  /* Titre-héros thématique (plus long) + marque de nav (référence) */
-  .hero__title{font-size:clamp(3rem,5vw + 1.4rem,6rem);text-wrap:balance;}
-  .nav__brand{font-size:clamp(1.05rem,.9rem + .55vw,1.4rem);letter-spacing:.08em;}
-  .hero__meta{
-    margin-top:1.4rem;font-size:.8rem;letter-spacing:.26em;
-    text-transform:uppercase;color:var(--encre-doux);
-  }
-
-  /* ---- Tableau des mots-clés ---- */
-  .table-wrap{
-    margin:2.4rem 0 0;overflow-x:auto;-webkit-overflow-scrolling:touch;
-    border:1px solid var(--filet);border-radius:6px;
-  }
-  .mots{border-collapse:collapse;width:100%;min-width:52rem;}
-  .mots th,.mots td{
-    padding:1rem 1.15rem;text-align:left;vertical-align:top;
-    border-bottom:1px solid var(--filet);
-  }
-  .mots thead th{
-    background:var(--nuit-2);
-    font-family:"Cormorant Garamond",serif;font-weight:600;
-    font-size:.82rem;letter-spacing:.14em;text-transform:uppercase;
-    color:var(--or);border-bottom:1px solid var(--filet-fort);
-    white-space:nowrap;
-  }
-  .mots tbody tr:last-child td{border-bottom:none;}
-  .mots tbody tr:hover{background:rgba(232,132,60,.045);}
-  .mots td{font-size:.98rem;line-height:1.6;color:var(--encre-doux);}
-  .mot-fr{display:block;font-weight:600;color:var(--encre);}
-  .mot-gr{
-    display:block;margin-top:.25rem;
-    font-family:"Cormorant Garamond",serif;font-style:italic;
-    font-size:1.12em;color:var(--or-clair);
-  }
-  .col-sens{min-width:12rem;color:var(--encre);}
-  .trad{display:flex;flex-direction:column;gap:.3rem;font-size:.84rem;white-space:nowrap;}
-  .trad b{color:var(--or-clair);font-weight:600;letter-spacing:.03em;}
-
-  /* ---- Renvois / passages parallèles ---- */
-  .renvois{display:grid;gap:1.1rem;margin:2.4rem 0 0;grid-template-columns:1fr;}
-  @media (min-width:48rem){.renvois{grid-template-columns:1fr 1fr;}}
-  .renvoi{
-    border:1px solid var(--filet);border-left:3px solid var(--or);
-    border-radius:0 6px 6px 0;padding:1.1rem 1.3rem;
-    background:linear-gradient(180deg,rgba(232,132,60,.06),rgba(232,132,60,.015));
-  }
-  .renvoi__head{
-    display:flex;align-items:baseline;justify-content:space-between;
-    gap:.7rem;flex-wrap:wrap;margin-bottom:.55rem;
-  }
-  .renvoi__ref{
-    font-family:"Cormorant Garamond",serif;font-weight:600;
-    font-size:1.2rem;color:var(--or-clair);letter-spacing:.02em;
-  }
-  .renvoi__tag{
-    font-size:.66rem;letter-spacing:.16em;text-transform:uppercase;
-    color:var(--or);border:1px solid var(--filet-fort);
-    border-radius:999px;padding:.22rem .65rem;white-space:nowrap;
-  }
-  .renvoi__desc{margin:0;font-size:.95rem;line-height:1.6;color:var(--encre-doux);text-align:justify;hyphens:auto;}
-
-  /* ---- Thèmes théologiques (deux volets : texte / assemblée) ---- */
-  .theme{
-    margin:0;padding:1.6rem 1.7rem 1.5rem;
-    border:1px solid var(--filet);border-radius:9px;
-    background:linear-gradient(180deg,rgba(27,27,27,.55),rgba(18,18,18,.35));
-  }
-  .theme + .theme{margin-top:1.6rem;}
-  .theme__title{
-    display:flex;align-items:center;gap:.75rem;margin:0 0 1.2rem;
-    font-family:"Cormorant Garamond",serif;font-weight:600;
-    font-size:clamp(1.4rem,1.1rem + .9vw,1.8rem);color:var(--or-clair);
-  }
-  .theme__title::before{
-    content:"\25C6";font-size:.52em;color:var(--or);
-    filter:drop-shadow(0 0 8px rgba(232,132,60,.4));
-  }
-  .theme__grid{display:grid;gap:1.2rem;}
-  @media (min-width:47rem){.theme__grid{grid-template-columns:1fr 1fr;align-items:start;}}
-  .theme__label{
-    display:flex;align-items:center;gap:.6rem;margin:0 0 .55rem;
-    font-size:.74rem;letter-spacing:.2em;text-transform:uppercase;color:var(--or);
-  }
-  .theme__label::after{content:"";flex:1;height:1px;background:var(--filet);}
-  .theme__part p{margin:0;font-size:.95rem;line-height:1.64;color:var(--encre-doux);text-align:justify;hyphens:auto;}
-  .theme__part--app{
-    padding:1.05rem 1.15rem;border:1px solid var(--filet);border-radius:6px;
-    background:linear-gradient(180deg,rgba(232,132,60,.07),transparent);
-  }
-
-  /* ---- Pistes de réflexion (questions numérotées) ---- */
-  .questions{list-style:none;counter-reset:q;margin:2.4rem 0 0;padding:0;display:grid;gap:1.5rem;}
-  .questions li{
-    position:relative;counter-increment:q;padding-left:3.6rem;
-    text-align:justify;-webkit-hyphens:auto;hyphens:auto;
-  }
-  .questions li::before{
-    content:counter(q);position:absolute;left:0;top:-.15rem;
-    width:2.5rem;height:2.5rem;display:flex;align-items:center;justify-content:center;
-    font-family:"Cormorant Garamond",serif;font-weight:600;font-size:1.35rem;
-    color:var(--or);border:1px solid var(--filet-fort);border-radius:50%;
-    background:rgba(232,132,60,.06);
-    filter:drop-shadow(0 0 10px rgba(232,132,60,.18));
-  }
-
-  /* ============================================================
-     PAGE DE RECHERCHE : ERGONOMIE DE LECTURE (body.recherche)
-     Mêmes grands caractères, mais une colonne de texte d'environ
-     70 caractères; cartes, grilles et tableaux gardent plus de
-     largeur. Sans effet sur les autres pages du gabarit.
-     ============================================================ */
-  .recherche{--max:66rem;--colonne:44rem;}
-  .recherche .section > .lead,.recherche .section > .body,.recherche .section > p,
-  .recherche .verses,.recherche .points,.recherche .questions,
-  .recherche .sommaire,.recherche .sources,.recherche .mots-index,.recherche .mots-legende{
-    max-width:var(--colonne);margin-left:auto;margin-right:auto;
-  }
-  .recherche .lead{font-size:1.12em;}
-  .recherche .verse__text::before{content:"\00AB\00A0";}
-  .recherche .verse__text::after{content:"\00A0\00BB";}
-  .recherche .renvoi__desc,.recherche .theme__part p{font-size:1.04rem;line-height:1.7;}
-  .recherche .nav__links a.actif{color:var(--or-clair);}
-  .recherche .nav__links a.actif::after{transform:scaleX(1);}
-
-  /* Intertitres du corps (un par texte étudié) */
-  .intertitre{
-    font-family:"Cormorant Garamond",serif;font-weight:600;
-    font-size:clamp(1.55rem,1.2rem + 1vw,2rem);line-height:1.15;color:var(--or-clair);
-    margin:3.4rem 0 1.2rem;padding-top:1.6rem;border-top:1px solid var(--filet);
-    scroll-margin-top:5.5rem;text-wrap:balance;
-  }
-  .intertitre__ref{
-    display:block;margin-bottom:.45rem;
-    font-family:"EB Garamond",serif;font-weight:500;font-size:.46em;
-    letter-spacing:.24em;text-transform:uppercase;color:var(--or);
-  }
-  .recherche .body p.p-cle{margin-top:2.2rem;}
-  .recherche .body p.p-cle > b:first-child{color:var(--or-clair);}
-
-  /* Sommaire local d'une section */
-  .sommaire{margin-bottom:2.2rem;padding:1.15rem 1.3rem 1.3rem;border:1px solid var(--filet);border-radius:8px;
-    background:linear-gradient(180deg,rgba(27,27,27,.6),rgba(18,18,18,.3));}
-  .sommaire__titre{margin:0 0 .8rem !important;font-size:.74rem;letter-spacing:.24em;text-transform:uppercase;color:var(--or);text-align:left !important;}
-  .sommaire ol{list-style:none;margin:0;padding:0;counter-reset:s;
-    display:grid;gap:.55rem;grid-template-columns:repeat(auto-fill,minmax(12.5rem,1fr));}
-  .sommaire li{counter-increment:s;}
-  .sommaire a{position:relative;display:flex;flex-direction:column;height:100%;
-    padding:.55rem .8rem .6rem 2.3rem;border:1px solid var(--filet);border-radius:6px;
-    color:var(--encre);line-height:1.3;transition:border-color .25s,background .25s;}
-  .sommaire a::before{content:counter(s);position:absolute;left:.8rem;top:.5rem;
-    font-family:"Cormorant Garamond",serif;font-weight:600;font-size:1.15rem;color:var(--or);}
-  .sommaire a:hover{border-color:var(--or);background:rgba(232,132,60,.07);}
-  .sommaire__ref{font-size:.68rem;letter-spacing:.16em;text-transform:uppercase;color:var(--or);}
-  .sommaire__lib{font-size:1.02rem;}
-
-  /* Sources repliables : le niveau reste visible */
-  .sources{margin-bottom:2.6rem;border:1px solid var(--filet);border-radius:8px;background:rgba(18,18,18,.35);}
-  .sources > summary{
-    cursor:pointer;list-style:none;display:flex;align-items:center;gap:.8rem;
-    padding:.85rem 1.2rem;font-size:1rem;color:var(--encre-doux);
-  }
-  .sources > summary::-webkit-details-marker{display:none;}
-  .sources > summary::after{content:"+";margin-left:auto;font-size:1.4rem;line-height:1;color:var(--or);}
-  .sources[open] > summary::after{content:"\2212";}
-  .sources > summary:hover{color:var(--encre);}
-  .sources__niveau{
-    flex:none;padding:.18rem .7rem;border-radius:999px;background:var(--or);color:var(--nuit);
-    font-size:.72rem;font-weight:600;letter-spacing:.16em;text-transform:uppercase;
-  }
-  .sources__corps{padding:0 1.2rem 1.2rem;}
-  .sources__corps p{font-size:1rem;line-height:1.65;color:var(--encre-doux);text-align:justify;hyphens:auto;}
-  .sources .table-wrap{margin-top:1rem;}
-  .sources .mots{min-width:0;}
-
-  /* Mots-clés : une carte par mot (fiche de dictionnaire) */
-  .mots-index{display:flex;flex-wrap:wrap;justify-content:center;gap:.5rem;margin-bottom:1rem;}
-  .mots-index a{padding:.3rem .9rem;border:1px solid var(--filet-fort);border-radius:999px;
-    font-size:.95rem;color:var(--encre);transition:border-color .25s,color .25s;}
-  .mots-index a:hover{border-color:var(--or);color:var(--or-clair);}
-  .mots-legende{margin-bottom:2rem !important;font-size:.92rem;font-style:italic;color:var(--encre-doux);text-align:center !important;}
-  .mots-cartes{display:grid;gap:1.4rem;}
-  .mot{
-    display:grid;gap:1rem 2.2rem;align-content:start;padding:1.5rem 1.6rem;
-    border:1px solid var(--filet);border-left:3px solid var(--or);border-radius:0 8px 8px 0;
-    background:linear-gradient(180deg,rgba(27,27,27,.6),rgba(18,18,18,.35));scroll-margin-top:5.5rem;
-  }
-  @media (min-width:56rem){
-    .mot{grid-template-columns:15rem 1fr;grid-template-rows:auto auto 1fr;}
-    .mot__champ{grid-column:2;grid-row:1 / span 3;}
-  }
-  .mot__fr{margin:0;font-family:"Cormorant Garamond",serif;font-weight:600;font-size:1.75rem;line-height:1.15;color:var(--or-clair);}
-  .mot__translit{margin:.25rem 0 0 !important;font-family:"Cormorant Garamond",serif;font-style:italic;font-size:1.3rem;color:var(--feuille);}
-  .mot__sens{margin:0 !important;font-size:1rem;line-height:1.5;color:var(--encre);}
-  .mot__label{display:block;margin-bottom:.2rem;font-size:.7rem;letter-spacing:.2em;text-transform:uppercase;color:var(--or);}
-  .mot__champ{margin:0 !important;font-size:1.04rem;line-height:1.72;color:var(--encre-doux);text-align:justify;hyphens:auto;}
-  .mot__trad{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:.4rem;align-self:start;}
-  .mot__trad li{padding:.15rem .55rem;border:1px solid var(--filet);border-radius:4px;font-size:.86rem;color:var(--encre-doux);}
-  .mot__trad b{margin-right:.3rem;font-size:.86em;font-weight:600;letter-spacing:.04em;color:var(--or);}
-  .mot__trad li.ecart{border-color:var(--or);background:rgba(232,132,60,.12);color:var(--encre);}
-  @media (max-width:560px){.mot{padding:1.2rem 1.1rem;}}
-
-  /* Texte et marge : une colonne sur petit écran (ordre de lecture du balisage);
-     sur grand écran, texte à gauche (~75 caractères), marge à droite
-     (versets, détails, sommaire), collante quand elle accompagne un long texte. */
-  .recherche .grille{max-width:var(--colonne);margin:0 auto;}
-  .sommaire a.actif{border-color:var(--or);background:rgba(232,132,60,.13);}
-  .marge__titre{
-    margin:0 0 1.2rem !important;font-size:.8rem;letter-spacing:.2em;
-    text-transform:uppercase;color:var(--or);
-  }
-
-  /* État du texte, Structure et grammaire : variantes en fiches (comme .mot), témoins
-     et observations entre filets, plan à gouttière de références. Ces blocs, chargés
-     de translittérations, sont alignés à gauche : pas de rivières. */
-  h3.marge__titre{font-family:inherit;font-weight:500;line-height:1.4;}
-  h3.marge__titre:not(:first-child){margin-top:2.6rem !important;}
-  .critique{max-width:var(--colonne,46rem);margin:0 auto;}  /* sermon-series : section sans grille */
-  .grille--apparat > .grille__texte + .grille__marge{margin-top:2.6rem;}  /* une colonne : la marge suit le texte */
-  .grille--apparat > .grille__texte{padding-top:1.2rem;}
-  .grille--apparat .lead,.critique .lead{text-align:left;}
-  .rangs dd,.temoins li,.encadre p,.section .plan p,.observations dd{
-    margin:0;text-align:left;-webkit-hyphens:auto;hyphens:auto;overflow-wrap:break-word;text-wrap:pretty;
-  }
-  .variante{padding:1.2rem 1.5rem .5rem;border:1px solid var(--filet);border-left:3px solid var(--or);
-    border-radius:0 8px 8px 0;background:linear-gradient(180deg,rgba(27,27,27,.6),rgba(18,18,18,.35));}
-  .variante + .variante{margin-top:1.3rem;}
-  .variante__ref,.observations dt{font-family:"Cormorant Garamond",serif;font-weight:600;line-height:1.2;color:var(--or-clair);}
-  .variante__ref{margin:0 0 .6rem;font-size:1.45rem;}
-  .rangs{margin:0;}
-  .rangs > div{display:grid;grid-template-columns:5.6rem minmax(0,1fr);column-gap:1.2rem;padding:.75rem 0;border-top:1px solid var(--filet);}
-  .rangs dt{padding-top:.3rem;}
-  .rangs dd{font-size:.9em;line-height:1.7;color:var(--encre-doux);}
-  .rangs .rangs__portee{color:var(--encre);}
-  .temoins{list-style:none;margin:0 0 2.2rem;padding:0;border-bottom:1px solid var(--filet);}
-  .temoins li{padding:.75rem 0;border-top:1px solid var(--filet);font-size:.9em;line-height:1.62;color:var(--encre-doux);}
-  .encadre{padding:1.15rem 1.3rem 1.3rem;border:1px solid var(--filet);border-radius:8px;
-    background:linear-gradient(180deg,rgba(27,27,27,.6),rgba(18,18,18,.3));}
-  .encadre .marge__titre{margin-bottom:.7rem !important;}
-  .encadre p{font-size:.9em;line-height:1.65;color:var(--encre-doux);}
-  /* Plan : références en gouttière, un filet et un losange par mouvement, le marqueur sous son titre */
-  .plan{--gouttiere:9.6rem;--ecart:1.3rem;list-style:none;margin:0;padding:0;}
-  .plan li{position:relative;display:grid;grid-template-columns:var(--gouttiere) minmax(0,1fr);column-gap:var(--ecart);}
-  .plan li::before{content:"";position:absolute;left:calc(var(--gouttiere) + var(--ecart) - .22rem);top:.62rem;
-    width:.45rem;height:.45rem;background:var(--or);transform:rotate(45deg);}
-  .section .plan .plan__ref{padding-top:.05rem;text-align:right;font-family:"Cormorant Garamond",serif;font-weight:600;
-    font-size:1.25rem;line-height:1.2;color:var(--or-clair);}
-  .plan__ref span{white-space:nowrap;}
-  .plan__corps{padding:0 0 1.6rem 1.5rem;border-left:1px solid var(--filet-fort);}
-  .plan li:last-child .plan__corps{padding-bottom:.2rem;}
-  .plan li:first-child,.plan li:first-child .plan__corps{border-image:linear-gradient(transparent .7rem,var(--filet-fort) 0) 1;}
-  .section .plan .plan__titre{margin-bottom:.55rem;font-family:"Cormorant Garamond",serif;font-weight:600;
-    font-size:1.3rem;line-height:1.3;color:var(--encre);text-wrap:balance;}
-  .section .plan .plan__marqueur{font-size:.9em;line-height:1.62;color:var(--encre-doux);}
-  .rangs dt,.plan__marqueur .mot__label{font-size:.8rem;}
-  .observations{margin:0;}
-  .observations > div + div{margin-top:1.4rem;padding-top:1.3rem;border-top:1px solid var(--filet);}
-  .observations dt{margin-bottom:.4rem;font-size:1.25rem;}
-  .observations dd{font-size:.9em;line-height:1.72;color:var(--encre-doux);}
-  @media (max-width:35rem){
-    .rangs > div{grid-template-columns:1fr;}
-    .rangs dt{padding-top:0;}
-    .variante{padding:1rem 1.1rem .4rem;}
-    .plan li{display:block;padding:0 0 1.4rem 1.3rem;border-left:1px solid var(--filet-fort);}
-    .plan li:last-child{padding-bottom:.2rem;}
-    .plan li::before{left:-.25rem;top:.45rem;}
-    .section .plan .plan__ref{margin-bottom:.25rem;text-align:left;}
-    .plan__corps,.plan li:last-child .plan__corps{padding:0;border:0;}
-  }
-  @media (min-width:72rem){
-    .recherche{--max:min(96vw,100rem);--large:96rem;}
-    /* Sections à grille : l'exergue, l'index et la légende s'alignent sur la grille */
-    .recherche .section > .lead,.recherche .mots-index,.recherche .mots-legende{max-width:var(--large);}
-    .recherche .mots-index{justify-content:flex-start;}
-    .recherche .mots-legende{text-align:left !important;}
-    .recherche .grille{
-      max-width:var(--large);display:grid;align-items:start;
-      grid-template-columns:minmax(0,48rem) minmax(18rem,1fr);
-      grid-template-rows:auto 1fr;grid-template-areas:"tete marge" "texte marge";
-      column-gap:clamp(2.5rem,4vw,4.5rem);
-    }
-    .recherche .grille--apparat{grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);}
-    .grille--apparat > .grille__texte + .grille__marge{margin-top:0;}
-    .grille__tete{grid-area:tete;}
-    .grille__texte{grid-area:texte;}
-    .grille__marge{grid-area:marge;}
-    .grille__marge > :first-child{margin-top:0;}
-    .grille__marge--collante{
-      position:sticky;top:5.5rem;max-height:calc(100vh - 7rem);
-      overflow-y:auto;scrollbar-width:thin;
-    }
-    .grille__marge .sommaire ol{grid-template-columns:1fr;}
-    .recherche .mots-cartes{max-width:var(--large);margin:0 auto;grid-template-columns:1fr 1fr;}
-    .recherche .mot{grid-template-columns:1fr;grid-template-rows:none;}
-    .recherche .mot__champ{grid-column:auto;grid-row:auto;}
-    .recherche .renvois{max-width:var(--large);margin-left:auto;margin-right:auto;grid-template-columns:repeat(3,1fr);}
-    /* Thèmes : trois fiches par rangée, volets empilés (lignes d'environ 60 caractères) */
-    .recherche .themes{max-width:var(--large);margin:0 auto;display:grid;gap:1.6rem;grid-template-columns:repeat(3,1fr);}
-    .recherche .themes .theme + .theme{margin-top:0;}
-    .recherche .themes .theme__grid{grid-template-columns:1fr;}
-    .recherche .themes .theme__title{align-items:baseline;line-height:1.25;}
-    .recherche .questions{max-width:var(--large);grid-template-columns:1fr 1fr;column-gap:3.5rem;}
-  }
-</style>
 <!-- SS:HEAD:START -->
 <link rel="stylesheet" href="../../../assets/nav.css">
+<link rel="stylesheet" href="../../assets/evangile.css">
 <!-- SS:HEAD:END -->
 </head>
-<body class="recherche">
+<body class="ev-leaf">
 <!-- SS:BAR:START -->
-<a class="ss-skip" href="#hero">Aller au contenu</a>
+<a class="ss-skip" href="#contenu">Aller au contenu</a>
 <nav class="ss-bar" aria-label="Navigation du site">
   <div class="ss-bar__in">
     <a class="ss-bar__brand" href="../../../index.html" aria-label="Sola Scriptura : accueil du site">
@@ -720,15 +43,18 @@
   </div>
 </nav>
 <!-- SS:BAR:END -->
-<div class="grain" aria-hidden="true"></div>
-<div class="vignette" aria-hidden="true"></div>
-<div class="progress" id="progress" aria-hidden="true"></div>
-
-<header class="nav" id="nav">
-  <div class="nav__progress" id="navProgress" aria-hidden="true"></div>
-  <a class="nav__brand" href="#hero">Matthieu 11</a>
-  <nav class="nav__links" aria-label="Sections"><a href="#contexte">Contexte</a><a href="#arriere-plan">Arrière-plan</a><a href="#texte">Texte</a><a href="#structure">Structure</a><a href="#mots-cles">Mots-clés</a><a href="#commentateurs">Commentateurs</a><a href="#renvois">Parallèles</a><a href="#themes">Thèmes</a><a href="#reflexion">Réflexion</a></nav>
-</header>
+<div class="ev-progress" aria-hidden="true"></div>
+<div class="ev-subbar" role="region" aria-label="Navigation de l'étude">
+  <div class="ev-subbar__in">
+    <a class="ev-subbar__brand" href="#hero">Matthieu 11</a>
+    <div class="ev-subbar__group">
+      <button class="ev-btn ev-btn--compact ev-subbar__toc-btn" type="button" data-ev-open-dialog="ev-toc-dialog">Plan (9)</button>
+      <button class="ev-btn ev-btn--compact" type="button" data-ev-open-dialog="ev-chapters-dialog">Chapitres</button>
+      <a class="ev-btn ev-btn--compact" href="Recherche-MacArthur-Matthieu-11.pdf" target="_blank" rel="noopener">PDF</a>
+      <a class="ev-btn ev-btn--compact" href="Recherche-MacArthur-Matthieu-11.md">MD</a>
+    </div>
+  </div>
+</div>
 
 <!-- SS:CRUMB:START -->
 <nav class="ss-crumb" aria-label="Fil d'Ariane">
@@ -744,65 +70,137 @@
 </nav>
 <!-- SS:CRUMB:END -->
 
-<main>
-  <section class="hero" id="hero">
-    <div class="hero__frame" aria-hidden="true"></div>
-    <p class="hero__kicker">Recherche · <span style="white-space:nowrap">Matthieu 11</span></p>
-    <h1 class="hero__title">Doute, jugement et appel au repos du Roi</h1>
-    <div class="ornament" aria-hidden="true"><span>◆</span></div>
-    <p class="hero__verse"><span class="q">«</span>&nbsp;Venez à moi, vous tous qui êtes fatigués et chargés, et je vous donnerai du repos.&nbsp;<span class="q">»</span></p>
-    <p class="hero__ref">Matthieu 11.28 · NEG</p>
-    <p class="hero__series">Série : <b>L'Évangile selon Matthieu</b></p>
-    <p class="hero__meta">Recherche exégétique · 5 décembre 2026 · André-Guy Bruneau</p>
-    <div class="scrollcue" aria-hidden="true">↓</div>
-  </section>
+<div class="ev-shell">
+  <aside class="ev-toc" aria-label="Plan de la recherche">
+    <p class="ev-toc__title">Sections</p>
+    <ul class="ev-toc__list" role="list">
+        <li><a class="ev-toc__link" href="#contexte"><span class="ev-toc__num">01</span><span>Contexte</span></a></li>
+        <li><a class="ev-toc__link" href="#arriere-plan"><span class="ev-toc__num">02</span><span>Arrière-plan</span></a></li>
+        <li><a class="ev-toc__link" href="#texte"><span class="ev-toc__num">03</span><span>Texte</span></a></li>
+        <li><a class="ev-toc__link" href="#structure"><span class="ev-toc__num">04</span><span>Structure</span></a></li>
+        <li><a class="ev-toc__link" href="#mots-cles"><span class="ev-toc__num">05</span><span>Mots-clés</span></a></li>
+        <li><a class="ev-toc__link" href="#commentateurs"><span class="ev-toc__num">06</span><span>Commentateurs</span></a></li>
+        <li><a class="ev-toc__link" href="#renvois"><span class="ev-toc__num">07</span><span>Parallèles</span></a></li>
+        <li><a class="ev-toc__link" href="#themes"><span class="ev-toc__num">08</span><span>Thèmes</span></a></li>
+        <li><a class="ev-toc__link" href="#reflexion"><span class="ev-toc__num">09</span><span>Réflexion</span></a></li>
+    </ul>
+    <div class="ev-toc__formats">
+      <a class="ev-btn ev-btn--compact" href="Recherche-MacArthur-Matthieu-11.pdf" target="_blank" rel="noopener">PDF</a>
+      <a class="ev-btn ev-btn--compact" href="Recherche-MacArthur-Matthieu-11.md">Markdown</a>
+    </div>
+  </aside>
 
-<article class="section section--intro reveal" id="contexte">
-<header class="sec-head"><p class="kicker">Le passage</p><h2 class="sec-title">Contexte du passage</h2><p class="ref">Matthieu 11</p></header>
-<div class="grille"><div class="grille__tete"><p class="lead">Après dix chapitres consacrés à accumuler les preuves de la messianité de Jésus, Matthieu 11 ouvre le grand tournant des réactions humaines face au Roi : du doute sincère de Jean-Baptiste à la critique stérile et à l'indifférence des villes de Galilée, jusqu'à l'invitation souveraine adressée aux âmes fatiguées et chargées (2285, 2287, 2288).</p></div><aside class="grille__marge"><div class="verses"><figure class="verse"><p class="verse__text">Lorsque Jésus eut achevé de donner ses instructions à ses douze disciples, il partit de là, pour enseigner et prêcher dans les villes du pays.</p><cite class="verse__ref">Matthieu 11.1 · NEG</cite></figure><figure class="verse"><p class="verse__text">Jean, ayant entendu parler dans sa prison des œuvres du Christ, lui fit dire par ses disciples:</p><cite class="verse__ref">Matthieu 11.2 · NEG</cite></figure><figure class="verse"><p class="verse__text">Es-tu celui qui doit venir, ou devons-nous en attendre un autre?</p><cite class="verse__ref">Matthieu 11.3 · NEG</cite></figure><figure class="verse"><p class="verse__text">Jésus leur répondit: Allez rapporter à Jean ce que vous entendez et ce que vous voyez:</p><cite class="verse__ref">Matthieu 11.4 · NEG</cite></figure><figure class="verse"><p class="verse__text">les aveugles voient, les boiteux marchent, les lépreux sont purifiés, les sourds entendent, les morts ressuscitent, et la bonne nouvelle est annoncée aux pauvres.</p><cite class="verse__ref">Matthieu 11.5 · NEG</cite></figure><figure class="verse"><p class="verse__text">Heureux celui pour qui je ne serai pas une occasion de chute!</p><cite class="verse__ref">Matthieu 11.6 · NEG</cite></figure><figure class="verse"><p class="verse__text">Comme ils s’en allaient, Jésus se mit à dire à la foule, au sujet de Jean: Qu’êtes-vous allés voir au désert? un roseau agité par le vent?</p><cite class="verse__ref">Matthieu 11.7 · NEG</cite></figure><figure class="verse"><p class="verse__text">Mais, qu’êtes-vous allés voir? un homme vêtu d’habits précieux? Voici, ceux qui portent des habits précieux sont dans les maisons des rois.</p><cite class="verse__ref">Matthieu 11.8 · NEG</cite></figure><figure class="verse"><p class="verse__text">Qu’êtes-vous donc allés voir? un prophète? Oui, vous dis-je, et plus qu’un prophète.</p><cite class="verse__ref">Matthieu 11.9 · NEG</cite></figure><figure class="verse"><p class="verse__text">Car c’est celui dont il est écrit: Voici, j’envoie mon messager devant ta face, Pour préparer ton chemin devant toi.</p><cite class="verse__ref">Matthieu 11.10 · NEG</cite></figure><figure class="verse"><p class="verse__text">Je vous le dis en vérité, parmi ceux qui sont nés de femmes, il n’en a point paru de plus grand que Jean-Baptiste. Cependant, le plus petit dans le royaume des cieux est plus grand que lui.</p><cite class="verse__ref">Matthieu 11.11 · NEG</cite></figure><figure class="verse"><p class="verse__text">Depuis le temps de Jean-Baptiste jusqu’à présent, le royaume des cieux est forcé, et ce sont les violents qui s’en s’emparent.</p><cite class="verse__ref">Matthieu 11.12 · NEG</cite></figure><figure class="verse"><p class="verse__text">Car tous les prophètes et la loi ont prophétisé jusqu’à Jean;</p><cite class="verse__ref">Matthieu 11.13 · NEG</cite></figure><figure class="verse"><p class="verse__text">et, si vous voulez le comprendre, c’est lui qui est l’Elie qui devait venir.</p><cite class="verse__ref">Matthieu 11.14 · NEG</cite></figure><figure class="verse"><p class="verse__text">Que celui qui a des oreilles pour entendre entende.</p><cite class="verse__ref">Matthieu 11.15 · NEG</cite></figure><figure class="verse"><p class="verse__text">A qui comparerai-je cette génération? Elle ressemble à des enfants assis dans des places publiques, et qui, s’adressant à d’autres enfants,</p><cite class="verse__ref">Matthieu 11.16 · NEG</cite></figure><figure class="verse"><p class="verse__text">disent: Nous vous avons joué de la flûte, et vous n’avez pas dansé; nous avons chanté des complaintes, et vous ne vous êtes pas lamentés.</p><cite class="verse__ref">Matthieu 11.17 · NEG</cite></figure><figure class="verse"><p class="verse__text">Car Jean est venu, ne mangeant ni ne buvant, et ils disent: Il a un démon.</p><cite class="verse__ref">Matthieu 11.18 · NEG</cite></figure><figure class="verse"><p class="verse__text">Le Fils de l’homme est venu, mangeant et buvant, et ils disent: C’est un mangeur et un buveur, un ami des publicains et des gens de mauvaise vie. Mais la sagesse a été justifiée par ses œuvres.</p><cite class="verse__ref">Matthieu 11.19 · NEG</cite></figure><figure class="verse"><p class="verse__text">Alors il se mit à faire des reproches aux villes dans lesquelles avaient eu lieu la plupart de ses miracles, parce qu’elles ne s’étaient pas repenties.</p><cite class="verse__ref">Matthieu 11.20 · NEG</cite></figure><figure class="verse"><p class="verse__text">Malheur à toi, Chorazin! malheur à toi, Bethsaïda! car, si les miracles qui ont été faits au milieu de vous avaient été faits dans Tyr et dans Sidon, il y a longtemps qu’elles se seraient repenties, en prenant le sac et la cendre.</p><cite class="verse__ref">Matthieu 11.21 · NEG</cite></figure><figure class="verse"><p class="verse__text">C’est pourquoi je vous le dis: au jour du jugement, Tyr et Sidon seront traitées moins rigoureusement que vous.</p><cite class="verse__ref">Matthieu 11.22 · NEG</cite></figure><figure class="verse"><p class="verse__text">Et toi, Capernaüm, seras-tu élevée jusqu’au ciel? Non. Tu seras abaissée jusqu’au séjour des morts; car, si les miracles qui ont été faits au milieu de toi avaient été faits dans Sodome, elle subsisterait encore aujourd’hui.</p><cite class="verse__ref">Matthieu 11.23 · NEG</cite></figure><figure class="verse"><p class="verse__text">C’est pourquoi je vous le dis: au jour du jugement, le pays de Sodome sera traité moins rigoureusement que toi.</p><cite class="verse__ref">Matthieu 11.24 · NEG</cite></figure><figure class="verse"><p class="verse__text">En ce temps-là, Jésus prit la parole, et dit: Je te loue, Père, Seigneur du ciel et de la terre, de ce que tu as caché ces choses aux sages et aux intelligents, et de ce que tu les as révélées aux enfants.</p><cite class="verse__ref">Matthieu 11.25 · NEG</cite></figure><figure class="verse"><p class="verse__text">Oui, Père, je te loue de ce que tu l’as voulu ainsi.</p><cite class="verse__ref">Matthieu 11.26 · NEG</cite></figure><figure class="verse"><p class="verse__text">Toutes choses m’ont été données par mon Père, et personne ne connaît le Fils, si ce n’est le Père; personne non plus ne connaît le Père, si ce n’est le Fils et celui à qui le Fils veut le révéler.</p><cite class="verse__ref">Matthieu 11.27 · NEG</cite></figure><figure class="verse"><p class="verse__text">Venez à moi, vous tous qui êtes fatigués et chargés, et je vous donnerai du repos.</p><cite class="verse__ref">Matthieu 11.28 · NEG</cite></figure><figure class="verse"><p class="verse__text">Prenez mon joug sur vous et recevez mes instructions, car je suis doux et humble de cœur; et vous trouverez le repos pour vos âmes.</p><cite class="verse__ref">Matthieu 11.29 · NEG</cite></figure><figure class="verse"><p class="verse__text">Car mon joug est doux, et mon fardeau léger.</p><cite class="verse__ref">Matthieu 11.30 · NEG</cite></figure></div></aside><div class="grille__texte"><div class="body"><p>Selon l'introduction de la <i>MacArthur Study Bible</i>, l'auteur de l'Évangile est l'apôtre Matthieu, aussi appelé Lévi (9.9), ancien collecteur d'impôts devenu l'un des Douze (10.3), dont la paternité est unanimement attestée par l'Église primitive (Origène cité par Eusèbe, <i>Histoire ecclésiastique</i> 6.25). Rédigé en grec à une date précoce, avant la destruction du temple en 70 apr. J.-C. (certains commentateurs proposant dès 50 apr. J.-C.), le livre s'adresse d'abord à un auditoire juif, probablement hellénistique, comme en témoignent les plus de soixante citations prophétiques de l'Ancien Testament, les coutumes juives laissées sans explication, le titre « Fils de David » et l'expression « royaume des cieux » propre à Matthieu (<i>MacArthur Study Bible</i>).</p><p>Le genre littéraire est celui de l'Évangile narratif à forte charpente thématique : Matthieu organise la matière autour de cinq grands discours clos par une formule de transition récurrente, ici « Lorsque Jésus eut achevé de donner ses instructions à ses douze disciples » (11.1), qui ouvre la deuxième grande section narrative du livre (11.1-⁠12.50, intitulée <i>The Mission of the King</i> dans le plan de la <i>MacArthur Study Bible</i>). Conformément aux règles de ce genre, chaque scène, parole de jugement ou courte parabole (11.16-⁠17) se lit dans le dessein propre de Matthieu et en harmonie complémentaire avec le récit parallèle de Luc (Luc 7.18-⁠35; 10.13-⁠15, 21-⁠22), sans chercher une chronologie rigide (<i>MacArthur Study Bible</i>; 2285, 2288).</p><p>Les bornes du chapitre sont nettes : le verset 1 clôt l'envoi missionnaire des Douze (chapitre 10) et renvoie Jésus enseigner et prêcher seul dans les villes de Galilée, tandis que les chapitres 11 et 12 forment un diptyque qui recense toute la gamme des réponses à Christ (doute, critique et indifférence au chapitre 11; rejet, étonnement, blasphème et fascination au chapitre 12), chaque chapitre s'achevant sur un appel positif à la foi véritable (11.25-⁠30 et 12.46-⁠50; 2285, 2287, 2288).</p></div></div></div>
-</article>
-<div class="divider" aria-hidden="true"><span>◆</span></div>
-<article class="section reveal" id="arriere-plan">
-<header class="sec-head"><p class="kicker">Monde du texte</p><h2 class="sec-title">Arrière-plan historique et culturel</h2><p class="ref">Matthieu 11</p></header>
-<div class="grille"><div class="grille__texte"><p class="lead">Le ministère de Jésus en Galilée atteint ici son point d'inflexion : la popularité initiale a fait place à une incompréhension croissante, alors même que les villes du bord nord du lac ont été témoins d'une profusion de miracles sans précédent (2287, 2288). Pendant que Jésus parcourt seul les villes galiléennes après l'envoi des Douze, son précurseur Jean-Baptiste croupit en prison depuis plus d'un an pour avoir publiquement dénoncé le mariage adultère d'Hérode Antipas avec la femme de son frère (2285). Selon les précisions géographiques relevées par MacArthur, Jean est détenu dans les cachots souterrains de la forteresse hérodienne de Machéronte, à l'est de la mer Morte, loin de la Galilée, mais avec un accès suffisant pour que ses disciples puissent lui rendre visite et suivre les œuvres de Jésus (2285, 2286).</p><div class="body"><p>L'attente messianique populaire du premier siècle éclaire à la fois la perplexité de Jean et la froideur de ses contemporains. Les Juifs attendaient généralement un Messie conquérant qui chasserait les Romains, rétablirait aussitôt la prospérité nationale et inaugurerait le jugement ardent annoncé par Jean lui-même (Matthieu 3.11-⁠12), précédé d'une lignée de figures prophétiques (2285). À l'opposé de l'austérité du désert et du vœu de naziréat à vie de Jean (vêtement grossier de poils de chameau, ceinture de cuir, sauterelles et miel sauvage), Jésus entre pleinement dans la vie sociale ordinaire, mangeant dans les maisons et fréquentant publicains et pécheurs, ce qui choque l'orgueil religieux des scribes et des pharisiens (2286, 2287).</p><p>Les lieux nommés aux versets 21 à 23 appartiennent au cœur du triangle évangélique de Galilée : Capernaüm, bourg de pêcheurs sur la rive nord du lac et quartier général du ministère de Jésus; Chorazin, petite localité sur les hauteurs à environ deux milles et demi au nord de Capernaüm; Bethsaïda, au nord-ouest dans la plaine de Génésareth, patrie de Philippe, d'André et de Pierre (2287). Leur privilège contraste avec les ports phéniciens païens de Tyr et de Sidon, associés au culte de Baal, à l'immoralité et à la traite d'Israélites dénoncés par les prophètes (Ésaïe 23; Ézéchiel 26-⁠28; Amos 1.9), ainsi qu'avec Sodome, symbole suprême de l'abomination et du jugement divin dans la mémoire juive (2287).</p></div></div><aside class="grille__marge"><p class="marge__titre">Trois détails échappent au lecteur moderne.</p><ul class="points"><li><b>Les jeux d'enfants sur l'agora (11.16-⁠17).</b> Au centre de chaque bourgade, la place publique (<i>agora</i>) accueillait les marchands les jours de marché et servait d'aire de jeu aux enfants. Ceux-ci imitaient les deux grandes processions publiques de la vie villageoise : le cortège joyeux du mariage, rythmé par les flûtes et les danses, et le cortège funèbre accompagné de pleureuses professionnelles et de coups portés sur la poitrine (2287). Le refus obstiné de certains enfants de jouer à l'un ou l'autre jeu illustre la mauvaise foi d'une génération impossible à satisfaire.</li><li><b>Le sac et la cendre (11.21).</b> Le sac désignait une toile sombre et rugueuse en poils de chameau ou de chèvre, portée en signe de deuil et d'humiliation, et s'accompagnait dans l'usage oriental du geste de répandre de la cendre sur soi ou de s'y asseoir (Job 42.6; Daniel 9.3; 2287). Associer cette marque extérieure de repentance sincère aux cités païennes de Tyr et de Sidon représentait une provocation cinglante pour l'autosatisfaction religieuse de la Galilée.</li><li><b>Le joug du maître (11.29-⁠30).</b> En Palestine, le joug de bois était taillé sur mesure par le charpentier pour épouser l'encolure des bœufs sans les blesser afin qu'ils tirent la charrue sous la conduite de leur maître (2289). Dans la pensée juive, l'image du joug désignait couramment la soumission d'un disciple à son maître, à la Torah et aux commandements (voir aussi Thayer sur <i>zygos</i> et la citation du Siracide relevée en 2289) : Jésus oppose son joug doux et léger au fardeau écrasant accumulé par les prescriptions pharisiennes (23.4; Actes 15.10).</li></ul></aside></div>
-</article>
-<div class="divider" aria-hidden="true"><span>◆</span></div>
-<article class="section reveal" id="texte">
-<header class="sec-head"><p class="kicker">Établir le texte</p><h2 class="sec-title">État du texte</h2><p class="ref">Matthieu 11</p></header>
-<div class="grille grille--apparat"><div class="grille__tete"><p class="lead">Les variantes qui touchent le sens, la leçon que suit la NEG79 et leur portée, puis les témoins consultés et la numérotation.</p></div><div class="grille__texte"><h3 class="marge__titre">Variantes</h3><section class="variante"><h4 class="variante__ref">Matthieu 11.2</h4><dl class="rangs"><div><dt class="mot__label">Leçons</dt><dd><i>dia tōn mathētōn autou</i>, « par ses disciples » (SBLGNT, Nestle 1904, Westcott-Hort 1881, WH/NA27, Tischendorf 8e éd.) ou <i>duo tōn mathētōn autou</i>, « deux de ses disciples » (texte byzantin RP 2005, Église orthodoxe grecque 1904, Textus Receptus 1550 et 1894).</dd></div><div><dt class="mot__label">NEG79</dt><dd>« lui fit dire par ses disciples » : la NEG79 suit la leçon critique <i>dia</i> (comme LSG, Darby et NBS), tandis que la S21 (« Il envoya deux de ses disciples ») suit la leçon byzantine <i>duo</i>.</dd></div><div><dt class="mot__label">Portée</dt><dd class="rangs__portee">Aucun effet sur le sens historique : le récit parallèle de Luc 7.18-⁠19 précise de toute façon que Jean envoya « deux de ses disciples », texte sur lequel s'appuie également MacArthur (2285).</dd></div></dl></section><section class="variante"><h4 class="variante__ref">Matthieu 11.15</h4><dl class="rangs"><div><dt class="mot__label">Leçons</dt><dd><i>ho echōn ōta akouetō</i>, sans infinitif (SBLGNT, Nestle 1904, Westcott-Hort 1881, WH/NA27, NA28, Église orthodoxe grecque 1904, Tischendorf 8e éd.) ou <i>ho echōn ōta akouein akouetō</i>, avec <i>akouein</i> (Tregelles, texte byzantin RP 2005, Textus Receptus 1550 et 1894).</dd></div><div><dt class="mot__label">NEG79</dt><dd>« Que celui qui a des oreilles pour entendre entende. » La NEG79 (comme LSG, S21 et Darby) suit la formule longue avec « pour entendre »; la NBS (« Que celui qui a des oreilles entende ! ») reflète la leçon courte.</dd></div><div><dt class="mot__label">Portée</dt><dd class="rangs__portee">Variante purement stylistique d'une formule synoptique récurrente, sans incidence sur l'appel pressant à écouter avec foi.</dd></div></dl></section><section class="variante"><h4 class="variante__ref">Matthieu 11.19</h4><dl class="rangs"><div><dt class="mot__label">Leçons</dt><dd><i>apo tōn ergōn autēs</i>, « par ses œuvres » (SBLGNT, Nestle 1904, Westcott-Hort 1881, WH/NA27, Tischendorf 8e éd.) ou <i>apo tōn teknōn autēs</i>, « par ses enfants » (texte byzantin RP 2005, Église orthodoxe grecque 1904, Textus Receptus 1550 et 1894, conforme à Luc 7.35).</dd></div><div><dt class="mot__label">NEG79</dt><dd>« Mais la sagesse a été justifiée par ses œuvres. » La NEG79 suit la leçon critique <i>ergōn</i> (comme LSG et NBS); la S21 et la Darby traduisent « par ses enfants » (<i>teknōn</i>).</dd></div><div><dt class="mot__label">Portée</dt><dd class="rangs__portee">La leçon <i>ergōn</i> est retenue par les éditions critiques et par MacArthur (2287), qui note explicitement la différence avec « enfants » en Luc 7.35 : les deux expressions convergent, car la sagesse divine se trouve validée par ses fruits concrets dans la vie des croyants.</dd></div></dl></section><section class="variante"><h4 class="variante__ref">Matthieu 11.23</h4><dl class="rangs"><div><dt class="mot__label">Leçons</dt><dd>Question rhétorique <i>mē heōs ouranou hypsōthēsē?</i> (« seras-tu élevée jusqu’au ciel? » : SBLGNT, Nestle 1904, Westcott-Hort 1881, WH/NA27, Tischendorf 8e éd.) contre participe déclaratif <i>hē heōs tou ouranou hypsōtheisa</i> (« toi qui as été élevée jusqu’au ciel » : texte byzantin RP 2005, Église orthodoxe grecque 1904, Textus Receptus 1550 et 1894); second verbe : <i>katabēsē</i>, futur moyen « tu descendras » (SBLGNT, Nestle 1904, Westcott-Hort 1881, WH/NA27) contre <i>katabibasthēsē</i>, futur passif « tu seras abaissée » (Tischendorf 8e éd., texte byzantin RP 2005, Église orthodoxe grecque 1904, Textus Receptus 1550 et 1894).</dd></div><div><dt class="mot__label">NEG79</dt><dd>« Et toi, Capernaüm, seras-tu élevée jusqu’au ciel? Non. Tu seras abaissée jusqu’au séjour des morts » : la NEG79 suit la question rhétorique <i>mē ... hypsōthēsē</i> (comme LSG, S21 et NBS, alors que la Darby suit le participe « qui as été élevée ») et rend le second verbe au passif (« Tu seras abaissée »).</dd></div><div><dt class="mot__label">Portée</dt><dd class="rangs__portee">Dans les deux leçons, l'orgueil spirituel de Capernaüm est brisé par l'annonce de sa chute jusqu'au séjour des morts; MacArthur souligne le tour interrogatif de l'original qui détruit l'illusion d'autosuffisance de la ville (2287).</dd></div></dl></section></div><div class="grille__marge"><h3 class="marge__titre">Témoins consultés</h3><ul class="temoins" role="list"><li>grec : SBLGNT et son apparat critique (LogosBible/SBLGNT), vérifiés sur les 30 versets du chapitre 11 (14 versets annotés)</li><li>éditions grecques comparées sur Bible Hub (Nestle 1904, Westcott-Hort 1881, Westcott-Hort / NA27, texte byzantin RP 2005, Église orthodoxe grecque 1904, Tischendorf 8e éd., Textus Receptus de Scrivener 1894 et Stephanus 1550)</li><li>versions françaises NEG79, LSG, S21, Darby et NBS vérifiées verset par verset</li></ul><div class="encadre"><h3 class="marge__titre">Numérotation</h3><p>Aucun écart de numérotation entre la NEG79, le SBLGNT, les autres versions françaises comparées et les sermons de MacArthur : le chapitre 11 compte 30 versets dans tous les témoins.</p></div></div></div>
-</article>
-<div class="divider" aria-hidden="true"><span>◆</span></div>
-<article class="section reveal" id="structure">
-<header class="sec-head"><p class="kicker">Lire le texte</p><h2 class="sec-title">Structure et grammaire</h2><p class="ref">Matthieu 11</p></header>
-<div class="grille grille--apparat"><div class="grille__tete"><p class="lead">Le plan de la péricope, appuyé sur les marqueurs du texte, puis les observations grammaticales qui portent le sens.</p></div><div class="grille__texte"><h3 class="marge__titre">Plan de la péricope</h3><ol class="plan" role="list"><li><p class="plan__ref"><span>Matthieu</span> <span>11.1</span></p><div class="plan__corps"><p class="plan__titre">Transition narrative : fin du discours aux Douze et poursuite du ministère en Galilée</p><p class="plan__marqueur"><span class="mot__label">Marqueur</span> formule matthéenne de clôture de discours « Lorsque Jésus eut achevé » (<i>Kai egeneto hote etelesen ho Iēsous</i>), reliant le chapitre 10 à la section narrative 11-⁠12.</p></div></li><li><p class="plan__ref"><span>Matthieu</span> <span>11.2-⁠6</span></p><div class="plan__corps"><p class="plan__titre">Le doute de Jean-Baptiste en prison et la réponse messianique de Jésus</p><p class="plan__marqueur"><span class="mot__label">Marqueur</span> changement de sujet et de lieu (« Jean, ayant entendu parler dans sa prison », 11.2), question directe au verset 3 et béatitude finale d'avertissement (<i>makarios</i>, 11.6).</p></div></li><li><p class="plan__ref"><span>Matthieu</span> <span>11.7-⁠15</span></p><div class="plan__corps"><p class="plan__titre">Témoignage de Jésus sur la grandeur unique de Jean-Baptiste et le tournant du royaume</p><p class="plan__marqueur"><span class="mot__label">Marqueur</span> départ des envoyés (« Comme ils s’en allaient », 11.7), triple question rhétorique « Qu’êtes-vous allés voir? » (11.7-⁠9), formule solennelle « Je vous le dis en vérité » (11.11) et appel final « Que celui qui a des oreilles pour entendre entende » (11.15).</p></div></li><li><p class="plan__ref"><span>Matthieu</span> <span>11.16-⁠19</span></p><div class="plan__corps"><p class="plan__titre">Parabole des enfants sur les places publiques : la critique stérile de cette génération</p><p class="plan__marqueur"><span class="mot__label">Marqueur</span> formule rabbinique d'introduction de parabole « A qui comparerai-je cette génération? » (<i>Tini de homoiōsō tēn genean tautēn</i>, 11.16) et sentence conclusive sur la sagesse justifiée par ses œuvres (11.19).</p></div></li><li><p class="plan__ref"><span>Matthieu</span> <span>11.20-⁠24</span></p><div class="plan__corps"><p class="plan__titre">Reproches et malédictions sur les villes galiléennes impénitentes</p><p class="plan__marqueur"><span class="mot__label">Marqueur</span> rupture de ton marquée par l'adverbe « Alors » (<i>Tote ērxato oneidizein</i>, 11.20), double interjection « Malheur à toi » (<i>Ouai soi</i>, 11.21), apostrophe « Et toi, Capernaüm » (11.23) et refrain de jugement « C’est pourquoi je vous le dis » (11.22, 24).</p></div></li><li><p class="plan__ref"><span>Matthieu</span> <span>11.25-⁠27</span></p><div class="plan__corps"><p class="plan__titre">Action de grâces au Père souverain et révélation exclusive confiée au Fils</p><p class="plan__marqueur"><span class="mot__label">Marqueur</span> marqueur temporel « En ce temps-là » (<i>En ekeinō tō kairō</i>, 11.25), adresse directe au Père (« Je te loue, Père », 11.25; « Oui, Père », 11.26) et déclaration christologique « Toutes choses m’ont été données par mon Père » (11.27).</p></div></li><li><p class="plan__ref"><span>Matthieu</span> <span>11.28-⁠30</span></p><div class="plan__corps"><p class="plan__titre">Invitation personnelle de Jésus au repos et à son joug doux</p><p class="plan__marqueur"><span class="mot__label">Marqueur</span> trois impératifs d'appel (« Venez à moi », 11.28; « Prenez mon joug », « recevez mes instructions », 11.29), double promesse de repos (11.28-⁠29) et motif final introduit par « Car » (<i>ho gar zygos mou</i>, 11.30).</p></div></li></ol></div><div class="grille__marge"><h3 class="marge__titre">Observations grammaticales</h3><dl class="observations"><div><dt>Matthieu 11.3 et 11.6</dt><dd>Au verset 3, l'expression <i>ho erchomenos</i> (article masculin + participe présent moyen/passif nominatif d'<i>erchomai</i>, « celui qui vient ») fonctionne comme titre substantivé désignant le Messie attendu, face à <i>heteron</i> (« un autre » d'une autre espèce). Au verset 6, la proposition relative conditionnelle <i>hos ean mē skandalisthē</i> emploie le subjonctif aoriste passif de <i>skandalizō</i> (« quiconque ne trébuchera pas / ne sera pas pris au piège en moi »), formulant une béatitude générale ouverte à quiconque surmonte le doute.</dd></div><div><dt>Matthieu 11.11-⁠12</dt><dd>Au verset 11, le parfait moyen/passif <i>egēgertai</i> (« il ne s’est levé / n’a paru ») résume toute l'histoire humaine jusqu'au présent, et deux comparatifs encadrent le paradoxe : <i>meizōn</i> (« plus grand ») pour Jean parmi les hommes, puis <i>ho de mikroteros</i> (« le plus petit / moindre », comparatif à valeur superlative probable) dans le royaume des cieux, déclaré <i>meizōn autou</i> (« plus grand que lui »). Au verset 12, le présent indicatif <i>biazetai</i> est morphologiquement ambigu (voix moyenne ou passive) : au passif, le royaume subit la violence d'opposants; au moyen (réfléchi), que MacArthur privilégie à la lumière de Luc 16.16 (2286), le royaume avance avec vigueur et des personnes résolues (<i>biastai</i>) s'en emparent (<i>harpazousin</i>, présent actif).</dd></div><div><dt>Matthieu 11.20-⁠23</dt><dd>L'aoriste indicatif actif <i>ou metenoēsan</i> au verset 20 constate globalement le refus de repentance des villes galiléennes. Les versets 21 et 23 construisent deux conditionnelles irréelles du passé (<i>ei</i> + indicatif aoriste <i>egenonto</i> / <i>egenēthēsan</i> dans la protase, puis particule <i>an</i> + indicatif aoriste <i>metenoēsan</i> / <i>emeinen</i> dans l'apodose), affirmant avec certitude ce qui se serait produit à Tyr, Sidon et Sodome si les mêmes miracles y avaient eu lieu. Au verset 23 (selon SBLGNT), la particule interrogative <i>mē</i> devant le futur passif <i>hypsōthēsē</i> appelle nécessairement une réponse négative (d'où le « Non. » explicité par la NEG79).</dd></div><div><dt>Matthieu 11.25-⁠27</dt><dd>Au verset 25, les deux aoristes actifs <i>ekrypsas</i> (« tu as caché ») et <i>apekalypsas</i> (« tu as révélé ») présentent comme fait accompli l'action souveraine du Père, en parallèle avec l'aoriste passif <i>paredothē</i> (« ont été remises / données ») au verset 27. Au verset 27, le verbe composé <i>epiginōskei</i> (présent indicatif actif, « connaît pleinement ») est repris deux fois pour exprimer la connaissance mutuelle et exclusive entre le Père et le Fils, et le subjonctif présent moyen <i>hō ean boulētai ho Huios apokalypsai</i> souligne la libre décision souveraine du Fils de révéler le Père à qui il veut.</dd></div><div><dt>Matthieu 11.28-⁠29</dt><dd>L'appel du verset 28 combine deux participes vocatifs de temps et de voix contrastés : <i>hoi kopiōntes</i> (participe présent actif, ceux qui peinent actuellement jusqu'à l'épuisement) et <i>pephortismenoi</i> (participe parfait passif, ceux qui ont été chargés d'un fardeau qui pèse encore sur eux), suivis du pronom emphatique <i>kagō</i> (« et moi ») et du futur actif <i>anapausō</i> (« je vous donnerai du repos »). Au verset 29, les deux impératifs aoristes actifs <i>arate</i> (« prenez ») et <i>mathete</i> (« apprenez / recevez mes instructions ») commandent une entrée résolue sous le joug du Christ, fondée sur le présent d'identité <i>praus eimi kai tapeinos tē kardia</i> (datif de relation : « quant au cœur »).</dd></div></dl></div></div>
-</article>
-<div class="divider" aria-hidden="true"><span>◆</span></div>
-<article class="section reveal" id="mots-cles">
-<header class="sec-head"><p class="kicker">Vocabulaire</p><h2 class="sec-title">Étude des mots-clés</h2><p class="ref">Cinq mots-clés</p></header>
-<p class="lead">Cinq mots portent le poids théologique du passage. Le sens vient du lexique; les versions montrent des rendus, non le sens.</p><nav class="mots-index" aria-label="Mots étudiés"><a href="#mot-1">repenties</a><a href="#mot-2">Malheur</a><a href="#mot-3">séjour des morts</a><a href="#mot-4">donnerai du repos</a><a href="#mot-5">joug</a></nav><p class="mots-legende">Traductions comparées : en relief, les versions qui s'écartent de la NEG79.</p><div class="mots-cartes"><article class="mot" id="mot-1"><header class="mot__tete"><h3 class="mot__fr">repenties</h3><p class="mot__translit">metenoēsan (metanoeō)</p></header><p class="mot__sens"><span class="mot__label">Sens littéral</span>changer de pensée, se repentir</p><p class="mot__champ"><span class="mot__label">Lexique · Thayer</span>Thayer définit <i>metanoeō</i> par « changer d’avis, se repentir », spécialement de ceux qui, conscients de leurs péchés et avec des signes manifestes de tristesse, cherchent le pardon de Dieu, en citant expressément l'expression de Matthieu 11.21, <i>metanoō en sakkō kai spodō</i> (« se repentir dans le sac et la cendre »). Il précise ensuite le sens évangélique du verbe : « changer de disposition mentale pour le mieux, s’amender de tout cœur avec horreur de ses péchés passés », citant Matthieu 11.20 aux côtés de 3.2 et 4.17, et note que le verbe indique une direction de l'âme qui se détourne du mal pour se tourner vers Dieu.<span class="mot__label" style="margin-top:.9rem">Lecture retenue</span>MacArthur reprend pleinement le sens lexical de retournement radical : il relève en 11.20 que l'aoriste constate le refus décisif des villes de Galilée de se détourner de leur péché malgré l'évidence des miracles (2287), et il associe cet appel à la repentance au verset 28, où venir à Christ signifie se détourner à 180 degrés de la vaine fatigue des œuvres et du péché pour se tourner vers lui (2289). Lexique et exposition concordent; les rendus S21 et NBS s'écartent du terme traditionnel « repentir » pour expliciter le changement d'attitude ou de vie.</p><ul class="mot__trad" aria-label="Traductions comparées"><li class="ecart"><b>S21</b> changé d’attitude</li><li><b>NEG79</b> repenties</li><li><b>Darby</b> repenties</li><li><b>LSG</b> repenties</li><li class="ecart"><b>NBS</b> changer radicalement</li></ul></article><article class="mot" id="mot-2"><header class="mot__tete"><h3 class="mot__fr">Malheur</h3><p class="mot__translit">Ouai</p></header><p class="mot__sens"><span class="mot__label">Sens littéral</span>hélas! malheur!</p><p class="mot__champ"><span class="mot__label">Lexique · Thayer</span>Thayer présente <i>ouai</i> comme une interjection de douleur ou de dénonciation (« Hélas! Malheur! »), correspondant dans la Septante aux interjections hébraïques de plainte et de menace prophétique. Construite avec le datif de la personne, elle exprime la menace du châtiment divin; Thayer cite Matthieu 11.21 en tête de ses exemples néotestamentaires, aux côtés des malédictions de Matthieu 23 et des malheurs apocalyptiques.<span class="mot__label" style="margin-top:.9rem">Lecture retenue</span>MacArthur lit <i>ouai</i> en 11.21 comme une malédiction prophétique et une promesse de jugement inexorable prononcée avec la sainte colère du Fils de Dieu, tout en rappelant dans sa prière finale qu'il s'agit non d'un orgueil blessé mais de la juste colère d'un Dieu saint au cœur brisé devant l'indifférence (2287). Le lexique et l'exposition se rejoignent pleinement sur la double nuance de dénonciation judiciaire et de gravité solennelle.</p><ul class="mot__trad" aria-label="Traductions comparées"><li><b>S21</b> Malheur</li><li><b>NEG79</b> Malheur</li><li><b>Darby</b> Malheur</li><li><b>LSG</b> Malheur</li><li class="ecart"><b>NBS</b> Quel malheur</li></ul></article><article class="mot" id="mot-3"><header class="mot__tete"><h3 class="mot__fr">séjour des morts</h3><p class="mot__translit">hadou (hadēs)</p></header><p class="mot__sens"><span class="mot__label">Sens littéral</span>séjour des morts, monde inférieur (Hadès)</p><p class="mot__champ"><span class="mot__label">Lexique · Thayer</span>Selon Thayer, <i>hadēs</i> désigne dans le grec biblique le monde inférieur, le royaume des morts, rendant presque toujours l'hébreu <i>shéol</i> dans la Septante : un lieu sombre dans les profondeurs de la terre, réceptacle des esprits désincarnés (Luc 16.23; Matthieu 16.18; Apocalypse 20.13-⁠14). Sur Matthieu 11.23 et Luc 10.15 précisément, Thayer range l'expression « descendre ou être précipité jusqu’à l’Hadès » sous un emploi figuré signifiant tomber dans le fond de la misère et du déshonneur.<span class="mot__label" style="margin-top:.9rem">Lecture retenue</span>MacArthur reconnaît explicitement que <i>hadēs</i> est en soi un terme neutre désignant le séjour des morts ou la tombe, mais il choisit d'y lire en Matthieu 11.23 (comme en 16.18 et Luc 16.23) le lieu de tourment des condamnés, correspondant à l'enfer que Matthieu nomme ailleurs <i>Gehenna</i> (2287). Cette lecture dépasse l'emploi strictement figuré que Thayer retient pour 11.23 : c'est une décision d'interprétation appuyée par le contexte immédiat du « jour du jugement » au verset 24 et par le contraste de châtiment avec Sodome.</p><ul class="mot__trad" aria-label="Traductions comparées"><li><b>S21</b> séjour des morts</li><li><b>NEG79</b> séjour des morts</li><li class="ecart"><b>Darby</b> hadès</li><li><b>LSG</b> séjour des morts</li><li><b>NBS</b> séjour des morts</li></ul></article><article class="mot" id="mot-4"><header class="mot__tete"><h3 class="mot__fr">donnerai du repos</h3><p class="mot__translit">anapausō (anapauō)</p></header><p class="mot__sens"><span class="mot__label">Sens littéral</span>faire cesser le travail, donner du repos, rafraîchir</p><p class="mot__champ"><span class="mot__label">Lexique · Thayer</span>Thayer définit <i>anapauō</i> par « faire cesser ou permettre à quelqu’un de cesser tout mouvement ou travail afin de recouvrer ses forces », d'où « donner du repos, rafraîchir ». Au moyen, le verbe dit le repos physique après la route ou le sommeil (Marc 6.31; Matthieu 26.45) et le repos bienheureux des morts (Apocalypse 14.13); à l'actif avec un complément de personne, Thayer donne « rafraîchir l’âme de quelqu’un » et cite directement Matthieu 11.28 aux côtés de 1 Corinthiens 16.18 et Philémon 20.<span class="mot__label" style="margin-top:.9rem">Lecture retenue</span>MacArthur fait du repos promis aux versets 28 et 29 la clé de toute l'unité 11.25-⁠30 : à la lumière de l'Ancien Testament (Ésaïe 57.15; Jérémie 6.16) et d'Hébreux 3-⁠4, ce repos désigne le salut lui-même, c'est-à-dire la cessation de tout effort propre pour gagner la faveur de Dieu, la paix avec Dieu, la sécurité présente en Christ, ainsi que l'espérance du repos du royaume et du ciel (2288, 2289). Cette portée sotériologique complète s'appuie sur l'ensemble du contexte canonique plutôt que sur le seul mot isolé.</p><ul class="mot__trad" aria-label="Traductions comparées"><li><b>S21</b> donnerai du repos</li><li><b>NEG79</b> donnerai du repos</li><li><b>Darby</b> donnerai du repos</li><li><b>LSG</b> donnerai du repos</li><li class="ecart"><b>NBS</b> donnerai le repos</li></ul></article><article class="mot" id="mot-5"><header class="mot__tete"><h3 class="mot__fr">joug</h3><p class="mot__translit">zygon (zygos)</p></header><p class="mot__sens"><span class="mot__label">Sens littéral</span>joug d'attelage; soumission, charge imposée</p><p class="mot__champ"><span class="mot__label">Lexique · Thayer</span>Thayer distingue le sens propre (le joug placé sur les bêtes de trait) et le sens métaphorique : tout fardeau ou servitude (1 Timothée 6.1; Galates 5.1), puis des lois pénibles imposées à quelqu'un, en particulier le joug de la loi mosaïque (Actes 15.10). Il note expressément pour Matthieu 11.29-⁠30 que le mot est transféré aux commandements de Christ par contraste avec ceux des pharisiens, qui formaient un véritable joug : les commandements de Christ exigent eux aussi la soumission, tout en étant plus doux à porter.<span class="mot__label" style="margin-top:.9rem">Lecture retenue</span>MacArthur expose exactement cette tension : prendre le joug de Jésus et « apprendre de lui » (<i>mathete</i>, même famille que <i>mathētēs</i>, disciple) signifie entrer dans la soumission obéissante à sa seigneurie comme disciple, ce qui fait partie intégrante de son invitation au salut et exclut de le recevoir comme Sauveur sans le recevoir comme Seigneur (2289). Parce que Jésus est doux et humble de cœur, son joug libère du fardeau écrasant du légalisme et du péché. La S21 (« mes exigences ») explicite la métaphore au risque d'en effacer l'image concrète du joug.</p><ul class="mot__trad" aria-label="Traductions comparées"><li class="ecart"><b>S21</b> exigences</li><li><b>NEG79</b> joug</li><li><b>Darby</b> joug</li><li><b>LSG</b> joug</li><li><b>NBS</b> joug</li></ul></article></div>
-</article>
-<div class="divider" aria-hidden="true"><span>◆</span></div>
-<article class="section reveal" id="commentateurs">
-<header class="sec-head"><p class="kicker">Perspective MacArthur</p><h2 class="sec-title">Apports des commentateurs</h2><p class="ref">Matthieu 11</p></header>
-<div class="grille"><div class="grille__tete"><p class="lead">Matthieu 11 marque le passage des preuves de la royauté de Christ (chapitres 1 à 10) à l'examen des réponses humaines qu'il suscite : le doute sincère d'un croyant éprouvé, la critique stérile d'une génération rebelle, l'indifférence coupable des villes privilégiées, et enfin l'invitation souveraine et personnelle du Fils de Dieu au salut (2285 à 2289).</p></div><aside class="grille__marge grille__marge--collante"><nav class="sommaire" aria-label="Dans cette section"><p class="sommaire__titre">Dans cette section</p><ol><li><a href="#t1-matthieu-11-1-6-le-doute-sincere-de-jean-baptiste-et-la-reponse-des-uvres-du-messie"><span class="sommaire__ref">Matthieu 11.1-⁠6</span><span class="sommaire__lib">Le doute sincère de Jean-Baptiste et la réponse des œuvres du Messie</span></a></li><li><a href="#t2-matthieu-11-7-15-la-vraie-grandeur-de-jean-et-la-superiorite-du-royaume"><span class="sommaire__ref">Matthieu 11.7-⁠15</span><span class="sommaire__lib">La vraie grandeur de Jean et la supériorité du royaume</span></a></li><li><a href="#t3-matthieu-11-16-24-la-critique-sterile-et-l-indifference-plus-coupable-que-sodome"><span class="sommaire__ref">Matthieu 11.16-⁠24</span><span class="sommaire__lib">La critique stérile et l'indifférence plus coupable que Sodome</span></a></li><li><a href="#t4-matthieu-11-25-30-l-invitation-personnelle-de-jesus-au-repos-du-salut"><span class="sommaire__ref">Matthieu 11.25-⁠30</span><span class="sommaire__lib">L'invitation personnelle de Jésus au repos du salut</span></a></li></ol></nav><details class="sources"><summary><span class="sources__niveau">Niveau 1</span>Sources de l'exposition : cinq sermons Grace to You</summary><div class="sources__corps"><p>Niveau 1 : sermons Grace to You sur Matthieu 11 (2285 à 2289) et introduction de la MacArthur Study Bible</p><div class="table-wrap"><table class="mots"><thead><tr><th scope="col">Code</th><th scope="col">Sermon</th><th scope="col">Passage</th></tr></thead><tbody><tr><th scope="row"><span class="mot-fr">2285</span></th><td><a href="https://www.gty.org/sermons/2285" target="_blank" rel="noopener">Solving the Problem of Doubt</a></td><td>Mt 11.1-⁠6</td></tr><tr><th scope="row"><span class="mot-fr">2286</span></th><td><a href="https://www.gty.org/sermons/2286" target="_blank" rel="noopener">True Greatness</a></td><td>Mt 11.7-⁠15</td></tr><tr><th scope="row"><span class="mot-fr">2287</span></th><td><a href="https://www.gty.org/sermons/2287" target="_blank" rel="noopener">Treating Christ with Criticism and Indifference</a></td><td>Mt 11.16-⁠24</td></tr><tr><th scope="row"><span class="mot-fr">2288</span></th><td><a href="https://www.gty.org/sermons/2288" target="_blank" rel="noopener">Jesus' Personal Invitation, Part 1</a></td><td>Mt 11.25-⁠26</td></tr><tr><th scope="row"><span class="mot-fr">2289</span></th><td><a href="https://www.gty.org/sermons/2289" target="_blank" rel="noopener">Jesus' Personal Invitation, Part 2</a></td><td>Mt 11.27-⁠30</td></tr></tbody></table></div></div></details></aside><div class="grille__texte"><div class="body"><h3 class="intertitre" id="t1-matthieu-11-1-6-le-doute-sincere-de-jean-baptiste-et-la-reponse-des-uvres-du-messie"><span class="intertitre__ref">Matthieu 11.1-⁠6</span>Le doute sincère de Jean-Baptiste et la réponse des œuvres du Messie</h3><p>Dans le sermon 2285, MacArthur observe que le doute, dans le Nouveau Testament, apparaît presque toujours comme une lutte propre aux croyants (les disciples de peu de foi, Mt 28.17; Lc 12.29; Jc 1.6-⁠8) plutôt qu'aux incrédules endurcis. Après l'envoi des Douze (11.1), Jésus poursuit seul en Galilée son double ministère d'enseignement expositif dans les synagogues et de proclamation publique. Depuis le cachot souterrain de Machéronte, Jean-Baptiste envoie ses disciples poser une question messianique précise : « Es-tu celui qui doit venir » (<i>ho erchomenos</i>, titre du Messie d'après Psaume 40.8 [40.7 angl.] et Psaume 118.26) « ou devons-nous en attendre un autre? » (11.3; 2285). MacArthur identifie quatre causes à la perplexité de Jean, communes à tous les croyants : des circonstances éprouvantes après plus d'un an de cachot, l'influence des attentes populaires juives d'un Messie politique, une révélation encore incomplète reçue de seconde main, et des attentes non réalisées quant au jugement immédiat par le feu qu'il avait lui-même prêché (Mt 3.11-⁠12; 2285). Loin de blâmer la sincérité de Jean, Jésus répond en accomplissant sur-le-champ des guérisons devant ses envoyés (Luc 7.21) et en le renvoyant aux signes du royaume annoncés par Ésaïe 35 et 61 (11.4-⁠5), avant un doux avertissement sous forme de béatitude (11.6) : ne pas tomber dans le piège (<i>skandalizō</i>) du doute. Le fait que les disciples de Jean viennent ensuite annoncer sa mort à Jésus (14.12) confirme selon MacArthur que le doute de Jean fut apaisé (2285).</p><h3 class="intertitre" id="t2-matthieu-11-7-15-la-vraie-grandeur-de-jean-et-la-superiorite-du-royaume"><span class="intertitre__ref">Matthieu 11.7-⁠15</span>La vraie grandeur de Jean et la supériorité du royaume</h3><p>Le sermon 2286 montre que Jésus protège immédiatement la réputation de Jean devant la foule dès le départ de ses envoyés : le doute avoué de Jean ne révèle aucune faiblesse servile, mais au contraire l'humilité d'un homme qui va droit au Seigneur. Jésus fonde la grandeur humaine sans égale de Jean (« parmi ceux qui sont nés de femmes », expression d'humanité héritée de Job 14.1 et 15.14) sur trois piliers : son caractère personnel (humilité pour surmonter sa faiblesse, convictions inébranlables face au roseau agité des opportunistes, renoncement radical opposé aux courtisans vêtus d'habits précieux dans les palais royaux, 11.7-⁠8), son appel privilégié comme « plus qu’un prophète » qui accomplit lui-même Malachie 3.1 en préparant la voie devant la face du Messie (11.9-⁠10), et sa place décisive comme point culminant de toute la Loi et des Prophètes (11.12-⁠14; 2286). Sur le verset 12, MacArthur expose les deux voix possibles de <i>biazetai</i> (passive : le royaume subit la violence de ses ennemis; réfléchie : le royaume avance vigoureusement et des personnes résolues s'en emparent) et retient la lecture réfléchie à la lumière du parallèle de Luc 16.16, y voyant l'élan décisif requis pour rompre avec le péché et entrer par la porte étroite (2286). Au verset 14, il explique l'offre conditionnelle « si vous voulez le comprendre, c’est lui qui est l’Elie qui devait venir » : Jean est venu dans l'esprit et la puissance d'Élie (Lc 1.17; Jn 1.21) et aurait accompli Malachie 4.5 si Israël avait accueilli le Roi; devant le rejet de la nation, le royaume terrestre millénaire est différé et un précurseur de type Élie viendra encore avant le retour du Roi (MacArthur renvoie aux deux témoins d'Apocalypse 11; 2286). Mais le sommet du passage est le contraste du verset 11b : si grand que soit Jean dans l'ordre humain et prophétique, « le plus petit dans le royaume des cieux est plus grand que lui », car la véritable grandeur n'appartient pas au mérite humain mais à l'appartenance au royaume spirituel de Dieu (2286).</p><h3 class="intertitre" id="t3-matthieu-11-16-24-la-critique-sterile-et-l-indifference-plus-coupable-que-sodome"><span class="intertitre__ref">Matthieu 11.16-⁠24</span>La critique stérile et l'indifférence plus coupable que Sodome</h3><p>Dans le sermon 2287, MacArthur relie les deux volets de 11.16-⁠24 comme deux visages de l'incrédulité : ce que les hommes font (la critique obstinée, 11.16-⁠19) et ce qu'ils ne font pas (l'indifférence, 11.20-⁠24). Usant de la formule rabbinique habituelle du Midrash (« A qui comparerai-je cette génération? »), Jésus compare ses contemporains à des enfants boudeurs sur la place publique qui refusent autant le jeu joyeux du mariage que le jeu grave des funérailles (11.16-⁠17). Jean est venu dans l'austérité du deuil et ils l'ont taxé de démon; le Fils de l'homme est venu dans la proximité joyeuse de la vie quotidienne et ils l'ont traité de glouton, de buveur et d'ami des publicains et des pécheurs (11.18-⁠19; 2287). Le proverbe final tranche avec calme : la sagesse divine est justifiée par ses œuvres, c'est-à-dire par les vies transformées qu'elle produit (2287). Puis une rupture saisissante survient au verset 20 : la douceur cède place à la colère sainte contre Chorazin, Bethsaïda et Capernaüm, qui ont vu le plus grand nombre de miracles sans se repentir. MacArthur insiste sur deux doctrines majeures qui se dégagent de ces malédictions : l'indifférence passive devant la lumière de Christ suffit à condamner, et la responsabilité croît avec le privilège spirituel, établissant des degrés de châtiment dans le jugement final du grand trône blanc (11.22, 24; 2287). Les cités païennes de Tyr, de Sidon et même de Sodome auraient réagi avec repentance devant de telles œuvres; ainsi la respectabilité religieuse et l'autosuffisance indifférente de Capernaüm attirent un jugement plus sévère que l'immoralité notoire de Sodome (2287).</p><h3 class="intertitre" id="t4-matthieu-11-25-30-l-invitation-personnelle-de-jesus-au-repos-du-salut"><span class="intertitre__ref">Matthieu 11.25-⁠30</span>L'invitation personnelle de Jésus au repos du salut</h3><p>Les sermons 2288 et 2289 exposent 11.25-⁠30 comme l'un des plus beaux appels au salut de toute l'Écriture, juxtaposé immédiatement aux oracles de jugement pour révéler tout à la fois la justice et la miséricorde de Dieu. MacArthur définit d'abord le « repos » promis aux versets 28 et 29 (<i>anapauō</i>) par une étude détaillée d'Hébreux 3.7-⁠4.11 et d'Ésaïe 57.15 : il s'agit du repos du salut, où le pécheur cesse ses œuvres propres pour trouver paix avec Dieu, assurance présente, repos du royaume et repos éternel (2288). Jésus commence par louer le Père, « Seigneur du ciel et de la terre », reconnaissant que même le rejet massif de la nation ne met jamais en échec le dessein souverain de Dieu (11.25-⁠26; 2288). De l'ensemble 11.25-⁠30, MacArthur dégage cinq éléments indissociables de tout véritable appel au salut : (1) l'humilité et la dépendance totale des « enfants » (<i>nēpiois</i>, nourrissons sans ressources propres), opposée à l'orgueil intellectuel et religieux des « sages et intelligents » que Dieu ferme dans leur endurcissement (11.25-⁠26; 2288, 2289); (2) la révélation souveraine, car toute la connaissance de Dieu est enfermée dans la communion exclusive du Père et du Fils (« Toutes choses m’ont été données par mon Père », affirmant sa pleine divinité) et n'est reçue que par celui à qui le Fils choisit de la révéler (11.27; 2289); (3) la repentance, exprimée par ceux qui s'épuisent en vains efforts (<i>kopiōntes</i>) et ploient sous le fardeau du péché et des règles pharisiennes (<i>pephortismenoi</i>) et s'en détournent vers Christ (11.28; 2289); (4) la foi personnelle dont Christ seul est l'objet (« Venez à moi », synonyme de croire comme en Jean 6.35; 2288, 2289); (5) la soumission obéissante à la seigneurie du Roi en prenant son joug et en devenant son disciple (<i>mathete</i>, 11.29-⁠30), un joug doux et un fardeau léger parce que Christ lui-même est doux et humble de cœur, écho direct de Jérémie 6.16 (2289).</p></div><p class="marge__titre">Indices du texte</p><ul class="points"><li><b>Matthieu 11.4-⁠5.</b> Pour dissiper le doute de Jean-Baptiste, Jésus n'invoque pas un argument abstrait mais les œuvres messianiques présentes (« ce que vous entendez et ce que vous voyez »), formulées dans le vocabulaire même d'Ésaïe 35.5-⁠6 et 61.1.</li><li><b>Matthieu 11.10-⁠14.</b> La citation de Malachie 3.1 (11.10), le parfait <i>egēgertai</i> sur la stature unique de Jean (11.11), le constat que « tous les prophètes et la loi ont prophétisé jusqu’à Jean » (11.13) et la condition « si vous voulez le comprendre » (11.14) situent Jean exactement à la charnière de l'ancienne alliance et du royaume.</li><li><b>Matthieu 11.18-⁠19.</b> La symétrie exacte entre « Jean est venu, ne mangeant ni ne buvant » et « Le Fils de l’homme est venu, mangeant et buvant » expose la mauvaise foi de critiques qui condamnent deux attitudes diamétralement opposées.</li><li><b>Matthieu 11.20-⁠24.</b> La cause explicite du jugement (« parce qu’elles ne s’étaient pas repenties », 11.20) et la double répétition du comparatif « moins rigoureusement » (<i>anektoteron</i>, 11.22, 24) fondent textuellement la gravité de l'indifférence et les degrés de châtiment au jour du jugement.</li><li><b>Matthieu 11.25-⁠27.</b> La louange adressée au « Père, Seigneur du ciel et de la terre » (11.25), le motif « tu l’as voulu ainsi » (11.26) et la double négation exclusive « personne ne connaît... si ce n’est... et celui à qui le Fils veut le révéler » (11.27) unissent étroitement la souveraineté du Père et la pleine divinité révélatrice du Fils.</li><li><b>Matthieu 11.28-⁠30.</b> L'enchaînement immédiat entre l'offre ouverte « Venez à moi, vous tous qui êtes fatigués et chargés, et je vous donnerai du repos » (11.28) et les impératifs « Prenez mon joug sur vous et recevez mes instructions » (11.29) lie directement la promesse du repos à la soumission personnelle au Christ.</li></ul></div></div>
-</article>
-<div class="divider" aria-hidden="true"><span>◆</span></div>
-<article class="section reveal" id="renvois">
-<header class="sec-head"><p class="kicker">Échos bibliques</p><h2 class="sec-title">Renvois et passages parallèles</h2><p class="ref">Huit passages</p></header>
-<p class="lead">Huit passages éclairent le texte.</p><div class="renvois"><article class="renvoi"><div class="renvoi__head"><span class="renvoi__ref">Luc 7.18-⁠35</span><span class="renvoi__tag">Parallèle direct</span></div><p class="renvoi__desc">Luc rapporte la même ambassade de Jean-Baptiste, l'éloge du précurseur et la parabole des enfants sur la place publique, en précisant deux détails précieux : Jean envoie deux disciples juste après la résurrection du fils de la veuve de Naïn (7.11-⁠18) et Jésus accomplit immédiatement plusieurs guérisons devant eux sur-le-champ avant de leur répondre (7.21; 2285).</p></article><article class="renvoi"><div class="renvoi__head"><span class="renvoi__ref">Ésaïe 35.5-⁠6 et 61.1</span><span class="renvoi__tag">Citation ou allusion</span></div><p class="renvoi__desc">En Matthieu 11.5, Jésus résume en grec sous forme composite les signes messianiques annoncés dans l'hébreu massorétique et la Septante d'Ésaïe 35.5-⁠6 (aveugles, boiteux, sourds) et d'Ésaïe 61.1 (la bonne nouvelle annoncée aux pauvres), en y ajoutant la purification des lépreux et la résurrection des morts. Dans leur contexte prophétique, ces oracles annoncent la délivrance messianique du royaume; Jésus les emploie comme preuves authentifiant son identité devant le doute de Jean (2285).</p></article><article class="renvoi"><div class="renvoi__head"><span class="renvoi__ref">Malachie 3.1</span><span class="renvoi__tag">Citation ou allusion</span></div><p class="renvoi__desc">Matthieu 11.10 cite Malachie 3.1 dans une forme grecque propre à l'évangéliste (parallèle à Marc 1.2 et Luc 7.27) : alors que l'hébreu massorétique et la Septante font dire à l'Éternel « devant moi », la citation change le pronom en deuxième personne (« devant ta face, Pour préparer ton chemin devant toi »), faisant du Père celui qui s'adresse au Fils. Dans son contexte source, Malachie annonce le messager qui précède la venue du Seigneur lui-même; Jésus applique l'oracle à Jean-Baptiste comme son propre précurseur divinement annoncé (2286).</p></article><article class="renvoi"><div class="renvoi__head"><span class="renvoi__ref">Malachie 4.5 (TM 3.23)</span><span class="renvoi__tag">Citation ou allusion</span></div><p class="renvoi__desc">Matthieu 11.14 fait allusion en grec à la promesse de l'hébreu massorétique et de la Septante de Malachie 4.5 (3.23 dans le texte massorétique) annonçant la venue d'Élie avant le jour de l'Éternel. Selon MacArthur, Jésus confirme que Jean est venu dans l'esprit et la puissance d'Élie (Luc 1.17; Jean 1.21) et aurait accompli cette prophétie si Israël avait reçu le Messie, le refus national reportant cet accomplissement eschatologique avant le retour du Roi (2286).</p></article><article class="renvoi"><div class="renvoi__head"><span class="renvoi__ref">Ésaïe 14.13-⁠15</span><span class="renvoi__tag">Arrière-plan AT</span></div><p class="renvoi__desc">L'apostrophe à Capernaüm en Matthieu 11.23 (« seras-tu élevée jusqu’au ciel? Non. Tu seras abaissée jusqu’au séjour des morts ») reprend l'imagerie prophétique de la chute du roi orgueilleux de Babylone en Ésaïe 14.13-⁠15, transposée à une ville juive gonflée de ses privilèges spirituels.</p></article><article class="renvoi"><div class="renvoi__head"><span class="renvoi__ref">Hébreux 3.7-⁠4.11</span><span class="renvoi__tag">Lien thématique</span></div><p class="renvoi__desc">L'épître aux Hébreux développe la théologie vétérotestamentaire du « repos » de Dieu (Psaume 95) dans lequel les incrédules n'entrent pas à cause de l'incrédulité, mais où entrent ceux qui croient et cessent leurs propres œuvres (4.3, 10) : c'est le passage central que MacArthur examine pour définir le repos du salut promis en Matthieu 11.28-⁠29 (2288).</p></article><article class="renvoi"><div class="renvoi__head"><span class="renvoi__ref">Jérémie 6.16</span><span class="renvoi__tag">Citation ou allusion</span></div><p class="renvoi__desc">La promesse « vous trouverez le repos pour vos âmes » (11.29) reprend l'appel prophétique de Jérémie 6.16 dans une forme grecque fidèle à l'hébreu massorétique, qui promet du repos aux âmes (alors que la Septante porte <i>hagnismon</i>, « purification »). Dans Jérémie, Israël refusait le bon chemin proposé par Dieu; MacArthur relève le même refus tragique chez les contemporains de Jésus dès le chapitre 12 (2289).</p></article><article class="renvoi"><div class="renvoi__head"><span class="renvoi__ref">Matthieu 23.4 et Actes 15.10</span><span class="renvoi__tag">Lien thématique</span></div><p class="renvoi__desc">Jésus dénoncera les « fardeaux pesants » que les scribes et pharisiens lient sur les épaules des hommes (23.4), et Pierre qualifiera ce légalisme en Actes 15.10 de joug que ni leurs pères ni les disciples n'ont pu porter, éclairant directement l'opposition entre les âmes « chargées » (11.28) et le joug doux de Christ (11.29-⁠30; 2289).</p></article></div>
-</article>
-<div class="divider" aria-hidden="true"><span>◆</span></div>
-<article class="section reveal" id="themes">
-<header class="sec-head"><p class="kicker">Doctrine</p><h2 class="sec-title">Thèmes théologiques</h2><p class="ref">Quatre axes</p></header>
-<p class="lead">Pour chaque thème, ce que le texte affirme, puis ce qu'il demande à l'assemblée.</p><div class="themes"><section class="theme"><h3 class="theme__title">L'authentification du Messie face au doute du croyant</h3><div class="theme__grid"><div class="theme__part"><p class="theme__label">Dans le texte</p><p>Devant la question de Jean emprisonné (« Es-tu celui qui doit venir, ou devons-nous en attendre un autre? », 11.3), Jésus renvoie aux œuvres messianiques accomplies sous les yeux des témoins (11.4-⁠5), prononce une béatitude pour celui qui ne trébuche pas à son sujet (11.6) et rend hommage à la grandeur unique de son précurseur (11.7-⁠15).</p></div><div class="theme__part"><p class="theme__label">Ancrage doctrinal</p><p>Christologie et sotériologie : authentification historique du Messie par ses œuvres prophétiques et fidélité de Dieu envers les croyants éprouvés par le doute (<i>Biblical Doctrine</i>; 2285, 2286).</p></div><div class="theme__part"><p class="theme__label">Révélation progressive</p><p>Jean-Baptiste clôt la ligne de la Loi et des Prophètes (11.13) qui attendaient la venue du Messie sans toujours en distinguer les deux avènements (1 Pierre 1.10-⁠11); Jésus montre que les signes de grâce d'Ésaïe 35 et 61 inaugurent sa venue avant le jugement final, et la révélation apostolique ultérieure éclairera pleinement la grandeur supérieure de l'ère de la nouvelle alliance (11.11).</p></div><div class="theme__part theme__part--app"><p class="theme__label">Pour votre assemblée</p><p>Le croyant accablé par l'épreuve ou par des attentes déçues n'est pas rejeté par le Seigneur, mais appelé à porter ses questions directement à Christ et à nourrir sa foi par la révélation objective de l'Écriture plutôt que par ses circonstances.</p></div></div></section><section class="theme"><h3 class="theme__title">La responsabilité devant la lumière et les degrés de jugement</h3><div class="theme__grid"><div class="theme__part"><p class="theme__label">Dans le texte</p><p>Jésus expose la mauvaise foi d'une génération qui rejette autant l'austérité de Jean que la proximité du Fils de l'homme (11.16-⁠19), puis prononce des malédictions sur Chorazin, Bethsaïda et Capernaüm « parce qu’elles ne s’étaient pas repenties » (11.20), affirmant qu'au jour du jugement Tyr, Sidon et Sodome « seront traitées moins rigoureusement » qu'elles (11.22, 24).</p></div><div class="theme__part"><p class="theme__label">Ancrage doctrinal</p><p>Eschatologie et théologie propre : justice rétributive de Dieu, culpabilité aggravée par le privilège spirituel et degrés de châtiment conscient éternel au jugement final (<i>Biblical Doctrine</i>; 2287).</p></div><div class="theme__part"><p class="theme__label">Révélation progressive</p><p>L'Ancien Testament avait déjà manifesté la colère de Dieu sur Sodome, Tyr et Sidon; la venue incarnée du Fils de Dieu en Galilée élève la responsabilité humaine à un niveau inédit, principe que confirmera l'épître aux Hébreux (10.26-⁠29) face au rejet de la lumière évangélique.</p></div><div class="theme__part theme__part--app"><p class="theme__label">Pour votre assemblée</p><p>L'indifférence polie d'un auditeur familier de l'Évangile n'est pas une neutralité inoffensive : entendre souvent la Parole de Christ sans se repentir aggrave la condamnation bien davantage que l'ignorance des pécheurs les plus notoires.</p></div></div></section><section class="theme"><h3 class="theme__title">La souveraineté du Père et la pleine divinité révélatrice du Fils</h3><div class="theme__grid"><div class="theme__part"><p class="theme__label">Dans le texte</p><p>Jésus loue le « Père, Seigneur du ciel et de la terre » d'avoir caché ces choses aux sages et aux intelligents et de les avoir révélées aux enfants selon sa volonté (11.25-⁠26), puis déclare : « Toutes choses m’ont été données par mon Père, et personne ne connaît le Fils, si ce n’est le Père; personne non plus ne connaît le Père, si ce n’est le Fils et celui à qui le Fils veut le révéler » (11.27).</p></div><div class="theme__part"><p class="theme__label">Ancrage doctrinal</p><p>Théologie propre, christologie et sotériologie : souveraineté absolue de Dieu, élection inconditionnelle, égalité ontologique et connaissance trinitaire mutuelle du Père et du Fils, et révélation salvatrice souveraine (<i>Biblical Doctrine</i>; 2288, 2289).</p></div><div class="theme__part"><p class="theme__label">Révélation progressive</p><p>L'Ancien Testament proclamait déjà que le Dieu très-haut habite avec l'esprit contrit et humble (Ésaïe 57.15); Matthieu 11.27 franchit un sommet christologique en dévoilant l'unicité filiale (« mon Père ») et la médiation exclusive du Fils, thèmes que l'Évangile de Jean (1.18; 10.30) et Paul (1 Corinthiens 1-⁠2) développeront pleinement.</p></div><div class="theme__part theme__part--app"><p class="theme__label">Pour votre assemblée</p><p>L'annonce de l'Évangile repose sur une confiance paisible dans la souveraineté de Dieu : personne ne pénètre dans le royaume par son orgueil intellectuel, mais le cœur brisé qui renonce à ses propres ressources reçoit du Fils la connaissance vraie du Père.</p></div></div></section><section class="theme"><h3 class="theme__title">Le repos du salut et la soumission au joug doux de Christ</h3><div class="theme__grid"><div class="theme__part"><p class="theme__label">Dans le texte</p><p>Jésus appelle : « Venez à moi, vous tous qui êtes fatigués et chargés, et je vous donnerai du repos. Prenez mon joug sur vous et recevez mes instructions, car je suis doux et humble de cœur; et vous trouverez le repos pour vos âmes. Car mon joug est doux, et mon fardeau léger » (11.28-⁠30).</p></div><div class="theme__part"><p class="theme__label">Ancrage doctrinal</p><p>Sotériologie : justification par la foi seule libérant du légalisme et salut sous la seigneurie de Christ (<i>Lordship salvation</i>), unissant repentance, foi personnelle et soumission obéissante (<i>Biblical Doctrine</i>; <i>The Gospel According to Jesus</i>; 2288, 2289).</p></div><div class="theme__part"><p class="theme__label">Révélation progressive</p><p>Reprenant la promesse de repos des âmes de Jérémie 6.16 et l'attente juive du repos messianique, Jésus s'offre lui-même comme le lieu et l'auteur de ce repos, réalité que l'épître aux Hébreux (3.7-⁠4.11) reliera à la cessation des œuvres mortes et à l'entrée dans le repos éternel.</p></div><div class="theme__part theme__part--app"><p class="theme__label">Pour votre assemblée</p><p>Le repos promis par Jésus n'est pas l'absence d'obéissance ni un fardeau supplémentaire à porter par ses propres forces : c'est la libération accordée par la grâce à celui qui, uni à un Maître doux et humble, apprend de lui et marche dans sa volonté.</p></div></div></section></div>
-</article>
-<div class="divider" aria-hidden="true"><span>◆</span></div>
-<article class="section section--conclusion reveal" id="reflexion">
-<header class="sec-head"><p class="kicker">Vers la chaire</p><h2 class="sec-title">Pistes de réflexion</h2><p class="ref">Six questions</p></header>
-<p class="lead">Non des réponses toutes faites, mais les tensions que la prédication devra tenir.</p><ol class="questions"><li>Comment présenterez-vous le doute de Jean-Baptiste en prison (11.2-⁠6) afin de réconforter les croyants éprouvés sans banaliser le piège spirituel contre lequel Jésus met en garde au verset 6?</li><li>En Matthieu 11.11, Jésus place le plus petit dans le royaume des cieux au-dessus du plus grand prophète de l'ancienne alliance : quels privilèges concrets du salut en Christ votre assemblée risque-t-elle de tenir pour acquis?</li><li>Comment aiderez-vous vos auditeurs à déceler chez eux l'esprit critique des enfants sur la place publique (11.16-⁠19), qui trouve toujours un prétexte pour refuser l'appel de Dieu quelle que soit la manière dont la vérité est annoncée?</li><li>Les malédictions sur Chorazin, Bethsaïda et Capernaüm (11.20-⁠24) visent non des villes hostiles mais des villes indifférentes : comment avertirez-vous avec gravité et compassion les personnes habituées aux cultes qui n'ont jamais franchi le pas de la repentance?</li><li>Matthieu 11.25-⁠28 réunit en quatre versets l'action souveraine du Père et du Fils qui cachent et révèlent (11.25-⁠27) et l'appel universel « Venez à moi, vous tous » (11.28) : votre prédication tient-elle ensemble ces deux vérités sans émousser l'une au profit de l'autre?</li><li>L'invitation de 11.28-⁠30 est souvent réduite au seul verset 28 comme promesse de soulagement émotionnel : comment montrerez-vous que le repos de l'âme est inséparable du joug et de l'instruction du Christ au verset 29, sans transformer l'Évangile en nouveau légalisme?</li></ol>
-</article>
+  <main class="ev-main" id="contenu" tabindex="-1">
+    <section class="hero" id="hero">
+      <p class="hero__kicker">Recherche · <span class="nw">Matthieu 11</span></p>
+      <h1 class="hero__title">Doute, jugement et appel au repos du Roi</h1>
+      <p class="hero__verse"><span class="q">«</span> Venez à moi, vous tous qui êtes fatigués et chargés, et je vous donnerai du repos. <span class="q">»</span></p>
+      <p class="hero__ref">Matthieu 11.28 · NEG79</p>
+      <p class="hero__meta">Recherche exégétique · Série : L'Évangile selon Matthieu · 5 décembre 2026 · André-Guy Bruneau</p>
+      <div class="hero__actions">
+        <a class="ev-btn ev-btn--primary ev-btn--compact" href="#contexte">Commencer la lecture</a>
+        <a class="ev-btn ev-btn--compact" href="../index.html">Portail de Matthieu</a>
+        <a class="ev-btn ev-btn--compact" href="Recherche-MacArthur-Matthieu-11.pdf" target="_blank" rel="noopener">Version PDF</a>
+        <a class="ev-btn ev-btn--compact" href="Recherche-MacArthur-Matthieu-11.md">Markdown</a>
+      </div>
+    </section>
 
-</main>
+<article class="section" id="contexte" tabindex="-1">
+  <header class="sec-head">
+    <p class="kicker"><span class="sec-num">01</span>Le passage</p>
+    <h2 class="sec-title">Contexte du passage</h2>
+    <p class="ref">Matthieu 11</p>
+  </header>
+  <p class="lead">Après dix chapitres consacrés à accumuler les preuves de la messianité de Jésus, Matthieu 11 ouvre le grand tournant des réactions humaines face au Roi : du doute sincère de Jean-Baptiste à la critique stérile et à l'indifférence des villes de Galilée, jusqu'à l'invitation souveraine adressée aux âmes fatiguées et chargées (2285, 2287, 2288).</p><details class="ev-passage-box" data-view="flow">
+  <summary>
+    <span class="ev-passage-box__ref">Texte du passage · Matthieu 11.1-30</span>
+    <span class="ev-passage-box__meta">30 versets · NEG79</span>
+  </summary>
+  <div class="ev-passage-box__body">
+    <div class="ev-passage-box__tools" role="group" aria-label="Mode d'affichage des versets">
+      <button class="ev-chip" type="button" data-ev-passage-view="flow" aria-pressed="true">Lecture continue</button>
+      <button class="ev-chip" type="button" data-ev-passage-view="list" aria-pressed="false">Verset par verset</button>
+    </div>
+    <div class="ev-passage-box__scroll" tabindex="0" aria-label="Texte biblique du passage">
+      <p class="ev-passage__flow"><span class="ev-passage__v"><sup class="ev-vnum">1</sup>Lorsque Jésus eut achevé de donner ses instructions à ses douze disciples, il partit de là, pour enseigner et prêcher dans les villes du pays.</span><span class="ev-passage__v"><sup class="ev-vnum">2</sup>Jean, ayant entendu parler dans sa prison des œuvres du Christ, lui fit dire par ses disciples:</span><span class="ev-passage__v"><sup class="ev-vnum">3</sup>Es-tu celui qui doit venir, ou devons-nous en attendre un autre?</span><span class="ev-passage__v"><sup class="ev-vnum">4</sup>Jésus leur répondit: Allez rapporter à Jean ce que vous entendez et ce que vous voyez:</span><span class="ev-passage__v"><sup class="ev-vnum">5</sup>les aveugles voient, les boiteux marchent, les lépreux sont purifiés, les sourds entendent, les morts ressuscitent, et la bonne nouvelle est annoncée aux pauvres.</span><span class="ev-passage__v"><sup class="ev-vnum">6</sup>Heureux celui pour qui je ne serai pas une occasion de chute!</span><span class="ev-passage__v"><sup class="ev-vnum">7</sup>Comme ils s’en allaient, Jésus se mit à dire à la foule, au sujet de Jean: Qu’êtes-vous allés voir au désert? un roseau agité par le vent?</span><span class="ev-passage__v"><sup class="ev-vnum">8</sup>Mais, qu’êtes-vous allés voir? un homme vêtu d’habits précieux? Voici, ceux qui portent des habits précieux sont dans les maisons des rois.</span><span class="ev-passage__v"><sup class="ev-vnum">9</sup>Qu’êtes-vous donc allés voir? un prophète? Oui, vous dis-je, et plus qu’un prophète.</span><span class="ev-passage__v"><sup class="ev-vnum">10</sup>Car c’est celui dont il est écrit: Voici, j’envoie mon messager devant ta face, Pour préparer ton chemin devant toi.</span><span class="ev-passage__v"><sup class="ev-vnum">11</sup>Je vous le dis en vérité, parmi ceux qui sont nés de femmes, il n’en a point paru de plus grand que Jean-Baptiste. Cependant, le plus petit dans le royaume des cieux est plus grand que lui.</span><span class="ev-passage__v"><sup class="ev-vnum">12</sup>Depuis le temps de Jean-Baptiste jusqu’à présent, le royaume des cieux est forcé, et ce sont les violents qui s’en s’emparent.</span><span class="ev-passage__v"><sup class="ev-vnum">13</sup>Car tous les prophètes et la loi ont prophétisé jusqu’à Jean;</span><span class="ev-passage__v"><sup class="ev-vnum">14</sup>et, si vous voulez le comprendre, c’est lui qui est l’Elie qui devait venir.</span><span class="ev-passage__v"><sup class="ev-vnum">15</sup>Que celui qui a des oreilles pour entendre entende.</span><span class="ev-passage__v"><sup class="ev-vnum">16</sup>A qui comparerai-je cette génération? Elle ressemble à des enfants assis dans des places publiques, et qui, s’adressant à d’autres enfants,</span><span class="ev-passage__v"><sup class="ev-vnum">17</sup>disent: Nous vous avons joué de la flûte, et vous n’avez pas dansé; nous avons chanté des complaintes, et vous ne vous êtes pas lamentés.</span><span class="ev-passage__v"><sup class="ev-vnum">18</sup>Car Jean est venu, ne mangeant ni ne buvant, et ils disent: Il a un démon.</span><span class="ev-passage__v"><sup class="ev-vnum">19</sup>Le Fils de l’homme est venu, mangeant et buvant, et ils disent: C’est un mangeur et un buveur, un ami des publicains et des gens de mauvaise vie. Mais la sagesse a été justifiée par ses œuvres.</span><span class="ev-passage__v"><sup class="ev-vnum">20</sup>Alors il se mit à faire des reproches aux villes dans lesquelles avaient eu lieu la plupart de ses miracles, parce qu’elles ne s’étaient pas repenties.</span><span class="ev-passage__v"><sup class="ev-vnum">21</sup>Malheur à toi, Chorazin! malheur à toi, Bethsaïda! car, si les miracles qui ont été faits au milieu de vous avaient été faits dans Tyr et dans Sidon, il y a longtemps qu’elles se seraient repenties, en prenant le sac et la cendre.</span><span class="ev-passage__v"><sup class="ev-vnum">22</sup>C’est pourquoi je vous le dis: au jour du jugement, Tyr et Sidon seront traitées moins rigoureusement que vous.</span><span class="ev-passage__v"><sup class="ev-vnum">23</sup>Et toi, Capernaüm, seras-tu élevée jusqu’au ciel? Non. Tu seras abaissée jusqu’au séjour des morts; car, si les miracles qui ont été faits au milieu de toi avaient été faits dans Sodome, elle subsisterait encore aujourd’hui.</span><span class="ev-passage__v"><sup class="ev-vnum">24</sup>C’est pourquoi je vous le dis: au jour du jugement, le pays de Sodome sera traité moins rigoureusement que toi.</span><span class="ev-passage__v"><sup class="ev-vnum">25</sup>En ce temps-là, Jésus prit la parole, et dit: Je te loue, Père, Seigneur du ciel et de la terre, de ce que tu as caché ces choses aux sages et aux intelligents, et de ce que tu les as révélées aux enfants.</span><span class="ev-passage__v"><sup class="ev-vnum">26</sup>Oui, Père, je te loue de ce que tu l’as voulu ainsi.</span><span class="ev-passage__v"><sup class="ev-vnum">27</sup>Toutes choses m’ont été données par mon Père, et personne ne connaît le Fils, si ce n’est le Père; personne non plus ne connaît le Père, si ce n’est le Fils et celui à qui le Fils veut le révéler.</span><span class="ev-passage__v"><sup class="ev-vnum">28</sup>Venez à moi, vous tous qui êtes fatigués et chargés, et je vous donnerai du repos.</span><span class="ev-passage__v"><sup class="ev-vnum">29</sup>Prenez mon joug sur vous et recevez mes instructions, car je suis doux et humble de cœur; et vous trouverez le repos pour vos âmes.</span><span class="ev-passage__v"><sup class="ev-vnum">30</sup>Car mon joug est doux, et mon fardeau léger.</span></p>
+    </div>
+  </div>
+</details><div class="body"><p>Selon l'introduction de la <i lang="en">MacArthur Study Bible</i>, l'auteur de l'Évangile est l'apôtre Matthieu, aussi appelé Lévi (9.9), ancien collecteur d'impôts devenu l'un des Douze (10.3), dont la paternité est unanimement attestée par l'Église primitive (Origène cité par Eusèbe, <i>Histoire ecclésiastique</i> 6.25). Rédigé en grec à une date précoce, avant la destruction du temple en 70 apr. J.-C. (certains commentateurs proposant dès 50 apr. J.-C.), le livre s'adresse d'abord à un auditoire juif, probablement hellénistique, comme en témoignent les plus de soixante citations prophétiques de l'Ancien Testament, les coutumes juives laissées sans explication, le titre « Fils de David » et l'expression « royaume des cieux » propre à Matthieu (<i lang="en">MacArthur Study Bible</i>).</p><p>Le genre littéraire est celui de l'Évangile narratif à forte charpente thématique : Matthieu organise la matière autour de cinq grands discours clos par une formule de transition récurrente, ici « Lorsque Jésus eut achevé de donner ses instructions à ses douze disciples » (11.1), qui ouvre la deuxième grande section narrative du livre (11.1-⁠12.50, intitulée <i lang="en">The Mission of the King</i> dans le plan de la <i lang="en">MacArthur Study Bible</i>). Conformément aux règles de ce genre, chaque scène, parole de jugement ou courte parabole (11.16-⁠17) se lit dans le dessein propre de Matthieu et en harmonie complémentaire avec le récit parallèle de Luc (Luc 7.18-⁠35; 10.13-⁠15, 21-⁠22), sans chercher une chronologie rigide (<i lang="en">MacArthur Study Bible</i>; 2285, 2288).</p><p>Les bornes du chapitre sont nettes : le verset 1 clôt l'envoi missionnaire des Douze (chapitre 10) et renvoie Jésus enseigner et prêcher seul dans les villes de Galilée, tandis que les chapitres 11 et 12 forment un diptyque qui recense toute la gamme des réponses à Christ (doute, critique et indifférence au chapitre 11; rejet, étonnement, blasphème et fascination au chapitre 12), chaque chapitre s'achevant sur un appel positif à la foi véritable (11.25-⁠30 et 12.46-⁠50; 2285, 2287, 2288).</p></div>
+</article>
+<div class="ev-divider" aria-hidden="true"><span>◆</span></div>
+<article class="section" id="arriere-plan" tabindex="-1">
+  <header class="sec-head">
+    <p class="kicker"><span class="sec-num">02</span>Monde du texte</p>
+    <h2 class="sec-title">Arrière-plan historique et culturel</h2>
+    <p class="ref">Matthieu 11</p>
+  </header>
+  <p class="lead">Le ministère de Jésus en Galilée atteint ici son point d'inflexion : la popularité initiale a fait place à une incompréhension croissante, alors même que les villes du bord nord du lac ont été témoins d'une profusion de miracles sans précédent (2287, 2288). Pendant que Jésus parcourt seul les villes galiléennes après l'envoi des Douze, son précurseur Jean-Baptiste croupit en prison depuis plus d'un an pour avoir publiquement dénoncé le mariage adultère d'Hérode Antipas avec la femme de son frère (2285). Selon les précisions géographiques relevées par MacArthur, Jean est détenu dans les cachots souterrains de la forteresse hérodienne de Machéronte, à l'est de la mer Morte, loin de la Galilée, mais avec un accès suffisant pour que ses disciples puissent lui rendre visite et suivre les œuvres de Jésus (2285, 2286).</p><div class="body"><p>L'attente messianique populaire du premier siècle éclaire à la fois la perplexité de Jean et la froideur de ses contemporains. Les Juifs attendaient généralement un Messie conquérant qui chasserait les Romains, rétablirait aussitôt la prospérité nationale et inaugurerait le jugement ardent annoncé par Jean lui-même (Matthieu 3.11-⁠12), précédé d'une lignée de figures prophétiques (2285). À l'opposé de l'austérité du désert et du vœu de naziréat à vie de Jean (vêtement grossier de poils de chameau, ceinture de cuir, sauterelles et miel sauvage), Jésus entre pleinement dans la vie sociale ordinaire, mangeant dans les maisons et fréquentant publicains et pécheurs, ce qui choque l'orgueil religieux des scribes et des pharisiens (2286, 2287).</p><p>Les lieux nommés aux versets 21 à 23 appartiennent au cœur du triangle évangélique de Galilée : Capernaüm, bourg de pêcheurs sur la rive nord du lac et quartier général du ministère de Jésus; Chorazin, petite localité sur les hauteurs à environ deux milles et demi au nord de Capernaüm; Bethsaïda, au nord-ouest dans la plaine de Génésareth, patrie de Philippe, d'André et de Pierre (2287). Leur privilège contraste avec les ports phéniciens païens de Tyr et de Sidon, associés au culte de Baal, à l'immoralité et à la traite d'Israélites dénoncés par les prophètes (Ésaïe 23; Ézéchiel 26-⁠28; Amos 1.9), ainsi qu'avec Sodome, symbole suprême de l'abomination et du jugement divin dans la mémoire juive (2287).</p></div><h3 class="marge__titre">Trois détails échappent au lecteur moderne.</h3><ul class="points"><li><b>Les jeux d'enfants sur l'agora (11.16-⁠17).</b> Au centre de chaque bourgade, la place publique (<i lang="el">agora</i>) accueillait les marchands les jours de marché et servait d'aire de jeu aux enfants. Ceux-ci imitaient les deux grandes processions publiques de la vie villageoise : le cortège joyeux du mariage, rythmé par les flûtes et les danses, et le cortège funèbre accompagné de pleureuses professionnelles et de coups portés sur la poitrine (2287). Le refus obstiné de certains enfants de jouer à l'un ou l'autre jeu illustre la mauvaise foi d'une génération impossible à satisfaire.</li><li><b>Le sac et la cendre (11.21).</b> Le sac désignait une toile sombre et rugueuse en poils de chameau ou de chèvre, portée en signe de deuil et d'humiliation, et s'accompagnait dans l'usage oriental du geste de répandre de la cendre sur soi ou de s'y asseoir (Job 42.6; Daniel 9.3; 2287). Associer cette marque extérieure de repentance sincère aux cités païennes de Tyr et de Sidon représentait une provocation cinglante pour l'autosatisfaction religieuse de la Galilée.</li><li><b>Le joug du maître (11.29-⁠30).</b> En Palestine, le joug de bois était taillé sur mesure par le charpentier pour épouser l'encolure des bœufs sans les blesser afin qu'ils tirent la charrue sous la conduite de leur maître (2289). Dans la pensée juive, l'image du joug désignait couramment la soumission d'un disciple à son maître, à la Torah et aux commandements (voir aussi Thayer sur <i lang="el">zygos</i> et la citation du Siracide relevée en 2289) : Jésus oppose son joug doux et léger au fardeau écrasant accumulé par les prescriptions pharisiennes (23.4; Actes 15.10).</li></ul>
+</article>
+<div class="ev-divider" aria-hidden="true"><span>◆</span></div>
+<article class="section" id="texte" tabindex="-1">
+  <header class="sec-head">
+    <p class="kicker"><span class="sec-num">03</span>Établir le texte</p>
+    <h2 class="sec-title">État du texte</h2>
+    <p class="ref">Matthieu 11</p>
+  </header>
+  <div class="grille grille--apparat"><div class="grille__tete"><p class="lead">Les variantes qui touchent le sens, la leçon que suit la NEG79 et leur portée, puis les témoins consultés et la numérotation.</p></div><div class="grille__texte"><h3 class="marge__titre">Variantes</h3><section class="variante"><h4 class="variante__ref">Matthieu 11.2</h4><dl class="rangs"><div><dt class="mot__label">Leçons</dt><dd><i lang="el">dia tōn mathētōn autou</i>, « par ses disciples » (SBLGNT, Nestle 1904, Westcott-Hort 1881, WH/NA27, Tischendorf 8e éd.) ou <i lang="el">duo tōn mathētōn autou</i>, « deux de ses disciples » (texte byzantin RP 2005, Église orthodoxe grecque 1904, Textus Receptus 1550 et 1894).</dd></div><div><dt class="mot__label">NEG79</dt><dd>« lui fit dire par ses disciples » : la NEG79 suit la leçon critique <i lang="el">dia</i> (comme LSG, Darby et NBS), tandis que la S21 (« Il envoya deux de ses disciples ») suit la leçon byzantine <i lang="el">duo</i>.</dd></div><div><dt class="mot__label">Portée</dt><dd class="rangs__portee">Aucun effet sur le sens historique : le récit parallèle de Luc 7.18-⁠19 précise de toute façon que Jean envoya « deux de ses disciples », texte sur lequel s'appuie également MacArthur (2285).</dd></div></dl></section><section class="variante"><h4 class="variante__ref">Matthieu 11.15</h4><dl class="rangs"><div><dt class="mot__label">Leçons</dt><dd><i lang="el">ho echōn ōta akouetō</i>, sans infinitif (SBLGNT, Nestle 1904, Westcott-Hort 1881, WH/NA27, NA28, Église orthodoxe grecque 1904, Tischendorf 8e éd.) ou <i lang="el">ho echōn ōta akouein akouetō</i>, avec <i lang="el">akouein</i> (Tregelles, texte byzantin RP 2005, Textus Receptus 1550 et 1894).</dd></div><div><dt class="mot__label">NEG79</dt><dd>« Que celui qui a des oreilles pour entendre entende. » La NEG79 (comme LSG, S21 et Darby) suit la formule longue avec « pour entendre »; la NBS (« Que celui qui a des oreilles entende ! ») reflète la leçon courte.</dd></div><div><dt class="mot__label">Portée</dt><dd class="rangs__portee">Variante purement stylistique d'une formule synoptique récurrente, sans incidence sur l'appel pressant à écouter avec foi.</dd></div></dl></section><section class="variante"><h4 class="variante__ref">Matthieu 11.19</h4><dl class="rangs"><div><dt class="mot__label">Leçons</dt><dd><i lang="el">apo tōn ergōn autēs</i>, « par ses œuvres » (SBLGNT, Nestle 1904, Westcott-Hort 1881, WH/NA27, Tischendorf 8e éd.) ou <i lang="el">apo tōn teknōn autēs</i>, « par ses enfants » (texte byzantin RP 2005, Église orthodoxe grecque 1904, Textus Receptus 1550 et 1894, conforme à Luc 7.35).</dd></div><div><dt class="mot__label">NEG79</dt><dd>« Mais la sagesse a été justifiée par ses œuvres. » La NEG79 suit la leçon critique <i lang="el">ergōn</i> (comme LSG et NBS); la S21 et la Darby traduisent « par ses enfants » (<i lang="el">teknōn</i>).</dd></div><div><dt class="mot__label">Portée</dt><dd class="rangs__portee">La leçon <i lang="el">ergōn</i> est retenue par les éditions critiques et par MacArthur (2287), qui note explicitement la différence avec « enfants » en Luc 7.35 : les deux expressions convergent, car la sagesse divine se trouve validée par ses fruits concrets dans la vie des croyants.</dd></div></dl></section><section class="variante"><h4 class="variante__ref">Matthieu 11.23</h4><dl class="rangs"><div><dt class="mot__label">Leçons</dt><dd>Question rhétorique <i lang="el">mē heōs ouranou hypsōthēsē?</i> (« seras-tu élevée jusqu’au ciel? » : SBLGNT, Nestle 1904, Westcott-Hort 1881, WH/NA27, Tischendorf 8e éd.) contre participe déclaratif <i lang="el">hē heōs tou ouranou hypsōtheisa</i> (« toi qui as été élevée jusqu’au ciel » : texte byzantin RP 2005, Église orthodoxe grecque 1904, Textus Receptus 1550 et 1894); second verbe : <i lang="el">katabēsē</i>, futur moyen « tu descendras » (SBLGNT, Nestle 1904, Westcott-Hort 1881, WH/NA27) contre <i lang="el">katabibasthēsē</i>, futur passif « tu seras abaissée » (Tischendorf 8e éd., texte byzantin RP 2005, Église orthodoxe grecque 1904, Textus Receptus 1550 et 1894).</dd></div><div><dt class="mot__label">NEG79</dt><dd>« Et toi, Capernaüm, seras-tu élevée jusqu’au ciel? Non. Tu seras abaissée jusqu’au séjour des morts » : la NEG79 suit la question rhétorique <i lang="el">mē ... hypsōthēsē</i> (comme LSG, S21 et NBS, alors que la Darby suit le participe « qui as été élevée ») et rend le second verbe au passif (« Tu seras abaissée »).</dd></div><div><dt class="mot__label">Portée</dt><dd class="rangs__portee">Dans les deux leçons, l'orgueil spirituel de Capernaüm est brisé par l'annonce de sa chute jusqu'au séjour des morts; MacArthur souligne le tour interrogatif de l'original qui détruit l'illusion d'autosuffisance de la ville (2287).</dd></div></dl></section></div><div class="grille__marge"><h3 class="marge__titre">Témoins consultés</h3><ul class="temoins" role="list"><li>grec : SBLGNT et son apparat critique (LogosBible/SBLGNT), vérifiés sur les 30 versets du chapitre 11 (14 versets annotés)</li><li>éditions grecques comparées sur Bible Hub (Nestle 1904, Westcott-Hort 1881, Westcott-Hort / NA27, texte byzantin RP 2005, Église orthodoxe grecque 1904, Tischendorf 8e éd., Textus Receptus de Scrivener 1894 et Stephanus 1550)</li><li>versions françaises NEG79, LSG, S21, Darby et NBS vérifiées verset par verset</li></ul><div class="encadre"><h3 class="marge__titre">Numérotation</h3><p>Aucun écart de numérotation entre la NEG79, le SBLGNT, les autres versions françaises comparées et les sermons de MacArthur : le chapitre 11 compte 30 versets dans tous les témoins.</p></div></div></div>
+</article>
+<div class="ev-divider" aria-hidden="true"><span>◆</span></div>
+<article class="section" id="structure" tabindex="-1">
+  <header class="sec-head">
+    <p class="kicker"><span class="sec-num">04</span>Lire le texte</p>
+    <h2 class="sec-title">Structure et grammaire</h2>
+    <p class="ref">Matthieu 11</p>
+  </header>
+  <div class="grille grille--apparat"><div class="grille__tete"><p class="lead">Le plan de la péricope, appuyé sur les marqueurs du texte, puis les observations grammaticales qui portent le sens.</p></div><div class="grille__texte"><h3 class="marge__titre">Plan de la péricope</h3><ol class="plan" role="list"><li><p class="plan__ref"><span>Matthieu</span> <span>11.1</span></p><div class="plan__corps"><p class="plan__titre">Transition narrative : fin du discours aux Douze et poursuite du ministère en Galilée</p><p class="plan__marqueur"><span class="mot__label">Marqueur</span> formule matthéenne de clôture de discours « Lorsque Jésus eut achevé » (<i lang="el">Kai egeneto hote etelesen ho Iēsous</i>), reliant le chapitre 10 à la section narrative 11-⁠12.</p></div></li><li><p class="plan__ref"><span>Matthieu</span> <span>11.2-⁠6</span></p><div class="plan__corps"><p class="plan__titre">Le doute de Jean-Baptiste en prison et la réponse messianique de Jésus</p><p class="plan__marqueur"><span class="mot__label">Marqueur</span> changement de sujet et de lieu (« Jean, ayant entendu parler dans sa prison », 11.2), question directe au verset 3 et béatitude finale d'avertissement (<i lang="el">makarios</i>, 11.6).</p></div></li><li><p class="plan__ref"><span>Matthieu</span> <span>11.7-⁠15</span></p><div class="plan__corps"><p class="plan__titre">Témoignage de Jésus sur la grandeur unique de Jean-Baptiste et le tournant du royaume</p><p class="plan__marqueur"><span class="mot__label">Marqueur</span> départ des envoyés (« Comme ils s’en allaient », 11.7), triple question rhétorique « Qu’êtes-vous allés voir? » (11.7-⁠9), formule solennelle « Je vous le dis en vérité » (11.11) et appel final « Que celui qui a des oreilles pour entendre entende » (11.15).</p></div></li><li><p class="plan__ref"><span>Matthieu</span> <span>11.16-⁠19</span></p><div class="plan__corps"><p class="plan__titre">Parabole des enfants sur les places publiques : la critique stérile de cette génération</p><p class="plan__marqueur"><span class="mot__label">Marqueur</span> formule rabbinique d'introduction de parabole « A qui comparerai-je cette génération? » (<i lang="el">Tini de homoiōsō tēn genean tautēn</i>, 11.16) et sentence conclusive sur la sagesse justifiée par ses œuvres (11.19).</p></div></li><li><p class="plan__ref"><span>Matthieu</span> <span>11.20-⁠24</span></p><div class="plan__corps"><p class="plan__titre">Reproches et malédictions sur les villes galiléennes impénitentes</p><p class="plan__marqueur"><span class="mot__label">Marqueur</span> rupture de ton marquée par l'adverbe « Alors » (<i lang="el">Tote ērxato oneidizein</i>, 11.20), double interjection « Malheur à toi » (<i lang="el">Ouai soi</i>, 11.21), apostrophe « Et toi, Capernaüm » (11.23) et refrain de jugement « C’est pourquoi je vous le dis » (11.22, 24).</p></div></li><li><p class="plan__ref"><span>Matthieu</span> <span>11.25-⁠27</span></p><div class="plan__corps"><p class="plan__titre">Action de grâces au Père souverain et révélation exclusive confiée au Fils</p><p class="plan__marqueur"><span class="mot__label">Marqueur</span> marqueur temporel « En ce temps-là » (<i lang="el">En ekeinō tō kairō</i>, 11.25), adresse directe au Père (« Je te loue, Père », 11.25; « Oui, Père », 11.26) et déclaration christologique « Toutes choses m’ont été données par mon Père » (11.27).</p></div></li><li><p class="plan__ref"><span>Matthieu</span> <span>11.28-⁠30</span></p><div class="plan__corps"><p class="plan__titre">Invitation personnelle de Jésus au repos et à son joug doux</p><p class="plan__marqueur"><span class="mot__label">Marqueur</span> trois impératifs d'appel (« Venez à moi », 11.28; « Prenez mon joug », « recevez mes instructions », 11.29), double promesse de repos (11.28-⁠29) et motif final introduit par « Car » (<i lang="el">ho gar zygos mou</i>, 11.30).</p></div></li></ol></div><div class="grille__marge"><h3 class="marge__titre">Observations grammaticales</h3><dl class="observations"><div><dt>Matthieu 11.3 et 11.6</dt><dd>Au verset 3, l'expression <i lang="el">ho erchomenos</i> (article masculin + participe présent moyen/passif nominatif d'<i lang="el">erchomai</i>, « celui qui vient ») fonctionne comme titre substantivé désignant le Messie attendu, face à <i lang="el">heteron</i> (« un autre » d'une autre espèce). Au verset 6, la proposition relative conditionnelle <i lang="el">hos ean mē skandalisthē</i> emploie le subjonctif aoriste passif de <i lang="el">skandalizō</i> (« quiconque ne trébuchera pas / ne sera pas pris au piège en moi »), formulant une béatitude générale ouverte à quiconque surmonte le doute.</dd></div><div><dt>Matthieu 11.11-⁠12</dt><dd>Au verset 11, le parfait moyen/passif <i lang="el">egēgertai</i> (« il ne s’est levé / n’a paru ») résume toute l'histoire humaine jusqu'au présent, et deux comparatifs encadrent le paradoxe : <i lang="el">meizōn</i> (« plus grand ») pour Jean parmi les hommes, puis <i lang="el">ho de mikroteros</i> (« le plus petit / moindre », comparatif à valeur superlative probable) dans le royaume des cieux, déclaré <i lang="el">meizōn autou</i> (« plus grand que lui »). Au verset 12, le présent indicatif <i lang="el">biazetai</i> est morphologiquement ambigu (voix moyenne ou passive) : au passif, le royaume subit la violence d'opposants; au moyen (réfléchi), que MacArthur privilégie à la lumière de Luc 16.16 (2286), le royaume avance avec vigueur et des personnes résolues (<i lang="el">biastai</i>) s'en emparent (<i lang="el">harpazousin</i>, présent actif).</dd></div><div><dt>Matthieu 11.20-⁠23</dt><dd>L'aoriste indicatif actif <i lang="el">ou metenoēsan</i> au verset 20 constate globalement le refus de repentance des villes galiléennes. Les versets 21 et 23 construisent deux conditionnelles irréelles du passé (<i lang="el">ei</i> + indicatif aoriste <i lang="el">egenonto</i> / <i lang="el">egenēthēsan</i> dans la protase, puis particule <i lang="el">an</i> + indicatif aoriste <i lang="el">metenoēsan</i> / <i lang="el">emeinen</i> dans l'apodose), affirmant avec certitude ce qui se serait produit à Tyr, Sidon et Sodome si les mêmes miracles y avaient eu lieu. Au verset 23 (selon SBLGNT), la particule interrogative <i lang="el">mē</i> devant le futur passif <i lang="el">hypsōthēsē</i> appelle nécessairement une réponse négative (d'où le « Non. » explicité par la NEG79).</dd></div><div><dt>Matthieu 11.25-⁠27</dt><dd>Au verset 25, les deux aoristes actifs <i lang="el">ekrypsas</i> (« tu as caché ») et <i lang="el">apekalypsas</i> (« tu as révélé ») présentent comme fait accompli l'action souveraine du Père, en parallèle avec l'aoriste passif <i lang="el">paredothē</i> (« ont été remises / données ») au verset 27. Au verset 27, le verbe composé <i lang="el">epiginōskei</i> (présent indicatif actif, « connaît pleinement ») est repris deux fois pour exprimer la connaissance mutuelle et exclusive entre le Père et le Fils, et le subjonctif présent moyen <i lang="el">hō ean boulētai ho Huios apokalypsai</i> souligne la libre décision souveraine du Fils de révéler le Père à qui il veut.</dd></div><div><dt>Matthieu 11.28-⁠29</dt><dd>L'appel du verset 28 combine deux participes vocatifs de temps et de voix contrastés : <i lang="el">hoi kopiōntes</i> (participe présent actif, ceux qui peinent actuellement jusqu'à l'épuisement) et <i lang="el">pephortismenoi</i> (participe parfait passif, ceux qui ont été chargés d'un fardeau qui pèse encore sur eux), suivis du pronom emphatique <i lang="el">kagō</i> (« et moi ») et du futur actif <i lang="el">anapausō</i> (« je vous donnerai du repos »). Au verset 29, les deux impératifs aoristes actifs <i lang="el">arate</i> (« prenez ») et <i lang="el">mathete</i> (« apprenez / recevez mes instructions ») commandent une entrée résolue sous le joug du Christ, fondée sur le présent d'identité <i lang="el">praus eimi kai tapeinos tē kardia</i> (datif de relation : « quant au cœur »).</dd></div></dl></div></div>
+</article>
+<div class="ev-divider" aria-hidden="true"><span>◆</span></div>
+<article class="section" id="mots-cles" tabindex="-1">
+  <header class="sec-head">
+    <p class="kicker"><span class="sec-num">05</span>Vocabulaire</p>
+    <h2 class="sec-title">Étude des mots-clés</h2>
+    <p class="ref">Cinq mots-clés</p>
+  </header>
+  <p class="lead">Cinq mots portent le poids théologique du passage. Le sens vient du lexique; les versions montrent des rendus, non le sens.</p><nav class="mots-index" aria-label="Mots étudiés"><a href="#mot-1">repenties</a><a href="#mot-2">Malheur</a><a href="#mot-3">séjour des morts</a><a href="#mot-4">donnerai du repos</a><a href="#mot-5">joug</a></nav><p class="mots-legende">Traductions comparées : en relief, les versions qui s'écartent de la NEG79.</p><div class="mots-cartes"><article class="mot" id="mot-1"><header class="mot__tete"><h3 class="mot__fr">repenties</h3><p class="mot__translit" lang="el">metenoēsan (metanoeō)</p></header><p class="mot__sens"><span class="mot__label">Sens littéral</span>changer de pensée, se repentir</p><p class="mot__lexique"><span class="mot__label">Lexique · Thayer</span>Thayer définit <i lang="el">metanoeō</i> par « changer d’avis, se repentir », spécialement de ceux qui, conscients de leurs péchés et avec des signes manifestes de tristesse, cherchent le pardon de Dieu, en citant expressément l'expression de Matthieu 11.21, <i lang="el">metanoō en sakkō kai spodō</i> (« se repentir dans le sac et la cendre »). Il précise ensuite le sens évangélique du verbe : « changer de disposition mentale pour le mieux, s’amender de tout cœur avec horreur de ses péchés passés », citant Matthieu 11.20 aux côtés de 3.2 et 4.17, et note que le verbe indique une direction de l'âme qui se détourne du mal pour se tourner vers Dieu.</p><p class="mot__lecture"><span class="mot__label">Lecture retenue</span>MacArthur reprend pleinement le sens lexical de retournement radical : il relève en 11.20 que l'aoriste constate le refus décisif des villes de Galilée de se détourner de leur péché malgré l'évidence des miracles (2287), et il associe cet appel à la repentance au verset 28, où venir à Christ signifie se détourner à 180 degrés de la vaine fatigue des œuvres et du péché pour se tourner vers lui (2289). Lexique et exposition concordent; les rendus S21 et NBS s'écartent du terme traditionnel « repentir » pour expliciter le changement d'attitude ou de vie.</p><ul class="mot__trad" aria-label="Traductions comparées"><li class="ecart"><b>S21</b> changé d’attitude</li><li><b>NEG79</b> repenties</li><li><b>Darby</b> repenties</li><li><b>LSG</b> repenties</li><li class="ecart"><b>NBS</b> changer radicalement</li></ul></article><article class="mot" id="mot-2"><header class="mot__tete"><h3 class="mot__fr">Malheur</h3><p class="mot__translit" lang="el">Ouai</p></header><p class="mot__sens"><span class="mot__label">Sens littéral</span>hélas! malheur!</p><p class="mot__lexique"><span class="mot__label">Lexique · Thayer</span>Thayer présente <i lang="el">ouai</i> comme une interjection de douleur ou de dénonciation (« Hélas! Malheur! »), correspondant dans la Septante aux interjections hébraïques de plainte et de menace prophétique. Construite avec le datif de la personne, elle exprime la menace du châtiment divin; Thayer cite Matthieu 11.21 en tête de ses exemples néotestamentaires, aux côtés des malédictions de Matthieu 23 et des malheurs apocalyptiques.</p><p class="mot__lecture"><span class="mot__label">Lecture retenue</span>MacArthur lit <i lang="el">ouai</i> en 11.21 comme une malédiction prophétique et une promesse de jugement inexorable prononcée avec la sainte colère du Fils de Dieu, tout en rappelant dans sa prière finale qu'il s'agit non d'un orgueil blessé mais de la juste colère d'un Dieu saint au cœur brisé devant l'indifférence (2287). Le lexique et l'exposition se rejoignent pleinement sur la double nuance de dénonciation judiciaire et de gravité solennelle.</p><ul class="mot__trad" aria-label="Traductions comparées"><li><b>S21</b> Malheur</li><li><b>NEG79</b> Malheur</li><li><b>Darby</b> Malheur</li><li><b>LSG</b> Malheur</li><li class="ecart"><b>NBS</b> Quel malheur</li></ul></article><article class="mot" id="mot-3"><header class="mot__tete"><h3 class="mot__fr">séjour des morts</h3><p class="mot__translit" lang="el">hadou (hadēs)</p></header><p class="mot__sens"><span class="mot__label">Sens littéral</span>séjour des morts, monde inférieur (Hadès)</p><p class="mot__lexique"><span class="mot__label">Lexique · Thayer</span>Selon Thayer, <i lang="el">hadēs</i> désigne dans le grec biblique le monde inférieur, le royaume des morts, rendant presque toujours l'hébreu <i lang="he">shéol</i> dans la Septante : un lieu sombre dans les profondeurs de la terre, réceptacle des esprits désincarnés (Luc 16.23; Matthieu 16.18; Apocalypse 20.13-⁠14). Sur Matthieu 11.23 et Luc 10.15 précisément, Thayer range l'expression « descendre ou être précipité jusqu’à l’Hadès » sous un emploi figuré signifiant tomber dans le fond de la misère et du déshonneur.</p><p class="mot__lecture"><span class="mot__label">Lecture retenue</span>MacArthur reconnaît explicitement que <i lang="el">hadēs</i> est en soi un terme neutre désignant le séjour des morts ou la tombe, mais il choisit d'y lire en Matthieu 11.23 (comme en 16.18 et Luc 16.23) le lieu de tourment des condamnés, correspondant à l'enfer que Matthieu nomme ailleurs <i lang="he">Gehenna</i> (2287). Cette lecture dépasse l'emploi strictement figuré que Thayer retient pour 11.23 : c'est une décision d'interprétation appuyée par le contexte immédiat du « jour du jugement » au verset 24 et par le contraste de châtiment avec Sodome.</p><ul class="mot__trad" aria-label="Traductions comparées"><li><b>S21</b> séjour des morts</li><li><b>NEG79</b> séjour des morts</li><li class="ecart"><b>Darby</b> hadès</li><li><b>LSG</b> séjour des morts</li><li><b>NBS</b> séjour des morts</li></ul></article><article class="mot" id="mot-4"><header class="mot__tete"><h3 class="mot__fr">donnerai du repos</h3><p class="mot__translit" lang="el">anapausō (anapauō)</p></header><p class="mot__sens"><span class="mot__label">Sens littéral</span>faire cesser le travail, donner du repos, rafraîchir</p><p class="mot__lexique"><span class="mot__label">Lexique · Thayer</span>Thayer définit <i lang="el">anapauō</i> par « faire cesser ou permettre à quelqu’un de cesser tout mouvement ou travail afin de recouvrer ses forces », d'où « donner du repos, rafraîchir ». Au moyen, le verbe dit le repos physique après la route ou le sommeil (Marc 6.31; Matthieu 26.45) et le repos bienheureux des morts (Apocalypse 14.13); à l'actif avec un complément de personne, Thayer donne « rafraîchir l’âme de quelqu’un » et cite directement Matthieu 11.28 aux côtés de 1 Corinthiens 16.18 et Philémon 20.</p><p class="mot__lecture"><span class="mot__label">Lecture retenue</span>MacArthur fait du repos promis aux versets 28 et 29 la clé de toute l'unité 11.25-⁠30 : à la lumière de l'Ancien Testament (Ésaïe 57.15; Jérémie 6.16) et d'Hébreux 3-⁠4, ce repos désigne le salut lui-même, c'est-à-dire la cessation de tout effort propre pour gagner la faveur de Dieu, la paix avec Dieu, la sécurité présente en Christ, ainsi que l'espérance du repos du royaume et du ciel (2288, 2289). Cette portée sotériologique complète s'appuie sur l'ensemble du contexte canonique plutôt que sur le seul mot isolé.</p><ul class="mot__trad" aria-label="Traductions comparées"><li><b>S21</b> donnerai du repos</li><li><b>NEG79</b> donnerai du repos</li><li><b>Darby</b> donnerai du repos</li><li><b>LSG</b> donnerai du repos</li><li class="ecart"><b>NBS</b> donnerai le repos</li></ul></article><article class="mot" id="mot-5"><header class="mot__tete"><h3 class="mot__fr">joug</h3><p class="mot__translit" lang="el">zygon (zygos)</p></header><p class="mot__sens"><span class="mot__label">Sens littéral</span>joug d'attelage; soumission, charge imposée</p><p class="mot__lexique"><span class="mot__label">Lexique · Thayer</span>Thayer distingue le sens propre (le joug placé sur les bêtes de trait) et le sens métaphorique : tout fardeau ou servitude (1 Timothée 6.1; Galates 5.1), puis des lois pénibles imposées à quelqu'un, en particulier le joug de la loi mosaïque (Actes 15.10). Il note expressément pour Matthieu 11.29-⁠30 que le mot est transféré aux commandements de Christ par contraste avec ceux des pharisiens, qui formaient un véritable joug : les commandements de Christ exigent eux aussi la soumission, tout en étant plus doux à porter.</p><p class="mot__lecture"><span class="mot__label">Lecture retenue</span>MacArthur expose exactement cette tension : prendre le joug de Jésus et « apprendre de lui » (<i lang="el">mathete</i>, même famille que <i lang="el">mathētēs</i>, disciple) signifie entrer dans la soumission obéissante à sa seigneurie comme disciple, ce qui fait partie intégrante de son invitation au salut et exclut de le recevoir comme Sauveur sans le recevoir comme Seigneur (2289). Parce que Jésus est doux et humble de cœur, son joug libère du fardeau écrasant du légalisme et du péché. La S21 (« mes exigences ») explicite la métaphore au risque d'en effacer l'image concrète du joug.</p><ul class="mot__trad" aria-label="Traductions comparées"><li class="ecart"><b>S21</b> exigences</li><li><b>NEG79</b> joug</li><li><b>Darby</b> joug</li><li><b>LSG</b> joug</li><li><b>NBS</b> joug</li></ul></article></div>
+</article>
+<div class="ev-divider" aria-hidden="true"><span>◆</span></div>
+<article class="section" id="commentateurs" tabindex="-1">
+  <header class="sec-head">
+    <p class="kicker"><span class="sec-num">06</span>Perspective MacArthur</p>
+    <h2 class="sec-title">Apports des commentateurs</h2>
+    <p class="ref">Matthieu 11</p>
+  </header>
+  <p class="lead">Matthieu 11 marque le passage des preuves de la royauté de Christ (chapitres 1 à 10) à l'examen des réponses humaines qu'il suscite : le doute sincère d'un croyant éprouvé, la critique stérile d'une génération rebelle, l'indifférence coupable des villes privilégiées, et enfin l'invitation souveraine et personnelle du Fils de Dieu au salut (2285 à 2289).</p><nav class="sommaire" aria-label="Dans cette section"><p class="sommaire__titre">Dans cette section</p><ol><li><a href="#t1-matthieu-11-1-6-le-doute-sincere-de-jean-baptiste-et-la-reponse-des-uvres-du-messie"><span class="sommaire__ref">Matthieu 11.1-⁠6</span><span class="sommaire__lib">Le doute sincère de Jean-Baptiste et la réponse des œuvres du Messie</span></a></li><li><a href="#t2-matthieu-11-7-15-la-vraie-grandeur-de-jean-et-la-superiorite-du-royaume"><span class="sommaire__ref">Matthieu 11.7-⁠15</span><span class="sommaire__lib">La vraie grandeur de Jean et la supériorité du royaume</span></a></li><li><a href="#t3-matthieu-11-16-24-la-critique-sterile-et-l-indifference-plus-coupable-que-sodome"><span class="sommaire__ref">Matthieu 11.16-⁠24</span><span class="sommaire__lib">La critique stérile et l'indifférence plus coupable que Sodome</span></a></li><li><a href="#t4-matthieu-11-25-30-l-invitation-personnelle-de-jesus-au-repos-du-salut"><span class="sommaire__ref">Matthieu 11.25-⁠30</span><span class="sommaire__lib">L'invitation personnelle de Jésus au repos du salut</span></a></li></ol></nav><details class="sources"><summary><span class="sources__niveau">Niveau 1</span><span>Sources de l'exposition : cinq sermons <span lang="en">Grace to You</span></span></summary><div class="sources__corps"><p>Niveau 1 : sermons Grace to You sur Matthieu 11 (2285 à 2289) et introduction de la MacArthur Study Bible</p><p class="mot__label">Couverture des sources</p><p>Les cinq sermons de la série suivie (2285 à 2289, prêchés de septembre à octobre 1981) couvrent intégralement les 30 versets de Matthieu 11 sans lacune : 2285 expose la transition après l'envoi des Douze et le doute de Jean-Baptiste en prison (11.1-⁠6); 2286 développe l'éloge de Jean-Baptiste, sa grandeur humaine et la supériorité du moindre citoyen du royaume des cieux (11.7-⁠15); 2287 traite la parabole des enfants critiques sur les places publiques puis les malédictions contre Chorazin, Bethsaïda et Capernaüm (11.16-⁠24); 2288 ouvre l'unité finale (11.25-⁠30) en définissant le repos du salut d'après Hébreux 3-⁠4 et expose la louange souveraine du Fils envers le Père qui révèle aux enfants (11.25-⁠26); 2289 achève l'invitation personnelle de Jésus sur la connaissance mutuelle du Père et du Fils, la repentance, la foi et la soumission au joug du Roi (11.27-⁠30).</p><div class="table-wrap" tabindex="0" role="region" aria-labelledby="cap-sermons-gty"><table class="ev-table"><caption id="cap-sermons-gty">Sermons <span lang="en">Grace to You</span></caption><thead><tr><th scope="col">Code</th><th scope="col">Sermon</th><th scope="col">Passage</th></tr></thead><tbody><tr><th scope="row">2285</th><td data-label="Sermon"><a href="https://www.gty.org/sermons/2285" target="_blank" rel="noopener" lang="en">Solving the Problem of Doubt</a></td><td data-label="Passage">Mt 11.1-⁠6</td></tr><tr><th scope="row">2286</th><td data-label="Sermon"><a href="https://www.gty.org/sermons/2286" target="_blank" rel="noopener" lang="en">True Greatness</a></td><td data-label="Passage">Mt 11.7-⁠15</td></tr><tr><th scope="row">2287</th><td data-label="Sermon"><a href="https://www.gty.org/sermons/2287" target="_blank" rel="noopener" lang="en">Treating Christ with Criticism and Indifference</a></td><td data-label="Passage">Mt 11.16-⁠24</td></tr><tr><th scope="row">2288</th><td data-label="Sermon"><a href="https://www.gty.org/sermons/2288" target="_blank" rel="noopener" lang="en">Jesus' Personal Invitation, Part 1</a></td><td data-label="Passage">Mt 11.25-⁠26</td></tr><tr><th scope="row">2289</th><td data-label="Sermon"><a href="https://www.gty.org/sermons/2289" target="_blank" rel="noopener" lang="en">Jesus' Personal Invitation, Part 2</a></td><td data-label="Passage">Mt 11.27-⁠30</td></tr></tbody></table></div></div></details><div class="body"><h3 class="intertitre" id="t1-matthieu-11-1-6-le-doute-sincere-de-jean-baptiste-et-la-reponse-des-uvres-du-messie"><span class="intertitre__ref">Matthieu 11.1-⁠6</span>Le doute sincère de Jean-Baptiste et la réponse des œuvres du Messie</h3><p>Dans le sermon 2285, MacArthur observe que le doute, dans le Nouveau Testament, apparaît presque toujours comme une lutte propre aux croyants (les disciples de peu de foi, Mt 28.17; Lc 12.29; Jc 1.6-⁠8) plutôt qu'aux incrédules endurcis. Après l'envoi des Douze (11.1), Jésus poursuit seul en Galilée son double ministère d'enseignement expositif dans les synagogues et de proclamation publique. Depuis le cachot souterrain de Machéronte, Jean-Baptiste envoie ses disciples poser une question messianique précise : « Es-tu celui qui doit venir » (<i lang="el">ho erchomenos</i>, titre du Messie d'après Psaume 40.8 [40.7 angl.] et Psaume 118.26) « ou devons-nous en attendre un autre? » (11.3; 2285). MacArthur identifie quatre causes à la perplexité de Jean, communes à tous les croyants : des circonstances éprouvantes après plus d'un an de cachot, l'influence des attentes populaires juives d'un Messie politique, une révélation encore incomplète reçue de seconde main, et des attentes non réalisées quant au jugement immédiat par le feu qu'il avait lui-même prêché (Mt 3.11-⁠12; 2285). Loin de blâmer la sincérité de Jean, Jésus répond en accomplissant sur-le-champ des guérisons devant ses envoyés (Luc 7.21) et en le renvoyant aux signes du royaume annoncés par Ésaïe 35 et 61 (11.4-⁠5), avant un doux avertissement sous forme de béatitude (11.6) : ne pas tomber dans le piège (<i lang="el">skandalizō</i>) du doute. Le fait que les disciples de Jean viennent ensuite annoncer sa mort à Jésus (14.12) confirme selon MacArthur que le doute de Jean fut apaisé (2285).</p><h3 class="intertitre" id="t2-matthieu-11-7-15-la-vraie-grandeur-de-jean-et-la-superiorite-du-royaume"><span class="intertitre__ref">Matthieu 11.7-⁠15</span>La vraie grandeur de Jean et la supériorité du royaume</h3><p>Le sermon 2286 montre que Jésus protège immédiatement la réputation de Jean devant la foule dès le départ de ses envoyés : le doute avoué de Jean ne révèle aucune faiblesse servile, mais au contraire l'humilité d'un homme qui va droit au Seigneur. Jésus fonde la grandeur humaine sans égale de Jean (« parmi ceux qui sont nés de femmes », expression d'humanité héritée de Job 14.1 et 15.14) sur trois piliers : son caractère personnel (humilité pour surmonter sa faiblesse, convictions inébranlables face au roseau agité des opportunistes, renoncement radical opposé aux courtisans vêtus d'habits précieux dans les palais royaux, 11.7-⁠8), son appel privilégié comme « plus qu’un prophète » qui accomplit lui-même Malachie 3.1 en préparant la voie devant la face du Messie (11.9-⁠10), et sa place décisive comme point culminant de toute la Loi et des Prophètes (11.12-⁠14; 2286). Sur le verset 12, MacArthur expose les deux voix possibles de <i lang="el">biazetai</i> (passive : le royaume subit la violence de ses ennemis; réfléchie : le royaume avance vigoureusement et des personnes résolues s'en emparent) et retient la lecture réfléchie à la lumière du parallèle de Luc 16.16, y voyant l'élan décisif requis pour rompre avec le péché et entrer par la porte étroite (2286). Au verset 14, il explique l'offre conditionnelle « si vous voulez le comprendre, c’est lui qui est l’Elie qui devait venir » : Jean est venu dans l'esprit et la puissance d'Élie (Lc 1.17; Jn 1.21) et aurait accompli Malachie 4.5 si Israël avait accueilli le Roi; devant le rejet de la nation, le royaume terrestre millénaire est différé et un précurseur de type Élie viendra encore avant le retour du Roi (MacArthur renvoie aux deux témoins d'Apocalypse 11; 2286). Mais le sommet du passage est le contraste du verset 11b : si grand que soit Jean dans l'ordre humain et prophétique, « le plus petit dans le royaume des cieux est plus grand que lui », car la véritable grandeur n'appartient pas au mérite humain mais à l'appartenance au royaume spirituel de Dieu (2286).</p><h3 class="intertitre" id="t3-matthieu-11-16-24-la-critique-sterile-et-l-indifference-plus-coupable-que-sodome"><span class="intertitre__ref">Matthieu 11.16-⁠24</span>La critique stérile et l'indifférence plus coupable que Sodome</h3><p>Dans le sermon 2287, MacArthur relie les deux volets de 11.16-⁠24 comme deux visages de l'incrédulité : ce que les hommes font (la critique obstinée, 11.16-⁠19) et ce qu'ils ne font pas (l'indifférence, 11.20-⁠24). Usant de la formule rabbinique habituelle du Midrash (« A qui comparerai-je cette génération? »), Jésus compare ses contemporains à des enfants boudeurs sur la place publique qui refusent autant le jeu joyeux du mariage que le jeu grave des funérailles (11.16-⁠17). Jean est venu dans l'austérité du deuil et ils l'ont taxé de démon; le Fils de l'homme est venu dans la proximité joyeuse de la vie quotidienne et ils l'ont traité de glouton, de buveur et d'ami des publicains et des pécheurs (11.18-⁠19; 2287). Le proverbe final tranche avec calme : la sagesse divine est justifiée par ses œuvres, c'est-à-dire par les vies transformées qu'elle produit (2287). Puis une rupture saisissante survient au verset 20 : la douceur cède place à la colère sainte contre Chorazin, Bethsaïda et Capernaüm, qui ont vu le plus grand nombre de miracles sans se repentir. MacArthur insiste sur deux doctrines majeures qui se dégagent de ces malédictions : l'indifférence passive devant la lumière de Christ suffit à condamner, et la responsabilité croît avec le privilège spirituel, établissant des degrés de châtiment dans le jugement final du grand trône blanc (11.22, 24; 2287). Les cités païennes de Tyr, de Sidon et même de Sodome auraient réagi avec repentance devant de telles œuvres; ainsi la respectabilité religieuse et l'autosuffisance indifférente de Capernaüm attirent un jugement plus sévère que l'immoralité notoire de Sodome (2287).</p><h3 class="intertitre" id="t4-matthieu-11-25-30-l-invitation-personnelle-de-jesus-au-repos-du-salut"><span class="intertitre__ref">Matthieu 11.25-⁠30</span>L'invitation personnelle de Jésus au repos du salut</h3><p>Les sermons 2288 et 2289 exposent 11.25-⁠30 comme l'un des plus beaux appels au salut de toute l'Écriture, juxtaposé immédiatement aux oracles de jugement pour révéler tout à la fois la justice et la miséricorde de Dieu. MacArthur définit d'abord le « repos » promis aux versets 28 et 29 (<i lang="el">anapauō</i>) par une étude détaillée d'Hébreux 3.7-⁠4.11 et d'Ésaïe 57.15 : il s'agit du repos du salut, où le pécheur cesse ses œuvres propres pour trouver paix avec Dieu, assurance présente, repos du royaume et repos éternel (2288). Jésus commence par louer le Père, « Seigneur du ciel et de la terre », reconnaissant que même le rejet massif de la nation ne met jamais en échec le dessein souverain de Dieu (11.25-⁠26; 2288). De l'ensemble 11.25-⁠30, MacArthur dégage cinq éléments indissociables de tout véritable appel au salut : (1) l'humilité et la dépendance totale des « enfants » (<i lang="el">nēpiois</i>, nourrissons sans ressources propres), opposée à l'orgueil intellectuel et religieux des « sages et intelligents » que Dieu ferme dans leur endurcissement (11.25-⁠26; 2288, 2289); (2) la révélation souveraine, car toute la connaissance de Dieu est enfermée dans la communion exclusive du Père et du Fils (« Toutes choses m’ont été données par mon Père », affirmant sa pleine divinité) et n'est reçue que par celui à qui le Fils choisit de la révéler (11.27; 2289); (3) la repentance, exprimée par ceux qui s'épuisent en vains efforts (<i lang="el">kopiōntes</i>) et ploient sous le fardeau du péché et des règles pharisiennes (<i lang="el">pephortismenoi</i>) et s'en détournent vers Christ (11.28; 2289); (4) la foi personnelle dont Christ seul est l'objet (« Venez à moi », synonyme de croire comme en Jean 6.35; 2288, 2289); (5) la soumission obéissante à la seigneurie du Roi en prenant son joug et en devenant son disciple (<i lang="el">mathete</i>, 11.29-⁠30), un joug doux et un fardeau léger parce que Christ lui-même est doux et humble de cœur, écho direct de Jérémie 6.16 (2289).</p></div><h3 class="marge__titre">Indices du texte</h3><ul class="points"><li><b>Matthieu 11.4-⁠5.</b> Pour dissiper le doute de Jean-Baptiste, Jésus n'invoque pas un argument abstrait mais les œuvres messianiques présentes (« ce que vous entendez et ce que vous voyez »), formulées dans le vocabulaire même d'Ésaïe 35.5-⁠6 et 61.1.</li><li><b>Matthieu 11.10-⁠14.</b> La citation de Malachie 3.1 (11.10), le parfait <i lang="el">egēgertai</i> sur la stature unique de Jean (11.11), le constat que « tous les prophètes et la loi ont prophétisé jusqu’à Jean » (11.13) et la condition « si vous voulez le comprendre » (11.14) situent Jean exactement à la charnière de l'ancienne alliance et du royaume.</li><li><b>Matthieu 11.18-⁠19.</b> La symétrie exacte entre « Jean est venu, ne mangeant ni ne buvant » et « Le Fils de l’homme est venu, mangeant et buvant » expose la mauvaise foi de critiques qui condamnent deux attitudes diamétralement opposées.</li><li><b>Matthieu 11.20-⁠24.</b> La cause explicite du jugement (« parce qu’elles ne s’étaient pas repenties », 11.20) et la double répétition du comparatif « moins rigoureusement » (<i lang="el">anektoteron</i>, 11.22, 24) fondent textuellement la gravité de l'indifférence et les degrés de châtiment au jour du jugement.</li><li><b>Matthieu 11.25-⁠27.</b> La louange adressée au « Père, Seigneur du ciel et de la terre » (11.25), le motif « tu l’as voulu ainsi » (11.26) et la double négation exclusive « personne ne connaît... si ce n’est... et celui à qui le Fils veut le révéler » (11.27) unissent étroitement la souveraineté du Père et la pleine divinité révélatrice du Fils.</li><li><b>Matthieu 11.28-⁠30.</b> L'enchaînement immédiat entre l'offre ouverte « Venez à moi, vous tous qui êtes fatigués et chargés, et je vous donnerai du repos » (11.28) et les impératifs « Prenez mon joug sur vous et recevez mes instructions » (11.29) lie directement la promesse du repos à la soumission personnelle au Christ.</li></ul>
+</article>
+<div class="ev-divider" aria-hidden="true"><span>◆</span></div>
+<article class="section" id="renvois" tabindex="-1">
+  <header class="sec-head">
+    <p class="kicker"><span class="sec-num">07</span>Échos bibliques</p>
+    <h2 class="sec-title">Renvois et passages parallèles</h2>
+    <p class="ref">Huit passages</p>
+  </header>
+  <p class="lead">Huit passages éclairent le texte.</p><div class="renvois"><article class="renvoi"><div class="renvoi__head"><span class="renvoi__ref">Luc 7.18-⁠35</span><span class="renvoi__tag">Parallèle direct</span></div><p class="renvoi__desc">Luc rapporte la même ambassade de Jean-Baptiste, l'éloge du précurseur et la parabole des enfants sur la place publique, en précisant deux détails précieux : Jean envoie deux disciples juste après la résurrection du fils de la veuve de Naïn (7.11-⁠18) et Jésus accomplit immédiatement plusieurs guérisons devant eux sur-le-champ avant de leur répondre (7.21; 2285).</p></article><article class="renvoi"><div class="renvoi__head"><span class="renvoi__ref">Ésaïe 35.5-⁠6 et 61.1</span><span class="renvoi__tag">Citation ou allusion</span></div><p class="renvoi__desc">En Matthieu 11.5, Jésus résume en grec sous forme composite les signes messianiques annoncés dans l'hébreu massorétique et la Septante d'Ésaïe 35.5-⁠6 (aveugles, boiteux, sourds) et d'Ésaïe 61.1 (la bonne nouvelle annoncée aux pauvres), en y ajoutant la purification des lépreux et la résurrection des morts. Dans leur contexte prophétique, ces oracles annoncent la délivrance messianique du royaume; Jésus les emploie comme preuves authentifiant son identité devant le doute de Jean (2285).</p></article><article class="renvoi"><div class="renvoi__head"><span class="renvoi__ref">Malachie 3.1</span><span class="renvoi__tag">Citation ou allusion</span></div><p class="renvoi__desc">Matthieu 11.10 cite Malachie 3.1 dans une forme grecque propre à l'évangéliste (parallèle à Marc 1.2 et Luc 7.27) : alors que l'hébreu massorétique et la Septante font dire à l'Éternel « devant moi », la citation change le pronom en deuxième personne (« devant ta face, Pour préparer ton chemin devant toi »), faisant du Père celui qui s'adresse au Fils. Dans son contexte source, Malachie annonce le messager qui précède la venue du Seigneur lui-même; Jésus applique l'oracle à Jean-Baptiste comme son propre précurseur divinement annoncé (2286).</p></article><article class="renvoi"><div class="renvoi__head"><span class="renvoi__ref">Malachie 4.5 (TM 3.23)</span><span class="renvoi__tag">Citation ou allusion</span></div><p class="renvoi__desc">Matthieu 11.14 fait allusion en grec à la promesse de l'hébreu massorétique et de la Septante de Malachie 4.5 (3.23 dans le texte massorétique) annonçant la venue d'Élie avant le jour de l'Éternel. Selon MacArthur, Jésus confirme que Jean est venu dans l'esprit et la puissance d'Élie (Luc 1.17; Jean 1.21) et aurait accompli cette prophétie si Israël avait reçu le Messie, le refus national reportant cet accomplissement eschatologique avant le retour du Roi (2286).</p></article><article class="renvoi"><div class="renvoi__head"><span class="renvoi__ref">Ésaïe 14.13-⁠15</span><span class="renvoi__tag">Arrière-plan AT</span></div><p class="renvoi__desc">L'apostrophe à Capernaüm en Matthieu 11.23 (« seras-tu élevée jusqu’au ciel? Non. Tu seras abaissée jusqu’au séjour des morts ») reprend l'imagerie prophétique de la chute du roi orgueilleux de Babylone en Ésaïe 14.13-⁠15, transposée à une ville juive gonflée de ses privilèges spirituels.</p></article><article class="renvoi"><div class="renvoi__head"><span class="renvoi__ref">Hébreux 3.7-⁠4.11</span><span class="renvoi__tag">Lien thématique</span></div><p class="renvoi__desc">L'épître aux Hébreux développe la théologie vétérotestamentaire du « repos » de Dieu (Psaume 95) dans lequel les incrédules n'entrent pas à cause de l'incrédulité, mais où entrent ceux qui croient et cessent leurs propres œuvres (4.3, 10) : c'est le passage central que MacArthur examine pour définir le repos du salut promis en Matthieu 11.28-⁠29 (2288).</p></article><article class="renvoi"><div class="renvoi__head"><span class="renvoi__ref">Jérémie 6.16</span><span class="renvoi__tag">Citation ou allusion</span></div><p class="renvoi__desc">La promesse « vous trouverez le repos pour vos âmes » (11.29) reprend l'appel prophétique de Jérémie 6.16 dans une forme grecque fidèle à l'hébreu massorétique, qui promet du repos aux âmes (alors que la Septante porte <i lang="el">hagnismon</i>, « purification »). Dans Jérémie, Israël refusait le bon chemin proposé par Dieu; MacArthur relève le même refus tragique chez les contemporains de Jésus dès le chapitre 12 (2289).</p></article><article class="renvoi"><div class="renvoi__head"><span class="renvoi__ref">Matthieu 23.4 et Actes 15.10</span><span class="renvoi__tag">Lien thématique</span></div><p class="renvoi__desc">Jésus dénoncera les « fardeaux pesants » que les scribes et pharisiens lient sur les épaules des hommes (23.4), et Pierre qualifiera ce légalisme en Actes 15.10 de joug que ni leurs pères ni les disciples n'ont pu porter, éclairant directement l'opposition entre les âmes « chargées » (11.28) et le joug doux de Christ (11.29-⁠30; 2289).</p></article></div>
+</article>
+<div class="ev-divider" aria-hidden="true"><span>◆</span></div>
+<article class="section" id="themes" tabindex="-1">
+  <header class="sec-head">
+    <p class="kicker"><span class="sec-num">08</span>Doctrine</p>
+    <h2 class="sec-title">Thèmes théologiques</h2>
+    <p class="ref">Quatre axes</p>
+  </header>
+  <p class="lead">Pour chaque thème, ce que le texte affirme, puis ce qu'il demande à l'assemblée.</p><div class="themes"><section class="theme"><h3 class="theme__title">L'authentification du Messie face au doute du croyant</h3><div class="theme__grid"><div class="theme__part"><p class="theme__label">Dans le texte</p><p>Devant la question de Jean emprisonné (« Es-tu celui qui doit venir, ou devons-nous en attendre un autre? », 11.3), Jésus renvoie aux œuvres messianiques accomplies sous les yeux des témoins (11.4-⁠5), prononce une béatitude pour celui qui ne trébuche pas à son sujet (11.6) et rend hommage à la grandeur unique de son précurseur (11.7-⁠15).</p></div><div class="theme__part"><p class="theme__label">Ancrage doctrinal</p><p>Christologie et sotériologie : authentification historique du Messie par ses œuvres prophétiques et fidélité de Dieu envers les croyants éprouvés par le doute (<i lang="en">Biblical Doctrine</i>; 2285, 2286).</p></div><div class="theme__part"><p class="theme__label">Révélation progressive</p><p>Jean-Baptiste clôt la ligne de la Loi et des Prophètes (11.13) qui attendaient la venue du Messie sans toujours en distinguer les deux avènements (1 Pierre 1.10-⁠11); Jésus montre que les signes de grâce d'Ésaïe 35 et 61 inaugurent sa venue avant le jugement final, et la révélation apostolique ultérieure éclairera pleinement la grandeur supérieure de l'ère de la nouvelle alliance (11.11).</p></div><div class="theme__part theme__part--app"><p class="theme__label">Pour votre assemblée</p><p>Le croyant accablé par l'épreuve ou par des attentes déçues n'est pas rejeté par le Seigneur, mais appelé à porter ses questions directement à Christ et à nourrir sa foi par la révélation objective de l'Écriture plutôt que par ses circonstances.</p></div></div></section><section class="theme"><h3 class="theme__title">La responsabilité devant la lumière et les degrés de jugement</h3><div class="theme__grid"><div class="theme__part"><p class="theme__label">Dans le texte</p><p>Jésus expose la mauvaise foi d'une génération qui rejette autant l'austérité de Jean que la proximité du Fils de l'homme (11.16-⁠19), puis prononce des malédictions sur Chorazin, Bethsaïda et Capernaüm « parce qu’elles ne s’étaient pas repenties » (11.20), affirmant qu'au jour du jugement Tyr, Sidon et Sodome « seront traitées moins rigoureusement » qu'elles (11.22, 24).</p></div><div class="theme__part"><p class="theme__label">Ancrage doctrinal</p><p>Eschatologie et théologie propre : justice rétributive de Dieu, culpabilité aggravée par le privilège spirituel et degrés de châtiment conscient éternel au jugement final (<i lang="en">Biblical Doctrine</i>; 2287).</p></div><div class="theme__part"><p class="theme__label">Révélation progressive</p><p>L'Ancien Testament avait déjà manifesté la colère de Dieu sur Sodome, Tyr et Sidon; la venue incarnée du Fils de Dieu en Galilée élève la responsabilité humaine à un niveau inédit, principe que confirmera l'épître aux Hébreux (10.26-⁠29) face au rejet de la lumière évangélique.</p></div><div class="theme__part theme__part--app"><p class="theme__label">Pour votre assemblée</p><p>L'indifférence polie d'un auditeur familier de l'Évangile n'est pas une neutralité inoffensive : entendre souvent la Parole de Christ sans se repentir aggrave la condamnation bien davantage que l'ignorance des pécheurs les plus notoires.</p></div></div></section><section class="theme"><h3 class="theme__title">La souveraineté du Père et la pleine divinité révélatrice du Fils</h3><div class="theme__grid"><div class="theme__part"><p class="theme__label">Dans le texte</p><p>Jésus loue le « Père, Seigneur du ciel et de la terre » d'avoir caché ces choses aux sages et aux intelligents et de les avoir révélées aux enfants selon sa volonté (11.25-⁠26), puis déclare : « Toutes choses m’ont été données par mon Père, et personne ne connaît le Fils, si ce n’est le Père; personne non plus ne connaît le Père, si ce n’est le Fils et celui à qui le Fils veut le révéler » (11.27).</p></div><div class="theme__part"><p class="theme__label">Ancrage doctrinal</p><p>Théologie propre, christologie et sotériologie : souveraineté absolue de Dieu, élection inconditionnelle, égalité ontologique et connaissance trinitaire mutuelle du Père et du Fils, et révélation salvatrice souveraine (<i lang="en">Biblical Doctrine</i>; 2288, 2289).</p></div><div class="theme__part"><p class="theme__label">Révélation progressive</p><p>L'Ancien Testament proclamait déjà que le Dieu très-haut habite avec l'esprit contrit et humble (Ésaïe 57.15); Matthieu 11.27 franchit un sommet christologique en dévoilant l'unicité filiale (« mon Père ») et la médiation exclusive du Fils, thèmes que l'Évangile de Jean (1.18; 10.30) et Paul (1 Corinthiens 1-⁠2) développeront pleinement.</p></div><div class="theme__part theme__part--app"><p class="theme__label">Pour votre assemblée</p><p>L'annonce de l'Évangile repose sur une confiance paisible dans la souveraineté de Dieu : personne ne pénètre dans le royaume par son orgueil intellectuel, mais le cœur brisé qui renonce à ses propres ressources reçoit du Fils la connaissance vraie du Père.</p></div></div></section><section class="theme"><h3 class="theme__title">Le repos du salut et la soumission au joug doux de Christ</h3><div class="theme__grid"><div class="theme__part"><p class="theme__label">Dans le texte</p><p>Jésus appelle : « Venez à moi, vous tous qui êtes fatigués et chargés, et je vous donnerai du repos. Prenez mon joug sur vous et recevez mes instructions, car je suis doux et humble de cœur; et vous trouverez le repos pour vos âmes. Car mon joug est doux, et mon fardeau léger » (11.28-⁠30).</p></div><div class="theme__part"><p class="theme__label">Ancrage doctrinal</p><p>Sotériologie : justification par la foi seule libérant du légalisme et salut sous la seigneurie de Christ (<i lang="en">Lordship salvation</i>), unissant repentance, foi personnelle et soumission obéissante (<i lang="en">Biblical Doctrine</i>; <i lang="en">The Gospel According to Jesus</i>; 2288, 2289).</p></div><div class="theme__part"><p class="theme__label">Révélation progressive</p><p>Reprenant la promesse de repos des âmes de Jérémie 6.16 et l'attente juive du repos messianique, Jésus s'offre lui-même comme le lieu et l'auteur de ce repos, réalité que l'épître aux Hébreux (3.7-⁠4.11) reliera à la cessation des œuvres mortes et à l'entrée dans le repos éternel.</p></div><div class="theme__part theme__part--app"><p class="theme__label">Pour votre assemblée</p><p>Le repos promis par Jésus n'est pas l'absence d'obéissance ni un fardeau supplémentaire à porter par ses propres forces : c'est la libération accordée par la grâce à celui qui, uni à un Maître doux et humble, apprend de lui et marche dans sa volonté.</p></div></div></section></div>
+</article>
+<div class="ev-divider" aria-hidden="true"><span>◆</span></div>
+<article class="section" id="reflexion" tabindex="-1">
+  <header class="sec-head">
+    <p class="kicker"><span class="sec-num">09</span>Vers la chaire</p>
+    <h2 class="sec-title">Pistes de réflexion</h2>
+    <p class="ref">Six questions</p>
+  </header>
+  <p class="lead">Non des réponses toutes faites, mais les tensions que la prédication devra tenir.</p><ol class="questions"><li>Comment présenterez-vous le doute de Jean-Baptiste en prison (11.2-⁠6) afin de réconforter les croyants éprouvés sans banaliser le piège spirituel contre lequel Jésus met en garde au verset 6?</li><li>En Matthieu 11.11, Jésus place le plus petit dans le royaume des cieux au-dessus du plus grand prophète de l'ancienne alliance : quels privilèges concrets du salut en Christ votre assemblée risque-t-elle de tenir pour acquis?</li><li>Comment aiderez-vous vos auditeurs à déceler chez eux l'esprit critique des enfants sur la place publique (11.16-⁠19), qui trouve toujours un prétexte pour refuser l'appel de Dieu quelle que soit la manière dont la vérité est annoncée?</li><li>Les malédictions sur Chorazin, Bethsaïda et Capernaüm (11.20-⁠24) visent non des villes hostiles mais des villes indifférentes : comment avertirez-vous avec gravité et compassion les personnes habituées aux cultes qui n'ont jamais franchi le pas de la repentance?</li><li>Matthieu 11.25-⁠28 réunit en quatre versets l'action souveraine du Père et du Fils qui cachent et révèlent (11.25-⁠27) et l'appel universel « Venez à moi, vous tous » (11.28) : votre prédication tient-elle ensemble ces deux vérités sans émousser l'une au profit de l'autre?</li><li>L'invitation de 11.28-⁠30 est souvent réduite au seul verset 28 comme promesse de soulagement émotionnel : comment montrerez-vous que le repos de l'âme est inséparable du joug et de l'instruction du Christ au verset 29, sans transformer l'Évangile en nouveau légalisme?</li></ol>
+</article>
+  </main>
+</div>
 
 <!-- SS:PAGER:START -->
 <nav class="ss-pager" aria-label="Navigation entre pages">
@@ -826,79 +224,89 @@
 <footer class="footer">
   <p class="footer__church">André-Guy Bruneau</p>
   <p class="footer__line">Recherche exégétique · Matthieu 11 · 5 décembre 2026</p>
-  <p class="footer__line">Série «&nbsp;L'Évangile selon Matthieu&nbsp;»</p>
-  <p class="footer__line">Citations bibliques : Nouvelle Édition de Genève 1979 (NEG)</p>
-  <p class="footer__line"><a href="Recherche-MacArthur-Matthieu-11.pdf" target="_blank" rel="noopener">Version PDF&nbsp;↗</a></p>
-  <p class="footer__sdg">Soli Deo Gloria</p>
+  <p class="footer__line">Série « L'Évangile selon Matthieu »</p>
+  <p class="footer__line">Citations bibliques : Nouvelle Édition de Genève 1979 (NEG79)</p>
+  <div class="footer__retour">
+    <a class="ev-btn ev-btn--compact" href="Recherche-MacArthur-Matthieu-11.pdf" target="_blank" rel="noopener">Version PDF ↗</a>
+    <a class="ev-btn ev-btn--compact" href="Recherche-MacArthur-Matthieu-11.md">Markdown (.md)</a>
+    <a class="ev-btn ev-btn--compact" href="../index.html">Portail de Matthieu</a>
+    <a class="ev-btn ev-btn--compact" href="#hero">Haut de page</a>
+  </div>
+  <p class="footer__sdg" lang="la">Soli Deo Gloria</p>
 </footer>
 
-<script>
-  // Barre de progression de lecture
-  var progress = document.getElementById('progress');
-  var navProgress = document.getElementById('navProgress');
-  var nav = document.getElementById('nav');
-  var hero = document.getElementById('hero');
+<dialog class="ev-dialog ev-dialog--drawer" id="ev-toc-dialog" closedby="any" aria-labelledby="ev-toc-dialog-title">
+  <div class="ev-dialog__head">
+    <h2 class="ev-dialog__title" id="ev-toc-dialog-title">Plan de la recherche</h2>
+    <button class="ev-dialog__close" type="button" data-ev-close-dialog aria-label="Fermer">&times;</button>
+  </div>
+  <div class="ev-dialog__body">
+    <ul class="ev-toc__list" role="list">
+        <li><a class="ev-toc__link" href="#contexte"><span class="ev-toc__num">01</span><span>Contexte</span></a></li>
+        <li><a class="ev-toc__link" href="#arriere-plan"><span class="ev-toc__num">02</span><span>Arrière-plan</span></a></li>
+        <li><a class="ev-toc__link" href="#texte"><span class="ev-toc__num">03</span><span>Texte</span></a></li>
+        <li><a class="ev-toc__link" href="#structure"><span class="ev-toc__num">04</span><span>Structure</span></a></li>
+        <li><a class="ev-toc__link" href="#mots-cles"><span class="ev-toc__num">05</span><span>Mots-clés</span></a></li>
+        <li><a class="ev-toc__link" href="#commentateurs"><span class="ev-toc__num">06</span><span>Commentateurs</span></a></li>
+        <li><a class="ev-toc__link" href="#renvois"><span class="ev-toc__num">07</span><span>Parallèles</span></a></li>
+        <li><a class="ev-toc__link" href="#themes"><span class="ev-toc__num">08</span><span>Thèmes</span></a></li>
+        <li><a class="ev-toc__link" href="#reflexion"><span class="ev-toc__num">09</span><span>Réflexion</span></a></li>
+    </ul>
+    <div class="ev-toc__formats">
+      <a class="ev-btn ev-btn--compact" href="Recherche-MacArthur-Matthieu-11.pdf" target="_blank" rel="noopener">PDF</a>
+      <a class="ev-btn ev-btn--compact" href="Recherche-MacArthur-Matthieu-11.md">Markdown</a>
+    </div>
+  </div>
+</dialog>
 
-  function onScroll(){
-    var h = document.documentElement;
-    var max = h.scrollHeight - h.clientHeight;
-    var pct = max > 0 ? (h.scrollTop || document.body.scrollTop) / max * 100 : 0;
-    progress.style.width = pct + '%';
-    if (navProgress) navProgress.style.width = pct + '%';
-  }
-  window.addEventListener('scroll', onScroll, {passive:true});
-  onScroll();
+<dialog class="ev-dialog" id="ev-chapters-dialog" closedby="any" aria-labelledby="ev-chapters-title">
+  <div class="ev-dialog__head">
+    <h2 class="ev-dialog__title" id="ev-chapters-title">Chapitres de Matthieu</h2>
+    <button class="ev-dialog__close" type="button" data-ev-close-dialog aria-label="Fermer">&times;</button>
+  </div>
+  <div class="ev-dialog__body">
+    <div class="ev-dialog__filter">
+      <label class="vh" for="ev-chap-filter">Filtrer les chapitres</label>
+      <input class="ev-dialog__input" id="ev-chap-filter" type="search" data-ev-dialog-filter placeholder="Filtrer un chapitre ou un titre...">
+    </div>
+    <ul class="ev-chapters" role="list">
+      <li data-ev-dialog-item data-search="portail accueil plan serie Matthieu"><a class="ev-chapters__item" href="../index.html"><span class="ev-chapters__num" aria-hidden="true">P</span><span class="ev-chapters__label">Portail · Matthieu</span></a></li>
+      <li data-ev-dialog-item data-search="sommaire livre entier Matthieu 1-28"><a class="ev-chapters__item" href="../Sommaire/Recherche-MacArthur-Matthieu-1-28.html"><span class="ev-chapters__num" aria-hidden="true">S</span><span class="ev-chapters__label">Sommaire · Matthieu 1-28</span></a></li>
+      <li data-ev-dialog-item data-search="1 Matthieu 1 La généalogie royale et la naissance virginale du Roi-Messie"><a class="ev-chapters__item" href="../01-Matthieu-1/Recherche-MacArthur-Matthieu-1.html"><span class="ev-chapters__num" aria-hidden="true">1</span><span class="ev-chapters__label">Matthieu 1 · La généalogie royale et la naissance virginale du…</span></a></li>
+      <li data-ev-dialog-item data-search="2 Matthieu 2 L&#x27;adoration des mages, l&#x27;hostilité d&#x27;Hérode et les quatre prophéties géographiques"><a class="ev-chapters__item" href="../02-Matthieu-2/Recherche-MacArthur-Matthieu-2.html"><span class="ev-chapters__num" aria-hidden="true">2</span><span class="ev-chapters__label">Matthieu 2 · L'adoration des mages, l'hostilité d'Hérode et les…</span></a></li>
+      <li data-ev-dialog-item data-search="3 Matthieu 3 Le héraut du Roi, l&#x27;appel à la repentance et le baptême du Messie"><a class="ev-chapters__item" href="../03-Matthieu-3/Recherche-MacArthur-Matthieu-3.html"><span class="ev-chapters__num" aria-hidden="true">3</span><span class="ev-chapters__label">Matthieu 3 · Le héraut du Roi, l'appel à la repentance et le…</span></a></li>
+      <li data-ev-dialog-item data-search="4 Matthieu 4 La tentation du Roi et l&#x27;aube du ministère en Galilée"><a class="ev-chapters__item" href="../04-Matthieu-4/Recherche-MacArthur-Matthieu-4.html"><span class="ev-chapters__num" aria-hidden="true">4</span><span class="ev-chapters__label">Matthieu 4 · La tentation du Roi et l'aube du ministère en Galilée</span></a></li>
+      <li data-ev-dialog-item data-search="5 Matthieu 5 Le manifeste du Roi : béatitudes, témoignage et justice du cœur"><a class="ev-chapters__item" href="../05-Matthieu-5/Recherche-MacArthur-Matthieu-5.html"><span class="ev-chapters__num" aria-hidden="true">5</span><span class="ev-chapters__label">Matthieu 5 · Le manifeste du Roi</span></a></li>
+      <li data-ev-dialog-item data-search="6 Matthieu 6 La piété devant le Père : aumône, prière, jeûne et libération du souci"><a class="ev-chapters__item" href="../06-Matthieu-6/Recherche-MacArthur-Matthieu-6.html"><span class="ev-chapters__num" aria-hidden="true">6</span><span class="ev-chapters__label">Matthieu 6 · La piété devant le Père</span></a></li>
+      <li data-ev-dialog-item data-search="7 Matthieu 7 Relations du royaume, porte étroite et verdicts finaux"><a class="ev-chapters__item" href="../07-Matthieu-7/Recherche-MacArthur-Matthieu-7.html"><span class="ev-chapters__num" aria-hidden="true">7</span><span class="ev-chapters__label">Matthieu 7 · Relations du royaume, porte étroite et verdicts finaux</span></a></li>
+      <li data-ev-dialog-item data-search="8 Matthieu 8 Les miracles d&#x27;authentification du Roi sur la maladie, la nature et les démons"><a class="ev-chapters__item" href="../08-Matthieu-8/Recherche-MacArthur-Matthieu-8.html"><span class="ev-chapters__num" aria-hidden="true">8</span><span class="ev-chapters__label">Matthieu 8 · Les miracles d'authentification du Roi sur la maladie…</span></a></li>
+      <li data-ev-dialog-item data-search="9 Matthieu 9 L&#x27;autorité du Roi sur le péché et la mort, l&#x27;appel aux pécheurs et la compassion pour la moisson"><a class="ev-chapters__item" href="../09-Matthieu-9/Recherche-MacArthur-Matthieu-9.html"><span class="ev-chapters__num" aria-hidden="true">9</span><span class="ev-chapters__label">Matthieu 9 · L'autorité du Roi sur le péché et la mort, l'appel aux…</span></a></li>
+      <li data-ev-dialog-item data-search="10 Matthieu 10 L&#x27;envoi des douze apôtres, la persécution parmi les loups et les marques du vrai disciple"><a class="ev-chapters__item" href="../10-Matthieu-10/Recherche-MacArthur-Matthieu-10.html"><span class="ev-chapters__num" aria-hidden="true">10</span><span class="ev-chapters__label">Matthieu 10 · L'envoi des douze apôtres, la persécution parmi les…</span></a></li>
+      <li data-ev-dialog-item data-search="11 Matthieu 11 Doute, jugement et appel au repos du Roi"><a class="ev-chapters__item" href="../11-Matthieu-11/Recherche-MacArthur-Matthieu-11.html" aria-current="page"><span class="ev-chapters__num" aria-hidden="true">11</span><span class="ev-chapters__label">Matthieu 11 · Doute, jugement et appel au repos du Roi</span></a></li>
+      <li data-ev-dialog-item data-search="12 Matthieu 12 Le rejet décisif du Roi, le blasphème contre l&#x27;Esprit et la vraie famille de Christ"><a class="ev-chapters__item" href="../12-Matthieu-12/Recherche-MacArthur-Matthieu-12.html"><span class="ev-chapters__num" aria-hidden="true">12</span><span class="ev-chapters__label">Matthieu 12 · Le rejet décisif du Roi, le blasphème contre l'Esprit…</span></a></li>
+      <li data-ev-dialog-item data-search="13 Matthieu 13 Les paraboles des mystères du royaume et le rejet de Jésus à Nazareth"><a class="ev-chapters__item" href="../13-Matthieu-13/Recherche-MacArthur-Matthieu-13.html"><span class="ev-chapters__num" aria-hidden="true">13</span><span class="ev-chapters__label">Matthieu 13 · Les paraboles des mystères du royaume et le rejet de…</span></a></li>
+      <li data-ev-dialog-item data-search="14 Matthieu 14 Le martyre de Jean-Baptiste, la multiplication des pains et la marche sur les eaux"><a class="ev-chapters__item" href="../14-Matthieu-14/Recherche-MacArthur-Matthieu-14.html"><span class="ev-chapters__num" aria-hidden="true">14</span><span class="ev-chapters__label">Matthieu 14 · Le martyre de Jean-Baptiste, la multiplication des…</span></a></li>
+      <li data-ev-dialog-item data-search="15 Matthieu 15 Tradition humaine contre pureté du cœur, foi de la Cananéenne et compassion envers les païens"><a class="ev-chapters__item" href="../15-Matthieu-15/Recherche-MacArthur-Matthieu-15.html"><span class="ev-chapters__num" aria-hidden="true">15</span><span class="ev-chapters__label">Matthieu 15 · Tradition humaine contre pureté du cœur, foi de la…</span></a></li>
+      <li data-ev-dialog-item data-search="16 Matthieu 16 De l&#x27;aveuglement à la confession suprême et à la voie de la croix"><a class="ev-chapters__item" href="../16-Matthieu-16/Recherche-MacArthur-Matthieu-16.html"><span class="ev-chapters__num" aria-hidden="true">16</span><span class="ev-chapters__label">Matthieu 16 · De l'aveuglement à la confession suprême et à la voie…</span></a></li>
+      <li data-ev-dialog-item data-search="17 Matthieu 17 La gloire du Roi dévoilée, la puissance de la foi et la liberté du citoyen céleste"><a class="ev-chapters__item" href="../17-Matthieu-17/Recherche-MacArthur-Matthieu-17.html"><span class="ev-chapters__num" aria-hidden="true">17</span><span class="ev-chapters__label">Matthieu 17 · La gloire du Roi dévoilée, la puissance de la foi et…</span></a></li>
+      <li data-ev-dialog-item data-search="18 Matthieu 18 L&#x27;attitude d&#x27;enfant du croyant : humilité, protection, discipline et pardon dans le royaume"><a class="ev-chapters__item" href="../18-Matthieu-18/Recherche-MacArthur-Matthieu-18.html"><span class="ev-chapters__num" aria-hidden="true">18</span><span class="ev-chapters__label">Matthieu 18 · L'attitude d'enfant du croyant</span></a></li>
+      <li data-ev-dialog-item data-search="19 Matthieu 19 Mariage, célibat, accueil des enfants, salut souverain et récompense de la grâce"><a class="ev-chapters__item" href="../19-Matthieu-19/Recherche-MacArthur-Matthieu-19.html"><span class="ev-chapters__num" aria-hidden="true">19</span><span class="ev-chapters__label">Matthieu 19 · Mariage, célibat, accueil des enfants, salut souverain…</span></a></li>
+      <li data-ev-dialog-item data-search="20 Matthieu 20 Égalité dans la grâce, troisième annonce de la croix, grandeur par le service et compassion à Jéricho"><a class="ev-chapters__item" href="../20-Matthieu-20/Recherche-MacArthur-Matthieu-20.html"><span class="ev-chapters__num" aria-hidden="true">20</span><span class="ev-chapters__label">Matthieu 20 · Égalité dans la grâce, troisième annonce de la croix…</span></a></li>
+      <li data-ev-dialog-item data-search="21 Matthieu 21 L&#x27;entrée du Roi humble, la purification du temple et le jugement des chefs d&#x27;Israël"><a class="ev-chapters__item" href="../21-Matthieu-21/Recherche-MacArthur-Matthieu-21.html"><span class="ev-chapters__num" aria-hidden="true">21</span><span class="ev-chapters__label">Matthieu 21 · L'entrée du Roi humble, la purification du temple et…</span></a></li>
+      <li data-ev-dialog-item data-search="22 Matthieu 22 Les noces du Fils, les pièges déjoués et la seigneurie divine du Christ"><a class="ev-chapters__item" href="../22-Matthieu-22/Recherche-MacArthur-Matthieu-22.html"><span class="ev-chapters__num" aria-hidden="true">22</span><span class="ev-chapters__label">Matthieu 22 · Les noces du Fils, les pièges déjoués et la seigneurie…</span></a></li>
+      <li data-ev-dialog-item data-search="23 Matthieu 23 Dénonciation des faux conducteurs, sept malheurs et dernières paroles à Israël"><a class="ev-chapters__item" href="../23-Matthieu-23/Recherche-MacArthur-Matthieu-23.html"><span class="ev-chapters__num" aria-hidden="true">23</span><span class="ev-chapters__label">Matthieu 23 · Dénonciation des faux conducteurs, sept malheurs et…</span></a></li>
+      <li data-ev-dialog-item data-search="24 Matthieu 24 Le Discours du mont des Oliviers : douleurs de la fin, avènement glorieux et appel à la vigilance"><a class="ev-chapters__item" href="../24-Matthieu-24/Recherche-MacArthur-Matthieu-24.html"><span class="ev-chapters__num" aria-hidden="true">24</span><span class="ev-chapters__label">Matthieu 24 · Le Discours du mont des Oliviers</span></a></li>
+      <li data-ev-dialog-item data-search="25 Matthieu 25 Veiller, servir et paraître devant le Roi qui vient"><a class="ev-chapters__item" href="../25-Matthieu-25/Recherche-MacArthur-Matthieu-25.html"><span class="ev-chapters__num" aria-hidden="true">25</span><span class="ev-chapters__label">Matthieu 25 · Veiller, servir et paraître devant le Roi qui vient</span></a></li>
+      <li data-ev-dialog-item data-search="26 Matthieu 26 Préparation souveraine à la croix, agonie, arrestation et procès nocturne"><a class="ev-chapters__item" href="../26-Matthieu-26/Recherche-MacArthur-Matthieu-26.html"><span class="ev-chapters__num" aria-hidden="true">26</span><span class="ev-chapters__label">Matthieu 26 · Préparation souveraine à la croix, agonie, arrestation…</span></a></li>
+      <li data-ev-dialog-item data-search="27 Matthieu 27 L&#x27;innocence du Roi, la méchanceté de la croix, les miracles et la sépulture"><a class="ev-chapters__item" href="../27-Matthieu-27/Recherche-MacArthur-Matthieu-27.html"><span class="ev-chapters__num" aria-hidden="true">27</span><span class="ev-chapters__label">Matthieu 27 · L'innocence du Roi, la méchanceté de la croix, les…</span></a></li>
+      <li data-ev-dialog-item data-search="28 Matthieu 28 La résurrection du Roi, le mensonge qui la prouve et la Grande Mission"><a class="ev-chapters__item" href="../28-Matthieu-28/Recherche-MacArthur-Matthieu-28.html"><span class="ev-chapters__num" aria-hidden="true">28</span><span class="ev-chapters__label">Matthieu 28 · La résurrection du Roi, le mensonge qui la prouve et…</span></a></li>
+    </ul>
+  </div>
+</dialog>
 
-  // Apparition de la navigation après le hero
-  if ('IntersectionObserver' in window){
-    var navObs = new IntersectionObserver(function(entries){
-      entries.forEach(function(e){
-        if (e.isIntersecting) nav.classList.remove('show');
-        else nav.classList.add('show');
-      });
-    }, {rootMargin:'-70px 0px 0px 0px'});
-    navObs.observe(hero);
-
-    // Révélation au défilement
-    var revObs = new IntersectionObserver(function(entries){
-      entries.forEach(function(e){
-        if (e.isIntersecting){ e.target.classList.add('in'); revObs.unobserve(e.target); }
-      });
-    }, {rootMargin:'0px 0px -12% 0px'}); // pas de threshold : une section plus haute que 8 écrans n'atteindrait jamais 12 %
-    document.querySelectorAll('.reveal').forEach(function(el){ revObs.observe(el); });
-
-    // Section en cours : lien de navigation marqué (classe « actif », mise en forme par la page)
-    var liens = {};
-    document.querySelectorAll('.nav__links a').forEach(function(a){ liens[a.getAttribute('href').slice(1)] = a; });
-    var secObs = new IntersectionObserver(function(entries){
-      entries.forEach(function(e){
-        var a = liens[e.target.id];
-        if (!e.isIntersecting || !a) return;
-        Object.keys(liens).forEach(function(k){ liens[k].classList.remove('actif'); liens[k].removeAttribute('aria-current'); });
-        a.classList.add('actif'); a.setAttribute('aria-current', 'location');
-        var barre = a.parentNode;
-        barre.scrollLeft = a.offsetLeft - (barre.clientWidth - a.offsetWidth) / 2;
-      });
-    }, {rootMargin:'-40% 0px -55% 0px'});
-    document.querySelectorAll('main > article[id]').forEach(function(s){ secObs.observe(s); });
-
-    // Intertitre en cours : entrée du sommaire local marquée (classe « actif »)
-    var entrees = {};
-    document.querySelectorAll('.sommaire a').forEach(function(a){ entrees[a.getAttribute('href').slice(1)] = a; });
-    var titObs = new IntersectionObserver(function(entries){
-      entries.forEach(function(e){
-        if (!e.isIntersecting) return;
-        Object.keys(entrees).forEach(function(k){ entrees[k].classList.remove('actif'); });
-        entrees[e.target.id].classList.add('actif');
-      });
-    }, {rootMargin:'0px 0px -70% 0px'});
-    document.querySelectorAll('.intertitre[id]').forEach(function(t){ if (entrees[t.id]) titObs.observe(t); });
-  } else {
-    document.querySelectorAll('.reveal').forEach(function(el){ el.classList.add('in'); });
-  }
-</script>
 <!-- SS:SCRIPT:START -->
 <script src="../../../assets/nav.js" defer></script>
+<script src="../../assets/evangile.js" defer></script>
 <!-- SS:SCRIPT:END -->
 </body>
 </html>

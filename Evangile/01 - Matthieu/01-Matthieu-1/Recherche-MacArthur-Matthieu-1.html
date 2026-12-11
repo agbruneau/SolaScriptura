@@ -3,696 +3,19 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
+<meta name="text-scale" content="scale">
 <title>Matthieu 1 · La généalogie royale et la naissance virginale du Roi-Messie · Recherche exégétique</title>
 <meta name="description" content="Recherche exégétique de Matthieu 1 dans la perspective de John MacArthur : La généalogie royale et la naissance virginale du Roi-Messie.">
 <meta name="author" content="André-Guy Bruneau">
-<meta name="color-scheme" content="dark">
-<style>
-  :root{
-    /* ---- Palette Noir + orange ---- */
-    --nuit:#0a0a0a;        /* fond noir profond */
-    --nuit-1:#121212;
-    --nuit-2:#1b1b1b;      /* panneaux */
-    --encre:#f3f0ec;       /* texte principal, contraste élevé */
-    --encre-doux:#c9c2ba;  /* texte secondaire, demeure lisible */
-    --or:#e8843c;          /* orange chaud (accent principal) */
-    --or-clair:#f6a85c;
-    --feuille:#f0b659;     /* ambre lumineux (accent secondaire) */
-    --feuille-vif:#f7c97a;
-    --filet:rgba(232,132,60,.28);
-    --filet-fort:rgba(232,132,60,.52);
-    /* Largeur de contenu proportionnelle : ~80% de l'écran sur grand écran,
-       plancher 58rem pour que mobile/tablette gardent une lecture confortable */
-    --max:max(58rem,80vw);
-  }
-
-  *{box-sizing:border-box;}
-  html{
-    scroll-behavior:smooth;-webkit-text-size-adjust:100%;
-    scrollbar-color:var(--or) var(--nuit);scrollbar-width:thin;
-  }
-
-  body{
-    margin:0;
-    font-family:"EB Garamond",Georgia,"Times New Roman",serif;
-    /* Lecture confortable pour personnes aînées : grands caractères, interligne aéré */
-    font-size:clamp(1.2rem,.95rem + .85vw,1.45rem);
-    line-height:1.85;
-    color:var(--encre);
-    background:var(--nuit);
-    background-image:
-      radial-gradient(120% 80% at 50% -10%, rgba(240,182,89,.10), transparent 55%),
-      radial-gradient(90% 60% at 85% 8%, rgba(232,132,60,.06), transparent 60%),
-      radial-gradient(100% 70% at 12% 35%, rgba(232,132,60,.05), transparent 58%);
-    background-attachment:fixed;
-    overflow-x:hidden;
-  }
-
-  /* Grain de parchemin, très discret pour ne pas gêner la lecture */
-  .grain{
-    position:fixed;inset:0;z-index:3;pointer-events:none;
-    opacity:.03;mix-blend-mode:overlay;
-    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
-  }
-  /* Voile sombre sur les bords, pour la profondeur */
-  .vignette{
-    position:fixed;inset:0;z-index:1;pointer-events:none;
-    background:radial-gradient(135% 105% at 50% 35%, transparent 56%, rgba(0,0,0,.42) 100%);
-  }
-
-  a{color:var(--feuille);text-decoration:none;}
-  a:focus-visible,.nav__links a:focus-visible{outline:2px solid var(--or);outline-offset:3px;border-radius:3px;}
-
-  ::selection{background:rgba(232,132,60,.34);color:#fff;}
-  ::-webkit-scrollbar{width:12px;}
-  ::-webkit-scrollbar-track{background:var(--nuit);}
-  ::-webkit-scrollbar-thumb{background:linear-gradient(var(--or),#7a4218);border:3px solid var(--nuit);border-radius:10px;}
-  ::-webkit-scrollbar-thumb:hover{background:var(--or-clair);}
-
-  /* ---- Barre de progression ---- */
-  .progress{
-    position:fixed;top:0;left:0;height:3px;width:0;z-index:60;
-    background:linear-gradient(90deg,var(--or),var(--or-clair),var(--feuille));
-    box-shadow:0 0 12px rgba(232,132,60,.6);
-    transition:width .1s linear;
-  }
-
-  /* ---- Navigation ---- */
-  .nav{
-    position:fixed;top:0;left:0;right:0;z-index:50;
-    display:flex;align-items:center;gap:1.5rem;
-    padding:.85rem clamp(1rem,4vw,2.5rem);
-    background:rgba(10,10,10,.82);
-    backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);
-    border-bottom:1px solid var(--filet);
-    transform:translateY(-110%);
-    transition:transform .45s cubic-bezier(.2,.7,.2,1);
-  }
-  .nav.show{transform:translateY(0);}
-  /* Barre de progression de lecture, intégrée au bas de la navigation */
-  .nav__progress{
-    position:absolute;left:0;bottom:-1px;height:2px;width:0;
-    background:linear-gradient(90deg,var(--or),var(--or-clair),var(--feuille));
-    box-shadow:0 0 10px rgba(232,132,60,.55);
-    transition:width .1s linear;
-  }
-  .nav__logo{
-    flex:none;display:block;
-  }
-  .nav__logo img{height:clamp(2.2rem,2rem + 1vw,2.9rem);width:auto;display:block;}
-  .nav__brand{
-    font-family:"Cormorant Garamond",serif;font-size:1.55rem;font-weight:600;
-    letter-spacing:.16em;text-transform:uppercase;color:var(--or-clair);
-    white-space:nowrap;
-  }
-  .nav__links{
-    display:flex;gap:.15rem;margin-left:auto;
-    overflow-x:auto;scrollbar-width:none;-ms-overflow-style:none;
-  }
-  .nav__links::-webkit-scrollbar{display:none;}
-  .nav__links a{
-    position:relative;
-    font-size:.86rem;letter-spacing:.14em;text-transform:uppercase;
-    color:var(--encre-doux);padding:.5rem .8rem;border-radius:2px;
-    white-space:nowrap;transition:color .25s;
-  }
-  .nav__links a::after{
-    content:"";position:absolute;left:.8rem;right:.8rem;bottom:.18rem;height:1px;
-    background:var(--or);transform:scaleX(0);transform-origin:left;transition:transform .3s;
-  }
-  .nav__links a:hover{color:var(--or-clair);}
-  .nav__links a:hover::after{transform:scaleX(1);}
-
-  /* ---- Hero / page-titre ---- */
-  .hero{
-    position:relative;min-height:100svh;
-    display:flex;flex-direction:column;align-items:center;justify-content:center;
-    text-align:center;padding:6rem 1.4rem 4rem;
-  }
-  .hero__frame{
-    position:absolute;inset:clamp(.9rem,3.5vw,2.4rem);
-    border:1px solid var(--filet);pointer-events:none;
-    opacity:0;animation:frameIn 1.5s ease .15s forwards;
-  }
-  .hero__frame::before,.hero__frame::after{
-    content:"";position:absolute;width:16px;height:16px;
-  }
-  .hero__frame::before{top:-1px;left:-1px;border-top:2px solid var(--or);border-left:2px solid var(--or);}
-  .hero__frame::after{bottom:-1px;right:-1px;border-bottom:2px solid var(--or);border-right:2px solid var(--or);}
-
-  .hero__kicker{
-    font-size:clamp(.85rem,.65rem + .6vw,1rem);
-    letter-spacing:.42em;text-transform:uppercase;
-    color:var(--or);margin:0 0 .2em .42em;
-  }
-  .hero__title{
-    font-family:"Cormorant Garamond",serif;
-    font-weight:600;
-    font-size:clamp(3.8rem,8vw + 1rem,9rem);
-    line-height:1;letter-spacing:.04em;margin:0;
-    /* Espace bas/côtés pour que les jambages du J et du q ne soient pas rognés par background-clip:text */
-    padding:.06em .08em .2em;
-    background:linear-gradient(176deg,#f9e1bb 0%,var(--or-clair) 45%,var(--or) 100%);
-    -webkit-background-clip:text;background-clip:text;
-    color:transparent;-webkit-text-fill-color:transparent;
-    filter:drop-shadow(0 0 34px rgba(240,182,89,.30)) drop-shadow(0 2px 3px rgba(0,0,0,.5));
-  }
-  .ornament{
-    display:flex;align-items:center;justify-content:center;gap:1rem;
-    margin:1.7rem 0;color:var(--or);width:min(22rem,80%);
-  }
-  .ornament::before,.ornament::after{
-    content:"";height:1px;flex:1;
-    background:linear-gradient(90deg,transparent,var(--filet-fort),transparent);
-  }
-  .ornament span{font-size:.8rem;}
-
-  .hero__verse{
-    font-family:"Cormorant Garamond",serif;font-style:italic;
-    font-weight:500;
-    font-size:clamp(1.5rem,1.1rem + 1.5vw,2.25rem);
-    line-height:1.55;color:var(--encre);
-    max-width:max(46rem,72vw);margin:0 auto;
-    text-wrap:balance;
-  }
-  .hero__verse .q{color:var(--or);font-style:normal;}
-  .hero__ref{
-    margin-top:1.7rem;font-size:.95rem;letter-spacing:.28em;
-    text-transform:uppercase;color:var(--or);
-  }
-  .hero__series{
-    margin-top:2.6rem;font-size:.88rem;letter-spacing:.28em;
-    text-transform:uppercase;color:var(--encre-doux);
-  }
-  .hero__series b{color:var(--feuille);font-weight:600;}
-  .scrollcue{
-    position:absolute;bottom:1.7rem;left:50%;transform:translateX(-50%);
-    color:var(--or);font-size:1.3rem;opacity:.75;
-    animation:bob 2.4s ease-in-out infinite;
-  }
-  @keyframes bob{0%,100%{transform:translate(-50%,0);}50%{transform:translate(-50%,7px);}}
-
-  /* Entrée orchestrée du hero (douce) */
-  @keyframes riseIn{from{opacity:0;transform:translateY(18px);}to{opacity:1;transform:none;}}
-  @keyframes frameIn{from{opacity:0;}to{opacity:1;}}
-  .hero__kicker,.hero__title,.ornament,.hero__verse,.hero__ref,.hero__series,.hero__meta{
-    opacity:0;animation:riseIn .95s cubic-bezier(.2,.7,.2,1) forwards;
-  }
-  .hero__kicker{animation-delay:.15s;}
-  .hero__title{animation-delay:.3s;}
-  .ornament{animation-delay:.6s;}
-  .hero__verse{animation-delay:.75s;}
-  .hero__ref{animation-delay:1s;}
-  .hero__series{animation-delay:1.15s;}
-  .hero__meta{animation-delay:1.3s;}
-
-  /* ---- Sections ---- */
-  main{position:relative;z-index:2;}
-  .section{
-    max-width:var(--max);margin:0 auto;
-    padding:clamp(3.5rem,9vw,7rem) clamp(1.4rem,5vw,2rem);
-    scroll-margin-top:5rem;
-  }
-  .sec-head{text-align:center;margin-bottom:2.8rem;}
-  .sec-num{
-    display:flex;align-items:center;justify-content:center;gap:1rem;
-    font-family:"Cormorant Garamond",serif;font-weight:500;
-    font-size:clamp(2.8rem,2rem + 3vw,4.2rem);line-height:1;
-    color:var(--or);letter-spacing:.05em;margin-bottom:.4rem;
-    filter:drop-shadow(0 0 22px rgba(232,132,60,.28));
-  }
-  .sec-num::before,.sec-num::after{
-    content:"";width:clamp(1.6rem,6vw,3rem);height:1px;
-    background:linear-gradient(90deg,transparent,var(--filet-fort));
-  }
-  .sec-num::after{background:linear-gradient(90deg,var(--filet-fort),transparent);}
-  .kicker{
-    font-size:.95rem;letter-spacing:.3em;text-transform:uppercase;
-    color:var(--or);margin:0 0 .65rem;
-  }
-  .sec-title{
-    font-family:"Cormorant Garamond",serif;font-weight:600;
-    font-size:clamp(2.1rem,1.4rem + 2.6vw,3.2rem);line-height:1.12;
-    color:var(--encre);margin:0;text-wrap:balance;
-  }
-  .sec-head .sec-title::after{
-    content:"";display:block;width:2.6rem;height:1px;
-    background:var(--filet-fort);margin:1.2rem auto 0;
-  }
-  .ref{
-    margin:1rem 0 0;font-size:.92rem;letter-spacing:.2em;
-    text-transform:uppercase;color:var(--encre-doux);
-  }
-
-  .lead{
-    font-size:1.22em;line-height:1.72;color:#faf3ec;
-    font-weight:500;
-    border-left:3px solid var(--or);
-    padding-left:1.3rem;margin:0 0 2.2rem;
-    text-wrap:pretty;
-  }
-  .section p{margin:0 0 1.45rem;text-wrap:pretty;}
-  .section .body p:first-of-type::first-letter{
-    font-family:"Cormorant Garamond",serif;font-weight:600;
-    float:left;font-size:3.6em;line-height:.66;
-    padding:.06em .14em 0 0;margin-top:.04em;
-    color:var(--or-clair);
-    text-shadow:0 0 22px rgba(232,132,60,.32);
-  }
-
-  /* ---- Points de forme structurés (repérage rapide) ---- */
-  .points{list-style:none;margin:0 0 2.2rem;padding:0;}
-  .points li{
-    position:relative;margin:0 0 1.5rem;padding-left:2rem;
-    text-wrap:pretty;
-  }
-  .points li:last-child{margin-bottom:0;}
-  .points li::before{
-    content:"\25C6";position:absolute;left:.2rem;top:.55em;
-    font-size:.6em;color:var(--or);
-    filter:drop-shadow(0 0 8px rgba(232,132,60,.4));
-  }
-  .points b{color:var(--or-clair);font-weight:600;}
-
-  /* ---- Texte souligné (mise en évidence) ; ajouter .italique pour l'italique ---- */
-  .surligne{
-    text-decoration:underline;
-    text-decoration-color:var(--or);
-    text-decoration-thickness:.08em;
-    text-underline-offset:.18em;
-  }
-  .surligne.italique{font-style:italic;}
-
-  /* ---- Texte justifié (lecture confortable, gauche et droite) ----
-     `.section > p` et `.section .body p` visent le corps du texte sans
-     toucher aux titres : les <p> de .sec-head sont des petits-enfants
-     de .section et restent donc centrés. */
-  .lead,.points li,.section > p,.section .body p{
-    text-align:justify;-webkit-hyphens:auto;hyphens:auto;
-  }
-
-  /* ---- Versets ---- */
-  .verses{margin:2.4rem 0;}
-  .verse{
-    position:relative;margin:0 0 1.1rem;
-    padding:1.3rem 1.4rem 1.3rem 1.6rem;
-    background:linear-gradient(180deg,rgba(232,132,60,.07),rgba(232,132,60,.03));
-    border:1px solid var(--filet);border-left:3px solid var(--or);
-    border-radius:0 5px 5px 0;
-    transition:border-left-color .3s,transform .3s,background .3s;
-  }
-  .verse:hover{border-left-color:var(--or-clair);transform:translateX(3px);}
-  .verse__text{
-    font-family:"Cormorant Garamond",serif;font-style:italic;
-    font-size:1.25em;line-height:1.55;color:var(--encre);margin:0;
-  }
-  .verse__text::before{content:"\201C";color:var(--or);font-size:1.1em;}
-  .verse__text::after{content:"\201D";color:var(--or);font-size:1.1em;}
-  .verse__ref{
-    display:block;margin-top:.8rem;
-    font-family:"EB Garamond",serif;font-style:normal;
-    font-size:.82rem;letter-spacing:.2em;text-transform:uppercase;
-    color:var(--or);
-  }
-
-  /* ---- Séparateur ---- */
-  .divider{
-    display:flex;align-items:center;justify-content:center;gap:1.4rem;
-    max-width:var(--max);margin:0 auto;
-    padding:0 2rem;color:var(--or);
-  }
-  .divider::before,.divider::after{
-    content:"";height:1px;width:min(7rem,22%);
-    background:linear-gradient(90deg,transparent,var(--filet-fort),transparent);
-  }
-  .divider span{font-size:.8rem;}
-
-  /* Variantes intro / conclusion */
-  .section--intro .sec-title,.section--conclusion .sec-title{color:var(--or-clair);}
-
-  /* ---- Pied de page ---- */
-  .footer{
-    position:relative;z-index:2;text-align:center;
-    border-top:1px solid var(--filet);
-    margin-top:2rem;padding:3.6rem 1.4rem 3.2rem;
-    background:linear-gradient(180deg,transparent,rgba(16,16,16,.7));
-  }
-  .footer__logo{
-    display:block;width:auto;
-    height:clamp(5rem,12vw,7rem);
-    margin:0 auto 1.6rem;
-  }
-  .footer__church{
-    font-family:"Cormorant Garamond",serif;font-size:1.7rem;font-weight:600;
-    letter-spacing:.04em;color:var(--encre);margin:0 0 .3rem;
-  }
-  .footer__line{font-size:1rem;color:var(--encre-doux);margin:.2rem 0;}
-  .footer__sdg{
-    margin-top:1.8rem;font-size:.86rem;letter-spacing:.36em;
-    text-transform:uppercase;color:var(--or);
-  }
-
-  /* ---- Révélation au défilement (groupes de contenu en cascade douce) ---- */
-  .reveal > *{
-    opacity:0;transform:translateY(16px);
-    transition:opacity .75s ease,transform .75s cubic-bezier(.2,.7,.2,1);
-  }
-  .reveal.in > *{opacity:1;transform:none;}
-  .reveal.in > *:nth-child(1){transition-delay:.04s;}
-  .reveal.in > *:nth-child(2){transition-delay:.13s;}
-  .reveal.in > *:nth-child(3){transition-delay:.22s;}
-  .reveal.in > *:nth-child(4){transition-delay:.31s;}
-  .reveal.in > *:nth-child(5){transition-delay:.40s;}
-  .reveal.in > *:nth-child(6){transition-delay:.49s;}
-
-  @media (max-width:560px){
-    .nav__brand{font-size:1.3rem;}
-    .lead{padding-left:1rem;}
-  }
-  @media (prefers-reduced-motion:reduce){
-    html{scroll-behavior:auto;}
-    .reveal > *{opacity:1;transform:none;transition:none;}
-    .scrollcue{animation:none;}
-    .hero__kicker,.hero__title,.ornament,.hero__verse,.hero__ref,.hero__series,.hero__meta,.hero__frame{
-      opacity:1;animation:none;
-    }
-  }
-
-  /* ============================================================
-     COMPOSANTS PROPRES À LA PAGE DE RECHERCHE
-     (s'ajoutent au gabarit, dans le même langage visuel)
-     ============================================================ */
-
-  /* Titre-héros thématique (plus long) + marque de nav (référence) */
-  .hero__title{font-size:clamp(3rem,5vw + 1.4rem,6rem);text-wrap:balance;}
-  .nav__brand{font-size:clamp(1.05rem,.9rem + .55vw,1.4rem);letter-spacing:.08em;}
-  .hero__meta{
-    margin-top:1.4rem;font-size:.8rem;letter-spacing:.26em;
-    text-transform:uppercase;color:var(--encre-doux);
-  }
-
-  /* ---- Tableau des mots-clés ---- */
-  .table-wrap{
-    margin:2.4rem 0 0;overflow-x:auto;-webkit-overflow-scrolling:touch;
-    border:1px solid var(--filet);border-radius:6px;
-  }
-  .mots{border-collapse:collapse;width:100%;min-width:52rem;}
-  .mots th,.mots td{
-    padding:1rem 1.15rem;text-align:left;vertical-align:top;
-    border-bottom:1px solid var(--filet);
-  }
-  .mots thead th{
-    background:var(--nuit-2);
-    font-family:"Cormorant Garamond",serif;font-weight:600;
-    font-size:.82rem;letter-spacing:.14em;text-transform:uppercase;
-    color:var(--or);border-bottom:1px solid var(--filet-fort);
-    white-space:nowrap;
-  }
-  .mots tbody tr:last-child td{border-bottom:none;}
-  .mots tbody tr:hover{background:rgba(232,132,60,.045);}
-  .mots td{font-size:.98rem;line-height:1.6;color:var(--encre-doux);}
-  .mot-fr{display:block;font-weight:600;color:var(--encre);}
-  .mot-gr{
-    display:block;margin-top:.25rem;
-    font-family:"Cormorant Garamond",serif;font-style:italic;
-    font-size:1.12em;color:var(--or-clair);
-  }
-  .col-sens{min-width:12rem;color:var(--encre);}
-  .trad{display:flex;flex-direction:column;gap:.3rem;font-size:.84rem;white-space:nowrap;}
-  .trad b{color:var(--or-clair);font-weight:600;letter-spacing:.03em;}
-
-  /* ---- Renvois / passages parallèles ---- */
-  .renvois{display:grid;gap:1.1rem;margin:2.4rem 0 0;grid-template-columns:1fr;}
-  @media (min-width:48rem){.renvois{grid-template-columns:1fr 1fr;}}
-  .renvoi{
-    border:1px solid var(--filet);border-left:3px solid var(--or);
-    border-radius:0 6px 6px 0;padding:1.1rem 1.3rem;
-    background:linear-gradient(180deg,rgba(232,132,60,.06),rgba(232,132,60,.015));
-  }
-  .renvoi__head{
-    display:flex;align-items:baseline;justify-content:space-between;
-    gap:.7rem;flex-wrap:wrap;margin-bottom:.55rem;
-  }
-  .renvoi__ref{
-    font-family:"Cormorant Garamond",serif;font-weight:600;
-    font-size:1.2rem;color:var(--or-clair);letter-spacing:.02em;
-  }
-  .renvoi__tag{
-    font-size:.66rem;letter-spacing:.16em;text-transform:uppercase;
-    color:var(--or);border:1px solid var(--filet-fort);
-    border-radius:999px;padding:.22rem .65rem;white-space:nowrap;
-  }
-  .renvoi__desc{margin:0;font-size:.95rem;line-height:1.6;color:var(--encre-doux);text-align:justify;hyphens:auto;}
-
-  /* ---- Thèmes théologiques (deux volets : texte / assemblée) ---- */
-  .theme{
-    margin:0;padding:1.6rem 1.7rem 1.5rem;
-    border:1px solid var(--filet);border-radius:9px;
-    background:linear-gradient(180deg,rgba(27,27,27,.55),rgba(18,18,18,.35));
-  }
-  .theme + .theme{margin-top:1.6rem;}
-  .theme__title{
-    display:flex;align-items:center;gap:.75rem;margin:0 0 1.2rem;
-    font-family:"Cormorant Garamond",serif;font-weight:600;
-    font-size:clamp(1.4rem,1.1rem + .9vw,1.8rem);color:var(--or-clair);
-  }
-  .theme__title::before{
-    content:"\25C6";font-size:.52em;color:var(--or);
-    filter:drop-shadow(0 0 8px rgba(232,132,60,.4));
-  }
-  .theme__grid{display:grid;gap:1.2rem;}
-  @media (min-width:47rem){.theme__grid{grid-template-columns:1fr 1fr;align-items:start;}}
-  .theme__label{
-    display:flex;align-items:center;gap:.6rem;margin:0 0 .55rem;
-    font-size:.74rem;letter-spacing:.2em;text-transform:uppercase;color:var(--or);
-  }
-  .theme__label::after{content:"";flex:1;height:1px;background:var(--filet);}
-  .theme__part p{margin:0;font-size:.95rem;line-height:1.64;color:var(--encre-doux);text-align:justify;hyphens:auto;}
-  .theme__part--app{
-    padding:1.05rem 1.15rem;border:1px solid var(--filet);border-radius:6px;
-    background:linear-gradient(180deg,rgba(232,132,60,.07),transparent);
-  }
-
-  /* ---- Pistes de réflexion (questions numérotées) ---- */
-  .questions{list-style:none;counter-reset:q;margin:2.4rem 0 0;padding:0;display:grid;gap:1.5rem;}
-  .questions li{
-    position:relative;counter-increment:q;padding-left:3.6rem;
-    text-align:justify;-webkit-hyphens:auto;hyphens:auto;
-  }
-  .questions li::before{
-    content:counter(q);position:absolute;left:0;top:-.15rem;
-    width:2.5rem;height:2.5rem;display:flex;align-items:center;justify-content:center;
-    font-family:"Cormorant Garamond",serif;font-weight:600;font-size:1.35rem;
-    color:var(--or);border:1px solid var(--filet-fort);border-radius:50%;
-    background:rgba(232,132,60,.06);
-    filter:drop-shadow(0 0 10px rgba(232,132,60,.18));
-  }
-
-  /* ============================================================
-     PAGE DE RECHERCHE : ERGONOMIE DE LECTURE (body.recherche)
-     Mêmes grands caractères, mais une colonne de texte d'environ
-     70 caractères; cartes, grilles et tableaux gardent plus de
-     largeur. Sans effet sur les autres pages du gabarit.
-     ============================================================ */
-  .recherche{--max:66rem;--colonne:44rem;}
-  .recherche .section > .lead,.recherche .section > .body,.recherche .section > p,
-  .recherche .verses,.recherche .points,.recherche .questions,
-  .recherche .sommaire,.recherche .sources,.recherche .mots-index,.recherche .mots-legende{
-    max-width:var(--colonne);margin-left:auto;margin-right:auto;
-  }
-  .recherche .lead{font-size:1.12em;}
-  .recherche .verse__text::before{content:"\00AB\00A0";}
-  .recherche .verse__text::after{content:"\00A0\00BB";}
-  .recherche .renvoi__desc,.recherche .theme__part p{font-size:1.04rem;line-height:1.7;}
-  .recherche .nav__links a.actif{color:var(--or-clair);}
-  .recherche .nav__links a.actif::after{transform:scaleX(1);}
-
-  /* Intertitres du corps (un par texte étudié) */
-  .intertitre{
-    font-family:"Cormorant Garamond",serif;font-weight:600;
-    font-size:clamp(1.55rem,1.2rem + 1vw,2rem);line-height:1.15;color:var(--or-clair);
-    margin:3.4rem 0 1.2rem;padding-top:1.6rem;border-top:1px solid var(--filet);
-    scroll-margin-top:5.5rem;text-wrap:balance;
-  }
-  .intertitre__ref{
-    display:block;margin-bottom:.45rem;
-    font-family:"EB Garamond",serif;font-weight:500;font-size:.46em;
-    letter-spacing:.24em;text-transform:uppercase;color:var(--or);
-  }
-  .recherche .body p.p-cle{margin-top:2.2rem;}
-  .recherche .body p.p-cle > b:first-child{color:var(--or-clair);}
-
-  /* Sommaire local d'une section */
-  .sommaire{margin-bottom:2.2rem;padding:1.15rem 1.3rem 1.3rem;border:1px solid var(--filet);border-radius:8px;
-    background:linear-gradient(180deg,rgba(27,27,27,.6),rgba(18,18,18,.3));}
-  .sommaire__titre{margin:0 0 .8rem !important;font-size:.74rem;letter-spacing:.24em;text-transform:uppercase;color:var(--or);text-align:left !important;}
-  .sommaire ol{list-style:none;margin:0;padding:0;counter-reset:s;
-    display:grid;gap:.55rem;grid-template-columns:repeat(auto-fill,minmax(12.5rem,1fr));}
-  .sommaire li{counter-increment:s;}
-  .sommaire a{position:relative;display:flex;flex-direction:column;height:100%;
-    padding:.55rem .8rem .6rem 2.3rem;border:1px solid var(--filet);border-radius:6px;
-    color:var(--encre);line-height:1.3;transition:border-color .25s,background .25s;}
-  .sommaire a::before{content:counter(s);position:absolute;left:.8rem;top:.5rem;
-    font-family:"Cormorant Garamond",serif;font-weight:600;font-size:1.15rem;color:var(--or);}
-  .sommaire a:hover{border-color:var(--or);background:rgba(232,132,60,.07);}
-  .sommaire__ref{font-size:.68rem;letter-spacing:.16em;text-transform:uppercase;color:var(--or);}
-  .sommaire__lib{font-size:1.02rem;}
-
-  /* Sources repliables : le niveau reste visible */
-  .sources{margin-bottom:2.6rem;border:1px solid var(--filet);border-radius:8px;background:rgba(18,18,18,.35);}
-  .sources > summary{
-    cursor:pointer;list-style:none;display:flex;align-items:center;gap:.8rem;
-    padding:.85rem 1.2rem;font-size:1rem;color:var(--encre-doux);
-  }
-  .sources > summary::-webkit-details-marker{display:none;}
-  .sources > summary::after{content:"+";margin-left:auto;font-size:1.4rem;line-height:1;color:var(--or);}
-  .sources[open] > summary::after{content:"\2212";}
-  .sources > summary:hover{color:var(--encre);}
-  .sources__niveau{
-    flex:none;padding:.18rem .7rem;border-radius:999px;background:var(--or);color:var(--nuit);
-    font-size:.72rem;font-weight:600;letter-spacing:.16em;text-transform:uppercase;
-  }
-  .sources__corps{padding:0 1.2rem 1.2rem;}
-  .sources__corps p{font-size:1rem;line-height:1.65;color:var(--encre-doux);text-align:justify;hyphens:auto;}
-  .sources .table-wrap{margin-top:1rem;}
-  .sources .mots{min-width:0;}
-
-  /* Mots-clés : une carte par mot (fiche de dictionnaire) */
-  .mots-index{display:flex;flex-wrap:wrap;justify-content:center;gap:.5rem;margin-bottom:1rem;}
-  .mots-index a{padding:.3rem .9rem;border:1px solid var(--filet-fort);border-radius:999px;
-    font-size:.95rem;color:var(--encre);transition:border-color .25s,color .25s;}
-  .mots-index a:hover{border-color:var(--or);color:var(--or-clair);}
-  .mots-legende{margin-bottom:2rem !important;font-size:.92rem;font-style:italic;color:var(--encre-doux);text-align:center !important;}
-  .mots-cartes{display:grid;gap:1.4rem;}
-  .mot{
-    display:grid;gap:1rem 2.2rem;align-content:start;padding:1.5rem 1.6rem;
-    border:1px solid var(--filet);border-left:3px solid var(--or);border-radius:0 8px 8px 0;
-    background:linear-gradient(180deg,rgba(27,27,27,.6),rgba(18,18,18,.35));scroll-margin-top:5.5rem;
-  }
-  @media (min-width:56rem){
-    .mot{grid-template-columns:15rem 1fr;grid-template-rows:auto auto 1fr;}
-    .mot__champ{grid-column:2;grid-row:1 / span 3;}
-  }
-  .mot__fr{margin:0;font-family:"Cormorant Garamond",serif;font-weight:600;font-size:1.75rem;line-height:1.15;color:var(--or-clair);}
-  .mot__translit{margin:.25rem 0 0 !important;font-family:"Cormorant Garamond",serif;font-style:italic;font-size:1.3rem;color:var(--feuille);}
-  .mot__sens{margin:0 !important;font-size:1rem;line-height:1.5;color:var(--encre);}
-  .mot__label{display:block;margin-bottom:.2rem;font-size:.7rem;letter-spacing:.2em;text-transform:uppercase;color:var(--or);}
-  .mot__champ{margin:0 !important;font-size:1.04rem;line-height:1.72;color:var(--encre-doux);text-align:justify;hyphens:auto;}
-  .mot__trad{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:.4rem;align-self:start;}
-  .mot__trad li{padding:.15rem .55rem;border:1px solid var(--filet);border-radius:4px;font-size:.86rem;color:var(--encre-doux);}
-  .mot__trad b{margin-right:.3rem;font-size:.86em;font-weight:600;letter-spacing:.04em;color:var(--or);}
-  .mot__trad li.ecart{border-color:var(--or);background:rgba(232,132,60,.12);color:var(--encre);}
-  @media (max-width:560px){.mot{padding:1.2rem 1.1rem;}}
-
-  /* Texte et marge : une colonne sur petit écran (ordre de lecture du balisage);
-     sur grand écran, texte à gauche (~75 caractères), marge à droite
-     (versets, détails, sommaire), collante quand elle accompagne un long texte. */
-  .recherche .grille{max-width:var(--colonne);margin:0 auto;}
-  .sommaire a.actif{border-color:var(--or);background:rgba(232,132,60,.13);}
-  .marge__titre{
-    margin:0 0 1.2rem !important;font-size:.8rem;letter-spacing:.2em;
-    text-transform:uppercase;color:var(--or);
-  }
-
-  /* État du texte, Structure et grammaire : variantes en fiches (comme .mot), témoins
-     et observations entre filets, plan à gouttière de références. Ces blocs, chargés
-     de translittérations, sont alignés à gauche : pas de rivières. */
-  h3.marge__titre{font-family:inherit;font-weight:500;line-height:1.4;}
-  h3.marge__titre:not(:first-child){margin-top:2.6rem !important;}
-  .critique{max-width:var(--colonne,46rem);margin:0 auto;}  /* sermon-series : section sans grille */
-  .grille--apparat > .grille__texte + .grille__marge{margin-top:2.6rem;}  /* une colonne : la marge suit le texte */
-  .grille--apparat > .grille__texte{padding-top:1.2rem;}
-  .grille--apparat .lead,.critique .lead{text-align:left;}
-  .rangs dd,.temoins li,.encadre p,.section .plan p,.observations dd{
-    margin:0;text-align:left;-webkit-hyphens:auto;hyphens:auto;overflow-wrap:break-word;text-wrap:pretty;
-  }
-  .variante{padding:1.2rem 1.5rem .5rem;border:1px solid var(--filet);border-left:3px solid var(--or);
-    border-radius:0 8px 8px 0;background:linear-gradient(180deg,rgba(27,27,27,.6),rgba(18,18,18,.35));}
-  .variante + .variante{margin-top:1.3rem;}
-  .variante__ref,.observations dt{font-family:"Cormorant Garamond",serif;font-weight:600;line-height:1.2;color:var(--or-clair);}
-  .variante__ref{margin:0 0 .6rem;font-size:1.45rem;}
-  .rangs{margin:0;}
-  .rangs > div{display:grid;grid-template-columns:5.6rem minmax(0,1fr);column-gap:1.2rem;padding:.75rem 0;border-top:1px solid var(--filet);}
-  .rangs dt{padding-top:.3rem;}
-  .rangs dd{font-size:.9em;line-height:1.7;color:var(--encre-doux);}
-  .rangs .rangs__portee{color:var(--encre);}
-  .temoins{list-style:none;margin:0 0 2.2rem;padding:0;border-bottom:1px solid var(--filet);}
-  .temoins li{padding:.75rem 0;border-top:1px solid var(--filet);font-size:.9em;line-height:1.62;color:var(--encre-doux);}
-  .encadre{padding:1.15rem 1.3rem 1.3rem;border:1px solid var(--filet);border-radius:8px;
-    background:linear-gradient(180deg,rgba(27,27,27,.6),rgba(18,18,18,.3));}
-  .encadre .marge__titre{margin-bottom:.7rem !important;}
-  .encadre p{font-size:.9em;line-height:1.65;color:var(--encre-doux);}
-  /* Plan : références en gouttière, un filet et un losange par mouvement, le marqueur sous son titre */
-  .plan{--gouttiere:9.6rem;--ecart:1.3rem;list-style:none;margin:0;padding:0;}
-  .plan li{position:relative;display:grid;grid-template-columns:var(--gouttiere) minmax(0,1fr);column-gap:var(--ecart);}
-  .plan li::before{content:"";position:absolute;left:calc(var(--gouttiere) + var(--ecart) - .22rem);top:.62rem;
-    width:.45rem;height:.45rem;background:var(--or);transform:rotate(45deg);}
-  .section .plan .plan__ref{padding-top:.05rem;text-align:right;font-family:"Cormorant Garamond",serif;font-weight:600;
-    font-size:1.25rem;line-height:1.2;color:var(--or-clair);}
-  .plan__ref span{white-space:nowrap;}
-  .plan__corps{padding:0 0 1.6rem 1.5rem;border-left:1px solid var(--filet-fort);}
-  .plan li:last-child .plan__corps{padding-bottom:.2rem;}
-  .plan li:first-child,.plan li:first-child .plan__corps{border-image:linear-gradient(transparent .7rem,var(--filet-fort) 0) 1;}
-  .section .plan .plan__titre{margin-bottom:.55rem;font-family:"Cormorant Garamond",serif;font-weight:600;
-    font-size:1.3rem;line-height:1.3;color:var(--encre);text-wrap:balance;}
-  .section .plan .plan__marqueur{font-size:.9em;line-height:1.62;color:var(--encre-doux);}
-  .rangs dt,.plan__marqueur .mot__label{font-size:.8rem;}
-  .observations{margin:0;}
-  .observations > div + div{margin-top:1.4rem;padding-top:1.3rem;border-top:1px solid var(--filet);}
-  .observations dt{margin-bottom:.4rem;font-size:1.25rem;}
-  .observations dd{font-size:.9em;line-height:1.72;color:var(--encre-doux);}
-  @media (max-width:35rem){
-    .rangs > div{grid-template-columns:1fr;}
-    .rangs dt{padding-top:0;}
-    .variante{padding:1rem 1.1rem .4rem;}
-    .plan li{display:block;padding:0 0 1.4rem 1.3rem;border-left:1px solid var(--filet-fort);}
-    .plan li:last-child{padding-bottom:.2rem;}
-    .plan li::before{left:-.25rem;top:.45rem;}
-    .section .plan .plan__ref{margin-bottom:.25rem;text-align:left;}
-    .plan__corps,.plan li:last-child .plan__corps{padding:0;border:0;}
-  }
-  @media (min-width:72rem){
-    .recherche{--max:min(96vw,100rem);--large:96rem;}
-    /* Sections à grille : l'exergue, l'index et la légende s'alignent sur la grille */
-    .recherche .section > .lead,.recherche .mots-index,.recherche .mots-legende{max-width:var(--large);}
-    .recherche .mots-index{justify-content:flex-start;}
-    .recherche .mots-legende{text-align:left !important;}
-    .recherche .grille{
-      max-width:var(--large);display:grid;align-items:start;
-      grid-template-columns:minmax(0,48rem) minmax(18rem,1fr);
-      grid-template-rows:auto 1fr;grid-template-areas:"tete marge" "texte marge";
-      column-gap:clamp(2.5rem,4vw,4.5rem);
-    }
-    .recherche .grille--apparat{grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);}
-    .grille--apparat > .grille__texte + .grille__marge{margin-top:0;}
-    .grille__tete{grid-area:tete;}
-    .grille__texte{grid-area:texte;}
-    .grille__marge{grid-area:marge;}
-    .grille__marge > :first-child{margin-top:0;}
-    .grille__marge--collante{
-      position:sticky;top:5.5rem;max-height:calc(100vh - 7rem);
-      overflow-y:auto;scrollbar-width:thin;
-    }
-    .grille__marge .sommaire ol{grid-template-columns:1fr;}
-    .recherche .mots-cartes{max-width:var(--large);margin:0 auto;grid-template-columns:1fr 1fr;}
-    .recherche .mot{grid-template-columns:1fr;grid-template-rows:none;}
-    .recherche .mot__champ{grid-column:auto;grid-row:auto;}
-    .recherche .renvois{max-width:var(--large);margin-left:auto;margin-right:auto;grid-template-columns:repeat(3,1fr);}
-    /* Thèmes : trois fiches par rangée, volets empilés (lignes d'environ 60 caractères) */
-    .recherche .themes{max-width:var(--large);margin:0 auto;display:grid;gap:1.6rem;grid-template-columns:repeat(3,1fr);}
-    .recherche .themes .theme + .theme{margin-top:0;}
-    .recherche .themes .theme__grid{grid-template-columns:1fr;}
-    .recherche .themes .theme__title{align-items:baseline;line-height:1.25;}
-    .recherche .questions{max-width:var(--large);grid-template-columns:1fr 1fr;column-gap:3.5rem;}
-  }
-</style>
 <!-- SS:HEAD:START -->
 <link rel="stylesheet" href="../../../assets/nav.css">
+<link rel="stylesheet" href="../../assets/evangile.css">
 <!-- SS:HEAD:END -->
 </head>
-<body class="recherche">
+<body class="ev-leaf">
 <!-- SS:BAR:START -->
-<a class="ss-skip" href="#hero">Aller au contenu</a>
+<a class="ss-skip" href="#contenu">Aller au contenu</a>
 <nav class="ss-bar" aria-label="Navigation du site">
   <div class="ss-bar__in">
     <a class="ss-bar__brand" href="../../../index.html" aria-label="Sola Scriptura : accueil du site">
@@ -720,15 +43,18 @@
   </div>
 </nav>
 <!-- SS:BAR:END -->
-<div class="grain" aria-hidden="true"></div>
-<div class="vignette" aria-hidden="true"></div>
-<div class="progress" id="progress" aria-hidden="true"></div>
-
-<header class="nav" id="nav">
-  <div class="nav__progress" id="navProgress" aria-hidden="true"></div>
-  <a class="nav__brand" href="#hero">Matthieu 1</a>
-  <nav class="nav__links" aria-label="Sections"><a href="#contexte">Contexte</a><a href="#arriere-plan">Arrière-plan</a><a href="#texte">Texte</a><a href="#structure">Structure</a><a href="#mots-cles">Mots-clés</a><a href="#commentateurs">Commentateurs</a><a href="#renvois">Parallèles</a><a href="#themes">Thèmes</a><a href="#reflexion">Réflexion</a></nav>
-</header>
+<div class="ev-progress" aria-hidden="true"></div>
+<div class="ev-subbar" role="region" aria-label="Navigation de l'étude">
+  <div class="ev-subbar__in">
+    <a class="ev-subbar__brand" href="#hero">Matthieu 1</a>
+    <div class="ev-subbar__group">
+      <button class="ev-btn ev-btn--compact ev-subbar__toc-btn" type="button" data-ev-open-dialog="ev-toc-dialog">Plan (9)</button>
+      <button class="ev-btn ev-btn--compact" type="button" data-ev-open-dialog="ev-chapters-dialog">Chapitres</button>
+      <a class="ev-btn ev-btn--compact" href="Recherche-MacArthur-Matthieu-1.pdf" target="_blank" rel="noopener">PDF</a>
+      <a class="ev-btn ev-btn--compact" href="Recherche-MacArthur-Matthieu-1.md">MD</a>
+    </div>
+  </div>
+</div>
 
 <!-- SS:CRUMB:START -->
 <nav class="ss-crumb" aria-label="Fil d'Ariane">
@@ -744,65 +70,137 @@
 </nav>
 <!-- SS:CRUMB:END -->
 
-<main>
-  <section class="hero" id="hero">
-    <div class="hero__frame" aria-hidden="true"></div>
-    <p class="hero__kicker">Recherche · <span style="white-space:nowrap">Matthieu 1</span></p>
-    <h1 class="hero__title">La généalogie royale et la naissance virginale du Roi-Messie</h1>
-    <div class="ornament" aria-hidden="true"><span>◆</span></div>
-    <p class="hero__verse"><span class="q">«</span>&nbsp;Voici, la vierge sera enceinte, elle enfantera un fils, Et on lui donnera le nom d’Emmanuel, ce qui signifie Dieu avec nous.&nbsp;<span class="q">»</span></p>
-    <p class="hero__ref">Matthieu 1.23 · NEG</p>
-    <p class="hero__series">Série : <b>L'Évangile selon Matthieu</b></p>
-    <p class="hero__meta">Recherche exégétique · 5 décembre 2026 · André-Guy Bruneau</p>
-    <div class="scrollcue" aria-hidden="true">↓</div>
-  </section>
+<div class="ev-shell">
+  <aside class="ev-toc" aria-label="Plan de la recherche">
+    <p class="ev-toc__title">Sections</p>
+    <ul class="ev-toc__list" role="list">
+        <li><a class="ev-toc__link" href="#contexte"><span class="ev-toc__num">01</span><span>Contexte</span></a></li>
+        <li><a class="ev-toc__link" href="#arriere-plan"><span class="ev-toc__num">02</span><span>Arrière-plan</span></a></li>
+        <li><a class="ev-toc__link" href="#texte"><span class="ev-toc__num">03</span><span>Texte</span></a></li>
+        <li><a class="ev-toc__link" href="#structure"><span class="ev-toc__num">04</span><span>Structure</span></a></li>
+        <li><a class="ev-toc__link" href="#mots-cles"><span class="ev-toc__num">05</span><span>Mots-clés</span></a></li>
+        <li><a class="ev-toc__link" href="#commentateurs"><span class="ev-toc__num">06</span><span>Commentateurs</span></a></li>
+        <li><a class="ev-toc__link" href="#renvois"><span class="ev-toc__num">07</span><span>Parallèles</span></a></li>
+        <li><a class="ev-toc__link" href="#themes"><span class="ev-toc__num">08</span><span>Thèmes</span></a></li>
+        <li><a class="ev-toc__link" href="#reflexion"><span class="ev-toc__num">09</span><span>Réflexion</span></a></li>
+    </ul>
+    <div class="ev-toc__formats">
+      <a class="ev-btn ev-btn--compact" href="Recherche-MacArthur-Matthieu-1.pdf" target="_blank" rel="noopener">PDF</a>
+      <a class="ev-btn ev-btn--compact" href="Recherche-MacArthur-Matthieu-1.md">Markdown</a>
+    </div>
+  </aside>
 
-<article class="section section--intro reveal" id="contexte">
-<header class="sec-head"><p class="kicker">Le passage</p><h2 class="sec-title">Contexte du passage</h2><p class="ref">Matthieu 1</p></header>
-<div class="grille"><div class="grille__tete"><p class="lead">Matthieu ouvre le Nouveau Testament en établissant sur-le-champ les lettres de créance royales et divines de Jésus de Nazareth : dès la première ligne, il le présente comme « Jésus-Christ, fils de David, fils d’Abraham » (1.1), puis démontre qu'il est à la fois l'héritier légitime du trône de David (1.1-⁠17) et le Fils conçu du Saint-Esprit, « Emmanuel, ce qui signifie Dieu avec nous » (1.18-⁠25).</p></div><aside class="grille__marge"><div class="verses"><figure class="verse"><p class="verse__text">Généalogie de Jésus-Christ, fils de David, fils d’Abraham.</p><cite class="verse__ref">Matthieu 1.1 · NEG</cite></figure><figure class="verse"><p class="verse__text">Abraham engendra Isaac; Isaac engendra Jacob; Jacob engendra Juda et ses frères;</p><cite class="verse__ref">Matthieu 1.2 · NEG</cite></figure><figure class="verse"><p class="verse__text">Juda engendra de Thamar Pérets et Zara; Pérets engendra Esrom; Esrom engendra Aram;</p><cite class="verse__ref">Matthieu 1.3 · NEG</cite></figure><figure class="verse"><p class="verse__text">Aram engendra Aminadab; Aminadab engendra Naasson; Naasson engendra Salmon;</p><cite class="verse__ref">Matthieu 1.4 · NEG</cite></figure><figure class="verse"><p class="verse__text">Salmon engendra Boaz de Rahab; Boaz engendra Obed de Ruth;</p><cite class="verse__ref">Matthieu 1.5 · NEG</cite></figure><figure class="verse"><p class="verse__text">Obed engendra Isaï; Isaï engendra David. Le roi David engendra Salomon de la femme d’Urie;</p><cite class="verse__ref">Matthieu 1.6 · NEG</cite></figure><figure class="verse"><p class="verse__text">Salomon engendra Roboam; Roboam engendra Abia; Abia engendra Asa;</p><cite class="verse__ref">Matthieu 1.7 · NEG</cite></figure><figure class="verse"><p class="verse__text">Asa engendra Josaphat; Josaphat engendra Joram; Joram engendra Ozias;</p><cite class="verse__ref">Matthieu 1.8 · NEG</cite></figure><figure class="verse"><p class="verse__text">Ozias engendra Joatham; Joatham engendra Achaz; Achaz engendra Ezéchias;</p><cite class="verse__ref">Matthieu 1.9 · NEG</cite></figure><figure class="verse"><p class="verse__text">Ezéchias engendra Manassé; Manassé engendra Amon; Amon engendra Josias;</p><cite class="verse__ref">Matthieu 1.10 · NEG</cite></figure><figure class="verse"><p class="verse__text">Josias engendra Jéconias et ses frères, au temps de la déportation à Babylone.</p><cite class="verse__ref">Matthieu 1.11 · NEG</cite></figure><figure class="verse"><p class="verse__text">Après la déportation à Babylone, Jéconias engendra Salathiel; Salathiel engendra Zorobabel;</p><cite class="verse__ref">Matthieu 1.12 · NEG</cite></figure><figure class="verse"><p class="verse__text">Zorobabel engendra Abiud; Abiud engendra Eliakim; Eliakim engendra Azor;</p><cite class="verse__ref">Matthieu 1.13 · NEG</cite></figure><figure class="verse"><p class="verse__text">Azor engendra Sadok; Sadok engendra Achim; Achim engendra Eliud;</p><cite class="verse__ref">Matthieu 1.14 · NEG</cite></figure><figure class="verse"><p class="verse__text">Eliud engendra Eléazar; Eléazar engendra Matthan; Matthan engendra Jacob;</p><cite class="verse__ref">Matthieu 1.15 · NEG</cite></figure><figure class="verse"><p class="verse__text">Jacob engendra Joseph, l’époux de Marie, de laquelle est né Jésus, qui est appelé Christ.</p><cite class="verse__ref">Matthieu 1.16 · NEG</cite></figure><figure class="verse"><p class="verse__text">Il y a donc en tout quatorze générations depuis Abraham jusqu’à David, quatorze générations depuis David jusqu’à la déportation à Babylone, et quatorze générations depuis la déportation à Babylone jusqu’au Christ.</p><cite class="verse__ref">Matthieu 1.17 · NEG</cite></figure><figure class="verse"><p class="verse__text">Voici de quelle manière arriva la naissance de Jésus-Christ. Marie, sa mère, ayant été fiancée à Joseph, se trouva enceinte, par la vertu du Saint-Esprit, avant qu’ils aient habité ensemble.</p><cite class="verse__ref">Matthieu 1.18 · NEG</cite></figure><figure class="verse"><p class="verse__text">Joseph, son époux, qui était un homme de bien et qui ne voulait pas la diffamer, se proposa de rompre secrètement avec elle.</p><cite class="verse__ref">Matthieu 1.19 · NEG</cite></figure><figure class="verse"><p class="verse__text">Comme il y pensait, voici, un ange du Seigneur lui apparut en songe, et dit: Joseph, fils de David, ne crains pas de prendre avec toi Marie, ta femme, car l’enfant qu’elle a conçu vient du Saint-Esprit;</p><cite class="verse__ref">Matthieu 1.20 · NEG</cite></figure><figure class="verse"><p class="verse__text">elle enfantera un fils, et tu lui donneras le nom de Jésus; c’est lui qui sauvera son peuple de ses péchés.</p><cite class="verse__ref">Matthieu 1.21 · NEG</cite></figure><figure class="verse"><p class="verse__text">Tout cela arriva afin que s’accomplisse ce que le Seigneur avait annoncé par le prophète:</p><cite class="verse__ref">Matthieu 1.22 · NEG</cite></figure><figure class="verse"><p class="verse__text">Voici, la vierge sera enceinte, elle enfantera un fils, Et on lui donnera le nom d’Emmanuel, ce qui signifie Dieu avec nous.</p><cite class="verse__ref">Matthieu 1.23 · NEG</cite></figure><figure class="verse"><p class="verse__text">Joseph s’étant réveillé fit ce que l’ange du Seigneur lui avait ordonné, et il prit sa femme avec lui.</p><cite class="verse__ref">Matthieu 1.24 · NEG</cite></figure><figure class="verse"><p class="verse__text">Mais il ne la connut point jusqu’à ce qu’elle ait enfanté un fils, auquel il donna le nom de Jésus.</p><cite class="verse__ref">Matthieu 1.25 · NEG</cite></figure></div></aside><div class="grille__texte"><div class="body"><p>Selon l'introduction de la <i>MacArthur Study Bible</i> et le sermon 2180, l'auteur est Matthieu (« don du Seigneur »), également nommé Lévi (9.9; Luc 5.27-⁠28), ancien collecteur d'impôts appelé par Jésus au bureau des péages et intégré au cercle des Douze (10.3). Par humilité, il ne parle jamais de lui à la première personne, ne revendique pas la paternité dans le texte et demeure le seul évangéliste à accoler le qualificatif « le publicain » à son nom Matthieu (10.3; <i>MacArthur Study Bible</i>; 2180). La tradition de l'Église ancienne est unanime sur sa paternité, comme en témoigne Origène cité par Eusèbe (<i>Histoire ecclésiastique</i> 6.25). Rédigé en grec par un Juif palestinien témoin oculaire avant la destruction de Jérusalem et du temple en 70 apr. J.-C. (entre 50 et 70 apr. J.-C., peut-être dès 50 apr. J.-C.; <i>MacArthur Study Bible</i>; 2180), l'Évangile s'adresse d'abord à un auditoire juif, probablement hellénistique : il fait remonter la généalogie à Abraham, cite abondamment l'Ancien Testament (plus de 60 citations prophétiques selon la <i>MacArthur Study Bible</i>; 50 citations et 76 allusions relevées dans le sermon 2181), laisse les coutumes juives sans explication, privilégie le titre « fils de David » et recourt 32 fois à l'expression « royaume des cieux » par respect pour la sensibilité juive envers le nom divin.</p><p>Le genre littéraire est celui de l'Évangile narratif à portée historique et apologétique, ouvert par une table généalogique royale (1.1-⁠17) suivie d'un récit de naissance ancré dans une citation prophétique d'accomplissement (1.18-⁠25). MacArthur insiste sur le fait que Matthieu consigne de l'histoire réelle et non une légende, avec un dessein clair : démontrer que Jésus est le Roi-Messie promis, le Roi rejeté par son peuple et le Roi qui reviendra régner avec gloire (2180; 2181). Conformément aux règles de ce genre, chaque péricope se lit selon la finalité propre de Matthieu et en harmonie complémentaire avec l'Évangile selon Luc, qui livre la généalogie ascendante par Marie et Nathan (Luc 3.23-⁠38) ainsi que l'annonciation faite à Marie à Nazareth (Luc 1.26-⁠56).</p><p>Les bornes du chapitre constituent le premier volet du prologue royal (1.1-⁠4.25), consacré à la naissance du Roi (1.1-⁠2.23). Deux unités s'y répondent autour du même mot grec <i>genesis</i> (1.1 et 1.18) : la descendance humaine et légale par Joseph (1.1-⁠17), puis l'origine divine par l'action du Saint-Esprit (1.18-⁠25). La naissance et la nomination de Jésus en 1.25 ouvrent directement sur l'arrivée des mages à Jérusalem et la réaction hostile d'Hérode au chapitre 2.</p></div></div></div>
-</article>
-<div class="divider" aria-hidden="true"><span>◆</span></div>
-<article class="section reveal" id="arriere-plan">
-<header class="sec-head"><p class="kicker">Monde du texte</p><h2 class="sec-title">Arrière-plan historique et culturel</h2><p class="ref">Matthieu 1</p></header>
-<div class="grille"><div class="grille__texte"><p class="lead">À la naissance de Jésus, Israël vit sous la domination oppressive de Rome, marquée par une fiscalité impitoyable (impôt de capitation et impôt foncier). De riches sénateurs et magistrats romains, les <i>publicani</i>, achetaient aux enchères pour cinq ans le droit de percevoir les taxes d'une province et recrutaient sur place des Juifs, les publicains, méprisés par leurs compatriotes comme des traîtres rangés aux côtés des prostituées, des païens et des brigands (2180). C'est précisément l'un de ces hommes, Matthieu Lévi, que Jésus a transformé en apôtre pour rédiger le premier Évangile.</p><div class="body"><p>Dans la société juive du premier siècle, les registres généalogiques occupaient une place vitale. Ils garantissaient l'appartenance tribale et l'héritage foncier (Nombres 26 et 35; Ruth 3-⁠4), validaient l'accès au sacerdoce au retour de l'exil babylonien (Esdras 2.62) et structuraient encore les recensements officiels (Luc 2.1-⁠4) ainsi que les revendications identitaires (Romains 11.1; archives attestées par Flavius Josèphe, 2180). Parallèlement, la naissance de Jésus suscita des soupçons et des calomnies durables chez les adversaires juifs, qui l'accusaient d'être un enfant illégitime né d'une union coupable (Jean 7.27, 40-⁠41; 8.41, 48; Matthieu 13.54-⁠56; 2180, 2181). Le récit de Matthieu 1 répond frontalement à ces attaques en produisant la lignée royale officielle et le témoignage céleste reçu par Joseph.</p><p>La scène des versets 18 à 25 repose sur le droit matrimonial hébraïque en deux étapes distinguées dans l'Ancien Testament et les écrits rabbiniques : le <i>kiddushin</i> (fiançailles contractuelles) et la <i>chupah</i> (célébration des noces). Dès le <i>kiddushin</i>, scellé par un contrat et le versement du <i>mohar</i> (compensation au père servant aussi de protection financière pour l'épouse et de frein au divorce), les fiancés étaient légalement considérés comme mari et femme durant six à douze mois de probation, sans vie conjugale (2181). Toute infidélité durant cette période constituait un adultère passible de lapidation selon Deutéronome 22.13-⁠24, ou exigeait un acte formel de répudiation (Deutéronome 24; 2181).</p></div></div><aside class="grille__marge"><p class="marge__titre">Trois détails échappent au lecteur moderne.</p><ul class="points"><li><b>Les archives généalogiques perdues d'Israël (1.1-⁠17).</b> Au temps de Jésus, chaque Juif pouvait vérifier son lignage tribal et royal dans les registres publics mentionnés par Josèphe. Aujourd'hui, ces archives tribales ont entièrement disparu : aucun Juif ne peut plus établir par filiation documentée qu'il descend de David. Comme le souligne MacArthur, Jésus de Nazareth demeure ainsi le dernier prétendant historiquement vérifiable au trône de David (2180).</li><li><b>La malédiction sur Jéconias et le double lignage davidique (1.11-⁠12, 16).</b> Jéconias (Conia), cité au cœur de la lignée de Joseph (1.11-⁠12), fut frappé en Jérémie 22.30 d'un décret divin interdisant qu'aucun de ses descendants biologiques ne s'assoie sur le trône de David. Par la naissance virginale, Jésus contourne cette malédiction : il hérite du droit légal au trône par son père adoptif Joseph (lignée de Salomon) tout en recevant le sang royal de David par sa mère Marie (lignée de Nathan, Luc 3; 2180).</li><li><b>Le lien contraignant des fiançailles juives (1.18-⁠19).</b> Un lecteur moderne s'étonne que Joseph soit appelé « son époux » (1.19) et Marie « ta femme » (1.20) alors qu'ils n'ont pas encore habité ensemble, et que Joseph doive « rompre » (<i>apolysai</i>, le verbe du divorce) avec elle. Sous le régime du <i>kiddushin</i>, les fiançailles liaient déjà légalement les époux; dans la pratique assouplie du premier siècle, Joseph pouvait soit traduire Marie devant un tribunal public, soit lui remettre un billet de divorce privé devant deux ou trois témoins sans en publier le motif (2181).</li></ul></aside></div>
-</article>
-<div class="divider" aria-hidden="true"><span>◆</span></div>
-<article class="section reveal" id="texte">
-<header class="sec-head"><p class="kicker">Établir le texte</p><h2 class="sec-title">État du texte</h2><p class="ref">Matthieu 1</p></header>
-<div class="grille grille--apparat"><div class="grille__tete"><p class="lead">Les variantes qui touchent le sens, la leçon que suit la NEG79 et leur portée, puis les témoins consultés et la numérotation.</p></div><div class="grille__texte"><h3 class="marge__titre">Variantes</h3><section class="variante"><h4 class="variante__ref">Matthieu 1.18</h4><dl class="rangs"><div><dt class="mot__label">Leçons</dt><dd><i>genesis</i> (« origine / naissance », SBLGNT, Nestle 1904, Westcott-Hort 1881, NA27/NA28, Tregelles, Tischendorf 8e éd., Église orthodoxe grecque 1904) ou <i>gennēsis</i> (« engendrement / naissance », texte byzantin RP 2005, Textus Receptus 1550 et 1894). Le texte byzantin RP 2005 et le Textus Receptus ajoutent aussi la conjonction <i>gar</i> après <i>mnēsteutheisēs</i> (absente de SBLGNT, Nestle 1904, WH 1881, NA28, GOC 1904 et Tischendorf); Tregelles omet <i>Iēsou</i>.</dd></div><div><dt class="mot__label">NEG79</dt><dd>« Voici de quelle manière arriva la naissance de Jésus-Christ. » La NEG79 (comme LSG, S21, Darby et NBS) rend le substantif par « naissance ».</dd></div><div><dt class="mot__label">Portée</dt><dd class="rangs__portee">La leçon critique <i>genesis</i> reprend exactement le terme d'ouverture de 1.1 (<i>biblos geneseōs</i>), créant un pont lexical entre l'ascendance humaine (1.1-⁠17) et la conception divine par l'Esprit (1.18-⁠25), ce que MacArthur met expressément en valeur (2181).</dd></div></dl></section><section class="variante"><h4 class="variante__ref">Matthieu 1.25</h4><dl class="rangs"><div><dt class="mot__label">Leçons</dt><dd><i>eteken huion</i>, « elle enfanta un fils » (SBLGNT, Nestle 1904, Westcott-Hort 1881, Tregelles, Tischendorf 8e éd., NA28) ou <i>eteken ton huion autēs ton prōtotokon</i>, « elle enfanta son fils premier-né » (texte byzantin RP 2005, Église orthodoxe grecque 1904, Textus Receptus 1550 et 1894).</dd></div><div><dt class="mot__label">NEG79</dt><dd>« Mais il ne la connut point jusqu’à ce qu’elle ait enfanté un fils » : la NEG79 suit la leçon courte (comme LSG et NBS); la S21 insère « [premier-né] » entre crochets et la Darby porte « son fils premier-né ».</dd></div><div><dt class="mot__label">Portée</dt><dd class="rangs__portee">La leçon longue harmonise probablement Matthieu 1.25 avec Luc 2.7. Quelle que soit la leçon retenue, l'imparfait négatif <i>ouk eginōsken</i> combiné à <i>heōs hou</i> (« jusqu’à ce que ») établit la virginité de Marie jusqu'à la naissance de Jésus et laisse entendre une union conjugale normale ensuite (2181).</dd></div></dl></section><section class="variante"><h4 class="variante__ref">Matthieu 1.6, 1.7-⁠8 et 1.10</h4><dl class="rangs"><div><dt class="mot__label">Leçons</dt><dd>En 1.6, le second <i>Dauid</i> paraît sans <i>ho basileus</i> (SBLGNT, Nestle 1904, Westcott-Hort 1881, Tregelles, NA28, Église orthodoxe 1904, Tischendorf) ou avec <i>ho basileus</i> (RP 2005, Textus Receptus 1550 et 1894), le premier <i>Dauid</i> portant partout le titre royal. En 1.7-⁠8, <i>Asaph</i> (SBLGNT, Nestle 1904, WH 1881, Tregelles, NA28, Tischendorf) alterne avec <i>Asa</i> (RP 2005, GOC 1904, TR 1550 et 1894); en 1.10, <i>Amōs</i> (SBLGNT, Nestle 1904, WH 1881, Tregelles, NA28, Tischendorf) alterne avec <i>Amōn</i> (RP 2005, GOC 1904, TR 1550 et 1894). D'autres variantes mineures sans effet sur le sens touchent l'orthographe des noms en 1.5 (<i>Boes</i> / <i>Booz</i>, <i>Iōbēd</i> / <i>Ōbēd</i>) et 1.20 (<i>Marian</i> / <i>Mariam</i>), les verbes composés en 1.19 (<i>deigmatisai</i> / <i>paradeigmatisai</i>) et 1.24 (<i>egertheis</i> / <i>diegertheis</i>), et l'article <i>tou</i> en 1.22.</dd></div><div><dt class="mot__label">NEG79</dt><dd>En 1.6, la NEG79 porte « Isaï engendra David. Le roi David engendra Salomon » (rattachant le titre royal à la seconde mention); en 1.7-⁠8 et 1.10, elle suit « Asa » et « Amon » (comme LSG, S21 et Darby), tandis que la NBS retient « Asaph » et « Amos ».</dd></div><div><dt class="mot__label">Portée</dt><dd class="rangs__portee">Ces écarts orthographiques et stylistiques ne modifient en rien l'identité des rois de Juda (Asa et Amon) ni l'enchaînement de la généalogie messianique.</dd></div></dl></section></div><div class="grille__marge"><h3 class="marge__titre">Témoins consultés</h3><ul class="temoins" role="list"><li>grec : SBLGNT et son apparat critique (bible.audio / LogosBible SBLGNT), vérifiés sur les 25 versets du chapitre 1</li><li>éditions grecques comparées sur Bible Hub (Nestle 1904, Westcott-Hort 1881, Westcott-Hort / NA27, texte byzantin RP 2005, Église orthodoxe grecque 1904, Tischendorf 8e éd., Textus Receptus de Scrivener 1894 et Stephanus 1550)</li><li>versions françaises NEG79, LSG, S21, Darby et NBS vérifiées verset par verset</li></ul><div class="encadre"><h3 class="marge__titre">Numérotation</h3><p>Aucun écart de numérotation entre la NEG79, le SBLGNT et les sermons de MacArthur : le chapitre compte 25 versets dans tous les témoins.</p></div></div></div>
-</article>
-<div class="divider" aria-hidden="true"><span>◆</span></div>
-<article class="section reveal" id="structure">
-<header class="sec-head"><p class="kicker">Lire le texte</p><h2 class="sec-title">Structure et grammaire</h2><p class="ref">Matthieu 1</p></header>
-<div class="grille grille--apparat"><div class="grille__tete"><p class="lead">Le plan de la péricope, appuyé sur les marqueurs du texte, puis les observations grammaticales qui portent le sens.</p></div><div class="grille__texte"><h3 class="marge__titre">Plan de la péricope</h3><ol class="plan" role="list"><li><p class="plan__ref"><span>Matthieu</span> <span>1.1</span></p><div class="plan__corps"><p class="plan__titre">Titre inaugural présentant la généalogie royale et abrahamique de Jésus-Christ</p><p class="plan__marqueur"><span class="mot__label">Marqueur</span> phrase nominale d'ouverture <i>Biblos geneseōs Iēsou Christou</i> suivie de la double apposition <i>huiou Dauid, huiou Abraam</i>.</p></div></li><li><p class="plan__ref"><span>Matthieu</span> <span>1.2-⁠6a</span></p><div class="plan__corps"><p class="plan__titre">Première série généalogique : d'Abraham au roi David (période des patriarches et des juges)</p><p class="plan__marqueur"><span class="mot__label">Marqueur</span> répétition rythmée de l'aoriste actif <i>egennēsen</i> (« engendra »), culminant sur le titre unique <i>ton Dauid ton basilea</i> (1.6a) et ponctuée par les noms de Thamar, Rahab et Ruth.</p></div></li><li><p class="plan__ref"><span>Matthieu</span> <span>1.6b-11</span></p><div class="plan__corps"><p class="plan__titre">Deuxième série généalogique : de David à la déportation à Babylone (période monarchique)</p><p class="plan__marqueur"><span class="mot__label">Marqueur</span> reprise de <i>Dauid de egennēsen</i> (1.6b) avec la mention de « la femme d’Urie » jusqu'au repère historique « au temps de la déportation à Babylone » (1.11).</p></div></li><li><p class="plan__ref"><span>Matthieu</span> <span>1.12-⁠16</span></p><div class="plan__corps"><p class="plan__titre">Troisième série généalogique : de l'exil babylonien à Jésus, né de Marie</p><p class="plan__marqueur"><span class="mot__label">Marqueur</span> transition temporelle <i>Meta de tēn metoikesian Babylōnos</i> (1.12) et rupture syntaxique décisive au verset 16 (<i>ex hēs egennēthē Iēsous</i>).</p></div></li><li><p class="plan__ref"><span>Matthieu</span> <span>1.17</span></p><div class="plan__corps"><p class="plan__titre">Sommaire structurant l'histoire en trois groupes de quatorze générations</p><p class="plan__marqueur"><span class="mot__label">Marqueur</span> conjonction conclusive <i>oun</i> (« donc ») et triple reprise symétrique du nombre <i>dekatessares</i> (« quatorze »).</p></div></li><li><p class="plan__ref"><span>Matthieu</span> <span>1.18-⁠21</span></p><div class="plan__corps"><p class="plan__titre">Conception virginale par le Saint-Esprit, dilemme de Joseph et révélation de l'ange en songe</p><p class="plan__marqueur"><span class="mot__label">Marqueur</span> reprise du mot-crochet <i>genesis</i> (1.18), double participe présentant le caractère juste et compatissant de Joseph (1.19), puis formule d'irruption <i>idou angelos Kyriou</i> (1.20) culminant dans la promesse salvatrice du nom « Jésus » (1.21).</p></div></li><li><p class="plan__ref"><span>Matthieu</span> <span>1.22-⁠23</span></p><div class="plan__corps"><p class="plan__titre">Commentaire narratif de Matthieu et citation d'accomplissement d'Ésaïe 7.14</p><p class="plan__marqueur"><span class="mot__label">Marqueur</span> rupture du récit par la première formule d'accomplissement de l'Évangile : <i>Touto de holon gegonen hina plērōthē</i> (« Tout cela arriva afin que s’accomplisse », 1.22).</p></div></li><li><p class="plan__ref"><span>Matthieu</span> <span>1.24-⁠25</span></p><div class="plan__corps"><p class="plan__titre">Obéissance immédiate de Joseph, naissance virginale préservée et imposition du nom Jésus</p><p class="plan__marqueur"><span class="mot__label">Marqueur</span> participe aoriste passif <i>egertheis</i> (« s’étant réveillé », 1.24) suivi de l'accomplissement exact de l'ordre angélique (<i>epoiēsen hōs prosetaxen</i>, <i>parelaben</i>, <i>ekalesen</i>).</p></div></li></ol></div><div class="grille__marge"><h3 class="marge__titre">Observations grammaticales</h3><dl class="observations"><div><dt>Matthieu 1.2-⁠16</dt><dd>Trente-neuf aoristes indicatifs actifs identiques (<i>egennēsen</i>, « engendra ») martèlent la filiation paternelle d'Abraham à Joseph, jusqu'à la rupture brutale de 1.16 : Matthieu ne dit pas que Joseph engendra Jésus, mais le désigne comme <i>ton andra Marias</i> (« l’époux de Marie »), puis introduit le pronom relatif féminin singulier <i>ex hēs</i> (« de laquelle ») suivi de l'aoriste indicatif passif <i>egennēthē</i> (« est né »). La grammaire seule exclut la paternité biologique de Joseph et prépare le participe aoriste passif neutre de 1.20 (<i>to gar en autē gennēthen</i>, « ce qui a été conçu en elle »).</dd></div><div><dt>Matthieu 1.18</dt><dd>Le génitif absolu <i>mnēsteutheisēs tēs mētros autou Marias tō Iōsēph</i> (participe aoriste passif féminin) pose le cadre juridique des fiançailles avant la proposition temporelle <i>prin ē synelthein autous</i> (« avant qu’ils aient habité ensemble », infinitif aoriste actif). Le verbe principal à l'aoriste passif <i>heurethē</i> (« elle se trouva / fut trouvée ») suivi du participe présent <i>en gastri echousa</i> et de la préposition d'origine <i>ek pneumatos hagiou</i> établit immédiatement la cause divine de la grossesse.</dd></div><div><dt>Matthieu 1.19</dt><dd>Deux participes présents actifs au nominatif masculin singulier, <i>dikaios ōn</i> (« étant juste ») et <i>mē thelōn</i> (« ne voulant pas »), ont une valeur causale probable expliquant la tension intérieure de Joseph : sa fidélité à la loi et sa bienveillance envers Marie le conduisent à décider (<i>eboulēthē</i>, aoriste déponent) de la répudier secrètement (<i>lathra apolysai</i>, infinitif aoriste actif).</dd></div><div><dt>Matthieu 1.20-⁠21</dt><dd>En 1.20, la défense <i>mē phobēthēs</i> (<i>mē</i> + subjonctif aoriste passif 2e pers. sg.) rassure Joseph avant l'infinitif aoriste <i>paralabein</i> (« prendre avec toi »). En 1.21, les deux futurs distinguent nettement les rôles : Marie enfantera (<i>texetai</i>, 3e pers. sg. moyen), mais c'est Joseph qui lui donnera son nom (<i>kaleseis</i>, 2e pers. sg. actif), acte légal d'adoption dans la lignée davidique. La clause explicative ouvre par le pronom emphatique <i>autos gar sōsei</i> (« c’est lui qui sauvera », futur actif) : lui seul accomplit le salut.</dd></div><div><dt>Matthieu 1.22</dt><dd>Le parfait indicatif actif <i>gegonen</i> (« tout cela est arrivé ») met en relief le fait historique établi dont les effets demeurent, suivi de la conjonction finale <i>hina</i> et du subjonctif aoriste passif <i>plērōthē</i> (« afin que s’accomplisse »). Les deux prépositions distinguent avec précision l'auteur divin de l'instrument humain : <i>hypo Kyriou</i> (« par le Seigneur », agent ultime) et <i>dia tou prophētou</i> (« par l'intermédiaire du prophète »).</dd></div><div><dt>Matthieu 1.25</dt><dd>L'imparfait indicatif actif négatif <i>ouk eginōsken autēn</i> (« il ne la connaissait pas »), combiné à la locution temporelle <i>heōs hou</i> (« jusqu’à ce que ») et à l'aoriste actif <i>eteken</i> (« elle eut enfanté »), exprime l'abstinence continue de Joseph jusqu'à la naissance de Jésus. Sans contraindre à lui seul la suite de façon absolue en grec, cet imparfait suivi de <i>heōs hou</i> indique naturellement dans ce contexte que la relation conjugale a suivi la naissance, ce que confirment les mentions des frères et sœurs de Jésus (13.55).</dd></div></dl></div></div>
-</article>
-<div class="divider" aria-hidden="true"><span>◆</span></div>
-<article class="section reveal" id="mots-cles">
-<header class="sec-head"><p class="kicker">Vocabulaire</p><h2 class="sec-title">Étude des mots-clés</h2><p class="ref">Cinq mots-clés</p></header>
-<p class="lead">Cinq mots portent le poids théologique du passage. Le sens vient du lexique; les versions montrent des rendus, non le sens.</p><nav class="mots-index" aria-label="Mots étudiés"><a href="#mot-1">Généalogie</a><a href="#mot-2">Christ</a><a href="#mot-3">sauvera</a><a href="#mot-4">s’accomplisse</a><a href="#mot-5">vierge</a></nav><p class="mots-legende">Traductions comparées : en relief, les versions qui s'écartent de la NEG79.</p><div class="mots-cartes"><article class="mot" id="mot-1"><header class="mot__tete"><h3 class="mot__fr">Généalogie</h3><p class="mot__translit">geneseōs (genesis)</p></header><p class="mot__sens"><span class="mot__label">Sens littéral</span>origine, lignée, naissance</p><p class="mot__champ"><span class="mot__label">Lexique · Thayer</span>Thayer distingue trois sens : (1) source, origine, particulièrement dans la locution <i>biblos geneseōs tinos</i> (« livre de la lignée de quelqu'un », où sont énumérés ses ancêtres ou sa descendance, équivalent de l'hébreu <i>sepher toledoth</i> en Genèse 5.1), citant explicitement Matthieu 1.1; (2) naissance, nativité, en Matthieu 1.18 et Luc 1.14 (là où le Textus Receptus porte <i>gennēsis</i>); (3) existence, cours de la vie (Jacques 3.6).<span class="mot__label" style="margin-top:.9rem">Lecture retenue</span>MacArthur relève que <i>biblos geneseōs</i> en 1.1 désigne le registre des origines et de l'ascendance humaine de Jésus-Christ (2180), puis souligne que Matthieu emploie exactement le même nom <i>genesis</i> en 1.18 (rendu « naissance » en français) pour présenter le versant divin de la même généalogie, conçu par le Saint-Esprit (2181). Le lexique (sens 1 et 2 de Thayer) et l'exposition s'accordent pleinement, l'unification des deux volets autour de ce mot-crochet relevant de l'observation littéraire de MacArthur.</p><ul class="mot__trad" aria-label="Traductions comparées"><li><b>S21</b> généalogie</li><li><b>NEG79</b> Généalogie</li><li><b>Darby</b> généalogie</li><li><b>LSG</b> Généalogie</li><li><b>NBS</b> Généalogie</li></ul></article><article class="mot" id="mot-2"><header class="mot__tete"><h3 class="mot__fr">Christ</h3><p class="mot__translit">Christos (Christou)</p></header><p class="mot__sens"><span class="mot__label">Sens littéral</span>oint (traduction de l'hébreu Mashiah)</p><p class="mot__champ"><span class="mot__label">Lexique · Thayer</span>Thayer explique que <i>christos</i> traduit l'hébreu <i>mashiah</i> (« oint ») dans la Septante, appliqué aux prêtres (Lévitique 4.5), aux patriarches (Psaume 104.15 LXX), aux rois d'Israël comme « l'oint de l'Éternel » (1 Samuel 2.10; Psaume 2.2) et au roi messianique attendu. Dans le Nouveau Testament, il fonctionne soit comme titre appellatif (« le Messie », avec article <i>ho christos</i>), soit uni au nom propre <i>Iēsous</i> (1.1, 16, 18), soit comme nom propre désignant Jésus (1.17).<span class="mot__label" style="margin-top:.9rem">Lecture retenue</span>En Matthieu 1.1, MacArthur expose <i>Christos</i> comme « l'Oint », investi de la triple onction de prophète, de prêtre et surtout de Roi promis à Israël, uni au nom humain <i>Iēsous</i> (« l'Éternel sauve ») pour présenter le Sauveur royal dès la première phrase de l'Évangile (2180). En 1.16 (« qui est appelé Christ »), la S21 et la NBS ajoutent l'article (« le Christ ») pour rendre perceptible la portée titulaire que le lexique et MacArthur soulignent.</p><ul class="mot__trad" aria-label="Traductions comparées"><li class="ecart"><b>S21</b> le Christ</li><li><b>NEG79</b> Christ</li><li><b>Darby</b> Christ</li><li><b>LSG</b> Christ</li><li class="ecart"><b>NBS</b> le Christ</li></ul></article><article class="mot" id="mot-3"><header class="mot__tete"><h3 class="mot__fr">sauvera</h3><p class="mot__translit">sōsei (sōzō)</p></header><p class="mot__sens"><span class="mot__label">Sens littéral</span>sauver, préserver sain et sauf, délivrer</p><p class="mot__champ"><span class="mot__label">Lexique · Thayer</span>Thayer définit <i>sōzō</i> (souvent pour l'hébreu <i>hoshi'a</i> dans la Septante) par « sauver, garder sain et sauf, délivrer d'un danger ou de la destruction » (opposé à <i>apollymi</i>). Outre la délivrance physique ou la guérison, il distingue le sens biblique technique : négativement, délivrer des peines du jugement messianique et des maux qui empêchent le salut, en citant expressément <i>apo tōn hamartiōn</i> en Matthieu 1.21; positivement, faire participer au salut en Christ, commencé dès cette vie par le pardon et achevé à son retour.<span class="mot__label" style="margin-top:.9rem">Lecture retenue</span>MacArthur rattache directement ce verbe au nom hébreu <i>Yeshua</i> / <i>Jehoshua</i> (« l'Éternel sauve ») et insiste sur la raison première de l'incarnation : Jésus n'est pas venu d'abord comme libérateur politique mais pour délivrer son peuple de ses péchés, œuvre que seul le Dieu-homme pouvait accomplir (Actes 4.12; 2180, 2181). Le lexique et l'exposition concordent entièrement sur le sens rédempteur spécifique de 1.21.</p><ul class="mot__trad" aria-label="Traductions comparées"><li><b>S21</b> sauvera</li><li><b>NEG79</b> sauvera</li><li><b>Darby</b> sauvera</li><li><b>LSG</b> sauvera</li><li><b>NBS</b> sauvera</li></ul></article><article class="mot" id="mot-4"><header class="mot__tete"><h3 class="mot__fr">s’accomplisse</h3><p class="mot__translit">plērōthē (plēroō)</p></header><p class="mot__sens"><span class="mot__label">Sens littéral</span>remplir, mener à son terme, réaliser</p><p class="mot__champ"><span class="mot__label">Lexique · Thayer</span>Outre le sens propre de « remplir jusqu'au bord », Thayer classe sous la catégorie « réaliser, mettre à exécution » (sens 2.c.beta) l'emploi consacré aux paroles, promesses et prophéties : « faire advenir, ratifier, accomplir », spécialement dans les formules <i>hina</i> ou <i>hopōs plērōthē to rhēthen</i>, en ouvrant sa liste néotestamentaire par Matthieu 1.22 (suivi de 2.15, 17, 23; 4.14; etc.).<span class="mot__label" style="margin-top:.9rem">Lecture retenue</span>MacArthur rend <i>plēroō</i> par « être rempli, amené à sa plénitude, accompli exactement comme Ésaïe l'avait dit » et montre que Matthieu interrompt son récit en 1.22 pour relier la conception virginale à la promesse ancienne de Dieu, prouvant qu'elle n'est pas un ajout tardif mais la réalisation fidèle de la Parole inspirée (2181). Les cinq versions françaises convergent toutes sur la notion d'accomplissement prophétique.</p><ul class="mot__trad" aria-label="Traductions comparées"><li><b>S21</b> s’accomplisse</li><li><b>NEG79</b> s’accomplisse</li><li class="ecart"><b>Darby</b> fût accompli</li><li class="ecart"><b>LSG</b> s’accomplît</li><li class="ecart"><b>NBS</b> s'accomplisse</li></ul></article><article class="mot" id="mot-5"><header class="mot__tete"><h3 class="mot__fr">vierge</h3><p class="mot__translit">parthenos</p></header><p class="mot__sens"><span class="mot__label">Sens littéral</span>vierge, jeune fille qui n'a pas connu d'homme</p><p class="mot__champ"><span class="mot__label">Lexique · Thayer</span>Thayer définit <i>parthenos</i> d'abord par « une vierge », citant en tête Matthieu 1.23 (d'après Ésaïe 7.14) et Luc 1.27. Il précise que la Septante l'emploie principalement pour l'hébreu <i>bethulah</i>, plusieurs fois pour <i>na'arah</i>, et deux fois pour <i>almah</i> (Genèse 24.43 et Ésaïe 7.14), terme hébreu pouvant désigner une jeune fille nubile ou une jeune femme.<span class="mot__label" style="margin-top:.9rem">Lecture retenue</span>MacArthur affirme que dans Ésaïe 7.14 le mot <i>almah</i> se traduit au mieux par « vierge » et tranche toute discussion par le commentaire inspiré de Matthieu lui-même, qui choisit le terme grec sans équivoque <i>parthenos</i> dans un contexte qui répète que Marie n'a eu aucune relation avec un homme avant la naissance de Jésus (1.18, 20, 25; 2181). L'insistance sur la portée exclusivement virginale de <i>parthenos</i> en 1.23 suit à la fois le sens premier de Thayer et le contexte narratif explicite.</p><ul class="mot__trad" aria-label="Traductions comparées"><li><b>S21</b> vierge</li><li><b>NEG79</b> vierge</li><li><b>Darby</b> vierge</li><li><b>LSG</b> vierge</li><li><b>NBS</b> vierge</li></ul></article></div>
-</article>
-<div class="divider" aria-hidden="true"><span>◆</span></div>
-<article class="section reveal" id="commentateurs">
-<header class="sec-head"><p class="kicker">Perspective MacArthur</p><h2 class="sec-title">Apports des commentateurs</h2><p class="ref">Matthieu 1</p></header>
-<div class="grille"><div class="grille__tete"><p class="lead">Matthieu 1 répond à la question que Jésus posera lui-même aux pharisiens en Matthieu 22.42 : « Que pensez-vous du Christ? De qui est-il le fils? » La généalogie (1.1-⁠17) donne la réponse humaine et royale, « fils de David », en révélant un Roi de grâce; le récit de la conception virginale (1.18-⁠25) donne la réponse divine, Fils de Dieu, « Dieu avec nous » (2180, 2181).</p></div><aside class="grille__marge grille__marge--collante"><nav class="sommaire" aria-label="Dans cette section"><p class="sommaire__titre">Dans cette section</p><ol><li><a href="#t1-matthieu-1-1-17-les-lettres-de-creance-royales-du-roi-de-grace"><span class="sommaire__ref">Matthieu 1.1-⁠17</span><span class="sommaire__lib">Les lettres de créance royales du Roi de grâce</span></a></li><li><a href="#t2-matthieu-1-18-25-la-naissance-virginale-signe-de-la-deite-du-sauveur"><span class="sommaire__ref">Matthieu 1.18-⁠25</span><span class="sommaire__lib">La naissance virginale, signe de la déité du Sauveur</span></a></li></ol></nav><details class="sources"><summary><span class="sources__niveau">Niveau 1</span>Sources de l'exposition : deux sermons Grace to You</summary><div class="sources__corps"><p>Niveau 1 : sermons Grace to You sur Matthieu 1 (2180 et 2181) et introduction de la MacArthur Study Bible</p><div class="table-wrap"><table class="mots"><thead><tr><th scope="col">Code</th><th scope="col">Sermon</th><th scope="col">Passage</th></tr></thead><tbody><tr><th scope="row"><span class="mot-fr">2180</span></th><td><a href="https://www.gty.org/sermons/2180" target="_blank" rel="noopener">The Gracious King</a></td><td>Mt 1.1-⁠17</td></tr><tr><th scope="row"><span class="mot-fr">2181</span></th><td><a href="https://www.gty.org/sermons/2181" target="_blank" rel="noopener">The Virgin Birth</a></td><td>Mt 1.18-⁠25</td></tr></tbody></table></div></div></details></aside><div class="grille__texte"><div class="body"><h3 class="intertitre" id="t1-matthieu-1-1-17-les-lettres-de-creance-royales-du-roi-de-grace"><span class="intertitre__ref">Matthieu 1.1-⁠17</span>Les lettres de créance royales du Roi de grâce</h3><p>Dans le sermon 2180, MacArthur montre que la généalogie n'est pas une liste sèche mais la preuve juridique indispensable de la royauté de Jésus : selon l'alliance davidique de 2 Samuel 7, le Messie devait descendre de David. Alors que Luc présente une généalogie ascendante passant par Marie et Nathan (fils de David) pour établir la descendance par le sang, Matthieu suit la lignée descendante officielle par Salomon et Joseph pour établir le droit légal au trône (2180). La mention de Jéconias (1.11-⁠12) révèle la sagesse souveraine de Dieu : Jérémie 22.30 ayant interdit qu'aucun descendant physique de Jéconias ne règne sur le trône de David, Jésus devait être le fils légal de Joseph sans être son fils biologique, ce que réalise exactement la naissance virginale soulignée par le pronom féminin de 1.16 (« de laquelle est né Jésus », 2180).</p><p>Au-delà de la preuve légale, MacArthur découvre dans cette généalogie un portrait saisissant du « Roi de grâce » qui tranche avec tout légalisme (2180). Il relève cette grâce en quatre volets. Premièrement, le choix d'une seule femme (1.16) : Marie, jeune croyante pieuse mais pécheresse ayant besoin d'un Sauveur, comme elle le confesse elle-même (Luc 1.28, 46-⁠47) et comme le rappellent Marc 3.31-⁠35 et Luc 11.27-⁠28 (2180). Deuxièmement, la lignée de deux hommes pécheurs (1.1) : David (adultère, meurtrier et père défaillant, suivi de la chute de Salomon) et Abraham (coupable de mensonge et d'incrédulité, suivi des échecs de sa descendance), que Christ, plus grand Fils de David et d'Abraham, surpasse entièrement (2180). Troisièmement, trois époques contrastées (1.17) : l'ascension des patriarches et des juges d'Abraham à David, le déclin moral de la monarchie jusqu'à Babylone, et six siècles d'obscurité de l'exil jusqu'au Christ, prouvant la fidélité gracieuse de Dieu malgré la décadence nationale (2180). Quatrièmement, l'inclusion insolite de quatre femmes étrangères ou marquées par le péché : Thamar (prostitution déguisée et inceste avec Juda, Genèse 38), Rahab (prostituée cananéenne de Jéricho, Josué 2), Ruth (Moabite issue d'une nation née de l'inceste de Lot selon Genèse 19.30-⁠38 et maudite en Deutéronome 23.3) et Bath-Schéba, désignée comme « la femme d’Urie » (adultère, 2 Samuel 11-⁠12). En inscrivant ces quatre noms dans la généalogie du Messie, Matthieu porte un coup décisif à l'orgueil légaliste et annonce que le Roi est « l'ami des pécheurs » (2180).</p><h3 class="intertitre" id="t2-matthieu-1-18-25-la-naissance-virginale-signe-de-la-deite-du-sauveur"><span class="intertitre__ref">Matthieu 1.18-⁠25</span>La naissance virginale, signe de la déité du Sauveur</h3><p>Dans le sermon 2181, MacArthur affirme que la naissance virginale fait corps avec la mort substitutive, la résurrection corporelle et le retour de Christ : sans elle, Jésus n'aurait eu que le droit humain au trône sans pouvoir racheter les pécheurs, et le christianisme s'effondrerait (citant John Walvoord sur l'incarnation comme fait central du christianisme, 2181). Face aux calomnies anciennes sur une naissance illégitime et aux fables païennes obscènes comme celle de Zeus et d'Olympias, Matthieu consigne des faits historiques sobrement attestés (2181).</p><p>MacArthur déroule les versets 18 à 25 en cinq mouvements : conception, confrontation, clarification, connexion prophétique et consommation (2181). D'abord, la conception (1.18) reprend le mot <i>genesis</i> de 1.1 pour exposer l'origine divine de Jésus : Marie, femme de foi et d'obéissance (Luc 1.38, 45-⁠49), se trouve enceinte par l'action créatrice du Saint-Esprit durant la période des fiançailles (<i>kiddushin</i>), accomplissant la promesse de la postérité de la femme en Genèse 3.15 et Galates 4.4, afin que Jésus soit pleinement homme sans hériter de la nature pécheresse (2181). Ensuite, Joseph, saint de l'Ancien Testament juste et compatissant (deux participes en 1.19), choisit la répudiation secrète plutôt que le scandale public. Alors qu'il y médite, un ange du Seigneur lui apparaît réellement en songe (1.20), l'appelle « fils de David » pour confirmer sa place dans la lignée royale, dissipe sa crainte et révèle la mission de l'enfant : « tu lui donneras le nom de Jésus; c’est lui qui sauvera son peuple de ses péchés » (1.21; MacArthur note que l'Écriture évite systématiquement de dire que Joseph est le père biologique de Jésus, 2181; cf. aussi 2.13 et 2.20). Aux versets 22 et 23, Matthieu interrompt le récit pour rattacher l'événement à la promesse d'Ésaïe 7.14 donnée au roi Achaz menacé par la Syrie et Israël : la naissance virginale garantit que la lignée de David ne périra jamais et manifeste « Emmanuel », « Dieu avec nous », titre descriptif de la nature divine de Christ (2181). Enfin, Joseph obéit sans délai (1.24-⁠25), célèbre le mariage mais s'abstient de toute relation conjugale jusqu'à la naissance de Jésus (MacArthur relève que le texte signifie littéralement qu'il n'avait pas l'habitude de la connaître jusqu'alors et renvoie aux frères de Jésus en Jean 7, 2181; grammaticalement, l'imparfait <i>ouk eginōsken</i> combiné à <i>heōs hou</i> implique une vie conjugale normale par la suite, cf. aussi Matthieu 13.55), puis impose légalement le nom de Jésus à l'enfant (2181).</p></div><p class="marge__titre">Indices du texte</p><ul class="points"><li><b>Matthieu 1.1 et 1.18.</b> La reprise du même substantif <i>genesis</i> unit la généalogie humaine (1.1-⁠17) et le récit de la conception par le Saint-Esprit (1.18-⁠25) comme les deux volets indissociables de l'origine du Messie.</li><li><b>Matthieu 1.3, 5 et 6.</b> L'insertion inhabituelle de quatre femmes dans une généalogie patrilinéaire (Thamar, Rahab, Ruth et « la femme d’Urie ») manifeste dans le texte même la grâce souveraine qui ouvre la lignée royale aux étrangers et aux pécheurs.</li><li><b>Matthieu 1.16.</b> Après 39 aoristes actifs <i>egennēsen</i>, le passage au pronom relatif féminin singulier <i>ex hēs</i> et à l'aoriste passif <i>egennēthē</i> (« de laquelle est né Jésus ») inscrit grammaticalement la naissance virginale au terme même de la généalogie.</li><li><b>Matthieu 1.20-⁠21.</b> L'ange s'adresse à Joseph comme « fils de David », lui commande d'imposer le nom « Jésus » (acte d'adoption légale) et fonde ce nom sur l'action exclusive de l'enfant : « c’est lui qui sauvera son peuple de ses péchés » (<i>autos gar sōsei</i>).</li><li><b>Matthieu 1.22-⁠23.</b> La formule <i>hina plērōthē to rhēthen hypo Kyriou dia tou prophētou</i> attribue l'oracle d'Ésaïe 7.14 directement au Seigneur et en identifie l'accomplissement dans la conception virginale (<i>hē parthenos</i>) de celui qui est « Dieu avec nous ».</li><li><b>Matthieu 1.25.</b> L'imparfait négatif <i>ouk eginōsken</i> combiné à <i>heōs hou eteken</i> atteste sans ambiguïté la virginité de Marie jusqu'à l'enfantement tout en préparant la mention ultérieure des frères de Jésus (13.55).</li></ul></div></div>
-</article>
-<div class="divider" aria-hidden="true"><span>◆</span></div>
-<article class="section reveal" id="renvois">
-<header class="sec-head"><p class="kicker">Échos bibliques</p><h2 class="sec-title">Renvois et passages parallèles</h2><p class="ref">Sept passages</p></header>
-<p class="lead">Sept passages éclairent le texte.</p><div class="renvois"><article class="renvoi"><div class="renvoi__head"><span class="renvoi__ref">Ésaïe 7.14</span><span class="renvoi__tag">Citation ou allusion</span></div><p class="renvoi__desc">Matthieu 1.23 suit la Septante d'Ésaïe 7.14 en traduisant l'hébreu <i>almah</i> par <i>hē parthenos</i> (« la vierge »), tout en adaptant le verbe final dans une forme propre à l'évangéliste à la troisième personne du pluriel (<i>kalesousin</i>, « on lui donnera » au lieu de la deuxième ou troisième personne du singulier dans l'hébreu massorétique et la Septante) et en y ajoutant la glose « ce qui signifie Dieu avec nous ». Dans son contexte source, l'oracle rassure le roi Achaz face à la coalition syro-éphraïmite en garantissant la survie de la maison de David; Matthieu le cite comme accomplissement prophétique direct (<i>hina plērōthē</i>, 1.22) de l'incarnation virginale (2181).</p></article><article class="renvoi"><div class="renvoi__head"><span class="renvoi__ref">2 Samuel 7.12-⁠16</span><span class="renvoi__tag">Arrière-plan AT</span></div><p class="renvoi__desc">L'alliance davidique prononcée par le prophète Nathan promet à David un descendant dont le trône sera affermi pour toujours. Demeurée inachevée en Salomon, cette promesse fonde le titre « fils de David » (1.1, 20) et toute la démonstration généalogique de Matthieu 1 (2180).</p></article><article class="renvoi"><div class="renvoi__head"><span class="renvoi__ref">Jérémie 22.30</span><span class="renvoi__tag">Arrière-plan AT</span></div><p class="renvoi__desc">Le jugement prophétique sur Jéconias (cité en 1.11-⁠12) décrète qu'aucun de ses descendants biologiques ne s'assoira sur le trône de David. MacArthur montre que la conception virginale résout précisément cette impasse juridique en transmettant le droit légal au trône par Joseph sans le sang de Jéconias (2180).</p></article><article class="renvoi"><div class="renvoi__head"><span class="renvoi__ref">Genèse 3.15 et Galates 4.4</span><span class="renvoi__tag">Arrière-plan AT</span></div><p class="renvoi__desc">La promesse initiale de la « postérité de la femme » qui écrasera la tête du serpent (Genèse 3.15), reprise par Paul dans l'expression « né d'une femme » (Galates 4.4), constitue selon MacArthur la première annonce voilée d'une naissance sans père humain accomplie en Matthieu 1.18-⁠25 (2181).</p></article><article class="renvoi"><div class="renvoi__head"><span class="renvoi__ref">Luc 1.26-⁠56 et 3.23-⁠38</span><span class="renvoi__tag">Parallèle direct</span></div><p class="renvoi__desc">Luc éclaire le volet complémentaire de Matthieu 1 : l'annonciation de Gabriel à Marie et le Magnificat où elle se réjouit en Dieu son Sauveur (Luc 1.46-⁠47), puis la généalogie ascendante qui remonte de Jésus à David par Marie et Nathan, établissant la descendance davidique par le sang tandis que Matthieu établit la lignée royale légale par Joseph et Salomon (2180, 2181).</p></article><article class="renvoi"><div class="renvoi__head"><span class="renvoi__ref">Genèse 38; Josué 2; Ruth 1-⁠4 et 2 Samuel 11-⁠12</span><span class="renvoi__tag">Arrière-plan AT</span></div><p class="renvoi__desc">Ces récits d'origine des quatre femmes mentionnées dans la généalogie (Thamar, Rahab, Ruth la Moabite issue de la lignée de Lot maudite en Deutéronome 23.3, et Bath-Schéba, « la femme d’Urie ») illustrent la grâce souveraine du Roi qui s'identifie aux pécheurs et aux exclus (2180).</p></article><article class="renvoi"><div class="renvoi__head"><span class="renvoi__ref">Matthieu 22.42 et 28.20</span><span class="renvoi__tag">Lien thématique</span></div><p class="renvoi__desc">La question de Jésus en 22.42 (« Que pensez-vous du Christ? De qui est-il le fils? ») résume toute l'argumentation de Matthieu 1 (2181), tandis que la promesse finale de 28.20 (« Et voici, je suis avec vous tous les jours, jusqu’à la fin du monde. ») forme une inclusion d'un bout à l'autre de l'Évangile avec le nom « Emmanuel, ce qui signifie Dieu avec nous » (1.23).</p></article></div>
-</article>
-<div class="divider" aria-hidden="true"><span>◆</span></div>
-<article class="section reveal" id="themes">
-<header class="sec-head"><p class="kicker">Doctrine</p><h2 class="sec-title">Thèmes théologiques</h2><p class="ref">Quatre axes</p></header>
-<p class="lead">Pour chaque thème, ce que le texte affirme, puis ce qu'il demande à l'assemblée.</p><div class="themes"><section class="theme"><h3 class="theme__title">Jésus-Christ, vrai fils de David et « Dieu avec nous »</h3><div class="theme__grid"><div class="theme__part"><p class="theme__label">Dans le texte</p><p>Matthieu ouvre par la « Généalogie de Jésus-Christ, fils de David, fils d’Abraham. » (1.1), montre que Jésus est né de Marie et non engendré par Joseph (1.16), conçu « par la vertu du Saint-Esprit » avant toute vie commune (1.18, 20), et lui applique la promesse d'« Emmanuel, ce qui signifie Dieu avec nous » (1.23).</p></div><div class="theme__part"><p class="theme__label">Ancrage doctrinal</p><p>Christologie : union hypostatique (pleine déité et pleine humanité sans péché), naissance virginale et droit royal messianique de Christ (<i>Biblical Doctrine</i>; 2180, 2181).</p></div><div class="theme__part"><p class="theme__label">Révélation progressive</p><p>Après les promesses faites à Abraham (Genèse 12) et à David (2 Samuel 7) ainsi que le signe d'Ésaïe 7.14, Matthieu 1 révèle comment le Roi humain promis est en même temps Dieu venu parmi les hommes; la suite du Nouveau Testament déploiera pleinement le mystère de la piété manifesté en chair (Jean 1.14; 1 Timothée 3.16).</p></div><div class="theme__part theme__part--app"><p class="theme__label">Pour votre assemblée</p><p>La prédication ne peut dissocier la naissance virginale du reste de l'Évangile : Jésus n'est ni un simple modèle moral ni un héros humain, mais le Dieu-homme sans péché devant lequel l'assemblée est appelée à s'incliner avec foi et adoration.</p></div></div></section><section class="theme"><h3 class="theme__title">Un Roi de grâce venu sauver son peuple de ses péchés</h3><div class="theme__grid"><div class="theme__part"><p class="theme__label">Dans le texte</p><p>La lignée du Messie traverse des patriarches pécheurs, des rois défaillants, quatre femmes marquées par l'exclusion ou le scandale (Thamar, Rahab, Ruth et la femme d'Urie, 1.3-⁠6) et six siècles d'obscurité (1.12-⁠17), jusqu'à l'annonce de l'ange : « tu lui donneras le nom de Jésus; c’est lui qui sauvera son peuple de ses péchés. » (1.21).</p></div><div class="theme__part"><p class="theme__label">Ancrage doctrinal</p><p>Sotériologie : salut par grâce seule et œuvre salvatrice exclusive de Jésus-Christ (Actes 4.12; <i>Biblical Doctrine</i>; 2180, 2181).</p></div><div class="theme__part"><p class="theme__label">Révélation progressive</p><p>Déjà préfigurée dans la miséricorde accordée à Rahab et à Ruth sous l'Ancien Testament, la grâce souveraine éclate au seuil du Nouveau Testament : avant même que la croix ne soit expliquée dans les épîtres, Matthieu 1.21 définit le cœur de la mission messianique comme la délivrance du péché plutôt qu'une réforme politique.</p></div><div class="theme__part theme__part--app"><p class="theme__label">Pour votre assemblée</p><p>Cette généalogie ruine toute confiance dans la respectabilité religieuse, l'héritage familial ou les œuvres propres : personne n'est trop souillé pour être sauvé par le Roi de grâce, mais personne non plus ne peut entrer dans son royaume sans reconnaître son besoin d'un Sauveur.</p></div></div></section><section class="theme"><h3 class="theme__title">La souveraineté fidèle de Dieu dans l'accomplissement de l'Écriture</h3><div class="theme__grid"><div class="theme__part"><p class="theme__label">Dans le texte</p><p>Matthieu résume quarante-deux générations d'histoire mouvementée en trois ensembles ordonnés de quatorze générations (1.17) et commente la conception de Jésus par la formule : « Tout cela arriva afin que s’accomplisse ce que le Seigneur avait annoncé par le prophète » (1.22).</p></div><div class="theme__part"><p class="theme__label">Ancrage doctrinal</p><p>Bibliologie et théologie propre : inspiration plénière verbale (ce que dit le prophète est dit par le Seigneur) et providence souveraine accomplissant littéralement les promesses faites à Israël (<i>Biblical Doctrine</i>; 2180, 2181).</p></div><div class="theme__part"><p class="theme__label">Révélation progressive</p><p>Malgré l'infidélité de Salomon, l'apostasie monarchique, la malédiction de Jéconias et l'exil babylonien, aucune faillite humaine n'a annulé les alliances d'Abraham et de David; ce premier accomplissement inaugure la longue chaîne des formules prophétiques de Matthieu qui garantissent aussi la fidélité des promesses encore futures.</p></div><div class="theme__part theme__part--app"><p class="theme__label">Pour votre assemblée</p><p>Dans un monde instable, l'assemblée peut fonder sa confiance sur la fiabilité absolue de l'Écriture : le Dieu qui a orchestré chaque détail de la lignée et de la naissance de son Fils tient toutes ses promesses jusqu'au bout.</p></div></div></section><section class="theme"><h3 class="theme__title">La justice humble et l'obéissance de la foi</h3><div class="theme__grid"><div class="theme__part"><p class="theme__label">Dans le texte</p><p>Joseph, « homme de bien » ne voulant pas diffamer Marie (1.19), suspend son projet dès que l'ange lui révèle la parole du Seigneur, se réveille, fait « ce que l’ange du Seigneur lui avait ordonné », prend sa femme avec lui, s'abstient jusqu'à la naissance et donne à l'enfant le nom de Jésus (1.24-⁠25).</p></div><div class="theme__part"><p class="theme__label">Ancrage doctrinal</p><p>Sanctification : obéissance qui procède de la foi en la Parole révélée, alliant fidélité à la vérité et miséricorde (<i>Biblical Doctrine</i>; 2181).</p></div><div class="theme__part"><p class="theme__label">Révélation progressive</p><p>Marie et Joseph représentent le reste pieux des croyants de l'Ancien Testament vivant dans l'attente du Messie (à l'image de Zacharie, Élisabeth et Siméon, 2181); leur soumission confiante à la révélation divine prépare le modèle du disciple obéissant que Jésus enseignera dès le Sermon sur la montagne.</p></div><div class="theme__part theme__part--app"><p class="theme__label">Pour votre assemblée</p><p>L'obéissance que Dieu honore ne consiste pas en un rigorisme dur ni en un effort moral autonome, mais dans la réponse humble et immédiate d'un cœur renouvelé qui croit la Parole de Dieu même lorsqu'elle bouleverse sa réputation et ses projets.</p></div></div></section></div>
-</article>
-<div class="divider" aria-hidden="true"><span>◆</span></div>
-<article class="section section--conclusion reveal" id="reflexion">
-<header class="sec-head"><p class="kicker">Vers la chaire</p><h2 class="sec-title">Pistes de réflexion</h2><p class="ref">Six questions</p></header>
-<p class="lead">Non des réponses toutes faites, mais les tensions que la prédication devra tenir.</p><ol class="questions"><li>Si vous prêchez Matthieu 1.1-⁠17, comment éviterez-vous d'en faire un simple cours d'histoire juive ou un catalogue de noms, pour faire ressentir à l'assemblée le choc de grâce produit par Thamar, Rahab, Ruth et Bath-Schéba dans la lignée du Messie?</li><li>Quelles formes contemporaines d'orgueil religieux ou de confiance dans un héritage chrétien la généalogie de Matthieu 1 vient-elle directement démasquer dans votre assemblée?</li><li>En Matthieu 1.21, l'ange définit la mission de Jésus comme sauver « son peuple de ses péchés » : quelles attentes secondaires (bien-être, succès, cause sociale ou politique) risquent aujourd'hui d'éclipser ce cœur de l'Évangile?</li><li>Votre assemblée croit-elle à la naissance virginale comme à un détail traditionnel de Noël, ou saisit-elle pourquoi la déité de Christ, son absence de péché et son œuvre rédemptrice tombent ensemble si 1.18-⁠25 est nié ou passé sous silence?</li><li>La formule « ce que le Seigneur avait annoncé par le prophète » (1.22) unit l'auteur divin (<i>hypo</i>) et l'instrument humain (<i>dia</i>) : comment cette distinction nourrit-elle la confiance de votre Église dans l'autorité et la suffisance de toute l'Écriture?</li><li>Joseph conjugue la justice envers la loi de Dieu, la compassion envers Marie et une obéissance immédiate à la Parole révélée malgré le soupçon social (1.19, 24-⁠25) : quel principe passe de sa conduite à la vie chrétienne d'aujourd'hui sans réduire le texte à un simple moralisme?</li></ol>
-</article>
+  <main class="ev-main" id="contenu" tabindex="-1">
+    <section class="hero" id="hero">
+      <p class="hero__kicker">Recherche · <span class="nw">Matthieu 1</span></p>
+      <h1 class="hero__title">La généalogie royale et la naissance virginale du Roi-Messie</h1>
+      <p class="hero__verse"><span class="q">«</span> Voici, la vierge sera enceinte, elle enfantera un fils, Et on lui donnera le nom d’Emmanuel, ce qui signifie Dieu avec nous. <span class="q">»</span></p>
+      <p class="hero__ref">Matthieu 1.23 · NEG79</p>
+      <p class="hero__meta">Recherche exégétique · Série : L'Évangile selon Matthieu · 5 décembre 2026 · André-Guy Bruneau</p>
+      <div class="hero__actions">
+        <a class="ev-btn ev-btn--primary ev-btn--compact" href="#contexte">Commencer la lecture</a>
+        <a class="ev-btn ev-btn--compact" href="../index.html">Portail de Matthieu</a>
+        <a class="ev-btn ev-btn--compact" href="Recherche-MacArthur-Matthieu-1.pdf" target="_blank" rel="noopener">Version PDF</a>
+        <a class="ev-btn ev-btn--compact" href="Recherche-MacArthur-Matthieu-1.md">Markdown</a>
+      </div>
+    </section>
 
-</main>
+<article class="section" id="contexte" tabindex="-1">
+  <header class="sec-head">
+    <p class="kicker"><span class="sec-num">01</span>Le passage</p>
+    <h2 class="sec-title">Contexte du passage</h2>
+    <p class="ref">Matthieu 1</p>
+  </header>
+  <p class="lead">Matthieu ouvre le Nouveau Testament en établissant sur-le-champ les lettres de créance royales et divines de Jésus de Nazareth : dès la première ligne, il le présente comme « Jésus-Christ, fils de David, fils d’Abraham » (1.1), puis démontre qu'il est à la fois l'héritier légitime du trône de David (1.1-⁠17) et le Fils conçu du Saint-Esprit, « Emmanuel, ce qui signifie Dieu avec nous » (1.18-⁠25).</p><details class="ev-passage-box" data-view="flow">
+  <summary>
+    <span class="ev-passage-box__ref">Texte du passage · Matthieu 1.1-25</span>
+    <span class="ev-passage-box__meta">25 versets · NEG79</span>
+  </summary>
+  <div class="ev-passage-box__body">
+    <div class="ev-passage-box__tools" role="group" aria-label="Mode d'affichage des versets">
+      <button class="ev-chip" type="button" data-ev-passage-view="flow" aria-pressed="true">Lecture continue</button>
+      <button class="ev-chip" type="button" data-ev-passage-view="list" aria-pressed="false">Verset par verset</button>
+    </div>
+    <div class="ev-passage-box__scroll" tabindex="0" aria-label="Texte biblique du passage">
+      <p class="ev-passage__flow"><span class="ev-passage__v"><sup class="ev-vnum">1</sup>Généalogie de Jésus-Christ, fils de David, fils d’Abraham.</span><span class="ev-passage__v"><sup class="ev-vnum">2</sup>Abraham engendra Isaac; Isaac engendra Jacob; Jacob engendra Juda et ses frères;</span><span class="ev-passage__v"><sup class="ev-vnum">3</sup>Juda engendra de Thamar Pérets et Zara; Pérets engendra Esrom; Esrom engendra Aram;</span><span class="ev-passage__v"><sup class="ev-vnum">4</sup>Aram engendra Aminadab; Aminadab engendra Naasson; Naasson engendra Salmon;</span><span class="ev-passage__v"><sup class="ev-vnum">5</sup>Salmon engendra Boaz de Rahab; Boaz engendra Obed de Ruth;</span><span class="ev-passage__v"><sup class="ev-vnum">6</sup>Obed engendra Isaï; Isaï engendra David. Le roi David engendra Salomon de la femme d’Urie;</span><span class="ev-passage__v"><sup class="ev-vnum">7</sup>Salomon engendra Roboam; Roboam engendra Abia; Abia engendra Asa;</span><span class="ev-passage__v"><sup class="ev-vnum">8</sup>Asa engendra Josaphat; Josaphat engendra Joram; Joram engendra Ozias;</span><span class="ev-passage__v"><sup class="ev-vnum">9</sup>Ozias engendra Joatham; Joatham engendra Achaz; Achaz engendra Ezéchias;</span><span class="ev-passage__v"><sup class="ev-vnum">10</sup>Ezéchias engendra Manassé; Manassé engendra Amon; Amon engendra Josias;</span><span class="ev-passage__v"><sup class="ev-vnum">11</sup>Josias engendra Jéconias et ses frères, au temps de la déportation à Babylone.</span><span class="ev-passage__v"><sup class="ev-vnum">12</sup>Après la déportation à Babylone, Jéconias engendra Salathiel; Salathiel engendra Zorobabel;</span><span class="ev-passage__v"><sup class="ev-vnum">13</sup>Zorobabel engendra Abiud; Abiud engendra Eliakim; Eliakim engendra Azor;</span><span class="ev-passage__v"><sup class="ev-vnum">14</sup>Azor engendra Sadok; Sadok engendra Achim; Achim engendra Eliud;</span><span class="ev-passage__v"><sup class="ev-vnum">15</sup>Eliud engendra Eléazar; Eléazar engendra Matthan; Matthan engendra Jacob;</span><span class="ev-passage__v"><sup class="ev-vnum">16</sup>Jacob engendra Joseph, l’époux de Marie, de laquelle est né Jésus, qui est appelé Christ.</span><span class="ev-passage__v"><sup class="ev-vnum">17</sup>Il y a donc en tout quatorze générations depuis Abraham jusqu’à David, quatorze générations depuis David jusqu’à la déportation à Babylone, et quatorze générations depuis la déportation à Babylone jusqu’au Christ.</span><span class="ev-passage__v"><sup class="ev-vnum">18</sup>Voici de quelle manière arriva la naissance de Jésus-Christ. Marie, sa mère, ayant été fiancée à Joseph, se trouva enceinte, par la vertu du Saint-Esprit, avant qu’ils aient habité ensemble.</span><span class="ev-passage__v"><sup class="ev-vnum">19</sup>Joseph, son époux, qui était un homme de bien et qui ne voulait pas la diffamer, se proposa de rompre secrètement avec elle.</span><span class="ev-passage__v"><sup class="ev-vnum">20</sup>Comme il y pensait, voici, un ange du Seigneur lui apparut en songe, et dit: Joseph, fils de David, ne crains pas de prendre avec toi Marie, ta femme, car l’enfant qu’elle a conçu vient du Saint-Esprit;</span><span class="ev-passage__v"><sup class="ev-vnum">21</sup>elle enfantera un fils, et tu lui donneras le nom de Jésus; c’est lui qui sauvera son peuple de ses péchés.</span><span class="ev-passage__v"><sup class="ev-vnum">22</sup>Tout cela arriva afin que s’accomplisse ce que le Seigneur avait annoncé par le prophète:</span><span class="ev-passage__v"><sup class="ev-vnum">23</sup>Voici, la vierge sera enceinte, elle enfantera un fils, Et on lui donnera le nom d’Emmanuel, ce qui signifie Dieu avec nous.</span><span class="ev-passage__v"><sup class="ev-vnum">24</sup>Joseph s’étant réveillé fit ce que l’ange du Seigneur lui avait ordonné, et il prit sa femme avec lui.</span><span class="ev-passage__v"><sup class="ev-vnum">25</sup>Mais il ne la connut point jusqu’à ce qu’elle ait enfanté un fils, auquel il donna le nom de Jésus.</span></p>
+    </div>
+  </div>
+</details><div class="body"><p>Selon l'introduction de la <i lang="en">MacArthur Study Bible</i> et le sermon 2180, l'auteur est Matthieu (« don du Seigneur »), également nommé Lévi (9.9; Luc 5.27-⁠28), ancien collecteur d'impôts appelé par Jésus au bureau des péages et intégré au cercle des Douze (10.3). Par humilité, il ne parle jamais de lui à la première personne, ne revendique pas la paternité dans le texte et demeure le seul évangéliste à accoler le qualificatif « le publicain » à son nom Matthieu (10.3; <i lang="en">MacArthur Study Bible</i>; 2180). La tradition de l'Église ancienne est unanime sur sa paternité, comme en témoigne Origène cité par Eusèbe (<i>Histoire ecclésiastique</i> 6.25). Rédigé en grec par un Juif palestinien témoin oculaire avant la destruction de Jérusalem et du temple en 70 apr. J.-C. (entre 50 et 70 apr. J.-C., peut-être dès 50 apr. J.-C.; <i lang="en">MacArthur Study Bible</i>; 2180), l'Évangile s'adresse d'abord à un auditoire juif, probablement hellénistique : il fait remonter la généalogie à Abraham, cite abondamment l'Ancien Testament (plus de 60 citations prophétiques selon la <i lang="en">MacArthur Study Bible</i>; 50 citations et 76 allusions relevées dans le sermon 2181), laisse les coutumes juives sans explication, privilégie le titre « fils de David » et recourt 32 fois à l'expression « royaume des cieux » par respect pour la sensibilité juive envers le nom divin.</p><p>Le genre littéraire est celui de l'Évangile narratif à portée historique et apologétique, ouvert par une table généalogique royale (1.1-⁠17) suivie d'un récit de naissance ancré dans une citation prophétique d'accomplissement (1.18-⁠25). MacArthur insiste sur le fait que Matthieu consigne de l'histoire réelle et non une légende, avec un dessein clair : démontrer que Jésus est le Roi-Messie promis, le Roi rejeté par son peuple et le Roi qui reviendra régner avec gloire (2180; 2181). Conformément aux règles de ce genre, chaque péricope se lit selon la finalité propre de Matthieu et en harmonie complémentaire avec l'Évangile selon Luc, qui livre la généalogie ascendante par Marie et Nathan (Luc 3.23-⁠38) ainsi que l'annonciation faite à Marie à Nazareth (Luc 1.26-⁠56).</p><p>Les bornes du chapitre constituent le premier volet du prologue royal (1.1-⁠4.25), consacré à la naissance du Roi (1.1-⁠2.23). Deux unités s'y répondent autour du même mot grec <i lang="el">genesis</i> (1.1 et 1.18) : la descendance humaine et légale par Joseph (1.1-⁠17), puis l'origine divine par l'action du Saint-Esprit (1.18-⁠25). La naissance et la nomination de Jésus en 1.25 ouvrent directement sur l'arrivée des mages à Jérusalem et la réaction hostile d'Hérode au chapitre 2.</p></div>
+</article>
+<div class="ev-divider" aria-hidden="true"><span>◆</span></div>
+<article class="section" id="arriere-plan" tabindex="-1">
+  <header class="sec-head">
+    <p class="kicker"><span class="sec-num">02</span>Monde du texte</p>
+    <h2 class="sec-title">Arrière-plan historique et culturel</h2>
+    <p class="ref">Matthieu 1</p>
+  </header>
+  <p class="lead">À la naissance de Jésus, Israël vit sous la domination oppressive de Rome, marquée par une fiscalité impitoyable (impôt de capitation et impôt foncier). De riches sénateurs et magistrats romains, les <i lang="el">publicani</i>, achetaient aux enchères pour cinq ans le droit de percevoir les taxes d'une province et recrutaient sur place des Juifs, les publicains, méprisés par leurs compatriotes comme des traîtres rangés aux côtés des prostituées, des païens et des brigands (2180). C'est précisément l'un de ces hommes, Matthieu Lévi, que Jésus a transformé en apôtre pour rédiger le premier Évangile.</p><div class="body"><p>Dans la société juive du premier siècle, les registres généalogiques occupaient une place vitale. Ils garantissaient l'appartenance tribale et l'héritage foncier (Nombres 26 et 35; Ruth 3-⁠4), validaient l'accès au sacerdoce au retour de l'exil babylonien (Esdras 2.62) et structuraient encore les recensements officiels (Luc 2.1-⁠4) ainsi que les revendications identitaires (Romains 11.1; archives attestées par Flavius Josèphe, 2180). Parallèlement, la naissance de Jésus suscita des soupçons et des calomnies durables chez les adversaires juifs, qui l'accusaient d'être un enfant illégitime né d'une union coupable (Jean 7.27, 40-⁠41; 8.41, 48; Matthieu 13.54-⁠56; 2180, 2181). Le récit de Matthieu 1 répond frontalement à ces attaques en produisant la lignée royale officielle et le témoignage céleste reçu par Joseph.</p><p>La scène des versets 18 à 25 repose sur le droit matrimonial hébraïque en deux étapes distinguées dans l'Ancien Testament et les écrits rabbiniques : le <i lang="el">kiddushin</i> (fiançailles contractuelles) et la <i lang="el">chupah</i> (célébration des noces). Dès le <i lang="el">kiddushin</i>, scellé par un contrat et le versement du <i lang="el">mohar</i> (compensation au père servant aussi de protection financière pour l'épouse et de frein au divorce), les fiancés étaient légalement considérés comme mari et femme durant six à douze mois de probation, sans vie conjugale (2181). Toute infidélité durant cette période constituait un adultère passible de lapidation selon Deutéronome 22.13-⁠24, ou exigeait un acte formel de répudiation (Deutéronome 24; 2181).</p></div><h3 class="marge__titre">Trois détails échappent au lecteur moderne.</h3><ul class="points"><li><b>Les archives généalogiques perdues d'Israël (1.1-⁠17).</b> Au temps de Jésus, chaque Juif pouvait vérifier son lignage tribal et royal dans les registres publics mentionnés par Josèphe. Aujourd'hui, ces archives tribales ont entièrement disparu : aucun Juif ne peut plus établir par filiation documentée qu'il descend de David. Comme le souligne MacArthur, Jésus de Nazareth demeure ainsi le dernier prétendant historiquement vérifiable au trône de David (2180).</li><li><b>La malédiction sur Jéconias et le double lignage davidique (1.11-⁠12, 16).</b> Jéconias (Conia), cité au cœur de la lignée de Joseph (1.11-⁠12), fut frappé en Jérémie 22.30 d'un décret divin interdisant qu'aucun de ses descendants biologiques ne s'assoie sur le trône de David. Par la naissance virginale, Jésus contourne cette malédiction : il hérite du droit légal au trône par son père adoptif Joseph (lignée de Salomon) tout en recevant le sang royal de David par sa mère Marie (lignée de Nathan, Luc 3; 2180).</li><li><b>Le lien contraignant des fiançailles juives (1.18-⁠19).</b> Un lecteur moderne s'étonne que Joseph soit appelé « son époux » (1.19) et Marie « ta femme » (1.20) alors qu'ils n'ont pas encore habité ensemble, et que Joseph doive « rompre » (<i lang="el">apolysai</i>, le verbe du divorce) avec elle. Sous le régime du <i lang="el">kiddushin</i>, les fiançailles liaient déjà légalement les époux; dans la pratique assouplie du premier siècle, Joseph pouvait soit traduire Marie devant un tribunal public, soit lui remettre un billet de divorce privé devant deux ou trois témoins sans en publier le motif (2181).</li></ul>
+</article>
+<div class="ev-divider" aria-hidden="true"><span>◆</span></div>
+<article class="section" id="texte" tabindex="-1">
+  <header class="sec-head">
+    <p class="kicker"><span class="sec-num">03</span>Établir le texte</p>
+    <h2 class="sec-title">État du texte</h2>
+    <p class="ref">Matthieu 1</p>
+  </header>
+  <div class="grille grille--apparat"><div class="grille__tete"><p class="lead">Les variantes qui touchent le sens, la leçon que suit la NEG79 et leur portée, puis les témoins consultés et la numérotation.</p></div><div class="grille__texte"><h3 class="marge__titre">Variantes</h3><section class="variante"><h4 class="variante__ref">Matthieu 1.18</h4><dl class="rangs"><div><dt class="mot__label">Leçons</dt><dd><i lang="el">genesis</i> (« origine / naissance », SBLGNT, Nestle 1904, Westcott-Hort 1881, NA27/NA28, Tregelles, Tischendorf 8e éd., Église orthodoxe grecque 1904) ou <i lang="el">gennēsis</i> (« engendrement / naissance », texte byzantin RP 2005, Textus Receptus 1550 et 1894). Le texte byzantin RP 2005 et le Textus Receptus ajoutent aussi la conjonction <i lang="el">gar</i> après <i lang="el">mnēsteutheisēs</i> (absente de SBLGNT, Nestle 1904, WH 1881, NA28, GOC 1904 et Tischendorf); Tregelles omet <i lang="el">Iēsou</i>.</dd></div><div><dt class="mot__label">NEG79</dt><dd>« Voici de quelle manière arriva la naissance de Jésus-Christ. » La NEG79 (comme LSG, S21, Darby et NBS) rend le substantif par « naissance ».</dd></div><div><dt class="mot__label">Portée</dt><dd class="rangs__portee">La leçon critique <i lang="el">genesis</i> reprend exactement le terme d'ouverture de 1.1 (<i lang="el">biblos geneseōs</i>), créant un pont lexical entre l'ascendance humaine (1.1-⁠17) et la conception divine par l'Esprit (1.18-⁠25), ce que MacArthur met expressément en valeur (2181).</dd></div></dl></section><section class="variante"><h4 class="variante__ref">Matthieu 1.25</h4><dl class="rangs"><div><dt class="mot__label">Leçons</dt><dd><i lang="el">eteken huion</i>, « elle enfanta un fils » (SBLGNT, Nestle 1904, Westcott-Hort 1881, Tregelles, Tischendorf 8e éd., NA28) ou <i lang="el">eteken ton huion autēs ton prōtotokon</i>, « elle enfanta son fils premier-né » (texte byzantin RP 2005, Église orthodoxe grecque 1904, Textus Receptus 1550 et 1894).</dd></div><div><dt class="mot__label">NEG79</dt><dd>« Mais il ne la connut point jusqu’à ce qu’elle ait enfanté un fils » : la NEG79 suit la leçon courte (comme LSG et NBS); la S21 insère « [premier-né] » entre crochets et la Darby porte « son fils premier-né ».</dd></div><div><dt class="mot__label">Portée</dt><dd class="rangs__portee">La leçon longue harmonise probablement Matthieu 1.25 avec Luc 2.7. Quelle que soit la leçon retenue, l'imparfait négatif <i lang="el">ouk eginōsken</i> combiné à <i lang="el">heōs hou</i> (« jusqu’à ce que ») établit la virginité de Marie jusqu'à la naissance de Jésus et laisse entendre une union conjugale normale ensuite (2181).</dd></div></dl></section><section class="variante"><h4 class="variante__ref">Matthieu 1.6, 1.7-⁠8 et 1.10</h4><dl class="rangs"><div><dt class="mot__label">Leçons</dt><dd>En 1.6, le second <i lang="el">Dauid</i> paraît sans <i lang="el">ho basileus</i> (SBLGNT, Nestle 1904, Westcott-Hort 1881, Tregelles, NA28, Église orthodoxe 1904, Tischendorf) ou avec <i lang="el">ho basileus</i> (RP 2005, Textus Receptus 1550 et 1894), le premier <i lang="el">Dauid</i> portant partout le titre royal. En 1.7-⁠8, <i lang="el">Asaph</i> (SBLGNT, Nestle 1904, WH 1881, Tregelles, NA28, Tischendorf) alterne avec <i lang="el">Asa</i> (RP 2005, GOC 1904, TR 1550 et 1894); en 1.10, <i lang="el">Amōs</i> (SBLGNT, Nestle 1904, WH 1881, Tregelles, NA28, Tischendorf) alterne avec <i lang="el">Amōn</i> (RP 2005, GOC 1904, TR 1550 et 1894). D'autres variantes mineures sans effet sur le sens touchent l'orthographe des noms en 1.5 (<i lang="el">Boes</i> / <i lang="el">Booz</i>, <i lang="el">Iōbēd</i> / <i lang="el">Ōbēd</i>) et 1.20 (<i lang="el">Marian</i> / <i lang="el">Mariam</i>), les verbes composés en 1.19 (<i lang="el">deigmatisai</i> / <i lang="el">paradeigmatisai</i>) et 1.24 (<i lang="el">egertheis</i> / <i lang="el">diegertheis</i>), et l'article <i lang="el">tou</i> en 1.22.</dd></div><div><dt class="mot__label">NEG79</dt><dd>En 1.6, la NEG79 porte « Isaï engendra David. Le roi David engendra Salomon » (rattachant le titre royal à la seconde mention); en 1.7-⁠8 et 1.10, elle suit « Asa » et « Amon » (comme LSG, S21 et Darby), tandis que la NBS retient « Asaph » et « Amos ».</dd></div><div><dt class="mot__label">Portée</dt><dd class="rangs__portee">Ces écarts orthographiques et stylistiques ne modifient en rien l'identité des rois de Juda (Asa et Amon) ni l'enchaînement de la généalogie messianique.</dd></div></dl></section></div><div class="grille__marge"><h3 class="marge__titre">Témoins consultés</h3><ul class="temoins" role="list"><li>grec : SBLGNT et son apparat critique (bible.audio / LogosBible SBLGNT), vérifiés sur les 25 versets du chapitre 1</li><li>éditions grecques comparées sur Bible Hub (Nestle 1904, Westcott-Hort 1881, Westcott-Hort / NA27, texte byzantin RP 2005, Église orthodoxe grecque 1904, Tischendorf 8e éd., Textus Receptus de Scrivener 1894 et Stephanus 1550)</li><li>versions françaises NEG79, LSG, S21, Darby et NBS vérifiées verset par verset</li></ul><div class="encadre"><h3 class="marge__titre">Numérotation</h3><p>Aucun écart de numérotation entre la NEG79, le SBLGNT et les sermons de MacArthur : le chapitre compte 25 versets dans tous les témoins.</p></div></div></div>
+</article>
+<div class="ev-divider" aria-hidden="true"><span>◆</span></div>
+<article class="section" id="structure" tabindex="-1">
+  <header class="sec-head">
+    <p class="kicker"><span class="sec-num">04</span>Lire le texte</p>
+    <h2 class="sec-title">Structure et grammaire</h2>
+    <p class="ref">Matthieu 1</p>
+  </header>
+  <div class="grille grille--apparat"><div class="grille__tete"><p class="lead">Le plan de la péricope, appuyé sur les marqueurs du texte, puis les observations grammaticales qui portent le sens.</p></div><div class="grille__texte"><h3 class="marge__titre">Plan de la péricope</h3><ol class="plan" role="list"><li><p class="plan__ref"><span>Matthieu</span> <span>1.1</span></p><div class="plan__corps"><p class="plan__titre">Titre inaugural présentant la généalogie royale et abrahamique de Jésus-Christ</p><p class="plan__marqueur"><span class="mot__label">Marqueur</span> phrase nominale d'ouverture <i lang="el">Biblos geneseōs Iēsou Christou</i> suivie de la double apposition <i lang="el">huiou Dauid, huiou Abraam</i>.</p></div></li><li><p class="plan__ref"><span>Matthieu</span> <span>1.2-⁠6a</span></p><div class="plan__corps"><p class="plan__titre">Première série généalogique : d'Abraham au roi David (période des patriarches et des juges)</p><p class="plan__marqueur"><span class="mot__label">Marqueur</span> répétition rythmée de l'aoriste actif <i lang="el">egennēsen</i> (« engendra »), culminant sur le titre unique <i lang="el">ton Dauid ton basilea</i> (1.6a) et ponctuée par les noms de Thamar, Rahab et Ruth.</p></div></li><li><p class="plan__ref"><span>Matthieu</span> <span>1.6b-11</span></p><div class="plan__corps"><p class="plan__titre">Deuxième série généalogique : de David à la déportation à Babylone (période monarchique)</p><p class="plan__marqueur"><span class="mot__label">Marqueur</span> reprise de <i lang="el">Dauid de egennēsen</i> (1.6b) avec la mention de « la femme d’Urie » jusqu'au repère historique « au temps de la déportation à Babylone » (1.11).</p></div></li><li><p class="plan__ref"><span>Matthieu</span> <span>1.12-⁠16</span></p><div class="plan__corps"><p class="plan__titre">Troisième série généalogique : de l'exil babylonien à Jésus, né de Marie</p><p class="plan__marqueur"><span class="mot__label">Marqueur</span> transition temporelle <i lang="el">Meta de tēn metoikesian Babylōnos</i> (1.12) et rupture syntaxique décisive au verset 16 (<i lang="el">ex hēs egennēthē Iēsous</i>).</p></div></li><li><p class="plan__ref"><span>Matthieu</span> <span>1.17</span></p><div class="plan__corps"><p class="plan__titre">Sommaire structurant l'histoire en trois groupes de quatorze générations</p><p class="plan__marqueur"><span class="mot__label">Marqueur</span> conjonction conclusive <i lang="el">oun</i> (« donc ») et triple reprise symétrique du nombre <i lang="el">dekatessares</i> (« quatorze »).</p></div></li><li><p class="plan__ref"><span>Matthieu</span> <span>1.18-⁠21</span></p><div class="plan__corps"><p class="plan__titre">Conception virginale par le Saint-Esprit, dilemme de Joseph et révélation de l'ange en songe</p><p class="plan__marqueur"><span class="mot__label">Marqueur</span> reprise du mot-crochet <i lang="el">genesis</i> (1.18), double participe présentant le caractère juste et compatissant de Joseph (1.19), puis formule d'irruption <i lang="el">idou angelos Kyriou</i> (1.20) culminant dans la promesse salvatrice du nom « Jésus » (1.21).</p></div></li><li><p class="plan__ref"><span>Matthieu</span> <span>1.22-⁠23</span></p><div class="plan__corps"><p class="plan__titre">Commentaire narratif de Matthieu et citation d'accomplissement d'Ésaïe 7.14</p><p class="plan__marqueur"><span class="mot__label">Marqueur</span> rupture du récit par la première formule d'accomplissement de l'Évangile : <i lang="el">Touto de holon gegonen hina plērōthē</i> (« Tout cela arriva afin que s’accomplisse », 1.22).</p></div></li><li><p class="plan__ref"><span>Matthieu</span> <span>1.24-⁠25</span></p><div class="plan__corps"><p class="plan__titre">Obéissance immédiate de Joseph, naissance virginale préservée et imposition du nom Jésus</p><p class="plan__marqueur"><span class="mot__label">Marqueur</span> participe aoriste passif <i lang="el">egertheis</i> (« s’étant réveillé », 1.24) suivi de l'accomplissement exact de l'ordre angélique (<i lang="el">epoiēsen hōs prosetaxen</i>, <i lang="el">parelaben</i>, <i lang="el">ekalesen</i>).</p></div></li></ol></div><div class="grille__marge"><h3 class="marge__titre">Observations grammaticales</h3><dl class="observations"><div><dt>Matthieu 1.2-⁠16</dt><dd>Trente-neuf aoristes indicatifs actifs identiques (<i lang="el">egennēsen</i>, « engendra ») martèlent la filiation paternelle d'Abraham à Joseph, jusqu'à la rupture brutale de 1.16 : Matthieu ne dit pas que Joseph engendra Jésus, mais le désigne comme <i lang="el">ton andra Marias</i> (« l’époux de Marie »), puis introduit le pronom relatif féminin singulier <i lang="el">ex hēs</i> (« de laquelle ») suivi de l'aoriste indicatif passif <i lang="el">egennēthē</i> (« est né »). La grammaire seule exclut la paternité biologique de Joseph et prépare le participe aoriste passif neutre de 1.20 (<i lang="el">to gar en autē gennēthen</i>, « ce qui a été conçu en elle »).</dd></div><div><dt>Matthieu 1.18</dt><dd>Le génitif absolu <i lang="el">mnēsteutheisēs tēs mētros autou Marias tō Iōsēph</i> (participe aoriste passif féminin) pose le cadre juridique des fiançailles avant la proposition temporelle <i lang="el">prin ē synelthein autous</i> (« avant qu’ils aient habité ensemble », infinitif aoriste actif). Le verbe principal à l'aoriste passif <i lang="el">heurethē</i> (« elle se trouva / fut trouvée ») suivi du participe présent <i lang="el">en gastri echousa</i> et de la préposition d'origine <i lang="el">ek pneumatos hagiou</i> établit immédiatement la cause divine de la grossesse.</dd></div><div><dt>Matthieu 1.19</dt><dd>Deux participes présents actifs au nominatif masculin singulier, <i lang="el">dikaios ōn</i> (« étant juste ») et <i lang="el">mē thelōn</i> (« ne voulant pas »), ont une valeur causale probable expliquant la tension intérieure de Joseph : sa fidélité à la loi et sa bienveillance envers Marie le conduisent à décider (<i lang="el">eboulēthē</i>, aoriste déponent) de la répudier secrètement (<i lang="el">lathra apolysai</i>, infinitif aoriste actif).</dd></div><div><dt>Matthieu 1.20-⁠21</dt><dd>En 1.20, la défense <i lang="el">mē phobēthēs</i> (<i lang="el">mē</i> + subjonctif aoriste passif 2e pers. sg.) rassure Joseph avant l'infinitif aoriste <i lang="el">paralabein</i> (« prendre avec toi »). En 1.21, les deux futurs distinguent nettement les rôles : Marie enfantera (<i lang="el">texetai</i>, 3e pers. sg. moyen), mais c'est Joseph qui lui donnera son nom (<i lang="el">kaleseis</i>, 2e pers. sg. actif), acte légal d'adoption dans la lignée davidique. La clause explicative ouvre par le pronom emphatique <i lang="el">autos gar sōsei</i> (« c’est lui qui sauvera », futur actif) : lui seul accomplit le salut.</dd></div><div><dt>Matthieu 1.22</dt><dd>Le parfait indicatif actif <i lang="el">gegonen</i> (« tout cela est arrivé ») met en relief le fait historique établi dont les effets demeurent, suivi de la conjonction finale <i lang="el">hina</i> et du subjonctif aoriste passif <i lang="el">plērōthē</i> (« afin que s’accomplisse »). Les deux prépositions distinguent avec précision l'auteur divin de l'instrument humain : <i lang="el">hypo Kyriou</i> (« par le Seigneur », agent ultime) et <i lang="el">dia tou prophētou</i> (« par l'intermédiaire du prophète »).</dd></div><div><dt>Matthieu 1.25</dt><dd>L'imparfait indicatif actif négatif <i lang="el">ouk eginōsken autēn</i> (« il ne la connaissait pas »), combiné à la locution temporelle <i lang="el">heōs hou</i> (« jusqu’à ce que ») et à l'aoriste actif <i lang="el">eteken</i> (« elle eut enfanté »), exprime l'abstinence continue de Joseph jusqu'à la naissance de Jésus. Sans contraindre à lui seul la suite de façon absolue en grec, cet imparfait suivi de <i lang="el">heōs hou</i> indique naturellement dans ce contexte que la relation conjugale a suivi la naissance, ce que confirment les mentions des frères et sœurs de Jésus (13.55).</dd></div></dl></div></div>
+</article>
+<div class="ev-divider" aria-hidden="true"><span>◆</span></div>
+<article class="section" id="mots-cles" tabindex="-1">
+  <header class="sec-head">
+    <p class="kicker"><span class="sec-num">05</span>Vocabulaire</p>
+    <h2 class="sec-title">Étude des mots-clés</h2>
+    <p class="ref">Cinq mots-clés</p>
+  </header>
+  <p class="lead">Cinq mots portent le poids théologique du passage. Le sens vient du lexique; les versions montrent des rendus, non le sens.</p><nav class="mots-index" aria-label="Mots étudiés"><a href="#mot-1">Généalogie</a><a href="#mot-2">Christ</a><a href="#mot-3">sauvera</a><a href="#mot-4">s’accomplisse</a><a href="#mot-5">vierge</a></nav><p class="mots-legende">Traductions comparées : en relief, les versions qui s'écartent de la NEG79.</p><div class="mots-cartes"><article class="mot" id="mot-1"><header class="mot__tete"><h3 class="mot__fr">Généalogie</h3><p class="mot__translit" lang="el">geneseōs (genesis)</p></header><p class="mot__sens"><span class="mot__label">Sens littéral</span>origine, lignée, naissance</p><p class="mot__lexique"><span class="mot__label">Lexique · Thayer</span>Thayer distingue trois sens : (1) source, origine, particulièrement dans la locution <i lang="el">biblos geneseōs tinos</i> (« livre de la lignée de quelqu'un », où sont énumérés ses ancêtres ou sa descendance, équivalent de l'hébreu <i lang="el">sepher toledoth</i> en Genèse 5.1), citant explicitement Matthieu 1.1; (2) naissance, nativité, en Matthieu 1.18 et Luc 1.14 (là où le Textus Receptus porte <i lang="el">gennēsis</i>); (3) existence, cours de la vie (Jacques 3.6).</p><p class="mot__lecture"><span class="mot__label">Lecture retenue</span>MacArthur relève que <i lang="el">biblos geneseōs</i> en 1.1 désigne le registre des origines et de l'ascendance humaine de Jésus-Christ (2180), puis souligne que Matthieu emploie exactement le même nom <i lang="el">genesis</i> en 1.18 (rendu « naissance » en français) pour présenter le versant divin de la même généalogie, conçu par le Saint-Esprit (2181). Le lexique (sens 1 et 2 de Thayer) et l'exposition s'accordent pleinement, l'unification des deux volets autour de ce mot-crochet relevant de l'observation littéraire de MacArthur.</p><ul class="mot__trad" aria-label="Traductions comparées"><li><b>S21</b> généalogie</li><li><b>NEG79</b> Généalogie</li><li><b>Darby</b> généalogie</li><li><b>LSG</b> Généalogie</li><li><b>NBS</b> Généalogie</li></ul></article><article class="mot" id="mot-2"><header class="mot__tete"><h3 class="mot__fr">Christ</h3><p class="mot__translit" lang="el">Christos (Christou)</p></header><p class="mot__sens"><span class="mot__label">Sens littéral</span>oint (traduction de l'hébreu Mashiah)</p><p class="mot__lexique"><span class="mot__label">Lexique · Thayer</span>Thayer explique que <i lang="el">christos</i> traduit l'hébreu <i lang="el">mashiah</i> (« oint ») dans la Septante, appliqué aux prêtres (Lévitique 4.5), aux patriarches (Psaume 104.15 LXX), aux rois d'Israël comme « l'oint de l'Éternel » (1 Samuel 2.10; Psaume 2.2) et au roi messianique attendu. Dans le Nouveau Testament, il fonctionne soit comme titre appellatif (« le Messie », avec article <i lang="el">ho christos</i>), soit uni au nom propre <i lang="el">Iēsous</i> (1.1, 16, 18), soit comme nom propre désignant Jésus (1.17).</p><p class="mot__lecture"><span class="mot__label">Lecture retenue</span>En Matthieu 1.1, MacArthur expose <i lang="el">Christos</i> comme « l'Oint », investi de la triple onction de prophète, de prêtre et surtout de Roi promis à Israël, uni au nom humain <i lang="el">Iēsous</i> (« l'Éternel sauve ») pour présenter le Sauveur royal dès la première phrase de l'Évangile (2180). En 1.16 (« qui est appelé Christ »), la S21 et la NBS ajoutent l'article (« le Christ ») pour rendre perceptible la portée titulaire que le lexique et MacArthur soulignent.</p><ul class="mot__trad" aria-label="Traductions comparées"><li class="ecart"><b>S21</b> le Christ</li><li><b>NEG79</b> Christ</li><li><b>Darby</b> Christ</li><li><b>LSG</b> Christ</li><li class="ecart"><b>NBS</b> le Christ</li></ul></article><article class="mot" id="mot-3"><header class="mot__tete"><h3 class="mot__fr">sauvera</h3><p class="mot__translit" lang="el">sōsei (sōzō)</p></header><p class="mot__sens"><span class="mot__label">Sens littéral</span>sauver, préserver sain et sauf, délivrer</p><p class="mot__lexique"><span class="mot__label">Lexique · Thayer</span>Thayer définit <i lang="el">sōzō</i> (souvent pour l'hébreu <i lang="el">hoshi'a</i> dans la Septante) par « sauver, garder sain et sauf, délivrer d'un danger ou de la destruction » (opposé à <i lang="el">apollymi</i>). Outre la délivrance physique ou la guérison, il distingue le sens biblique technique : négativement, délivrer des peines du jugement messianique et des maux qui empêchent le salut, en citant expressément <i lang="el">apo tōn hamartiōn</i> en Matthieu 1.21; positivement, faire participer au salut en Christ, commencé dès cette vie par le pardon et achevé à son retour.</p><p class="mot__lecture"><span class="mot__label">Lecture retenue</span>MacArthur rattache directement ce verbe au nom hébreu <i lang="el">Yeshua</i> / <i lang="el">Jehoshua</i> (« l'Éternel sauve ») et insiste sur la raison première de l'incarnation : Jésus n'est pas venu d'abord comme libérateur politique mais pour délivrer son peuple de ses péchés, œuvre que seul le Dieu-homme pouvait accomplir (Actes 4.12; 2180, 2181). Le lexique et l'exposition concordent entièrement sur le sens rédempteur spécifique de 1.21.</p><ul class="mot__trad" aria-label="Traductions comparées"><li><b>S21</b> sauvera</li><li><b>NEG79</b> sauvera</li><li><b>Darby</b> sauvera</li><li><b>LSG</b> sauvera</li><li><b>NBS</b> sauvera</li></ul></article><article class="mot" id="mot-4"><header class="mot__tete"><h3 class="mot__fr">s’accomplisse</h3><p class="mot__translit" lang="el">plērōthē (plēroō)</p></header><p class="mot__sens"><span class="mot__label">Sens littéral</span>remplir, mener à son terme, réaliser</p><p class="mot__lexique"><span class="mot__label">Lexique · Thayer</span>Outre le sens propre de « remplir jusqu'au bord », Thayer classe sous la catégorie « réaliser, mettre à exécution » (sens 2.c.beta) l'emploi consacré aux paroles, promesses et prophéties : « faire advenir, ratifier, accomplir », spécialement dans les formules <i lang="el">hina</i> ou <i lang="el">hopōs plērōthē to rhēthen</i>, en ouvrant sa liste néotestamentaire par Matthieu 1.22 (suivi de 2.15, 17, 23; 4.14; etc.).</p><p class="mot__lecture"><span class="mot__label">Lecture retenue</span>MacArthur rend <i lang="el">plēroō</i> par « être rempli, amené à sa plénitude, accompli exactement comme Ésaïe l'avait dit » et montre que Matthieu interrompt son récit en 1.22 pour relier la conception virginale à la promesse ancienne de Dieu, prouvant qu'elle n'est pas un ajout tardif mais la réalisation fidèle de la Parole inspirée (2181). Les cinq versions françaises convergent toutes sur la notion d'accomplissement prophétique.</p><ul class="mot__trad" aria-label="Traductions comparées"><li><b>S21</b> s’accomplisse</li><li><b>NEG79</b> s’accomplisse</li><li class="ecart"><b>Darby</b> fût accompli</li><li class="ecart"><b>LSG</b> s’accomplît</li><li class="ecart"><b>NBS</b> s'accomplisse</li></ul></article><article class="mot" id="mot-5"><header class="mot__tete"><h3 class="mot__fr">vierge</h3><p class="mot__translit" lang="el">parthenos</p></header><p class="mot__sens"><span class="mot__label">Sens littéral</span>vierge, jeune fille qui n'a pas connu d'homme</p><p class="mot__lexique"><span class="mot__label">Lexique · Thayer</span>Thayer définit <i lang="el">parthenos</i> d'abord par « une vierge », citant en tête Matthieu 1.23 (d'après Ésaïe 7.14) et Luc 1.27. Il précise que la Septante l'emploie principalement pour l'hébreu <i lang="el">bethulah</i>, plusieurs fois pour <i lang="el">na'arah</i>, et deux fois pour <i lang="el">almah</i> (Genèse 24.43 et Ésaïe 7.14), terme hébreu pouvant désigner une jeune fille nubile ou une jeune femme.</p><p class="mot__lecture"><span class="mot__label">Lecture retenue</span>MacArthur affirme que dans Ésaïe 7.14 le mot <i lang="el">almah</i> se traduit au mieux par « vierge » et tranche toute discussion par le commentaire inspiré de Matthieu lui-même, qui choisit le terme grec sans équivoque <i lang="el">parthenos</i> dans un contexte qui répète que Marie n'a eu aucune relation avec un homme avant la naissance de Jésus (1.18, 20, 25; 2181). L'insistance sur la portée exclusivement virginale de <i lang="el">parthenos</i> en 1.23 suit à la fois le sens premier de Thayer et le contexte narratif explicite.</p><ul class="mot__trad" aria-label="Traductions comparées"><li><b>S21</b> vierge</li><li><b>NEG79</b> vierge</li><li><b>Darby</b> vierge</li><li><b>LSG</b> vierge</li><li><b>NBS</b> vierge</li></ul></article></div>
+</article>
+<div class="ev-divider" aria-hidden="true"><span>◆</span></div>
+<article class="section" id="commentateurs" tabindex="-1">
+  <header class="sec-head">
+    <p class="kicker"><span class="sec-num">06</span>Perspective MacArthur</p>
+    <h2 class="sec-title">Apports des commentateurs</h2>
+    <p class="ref">Matthieu 1</p>
+  </header>
+  <p class="lead">Matthieu 1 répond à la question que Jésus posera lui-même aux pharisiens en Matthieu 22.42 : « Que pensez-vous du Christ? De qui est-il le fils? » La généalogie (1.1-⁠17) donne la réponse humaine et royale, « fils de David », en révélant un Roi de grâce; le récit de la conception virginale (1.18-⁠25) donne la réponse divine, Fils de Dieu, « Dieu avec nous » (2180, 2181).</p><nav class="sommaire" aria-label="Dans cette section"><p class="sommaire__titre">Dans cette section</p><ol><li><a href="#t1-matthieu-1-1-17-les-lettres-de-creance-royales-du-roi-de-grace"><span class="sommaire__ref">Matthieu 1.1-⁠17</span><span class="sommaire__lib">Les lettres de créance royales du Roi de grâce</span></a></li><li><a href="#t2-matthieu-1-18-25-la-naissance-virginale-signe-de-la-deite-du-sauveur"><span class="sommaire__ref">Matthieu 1.18-⁠25</span><span class="sommaire__lib">La naissance virginale, signe de la déité du Sauveur</span></a></li></ol></nav><details class="sources"><summary><span class="sources__niveau">Niveau 1</span><span>Sources de l'exposition : deux sermons <span lang="en">Grace to You</span></span></summary><div class="sources__corps"><p>Niveau 1 : sermons Grace to You sur Matthieu 1 (2180 et 2181) et introduction de la MacArthur Study Bible</p><p class="mot__label">Couverture des sources</p><p>Les deux sermons de la série suivie (2180 et 2181) couvrent intégralement les 25 versets de Matthieu 1 : le sermon 2180 introduit l'auteur, le dessein royal du livre et expose la généalogie messianique comme révélation du Roi de grâce (1.1-⁠17); le sermon 2181 expose la conception virginale, le dilemme et l'obéissance de Joseph, le nom salvateur de Jésus et l'accomplissement d'Ésaïe 7.14 (1.18-⁠25). Aucun verset du chapitre ne reste hors couverture.</p><div class="table-wrap" tabindex="0" role="region" aria-labelledby="cap-sermons-gty"><table class="ev-table"><caption id="cap-sermons-gty">Sermons <span lang="en">Grace to You</span></caption><thead><tr><th scope="col">Code</th><th scope="col">Sermon</th><th scope="col">Passage</th></tr></thead><tbody><tr><th scope="row">2180</th><td data-label="Sermon"><a href="https://www.gty.org/sermons/2180" target="_blank" rel="noopener" lang="en">The Gracious King</a></td><td data-label="Passage">Mt 1.1-⁠17</td></tr><tr><th scope="row">2181</th><td data-label="Sermon"><a href="https://www.gty.org/sermons/2181" target="_blank" rel="noopener" lang="en">The Virgin Birth</a></td><td data-label="Passage">Mt 1.18-⁠25</td></tr></tbody></table></div></div></details><div class="body"><h3 class="intertitre" id="t1-matthieu-1-1-17-les-lettres-de-creance-royales-du-roi-de-grace"><span class="intertitre__ref">Matthieu 1.1-⁠17</span>Les lettres de créance royales du Roi de grâce</h3><p>Dans le sermon 2180, MacArthur montre que la généalogie n'est pas une liste sèche mais la preuve juridique indispensable de la royauté de Jésus : selon l'alliance davidique de 2 Samuel 7, le Messie devait descendre de David. Alors que Luc présente une généalogie ascendante passant par Marie et Nathan (fils de David) pour établir la descendance par le sang, Matthieu suit la lignée descendante officielle par Salomon et Joseph pour établir le droit légal au trône (2180). La mention de Jéconias (1.11-⁠12) révèle la sagesse souveraine de Dieu : Jérémie 22.30 ayant interdit qu'aucun descendant physique de Jéconias ne règne sur le trône de David, Jésus devait être le fils légal de Joseph sans être son fils biologique, ce que réalise exactement la naissance virginale soulignée par le pronom féminin de 1.16 (« de laquelle est né Jésus », 2180).</p><p>Au-delà de la preuve légale, MacArthur découvre dans cette généalogie un portrait saisissant du « Roi de grâce » qui tranche avec tout légalisme (2180). Il relève cette grâce en quatre volets. Premièrement, le choix d'une seule femme (1.16) : Marie, jeune croyante pieuse mais pécheresse ayant besoin d'un Sauveur, comme elle le confesse elle-même (Luc 1.28, 46-⁠47) et comme le rappellent Marc 3.31-⁠35 et Luc 11.27-⁠28 (2180). Deuxièmement, la lignée de deux hommes pécheurs (1.1) : David (adultère, meurtrier et père défaillant, suivi de la chute de Salomon) et Abraham (coupable de mensonge et d'incrédulité, suivi des échecs de sa descendance), que Christ, plus grand Fils de David et d'Abraham, surpasse entièrement (2180). Troisièmement, trois époques contrastées (1.17) : l'ascension des patriarches et des juges d'Abraham à David, le déclin moral de la monarchie jusqu'à Babylone, et six siècles d'obscurité de l'exil jusqu'au Christ, prouvant la fidélité gracieuse de Dieu malgré la décadence nationale (2180). Quatrièmement, l'inclusion insolite de quatre femmes étrangères ou marquées par le péché : Thamar (prostitution déguisée et inceste avec Juda, Genèse 38), Rahab (prostituée cananéenne de Jéricho, Josué 2), Ruth (Moabite issue d'une nation née de l'inceste de Lot selon Genèse 19.30-⁠38 et maudite en Deutéronome 23.3) et Bath-Schéba, désignée comme « la femme d’Urie » (adultère, 2 Samuel 11-⁠12). En inscrivant ces quatre noms dans la généalogie du Messie, Matthieu porte un coup décisif à l'orgueil légaliste et annonce que le Roi est « l'ami des pécheurs » (2180).</p><h3 class="intertitre" id="t2-matthieu-1-18-25-la-naissance-virginale-signe-de-la-deite-du-sauveur"><span class="intertitre__ref">Matthieu 1.18-⁠25</span>La naissance virginale, signe de la déité du Sauveur</h3><p>Dans le sermon 2181, MacArthur affirme que la naissance virginale fait corps avec la mort substitutive, la résurrection corporelle et le retour de Christ : sans elle, Jésus n'aurait eu que le droit humain au trône sans pouvoir racheter les pécheurs, et le christianisme s'effondrerait (citant John Walvoord sur l'incarnation comme fait central du christianisme, 2181). Face aux calomnies anciennes sur une naissance illégitime et aux fables païennes obscènes comme celle de Zeus et d'Olympias, Matthieu consigne des faits historiques sobrement attestés (2181).</p><p>MacArthur déroule les versets 18 à 25 en cinq mouvements : conception, confrontation, clarification, connexion prophétique et consommation (2181). D'abord, la conception (1.18) reprend le mot <i lang="el">genesis</i> de 1.1 pour exposer l'origine divine de Jésus : Marie, femme de foi et d'obéissance (Luc 1.38, 45-⁠49), se trouve enceinte par l'action créatrice du Saint-Esprit durant la période des fiançailles (<i lang="el">kiddushin</i>), accomplissant la promesse de la postérité de la femme en Genèse 3.15 et Galates 4.4, afin que Jésus soit pleinement homme sans hériter de la nature pécheresse (2181). Ensuite, Joseph, saint de l'Ancien Testament juste et compatissant (deux participes en 1.19), choisit la répudiation secrète plutôt que le scandale public. Alors qu'il y médite, un ange du Seigneur lui apparaît réellement en songe (1.20), l'appelle « fils de David » pour confirmer sa place dans la lignée royale, dissipe sa crainte et révèle la mission de l'enfant : « tu lui donneras le nom de Jésus; c’est lui qui sauvera son peuple de ses péchés » (1.21; MacArthur note que l'Écriture évite systématiquement de dire que Joseph est le père biologique de Jésus, 2181; cf. aussi 2.13 et 2.20). Aux versets 22 et 23, Matthieu interrompt le récit pour rattacher l'événement à la promesse d'Ésaïe 7.14 donnée au roi Achaz menacé par la Syrie et Israël : la naissance virginale garantit que la lignée de David ne périra jamais et manifeste « Emmanuel », « Dieu avec nous », titre descriptif de la nature divine de Christ (2181). Enfin, Joseph obéit sans délai (1.24-⁠25), célèbre le mariage mais s'abstient de toute relation conjugale jusqu'à la naissance de Jésus (MacArthur relève que le texte signifie littéralement qu'il n'avait pas l'habitude de la connaître jusqu'alors et renvoie aux frères de Jésus en Jean 7, 2181; grammaticalement, l'imparfait <i lang="el">ouk eginōsken</i> combiné à <i lang="el">heōs hou</i> implique une vie conjugale normale par la suite, cf. aussi Matthieu 13.55), puis impose légalement le nom de Jésus à l'enfant (2181).</p></div><h3 class="marge__titre">Indices du texte</h3><ul class="points"><li><b>Matthieu 1.1 et 1.18.</b> La reprise du même substantif <i lang="el">genesis</i> unit la généalogie humaine (1.1-⁠17) et le récit de la conception par le Saint-Esprit (1.18-⁠25) comme les deux volets indissociables de l'origine du Messie.</li><li><b>Matthieu 1.3, 5 et 6.</b> L'insertion inhabituelle de quatre femmes dans une généalogie patrilinéaire (Thamar, Rahab, Ruth et « la femme d’Urie ») manifeste dans le texte même la grâce souveraine qui ouvre la lignée royale aux étrangers et aux pécheurs.</li><li><b>Matthieu 1.16.</b> Après 39 aoristes actifs <i lang="el">egennēsen</i>, le passage au pronom relatif féminin singulier <i lang="el">ex hēs</i> et à l'aoriste passif <i lang="el">egennēthē</i> (« de laquelle est né Jésus ») inscrit grammaticalement la naissance virginale au terme même de la généalogie.</li><li><b>Matthieu 1.20-⁠21.</b> L'ange s'adresse à Joseph comme « fils de David », lui commande d'imposer le nom « Jésus » (acte d'adoption légale) et fonde ce nom sur l'action exclusive de l'enfant : « c’est lui qui sauvera son peuple de ses péchés » (<i lang="el">autos gar sōsei</i>).</li><li><b>Matthieu 1.22-⁠23.</b> La formule <i lang="el">hina plērōthē to rhēthen hypo Kyriou dia tou prophētou</i> attribue l'oracle d'Ésaïe 7.14 directement au Seigneur et en identifie l'accomplissement dans la conception virginale (<i lang="el">hē parthenos</i>) de celui qui est « Dieu avec nous ».</li><li><b>Matthieu 1.25.</b> L'imparfait négatif <i lang="el">ouk eginōsken</i> combiné à <i lang="el">heōs hou eteken</i> atteste sans ambiguïté la virginité de Marie jusqu'à l'enfantement tout en préparant la mention ultérieure des frères de Jésus (13.55).</li></ul>
+</article>
+<div class="ev-divider" aria-hidden="true"><span>◆</span></div>
+<article class="section" id="renvois" tabindex="-1">
+  <header class="sec-head">
+    <p class="kicker"><span class="sec-num">07</span>Échos bibliques</p>
+    <h2 class="sec-title">Renvois et passages parallèles</h2>
+    <p class="ref">Sept passages</p>
+  </header>
+  <p class="lead">Sept passages éclairent le texte.</p><div class="renvois"><article class="renvoi"><div class="renvoi__head"><span class="renvoi__ref">Ésaïe 7.14</span><span class="renvoi__tag">Citation ou allusion</span></div><p class="renvoi__desc">Matthieu 1.23 suit la Septante d'Ésaïe 7.14 en traduisant l'hébreu <i lang="el">almah</i> par <i lang="el">hē parthenos</i> (« la vierge »), tout en adaptant le verbe final dans une forme propre à l'évangéliste à la troisième personne du pluriel (<i lang="el">kalesousin</i>, « on lui donnera » au lieu de la deuxième ou troisième personne du singulier dans l'hébreu massorétique et la Septante) et en y ajoutant la glose « ce qui signifie Dieu avec nous ». Dans son contexte source, l'oracle rassure le roi Achaz face à la coalition syro-éphraïmite en garantissant la survie de la maison de David; Matthieu le cite comme accomplissement prophétique direct (<i lang="el">hina plērōthē</i>, 1.22) de l'incarnation virginale (2181).</p></article><article class="renvoi"><div class="renvoi__head"><span class="renvoi__ref">2 Samuel 7.12-⁠16</span><span class="renvoi__tag">Arrière-plan AT</span></div><p class="renvoi__desc">L'alliance davidique prononcée par le prophète Nathan promet à David un descendant dont le trône sera affermi pour toujours. Demeurée inachevée en Salomon, cette promesse fonde le titre « fils de David » (1.1, 20) et toute la démonstration généalogique de Matthieu 1 (2180).</p></article><article class="renvoi"><div class="renvoi__head"><span class="renvoi__ref">Jérémie 22.30</span><span class="renvoi__tag">Arrière-plan AT</span></div><p class="renvoi__desc">Le jugement prophétique sur Jéconias (cité en 1.11-⁠12) décrète qu'aucun de ses descendants biologiques ne s'assoira sur le trône de David. MacArthur montre que la conception virginale résout précisément cette impasse juridique en transmettant le droit légal au trône par Joseph sans le sang de Jéconias (2180).</p></article><article class="renvoi"><div class="renvoi__head"><span class="renvoi__ref">Genèse 3.15 et Galates 4.4</span><span class="renvoi__tag">Arrière-plan AT</span></div><p class="renvoi__desc">La promesse initiale de la « postérité de la femme » qui écrasera la tête du serpent (Genèse 3.15), reprise par Paul dans l'expression « né d'une femme » (Galates 4.4), constitue selon MacArthur la première annonce voilée d'une naissance sans père humain accomplie en Matthieu 1.18-⁠25 (2181).</p></article><article class="renvoi"><div class="renvoi__head"><span class="renvoi__ref">Luc 1.26-⁠56 et 3.23-⁠38</span><span class="renvoi__tag">Parallèle direct</span></div><p class="renvoi__desc">Luc éclaire le volet complémentaire de Matthieu 1 : l'annonciation de Gabriel à Marie et le Magnificat où elle se réjouit en Dieu son Sauveur (Luc 1.46-⁠47), puis la généalogie ascendante qui remonte de Jésus à David par Marie et Nathan, établissant la descendance davidique par le sang tandis que Matthieu établit la lignée royale légale par Joseph et Salomon (2180, 2181).</p></article><article class="renvoi"><div class="renvoi__head"><span class="renvoi__ref">Genèse 38; Josué 2; Ruth 1-⁠4 et 2 Samuel 11-⁠12</span><span class="renvoi__tag">Arrière-plan AT</span></div><p class="renvoi__desc">Ces récits d'origine des quatre femmes mentionnées dans la généalogie (Thamar, Rahab, Ruth la Moabite issue de la lignée de Lot maudite en Deutéronome 23.3, et Bath-Schéba, « la femme d’Urie ») illustrent la grâce souveraine du Roi qui s'identifie aux pécheurs et aux exclus (2180).</p></article><article class="renvoi"><div class="renvoi__head"><span class="renvoi__ref">Matthieu 22.42 et 28.20</span><span class="renvoi__tag">Lien thématique</span></div><p class="renvoi__desc">La question de Jésus en 22.42 (« Que pensez-vous du Christ? De qui est-il le fils? ») résume toute l'argumentation de Matthieu 1 (2181), tandis que la promesse finale de 28.20 (« Et voici, je suis avec vous tous les jours, jusqu’à la fin du monde. ») forme une inclusion d'un bout à l'autre de l'Évangile avec le nom « Emmanuel, ce qui signifie Dieu avec nous » (1.23).</p></article></div>
+</article>
+<div class="ev-divider" aria-hidden="true"><span>◆</span></div>
+<article class="section" id="themes" tabindex="-1">
+  <header class="sec-head">
+    <p class="kicker"><span class="sec-num">08</span>Doctrine</p>
+    <h2 class="sec-title">Thèmes théologiques</h2>
+    <p class="ref">Quatre axes</p>
+  </header>
+  <p class="lead">Pour chaque thème, ce que le texte affirme, puis ce qu'il demande à l'assemblée.</p><div class="themes"><section class="theme"><h3 class="theme__title">Jésus-Christ, vrai fils de David et « Dieu avec nous »</h3><div class="theme__grid"><div class="theme__part"><p class="theme__label">Dans le texte</p><p>Matthieu ouvre par la « Généalogie de Jésus-Christ, fils de David, fils d’Abraham. » (1.1), montre que Jésus est né de Marie et non engendré par Joseph (1.16), conçu « par la vertu du Saint-Esprit » avant toute vie commune (1.18, 20), et lui applique la promesse d'« Emmanuel, ce qui signifie Dieu avec nous » (1.23).</p></div><div class="theme__part"><p class="theme__label">Ancrage doctrinal</p><p>Christologie : union hypostatique (pleine déité et pleine humanité sans péché), naissance virginale et droit royal messianique de Christ (<i lang="en">Biblical Doctrine</i>; 2180, 2181).</p></div><div class="theme__part"><p class="theme__label">Révélation progressive</p><p>Après les promesses faites à Abraham (Genèse 12) et à David (2 Samuel 7) ainsi que le signe d'Ésaïe 7.14, Matthieu 1 révèle comment le Roi humain promis est en même temps Dieu venu parmi les hommes; la suite du Nouveau Testament déploiera pleinement le mystère de la piété manifesté en chair (Jean 1.14; 1 Timothée 3.16).</p></div><div class="theme__part theme__part--app"><p class="theme__label">Pour votre assemblée</p><p>La prédication ne peut dissocier la naissance virginale du reste de l'Évangile : Jésus n'est ni un simple modèle moral ni un héros humain, mais le Dieu-homme sans péché devant lequel l'assemblée est appelée à s'incliner avec foi et adoration.</p></div></div></section><section class="theme"><h3 class="theme__title">Un Roi de grâce venu sauver son peuple de ses péchés</h3><div class="theme__grid"><div class="theme__part"><p class="theme__label">Dans le texte</p><p>La lignée du Messie traverse des patriarches pécheurs, des rois défaillants, quatre femmes marquées par l'exclusion ou le scandale (Thamar, Rahab, Ruth et la femme d'Urie, 1.3-⁠6) et six siècles d'obscurité (1.12-⁠17), jusqu'à l'annonce de l'ange : « tu lui donneras le nom de Jésus; c’est lui qui sauvera son peuple de ses péchés. » (1.21).</p></div><div class="theme__part"><p class="theme__label">Ancrage doctrinal</p><p>Sotériologie : salut par grâce seule et œuvre salvatrice exclusive de Jésus-Christ (Actes 4.12; <i lang="en">Biblical Doctrine</i>; 2180, 2181).</p></div><div class="theme__part"><p class="theme__label">Révélation progressive</p><p>Déjà préfigurée dans la miséricorde accordée à Rahab et à Ruth sous l'Ancien Testament, la grâce souveraine éclate au seuil du Nouveau Testament : avant même que la croix ne soit expliquée dans les épîtres, Matthieu 1.21 définit le cœur de la mission messianique comme la délivrance du péché plutôt qu'une réforme politique.</p></div><div class="theme__part theme__part--app"><p class="theme__label">Pour votre assemblée</p><p>Cette généalogie ruine toute confiance dans la respectabilité religieuse, l'héritage familial ou les œuvres propres : personne n'est trop souillé pour être sauvé par le Roi de grâce, mais personne non plus ne peut entrer dans son royaume sans reconnaître son besoin d'un Sauveur.</p></div></div></section><section class="theme"><h3 class="theme__title">La souveraineté fidèle de Dieu dans l'accomplissement de l'Écriture</h3><div class="theme__grid"><div class="theme__part"><p class="theme__label">Dans le texte</p><p>Matthieu résume quarante-deux générations d'histoire mouvementée en trois ensembles ordonnés de quatorze générations (1.17) et commente la conception de Jésus par la formule : « Tout cela arriva afin que s’accomplisse ce que le Seigneur avait annoncé par le prophète » (1.22).</p></div><div class="theme__part"><p class="theme__label">Ancrage doctrinal</p><p>Bibliologie et théologie propre : inspiration plénière verbale (ce que dit le prophète est dit par le Seigneur) et providence souveraine accomplissant littéralement les promesses faites à Israël (<i lang="en">Biblical Doctrine</i>; 2180, 2181).</p></div><div class="theme__part"><p class="theme__label">Révélation progressive</p><p>Malgré l'infidélité de Salomon, l'apostasie monarchique, la malédiction de Jéconias et l'exil babylonien, aucune faillite humaine n'a annulé les alliances d'Abraham et de David; ce premier accomplissement inaugure la longue chaîne des formules prophétiques de Matthieu qui garantissent aussi la fidélité des promesses encore futures.</p></div><div class="theme__part theme__part--app"><p class="theme__label">Pour votre assemblée</p><p>Dans un monde instable, l'assemblée peut fonder sa confiance sur la fiabilité absolue de l'Écriture : le Dieu qui a orchestré chaque détail de la lignée et de la naissance de son Fils tient toutes ses promesses jusqu'au bout.</p></div></div></section><section class="theme"><h3 class="theme__title">La justice humble et l'obéissance de la foi</h3><div class="theme__grid"><div class="theme__part"><p class="theme__label">Dans le texte</p><p>Joseph, « homme de bien » ne voulant pas diffamer Marie (1.19), suspend son projet dès que l'ange lui révèle la parole du Seigneur, se réveille, fait « ce que l’ange du Seigneur lui avait ordonné », prend sa femme avec lui, s'abstient jusqu'à la naissance et donne à l'enfant le nom de Jésus (1.24-⁠25).</p></div><div class="theme__part"><p class="theme__label">Ancrage doctrinal</p><p>Sanctification : obéissance qui procède de la foi en la Parole révélée, alliant fidélité à la vérité et miséricorde (<i lang="en">Biblical Doctrine</i>; 2181).</p></div><div class="theme__part"><p class="theme__label">Révélation progressive</p><p>Marie et Joseph représentent le reste pieux des croyants de l'Ancien Testament vivant dans l'attente du Messie (à l'image de Zacharie, Élisabeth et Siméon, 2181); leur soumission confiante à la révélation divine prépare le modèle du disciple obéissant que Jésus enseignera dès le Sermon sur la montagne.</p></div><div class="theme__part theme__part--app"><p class="theme__label">Pour votre assemblée</p><p>L'obéissance que Dieu honore ne consiste pas en un rigorisme dur ni en un effort moral autonome, mais dans la réponse humble et immédiate d'un cœur renouvelé qui croit la Parole de Dieu même lorsqu'elle bouleverse sa réputation et ses projets.</p></div></div></section></div>
+</article>
+<div class="ev-divider" aria-hidden="true"><span>◆</span></div>
+<article class="section" id="reflexion" tabindex="-1">
+  <header class="sec-head">
+    <p class="kicker"><span class="sec-num">09</span>Vers la chaire</p>
+    <h2 class="sec-title">Pistes de réflexion</h2>
+    <p class="ref">Six questions</p>
+  </header>
+  <p class="lead">Non des réponses toutes faites, mais les tensions que la prédication devra tenir.</p><ol class="questions"><li>Si vous prêchez Matthieu 1.1-⁠17, comment éviterez-vous d'en faire un simple cours d'histoire juive ou un catalogue de noms, pour faire ressentir à l'assemblée le choc de grâce produit par Thamar, Rahab, Ruth et Bath-Schéba dans la lignée du Messie?</li><li>Quelles formes contemporaines d'orgueil religieux ou de confiance dans un héritage chrétien la généalogie de Matthieu 1 vient-elle directement démasquer dans votre assemblée?</li><li>En Matthieu 1.21, l'ange définit la mission de Jésus comme sauver « son peuple de ses péchés » : quelles attentes secondaires (bien-être, succès, cause sociale ou politique) risquent aujourd'hui d'éclipser ce cœur de l'Évangile?</li><li>Votre assemblée croit-elle à la naissance virginale comme à un détail traditionnel de Noël, ou saisit-elle pourquoi la déité de Christ, son absence de péché et son œuvre rédemptrice tombent ensemble si 1.18-⁠25 est nié ou passé sous silence?</li><li>La formule « ce que le Seigneur avait annoncé par le prophète » (1.22) unit l'auteur divin (<i lang="el">hypo</i>) et l'instrument humain (<i lang="el">dia</i>) : comment cette distinction nourrit-elle la confiance de votre Église dans l'autorité et la suffisance de toute l'Écriture?</li><li>Joseph conjugue la justice envers la loi de Dieu, la compassion envers Marie et une obéissance immédiate à la Parole révélée malgré le soupçon social (1.19, 24-⁠25) : quel principe passe de sa conduite à la vie chrétienne d'aujourd'hui sans réduire le texte à un simple moralisme?</li></ol>
+</article>
+  </main>
+</div>
 
 <!-- SS:PAGER:START -->
 <nav class="ss-pager" aria-label="Navigation entre pages">
@@ -826,79 +224,89 @@
 <footer class="footer">
   <p class="footer__church">André-Guy Bruneau</p>
   <p class="footer__line">Recherche exégétique · Matthieu 1 · 5 décembre 2026</p>
-  <p class="footer__line">Série «&nbsp;L'Évangile selon Matthieu&nbsp;»</p>
-  <p class="footer__line">Citations bibliques : Nouvelle Édition de Genève 1979 (NEG)</p>
-  <p class="footer__line"><a href="Recherche-MacArthur-Matthieu-1.pdf" target="_blank" rel="noopener">Version PDF&nbsp;↗</a></p>
-  <p class="footer__sdg">Soli Deo Gloria</p>
+  <p class="footer__line">Série « L'Évangile selon Matthieu »</p>
+  <p class="footer__line">Citations bibliques : Nouvelle Édition de Genève 1979 (NEG79)</p>
+  <div class="footer__retour">
+    <a class="ev-btn ev-btn--compact" href="Recherche-MacArthur-Matthieu-1.pdf" target="_blank" rel="noopener">Version PDF ↗</a>
+    <a class="ev-btn ev-btn--compact" href="Recherche-MacArthur-Matthieu-1.md">Markdown (.md)</a>
+    <a class="ev-btn ev-btn--compact" href="../index.html">Portail de Matthieu</a>
+    <a class="ev-btn ev-btn--compact" href="#hero">Haut de page</a>
+  </div>
+  <p class="footer__sdg" lang="la">Soli Deo Gloria</p>
 </footer>
 
-<script>
-  // Barre de progression de lecture
-  var progress = document.getElementById('progress');
-  var navProgress = document.getElementById('navProgress');
-  var nav = document.getElementById('nav');
-  var hero = document.getElementById('hero');
+<dialog class="ev-dialog ev-dialog--drawer" id="ev-toc-dialog" closedby="any" aria-labelledby="ev-toc-dialog-title">
+  <div class="ev-dialog__head">
+    <h2 class="ev-dialog__title" id="ev-toc-dialog-title">Plan de la recherche</h2>
+    <button class="ev-dialog__close" type="button" data-ev-close-dialog aria-label="Fermer">&times;</button>
+  </div>
+  <div class="ev-dialog__body">
+    <ul class="ev-toc__list" role="list">
+        <li><a class="ev-toc__link" href="#contexte"><span class="ev-toc__num">01</span><span>Contexte</span></a></li>
+        <li><a class="ev-toc__link" href="#arriere-plan"><span class="ev-toc__num">02</span><span>Arrière-plan</span></a></li>
+        <li><a class="ev-toc__link" href="#texte"><span class="ev-toc__num">03</span><span>Texte</span></a></li>
+        <li><a class="ev-toc__link" href="#structure"><span class="ev-toc__num">04</span><span>Structure</span></a></li>
+        <li><a class="ev-toc__link" href="#mots-cles"><span class="ev-toc__num">05</span><span>Mots-clés</span></a></li>
+        <li><a class="ev-toc__link" href="#commentateurs"><span class="ev-toc__num">06</span><span>Commentateurs</span></a></li>
+        <li><a class="ev-toc__link" href="#renvois"><span class="ev-toc__num">07</span><span>Parallèles</span></a></li>
+        <li><a class="ev-toc__link" href="#themes"><span class="ev-toc__num">08</span><span>Thèmes</span></a></li>
+        <li><a class="ev-toc__link" href="#reflexion"><span class="ev-toc__num">09</span><span>Réflexion</span></a></li>
+    </ul>
+    <div class="ev-toc__formats">
+      <a class="ev-btn ev-btn--compact" href="Recherche-MacArthur-Matthieu-1.pdf" target="_blank" rel="noopener">PDF</a>
+      <a class="ev-btn ev-btn--compact" href="Recherche-MacArthur-Matthieu-1.md">Markdown</a>
+    </div>
+  </div>
+</dialog>
 
-  function onScroll(){
-    var h = document.documentElement;
-    var max = h.scrollHeight - h.clientHeight;
-    var pct = max > 0 ? (h.scrollTop || document.body.scrollTop) / max * 100 : 0;
-    progress.style.width = pct + '%';
-    if (navProgress) navProgress.style.width = pct + '%';
-  }
-  window.addEventListener('scroll', onScroll, {passive:true});
-  onScroll();
+<dialog class="ev-dialog" id="ev-chapters-dialog" closedby="any" aria-labelledby="ev-chapters-title">
+  <div class="ev-dialog__head">
+    <h2 class="ev-dialog__title" id="ev-chapters-title">Chapitres de Matthieu</h2>
+    <button class="ev-dialog__close" type="button" data-ev-close-dialog aria-label="Fermer">&times;</button>
+  </div>
+  <div class="ev-dialog__body">
+    <div class="ev-dialog__filter">
+      <label class="vh" for="ev-chap-filter">Filtrer les chapitres</label>
+      <input class="ev-dialog__input" id="ev-chap-filter" type="search" data-ev-dialog-filter placeholder="Filtrer un chapitre ou un titre...">
+    </div>
+    <ul class="ev-chapters" role="list">
+      <li data-ev-dialog-item data-search="portail accueil plan serie Matthieu"><a class="ev-chapters__item" href="../index.html"><span class="ev-chapters__num" aria-hidden="true">P</span><span class="ev-chapters__label">Portail · Matthieu</span></a></li>
+      <li data-ev-dialog-item data-search="sommaire livre entier Matthieu 1-28"><a class="ev-chapters__item" href="../Sommaire/Recherche-MacArthur-Matthieu-1-28.html"><span class="ev-chapters__num" aria-hidden="true">S</span><span class="ev-chapters__label">Sommaire · Matthieu 1-28</span></a></li>
+      <li data-ev-dialog-item data-search="1 Matthieu 1 La généalogie royale et la naissance virginale du Roi-Messie"><a class="ev-chapters__item" href="../01-Matthieu-1/Recherche-MacArthur-Matthieu-1.html" aria-current="page"><span class="ev-chapters__num" aria-hidden="true">1</span><span class="ev-chapters__label">Matthieu 1 · La généalogie royale et la naissance virginale du…</span></a></li>
+      <li data-ev-dialog-item data-search="2 Matthieu 2 L&#x27;adoration des mages, l&#x27;hostilité d&#x27;Hérode et les quatre prophéties géographiques"><a class="ev-chapters__item" href="../02-Matthieu-2/Recherche-MacArthur-Matthieu-2.html"><span class="ev-chapters__num" aria-hidden="true">2</span><span class="ev-chapters__label">Matthieu 2 · L'adoration des mages, l'hostilité d'Hérode et les…</span></a></li>
+      <li data-ev-dialog-item data-search="3 Matthieu 3 Le héraut du Roi, l&#x27;appel à la repentance et le baptême du Messie"><a class="ev-chapters__item" href="../03-Matthieu-3/Recherche-MacArthur-Matthieu-3.html"><span class="ev-chapters__num" aria-hidden="true">3</span><span class="ev-chapters__label">Matthieu 3 · Le héraut du Roi, l'appel à la repentance et le…</span></a></li>
+      <li data-ev-dialog-item data-search="4 Matthieu 4 La tentation du Roi et l&#x27;aube du ministère en Galilée"><a class="ev-chapters__item" href="../04-Matthieu-4/Recherche-MacArthur-Matthieu-4.html"><span class="ev-chapters__num" aria-hidden="true">4</span><span class="ev-chapters__label">Matthieu 4 · La tentation du Roi et l'aube du ministère en Galilée</span></a></li>
+      <li data-ev-dialog-item data-search="5 Matthieu 5 Le manifeste du Roi : béatitudes, témoignage et justice du cœur"><a class="ev-chapters__item" href="../05-Matthieu-5/Recherche-MacArthur-Matthieu-5.html"><span class="ev-chapters__num" aria-hidden="true">5</span><span class="ev-chapters__label">Matthieu 5 · Le manifeste du Roi</span></a></li>
+      <li data-ev-dialog-item data-search="6 Matthieu 6 La piété devant le Père : aumône, prière, jeûne et libération du souci"><a class="ev-chapters__item" href="../06-Matthieu-6/Recherche-MacArthur-Matthieu-6.html"><span class="ev-chapters__num" aria-hidden="true">6</span><span class="ev-chapters__label">Matthieu 6 · La piété devant le Père</span></a></li>
+      <li data-ev-dialog-item data-search="7 Matthieu 7 Relations du royaume, porte étroite et verdicts finaux"><a class="ev-chapters__item" href="../07-Matthieu-7/Recherche-MacArthur-Matthieu-7.html"><span class="ev-chapters__num" aria-hidden="true">7</span><span class="ev-chapters__label">Matthieu 7 · Relations du royaume, porte étroite et verdicts finaux</span></a></li>
+      <li data-ev-dialog-item data-search="8 Matthieu 8 Les miracles d&#x27;authentification du Roi sur la maladie, la nature et les démons"><a class="ev-chapters__item" href="../08-Matthieu-8/Recherche-MacArthur-Matthieu-8.html"><span class="ev-chapters__num" aria-hidden="true">8</span><span class="ev-chapters__label">Matthieu 8 · Les miracles d'authentification du Roi sur la maladie…</span></a></li>
+      <li data-ev-dialog-item data-search="9 Matthieu 9 L&#x27;autorité du Roi sur le péché et la mort, l&#x27;appel aux pécheurs et la compassion pour la moisson"><a class="ev-chapters__item" href="../09-Matthieu-9/Recherche-MacArthur-Matthieu-9.html"><span class="ev-chapters__num" aria-hidden="true">9</span><span class="ev-chapters__label">Matthieu 9 · L'autorité du Roi sur le péché et la mort, l'appel aux…</span></a></li>
+      <li data-ev-dialog-item data-search="10 Matthieu 10 L&#x27;envoi des douze apôtres, la persécution parmi les loups et les marques du vrai disciple"><a class="ev-chapters__item" href="../10-Matthieu-10/Recherche-MacArthur-Matthieu-10.html"><span class="ev-chapters__num" aria-hidden="true">10</span><span class="ev-chapters__label">Matthieu 10 · L'envoi des douze apôtres, la persécution parmi les…</span></a></li>
+      <li data-ev-dialog-item data-search="11 Matthieu 11 Doute, jugement et appel au repos du Roi"><a class="ev-chapters__item" href="../11-Matthieu-11/Recherche-MacArthur-Matthieu-11.html"><span class="ev-chapters__num" aria-hidden="true">11</span><span class="ev-chapters__label">Matthieu 11 · Doute, jugement et appel au repos du Roi</span></a></li>
+      <li data-ev-dialog-item data-search="12 Matthieu 12 Le rejet décisif du Roi, le blasphème contre l&#x27;Esprit et la vraie famille de Christ"><a class="ev-chapters__item" href="../12-Matthieu-12/Recherche-MacArthur-Matthieu-12.html"><span class="ev-chapters__num" aria-hidden="true">12</span><span class="ev-chapters__label">Matthieu 12 · Le rejet décisif du Roi, le blasphème contre l'Esprit…</span></a></li>
+      <li data-ev-dialog-item data-search="13 Matthieu 13 Les paraboles des mystères du royaume et le rejet de Jésus à Nazareth"><a class="ev-chapters__item" href="../13-Matthieu-13/Recherche-MacArthur-Matthieu-13.html"><span class="ev-chapters__num" aria-hidden="true">13</span><span class="ev-chapters__label">Matthieu 13 · Les paraboles des mystères du royaume et le rejet de…</span></a></li>
+      <li data-ev-dialog-item data-search="14 Matthieu 14 Le martyre de Jean-Baptiste, la multiplication des pains et la marche sur les eaux"><a class="ev-chapters__item" href="../14-Matthieu-14/Recherche-MacArthur-Matthieu-14.html"><span class="ev-chapters__num" aria-hidden="true">14</span><span class="ev-chapters__label">Matthieu 14 · Le martyre de Jean-Baptiste, la multiplication des…</span></a></li>
+      <li data-ev-dialog-item data-search="15 Matthieu 15 Tradition humaine contre pureté du cœur, foi de la Cananéenne et compassion envers les païens"><a class="ev-chapters__item" href="../15-Matthieu-15/Recherche-MacArthur-Matthieu-15.html"><span class="ev-chapters__num" aria-hidden="true">15</span><span class="ev-chapters__label">Matthieu 15 · Tradition humaine contre pureté du cœur, foi de la…</span></a></li>
+      <li data-ev-dialog-item data-search="16 Matthieu 16 De l&#x27;aveuglement à la confession suprême et à la voie de la croix"><a class="ev-chapters__item" href="../16-Matthieu-16/Recherche-MacArthur-Matthieu-16.html"><span class="ev-chapters__num" aria-hidden="true">16</span><span class="ev-chapters__label">Matthieu 16 · De l'aveuglement à la confession suprême et à la voie…</span></a></li>
+      <li data-ev-dialog-item data-search="17 Matthieu 17 La gloire du Roi dévoilée, la puissance de la foi et la liberté du citoyen céleste"><a class="ev-chapters__item" href="../17-Matthieu-17/Recherche-MacArthur-Matthieu-17.html"><span class="ev-chapters__num" aria-hidden="true">17</span><span class="ev-chapters__label">Matthieu 17 · La gloire du Roi dévoilée, la puissance de la foi et…</span></a></li>
+      <li data-ev-dialog-item data-search="18 Matthieu 18 L&#x27;attitude d&#x27;enfant du croyant : humilité, protection, discipline et pardon dans le royaume"><a class="ev-chapters__item" href="../18-Matthieu-18/Recherche-MacArthur-Matthieu-18.html"><span class="ev-chapters__num" aria-hidden="true">18</span><span class="ev-chapters__label">Matthieu 18 · L'attitude d'enfant du croyant</span></a></li>
+      <li data-ev-dialog-item data-search="19 Matthieu 19 Mariage, célibat, accueil des enfants, salut souverain et récompense de la grâce"><a class="ev-chapters__item" href="../19-Matthieu-19/Recherche-MacArthur-Matthieu-19.html"><span class="ev-chapters__num" aria-hidden="true">19</span><span class="ev-chapters__label">Matthieu 19 · Mariage, célibat, accueil des enfants, salut souverain…</span></a></li>
+      <li data-ev-dialog-item data-search="20 Matthieu 20 Égalité dans la grâce, troisième annonce de la croix, grandeur par le service et compassion à Jéricho"><a class="ev-chapters__item" href="../20-Matthieu-20/Recherche-MacArthur-Matthieu-20.html"><span class="ev-chapters__num" aria-hidden="true">20</span><span class="ev-chapters__label">Matthieu 20 · Égalité dans la grâce, troisième annonce de la croix…</span></a></li>
+      <li data-ev-dialog-item data-search="21 Matthieu 21 L&#x27;entrée du Roi humble, la purification du temple et le jugement des chefs d&#x27;Israël"><a class="ev-chapters__item" href="../21-Matthieu-21/Recherche-MacArthur-Matthieu-21.html"><span class="ev-chapters__num" aria-hidden="true">21</span><span class="ev-chapters__label">Matthieu 21 · L'entrée du Roi humble, la purification du temple et…</span></a></li>
+      <li data-ev-dialog-item data-search="22 Matthieu 22 Les noces du Fils, les pièges déjoués et la seigneurie divine du Christ"><a class="ev-chapters__item" href="../22-Matthieu-22/Recherche-MacArthur-Matthieu-22.html"><span class="ev-chapters__num" aria-hidden="true">22</span><span class="ev-chapters__label">Matthieu 22 · Les noces du Fils, les pièges déjoués et la seigneurie…</span></a></li>
+      <li data-ev-dialog-item data-search="23 Matthieu 23 Dénonciation des faux conducteurs, sept malheurs et dernières paroles à Israël"><a class="ev-chapters__item" href="../23-Matthieu-23/Recherche-MacArthur-Matthieu-23.html"><span class="ev-chapters__num" aria-hidden="true">23</span><span class="ev-chapters__label">Matthieu 23 · Dénonciation des faux conducteurs, sept malheurs et…</span></a></li>
+      <li data-ev-dialog-item data-search="24 Matthieu 24 Le Discours du mont des Oliviers : douleurs de la fin, avènement glorieux et appel à la vigilance"><a class="ev-chapters__item" href="../24-Matthieu-24/Recherche-MacArthur-Matthieu-24.html"><span class="ev-chapters__num" aria-hidden="true">24</span><span class="ev-chapters__label">Matthieu 24 · Le Discours du mont des Oliviers</span></a></li>
+      <li data-ev-dialog-item data-search="25 Matthieu 25 Veiller, servir et paraître devant le Roi qui vient"><a class="ev-chapters__item" href="../25-Matthieu-25/Recherche-MacArthur-Matthieu-25.html"><span class="ev-chapters__num" aria-hidden="true">25</span><span class="ev-chapters__label">Matthieu 25 · Veiller, servir et paraître devant le Roi qui vient</span></a></li>
+      <li data-ev-dialog-item data-search="26 Matthieu 26 Préparation souveraine à la croix, agonie, arrestation et procès nocturne"><a class="ev-chapters__item" href="../26-Matthieu-26/Recherche-MacArthur-Matthieu-26.html"><span class="ev-chapters__num" aria-hidden="true">26</span><span class="ev-chapters__label">Matthieu 26 · Préparation souveraine à la croix, agonie, arrestation…</span></a></li>
+      <li data-ev-dialog-item data-search="27 Matthieu 27 L&#x27;innocence du Roi, la méchanceté de la croix, les miracles et la sépulture"><a class="ev-chapters__item" href="../27-Matthieu-27/Recherche-MacArthur-Matthieu-27.html"><span class="ev-chapters__num" aria-hidden="true">27</span><span class="ev-chapters__label">Matthieu 27 · L'innocence du Roi, la méchanceté de la croix, les…</span></a></li>
+      <li data-ev-dialog-item data-search="28 Matthieu 28 La résurrection du Roi, le mensonge qui la prouve et la Grande Mission"><a class="ev-chapters__item" href="../28-Matthieu-28/Recherche-MacArthur-Matthieu-28.html"><span class="ev-chapters__num" aria-hidden="true">28</span><span class="ev-chapters__label">Matthieu 28 · La résurrection du Roi, le mensonge qui la prouve et…</span></a></li>
+    </ul>
+  </div>
+</dialog>
 
-  // Apparition de la navigation après le hero
-  if ('IntersectionObserver' in window){
-    var navObs = new IntersectionObserver(function(entries){
-      entries.forEach(function(e){
-        if (e.isIntersecting) nav.classList.remove('show');
-        else nav.classList.add('show');
-      });
-    }, {rootMargin:'-70px 0px 0px 0px'});
-    navObs.observe(hero);
-
-    // Révélation au défilement
-    var revObs = new IntersectionObserver(function(entries){
-      entries.forEach(function(e){
-        if (e.isIntersecting){ e.target.classList.add('in'); revObs.unobserve(e.target); }
-      });
-    }, {rootMargin:'0px 0px -12% 0px'}); // pas de threshold : une section plus haute que 8 écrans n'atteindrait jamais 12 %
-    document.querySelectorAll('.reveal').forEach(function(el){ revObs.observe(el); });
-
-    // Section en cours : lien de navigation marqué (classe « actif », mise en forme par la page)
-    var liens = {};
-    document.querySelectorAll('.nav__links a').forEach(function(a){ liens[a.getAttribute('href').slice(1)] = a; });
-    var secObs = new IntersectionObserver(function(entries){
-      entries.forEach(function(e){
-        var a = liens[e.target.id];
-        if (!e.isIntersecting || !a) return;
-        Object.keys(liens).forEach(function(k){ liens[k].classList.remove('actif'); liens[k].removeAttribute('aria-current'); });
-        a.classList.add('actif'); a.setAttribute('aria-current', 'location');
-        var barre = a.parentNode;
-        barre.scrollLeft = a.offsetLeft - (barre.clientWidth - a.offsetWidth) / 2;
-      });
-    }, {rootMargin:'-40% 0px -55% 0px'});
-    document.querySelectorAll('main > article[id]').forEach(function(s){ secObs.observe(s); });
-
-    // Intertitre en cours : entrée du sommaire local marquée (classe « actif »)
-    var entrees = {};
-    document.querySelectorAll('.sommaire a').forEach(function(a){ entrees[a.getAttribute('href').slice(1)] = a; });
-    var titObs = new IntersectionObserver(function(entries){
-      entries.forEach(function(e){
-        if (!e.isIntersecting) return;
-        Object.keys(entrees).forEach(function(k){ entrees[k].classList.remove('actif'); });
-        entrees[e.target.id].classList.add('actif');
-      });
-    }, {rootMargin:'0px 0px -70% 0px'});
-    document.querySelectorAll('.intertitre[id]').forEach(function(t){ if (entrees[t.id]) titObs.observe(t); });
-  } else {
-    document.querySelectorAll('.reveal').forEach(function(el){ el.classList.add('in'); });
-  }
-</script>
 <!-- SS:SCRIPT:START -->
 <script src="../../../assets/nav.js" defer></script>
+<script src="../../assets/evangile.js" defer></script>
 <!-- SS:SCRIPT:END -->
 </body>
 </html>

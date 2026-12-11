@@ -3,696 +3,19 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
+<meta name="text-scale" content="scale">
 <title>Luc 21 · De la ruine du temple au retour glorieux du Fils de l&#x27;homme · Recherche exégétique</title>
 <meta name="description" content="Recherche exégétique de Luc 21 dans la perspective de John MacArthur : De la ruine du temple au retour glorieux du Fils de l&#x27;homme.">
 <meta name="author" content="André-Guy Bruneau">
-<meta name="color-scheme" content="dark">
-<style>
-  :root{
-    /* ---- Palette Noir + orange ---- */
-    --nuit:#0a0a0a;        /* fond noir profond */
-    --nuit-1:#121212;
-    --nuit-2:#1b1b1b;      /* panneaux */
-    --encre:#f3f0ec;       /* texte principal, contraste élevé */
-    --encre-doux:#c9c2ba;  /* texte secondaire, demeure lisible */
-    --or:#e8843c;          /* orange chaud (accent principal) */
-    --or-clair:#f6a85c;
-    --feuille:#f0b659;     /* ambre lumineux (accent secondaire) */
-    --feuille-vif:#f7c97a;
-    --filet:rgba(232,132,60,.28);
-    --filet-fort:rgba(232,132,60,.52);
-    /* Largeur de contenu proportionnelle : ~80% de l'écran sur grand écran,
-       plancher 58rem pour que mobile/tablette gardent une lecture confortable */
-    --max:max(58rem,80vw);
-  }
-
-  *{box-sizing:border-box;}
-  html{
-    scroll-behavior:smooth;-webkit-text-size-adjust:100%;
-    scrollbar-color:var(--or) var(--nuit);scrollbar-width:thin;
-  }
-
-  body{
-    margin:0;
-    font-family:"EB Garamond",Georgia,"Times New Roman",serif;
-    /* Lecture confortable pour personnes aînées : grands caractères, interligne aéré */
-    font-size:clamp(1.2rem,.95rem + .85vw,1.45rem);
-    line-height:1.85;
-    color:var(--encre);
-    background:var(--nuit);
-    background-image:
-      radial-gradient(120% 80% at 50% -10%, rgba(240,182,89,.10), transparent 55%),
-      radial-gradient(90% 60% at 85% 8%, rgba(232,132,60,.06), transparent 60%),
-      radial-gradient(100% 70% at 12% 35%, rgba(232,132,60,.05), transparent 58%);
-    background-attachment:fixed;
-    overflow-x:hidden;
-  }
-
-  /* Grain de parchemin, très discret pour ne pas gêner la lecture */
-  .grain{
-    position:fixed;inset:0;z-index:3;pointer-events:none;
-    opacity:.03;mix-blend-mode:overlay;
-    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
-  }
-  /* Voile sombre sur les bords, pour la profondeur */
-  .vignette{
-    position:fixed;inset:0;z-index:1;pointer-events:none;
-    background:radial-gradient(135% 105% at 50% 35%, transparent 56%, rgba(0,0,0,.42) 100%);
-  }
-
-  a{color:var(--feuille);text-decoration:none;}
-  a:focus-visible,.nav__links a:focus-visible{outline:2px solid var(--or);outline-offset:3px;border-radius:3px;}
-
-  ::selection{background:rgba(232,132,60,.34);color:#fff;}
-  ::-webkit-scrollbar{width:12px;}
-  ::-webkit-scrollbar-track{background:var(--nuit);}
-  ::-webkit-scrollbar-thumb{background:linear-gradient(var(--or),#7a4218);border:3px solid var(--nuit);border-radius:10px;}
-  ::-webkit-scrollbar-thumb:hover{background:var(--or-clair);}
-
-  /* ---- Barre de progression ---- */
-  .progress{
-    position:fixed;top:0;left:0;height:3px;width:0;z-index:60;
-    background:linear-gradient(90deg,var(--or),var(--or-clair),var(--feuille));
-    box-shadow:0 0 12px rgba(232,132,60,.6);
-    transition:width .1s linear;
-  }
-
-  /* ---- Navigation ---- */
-  .nav{
-    position:fixed;top:0;left:0;right:0;z-index:50;
-    display:flex;align-items:center;gap:1.5rem;
-    padding:.85rem clamp(1rem,4vw,2.5rem);
-    background:rgba(10,10,10,.82);
-    backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);
-    border-bottom:1px solid var(--filet);
-    transform:translateY(-110%);
-    transition:transform .45s cubic-bezier(.2,.7,.2,1);
-  }
-  .nav.show{transform:translateY(0);}
-  /* Barre de progression de lecture, intégrée au bas de la navigation */
-  .nav__progress{
-    position:absolute;left:0;bottom:-1px;height:2px;width:0;
-    background:linear-gradient(90deg,var(--or),var(--or-clair),var(--feuille));
-    box-shadow:0 0 10px rgba(232,132,60,.55);
-    transition:width .1s linear;
-  }
-  .nav__logo{
-    flex:none;display:block;
-  }
-  .nav__logo img{height:clamp(2.2rem,2rem + 1vw,2.9rem);width:auto;display:block;}
-  .nav__brand{
-    font-family:"Cormorant Garamond",serif;font-size:1.55rem;font-weight:600;
-    letter-spacing:.16em;text-transform:uppercase;color:var(--or-clair);
-    white-space:nowrap;
-  }
-  .nav__links{
-    display:flex;gap:.15rem;margin-left:auto;
-    overflow-x:auto;scrollbar-width:none;-ms-overflow-style:none;
-  }
-  .nav__links::-webkit-scrollbar{display:none;}
-  .nav__links a{
-    position:relative;
-    font-size:.86rem;letter-spacing:.14em;text-transform:uppercase;
-    color:var(--encre-doux);padding:.5rem .8rem;border-radius:2px;
-    white-space:nowrap;transition:color .25s;
-  }
-  .nav__links a::after{
-    content:"";position:absolute;left:.8rem;right:.8rem;bottom:.18rem;height:1px;
-    background:var(--or);transform:scaleX(0);transform-origin:left;transition:transform .3s;
-  }
-  .nav__links a:hover{color:var(--or-clair);}
-  .nav__links a:hover::after{transform:scaleX(1);}
-
-  /* ---- Hero / page-titre ---- */
-  .hero{
-    position:relative;min-height:100svh;
-    display:flex;flex-direction:column;align-items:center;justify-content:center;
-    text-align:center;padding:6rem 1.4rem 4rem;
-  }
-  .hero__frame{
-    position:absolute;inset:clamp(.9rem,3.5vw,2.4rem);
-    border:1px solid var(--filet);pointer-events:none;
-    opacity:0;animation:frameIn 1.5s ease .15s forwards;
-  }
-  .hero__frame::before,.hero__frame::after{
-    content:"";position:absolute;width:16px;height:16px;
-  }
-  .hero__frame::before{top:-1px;left:-1px;border-top:2px solid var(--or);border-left:2px solid var(--or);}
-  .hero__frame::after{bottom:-1px;right:-1px;border-bottom:2px solid var(--or);border-right:2px solid var(--or);}
-
-  .hero__kicker{
-    font-size:clamp(.85rem,.65rem + .6vw,1rem);
-    letter-spacing:.42em;text-transform:uppercase;
-    color:var(--or);margin:0 0 .2em .42em;
-  }
-  .hero__title{
-    font-family:"Cormorant Garamond",serif;
-    font-weight:600;
-    font-size:clamp(3.8rem,8vw + 1rem,9rem);
-    line-height:1;letter-spacing:.04em;margin:0;
-    /* Espace bas/côtés pour que les jambages du J et du q ne soient pas rognés par background-clip:text */
-    padding:.06em .08em .2em;
-    background:linear-gradient(176deg,#f9e1bb 0%,var(--or-clair) 45%,var(--or) 100%);
-    -webkit-background-clip:text;background-clip:text;
-    color:transparent;-webkit-text-fill-color:transparent;
-    filter:drop-shadow(0 0 34px rgba(240,182,89,.30)) drop-shadow(0 2px 3px rgba(0,0,0,.5));
-  }
-  .ornament{
-    display:flex;align-items:center;justify-content:center;gap:1rem;
-    margin:1.7rem 0;color:var(--or);width:min(22rem,80%);
-  }
-  .ornament::before,.ornament::after{
-    content:"";height:1px;flex:1;
-    background:linear-gradient(90deg,transparent,var(--filet-fort),transparent);
-  }
-  .ornament span{font-size:.8rem;}
-
-  .hero__verse{
-    font-family:"Cormorant Garamond",serif;font-style:italic;
-    font-weight:500;
-    font-size:clamp(1.5rem,1.1rem + 1.5vw,2.25rem);
-    line-height:1.55;color:var(--encre);
-    max-width:max(46rem,72vw);margin:0 auto;
-    text-wrap:balance;
-  }
-  .hero__verse .q{color:var(--or);font-style:normal;}
-  .hero__ref{
-    margin-top:1.7rem;font-size:.95rem;letter-spacing:.28em;
-    text-transform:uppercase;color:var(--or);
-  }
-  .hero__series{
-    margin-top:2.6rem;font-size:.88rem;letter-spacing:.28em;
-    text-transform:uppercase;color:var(--encre-doux);
-  }
-  .hero__series b{color:var(--feuille);font-weight:600;}
-  .scrollcue{
-    position:absolute;bottom:1.7rem;left:50%;transform:translateX(-50%);
-    color:var(--or);font-size:1.3rem;opacity:.75;
-    animation:bob 2.4s ease-in-out infinite;
-  }
-  @keyframes bob{0%,100%{transform:translate(-50%,0);}50%{transform:translate(-50%,7px);}}
-
-  /* Entrée orchestrée du hero (douce) */
-  @keyframes riseIn{from{opacity:0;transform:translateY(18px);}to{opacity:1;transform:none;}}
-  @keyframes frameIn{from{opacity:0;}to{opacity:1;}}
-  .hero__kicker,.hero__title,.ornament,.hero__verse,.hero__ref,.hero__series,.hero__meta{
-    opacity:0;animation:riseIn .95s cubic-bezier(.2,.7,.2,1) forwards;
-  }
-  .hero__kicker{animation-delay:.15s;}
-  .hero__title{animation-delay:.3s;}
-  .ornament{animation-delay:.6s;}
-  .hero__verse{animation-delay:.75s;}
-  .hero__ref{animation-delay:1s;}
-  .hero__series{animation-delay:1.15s;}
-  .hero__meta{animation-delay:1.3s;}
-
-  /* ---- Sections ---- */
-  main{position:relative;z-index:2;}
-  .section{
-    max-width:var(--max);margin:0 auto;
-    padding:clamp(3.5rem,9vw,7rem) clamp(1.4rem,5vw,2rem);
-    scroll-margin-top:5rem;
-  }
-  .sec-head{text-align:center;margin-bottom:2.8rem;}
-  .sec-num{
-    display:flex;align-items:center;justify-content:center;gap:1rem;
-    font-family:"Cormorant Garamond",serif;font-weight:500;
-    font-size:clamp(2.8rem,2rem + 3vw,4.2rem);line-height:1;
-    color:var(--or);letter-spacing:.05em;margin-bottom:.4rem;
-    filter:drop-shadow(0 0 22px rgba(232,132,60,.28));
-  }
-  .sec-num::before,.sec-num::after{
-    content:"";width:clamp(1.6rem,6vw,3rem);height:1px;
-    background:linear-gradient(90deg,transparent,var(--filet-fort));
-  }
-  .sec-num::after{background:linear-gradient(90deg,var(--filet-fort),transparent);}
-  .kicker{
-    font-size:.95rem;letter-spacing:.3em;text-transform:uppercase;
-    color:var(--or);margin:0 0 .65rem;
-  }
-  .sec-title{
-    font-family:"Cormorant Garamond",serif;font-weight:600;
-    font-size:clamp(2.1rem,1.4rem + 2.6vw,3.2rem);line-height:1.12;
-    color:var(--encre);margin:0;text-wrap:balance;
-  }
-  .sec-head .sec-title::after{
-    content:"";display:block;width:2.6rem;height:1px;
-    background:var(--filet-fort);margin:1.2rem auto 0;
-  }
-  .ref{
-    margin:1rem 0 0;font-size:.92rem;letter-spacing:.2em;
-    text-transform:uppercase;color:var(--encre-doux);
-  }
-
-  .lead{
-    font-size:1.22em;line-height:1.72;color:#faf3ec;
-    font-weight:500;
-    border-left:3px solid var(--or);
-    padding-left:1.3rem;margin:0 0 2.2rem;
-    text-wrap:pretty;
-  }
-  .section p{margin:0 0 1.45rem;text-wrap:pretty;}
-  .section .body p:first-of-type::first-letter{
-    font-family:"Cormorant Garamond",serif;font-weight:600;
-    float:left;font-size:3.6em;line-height:.66;
-    padding:.06em .14em 0 0;margin-top:.04em;
-    color:var(--or-clair);
-    text-shadow:0 0 22px rgba(232,132,60,.32);
-  }
-
-  /* ---- Points de forme structurés (repérage rapide) ---- */
-  .points{list-style:none;margin:0 0 2.2rem;padding:0;}
-  .points li{
-    position:relative;margin:0 0 1.5rem;padding-left:2rem;
-    text-wrap:pretty;
-  }
-  .points li:last-child{margin-bottom:0;}
-  .points li::before{
-    content:"\25C6";position:absolute;left:.2rem;top:.55em;
-    font-size:.6em;color:var(--or);
-    filter:drop-shadow(0 0 8px rgba(232,132,60,.4));
-  }
-  .points b{color:var(--or-clair);font-weight:600;}
-
-  /* ---- Texte souligné (mise en évidence) ; ajouter .italique pour l'italique ---- */
-  .surligne{
-    text-decoration:underline;
-    text-decoration-color:var(--or);
-    text-decoration-thickness:.08em;
-    text-underline-offset:.18em;
-  }
-  .surligne.italique{font-style:italic;}
-
-  /* ---- Texte justifié (lecture confortable, gauche et droite) ----
-     `.section > p` et `.section .body p` visent le corps du texte sans
-     toucher aux titres : les <p> de .sec-head sont des petits-enfants
-     de .section et restent donc centrés. */
-  .lead,.points li,.section > p,.section .body p{
-    text-align:justify;-webkit-hyphens:auto;hyphens:auto;
-  }
-
-  /* ---- Versets ---- */
-  .verses{margin:2.4rem 0;}
-  .verse{
-    position:relative;margin:0 0 1.1rem;
-    padding:1.3rem 1.4rem 1.3rem 1.6rem;
-    background:linear-gradient(180deg,rgba(232,132,60,.07),rgba(232,132,60,.03));
-    border:1px solid var(--filet);border-left:3px solid var(--or);
-    border-radius:0 5px 5px 0;
-    transition:border-left-color .3s,transform .3s,background .3s;
-  }
-  .verse:hover{border-left-color:var(--or-clair);transform:translateX(3px);}
-  .verse__text{
-    font-family:"Cormorant Garamond",serif;font-style:italic;
-    font-size:1.25em;line-height:1.55;color:var(--encre);margin:0;
-  }
-  .verse__text::before{content:"\201C";color:var(--or);font-size:1.1em;}
-  .verse__text::after{content:"\201D";color:var(--or);font-size:1.1em;}
-  .verse__ref{
-    display:block;margin-top:.8rem;
-    font-family:"EB Garamond",serif;font-style:normal;
-    font-size:.82rem;letter-spacing:.2em;text-transform:uppercase;
-    color:var(--or);
-  }
-
-  /* ---- Séparateur ---- */
-  .divider{
-    display:flex;align-items:center;justify-content:center;gap:1.4rem;
-    max-width:var(--max);margin:0 auto;
-    padding:0 2rem;color:var(--or);
-  }
-  .divider::before,.divider::after{
-    content:"";height:1px;width:min(7rem,22%);
-    background:linear-gradient(90deg,transparent,var(--filet-fort),transparent);
-  }
-  .divider span{font-size:.8rem;}
-
-  /* Variantes intro / conclusion */
-  .section--intro .sec-title,.section--conclusion .sec-title{color:var(--or-clair);}
-
-  /* ---- Pied de page ---- */
-  .footer{
-    position:relative;z-index:2;text-align:center;
-    border-top:1px solid var(--filet);
-    margin-top:2rem;padding:3.6rem 1.4rem 3.2rem;
-    background:linear-gradient(180deg,transparent,rgba(16,16,16,.7));
-  }
-  .footer__logo{
-    display:block;width:auto;
-    height:clamp(5rem,12vw,7rem);
-    margin:0 auto 1.6rem;
-  }
-  .footer__church{
-    font-family:"Cormorant Garamond",serif;font-size:1.7rem;font-weight:600;
-    letter-spacing:.04em;color:var(--encre);margin:0 0 .3rem;
-  }
-  .footer__line{font-size:1rem;color:var(--encre-doux);margin:.2rem 0;}
-  .footer__sdg{
-    margin-top:1.8rem;font-size:.86rem;letter-spacing:.36em;
-    text-transform:uppercase;color:var(--or);
-  }
-
-  /* ---- Révélation au défilement (groupes de contenu en cascade douce) ---- */
-  .reveal > *{
-    opacity:0;transform:translateY(16px);
-    transition:opacity .75s ease,transform .75s cubic-bezier(.2,.7,.2,1);
-  }
-  .reveal.in > *{opacity:1;transform:none;}
-  .reveal.in > *:nth-child(1){transition-delay:.04s;}
-  .reveal.in > *:nth-child(2){transition-delay:.13s;}
-  .reveal.in > *:nth-child(3){transition-delay:.22s;}
-  .reveal.in > *:nth-child(4){transition-delay:.31s;}
-  .reveal.in > *:nth-child(5){transition-delay:.40s;}
-  .reveal.in > *:nth-child(6){transition-delay:.49s;}
-
-  @media (max-width:560px){
-    .nav__brand{font-size:1.3rem;}
-    .lead{padding-left:1rem;}
-  }
-  @media (prefers-reduced-motion:reduce){
-    html{scroll-behavior:auto;}
-    .reveal > *{opacity:1;transform:none;transition:none;}
-    .scrollcue{animation:none;}
-    .hero__kicker,.hero__title,.ornament,.hero__verse,.hero__ref,.hero__series,.hero__meta,.hero__frame{
-      opacity:1;animation:none;
-    }
-  }
-
-  /* ============================================================
-     COMPOSANTS PROPRES À LA PAGE DE RECHERCHE
-     (s'ajoutent au gabarit, dans le même langage visuel)
-     ============================================================ */
-
-  /* Titre-héros thématique (plus long) + marque de nav (référence) */
-  .hero__title{font-size:clamp(3rem,5vw + 1.4rem,6rem);text-wrap:balance;}
-  .nav__brand{font-size:clamp(1.05rem,.9rem + .55vw,1.4rem);letter-spacing:.08em;}
-  .hero__meta{
-    margin-top:1.4rem;font-size:.8rem;letter-spacing:.26em;
-    text-transform:uppercase;color:var(--encre-doux);
-  }
-
-  /* ---- Tableau des mots-clés ---- */
-  .table-wrap{
-    margin:2.4rem 0 0;overflow-x:auto;-webkit-overflow-scrolling:touch;
-    border:1px solid var(--filet);border-radius:6px;
-  }
-  .mots{border-collapse:collapse;width:100%;min-width:52rem;}
-  .mots th,.mots td{
-    padding:1rem 1.15rem;text-align:left;vertical-align:top;
-    border-bottom:1px solid var(--filet);
-  }
-  .mots thead th{
-    background:var(--nuit-2);
-    font-family:"Cormorant Garamond",serif;font-weight:600;
-    font-size:.82rem;letter-spacing:.14em;text-transform:uppercase;
-    color:var(--or);border-bottom:1px solid var(--filet-fort);
-    white-space:nowrap;
-  }
-  .mots tbody tr:last-child td{border-bottom:none;}
-  .mots tbody tr:hover{background:rgba(232,132,60,.045);}
-  .mots td{font-size:.98rem;line-height:1.6;color:var(--encre-doux);}
-  .mot-fr{display:block;font-weight:600;color:var(--encre);}
-  .mot-gr{
-    display:block;margin-top:.25rem;
-    font-family:"Cormorant Garamond",serif;font-style:italic;
-    font-size:1.12em;color:var(--or-clair);
-  }
-  .col-sens{min-width:12rem;color:var(--encre);}
-  .trad{display:flex;flex-direction:column;gap:.3rem;font-size:.84rem;white-space:nowrap;}
-  .trad b{color:var(--or-clair);font-weight:600;letter-spacing:.03em;}
-
-  /* ---- Renvois / passages parallèles ---- */
-  .renvois{display:grid;gap:1.1rem;margin:2.4rem 0 0;grid-template-columns:1fr;}
-  @media (min-width:48rem){.renvois{grid-template-columns:1fr 1fr;}}
-  .renvoi{
-    border:1px solid var(--filet);border-left:3px solid var(--or);
-    border-radius:0 6px 6px 0;padding:1.1rem 1.3rem;
-    background:linear-gradient(180deg,rgba(232,132,60,.06),rgba(232,132,60,.015));
-  }
-  .renvoi__head{
-    display:flex;align-items:baseline;justify-content:space-between;
-    gap:.7rem;flex-wrap:wrap;margin-bottom:.55rem;
-  }
-  .renvoi__ref{
-    font-family:"Cormorant Garamond",serif;font-weight:600;
-    font-size:1.2rem;color:var(--or-clair);letter-spacing:.02em;
-  }
-  .renvoi__tag{
-    font-size:.66rem;letter-spacing:.16em;text-transform:uppercase;
-    color:var(--or);border:1px solid var(--filet-fort);
-    border-radius:999px;padding:.22rem .65rem;white-space:nowrap;
-  }
-  .renvoi__desc{margin:0;font-size:.95rem;line-height:1.6;color:var(--encre-doux);text-align:justify;hyphens:auto;}
-
-  /* ---- Thèmes théologiques (deux volets : texte / assemblée) ---- */
-  .theme{
-    margin:0;padding:1.6rem 1.7rem 1.5rem;
-    border:1px solid var(--filet);border-radius:9px;
-    background:linear-gradient(180deg,rgba(27,27,27,.55),rgba(18,18,18,.35));
-  }
-  .theme + .theme{margin-top:1.6rem;}
-  .theme__title{
-    display:flex;align-items:center;gap:.75rem;margin:0 0 1.2rem;
-    font-family:"Cormorant Garamond",serif;font-weight:600;
-    font-size:clamp(1.4rem,1.1rem + .9vw,1.8rem);color:var(--or-clair);
-  }
-  .theme__title::before{
-    content:"\25C6";font-size:.52em;color:var(--or);
-    filter:drop-shadow(0 0 8px rgba(232,132,60,.4));
-  }
-  .theme__grid{display:grid;gap:1.2rem;}
-  @media (min-width:47rem){.theme__grid{grid-template-columns:1fr 1fr;align-items:start;}}
-  .theme__label{
-    display:flex;align-items:center;gap:.6rem;margin:0 0 .55rem;
-    font-size:.74rem;letter-spacing:.2em;text-transform:uppercase;color:var(--or);
-  }
-  .theme__label::after{content:"";flex:1;height:1px;background:var(--filet);}
-  .theme__part p{margin:0;font-size:.95rem;line-height:1.64;color:var(--encre-doux);text-align:justify;hyphens:auto;}
-  .theme__part--app{
-    padding:1.05rem 1.15rem;border:1px solid var(--filet);border-radius:6px;
-    background:linear-gradient(180deg,rgba(232,132,60,.07),transparent);
-  }
-
-  /* ---- Pistes de réflexion (questions numérotées) ---- */
-  .questions{list-style:none;counter-reset:q;margin:2.4rem 0 0;padding:0;display:grid;gap:1.5rem;}
-  .questions li{
-    position:relative;counter-increment:q;padding-left:3.6rem;
-    text-align:justify;-webkit-hyphens:auto;hyphens:auto;
-  }
-  .questions li::before{
-    content:counter(q);position:absolute;left:0;top:-.15rem;
-    width:2.5rem;height:2.5rem;display:flex;align-items:center;justify-content:center;
-    font-family:"Cormorant Garamond",serif;font-weight:600;font-size:1.35rem;
-    color:var(--or);border:1px solid var(--filet-fort);border-radius:50%;
-    background:rgba(232,132,60,.06);
-    filter:drop-shadow(0 0 10px rgba(232,132,60,.18));
-  }
-
-  /* ============================================================
-     PAGE DE RECHERCHE : ERGONOMIE DE LECTURE (body.recherche)
-     Mêmes grands caractères, mais une colonne de texte d'environ
-     70 caractères; cartes, grilles et tableaux gardent plus de
-     largeur. Sans effet sur les autres pages du gabarit.
-     ============================================================ */
-  .recherche{--max:66rem;--colonne:44rem;}
-  .recherche .section > .lead,.recherche .section > .body,.recherche .section > p,
-  .recherche .verses,.recherche .points,.recherche .questions,
-  .recherche .sommaire,.recherche .sources,.recherche .mots-index,.recherche .mots-legende{
-    max-width:var(--colonne);margin-left:auto;margin-right:auto;
-  }
-  .recherche .lead{font-size:1.12em;}
-  .recherche .verse__text::before{content:"\00AB\00A0";}
-  .recherche .verse__text::after{content:"\00A0\00BB";}
-  .recherche .renvoi__desc,.recherche .theme__part p{font-size:1.04rem;line-height:1.7;}
-  .recherche .nav__links a.actif{color:var(--or-clair);}
-  .recherche .nav__links a.actif::after{transform:scaleX(1);}
-
-  /* Intertitres du corps (un par texte étudié) */
-  .intertitre{
-    font-family:"Cormorant Garamond",serif;font-weight:600;
-    font-size:clamp(1.55rem,1.2rem + 1vw,2rem);line-height:1.15;color:var(--or-clair);
-    margin:3.4rem 0 1.2rem;padding-top:1.6rem;border-top:1px solid var(--filet);
-    scroll-margin-top:5.5rem;text-wrap:balance;
-  }
-  .intertitre__ref{
-    display:block;margin-bottom:.45rem;
-    font-family:"EB Garamond",serif;font-weight:500;font-size:.46em;
-    letter-spacing:.24em;text-transform:uppercase;color:var(--or);
-  }
-  .recherche .body p.p-cle{margin-top:2.2rem;}
-  .recherche .body p.p-cle > b:first-child{color:var(--or-clair);}
-
-  /* Sommaire local d'une section */
-  .sommaire{margin-bottom:2.2rem;padding:1.15rem 1.3rem 1.3rem;border:1px solid var(--filet);border-radius:8px;
-    background:linear-gradient(180deg,rgba(27,27,27,.6),rgba(18,18,18,.3));}
-  .sommaire__titre{margin:0 0 .8rem !important;font-size:.74rem;letter-spacing:.24em;text-transform:uppercase;color:var(--or);text-align:left !important;}
-  .sommaire ol{list-style:none;margin:0;padding:0;counter-reset:s;
-    display:grid;gap:.55rem;grid-template-columns:repeat(auto-fill,minmax(12.5rem,1fr));}
-  .sommaire li{counter-increment:s;}
-  .sommaire a{position:relative;display:flex;flex-direction:column;height:100%;
-    padding:.55rem .8rem .6rem 2.3rem;border:1px solid var(--filet);border-radius:6px;
-    color:var(--encre);line-height:1.3;transition:border-color .25s,background .25s;}
-  .sommaire a::before{content:counter(s);position:absolute;left:.8rem;top:.5rem;
-    font-family:"Cormorant Garamond",serif;font-weight:600;font-size:1.15rem;color:var(--or);}
-  .sommaire a:hover{border-color:var(--or);background:rgba(232,132,60,.07);}
-  .sommaire__ref{font-size:.68rem;letter-spacing:.16em;text-transform:uppercase;color:var(--or);}
-  .sommaire__lib{font-size:1.02rem;}
-
-  /* Sources repliables : le niveau reste visible */
-  .sources{margin-bottom:2.6rem;border:1px solid var(--filet);border-radius:8px;background:rgba(18,18,18,.35);}
-  .sources > summary{
-    cursor:pointer;list-style:none;display:flex;align-items:center;gap:.8rem;
-    padding:.85rem 1.2rem;font-size:1rem;color:var(--encre-doux);
-  }
-  .sources > summary::-webkit-details-marker{display:none;}
-  .sources > summary::after{content:"+";margin-left:auto;font-size:1.4rem;line-height:1;color:var(--or);}
-  .sources[open] > summary::after{content:"\2212";}
-  .sources > summary:hover{color:var(--encre);}
-  .sources__niveau{
-    flex:none;padding:.18rem .7rem;border-radius:999px;background:var(--or);color:var(--nuit);
-    font-size:.72rem;font-weight:600;letter-spacing:.16em;text-transform:uppercase;
-  }
-  .sources__corps{padding:0 1.2rem 1.2rem;}
-  .sources__corps p{font-size:1rem;line-height:1.65;color:var(--encre-doux);text-align:justify;hyphens:auto;}
-  .sources .table-wrap{margin-top:1rem;}
-  .sources .mots{min-width:0;}
-
-  /* Mots-clés : une carte par mot (fiche de dictionnaire) */
-  .mots-index{display:flex;flex-wrap:wrap;justify-content:center;gap:.5rem;margin-bottom:1rem;}
-  .mots-index a{padding:.3rem .9rem;border:1px solid var(--filet-fort);border-radius:999px;
-    font-size:.95rem;color:var(--encre);transition:border-color .25s,color .25s;}
-  .mots-index a:hover{border-color:var(--or);color:var(--or-clair);}
-  .mots-legende{margin-bottom:2rem !important;font-size:.92rem;font-style:italic;color:var(--encre-doux);text-align:center !important;}
-  .mots-cartes{display:grid;gap:1.4rem;}
-  .mot{
-    display:grid;gap:1rem 2.2rem;align-content:start;padding:1.5rem 1.6rem;
-    border:1px solid var(--filet);border-left:3px solid var(--or);border-radius:0 8px 8px 0;
-    background:linear-gradient(180deg,rgba(27,27,27,.6),rgba(18,18,18,.35));scroll-margin-top:5.5rem;
-  }
-  @media (min-width:56rem){
-    .mot{grid-template-columns:15rem 1fr;grid-template-rows:auto auto 1fr;}
-    .mot__champ{grid-column:2;grid-row:1 / span 3;}
-  }
-  .mot__fr{margin:0;font-family:"Cormorant Garamond",serif;font-weight:600;font-size:1.75rem;line-height:1.15;color:var(--or-clair);}
-  .mot__translit{margin:.25rem 0 0 !important;font-family:"Cormorant Garamond",serif;font-style:italic;font-size:1.3rem;color:var(--feuille);}
-  .mot__sens{margin:0 !important;font-size:1rem;line-height:1.5;color:var(--encre);}
-  .mot__label{display:block;margin-bottom:.2rem;font-size:.7rem;letter-spacing:.2em;text-transform:uppercase;color:var(--or);}
-  .mot__champ{margin:0 !important;font-size:1.04rem;line-height:1.72;color:var(--encre-doux);text-align:justify;hyphens:auto;}
-  .mot__trad{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:.4rem;align-self:start;}
-  .mot__trad li{padding:.15rem .55rem;border:1px solid var(--filet);border-radius:4px;font-size:.86rem;color:var(--encre-doux);}
-  .mot__trad b{margin-right:.3rem;font-size:.86em;font-weight:600;letter-spacing:.04em;color:var(--or);}
-  .mot__trad li.ecart{border-color:var(--or);background:rgba(232,132,60,.12);color:var(--encre);}
-  @media (max-width:560px){.mot{padding:1.2rem 1.1rem;}}
-
-  /* Texte et marge : une colonne sur petit écran (ordre de lecture du balisage);
-     sur grand écran, texte à gauche (~75 caractères), marge à droite
-     (versets, détails, sommaire), collante quand elle accompagne un long texte. */
-  .recherche .grille{max-width:var(--colonne);margin:0 auto;}
-  .sommaire a.actif{border-color:var(--or);background:rgba(232,132,60,.13);}
-  .marge__titre{
-    margin:0 0 1.2rem !important;font-size:.8rem;letter-spacing:.2em;
-    text-transform:uppercase;color:var(--or);
-  }
-
-  /* État du texte, Structure et grammaire : variantes en fiches (comme .mot), témoins
-     et observations entre filets, plan à gouttière de références. Ces blocs, chargés
-     de translittérations, sont alignés à gauche : pas de rivières. */
-  h3.marge__titre{font-family:inherit;font-weight:500;line-height:1.4;}
-  h3.marge__titre:not(:first-child){margin-top:2.6rem !important;}
-  .critique{max-width:var(--colonne,46rem);margin:0 auto;}  /* sermon-series : section sans grille */
-  .grille--apparat > .grille__texte + .grille__marge{margin-top:2.6rem;}  /* une colonne : la marge suit le texte */
-  .grille--apparat > .grille__texte{padding-top:1.2rem;}
-  .grille--apparat .lead,.critique .lead{text-align:left;}
-  .rangs dd,.temoins li,.encadre p,.section .plan p,.observations dd{
-    margin:0;text-align:left;-webkit-hyphens:auto;hyphens:auto;overflow-wrap:break-word;text-wrap:pretty;
-  }
-  .variante{padding:1.2rem 1.5rem .5rem;border:1px solid var(--filet);border-left:3px solid var(--or);
-    border-radius:0 8px 8px 0;background:linear-gradient(180deg,rgba(27,27,27,.6),rgba(18,18,18,.35));}
-  .variante + .variante{margin-top:1.3rem;}
-  .variante__ref,.observations dt{font-family:"Cormorant Garamond",serif;font-weight:600;line-height:1.2;color:var(--or-clair);}
-  .variante__ref{margin:0 0 .6rem;font-size:1.45rem;}
-  .rangs{margin:0;}
-  .rangs > div{display:grid;grid-template-columns:5.6rem minmax(0,1fr);column-gap:1.2rem;padding:.75rem 0;border-top:1px solid var(--filet);}
-  .rangs dt{padding-top:.3rem;}
-  .rangs dd{font-size:.9em;line-height:1.7;color:var(--encre-doux);}
-  .rangs .rangs__portee{color:var(--encre);}
-  .temoins{list-style:none;margin:0 0 2.2rem;padding:0;border-bottom:1px solid var(--filet);}
-  .temoins li{padding:.75rem 0;border-top:1px solid var(--filet);font-size:.9em;line-height:1.62;color:var(--encre-doux);}
-  .encadre{padding:1.15rem 1.3rem 1.3rem;border:1px solid var(--filet);border-radius:8px;
-    background:linear-gradient(180deg,rgba(27,27,27,.6),rgba(18,18,18,.3));}
-  .encadre .marge__titre{margin-bottom:.7rem !important;}
-  .encadre p{font-size:.9em;line-height:1.65;color:var(--encre-doux);}
-  /* Plan : références en gouttière, un filet et un losange par mouvement, le marqueur sous son titre */
-  .plan{--gouttiere:9.6rem;--ecart:1.3rem;list-style:none;margin:0;padding:0;}
-  .plan li{position:relative;display:grid;grid-template-columns:var(--gouttiere) minmax(0,1fr);column-gap:var(--ecart);}
-  .plan li::before{content:"";position:absolute;left:calc(var(--gouttiere) + var(--ecart) - .22rem);top:.62rem;
-    width:.45rem;height:.45rem;background:var(--or);transform:rotate(45deg);}
-  .section .plan .plan__ref{padding-top:.05rem;text-align:right;font-family:"Cormorant Garamond",serif;font-weight:600;
-    font-size:1.25rem;line-height:1.2;color:var(--or-clair);}
-  .plan__ref span{white-space:nowrap;}
-  .plan__corps{padding:0 0 1.6rem 1.5rem;border-left:1px solid var(--filet-fort);}
-  .plan li:last-child .plan__corps{padding-bottom:.2rem;}
-  .plan li:first-child,.plan li:first-child .plan__corps{border-image:linear-gradient(transparent .7rem,var(--filet-fort) 0) 1;}
-  .section .plan .plan__titre{margin-bottom:.55rem;font-family:"Cormorant Garamond",serif;font-weight:600;
-    font-size:1.3rem;line-height:1.3;color:var(--encre);text-wrap:balance;}
-  .section .plan .plan__marqueur{font-size:.9em;line-height:1.62;color:var(--encre-doux);}
-  .rangs dt,.plan__marqueur .mot__label{font-size:.8rem;}
-  .observations{margin:0;}
-  .observations > div + div{margin-top:1.4rem;padding-top:1.3rem;border-top:1px solid var(--filet);}
-  .observations dt{margin-bottom:.4rem;font-size:1.25rem;}
-  .observations dd{font-size:.9em;line-height:1.72;color:var(--encre-doux);}
-  @media (max-width:35rem){
-    .rangs > div{grid-template-columns:1fr;}
-    .rangs dt{padding-top:0;}
-    .variante{padding:1rem 1.1rem .4rem;}
-    .plan li{display:block;padding:0 0 1.4rem 1.3rem;border-left:1px solid var(--filet-fort);}
-    .plan li:last-child{padding-bottom:.2rem;}
-    .plan li::before{left:-.25rem;top:.45rem;}
-    .section .plan .plan__ref{margin-bottom:.25rem;text-align:left;}
-    .plan__corps,.plan li:last-child .plan__corps{padding:0;border:0;}
-  }
-  @media (min-width:72rem){
-    .recherche{--max:min(96vw,100rem);--large:96rem;}
-    /* Sections à grille : l'exergue, l'index et la légende s'alignent sur la grille */
-    .recherche .section > .lead,.recherche .mots-index,.recherche .mots-legende{max-width:var(--large);}
-    .recherche .mots-index{justify-content:flex-start;}
-    .recherche .mots-legende{text-align:left !important;}
-    .recherche .grille{
-      max-width:var(--large);display:grid;align-items:start;
-      grid-template-columns:minmax(0,48rem) minmax(18rem,1fr);
-      grid-template-rows:auto 1fr;grid-template-areas:"tete marge" "texte marge";
-      column-gap:clamp(2.5rem,4vw,4.5rem);
-    }
-    .recherche .grille--apparat{grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);}
-    .grille--apparat > .grille__texte + .grille__marge{margin-top:0;}
-    .grille__tete{grid-area:tete;}
-    .grille__texte{grid-area:texte;}
-    .grille__marge{grid-area:marge;}
-    .grille__marge > :first-child{margin-top:0;}
-    .grille__marge--collante{
-      position:sticky;top:5.5rem;max-height:calc(100vh - 7rem);
-      overflow-y:auto;scrollbar-width:thin;
-    }
-    .grille__marge .sommaire ol{grid-template-columns:1fr;}
-    .recherche .mots-cartes{max-width:var(--large);margin:0 auto;grid-template-columns:1fr 1fr;}
-    .recherche .mot{grid-template-columns:1fr;grid-template-rows:none;}
-    .recherche .mot__champ{grid-column:auto;grid-row:auto;}
-    .recherche .renvois{max-width:var(--large);margin-left:auto;margin-right:auto;grid-template-columns:repeat(3,1fr);}
-    /* Thèmes : trois fiches par rangée, volets empilés (lignes d'environ 60 caractères) */
-    .recherche .themes{max-width:var(--large);margin:0 auto;display:grid;gap:1.6rem;grid-template-columns:repeat(3,1fr);}
-    .recherche .themes .theme + .theme{margin-top:0;}
-    .recherche .themes .theme__grid{grid-template-columns:1fr;}
-    .recherche .themes .theme__title{align-items:baseline;line-height:1.25;}
-    .recherche .questions{max-width:var(--large);grid-template-columns:1fr 1fr;column-gap:3.5rem;}
-  }
-</style>
 <!-- SS:HEAD:START -->
 <link rel="stylesheet" href="../../../assets/nav.css">
+<link rel="stylesheet" href="../../assets/evangile.css">
 <!-- SS:HEAD:END -->
 </head>
-<body class="recherche">
+<body class="ev-leaf">
 <!-- SS:BAR:START -->
-<a class="ss-skip" href="#hero">Aller au contenu</a>
+<a class="ss-skip" href="#contenu">Aller au contenu</a>
 <nav class="ss-bar" aria-label="Navigation du site">
   <div class="ss-bar__in">
     <a class="ss-bar__brand" href="../../../index.html" aria-label="Sola Scriptura : accueil du site">
@@ -720,15 +43,18 @@
   </div>
 </nav>
 <!-- SS:BAR:END -->
-<div class="grain" aria-hidden="true"></div>
-<div class="vignette" aria-hidden="true"></div>
-<div class="progress" id="progress" aria-hidden="true"></div>
-
-<header class="nav" id="nav">
-  <div class="nav__progress" id="navProgress" aria-hidden="true"></div>
-  <a class="nav__brand" href="#hero">Luc 21</a>
-  <nav class="nav__links" aria-label="Sections"><a href="#contexte">Contexte</a><a href="#arriere-plan">Arrière-plan</a><a href="#texte">Texte</a><a href="#structure">Structure</a><a href="#mots-cles">Mots-clés</a><a href="#commentateurs">Commentateurs</a><a href="#renvois">Parallèles</a><a href="#themes">Thèmes</a><a href="#reflexion">Réflexion</a></nav>
-</header>
+<div class="ev-progress" aria-hidden="true"></div>
+<div class="ev-subbar" role="region" aria-label="Navigation de l'étude">
+  <div class="ev-subbar__in">
+    <a class="ev-subbar__brand" href="#hero">Luc 21</a>
+    <div class="ev-subbar__group">
+      <button class="ev-btn ev-btn--compact ev-subbar__toc-btn" type="button" data-ev-open-dialog="ev-toc-dialog">Plan (9)</button>
+      <button class="ev-btn ev-btn--compact" type="button" data-ev-open-dialog="ev-chapters-dialog">Chapitres</button>
+      <a class="ev-btn ev-btn--compact" href="Recherche-MacArthur-Luc-21.pdf" target="_blank" rel="noopener">PDF</a>
+      <a class="ev-btn ev-btn--compact" href="Recherche-MacArthur-Luc-21.md">MD</a>
+    </div>
+  </div>
+</div>
 
 <!-- SS:CRUMB:START -->
 <nav class="ss-crumb" aria-label="Fil d'Ariane">
@@ -744,64 +70,137 @@
 </nav>
 <!-- SS:CRUMB:END -->
 
-<main>
-  <section class="hero" id="hero">
-    <div class="hero__frame" aria-hidden="true"></div>
-    <p class="hero__kicker">Recherche · <span style="white-space:nowrap">Luc 21</span></p>
-    <h1 class="hero__title">De la ruine du temple au retour glorieux du Fils de l'homme</h1>
-    <div class="ornament" aria-hidden="true"><span>◆</span></div>
-    <p class="hero__verse"><span class="q">«</span>&nbsp;Alors on verra le Fils de l’homme venant sur une nuée avec puissance et une grande gloire.&nbsp;<span class="q">»</span></p>
-    <p class="hero__ref">Luc 21.27 · NEG</p>
-    <p class="hero__meta">Recherche exégétique · 4 décembre 2026 · André-Guy Bruneau</p>
-    <div class="scrollcue" aria-hidden="true">↓</div>
-  </section>
+<div class="ev-shell">
+  <aside class="ev-toc" aria-label="Plan de la recherche">
+    <p class="ev-toc__title">Sections</p>
+    <ul class="ev-toc__list" role="list">
+        <li><a class="ev-toc__link" href="#contexte"><span class="ev-toc__num">01</span><span>Contexte</span></a></li>
+        <li><a class="ev-toc__link" href="#arriere-plan"><span class="ev-toc__num">02</span><span>Arrière-plan</span></a></li>
+        <li><a class="ev-toc__link" href="#texte"><span class="ev-toc__num">03</span><span>Texte</span></a></li>
+        <li><a class="ev-toc__link" href="#structure"><span class="ev-toc__num">04</span><span>Structure</span></a></li>
+        <li><a class="ev-toc__link" href="#mots-cles"><span class="ev-toc__num">05</span><span>Mots-clés</span></a></li>
+        <li><a class="ev-toc__link" href="#commentateurs"><span class="ev-toc__num">06</span><span>Commentateurs</span></a></li>
+        <li><a class="ev-toc__link" href="#renvois"><span class="ev-toc__num">07</span><span>Parallèles</span></a></li>
+        <li><a class="ev-toc__link" href="#themes"><span class="ev-toc__num">08</span><span>Thèmes</span></a></li>
+        <li><a class="ev-toc__link" href="#reflexion"><span class="ev-toc__num">09</span><span>Réflexion</span></a></li>
+    </ul>
+    <div class="ev-toc__formats">
+      <a class="ev-btn ev-btn--compact" href="Recherche-MacArthur-Luc-21.pdf" target="_blank" rel="noopener">PDF</a>
+      <a class="ev-btn ev-btn--compact" href="Recherche-MacArthur-Luc-21.md">Markdown</a>
+    </div>
+  </aside>
 
-<article class="section section--intro reveal" id="contexte">
-<header class="sec-head"><p class="kicker">Le passage</p><h2 class="sec-title">Contexte du passage</h2><p class="ref">Luc 21</p></header>
-<div class="grille"><div class="grille__tete"><p class="lead">Luc 21 achève le ministère public de Jésus à Jérusalem, le mercredi soir de la Semaine de la Passion selon la chronologie suivie par MacArthur (42-⁠251, 42-⁠252, 42-⁠266). Après un dernier regard posé dans le temple sur une pauvre veuve dépouillée de son dernier sou par un système religieux corrompu (21.1-⁠4), Jésus quitte définitivement le sanctuaire, en annonce la ruine complète (21.5-⁠6) et livre à ses disciples sur le mont des Oliviers son grand discours prophétique sur l'intervalle entre ses deux venues, la grande tribulation, le retour visible du Fils de l'homme et la vigilance requise des croyants (21.7-⁠36), avant un sommaire de transition vers la Pâque (21.37-⁠38).</p></div><aside class="grille__marge"><div class="verses"><figure class="verse"><p class="verse__text">Jésus, ayant levé les yeux, vit les riches qui mettaient leurs offrandes dans le tronc.</p><cite class="verse__ref">Luc 21.1 · NEG</cite></figure><figure class="verse"><p class="verse__text">Il vit aussi une pauvre veuve, qui y mettait deux petites pièces.</p><cite class="verse__ref">Luc 21.2 · NEG</cite></figure><figure class="verse"><p class="verse__text">Et il dit: Je vous le dis en vérité, cette pauvre veuve a mis plus que tous les autres;</p><cite class="verse__ref">Luc 21.3 · NEG</cite></figure><figure class="verse"><p class="verse__text">car c’est de leur superflu que tous ceux-là ont mis des offrandes dans le tronc, mais elle a mis de son nécessaire, tout ce qu’elle avait pour vivre.</p><cite class="verse__ref">Luc 21.4 · NEG</cite></figure><figure class="verse"><p class="verse__text">Comme quelques-uns parlaient des belles pierres et des objets apportés en offrande qui faisaient l’ornement du temple, Jésus dit:</p><cite class="verse__ref">Luc 21.5 · NEG</cite></figure><figure class="verse"><p class="verse__text">Les jours viendront où, de ce que vous voyez, il ne restera pas pierre sur pierre qui ne soit renversée.</p><cite class="verse__ref">Luc 21.6 · NEG</cite></figure><figure class="verse"><p class="verse__text">Ils lui demandèrent: Maître, quand donc cela arrivera-t-il, et à quel signe connaîtra-t-on que ces choses vont arriver?</p><cite class="verse__ref">Luc 21.7 · NEG</cite></figure><figure class="verse"><p class="verse__text">Jésus répondit: Prenez garde que vous ne soyez séduits. Car plusieurs viendront en mon nom, disant: C’est moi, et le temps approche. Ne les suivez pas.</p><cite class="verse__ref">Luc 21.8 · NEG</cite></figure><figure class="verse"><p class="verse__text">Quand vous entendrez parler de guerres et de soulèvements, ne soyez pas effrayés, car il faut que ces choses arrivent premièrement. Mais ce ne sera pas encore la fin.</p><cite class="verse__ref">Luc 21.9 · NEG</cite></figure><figure class="verse"><p class="verse__text">Alors il leur dit: Une nation s’élèvera contre une nation, et un royaume contre un royaume;</p><cite class="verse__ref">Luc 21.10 · NEG</cite></figure><figure class="verse"><p class="verse__text">il y aura de grands tremblements de terre, et, en divers lieux, des pestes et des famines; il y aura des phénomènes terribles, et de grands signes dans le ciel.</p><cite class="verse__ref">Luc 21.11 · NEG</cite></figure><figure class="verse"><p class="verse__text">Mais, avant tout cela, on mettra la main sur vous, et l’on vous persécutera; on vous livrera aux synagogues, on vous jettera en prison, on vous mènera devant des rois et devant des gouverneurs, à cause de mon nom.</p><cite class="verse__ref">Luc 21.12 · NEG</cite></figure><figure class="verse"><p class="verse__text">Cela vous arrivera pour que vous serviez de témoignage.</p><cite class="verse__ref">Luc 21.13 · NEG</cite></figure><figure class="verse"><p class="verse__text">Mettez-vous donc dans l’esprit de ne pas préméditer votre défense;</p><cite class="verse__ref">Luc 21.14 · NEG</cite></figure><figure class="verse"><p class="verse__text">car je vous donnerai des paroles et une sagesse telles que vos adversaires ne pourront leur résister ou les contredire.</p><cite class="verse__ref">Luc 21.15 · NEG</cite></figure><figure class="verse"><p class="verse__text">Vous serez livrés même par vos parents, par vos frères, par vos proches et par vos amis, et ils feront mourir plusieurs d’entre vous.</p><cite class="verse__ref">Luc 21.16 · NEG</cite></figure><figure class="verse"><p class="verse__text">Vous serez haïs de tous, à cause de mon nom.</p><cite class="verse__ref">Luc 21.17 · NEG</cite></figure><figure class="verse"><p class="verse__text">Mais il ne se perdra pas un de vos cheveux;</p><cite class="verse__ref">Luc 21.18 · NEG</cite></figure><figure class="verse"><p class="verse__text">par votre persévérance vous sauverez vos âmes.</p><cite class="verse__ref">Luc 21.19 · NEG</cite></figure><figure class="verse"><p class="verse__text">Lorsque vous verrez Jérusalem investie par des armées, sachez alors que sa désolation est proche.</p><cite class="verse__ref">Luc 21.20 · NEG</cite></figure><figure class="verse"><p class="verse__text">Alors, que ceux qui seront en Judée fuient dans les montagnes, que ceux qui seront au milieu de Jérusalem en sortent, et que ceux qui seront dans les champs n’entrent pas dans la ville.</p><cite class="verse__ref">Luc 21.21 · NEG</cite></figure><figure class="verse"><p class="verse__text">Car ce seront des jours de vengeance, pour l’accomplissement de tout ce qui est écrit.</p><cite class="verse__ref">Luc 21.22 · NEG</cite></figure><figure class="verse"><p class="verse__text">Malheur aux femmes qui seront enceintes et à celles qui allaiteront en ces jours-là! Car il y aura une grande détresse dans le pays, et de la colère contre ce peuple.</p><cite class="verse__ref">Luc 21.23 · NEG</cite></figure><figure class="verse"><p class="verse__text">Ils tomberont sous le tranchant de l’épée, ils seront emmenés captifs parmi toutes les nations, et Jérusalem sera foulée aux pieds par les nations, jusqu’à ce que les temps des nations soient accomplis.</p><cite class="verse__ref">Luc 21.24 · NEG</cite></figure><figure class="verse"><p class="verse__text">Il y aura des signes dans le soleil, dans la lune et dans les étoiles. Et sur la terre, il y aura de l’angoisse chez les nations qui ne sauront que faire, au bruit de la mer et des flots,</p><cite class="verse__ref">Luc 21.25 · NEG</cite></figure><figure class="verse"><p class="verse__text">les hommes rendant l’âme de terreur dans l’attente de ce qui surviendra pour la terre; car les puissances des cieux seront ébranlées.</p><cite class="verse__ref">Luc 21.26 · NEG</cite></figure><figure class="verse"><p class="verse__text">Alors on verra le Fils de l’homme venant sur une nuée avec puissance et une grande gloire.</p><cite class="verse__ref">Luc 21.27 · NEG</cite></figure><figure class="verse"><p class="verse__text">Quand ces choses commenceront à arriver, redressez-vous et levez vos têtes, parce que votre délivrance approche.</p><cite class="verse__ref">Luc 21.28 · NEG</cite></figure><figure class="verse"><p class="verse__text">Et il leur dit une comparaison: Voyez le figuier, et tous les arbres.</p><cite class="verse__ref">Luc 21.29 · NEG</cite></figure><figure class="verse"><p class="verse__text">Dès qu’ils ont poussé, vous savez de vous-mêmes, en regardant, que déjà l’été est proche.</p><cite class="verse__ref">Luc 21.30 · NEG</cite></figure><figure class="verse"><p class="verse__text">De même, quand vous verrez ces choses arriver, sachez que le royaume de Dieu est proche.</p><cite class="verse__ref">Luc 21.31 · NEG</cite></figure><figure class="verse"><p class="verse__text">Je vous le dis en vérité, cette génération ne passera point, que tout cela n’arrive.</p><cite class="verse__ref">Luc 21.32 · NEG</cite></figure><figure class="verse"><p class="verse__text">Le ciel et la terre passeront, mais mes paroles ne passeront point.</p><cite class="verse__ref">Luc 21.33 · NEG</cite></figure><figure class="verse"><p class="verse__text">Prenez garde à vous-mêmes, de crainte que vos cœurs ne s’appesantissent par les excès du manger et du boire, et par les soucis de la vie, et que ce jour ne vienne sur vous à l’improviste;</p><cite class="verse__ref">Luc 21.34 · NEG</cite></figure><figure class="verse"><p class="verse__text">car il viendra comme un filet sur tous ceux qui habitent sur la surface de toute la terre.</p><cite class="verse__ref">Luc 21.35 · NEG</cite></figure><figure class="verse"><p class="verse__text">Veillez donc et priez en tout temps, afin que vous ayez la force d’échapper à toutes ces choses qui arriveront, et de paraître debout devant le Fils de l’homme.</p><cite class="verse__ref">Luc 21.36 · NEG</cite></figure><figure class="verse"><p class="verse__text">Pendant le jour, Jésus enseignait dans le temple, et il allait passer la nuit à la montagne appelée montagne des Oliviers.</p><cite class="verse__ref">Luc 21.37 · NEG</cite></figure><figure class="verse"><p class="verse__text">Et tout le peuple, dès le matin, se rendait vers lui dans le temple pour l’écouter.</p><cite class="verse__ref">Luc 21.38 · NEG</cite></figure></div></aside><div class="grille__texte"><div class="body"><p>Le genre littéraire réunit un bref récit d'observation dans le temple (21.1-⁠4) et un discours prophétique et apocalyptique (le discours du mont des Oliviers, 21.5-⁠36, parallèle à Matthieu 24 et Marc 13), rédigé par Luc vers 60-⁠61 apr. J.-C., soit une dizaine d'années avant la chute de Jérusalem en 70 apr. J.-C. (introduction de la MacArthur Study Bible). Ce genre prophétique impose de lire les oracles selon leur sens normal, de distinguer l'accomplissement historique proche (la destruction du temple en 70 apr. J.-C., 21.6) de la consommation eschatologique lointaine (le retour glorieux du Fils de l'homme après la tribulation, 21.20-⁠28), et de rattacher chaque exhortation finale à la certitude du jugement qui vient (21.34-⁠36).</p><p>La progression du chapitre est serrée. La vignette de la pauvre veuve (21.1-⁠4) sert de transition immédiate entre la condamnation des scribes avides (20.47) et le verdict qui frappe le temple lui-même (21.5-⁠6). À la question des disciples (« quand donc cela arrivera-t-il, et à quel signe connaîtra-t-on que ces choses vont arriver? », 21.7), Jésus répond en quatre volets : les signes généraux de l'âge intermédiaire faits de séductions, de guerres, de catastrophes et de persécutions (21.8-⁠19), la crise ultime autour de Jérusalem et la fin des temps des nations (21.20-⁠24), les bouleversements cosmiques et la venue glorieuse du Fils de l'homme (21.25-⁠28), puis la parabole des arbres et l'appel pressant à veiller et prier (21.29-⁠36), suivis de la charnière narrative de 21.37-⁠38 ouvrant Luc 22.</p></div></div></div>
-</article>
-<div class="divider" aria-hidden="true"><span>◆</span></div>
-<article class="section reveal" id="arriere-plan">
-<header class="sec-head"><p class="kicker">Monde du texte</p><h2 class="sec-title">Arrière-plan historique et culturel</h2><p class="ref">Luc 21</p></header>
-<div class="grille"><div class="grille__texte"><p class="lead">Le temple d'Hérode admiré par les disciples en 21.5 était l'une des merveilles architecturales du monde méditerranéen : entrepris par Hérode le Grand vers 20-⁠19 av. J.-C. pour immortaliser sa gloire, le chantier durait depuis près d'un demi-siècle et ne devait s'achever que quelques années avant sa destruction (42-⁠252, 42-⁠254). Ses blocs de pierre blanche monumentaux, ses portiques de marbre, ses façades plaquées d'or reflétant le soleil levant au-dessus du mont des Oliviers et ses offrandes votives (<i>anathēmasin</i>, dont la célèbre vigne d'or offerte par Hérode) paraissaient indestructibles aux yeux des Galiléens (42-⁠252). Dans le parvis des femmes se trouvaient les troncs du trésor (<i>gazophylakion</i>, 21.1) où les riches venaient déposer ostensiblement leurs offrandes (42-⁠251).</p><div class="body"><p>Quarante ans après cette prophétie, en août 70 apr. J.-C., les légions romaines commandées par Titus assiégèrent Jérusalem après la révolte juive de 66 apr. J.-C., incendièrent les portiques et le sanctuaire et rasèrent l'édifice au point que les soldats descellèrent jusqu'aux pierres pour récupérer l'or fondu qui avait coulé dans les interstices (42-⁠252, 42-⁠255). MacArthur rappelle que cette catastrophe mit un terme brutal au culte sacrificiel lévitique et à la persécution organisée des chrétiens par les synagogues (21.12), tandis que la persécution impériale devant les rois et les gouverneurs (21.12b) se déploya à travers tout l'Empire romain dès le livre des Actes et les siècles suivants (42-⁠257, 42-⁠258).</p><p>Pour comprendre la lecture qu'opère Jésus de la « désolation » (21.20) et des « temps des nations » (21.24), il faut situer l'auditoire juif dans la mémoire vive de Daniel 9.27, 11.31 et 12.1-⁠11, ainsi que de la profanation du temple par Antiochus IV Épiphane en 168 av. J.-C. (42-⁠260). Depuis la chute de Jérusalem devant Babylone en 586 av. J.-C., Israël vivait sous domination étrangère successive (Babylone, Médo-Perse, Grèce, Rome) : c'est cette longue domination des empires païens sur Jérusalem que Jésus désigne par « les temps des nations » (21.24), qui ne prendront fin qu'à son retour glorieux (42-⁠260, 42-⁠261).</p></div></div><aside class="grille__marge"><p class="marge__titre">Trois détails échappent au lecteur moderne.</p><ul class="points"><li><b>Deux petites pièces (lepta) et tout ce qu'elle avait pour vivre (bios) (21.2, 4).</b> Selon Thayer, le <i>lepton</i> (21.2) était la plus infime pièce de bronze en circulation, valant un huitième d'as romain, et <i>bios</i> (21.4), distinct de <i>zōē</i> (la vie comme existence), désigne ici les moyens matériels de subsistance. Pour MacArthur, le contraste entre le superflu des riches et le « manque » (<i>hysterēma</i>) de cette veuve relié à 20.47 expose l'exploitation d'une femme indigente par un système légaliste qui lui faisait croire que ses aumônes achetaient la faveur de Dieu (42-⁠251).</li><li><b>Le proverbe « pas un cheveu de votre tête ne se perdra » (21.18).</b> Jésus reprend un idiome familier de l'Ancien Testament (1 Samuel 14.45; 2 Samuel 14.11; 1 Rois 1.52, repris par Paul en Actes 27.34) exprimant la sauvegarde totale (42-⁠259). Placé deux versets après « ils feront mourir plusieurs d'entre vous » (21.16), ce proverbe ne promet évidemment pas l'immunité physique face au martyre, mais l'inviolabilité spirituelle et éternelle de ceux qui appartiennent à Christ (42-⁠259).</li><li><b>Le figuier « et tous les arbres » (21.29).</b> Contrairement à Matthieu 24.32 et Marc 13.28 qui mentionnent seulement le figuier, Luc précise « Voyez le figuier, et tous les arbres » (21.29). MacArthur relève que cet ajout lucanien exclut toute allégorisation faisant du figuier un symbole exclusif de la renaissance politique d'Israël en 1948 : Jésus emploie simplement une observation saisonnière universelle annonçant l'imminence de l'été dès que les bourgeons paraissent (42-⁠264).</li></ul></aside></div>
-</article>
-<div class="divider" aria-hidden="true"><span>◆</span></div>
-<article class="section reveal" id="texte">
-<header class="sec-head"><p class="kicker">Établir le texte</p><h2 class="sec-title">État du texte</h2><p class="ref">Luc 21</p></header>
-<div class="grille grille--apparat"><div class="grille__tete"><p class="lead">Les variantes qui touchent le sens, la leçon que suit la NEG79 et leur portée, puis les témoins consultés et la numérotation.</p></div><div class="grille__texte"><h3 class="marge__titre">Variantes</h3><section class="variante"><h4 class="variante__ref">Luc 21.4</h4><dl class="rangs"><div><dt class="mot__label">Leçons</dt><dd><i>eis ta dōra</i> (« dans les offrandes », SBLGNT, WH, NA28) ou addition du génitif <i>tou theou</i> (« aux offrandes de Dieu », Treg, texte byzantin RP, Textus Receptus).</dd></div><div><dt class="mot__label">NEG79</dt><dd>« des offrandes dans le tronc » : la NEG79, la LSG et la NBS suivent le texte critique sans « de Dieu »; la S21 insère « [à Dieu] » entre crochets; la Darby suit la leçon longue (« aux offrandes de Dieu »).</dd></div><div><dt class="mot__label">Portée</dt><dd class="rangs__portee">Variante mineure qui ne modifie pas le contraste entre le superflu des riches et le dénuement de la veuve (42-⁠251).</dd></div></dl></section><section class="variante"><h4 class="variante__ref">Luc 21.19</h4><dl class="rangs"><div><dt class="mot__label">Leçons</dt><dd>Impératif aoriste moyen <i>ktēsasthe</i> (« acquérez / possédez », SBLGNT, NA28, texte byzantin RP, Textus Receptus) ou futur indicatif moyen <i>ktēsesthe</i> (« vous acquerrez / sauverez », WH, Treg).</dd></div><div><dt class="mot__label">NEG79</dt><dd>« par votre persévérance vous sauverez vos âmes » : la NEG79, la LSG et la S21 traduisent le futur (« vous sauverez »); la Darby (« Possédez ») et la NBS (« acquérez ») traduisent l'impératif aoriste.</dd></div><div><dt class="mot__label">Portée</dt><dd class="rangs__portee">Que le verbe soit lu comme promesse au futur (NASB suivie par MacArthur en 42-⁠259) ou comme exhortation à l'impératif, le lien théologique demeure identique : c'est la persévérance de la foi qui atteste et mène à son terme le salut éternel.</dd></div></dl></section><section class="variante"><h4 class="variante__ref">Luc 21.25</h4><dl class="rangs"><div><dt class="mot__label">Leçons</dt><dd>Génitif nominal <i>ēchous thalassēs kai salou</i> (« au bruit de la mer et des flots », SBLGNT, WH, Treg, NA28) ou participe présent féminin <i>ēchousēs thalassēs kai salou</i> (« de la mer mugissante et des flots », texte byzantin RP, Textus Receptus).</dd></div><div><dt class="mot__label">NEG79</dt><dd>« au bruit de la mer et des flots » : les cinq versions françaises rendent le même tableau de la mer rugissante semant l'angoisse parmi les nations.</dd></div><div><dt class="mot__label">Portée</dt><dd class="rangs__portee">Aucune différence interprétative entre les deux formes grammaticales (42-⁠262).</dd></div></dl></section><section class="variante"><h4 class="variante__ref">Luc 21.36</h4><dl class="rangs"><div><dt class="mot__label">Leçons</dt><dd><i>hina katischysēte ekphygein</i> (« afin que vous ayez la force d'échapper », SBLGNT, WH, Treg, NA28) ou <i>hina kataxiōthēte ekphygein</i> (« afin que vous soyez jugés dignes d'échapper », texte byzantin RP, Textus Receptus).</dd></div><div><dt class="mot__label">NEG79</dt><dd>« afin que vous ayez la force d'échapper » : la NEG79, la LSG, la S21 et la NBS suivent le texte critique <i>katischysēte</i> (également suivi par la NASB lue par MacArthur en 42-⁠265); la Darby suit le texte majoritaire (« afin que vous soyez estimés dignes »).</dd></div><div><dt class="mot__label">Portée</dt><dd class="rangs__portee">Le texte critique <i>katischysēte</i> souligne la vigueur spirituelle reçue de Dieu dans la prière vigilante pour échapper aux jugements apocalyptiques et subsister devant le Fils de l'homme (42-⁠265).</dd></div></dl></section></div><div class="grille__marge"><h3 class="marge__titre">Témoins consultés</h3><ul class="temoins" role="list"><li>grec : SBLGNT (bible.audio) et son apparat critique (sblgntapp de Luc 21, LogosBible)</li><li>grec : Nestle 1904, Westcott et Hort 1881, texte byzantin de Robinson-Pierpont 2005, Église orthodoxe grecque 1904, Tischendorf 8e édition, Textus Receptus de Scrivener 1894 et de Stephanus 1550 (Bible Hub)</li><li>interlinéaire morphologique de Bible Hub</li><li>versions françaises : NEG79, LSG, S21, Darby et NBS</li></ul><div class="encadre"><h3 class="marge__titre">Numérotation</h3><p>Trente-huit versets dans toutes les éditions grecques et versions françaises consultées. Aucun écart de numérotation avec les seize sermons de MacArthur.</p></div></div></div>
-</article>
-<div class="divider" aria-hidden="true"><span>◆</span></div>
-<article class="section reveal" id="structure">
-<header class="sec-head"><p class="kicker">Lire le texte</p><h2 class="sec-title">Structure et grammaire</h2><p class="ref">Luc 21</p></header>
-<div class="grille grille--apparat"><div class="grille__tete"><p class="lead">Le plan de la péricope, appuyé sur les marqueurs du texte, puis les observations grammaticales qui portent le sens.</p></div><div class="grille__texte"><h3 class="marge__titre">Plan de la péricope</h3><ol class="plan" role="list"><li><p class="plan__ref"><span>Luc</span> <span>21.1-⁠4</span></p><div class="plan__corps"><p class="plan__titre">La pauvre veuve au trésor du temple : dernier constat de l'exploitation religieuse avant le départ du sanctuaire</p><p class="plan__marqueur"><span class="mot__label">Marqueur</span> Transition visuelle <i>Anablepsas de eiden tous ballontas eis to gazophylakion</i> (21.1), immédiatement liée à la mention des veuves en 20.47.</p></div></li><li><p class="plan__ref"><span>Luc</span> <span>21.5-⁠7</span></p><div class="plan__corps"><p class="plan__titre">Prophétie de la ruine totale du temple d'Hérode et double question des disciples sur le moment et le signe</p><p class="plan__marqueur"><span class="mot__label">Marqueur</span> Changement de sujet <i>Kai tinōn legontōn peri tou hierou</i> (21.5) et interrogation <i>pote oun tauta estai, kai ti to sēmeion</i> (21.7).</p></div></li><li><p class="plan__ref"><span>Luc</span> <span>21.8-⁠19</span></p><div class="plan__corps"><p class="plan__titre">Caractères de l'âge intermédiaire entre les deux venues : faux messies, guerres, cataclysmes, persécutions et persévérance des croyants</p><p class="plan__marqueur"><span class="mot__label">Marqueur</span> Mise en garde <i>Blepete mē planēthēte</i> (21.8), précision chronologique <i>alla ouk eutheōs to telos</i> (21.9) et promesse finale <i>en tē hypomonē hymōn ktēsasthe tas psychas hymōn</i> (21.19).</p></div></li><li><p class="plan__ref"><span>Luc</span> <span>21.20-⁠24</span></p><div class="plan__corps"><p class="plan__titre">Encerclement de Jérusalem, jours de vengeance accomplissant les Écritures et terme des temps des nations</p><p class="plan__marqueur"><span class="mot__label">Marqueur</span> Tournant temporel spécifique <i>Hotan de idēte kykloumenēn hypo stratopedōn Ierousalēm</i> (21.20) jusqu'à <i>achri hou plērōthōsin kairoi ethnōn</i> (21.24).</p></div></li><li><p class="plan__ref"><span>Luc</span> <span>21.25-⁠28</span></p><div class="plan__corps"><p class="plan__titre">Signes cosmiques, venue visible du Fils de l'homme sur une nuée et approche de la délivrance des rachetés</p><p class="plan__marqueur"><span class="mot__label">Marqueur</span> Annonce <i>Kai esontai sēmeia en hēliō kai selēnē kai astrois</i> (21.25), apogée <i>kai tote opsontai ton Huion tou anthrōpou</i> (21.27) et double impératif d'espérance <i>anakypsate kai eparate tas kephalas hymōn</i> (21.28).</p></div></li><li><p class="plan__ref"><span>Luc</span> <span>21.29-⁠36</span></p><div class="plan__corps"><p class="plan__titre">Parabole du figuier et de tous les arbres, garantie de la parole du Christ et exhortation à veiller et prier</p><p class="plan__marqueur"><span class="mot__label">Marqueur</span> Reprise parabolique <i>Kai eipen parabolēn autois· Idete tēn sykēn kai panta ta dendra</i> (21.29) suivie des deux impératifs présents <i>Prosechete de heautois</i> (21.34) et <i>agrypneite de en panti kairō deomenoi</i> (21.36).</p></div></li><li><p class="plan__ref"><span>Luc</span> <span>21.37-⁠38</span></p><div class="plan__corps"><p class="plan__titre">Charnière narrative : dernier sommaire de l'enseignement diurne dans le temple avant la Pâque de Luc 22</p><p class="plan__marqueur"><span class="mot__label">Marqueur</span> Imparfait périphrastique <i>Ēn de tas hēmeras en tō hierō didaskōn</i> (21.37) reliant le discours eschatologique au complot pascal de 22.1-⁠2 (42-⁠266).</p></div></li></ol></div><div class="grille__marge"><h3 class="marge__titre">Observations grammaticales</h3><dl class="observations"><div><dt>Luc 21.4</dt><dd>L'antithèse repose sur deux compléments d'origine en <i>ek</i> : <i>ek tou perisseuontos autois</i> (participe présent neutre substantivé, « de ce qui leur est en surplus ») face à <i>ek tou hysterēmatos autēs panta ton bion hon eichen</i> (« de son indigence, tout le moyen de vivre qu'elle avait », imparfait <i>eichen</i> marquant sa seule ressource disponible) (42-⁠251).</dd></div><div><dt>Luc 21.18 et 21.32-⁠33</dt><dd>La double négation emphatique avec subjonctif aoriste <i>ou mē</i> revient aux moments clés d'assurance : <i>ou mē apolētai</i> (« ne périra en aucune manière », 21.18), <i>ou mē parelthē hē genea hautē</i> (« cette génération ne passera nullement », 21.32) et <i>hoi de logoi mou ou mē pareleusontai</i> (« mes paroles ne passeront absolument pas », 21.33, futur indicatif après <i>ou mē</i> dans le texte critique) : le texte scelle la fiabilité absolue des promesses du Christ (42-⁠259, 42-⁠264).</dd></div><div><dt>Luc 21.20 et 21.24</dt><dd>En 21.20, le parfait <i>ēngiken</i> (« s'est approchée, est toute proche ») suivi de l'impératif aoriste <i>gnōte</i> (« sachez, reconnaissez ») annonce une crise imminente dès que le signe paraît. En 21.24, la périphrase future <i>Ierousalēm estai patoumenē hypo ethnōn</i> (futur <i>estai</i> + participe présent passif : « sera foulée aux pieds par les nations ») décrit un état prolongé borné par <i>achri hou plērōthōsin</i> (subjonctif aoriste passif : « jusqu'à ce que soient accomplis » les temps des nations), fixant un terme divinement arrêté à la domination païenne (42-⁠260, 42-⁠261).</dd></div><div><dt>Luc 21.28</dt><dd>Au génitif absolu initial <i>archomenōn de toutōn ginesthai</i> (« quand ces choses commenceront à arriver ») répondent deux impératifs aoristes de vif redressement : <i>anakypsate kai eparate tas kephalas hymōn</i> (« redressez-vous et levez vos têtes »), motivés par <i>dioti engizei hē apolytrōsis hymōn</i> (présent indicatif d'imminence) : ce qui terrifie les nations incroyantes (21.25-⁠26) devient signal d'espérance pour les croyants (42-⁠263).</dd></div><div><dt>Luc 21.34-⁠36</dt><dd>Les impératifs présents <i>Prosechete</i> (« prenez garde », 21.34) et <i>agrypneite ... deomenoi</i> (« veillez en tout temps en priant », participe présent de manière, 21.36), joints à l'expression explicite <i>en panti kairō</i> (« en tout temps »), commandent une vigilance soutenue, orientée par la proposition finale <i>hina katischysēte ekphygein ... kai stathēnai</i> (subjonctif aoriste et infinitif aoriste passif : « afin que vous ayez la force d'échapper ... et de vous tenir debout » devant le tribunal du Fils de l'homme) (42-⁠265).</dd></div></dl></div></div>
-</article>
-<div class="divider" aria-hidden="true"><span>◆</span></div>
-<article class="section reveal" id="mots-cles">
-<header class="sec-head"><p class="kicker">Vocabulaire</p><h2 class="sec-title">Étude des mots-clés</h2><p class="ref">Cinq mots-clés</p></header>
-<p class="lead">Cinq mots portent le poids théologique du passage. Le sens vient du lexique; les versions montrent des rendus, non le sens.</p><nav class="mots-index" aria-label="Mots étudiés"><a href="#mot-1">nécessaire</a><a href="#mot-2">persévérance</a><a href="#mot-3">désolation</a><a href="#mot-4">délivrance</a><a href="#mot-5">génération</a></nav><p class="mots-legende">Traductions comparées : en relief, les versions qui s'écartent de la NEG79.</p><div class="mots-cartes"><article class="mot" id="mot-1"><header class="mot__tete"><h3 class="mot__fr">nécessaire</h3><p class="mot__translit">hysterēmatos (hysterēma)</p></header><p class="mot__sens"><span class="mot__label">Sens littéral</span>manque, déficit, indigence, dénuement</p><p class="mot__champ"><span class="mot__label">Lexique · Thayer</span>Thayer distingue deux sens pour <i>hysterēma</i> : ce qui fait défaut ou manque en général (Colossiens 1.24; 1 Thessaloniciens 3.10), et, au sujet des ressources matérielles, « la pauvreté, le besoin, le dénuement », en citant expressément Luc 21.4 et 2 Corinthiens 8.14.<span class="mot__label" style="margin-top:.9rem">Lecture retenue</span>MacArthur lit ce mot en lien étroit avec 20.47 (« qui dévorent les maisons des veuves ») et avec <i>panta ton bion</i> (« tout ce qu'elle avait pour vivre ») : loin d'approuver un don qui réduit une veuve à la famine, Jésus dénonce un système religieux rapace qui arrache son dernier moyen de subsistance à une femme indigente (42-⁠251). Cette lecture va au-delà du lexique seul par une décision contextuelle majeure qui s'appuie directement sur le sens de « dénuement » établi par Thayer.</p><ul class="mot__trad" aria-label="Traductions comparées"><li><b>S21</b> son nécessaire</li><li><b>NEG79</b> son nécessaire</li><li class="ecart"><b>Darby</b> sa pénurie</li><li><b>LSG</b> son nécessaire</li><li class="ecart"><b>NBS</b> son manque</li></ul></article><article class="mot" id="mot-2"><header class="mot__tete"><h3 class="mot__fr">persévérance</h3><p class="mot__translit">hypomonē</p></header><p class="mot__sens"><span class="mot__label">Sens littéral</span>constance ferme sous l'épreuve, endurance fidèle</p><p class="mot__champ"><span class="mot__label">Lexique · Thayer</span>Thayer définit <i>hypomonē</i> comme « fermeté, constance, endurance : dans le Nouveau Testament, le trait caractéristique de l'homme que même les plus grandes épreuves et souffrances ne détournent ni de son dessein délibéré ni de sa fidélité à la foi et à la piété », en citant explicitement Luc 8.15 et Luc 21.19.<span class="mot__label" style="margin-top:.9rem">Lecture retenue</span>MacArthur voit en Luc 21.18-⁠19 une affirmation de l'indestructibilité de la foi authentique face à la persécution et au martyre : la persévérance n'achète pas le salut, mais la foi donnée par Dieu endure jusqu'au bout et conduit le croyant à la possession plénière de la vie éternelle (42-⁠259). La lecture rejoint exactement la définition de Thayer.</p><ul class="mot__trad" aria-label="Traductions comparées"><li><b>S21</b> persévérance</li><li><b>NEG79</b> persévérance</li><li class="ecart"><b>Darby</b> patience</li><li><b>LSG</b> persévérance</li><li><b>NBS</b> persévérance</li></ul></article><article class="mot" id="mot-3"><header class="mot__tete"><h3 class="mot__fr">désolation</h3><p class="mot__translit">erēmōsis</p></header><p class="mot__sens"><span class="mot__label">Sens littéral</span>dévastation, réduction à l'état de désert, ruine</p><p class="mot__champ"><span class="mot__label">Lexique · Thayer</span>Thayer définit <i>erēmōsis</i> (de <i>erēmoō</i>, rendre désert) par « action de rendre désert, désolation », en citant ses trois uniques occurrences néotestamentaires (Matthieu 24.15; Marc 13.14; Luc 21.20) et son emploi dans la Septante pour l'hébreu <i>charebah</i> et <i>shammah</i> (ruine, dévastation prophétique, cf. Daniel 9.27).<span class="mot__label" style="margin-top:.9rem">Lecture retenue</span>MacArthur rattache <i>erēmōsis</i> en Luc 21.20 à l'« abomination de la désolation » de Daniel 9.27 / Matthieu 24.15 : bien que Jérusalem ait connu des sièges destructeurs dans l'histoire (notamment en 70 apr. J.-C.), il y voit l'annonce de la dévastation eschatologique de la Grande Tribulation au milieu de la soixante-dixième semaine de Daniel (42-⁠260, 42-⁠261). Le rapprochement eschatologique avec Daniel est une décision d'interprétation que le lexique autorise sans la trancher seul.</p><ul class="mot__trad" aria-label="Traductions comparées"><li class="ecart"><b>S21</b> destruction</li><li><b>NEG79</b> désolation</li><li><b>Darby</b> désolation</li><li><b>LSG</b> désolation</li><li class="ecart"><b>NBS</b> dévastation</li></ul></article><article class="mot" id="mot-4"><header class="mot__tete"><h3 class="mot__fr">délivrance</h3><p class="mot__translit">apolytrōsis</p></header><p class="mot__sens"><span class="mot__label">Sens littéral</span>libération moyennant rançon, rachat, délivrance finale</p><p class="mot__champ"><span class="mot__label">Lexique · Thayer</span>Thayer définit <i>apolytrōsis</i> comme « une libération opérée par le paiement d'une rançon; rédemption, délivrance », employé au sens spirituel pour le rachat accompli par la mort de Christ (Romains 3.24; Éphésiens 1.7) et pour son achèvement eschatologique (Romains 8.23; Éphésiens 4.30), en citant expressément Luc 21.28 : « délivrance de la haine et des persécutions des ennemis par le retour de Christ du ciel ».<span class="mot__label" style="margin-top:.9rem">Lecture retenue</span>MacArthur reprend exactement ce sens eschatologique : lorsque les signes cosmiques de la fin de la tribulation éclatent, les rachetés lèvent la tête parce que le retour physique du Christ consomme leur délivrance, achève leur glorification et instaure son royaume (42-⁠263). La lecture concorde pleinement avec Thayer.</p><ul class="mot__trad" aria-label="Traductions comparées"><li><b>S21</b> délivrance</li><li><b>NEG79</b> délivrance</li><li class="ecart"><b>Darby</b> rédemption</li><li><b>LSG</b> délivrance</li><li class="ecart"><b>NBS</b> rédemption</li></ul></article><article class="mot" id="mot-5"><header class="mot__tete"><h3 class="mot__fr">génération</h3><p class="mot__translit">genea</p></header><p class="mot__sens"><span class="mot__label">Sens littéral</span>ensemble des contemporains vivant à une même époque, lignée</p><p class="mot__champ"><span class="mot__label">Lexique · Thayer</span>Thayer recense quatre sens : 1) naissance ou origine; 2) lignée, race ou catégorie d'hommes partageant un même caractère (souvent moralement pervers, Luc 9.41; 16.8); 3) l'ensemble des contemporains vivant à une même époque (citant Matthieu 24.34 et Marc 13.30, parallèles directs de Luc 21.32); 4) un âge ou une période d'environ trente à trente-trois ans.<span class="mot__label" style="margin-top:.9rem">Lecture retenue</span>MacArthur examine et écarte plusieurs lectures courantes (les apôtres du premier siècle, la destruction de 70 apr. J.-C., la race juive en général, ou la génération de 1948) pour retenir le troisième sens de Thayer appliqué au contexte prophétique immédiat (21.25-⁠31) : « la génération vivante qui voit ces choses verra le Fils de l'homme revenir » en un bref laps de temps (42-⁠264, trad.). Le sens du mot suit Thayer; l'identification de son référent (« cette génération » = celle de la tribulation) est une décision d'interprétation contextuelle.</p><ul class="mot__trad" aria-label="Traductions comparées"><li><b>S21</b> génération</li><li><b>NEG79</b> génération</li><li><b>Darby</b> génération</li><li><b>LSG</b> génération</li><li><b>NBS</b> génération</li></ul></article></div>
-</article>
-<div class="divider" aria-hidden="true"><span>◆</span></div>
-<article class="section reveal" id="commentateurs">
-<header class="sec-head"><p class="kicker">Perspective MacArthur</p><h2 class="sec-title">Apports des commentateurs</h2><p class="ref">Luc 21</p></header>
-<div class="grille"><div class="grille__tete"><p class="lead">Dans ses seize sermons sur Luc 21 (42-⁠251 à 42-⁠266), John MacArthur expose ce chapitre comme la clôture judiciaire du ministère public de Jésus dans le temple et l'enseignement le plus détaillé du Seigneur dans Luc sur la marche de l'histoire jusqu'à son retour physique et glorieux : depuis la dénonciation d'un système religieux qui dépouille les pauvres jusqu'à l'exhortation à veiller en priant devant le Fils de l'homme.</p></div><aside class="grille__marge grille__marge--collante"><nav class="sommaire" aria-label="Dans cette section"><p class="sommaire__titre">Dans cette section</p><ol><li><a href="#t1-luc-21-1-4-l-exploitation-de-la-pauvre-veuve-prelude-au-jugement-du-temple"><span class="sommaire__ref">Luc 21.1-⁠4</span><span class="sommaire__lib">L'exploitation de la pauvre veuve, prélude au jugement du temple</span></a></li><li><a href="#t2-luc-21-5-19-ruine-du-temple-et-signes-generaux-entre-les-deux-venues"><span class="sommaire__ref">Luc 21.5-⁠19</span><span class="sommaire__lib">Ruine du temple et signes généraux entre les deux venues</span></a></li><li><a href="#t3-luc-21-29-38-la-generation-finale-la-vigilance-et-la-charniere-vers-la-croix"><span class="sommaire__ref">Luc 21.29-⁠38</span><span class="sommaire__lib">La génération finale, la vigilance et la charnière vers la croix</span></a></li></ol></nav><details class="sources"><summary><span class="sources__niveau">Niveau 1</span>Sources de l'exposition : 16 sermons Grace to You</summary><div class="sources__corps"><p>Niveau 1 : seize sermons expositifs de la série Grace to You sur Luc 21 (42-⁠251 à 42-⁠266, septembre 2007 à janvier 2008) et introduction de la MacArthur Study Bible</p><div class="table-wrap"><table class="mots"><thead><tr><th scope="col">Code</th><th scope="col">Sermon</th><th scope="col">Passage</th></tr></thead><tbody><tr><th scope="row"><span class="mot-fr">42-251</span></th><td><a href="https://www.gty.org/sermons/42-251" target="_blank" rel="noopener">Abusing the Poor</a></td><td>Lc 21.1-⁠4</td></tr><tr><th scope="row"><span class="mot-fr">42-252</span></th><td><a href="https://www.gty.org/sermons/42-252" target="_blank" rel="noopener">Jesus’ Description of the Temple’s Destruction</a></td><td>Lc 21.5-⁠7</td></tr><tr><th scope="row"><span class="mot-fr">42-253</span></th><td><a href="https://www.gty.org/sermons/42-253" target="_blank" rel="noopener">The Trinitarian Testimony of Jesus’ Coming</a></td><td>Lc 21.8</td></tr><tr><th scope="row"><span class="mot-fr">42-254</span></th><td><a href="https://www.gty.org/sermons/42-254" target="_blank" rel="noopener">God’s Plan Demands Christ’s Return, Part 1</a></td><td>Lc 21.8</td></tr><tr><th scope="row"><span class="mot-fr">42-255</span></th><td><a href="https://www.gty.org/sermons/42-255" target="_blank" rel="noopener">God’s Plan Demands Christ’s Return, Part 2</a></td><td>Lc 21.25-⁠28</td></tr><tr><th scope="row"><span class="mot-fr">42-256</span></th><td><a href="https://www.gty.org/sermons/42-256" target="_blank" rel="noopener">The World in Conflict and Distress</a></td><td>Lc 21.9-⁠11</td></tr><tr><th scope="row"><span class="mot-fr">42-257</span></th><td><a href="https://www.gty.org/sermons/42-257" target="_blank" rel="noopener">The Persecution and Endurance of Christians, Part 1</a></td><td>Lc 21.12-⁠19</td></tr><tr><th scope="row"><span class="mot-fr">42-258</span></th><td><a href="https://www.gty.org/sermons/42-258" target="_blank" rel="noopener">The Persecution and Endurance of Christians, Part 2</a></td><td>Lc 21.12-⁠19</td></tr><tr><th scope="row"><span class="mot-fr">42-259</span></th><td><a href="https://www.gty.org/sermons/42-259" target="_blank" rel="noopener">The Undying Faith of Christians Facing Death</a></td><td>Lc 21.18-⁠19</td></tr><tr><th scope="row"><span class="mot-fr">42-260</span></th><td><a href="https://www.gty.org/sermons/42-260" target="_blank" rel="noopener">The Terrors of the Great Tribulation, Part 1</a></td><td>Lc 21.20-⁠24</td></tr><tr><th scope="row"><span class="mot-fr">42-261</span></th><td><a href="https://www.gty.org/sermons/42-261" target="_blank" rel="noopener">The Terrors of the Great Tribulation, Part 2</a></td><td>Lc 21.20-⁠24</td></tr><tr><th scope="row"><span class="mot-fr">42-262</span></th><td><a href="https://www.gty.org/sermons/42-262" target="_blank" rel="noopener">Celestial Signs of the Coming Savior</a></td><td>Lc 21.25-⁠26</td></tr><tr><th scope="row"><span class="mot-fr">42-263</span></th><td><a href="https://www.gty.org/sermons/42-263" target="_blank" rel="noopener">The Shocking Sign of the Son Himself</a></td><td>Lc 21.25-⁠28</td></tr><tr><th scope="row"><span class="mot-fr">42-264</span></th><td><a href="https://www.gty.org/sermons/42-264" target="_blank" rel="noopener">The Final Generation of the Future Judgment</a></td><td>Lc 21.29-⁠33</td></tr><tr><th scope="row"><span class="mot-fr">42-265</span></th><td><a href="https://www.gty.org/sermons/42-265" target="_blank" rel="noopener">The Believer’s Gift to Christ</a></td><td>Lc 21.34-⁠36</td></tr><tr><th scope="row"><span class="mot-fr">42-266</span></th><td><a href="https://www.gty.org/sermons/42-266" target="_blank" rel="noopener">God’s Preparation for Christ’s Cross</a></td><td>Lc 21.37-⁠22.2</td></tr></tbody></table></div></div></details></aside><div class="grille__texte"><div class="body"><h3 class="intertitre" id="t1-luc-21-1-4-l-exploitation-de-la-pauvre-veuve-prelude-au-jugement-du-temple"><span class="intertitre__ref">Luc 21.1-⁠4</span>L'exploitation de la pauvre veuve, prélude au jugement du temple</h3><p>MacArthur prend explicitement le contre-pied de la lecture populaire faisant de la pauvre veuve un modèle de don sacrificiel : aucune parole de louange ni aucun commandement d'imitation ne figure dans le texte, et Dieu n'ordonne jamais à une veuve indigente de verser sa dernière bouchée de pain à une institution corrompue (42-⁠251). Placé sans rupture entre la condamnation des scribes « qui dévorent les maisons des veuves » (20.47) et l'annonce de la démolition du temple (21.5-⁠6), cet épisode illustre au contraire la rapacité d'un judaïsme apostasié qui enseignait que les aumônes achètent le salut et soutirait jusqu'aux deux derniers <i>lepta</i> d'une veuve démunie au lieu de la secourir selon la Loi (Exode 22.22; Deutéronome 10.18) (42-⁠251).</p><h3 class="intertitre" id="t2-luc-21-5-19-ruine-du-temple-et-signes-generaux-entre-les-deux-venues"><span class="intertitre__ref">Luc 21.5-⁠19</span>Ruine du temple et signes généraux entre les deux venues</h3><p>En quittant le temple le mercredi soir, Jésus stupéfie ses disciples en annonçant que pas une pierre ne restera sur une autre de ce splendide édifice hérodien, parole littéralement accomplie par les légions de Titus en août 70 apr. J.-C. (42-⁠252). Face à leur question sur la fin des temps, Jésus dévoile d'abord le plan divin attesté par le témoignage unanime du Père, du Fils et du Saint-Esprit (42-⁠253 à 42-⁠255) : le royaume glorieux ne viendra pas immédiatement (21.9), et tout l'intervalle entre ses deux venues sera marqué par trois réalités croissantes : les <i>séductions</i> de faux messies (21.8), les <i>désastres</i> faits de guerres, de révolutions, de tremblements de terre, de famines et de pestes (21.9-⁠11; 42-⁠256) et la <i>détresse de la persécution</i>, d'abord juive devant les synagogues jusqu'en 70 apr. J.-C., puis païenne devant les rois et les gouverneurs (21.12-⁠17; 42-⁠257, 42-⁠258). Pourtant, la persécution sert providentiellement à répandre le témoignage de l'Évangile (21.13-⁠15), et les versets 18-⁠19 assurent aux croyants que, même au cœur du martyre, « pas un cheveu de votre tête ne se perdra » au sens spirituel et éternel : la foi salvatrice donnée par Dieu persévère jusqu'au bout (42-⁠259).</p><p class="p-cle"><b>Luc 21.20-⁠28 · La grande tribulation, les temps des nations et le retour du Fils de l'homme</b></p><p>MacArthur interprète 21.20-⁠24 dans un cadre prémillénariste dispensationaliste rigoureux : si le siège romain de 70 apr. J.-C. (comme jadis Antiochus Épiphane en 168 av. J.-C.) offre un avant-goût historique, les « jours de vengeance, pour l'accomplissement de tout ce qui est écrit » (21.22) visent avant tout la crise finale de la Grande Tribulation, déclenchée au milieu de la soixante-dixième semaine de Daniel par l'abomination de la désolation (Daniel 9.27; 12.1, 11; Matthieu 24.15) et mettant un terme aux « temps des nations » ouverts en 586 av. J.-C. (21.24; 42-⁠260, 42-⁠261). À l'issue de cette tribulation survient un obscurcissement cosmique qui plonge les nations dans la terreur (21.25-⁠26), suivi de l'apparition physique, visible et glorieuse du Fils de l'homme sur une nuée (Daniel 7.13; Actes 1.9-⁠11; Apocalypse 1.7) : le « signe du Fils de l'homme » est le Fils lui-même, venant juger les impies et consommer la délivrance (<i>apolytrōsis</i>) de son peuple (21.27-⁠28; 42-⁠262, 42-⁠263).</p><h3 class="intertitre" id="t3-luc-21-29-38-la-generation-finale-la-vigilance-et-la-charniere-vers-la-croix"><span class="intertitre__ref">Luc 21.29-⁠38</span>La génération finale, la vigilance et la charnière vers la croix</h3><p>Par la parabole du figuier « et tous les arbres » (21.29-⁠31), Jésus enseigne que l'apparition de ces signes précis annonce l'imminence absolue du royaume; « cette génération » (21.32) désigne donc la génération finale qui sera témoin de la tribulation et verra s'accomplir tous ces événements avant de passer, garantie par l'indestructibilité des paroles du Christ (21.33; 42-⁠264). MacArthur synthétise l'exhortation de 21.34-⁠36 en deux dispositions qui honorent le Seigneur : une <i>anticipation vigilante</i> qui refuse l'engourdissement moral des excès et des soucis terrestres (<i>kraipalē</i>, 21.34), et une <i>prière persévérante</i> demandant à Dieu la force d'échapper aux jugements à venir et de paraître debout devant le Fils de l'homme (21.36; 42-⁠265). Enfin, dans le sermon charnière 42-⁠266 (21.37-⁠22.2), il montre comment le sommaire de 21.37-⁠38 clôt le ministère public dans le temple et bascule immédiatement vers la souveraine préparation de Dieu pour la croix pascale en Luc 22.</p></div><p class="marge__titre">Indices du texte</p><ul class="points"><li><b>Luc 20.47 et 21.1-⁠6.</b> La juxtaposition immédiate entre les scribes « qui dévorent les maisons des veuves » (20.47), la pauvre veuve jetant « tout ce qu'elle avait pour vivre » dans le tronc (21.4) et la sentence de ruine totale du temple (21.5-⁠6) appuie la lecture judiciaire de l'épisode.</li><li><b>Luc 21.9, 12.</b> Les marqueurs chronologiques « mais ce ne sera pas encore la fin » (21.9) et « mais, avant tout cela, on mettra la main sur vous » (21.12) distinguent explicitement les réalités prolongées de l'âge intermédiaire de la consommation finale.</li><li><b>Luc 21.16, 18-⁠19.</b> La coexistence, à deux versets d'intervalle, de l'annonce du martyre (« ils feront mourir plusieurs d'entre vous », 21.16) et de la promesse proverbiale (« il ne se perdra pas un de vos cheveux », 21.18) démontre que la sauvegarde promise est spirituelle et éternelle, liée à la persévérance (21.19).</li><li><b>Luc 21.22, 24, 27.</b> L'expression « afin que tout ce qui est écrit s'accomplisse » (21.22), la borne temporelle « jusqu'à ce que les temps des nations soient accomplis » (21.24) et l'apparition du Fils de l'homme sur une nuée (21.27, Daniel 7.13) ancrent la section dans un horizon prophétique culminant à la seconde venue.</li><li><b>Luc 21.29, 32-⁠33.</b> L'ajout lucanien « et tous les arbres » (21.29) généralise l'image saisonnière au-delà d'un simple symbole national du figuier, tandis que la double négation <i>ou mē</i> (21.32-⁠33) lie l'accomplissement complet à l'infaillibilité de la Parole de Christ.</li><li><b>Luc 21.37-⁠38 et 22.1-⁠2.</b> L'imparfait périphrastique résumant l'enseignement quotidien au temple et les nuits sur le mont des Oliviers (21.37-⁠38) sert de charnière narrative préparant l'approche de la Pâque et le complot des chefs (22.1-⁠2).</li></ul></div></div>
-</article>
-<div class="divider" aria-hidden="true"><span>◆</span></div>
-<article class="section reveal" id="renvois">
-<header class="sec-head"><p class="kicker">Échos bibliques</p><h2 class="sec-title">Renvois et passages parallèles</h2><p class="ref">Sept passages</p></header>
-<p class="lead">Sept passages éclairent le texte.</p><div class="renvois"><article class="renvoi"><div class="renvoi__head"><span class="renvoi__ref">Matthieu 24.1-⁠51; Marc 13.1-⁠37</span><span class="renvoi__tag">Parallèle direct</span></div><p class="renvoi__desc">Les discours synoptiques du mont des Oliviers éclairent Luc 21 en précisant l'identité des quatre disciples interrogateurs (Marc 13.3), le lien explicite avec l'abomination de la désolation de Daniel (Matthieu 24.15) et l'enchaînement « aussitôt après ces jours de détresse » avant les signes cosmiques (Matthieu 24.29) (42-⁠257, 42-⁠260, 42-⁠262).</p></article><article class="renvoi"><div class="renvoi__head"><span class="renvoi__ref">Daniel 7.13-⁠14</span><span class="renvoi__tag">Citation ou allusion</span></div><p class="renvoi__desc">Luc 21.27 reprend la vision araméenne et grecque (Septante et Théodotion : <i>epi tōn nephelōn tou ouranou hōs huios anthrōpou erchomenos</i>) de Daniel 7.13-⁠14 en la concentrant sur la venue visible du Fils de l'homme « sur une nuée avec puissance et une grande gloire » pour recevoir le règne universel (42-⁠263).</p></article><article class="renvoi"><div class="renvoi__head"><span class="renvoi__ref">Daniel 9.26-⁠27; 12.1, 11</span><span class="renvoi__tag">Citation ou allusion</span></div><p class="renvoi__desc">L'annonce de la « désolation » (<i>erēmōsis</i>, 21.20) et des jours de détresse accomplissant les Écritures (21.22-⁠23) fait allusion à l'hébreu massorétique et à la Septante/Théodotion de Daniel 9.27 et 12.1, 11 (<i>bdelygma erēmōseōs</i>), annonçant la crise finale qui précède le salut d'Israël (42-⁠260, 42-⁠261).</p></article><article class="renvoi"><div class="renvoi__head"><span class="renvoi__ref">Ésaïe 13.10; Joël 2.30-⁠31; 3.15</span><span class="renvoi__tag">Arrière-plan AT</span></div><p class="renvoi__desc">L'obscurcissement du soleil, de la lune et des étoiles ainsi que l'ébranlement des puissances célestes en Luc 21.25-⁠26 reprennent le langage prophétique constant du Jour de l'Éternel qui précède le jugement des nations (42-⁠254, 42-⁠262).</p></article><article class="renvoi"><div class="renvoi__head"><span class="renvoi__ref">Actes 1.9-⁠11; Apocalypse 1.7</span><span class="renvoi__tag">Lien thématique</span></div><p class="renvoi__desc">Luc lui-même relie l'ascension du Christ dans une nuée depuis le mont des Oliviers à la promesse angélique qu'il reviendra « de la même manière », ce que confirme Apocalypse 1.7 : « Voici, il vient avec les nuées. Et tout œil le verra » (42-⁠262, 42-⁠263).</p></article><article class="renvoi"><div class="renvoi__head"><span class="renvoi__ref">1 Samuel 14.45; Actes 27.34</span><span class="renvoi__tag">Lien thématique</span></div><p class="renvoi__desc">Le proverbe biblique « il ne se perdra pas un de vos cheveux » (21.18) se retrouve de l'Ancien Testament jusqu'au récit lucanien du naufrage de Paul (Actes 27.34) comme image de protection souveraine, appliquée ici à la préservation spirituelle des croyants jusque dans le martyre (42-⁠259).</p></article><article class="renvoi"><div class="renvoi__head"><span class="renvoi__ref">Romains 8.35-⁠39; 1 Thessaloniciens 5.1-⁠11</span><span class="renvoi__tag">Lien thématique</span></div><p class="renvoi__desc">Paul développe les deux pôles pastoraux de Luc 21 : rien, pas même la persécution ou l'épée, ne peut séparer les élus de l'amour de Christ (Romains 8.35-⁠39; cf. 21.18-⁠19), et les fils de la lumière doivent veiller et rester sobres afin que ce jour ne les surprenne pas comme un filet (1 Thessaloniciens 5.2-⁠8; cf. 21.34-⁠36) (42-⁠259, 42-⁠265).</p></article></div>
-</article>
-<div class="divider" aria-hidden="true"><span>◆</span></div>
-<article class="section reveal" id="themes">
-<header class="sec-head"><p class="kicker">Doctrine</p><h2 class="sec-title">Thèmes théologiques</h2><p class="ref">Quatre axes</p></header>
-<p class="lead">Pour chaque thème, ce que le texte affirme, puis ce qu'il demande à l'assemblée.</p><div class="themes"><section class="theme"><h3 class="theme__title">Le jugement de Dieu sur la fausse religion qui exploite les vulnérables</h3><div class="theme__grid"><div class="theme__part"><p class="theme__label">Dans le texte</p><p>Jésus observe une pauvre veuve jeter dans le tronc « de son nécessaire, tout ce qu'elle avait pour vivre » (21.2-⁠4), puis déclare au sujet des belles pierres et des offrandes du temple qu'« il ne restera pas pierre sur pierre qui ne soit renversée » (21.5-⁠6).</p></div><div class="theme__part"><p class="theme__label">Ancrage doctrinal</p><p>MacArthur enseigne que Dieu condamne impitoyablement tout système religieux hypocrite qui enrichit ses dirigeants en dépouillant les faibles au lieu de refléter la miséricorde de sa Loi : la destruction historique du temple en 70 apr. J.-C. scelle ce verdict divin sur le judaïsme apostasié (42-⁠251, 42-⁠252). Rattachement : théologie propre (sainteté et justice de Dieu) et ecclésiologie (intégrité de la gestion financière et soin des faibles) dans <i>Biblical Doctrine</i>.</p></div><div class="theme__part"><p class="theme__label">Révélation progressive</p><p>Les prophètes de l'Ancien Testament (Ésaïe 1.11-⁠17; Michée 3.11-⁠12) avaient déjà annoncé que la corruption religieuse et l'oppression des veuves attireraient la ruine sur Sion; Jésus prononce ici la sentence finale sur le second temple, avant que Jacques 1.27 ne rappelle que la religion pure protège les orphelins et les veuves (42-⁠251, 42-⁠252).</p></div><div class="theme__part theme__part--app"><p class="theme__label">Pour votre assemblée</p><p>L'Église doit examiner ses pratiques d'offrande et d'enseignement financier à la lumière de la grâce : jamais la prédication ne doit manipuler les démunis par des promesses mercantiles, mais la communauté doit au contraire pourvoir aux besoins de ses membres vulnérables (42-⁠251).</p></div></div></section><section class="theme"><h3 class="theme__title">La souveraineté du Christ sur l'histoire et la préservation des croyants persécutés</h3><div class="theme__grid"><div class="theme__part"><p class="theme__label">Dans le texte</p><p>Avant la fin surgiront faux christs, guerres, soulèvements, tremblements de terre, famines, pestes et persécutions à cause du nom de Jésus, mais cela fournira l'occasion de rendre témoignage, Christ donnera une bouche et une sagesse irrésistibles, « il ne se perdra pas un de vos cheveux », et par leur persévérance les disciples sauveront leurs âmes (21.8-⁠19).</p></div><div class="theme__part"><p class="theme__label">Ancrage doctrinal</p><p>MacArthur expose ici la providence souveraine de Dieu au cœur d'un monde déchu qui va en s'aggravant, ainsi que la sécurité éternelle et la persévérance des saints : si Dieu permet le martyre physique de ses témoins pour répandre l'Évangile, la foi qu'il a lui-même donnée ne peut être détruite et garde les croyants pour la gloire (42-⁠256 à 42-⁠259). Rattachement : providence divine et sotériologie (persévérance des saints) dans <i>Biblical Doctrine</i>.</p></div><div class="theme__part"><p class="theme__label">Révélation progressive</p><p>Annoncée dès les béatitudes de Luc 6.22-⁠23, cette promesse s'accomplit aussitôt dans la hardiesse des apôtres devant le sanhédrin et les gouverneurs dans les Actes (4.8-⁠14; 6.10; 26), puis trouve son fondement doctrinal dans l'assurance inébranlable de Romains 8.31-⁠39 et 1 Pierre 1.5 (42-⁠257 à 42-⁠259).</p></div><div class="theme__part theme__part--app"><p class="theme__label">Pour votre assemblée</p><p>Les croyants ne doivent ni céder à la panique devant les crises géopolitiques ni espérer une christianisation progressive du monde présent, mais demeurer des témoins courageux, assurés que Christ garde leurs âmes en toute sécurité (42-⁠256, 42-⁠259).</p></div></div></section><section class="theme"><h3 class="theme__title">L'accomplissement littéral des prophéties et le retour glorieux du Fils de l'homme</h3><div class="theme__grid"><div class="theme__part"><p class="theme__label">Dans le texte</p><p>Après les jours de vengeance accomplissant tout ce qui est écrit et la fin des temps des nations (21.20-⁠24), des signes paraîtront dans le soleil, la lune et les étoiles, puis on verra « le Fils de l'homme venant sur une nuée avec puissance et une grande gloire », signal que la délivrance des croyants approche, garanti par des paroles qui ne passeront point (21.25-⁠33).</p></div><div class="theme__part"><p class="theme__label">Ancrage doctrinal</p><p>MacArthur défend le prémillénarisme dispensationaliste fondé sur une herméneutique littérale et cohérente : après l'enlèvement de l'Église, la soixante-dixième semaine de Daniel et la Grande Tribulation précèdent le retour physique, visible et glorieux du Christ pour juger les nations, restaurer Israël et établir son royaume terrestre (42-⁠253 à 42-⁠255, 42-⁠260 à 42-⁠264). Rattachement : eschatologie (grande tribulation, seconde venue corporelle du Christ et fidélité des promesses à Israël) et bibliologie (infaillibilité de la Parole) dans <i>Biblical Doctrine</i>.</p></div><div class="theme__part"><p class="theme__label">Révélation progressive</p><p>S'appuyant sur Daniel 7.13, Daniel 9.27 et les prophètes du Jour de l'Éternel, Jésus rassemble ici l'eschatologie biblique que préciseront Paul (2 Thessaloniciens 1-⁠2) et l'Apocalypse (chapitres 6 à 19) dans la vision détaillée des jugements et du retour du Roi des rois (42-⁠261 à 42-⁠263).</p></div><div class="theme__part theme__part--app"><p class="theme__label">Pour votre assemblée</p><p>La certitude absolue de la Parole de Christ (« mes paroles ne passeront point », 21.33) nourrit une espérance ferme et lucide, qui pousse les chrétiens à lever la tête sans céder aux spéculations chronologiques ni aux faux prophètes (42-⁠263, 42-⁠264).</p></div></div></section><section class="theme"><h3 class="theme__title">La vigilance sobre et la prière en vue du tribunal du Fils de l'homme</h3><div class="theme__grid"><div class="theme__part"><p class="theme__label">Dans le texte</p><p>Jésus avertit ses disciples de prendre garde que leurs cœurs ne s'appesantissent par les excès du manger et du boire et par les soucis de la vie afin que ce jour ne les surprenne comme un filet, et leur ordonne de veiller et de prier en tout temps pour avoir la force d'échapper aux jugements à venir et paraître debout devant le Fils de l'homme (21.34-⁠36).</p></div><div class="theme__part"><p class="theme__label">Ancrage doctrinal</p><p>MacArthur montre que l'eschatologie biblique n'alimente jamais une curiosité stérile mais commande la sanctification pratique : la vigilance spirituelle, la séparation des excès du monde et la prière dépendante caractérisent les vrais croyants qui subsisteront par grâce devant le Fils de l'homme (42-⁠265). Rattachement : sanctification progressive et eschatologie pratique dans <i>Biblical Doctrine</i>.</p></div><div class="theme__part"><p class="theme__label">Révélation progressive</p><p>Cet appel prolonge les paraboles lucaniennes de vigilance (Luc 12.35-⁠48; 17.26-⁠37) et se répercute dans toutes les épîtres du Nouveau Testament, où l'attente de la bienheureuse espérance enseigne à renoncer à l'impiété et aux convoitises mondaines (Tite 2.11-⁠13; 2 Pierre 3.11-⁠14) (42-⁠265).</p></div><div class="theme__part theme__part--app"><p class="theme__label">Pour votre assemblée</p><p>La préparation authentique au retour du Seigneur se vérifie dès aujourd'hui dans la sobriété du cœur, la maîtrise des soucis matériels et une vie de prière constante enracinée dans la grâce de Christ (42-⁠265).</p></div></div></section></div>
-</article>
-<div class="divider" aria-hidden="true"><span>◆</span></div>
-<article class="section section--conclusion reveal" id="reflexion">
-<header class="sec-head"><p class="kicker">Vers la chaire</p><h2 class="sec-title">Pistes de réflexion</h2><p class="ref">Cinq questions</p></header>
-<p class="lead">Non des réponses toutes faites, mais les tensions que la prédication devra tenir.</p><ol class="questions"><li>En prêchant sur la pauvre veuve (21.1-⁠4), êtes-vous prêt à confronter l'interprétation traditionnelle sur le don sacrificiel en montrant le lien direct entre 20.47 (« dévorent les maisons des veuves »), 21.4 (« tout ce qu'elle avait pour vivre ») et 21.5-⁠6 (la ruine du temple) (42-⁠251)?</li><li>Comment équilibrer fidèlement dans le même sermon le réalisme sombre de Jésus sur la marche du monde (séductions, guerres, catastrophes, persécutions, 21.8-⁠17) et la sérénité inébranlable fondée sur « ne soyez pas épouvantés » (21.9) et « il ne se perdra pas un de vos cheveux » (21.18)?</li><li>En 21.16-⁠19, Jésus annonce à la fois que certains disciples seront mis à mort et que pas un de leurs cheveux ne se perdra. Comment cette tension corrige-t-elle les promesses modernes de prospérité ou de protection physique absolue?</li><li>Comment exposer Luc 21.20-⁠24 avec clarté en distinguant ce que la chute historique de Jérusalem en 70 apr. J.-C. a illustré de ce qui demeure en attente d'accomplissement total à la fin des « temps des nations » (21.22, 24; 42-⁠260, 42-⁠261)?</li><li>À quoi ressemble concrètement un cœur « appesanti par les excès du manger et du boire, et par les soucis de la vie » (21.34) dans le quotidien confortable de votre assemblée, et comment l'appel à veiller et prier (21.36) évite-t-il le moralisme pour s'ancrer dans la grâce qui donne la force de subsister devant le Fils de l'homme?</li></ol>
-</article>
+  <main class="ev-main" id="contenu" tabindex="-1">
+    <section class="hero" id="hero">
+      <p class="hero__kicker">Recherche · <span class="nw">Luc 21</span></p>
+      <h1 class="hero__title">De la ruine du temple au retour glorieux du Fils de l'homme</h1>
+      <p class="hero__verse"><span class="q">«</span> Alors on verra le Fils de l’homme venant sur une nuée avec puissance et une grande gloire. <span class="q">»</span></p>
+      <p class="hero__ref">Luc 21.27 · NEG79</p>
+      <p class="hero__meta">Recherche exégétique · 4 décembre 2026 · André-Guy Bruneau</p>
+      <div class="hero__actions">
+        <a class="ev-btn ev-btn--primary ev-btn--compact" href="#contexte">Commencer la lecture</a>
+        <a class="ev-btn ev-btn--compact" href="../index.html">Portail de Luc</a>
+        <a class="ev-btn ev-btn--compact" href="Recherche-MacArthur-Luc-21.pdf" target="_blank" rel="noopener">Version PDF</a>
+        <a class="ev-btn ev-btn--compact" href="Recherche-MacArthur-Luc-21.md">Markdown</a>
+      </div>
+    </section>
 
-</main>
+<article class="section" id="contexte" tabindex="-1">
+  <header class="sec-head">
+    <p class="kicker"><span class="sec-num">01</span>Le passage</p>
+    <h2 class="sec-title">Contexte du passage</h2>
+    <p class="ref">Luc 21</p>
+  </header>
+  <p class="lead">Luc 21 achève le ministère public de Jésus à Jérusalem, le mercredi soir de la Semaine de la Passion selon la chronologie suivie par MacArthur (42-⁠251, 42-⁠252, 42-⁠266). Après un dernier regard posé dans le temple sur une pauvre veuve dépouillée de son dernier sou par un système religieux corrompu (21.1-⁠4), Jésus quitte définitivement le sanctuaire, en annonce la ruine complète (21.5-⁠6) et livre à ses disciples sur le mont des Oliviers son grand discours prophétique sur l'intervalle entre ses deux venues, la grande tribulation, le retour visible du Fils de l'homme et la vigilance requise des croyants (21.7-⁠36), avant un sommaire de transition vers la Pâque (21.37-⁠38).</p><details class="ev-passage-box" data-view="flow">
+  <summary>
+    <span class="ev-passage-box__ref">Texte du passage · Luc 21.1-38</span>
+    <span class="ev-passage-box__meta">38 versets · NEG79</span>
+  </summary>
+  <div class="ev-passage-box__body">
+    <div class="ev-passage-box__tools" role="group" aria-label="Mode d'affichage des versets">
+      <button class="ev-chip" type="button" data-ev-passage-view="flow" aria-pressed="true">Lecture continue</button>
+      <button class="ev-chip" type="button" data-ev-passage-view="list" aria-pressed="false">Verset par verset</button>
+    </div>
+    <div class="ev-passage-box__scroll" tabindex="0" aria-label="Texte biblique du passage">
+      <p class="ev-passage__flow"><span class="ev-passage__v"><sup class="ev-vnum">1</sup>Jésus, ayant levé les yeux, vit les riches qui mettaient leurs offrandes dans le tronc.</span><span class="ev-passage__v"><sup class="ev-vnum">2</sup>Il vit aussi une pauvre veuve, qui y mettait deux petites pièces.</span><span class="ev-passage__v"><sup class="ev-vnum">3</sup>Et il dit: Je vous le dis en vérité, cette pauvre veuve a mis plus que tous les autres;</span><span class="ev-passage__v"><sup class="ev-vnum">4</sup>car c’est de leur superflu que tous ceux-là ont mis des offrandes dans le tronc, mais elle a mis de son nécessaire, tout ce qu’elle avait pour vivre.</span><span class="ev-passage__v"><sup class="ev-vnum">5</sup>Comme quelques-uns parlaient des belles pierres et des objets apportés en offrande qui faisaient l’ornement du temple, Jésus dit:</span><span class="ev-passage__v"><sup class="ev-vnum">6</sup>Les jours viendront où, de ce que vous voyez, il ne restera pas pierre sur pierre qui ne soit renversée.</span><span class="ev-passage__v"><sup class="ev-vnum">7</sup>Ils lui demandèrent: Maître, quand donc cela arrivera-t-il, et à quel signe connaîtra-t-on que ces choses vont arriver?</span><span class="ev-passage__v"><sup class="ev-vnum">8</sup>Jésus répondit: Prenez garde que vous ne soyez séduits. Car plusieurs viendront en mon nom, disant: C’est moi, et le temps approche. Ne les suivez pas.</span><span class="ev-passage__v"><sup class="ev-vnum">9</sup>Quand vous entendrez parler de guerres et de soulèvements, ne soyez pas effrayés, car il faut que ces choses arrivent premièrement. Mais ce ne sera pas encore la fin.</span><span class="ev-passage__v"><sup class="ev-vnum">10</sup>Alors il leur dit: Une nation s’élèvera contre une nation, et un royaume contre un royaume;</span><span class="ev-passage__v"><sup class="ev-vnum">11</sup>il y aura de grands tremblements de terre, et, en divers lieux, des pestes et des famines; il y aura des phénomènes terribles, et de grands signes dans le ciel.</span><span class="ev-passage__v"><sup class="ev-vnum">12</sup>Mais, avant tout cela, on mettra la main sur vous, et l’on vous persécutera; on vous livrera aux synagogues, on vous jettera en prison, on vous mènera devant des rois et devant des gouverneurs, à cause de mon nom.</span><span class="ev-passage__v"><sup class="ev-vnum">13</sup>Cela vous arrivera pour que vous serviez de témoignage.</span><span class="ev-passage__v"><sup class="ev-vnum">14</sup>Mettez-vous donc dans l’esprit de ne pas préméditer votre défense;</span><span class="ev-passage__v"><sup class="ev-vnum">15</sup>car je vous donnerai des paroles et une sagesse telles que vos adversaires ne pourront leur résister ou les contredire.</span><span class="ev-passage__v"><sup class="ev-vnum">16</sup>Vous serez livrés même par vos parents, par vos frères, par vos proches et par vos amis, et ils feront mourir plusieurs d’entre vous.</span><span class="ev-passage__v"><sup class="ev-vnum">17</sup>Vous serez haïs de tous, à cause de mon nom.</span><span class="ev-passage__v"><sup class="ev-vnum">18</sup>Mais il ne se perdra pas un de vos cheveux;</span><span class="ev-passage__v"><sup class="ev-vnum">19</sup>par votre persévérance vous sauverez vos âmes.</span><span class="ev-passage__v"><sup class="ev-vnum">20</sup>Lorsque vous verrez Jérusalem investie par des armées, sachez alors que sa désolation est proche.</span><span class="ev-passage__v"><sup class="ev-vnum">21</sup>Alors, que ceux qui seront en Judée fuient dans les montagnes, que ceux qui seront au milieu de Jérusalem en sortent, et que ceux qui seront dans les champs n’entrent pas dans la ville.</span><span class="ev-passage__v"><sup class="ev-vnum">22</sup>Car ce seront des jours de vengeance, pour l’accomplissement de tout ce qui est écrit.</span><span class="ev-passage__v"><sup class="ev-vnum">23</sup>Malheur aux femmes qui seront enceintes et à celles qui allaiteront en ces jours-là! Car il y aura une grande détresse dans le pays, et de la colère contre ce peuple.</span><span class="ev-passage__v"><sup class="ev-vnum">24</sup>Ils tomberont sous le tranchant de l’épée, ils seront emmenés captifs parmi toutes les nations, et Jérusalem sera foulée aux pieds par les nations, jusqu’à ce que les temps des nations soient accomplis.</span><span class="ev-passage__v"><sup class="ev-vnum">25</sup>Il y aura des signes dans le soleil, dans la lune et dans les étoiles. Et sur la terre, il y aura de l’angoisse chez les nations qui ne sauront que faire, au bruit de la mer et des flots,</span><span class="ev-passage__v"><sup class="ev-vnum">26</sup>les hommes rendant l’âme de terreur dans l’attente de ce qui surviendra pour la terre; car les puissances des cieux seront ébranlées.</span><span class="ev-passage__v"><sup class="ev-vnum">27</sup>Alors on verra le Fils de l’homme venant sur une nuée avec puissance et une grande gloire.</span><span class="ev-passage__v"><sup class="ev-vnum">28</sup>Quand ces choses commenceront à arriver, redressez-vous et levez vos têtes, parce que votre délivrance approche.</span><span class="ev-passage__v"><sup class="ev-vnum">29</sup>Et il leur dit une comparaison: Voyez le figuier, et tous les arbres.</span><span class="ev-passage__v"><sup class="ev-vnum">30</sup>Dès qu’ils ont poussé, vous savez de vous-mêmes, en regardant, que déjà l’été est proche.</span><span class="ev-passage__v"><sup class="ev-vnum">31</sup>De même, quand vous verrez ces choses arriver, sachez que le royaume de Dieu est proche.</span><span class="ev-passage__v"><sup class="ev-vnum">32</sup>Je vous le dis en vérité, cette génération ne passera point, que tout cela n’arrive.</span><span class="ev-passage__v"><sup class="ev-vnum">33</sup>Le ciel et la terre passeront, mais mes paroles ne passeront point.</span><span class="ev-passage__v"><sup class="ev-vnum">34</sup>Prenez garde à vous-mêmes, de crainte que vos cœurs ne s’appesantissent par les excès du manger et du boire, et par les soucis de la vie, et que ce jour ne vienne sur vous à l’improviste;</span><span class="ev-passage__v"><sup class="ev-vnum">35</sup>car il viendra comme un filet sur tous ceux qui habitent sur la surface de toute la terre.</span><span class="ev-passage__v"><sup class="ev-vnum">36</sup>Veillez donc et priez en tout temps, afin que vous ayez la force d’échapper à toutes ces choses qui arriveront, et de paraître debout devant le Fils de l’homme.</span><span class="ev-passage__v"><sup class="ev-vnum">37</sup>Pendant le jour, Jésus enseignait dans le temple, et il allait passer la nuit à la montagne appelée montagne des Oliviers.</span><span class="ev-passage__v"><sup class="ev-vnum">38</sup>Et tout le peuple, dès le matin, se rendait vers lui dans le temple pour l’écouter.</span></p>
+    </div>
+  </div>
+</details><div class="body"><p>Le genre littéraire réunit un bref récit d'observation dans le temple (21.1-⁠4) et un discours prophétique et apocalyptique (le discours du mont des Oliviers, 21.5-⁠36, parallèle à Matthieu 24 et Marc 13), rédigé par Luc vers 60-⁠61 apr. J.-C., soit une dizaine d'années avant la chute de Jérusalem en 70 apr. J.-C. (introduction de la MacArthur Study Bible). Ce genre prophétique impose de lire les oracles selon leur sens normal, de distinguer l'accomplissement historique proche (la destruction du temple en 70 apr. J.-C., 21.6) de la consommation eschatologique lointaine (le retour glorieux du Fils de l'homme après la tribulation, 21.20-⁠28), et de rattacher chaque exhortation finale à la certitude du jugement qui vient (21.34-⁠36).</p><p>La progression du chapitre est serrée. La vignette de la pauvre veuve (21.1-⁠4) sert de transition immédiate entre la condamnation des scribes avides (20.47) et le verdict qui frappe le temple lui-même (21.5-⁠6). À la question des disciples (« quand donc cela arrivera-t-il, et à quel signe connaîtra-t-on que ces choses vont arriver? », 21.7), Jésus répond en quatre volets : les signes généraux de l'âge intermédiaire faits de séductions, de guerres, de catastrophes et de persécutions (21.8-⁠19), la crise ultime autour de Jérusalem et la fin des temps des nations (21.20-⁠24), les bouleversements cosmiques et la venue glorieuse du Fils de l'homme (21.25-⁠28), puis la parabole des arbres et l'appel pressant à veiller et prier (21.29-⁠36), suivis de la charnière narrative de 21.37-⁠38 ouvrant Luc 22.</p></div>
+</article>
+<div class="ev-divider" aria-hidden="true"><span>◆</span></div>
+<article class="section" id="arriere-plan" tabindex="-1">
+  <header class="sec-head">
+    <p class="kicker"><span class="sec-num">02</span>Monde du texte</p>
+    <h2 class="sec-title">Arrière-plan historique et culturel</h2>
+    <p class="ref">Luc 21</p>
+  </header>
+  <p class="lead">Le temple d'Hérode admiré par les disciples en 21.5 était l'une des merveilles architecturales du monde méditerranéen : entrepris par Hérode le Grand vers 20-⁠19 av. J.-C. pour immortaliser sa gloire, le chantier durait depuis près d'un demi-siècle et ne devait s'achever que quelques années avant sa destruction (42-⁠252, 42-⁠254). Ses blocs de pierre blanche monumentaux, ses portiques de marbre, ses façades plaquées d'or reflétant le soleil levant au-dessus du mont des Oliviers et ses offrandes votives (<i lang="el">anathēmasin</i>, dont la célèbre vigne d'or offerte par Hérode) paraissaient indestructibles aux yeux des Galiléens (42-⁠252). Dans le parvis des femmes se trouvaient les troncs du trésor (<i lang="el">gazophylakion</i>, 21.1) où les riches venaient déposer ostensiblement leurs offrandes (42-⁠251).</p><div class="body"><p>Quarante ans après cette prophétie, en août 70 apr. J.-C., les légions romaines commandées par Titus assiégèrent Jérusalem après la révolte juive de 66 apr. J.-C., incendièrent les portiques et le sanctuaire et rasèrent l'édifice au point que les soldats descellèrent jusqu'aux pierres pour récupérer l'or fondu qui avait coulé dans les interstices (42-⁠252, 42-⁠255). MacArthur rappelle que cette catastrophe mit un terme brutal au culte sacrificiel lévitique et à la persécution organisée des chrétiens par les synagogues (21.12), tandis que la persécution impériale devant les rois et les gouverneurs (21.12b) se déploya à travers tout l'Empire romain dès le livre des Actes et les siècles suivants (42-⁠257, 42-⁠258).</p><p>Pour comprendre la lecture qu'opère Jésus de la « désolation » (21.20) et des « temps des nations » (21.24), il faut situer l'auditoire juif dans la mémoire vive de Daniel 9.27, 11.31 et 12.1-⁠11, ainsi que de la profanation du temple par Antiochus IV Épiphane en 168 av. J.-C. (42-⁠260). Depuis la chute de Jérusalem devant Babylone en 586 av. J.-C., Israël vivait sous domination étrangère successive (Babylone, Médo-Perse, Grèce, Rome) : c'est cette longue domination des empires païens sur Jérusalem que Jésus désigne par « les temps des nations » (21.24), qui ne prendront fin qu'à son retour glorieux (42-⁠260, 42-⁠261).</p></div><h3 class="marge__titre">Trois détails échappent au lecteur moderne.</h3><ul class="points"><li><b>Deux petites pièces (lepta) et tout ce qu'elle avait pour vivre (bios) (21.2, 4).</b> Selon Thayer, le <i lang="el">lepton</i> (21.2) était la plus infime pièce de bronze en circulation, valant un huitième d'as romain, et <i lang="el">bios</i> (21.4), distinct de <i lang="el">zōē</i> (la vie comme existence), désigne ici les moyens matériels de subsistance. Pour MacArthur, le contraste entre le superflu des riches et le « manque » (<i lang="el">hysterēma</i>) de cette veuve relié à 20.47 expose l'exploitation d'une femme indigente par un système légaliste qui lui faisait croire que ses aumônes achetaient la faveur de Dieu (42-⁠251).</li><li><b>Le proverbe « pas un cheveu de votre tête ne se perdra » (21.18).</b> Jésus reprend un idiome familier de l'Ancien Testament (1 Samuel 14.45; 2 Samuel 14.11; 1 Rois 1.52, repris par Paul en Actes 27.34) exprimant la sauvegarde totale (42-⁠259). Placé deux versets après « ils feront mourir plusieurs d'entre vous » (21.16), ce proverbe ne promet évidemment pas l'immunité physique face au martyre, mais l'inviolabilité spirituelle et éternelle de ceux qui appartiennent à Christ (42-⁠259).</li><li><b>Le figuier « et tous les arbres » (21.29).</b> Contrairement à Matthieu 24.32 et Marc 13.28 qui mentionnent seulement le figuier, Luc précise « Voyez le figuier, et tous les arbres » (21.29). MacArthur relève que cet ajout lucanien exclut toute allégorisation faisant du figuier un symbole exclusif de la renaissance politique d'Israël en 1948 : Jésus emploie simplement une observation saisonnière universelle annonçant l'imminence de l'été dès que les bourgeons paraissent (42-⁠264).</li></ul>
+</article>
+<div class="ev-divider" aria-hidden="true"><span>◆</span></div>
+<article class="section" id="texte" tabindex="-1">
+  <header class="sec-head">
+    <p class="kicker"><span class="sec-num">03</span>Établir le texte</p>
+    <h2 class="sec-title">État du texte</h2>
+    <p class="ref">Luc 21</p>
+  </header>
+  <div class="grille grille--apparat"><div class="grille__tete"><p class="lead">Les variantes qui touchent le sens, la leçon que suit la NEG79 et leur portée, puis les témoins consultés et la numérotation.</p></div><div class="grille__texte"><h3 class="marge__titre">Variantes</h3><section class="variante"><h4 class="variante__ref">Luc 21.4</h4><dl class="rangs"><div><dt class="mot__label">Leçons</dt><dd><i lang="el">eis ta dōra</i> (« dans les offrandes », SBLGNT, WH, NA28) ou addition du génitif <i lang="el">tou theou</i> (« aux offrandes de Dieu », Treg, texte byzantin RP, Textus Receptus).</dd></div><div><dt class="mot__label">NEG79</dt><dd>« des offrandes dans le tronc » : la NEG79, la LSG et la NBS suivent le texte critique sans « de Dieu »; la S21 insère « [à Dieu] » entre crochets; la Darby suit la leçon longue (« aux offrandes de Dieu »).</dd></div><div><dt class="mot__label">Portée</dt><dd class="rangs__portee">Variante mineure qui ne modifie pas le contraste entre le superflu des riches et le dénuement de la veuve (42-⁠251).</dd></div></dl></section><section class="variante"><h4 class="variante__ref">Luc 21.19</h4><dl class="rangs"><div><dt class="mot__label">Leçons</dt><dd>Impératif aoriste moyen <i lang="el">ktēsasthe</i> (« acquérez / possédez », SBLGNT, NA28, texte byzantin RP, Textus Receptus) ou futur indicatif moyen <i lang="el">ktēsesthe</i> (« vous acquerrez / sauverez », WH, Treg).</dd></div><div><dt class="mot__label">NEG79</dt><dd>« par votre persévérance vous sauverez vos âmes » : la NEG79, la LSG et la S21 traduisent le futur (« vous sauverez »); la Darby (« Possédez ») et la NBS (« acquérez ») traduisent l'impératif aoriste.</dd></div><div><dt class="mot__label">Portée</dt><dd class="rangs__portee">Que le verbe soit lu comme promesse au futur (NASB suivie par MacArthur en 42-⁠259) ou comme exhortation à l'impératif, le lien théologique demeure identique : c'est la persévérance de la foi qui atteste et mène à son terme le salut éternel.</dd></div></dl></section><section class="variante"><h4 class="variante__ref">Luc 21.25</h4><dl class="rangs"><div><dt class="mot__label">Leçons</dt><dd>Génitif nominal <i lang="el">ēchous thalassēs kai salou</i> (« au bruit de la mer et des flots », SBLGNT, WH, Treg, NA28) ou participe présent féminin <i lang="el">ēchousēs thalassēs kai salou</i> (« de la mer mugissante et des flots », texte byzantin RP, Textus Receptus).</dd></div><div><dt class="mot__label">NEG79</dt><dd>« au bruit de la mer et des flots » : les cinq versions françaises rendent le même tableau de la mer rugissante semant l'angoisse parmi les nations.</dd></div><div><dt class="mot__label">Portée</dt><dd class="rangs__portee">Aucune différence interprétative entre les deux formes grammaticales (42-⁠262).</dd></div></dl></section><section class="variante"><h4 class="variante__ref">Luc 21.36</h4><dl class="rangs"><div><dt class="mot__label">Leçons</dt><dd><i lang="el">hina katischysēte ekphygein</i> (« afin que vous ayez la force d'échapper », SBLGNT, WH, Treg, NA28) ou <i lang="el">hina kataxiōthēte ekphygein</i> (« afin que vous soyez jugés dignes d'échapper », texte byzantin RP, Textus Receptus).</dd></div><div><dt class="mot__label">NEG79</dt><dd>« afin que vous ayez la force d'échapper » : la NEG79, la LSG, la S21 et la NBS suivent le texte critique <i lang="el">katischysēte</i> (également suivi par la NASB lue par MacArthur en 42-⁠265); la Darby suit le texte majoritaire (« afin que vous soyez estimés dignes »).</dd></div><div><dt class="mot__label">Portée</dt><dd class="rangs__portee">Le texte critique <i lang="el">katischysēte</i> souligne la vigueur spirituelle reçue de Dieu dans la prière vigilante pour échapper aux jugements apocalyptiques et subsister devant le Fils de l'homme (42-⁠265).</dd></div></dl></section></div><div class="grille__marge"><h3 class="marge__titre">Témoins consultés</h3><ul class="temoins" role="list"><li>grec : SBLGNT (bible.audio) et son apparat critique (sblgntapp de Luc 21, LogosBible)</li><li>grec : Nestle 1904, Westcott et Hort 1881, texte byzantin de Robinson-Pierpont 2005, Église orthodoxe grecque 1904, Tischendorf 8e édition, Textus Receptus de Scrivener 1894 et de Stephanus 1550 (Bible Hub)</li><li>interlinéaire morphologique de Bible Hub</li><li>versions françaises : NEG79, LSG, S21, Darby et NBS</li></ul><div class="encadre"><h3 class="marge__titre">Numérotation</h3><p>Trente-huit versets dans toutes les éditions grecques et versions françaises consultées. Aucun écart de numérotation avec les seize sermons de MacArthur.</p></div></div></div>
+</article>
+<div class="ev-divider" aria-hidden="true"><span>◆</span></div>
+<article class="section" id="structure" tabindex="-1">
+  <header class="sec-head">
+    <p class="kicker"><span class="sec-num">04</span>Lire le texte</p>
+    <h2 class="sec-title">Structure et grammaire</h2>
+    <p class="ref">Luc 21</p>
+  </header>
+  <div class="grille grille--apparat"><div class="grille__tete"><p class="lead">Le plan de la péricope, appuyé sur les marqueurs du texte, puis les observations grammaticales qui portent le sens.</p></div><div class="grille__texte"><h3 class="marge__titre">Plan de la péricope</h3><ol class="plan" role="list"><li><p class="plan__ref"><span>Luc</span> <span>21.1-⁠4</span></p><div class="plan__corps"><p class="plan__titre">La pauvre veuve au trésor du temple : dernier constat de l'exploitation religieuse avant le départ du sanctuaire</p><p class="plan__marqueur"><span class="mot__label">Marqueur</span> Transition visuelle <i lang="el">Anablepsas de eiden tous ballontas eis to gazophylakion</i> (21.1), immédiatement liée à la mention des veuves en 20.47.</p></div></li><li><p class="plan__ref"><span>Luc</span> <span>21.5-⁠7</span></p><div class="plan__corps"><p class="plan__titre">Prophétie de la ruine totale du temple d'Hérode et double question des disciples sur le moment et le signe</p><p class="plan__marqueur"><span class="mot__label">Marqueur</span> Changement de sujet <i lang="el">Kai tinōn legontōn peri tou hierou</i> (21.5) et interrogation <i lang="el">pote oun tauta estai, kai ti to sēmeion</i> (21.7).</p></div></li><li><p class="plan__ref"><span>Luc</span> <span>21.8-⁠19</span></p><div class="plan__corps"><p class="plan__titre">Caractères de l'âge intermédiaire entre les deux venues : faux messies, guerres, cataclysmes, persécutions et persévérance des croyants</p><p class="plan__marqueur"><span class="mot__label">Marqueur</span> Mise en garde <i lang="el">Blepete mē planēthēte</i> (21.8), précision chronologique <i lang="el">alla ouk eutheōs to telos</i> (21.9) et promesse finale <i lang="el">en tē hypomonē hymōn ktēsasthe tas psychas hymōn</i> (21.19).</p></div></li><li><p class="plan__ref"><span>Luc</span> <span>21.20-⁠24</span></p><div class="plan__corps"><p class="plan__titre">Encerclement de Jérusalem, jours de vengeance accomplissant les Écritures et terme des temps des nations</p><p class="plan__marqueur"><span class="mot__label">Marqueur</span> Tournant temporel spécifique <i lang="el">Hotan de idēte kykloumenēn hypo stratopedōn Ierousalēm</i> (21.20) jusqu'à <i lang="el">achri hou plērōthōsin kairoi ethnōn</i> (21.24).</p></div></li><li><p class="plan__ref"><span>Luc</span> <span>21.25-⁠28</span></p><div class="plan__corps"><p class="plan__titre">Signes cosmiques, venue visible du Fils de l'homme sur une nuée et approche de la délivrance des rachetés</p><p class="plan__marqueur"><span class="mot__label">Marqueur</span> Annonce <i lang="el">Kai esontai sēmeia en hēliō kai selēnē kai astrois</i> (21.25), apogée <i lang="el">kai tote opsontai ton Huion tou anthrōpou</i> (21.27) et double impératif d'espérance <i lang="el">anakypsate kai eparate tas kephalas hymōn</i> (21.28).</p></div></li><li><p class="plan__ref"><span>Luc</span> <span>21.29-⁠36</span></p><div class="plan__corps"><p class="plan__titre">Parabole du figuier et de tous les arbres, garantie de la parole du Christ et exhortation à veiller et prier</p><p class="plan__marqueur"><span class="mot__label">Marqueur</span> Reprise parabolique <i lang="el">Kai eipen parabolēn autois· Idete tēn sykēn kai panta ta dendra</i> (21.29) suivie des deux impératifs présents <i lang="el">Prosechete de heautois</i> (21.34) et <i lang="el">agrypneite de en panti kairō deomenoi</i> (21.36).</p></div></li><li><p class="plan__ref"><span>Luc</span> <span>21.37-⁠38</span></p><div class="plan__corps"><p class="plan__titre">Charnière narrative : dernier sommaire de l'enseignement diurne dans le temple avant la Pâque de Luc 22</p><p class="plan__marqueur"><span class="mot__label">Marqueur</span> Imparfait périphrastique <i lang="el">Ēn de tas hēmeras en tō hierō didaskōn</i> (21.37) reliant le discours eschatologique au complot pascal de 22.1-⁠2 (42-⁠266).</p></div></li></ol></div><div class="grille__marge"><h3 class="marge__titre">Observations grammaticales</h3><dl class="observations"><div><dt>Luc 21.4</dt><dd>L'antithèse repose sur deux compléments d'origine en <i lang="el">ek</i> : <i lang="el">ek tou perisseuontos autois</i> (participe présent neutre substantivé, « de ce qui leur est en surplus ») face à <i lang="el">ek tou hysterēmatos autēs panta ton bion hon eichen</i> (« de son indigence, tout le moyen de vivre qu'elle avait », imparfait <i lang="el">eichen</i> marquant sa seule ressource disponible) (42-⁠251).</dd></div><div><dt>Luc 21.18 et 21.32-⁠33</dt><dd>La double négation emphatique avec subjonctif aoriste <i lang="el">ou mē</i> revient aux moments clés d'assurance : <i lang="el">ou mē apolētai</i> (« ne périra en aucune manière », 21.18), <i lang="el">ou mē parelthē hē genea hautē</i> (« cette génération ne passera nullement », 21.32) et <i lang="el">hoi de logoi mou ou mē pareleusontai</i> (« mes paroles ne passeront absolument pas », 21.33, futur indicatif après <i lang="el">ou mē</i> dans le texte critique) : le texte scelle la fiabilité absolue des promesses du Christ (42-⁠259, 42-⁠264).</dd></div><div><dt>Luc 21.20 et 21.24</dt><dd>En 21.20, le parfait <i lang="el">ēngiken</i> (« s'est approchée, est toute proche ») suivi de l'impératif aoriste <i lang="el">gnōte</i> (« sachez, reconnaissez ») annonce une crise imminente dès que le signe paraît. En 21.24, la périphrase future <i lang="el">Ierousalēm estai patoumenē hypo ethnōn</i> (futur <i lang="el">estai</i> + participe présent passif : « sera foulée aux pieds par les nations ») décrit un état prolongé borné par <i lang="el">achri hou plērōthōsin</i> (subjonctif aoriste passif : « jusqu'à ce que soient accomplis » les temps des nations), fixant un terme divinement arrêté à la domination païenne (42-⁠260, 42-⁠261).</dd></div><div><dt>Luc 21.28</dt><dd>Au génitif absolu initial <i lang="el">archomenōn de toutōn ginesthai</i> (« quand ces choses commenceront à arriver ») répondent deux impératifs aoristes de vif redressement : <i lang="el">anakypsate kai eparate tas kephalas hymōn</i> (« redressez-vous et levez vos têtes »), motivés par <i lang="el">dioti engizei hē apolytrōsis hymōn</i> (présent indicatif d'imminence) : ce qui terrifie les nations incroyantes (21.25-⁠26) devient signal d'espérance pour les croyants (42-⁠263).</dd></div><div><dt>Luc 21.34-⁠36</dt><dd>Les impératifs présents <i lang="el">Prosechete</i> (« prenez garde », 21.34) et <i lang="el">agrypneite ... deomenoi</i> (« veillez en tout temps en priant », participe présent de manière, 21.36), joints à l'expression explicite <i lang="el">en panti kairō</i> (« en tout temps »), commandent une vigilance soutenue, orientée par la proposition finale <i lang="el">hina katischysēte ekphygein ... kai stathēnai</i> (subjonctif aoriste et infinitif aoriste passif : « afin que vous ayez la force d'échapper ... et de vous tenir debout » devant le tribunal du Fils de l'homme) (42-⁠265).</dd></div></dl></div></div>
+</article>
+<div class="ev-divider" aria-hidden="true"><span>◆</span></div>
+<article class="section" id="mots-cles" tabindex="-1">
+  <header class="sec-head">
+    <p class="kicker"><span class="sec-num">05</span>Vocabulaire</p>
+    <h2 class="sec-title">Étude des mots-clés</h2>
+    <p class="ref">Cinq mots-clés</p>
+  </header>
+  <p class="lead">Cinq mots portent le poids théologique du passage. Le sens vient du lexique; les versions montrent des rendus, non le sens.</p><nav class="mots-index" aria-label="Mots étudiés"><a href="#mot-1">nécessaire</a><a href="#mot-2">persévérance</a><a href="#mot-3">désolation</a><a href="#mot-4">délivrance</a><a href="#mot-5">génération</a></nav><p class="mots-legende">Traductions comparées : en relief, les versions qui s'écartent de la NEG79.</p><div class="mots-cartes"><article class="mot" id="mot-1"><header class="mot__tete"><h3 class="mot__fr">nécessaire</h3><p class="mot__translit" lang="el">hysterēmatos (hysterēma)</p></header><p class="mot__sens"><span class="mot__label">Sens littéral</span>manque, déficit, indigence, dénuement</p><p class="mot__lexique"><span class="mot__label">Lexique · Thayer</span>Thayer distingue deux sens pour <i lang="el">hysterēma</i> : ce qui fait défaut ou manque en général (Colossiens 1.24; 1 Thessaloniciens 3.10), et, au sujet des ressources matérielles, « la pauvreté, le besoin, le dénuement », en citant expressément Luc 21.4 et 2 Corinthiens 8.14.</p><p class="mot__lecture"><span class="mot__label">Lecture retenue</span>MacArthur lit ce mot en lien étroit avec 20.47 (« qui dévorent les maisons des veuves ») et avec <i lang="el">panta ton bion</i> (« tout ce qu'elle avait pour vivre ») : loin d'approuver un don qui réduit une veuve à la famine, Jésus dénonce un système religieux rapace qui arrache son dernier moyen de subsistance à une femme indigente (42-⁠251). Cette lecture va au-delà du lexique seul par une décision contextuelle majeure qui s'appuie directement sur le sens de « dénuement » établi par Thayer.</p><ul class="mot__trad" aria-label="Traductions comparées"><li><b>S21</b> son nécessaire</li><li><b>NEG79</b> son nécessaire</li><li class="ecart"><b>Darby</b> sa pénurie</li><li><b>LSG</b> son nécessaire</li><li class="ecart"><b>NBS</b> son manque</li></ul></article><article class="mot" id="mot-2"><header class="mot__tete"><h3 class="mot__fr">persévérance</h3><p class="mot__translit" lang="el">hypomonē</p></header><p class="mot__sens"><span class="mot__label">Sens littéral</span>constance ferme sous l'épreuve, endurance fidèle</p><p class="mot__lexique"><span class="mot__label">Lexique · Thayer</span>Thayer définit <i lang="el">hypomonē</i> comme « fermeté, constance, endurance : dans le Nouveau Testament, le trait caractéristique de l'homme que même les plus grandes épreuves et souffrances ne détournent ni de son dessein délibéré ni de sa fidélité à la foi et à la piété », en citant explicitement Luc 8.15 et Luc 21.19.</p><p class="mot__lecture"><span class="mot__label">Lecture retenue</span>MacArthur voit en Luc 21.18-⁠19 une affirmation de l'indestructibilité de la foi authentique face à la persécution et au martyre : la persévérance n'achète pas le salut, mais la foi donnée par Dieu endure jusqu'au bout et conduit le croyant à la possession plénière de la vie éternelle (42-⁠259). La lecture rejoint exactement la définition de Thayer.</p><ul class="mot__trad" aria-label="Traductions comparées"><li><b>S21</b> persévérance</li><li><b>NEG79</b> persévérance</li><li class="ecart"><b>Darby</b> patience</li><li><b>LSG</b> persévérance</li><li><b>NBS</b> persévérance</li></ul></article><article class="mot" id="mot-3"><header class="mot__tete"><h3 class="mot__fr">désolation</h3><p class="mot__translit" lang="el">erēmōsis</p></header><p class="mot__sens"><span class="mot__label">Sens littéral</span>dévastation, réduction à l'état de désert, ruine</p><p class="mot__lexique"><span class="mot__label">Lexique · Thayer</span>Thayer définit <i lang="el">erēmōsis</i> (de <i lang="el">erēmoō</i>, rendre désert) par « action de rendre désert, désolation », en citant ses trois uniques occurrences néotestamentaires (Matthieu 24.15; Marc 13.14; Luc 21.20) et son emploi dans la Septante pour l'hébreu <i lang="el">charebah</i> et <i lang="el">shammah</i> (ruine, dévastation prophétique, cf. Daniel 9.27).</p><p class="mot__lecture"><span class="mot__label">Lecture retenue</span>MacArthur rattache <i lang="el">erēmōsis</i> en Luc 21.20 à l'« abomination de la désolation » de Daniel 9.27 / Matthieu 24.15 : bien que Jérusalem ait connu des sièges destructeurs dans l'histoire (notamment en 70 apr. J.-C.), il y voit l'annonce de la dévastation eschatologique de la Grande Tribulation au milieu de la soixante-dixième semaine de Daniel (42-⁠260, 42-⁠261). Le rapprochement eschatologique avec Daniel est une décision d'interprétation que le lexique autorise sans la trancher seul.</p><ul class="mot__trad" aria-label="Traductions comparées"><li class="ecart"><b>S21</b> destruction</li><li><b>NEG79</b> désolation</li><li><b>Darby</b> désolation</li><li><b>LSG</b> désolation</li><li class="ecart"><b>NBS</b> dévastation</li></ul></article><article class="mot" id="mot-4"><header class="mot__tete"><h3 class="mot__fr">délivrance</h3><p class="mot__translit" lang="el">apolytrōsis</p></header><p class="mot__sens"><span class="mot__label">Sens littéral</span>libération moyennant rançon, rachat, délivrance finale</p><p class="mot__lexique"><span class="mot__label">Lexique · Thayer</span>Thayer définit <i lang="el">apolytrōsis</i> comme « une libération opérée par le paiement d'une rançon; rédemption, délivrance », employé au sens spirituel pour le rachat accompli par la mort de Christ (Romains 3.24; Éphésiens 1.7) et pour son achèvement eschatologique (Romains 8.23; Éphésiens 4.30), en citant expressément Luc 21.28 : « délivrance de la haine et des persécutions des ennemis par le retour de Christ du ciel ».</p><p class="mot__lecture"><span class="mot__label">Lecture retenue</span>MacArthur reprend exactement ce sens eschatologique : lorsque les signes cosmiques de la fin de la tribulation éclatent, les rachetés lèvent la tête parce que le retour physique du Christ consomme leur délivrance, achève leur glorification et instaure son royaume (42-⁠263). La lecture concorde pleinement avec Thayer.</p><ul class="mot__trad" aria-label="Traductions comparées"><li><b>S21</b> délivrance</li><li><b>NEG79</b> délivrance</li><li class="ecart"><b>Darby</b> rédemption</li><li><b>LSG</b> délivrance</li><li class="ecart"><b>NBS</b> rédemption</li></ul></article><article class="mot" id="mot-5"><header class="mot__tete"><h3 class="mot__fr">génération</h3><p class="mot__translit" lang="el">genea</p></header><p class="mot__sens"><span class="mot__label">Sens littéral</span>ensemble des contemporains vivant à une même époque, lignée</p><p class="mot__lexique"><span class="mot__label">Lexique · Thayer</span>Thayer recense quatre sens : 1) naissance ou origine; 2) lignée, race ou catégorie d'hommes partageant un même caractère (souvent moralement pervers, Luc 9.41; 16.8); 3) l'ensemble des contemporains vivant à une même époque (citant Matthieu 24.34 et Marc 13.30, parallèles directs de Luc 21.32); 4) un âge ou une période d'environ trente à trente-trois ans.</p><p class="mot__lecture"><span class="mot__label">Lecture retenue</span>MacArthur examine et écarte plusieurs lectures courantes (les apôtres du premier siècle, la destruction de 70 apr. J.-C., la race juive en général, ou la génération de 1948) pour retenir le troisième sens de Thayer appliqué au contexte prophétique immédiat (21.25-⁠31) : « la génération vivante qui voit ces choses verra le Fils de l'homme revenir » en un bref laps de temps (42-⁠264, trad.). Le sens du mot suit Thayer; l'identification de son référent (« cette génération » = celle de la tribulation) est une décision d'interprétation contextuelle.</p><ul class="mot__trad" aria-label="Traductions comparées"><li><b>S21</b> génération</li><li><b>NEG79</b> génération</li><li><b>Darby</b> génération</li><li><b>LSG</b> génération</li><li><b>NBS</b> génération</li></ul></article></div>
+</article>
+<div class="ev-divider" aria-hidden="true"><span>◆</span></div>
+<article class="section" id="commentateurs" tabindex="-1">
+  <header class="sec-head">
+    <p class="kicker"><span class="sec-num">06</span>Perspective MacArthur</p>
+    <h2 class="sec-title">Apports des commentateurs</h2>
+    <p class="ref">Luc 21</p>
+  </header>
+  <p class="lead">Dans ses seize sermons sur Luc 21 (42-⁠251 à 42-⁠266), John MacArthur expose ce chapitre comme la clôture judiciaire du ministère public de Jésus dans le temple et l'enseignement le plus détaillé du Seigneur dans Luc sur la marche de l'histoire jusqu'à son retour physique et glorieux : depuis la dénonciation d'un système religieux qui dépouille les pauvres jusqu'à l'exhortation à veiller en priant devant le Fils de l'homme.</p><nav class="sommaire" aria-label="Dans cette section"><p class="sommaire__titre">Dans cette section</p><ol><li><a href="#t1-luc-21-1-4-l-exploitation-de-la-pauvre-veuve-prelude-au-jugement-du-temple"><span class="sommaire__ref">Luc 21.1-⁠4</span><span class="sommaire__lib">L'exploitation de la pauvre veuve, prélude au jugement du temple</span></a></li><li><a href="#t2-luc-21-5-19-ruine-du-temple-et-signes-generaux-entre-les-deux-venues"><span class="sommaire__ref">Luc 21.5-⁠19</span><span class="sommaire__lib">Ruine du temple et signes généraux entre les deux venues</span></a></li><li><a href="#t3-luc-21-29-38-la-generation-finale-la-vigilance-et-la-charniere-vers-la-croix"><span class="sommaire__ref">Luc 21.29-⁠38</span><span class="sommaire__lib">La génération finale, la vigilance et la charnière vers la croix</span></a></li></ol></nav><details class="sources"><summary><span class="sources__niveau">Niveau 1</span><span>Sources de l'exposition : 16 sermons <span lang="en">Grace to You</span></span></summary><div class="sources__corps"><p>Niveau 1 : seize sermons expositifs de la série Grace to You sur Luc 21 (42-⁠251 à 42-⁠266, septembre 2007 à janvier 2008) et introduction de la MacArthur Study Bible</p><p class="mot__label">Couverture des sources</p><p>Les seize prédications lues dans leur transcription intégrale couvrent les trente-huit versets du chapitre sans lacune : 42-⁠251 expose l'offrande de la pauvre veuve (21.1-⁠4) en lien direct avec 20.47; 42-⁠252 expose l'annonce de la destruction du temple et la question des disciples (21.5-⁠7); 42-⁠253, 42-⁠254 et 42-⁠255 fondent la certitude du retour du Christ sur le témoignage trinitaire et le plan divin (21.8 et 21.25-⁠28); 42-⁠256 traite les guerres et cataclysmes de l'âge intermédiaire (21.9-⁠11); 42-⁠257 et 42-⁠258 exposent la persécution juive puis païenne et l'occasion de témoignage (21.12-⁠19); 42-⁠259 développe la préservation éternelle et la persévérance de la foi (21.18-⁠19); 42-⁠260 et 42-⁠261 exposent l'encerclement de Jérusalem, les jours de vengeance et les temps des nations (21.20-⁠24); 42-⁠262 et 42-⁠263 traitent les signes cosmiques, la venue du Fils de l'homme et l'approche de la délivrance (21.25-⁠28); 42-⁠264 expose la parabole du figuier et de tous les arbres et le sens de « cette génération » (21.29-⁠33); 42-⁠265 expose l'appel à la vigilance et à la prière (21.34-⁠36); enfin le sermon charnière 42-⁠266 couvre 21.37-⁠22.2. Charnières inter-chapitres : en amont, 21.1-⁠4 prolonge directement le réquisitoire de 20.47 contre les scribes qui dévorent les maisons des veuves (42-⁠251); en aval, le sommaire de 21.37-⁠38 (enseignement diurne dans le temple et nuits sur le mont des Oliviers) s'enchaîne directement avec 22.1-⁠2 dans le sermon 42-⁠266 pour ouvrir le récit de la Passion.</p><div class="table-wrap" tabindex="0" role="region" aria-labelledby="cap-sermons-gty"><table class="ev-table"><caption id="cap-sermons-gty">Sermons <span lang="en">Grace to You</span></caption><thead><tr><th scope="col">Code</th><th scope="col">Sermon</th><th scope="col">Passage</th></tr></thead><tbody><tr><th scope="row">42-251</th><td data-label="Sermon"><a href="https://www.gty.org/sermons/42-251" target="_blank" rel="noopener" lang="en">Abusing the Poor</a></td><td data-label="Passage">Lc 21.1-⁠4</td></tr><tr><th scope="row">42-252</th><td data-label="Sermon"><a href="https://www.gty.org/sermons/42-252" target="_blank" rel="noopener" lang="en">Jesus’ Description of the Temple’s Destruction</a></td><td data-label="Passage">Lc 21.5-⁠7</td></tr><tr><th scope="row">42-253</th><td data-label="Sermon"><a href="https://www.gty.org/sermons/42-253" target="_blank" rel="noopener" lang="en">The Trinitarian Testimony of Jesus’ Coming</a></td><td data-label="Passage">Lc 21.8</td></tr><tr><th scope="row">42-254</th><td data-label="Sermon"><a href="https://www.gty.org/sermons/42-254" target="_blank" rel="noopener" lang="en">God’s Plan Demands Christ’s Return, Part 1</a></td><td data-label="Passage">Lc 21.8</td></tr><tr><th scope="row">42-255</th><td data-label="Sermon"><a href="https://www.gty.org/sermons/42-255" target="_blank" rel="noopener" lang="en">God’s Plan Demands Christ’s Return, Part 2</a></td><td data-label="Passage">Lc 21.25-⁠28</td></tr><tr><th scope="row">42-256</th><td data-label="Sermon"><a href="https://www.gty.org/sermons/42-256" target="_blank" rel="noopener" lang="en">The World in Conflict and Distress</a></td><td data-label="Passage">Lc 21.9-⁠11</td></tr><tr><th scope="row">42-257</th><td data-label="Sermon"><a href="https://www.gty.org/sermons/42-257" target="_blank" rel="noopener" lang="en">The Persecution and Endurance of Christians, Part 1</a></td><td data-label="Passage">Lc 21.12-⁠19</td></tr><tr><th scope="row">42-258</th><td data-label="Sermon"><a href="https://www.gty.org/sermons/42-258" target="_blank" rel="noopener" lang="en">The Persecution and Endurance of Christians, Part 2</a></td><td data-label="Passage">Lc 21.12-⁠19</td></tr><tr><th scope="row">42-259</th><td data-label="Sermon"><a href="https://www.gty.org/sermons/42-259" target="_blank" rel="noopener" lang="en">The Undying Faith of Christians Facing Death</a></td><td data-label="Passage">Lc 21.18-⁠19</td></tr><tr><th scope="row">42-260</th><td data-label="Sermon"><a href="https://www.gty.org/sermons/42-260" target="_blank" rel="noopener" lang="en">The Terrors of the Great Tribulation, Part 1</a></td><td data-label="Passage">Lc 21.20-⁠24</td></tr><tr><th scope="row">42-261</th><td data-label="Sermon"><a href="https://www.gty.org/sermons/42-261" target="_blank" rel="noopener" lang="en">The Terrors of the Great Tribulation, Part 2</a></td><td data-label="Passage">Lc 21.20-⁠24</td></tr><tr><th scope="row">42-262</th><td data-label="Sermon"><a href="https://www.gty.org/sermons/42-262" target="_blank" rel="noopener" lang="en">Celestial Signs of the Coming Savior</a></td><td data-label="Passage">Lc 21.25-⁠26</td></tr><tr><th scope="row">42-263</th><td data-label="Sermon"><a href="https://www.gty.org/sermons/42-263" target="_blank" rel="noopener" lang="en">The Shocking Sign of the Son Himself</a></td><td data-label="Passage">Lc 21.25-⁠28</td></tr><tr><th scope="row">42-264</th><td data-label="Sermon"><a href="https://www.gty.org/sermons/42-264" target="_blank" rel="noopener" lang="en">The Final Generation of the Future Judgment</a></td><td data-label="Passage">Lc 21.29-⁠33</td></tr><tr><th scope="row">42-265</th><td data-label="Sermon"><a href="https://www.gty.org/sermons/42-265" target="_blank" rel="noopener" lang="en">The Believer’s Gift to Christ</a></td><td data-label="Passage">Lc 21.34-⁠36</td></tr><tr><th scope="row">42-266</th><td data-label="Sermon"><a href="https://www.gty.org/sermons/42-266" target="_blank" rel="noopener" lang="en">God’s Preparation for Christ’s Cross</a></td><td data-label="Passage">Lc 21.37-⁠22.2</td></tr></tbody></table></div></div></details><div class="body"><h3 class="intertitre" id="t1-luc-21-1-4-l-exploitation-de-la-pauvre-veuve-prelude-au-jugement-du-temple"><span class="intertitre__ref">Luc 21.1-⁠4</span>L'exploitation de la pauvre veuve, prélude au jugement du temple</h3><p>MacArthur prend explicitement le contre-pied de la lecture populaire faisant de la pauvre veuve un modèle de don sacrificiel : aucune parole de louange ni aucun commandement d'imitation ne figure dans le texte, et Dieu n'ordonne jamais à une veuve indigente de verser sa dernière bouchée de pain à une institution corrompue (42-⁠251). Placé sans rupture entre la condamnation des scribes « qui dévorent les maisons des veuves » (20.47) et l'annonce de la démolition du temple (21.5-⁠6), cet épisode illustre au contraire la rapacité d'un judaïsme apostasié qui enseignait que les aumônes achètent le salut et soutirait jusqu'aux deux derniers <i lang="el">lepta</i> d'une veuve démunie au lieu de la secourir selon la Loi (Exode 22.22; Deutéronome 10.18) (42-⁠251).</p><h3 class="intertitre" id="t2-luc-21-5-19-ruine-du-temple-et-signes-generaux-entre-les-deux-venues"><span class="intertitre__ref">Luc 21.5-⁠19</span>Ruine du temple et signes généraux entre les deux venues</h3><p>En quittant le temple le mercredi soir, Jésus stupéfie ses disciples en annonçant que pas une pierre ne restera sur une autre de ce splendide édifice hérodien, parole littéralement accomplie par les légions de Titus en août 70 apr. J.-C. (42-⁠252). Face à leur question sur la fin des temps, Jésus dévoile d'abord le plan divin attesté par le témoignage unanime du Père, du Fils et du Saint-Esprit (42-⁠253 à 42-⁠255) : le royaume glorieux ne viendra pas immédiatement (21.9), et tout l'intervalle entre ses deux venues sera marqué par trois réalités croissantes : les <i>séductions</i> de faux messies (21.8), les <i>désastres</i> faits de guerres, de révolutions, de tremblements de terre, de famines et de pestes (21.9-⁠11; 42-⁠256) et la <i>détresse de la persécution</i>, d'abord juive devant les synagogues jusqu'en 70 apr. J.-C., puis païenne devant les rois et les gouverneurs (21.12-⁠17; 42-⁠257, 42-⁠258). Pourtant, la persécution sert providentiellement à répandre le témoignage de l'Évangile (21.13-⁠15), et les versets 18-⁠19 assurent aux croyants que, même au cœur du martyre, « pas un cheveu de votre tête ne se perdra » au sens spirituel et éternel : la foi salvatrice donnée par Dieu persévère jusqu'au bout (42-⁠259).</p><p class="p-cle"><b>Luc 21.20-⁠28 · La grande tribulation, les temps des nations et le retour du Fils de l'homme</b></p><p>MacArthur interprète 21.20-⁠24 dans un cadre prémillénariste dispensationaliste rigoureux : si le siège romain de 70 apr. J.-C. (comme jadis Antiochus Épiphane en 168 av. J.-C.) offre un avant-goût historique, les « jours de vengeance, pour l'accomplissement de tout ce qui est écrit » (21.22) visent avant tout la crise finale de la Grande Tribulation, déclenchée au milieu de la soixante-dixième semaine de Daniel par l'abomination de la désolation (Daniel 9.27; 12.1, 11; Matthieu 24.15) et mettant un terme aux « temps des nations » ouverts en 586 av. J.-C. (21.24; 42-⁠260, 42-⁠261). À l'issue de cette tribulation survient un obscurcissement cosmique qui plonge les nations dans la terreur (21.25-⁠26), suivi de l'apparition physique, visible et glorieuse du Fils de l'homme sur une nuée (Daniel 7.13; Actes 1.9-⁠11; Apocalypse 1.7) : le « signe du Fils de l'homme » est le Fils lui-même, venant juger les impies et consommer la délivrance (<i lang="el">apolytrōsis</i>) de son peuple (21.27-⁠28; 42-⁠262, 42-⁠263).</p><h3 class="intertitre" id="t3-luc-21-29-38-la-generation-finale-la-vigilance-et-la-charniere-vers-la-croix"><span class="intertitre__ref">Luc 21.29-⁠38</span>La génération finale, la vigilance et la charnière vers la croix</h3><p>Par la parabole du figuier « et tous les arbres » (21.29-⁠31), Jésus enseigne que l'apparition de ces signes précis annonce l'imminence absolue du royaume; « cette génération » (21.32) désigne donc la génération finale qui sera témoin de la tribulation et verra s'accomplir tous ces événements avant de passer, garantie par l'indestructibilité des paroles du Christ (21.33; 42-⁠264). MacArthur synthétise l'exhortation de 21.34-⁠36 en deux dispositions qui honorent le Seigneur : une <i lang="el">anticipation vigilante</i> qui refuse l'engourdissement moral des excès et des soucis terrestres (<i lang="el">kraipalē</i>, 21.34), et une <i>prière persévérante</i> demandant à Dieu la force d'échapper aux jugements à venir et de paraître debout devant le Fils de l'homme (21.36; 42-⁠265). Enfin, dans le sermon charnière 42-⁠266 (21.37-⁠22.2), il montre comment le sommaire de 21.37-⁠38 clôt le ministère public dans le temple et bascule immédiatement vers la souveraine préparation de Dieu pour la croix pascale en Luc 22.</p></div><h3 class="marge__titre">Indices du texte</h3><ul class="points"><li><b>Luc 20.47 et 21.1-⁠6.</b> La juxtaposition immédiate entre les scribes « qui dévorent les maisons des veuves » (20.47), la pauvre veuve jetant « tout ce qu'elle avait pour vivre » dans le tronc (21.4) et la sentence de ruine totale du temple (21.5-⁠6) appuie la lecture judiciaire de l'épisode.</li><li><b>Luc 21.9, 12.</b> Les marqueurs chronologiques « mais ce ne sera pas encore la fin » (21.9) et « mais, avant tout cela, on mettra la main sur vous » (21.12) distinguent explicitement les réalités prolongées de l'âge intermédiaire de la consommation finale.</li><li><b>Luc 21.16, 18-⁠19.</b> La coexistence, à deux versets d'intervalle, de l'annonce du martyre (« ils feront mourir plusieurs d'entre vous », 21.16) et de la promesse proverbiale (« il ne se perdra pas un de vos cheveux », 21.18) démontre que la sauvegarde promise est spirituelle et éternelle, liée à la persévérance (21.19).</li><li><b>Luc 21.22, 24, 27.</b> L'expression « afin que tout ce qui est écrit s'accomplisse » (21.22), la borne temporelle « jusqu'à ce que les temps des nations soient accomplis » (21.24) et l'apparition du Fils de l'homme sur une nuée (21.27, Daniel 7.13) ancrent la section dans un horizon prophétique culminant à la seconde venue.</li><li><b>Luc 21.29, 32-⁠33.</b> L'ajout lucanien « et tous les arbres » (21.29) généralise l'image saisonnière au-delà d'un simple symbole national du figuier, tandis que la double négation <i lang="el">ou mē</i> (21.32-⁠33) lie l'accomplissement complet à l'infaillibilité de la Parole de Christ.</li><li><b>Luc 21.37-⁠38 et 22.1-⁠2.</b> L'imparfait périphrastique résumant l'enseignement quotidien au temple et les nuits sur le mont des Oliviers (21.37-⁠38) sert de charnière narrative préparant l'approche de la Pâque et le complot des chefs (22.1-⁠2).</li></ul>
+</article>
+<div class="ev-divider" aria-hidden="true"><span>◆</span></div>
+<article class="section" id="renvois" tabindex="-1">
+  <header class="sec-head">
+    <p class="kicker"><span class="sec-num">07</span>Échos bibliques</p>
+    <h2 class="sec-title">Renvois et passages parallèles</h2>
+    <p class="ref">Sept passages</p>
+  </header>
+  <p class="lead">Sept passages éclairent le texte.</p><div class="renvois"><article class="renvoi"><div class="renvoi__head"><span class="renvoi__ref">Matthieu 24.1-⁠51; Marc 13.1-⁠37</span><span class="renvoi__tag">Parallèle direct</span></div><p class="renvoi__desc">Les discours synoptiques du mont des Oliviers éclairent Luc 21 en précisant l'identité des quatre disciples interrogateurs (Marc 13.3), le lien explicite avec l'abomination de la désolation de Daniel (Matthieu 24.15) et l'enchaînement « aussitôt après ces jours de détresse » avant les signes cosmiques (Matthieu 24.29) (42-⁠257, 42-⁠260, 42-⁠262).</p></article><article class="renvoi"><div class="renvoi__head"><span class="renvoi__ref">Daniel 7.13-⁠14</span><span class="renvoi__tag">Citation ou allusion</span></div><p class="renvoi__desc">Luc 21.27 reprend la vision araméenne et grecque (Septante et Théodotion : <i lang="el">epi tōn nephelōn tou ouranou hōs huios anthrōpou erchomenos</i>) de Daniel 7.13-⁠14 en la concentrant sur la venue visible du Fils de l'homme « sur une nuée avec puissance et une grande gloire » pour recevoir le règne universel (42-⁠263).</p></article><article class="renvoi"><div class="renvoi__head"><span class="renvoi__ref">Daniel 9.26-⁠27; 12.1, 11</span><span class="renvoi__tag">Citation ou allusion</span></div><p class="renvoi__desc">L'annonce de la « désolation » (<i lang="el">erēmōsis</i>, 21.20) et des jours de détresse accomplissant les Écritures (21.22-⁠23) fait allusion à l'hébreu massorétique et à la Septante/Théodotion de Daniel 9.27 et 12.1, 11 (<i lang="el">bdelygma erēmōseōs</i>), annonçant la crise finale qui précède le salut d'Israël (42-⁠260, 42-⁠261).</p></article><article class="renvoi"><div class="renvoi__head"><span class="renvoi__ref">Ésaïe 13.10; Joël 2.30-⁠31; 3.15</span><span class="renvoi__tag">Arrière-plan AT</span></div><p class="renvoi__desc">L'obscurcissement du soleil, de la lune et des étoiles ainsi que l'ébranlement des puissances célestes en Luc 21.25-⁠26 reprennent le langage prophétique constant du Jour de l'Éternel qui précède le jugement des nations (42-⁠254, 42-⁠262).</p></article><article class="renvoi"><div class="renvoi__head"><span class="renvoi__ref">Actes 1.9-⁠11; Apocalypse 1.7</span><span class="renvoi__tag">Lien thématique</span></div><p class="renvoi__desc">Luc lui-même relie l'ascension du Christ dans une nuée depuis le mont des Oliviers à la promesse angélique qu'il reviendra « de la même manière », ce que confirme Apocalypse 1.7 : « Voici, il vient avec les nuées. Et tout œil le verra » (42-⁠262, 42-⁠263).</p></article><article class="renvoi"><div class="renvoi__head"><span class="renvoi__ref">1 Samuel 14.45; Actes 27.34</span><span class="renvoi__tag">Lien thématique</span></div><p class="renvoi__desc">Le proverbe biblique « il ne se perdra pas un de vos cheveux » (21.18) se retrouve de l'Ancien Testament jusqu'au récit lucanien du naufrage de Paul (Actes 27.34) comme image de protection souveraine, appliquée ici à la préservation spirituelle des croyants jusque dans le martyre (42-⁠259).</p></article><article class="renvoi"><div class="renvoi__head"><span class="renvoi__ref">Romains 8.35-⁠39; 1 Thessaloniciens 5.1-⁠11</span><span class="renvoi__tag">Lien thématique</span></div><p class="renvoi__desc">Paul développe les deux pôles pastoraux de Luc 21 : rien, pas même la persécution ou l'épée, ne peut séparer les élus de l'amour de Christ (Romains 8.35-⁠39; cf. 21.18-⁠19), et les fils de la lumière doivent veiller et rester sobres afin que ce jour ne les surprenne pas comme un filet (1 Thessaloniciens 5.2-⁠8; cf. 21.34-⁠36) (42-⁠259, 42-⁠265).</p></article></div>
+</article>
+<div class="ev-divider" aria-hidden="true"><span>◆</span></div>
+<article class="section" id="themes" tabindex="-1">
+  <header class="sec-head">
+    <p class="kicker"><span class="sec-num">08</span>Doctrine</p>
+    <h2 class="sec-title">Thèmes théologiques</h2>
+    <p class="ref">Quatre axes</p>
+  </header>
+  <p class="lead">Pour chaque thème, ce que le texte affirme, puis ce qu'il demande à l'assemblée.</p><div class="themes"><section class="theme"><h3 class="theme__title">Le jugement de Dieu sur la fausse religion qui exploite les vulnérables</h3><div class="theme__grid"><div class="theme__part"><p class="theme__label">Dans le texte</p><p>Jésus observe une pauvre veuve jeter dans le tronc « de son nécessaire, tout ce qu'elle avait pour vivre » (21.2-⁠4), puis déclare au sujet des belles pierres et des offrandes du temple qu'« il ne restera pas pierre sur pierre qui ne soit renversée » (21.5-⁠6).</p></div><div class="theme__part"><p class="theme__label">Ancrage doctrinal</p><p>MacArthur enseigne que Dieu condamne impitoyablement tout système religieux hypocrite qui enrichit ses dirigeants en dépouillant les faibles au lieu de refléter la miséricorde de sa Loi : la destruction historique du temple en 70 apr. J.-C. scelle ce verdict divin sur le judaïsme apostasié (42-⁠251, 42-⁠252). Rattachement : théologie propre (sainteté et justice de Dieu) et ecclésiologie (intégrité de la gestion financière et soin des faibles) dans <i lang="en">Biblical Doctrine</i>.</p></div><div class="theme__part"><p class="theme__label">Révélation progressive</p><p>Les prophètes de l'Ancien Testament (Ésaïe 1.11-⁠17; Michée 3.11-⁠12) avaient déjà annoncé que la corruption religieuse et l'oppression des veuves attireraient la ruine sur Sion; Jésus prononce ici la sentence finale sur le second temple, avant que Jacques 1.27 ne rappelle que la religion pure protège les orphelins et les veuves (42-⁠251, 42-⁠252).</p></div><div class="theme__part theme__part--app"><p class="theme__label">Pour votre assemblée</p><p>L'Église doit examiner ses pratiques d'offrande et d'enseignement financier à la lumière de la grâce : jamais la prédication ne doit manipuler les démunis par des promesses mercantiles, mais la communauté doit au contraire pourvoir aux besoins de ses membres vulnérables (42-⁠251).</p></div></div></section><section class="theme"><h3 class="theme__title">La souveraineté du Christ sur l'histoire et la préservation des croyants persécutés</h3><div class="theme__grid"><div class="theme__part"><p class="theme__label">Dans le texte</p><p>Avant la fin surgiront faux christs, guerres, soulèvements, tremblements de terre, famines, pestes et persécutions à cause du nom de Jésus, mais cela fournira l'occasion de rendre témoignage, Christ donnera une bouche et une sagesse irrésistibles, « il ne se perdra pas un de vos cheveux », et par leur persévérance les disciples sauveront leurs âmes (21.8-⁠19).</p></div><div class="theme__part"><p class="theme__label">Ancrage doctrinal</p><p>MacArthur expose ici la providence souveraine de Dieu au cœur d'un monde déchu qui va en s'aggravant, ainsi que la sécurité éternelle et la persévérance des saints : si Dieu permet le martyre physique de ses témoins pour répandre l'Évangile, la foi qu'il a lui-même donnée ne peut être détruite et garde les croyants pour la gloire (42-⁠256 à 42-⁠259). Rattachement : providence divine et sotériologie (persévérance des saints) dans <i lang="en">Biblical Doctrine</i>.</p></div><div class="theme__part"><p class="theme__label">Révélation progressive</p><p>Annoncée dès les béatitudes de Luc 6.22-⁠23, cette promesse s'accomplit aussitôt dans la hardiesse des apôtres devant le sanhédrin et les gouverneurs dans les Actes (4.8-⁠14; 6.10; 26), puis trouve son fondement doctrinal dans l'assurance inébranlable de Romains 8.31-⁠39 et 1 Pierre 1.5 (42-⁠257 à 42-⁠259).</p></div><div class="theme__part theme__part--app"><p class="theme__label">Pour votre assemblée</p><p>Les croyants ne doivent ni céder à la panique devant les crises géopolitiques ni espérer une christianisation progressive du monde présent, mais demeurer des témoins courageux, assurés que Christ garde leurs âmes en toute sécurité (42-⁠256, 42-⁠259).</p></div></div></section><section class="theme"><h3 class="theme__title">L'accomplissement littéral des prophéties et le retour glorieux du Fils de l'homme</h3><div class="theme__grid"><div class="theme__part"><p class="theme__label">Dans le texte</p><p>Après les jours de vengeance accomplissant tout ce qui est écrit et la fin des temps des nations (21.20-⁠24), des signes paraîtront dans le soleil, la lune et les étoiles, puis on verra « le Fils de l'homme venant sur une nuée avec puissance et une grande gloire », signal que la délivrance des croyants approche, garanti par des paroles qui ne passeront point (21.25-⁠33).</p></div><div class="theme__part"><p class="theme__label">Ancrage doctrinal</p><p>MacArthur défend le prémillénarisme dispensationaliste fondé sur une herméneutique littérale et cohérente : après l'enlèvement de l'Église, la soixante-dixième semaine de Daniel et la Grande Tribulation précèdent le retour physique, visible et glorieux du Christ pour juger les nations, restaurer Israël et établir son royaume terrestre (42-⁠253 à 42-⁠255, 42-⁠260 à 42-⁠264). Rattachement : eschatologie (grande tribulation, seconde venue corporelle du Christ et fidélité des promesses à Israël) et bibliologie (infaillibilité de la Parole) dans <i lang="en">Biblical Doctrine</i>.</p></div><div class="theme__part"><p class="theme__label">Révélation progressive</p><p>S'appuyant sur Daniel 7.13, Daniel 9.27 et les prophètes du Jour de l'Éternel, Jésus rassemble ici l'eschatologie biblique que préciseront Paul (2 Thessaloniciens 1-⁠2) et l'Apocalypse (chapitres 6 à 19) dans la vision détaillée des jugements et du retour du Roi des rois (42-⁠261 à 42-⁠263).</p></div><div class="theme__part theme__part--app"><p class="theme__label">Pour votre assemblée</p><p>La certitude absolue de la Parole de Christ (« mes paroles ne passeront point », 21.33) nourrit une espérance ferme et lucide, qui pousse les chrétiens à lever la tête sans céder aux spéculations chronologiques ni aux faux prophètes (42-⁠263, 42-⁠264).</p></div></div></section><section class="theme"><h3 class="theme__title">La vigilance sobre et la prière en vue du tribunal du Fils de l'homme</h3><div class="theme__grid"><div class="theme__part"><p class="theme__label">Dans le texte</p><p>Jésus avertit ses disciples de prendre garde que leurs cœurs ne s'appesantissent par les excès du manger et du boire et par les soucis de la vie afin que ce jour ne les surprenne comme un filet, et leur ordonne de veiller et de prier en tout temps pour avoir la force d'échapper aux jugements à venir et paraître debout devant le Fils de l'homme (21.34-⁠36).</p></div><div class="theme__part"><p class="theme__label">Ancrage doctrinal</p><p>MacArthur montre que l'eschatologie biblique n'alimente jamais une curiosité stérile mais commande la sanctification pratique : la vigilance spirituelle, la séparation des excès du monde et la prière dépendante caractérisent les vrais croyants qui subsisteront par grâce devant le Fils de l'homme (42-⁠265). Rattachement : sanctification progressive et eschatologie pratique dans <i lang="en">Biblical Doctrine</i>.</p></div><div class="theme__part"><p class="theme__label">Révélation progressive</p><p>Cet appel prolonge les paraboles lucaniennes de vigilance (Luc 12.35-⁠48; 17.26-⁠37) et se répercute dans toutes les épîtres du Nouveau Testament, où l'attente de la bienheureuse espérance enseigne à renoncer à l'impiété et aux convoitises mondaines (Tite 2.11-⁠13; 2 Pierre 3.11-⁠14) (42-⁠265).</p></div><div class="theme__part theme__part--app"><p class="theme__label">Pour votre assemblée</p><p>La préparation authentique au retour du Seigneur se vérifie dès aujourd'hui dans la sobriété du cœur, la maîtrise des soucis matériels et une vie de prière constante enracinée dans la grâce de Christ (42-⁠265).</p></div></div></section></div>
+</article>
+<div class="ev-divider" aria-hidden="true"><span>◆</span></div>
+<article class="section" id="reflexion" tabindex="-1">
+  <header class="sec-head">
+    <p class="kicker"><span class="sec-num">09</span>Vers la chaire</p>
+    <h2 class="sec-title">Pistes de réflexion</h2>
+    <p class="ref">Cinq questions</p>
+  </header>
+  <p class="lead">Non des réponses toutes faites, mais les tensions que la prédication devra tenir.</p><ol class="questions"><li>En prêchant sur la pauvre veuve (21.1-⁠4), êtes-vous prêt à confronter l'interprétation traditionnelle sur le don sacrificiel en montrant le lien direct entre 20.47 (« dévorent les maisons des veuves »), 21.4 (« tout ce qu'elle avait pour vivre ») et 21.5-⁠6 (la ruine du temple) (42-⁠251)?</li><li>Comment équilibrer fidèlement dans le même sermon le réalisme sombre de Jésus sur la marche du monde (séductions, guerres, catastrophes, persécutions, 21.8-⁠17) et la sérénité inébranlable fondée sur « ne soyez pas épouvantés » (21.9) et « il ne se perdra pas un de vos cheveux » (21.18)?</li><li>En 21.16-⁠19, Jésus annonce à la fois que certains disciples seront mis à mort et que pas un de leurs cheveux ne se perdra. Comment cette tension corrige-t-elle les promesses modernes de prospérité ou de protection physique absolue?</li><li>Comment exposer Luc 21.20-⁠24 avec clarté en distinguant ce que la chute historique de Jérusalem en 70 apr. J.-C. a illustré de ce qui demeure en attente d'accomplissement total à la fin des « temps des nations » (21.22, 24; 42-⁠260, 42-⁠261)?</li><li>À quoi ressemble concrètement un cœur « appesanti par les excès du manger et du boire, et par les soucis de la vie » (21.34) dans le quotidien confortable de votre assemblée, et comment l'appel à veiller et prier (21.36) évite-t-il le moralisme pour s'ancrer dans la grâce qui donne la force de subsister devant le Fils de l'homme?</li></ol>
+</article>
+  </main>
+</div>
 
 <!-- SS:PAGER:START -->
 <nav class="ss-pager" aria-label="Navigation entre pages">
@@ -825,78 +224,84 @@
 <footer class="footer">
   <p class="footer__church">André-Guy Bruneau</p>
   <p class="footer__line">Recherche exégétique · Luc 21 · 4 décembre 2026</p>
-  <p class="footer__line">Citations bibliques : Nouvelle Édition de Genève 1979 (NEG)</p>
-  <p class="footer__line"><a href="Recherche-MacArthur-Luc-21.pdf" target="_blank" rel="noopener">Version PDF&nbsp;↗</a></p>
-  <p class="footer__sdg">Soli Deo Gloria</p>
+  <p class="footer__line">Citations bibliques : Nouvelle Édition de Genève 1979 (NEG79)</p>
+  <div class="footer__retour">
+    <a class="ev-btn ev-btn--compact" href="Recherche-MacArthur-Luc-21.pdf" target="_blank" rel="noopener">Version PDF ↗</a>
+    <a class="ev-btn ev-btn--compact" href="Recherche-MacArthur-Luc-21.md">Markdown (.md)</a>
+    <a class="ev-btn ev-btn--compact" href="../index.html">Portail de Luc</a>
+    <a class="ev-btn ev-btn--compact" href="#hero">Haut de page</a>
+  </div>
+  <p class="footer__sdg" lang="la">Soli Deo Gloria</p>
 </footer>
 
-<script>
-  // Barre de progression de lecture
-  var progress = document.getElementById('progress');
-  var navProgress = document.getElementById('navProgress');
-  var nav = document.getElementById('nav');
-  var hero = document.getElementById('hero');
+<dialog class="ev-dialog ev-dialog--drawer" id="ev-toc-dialog" closedby="any" aria-labelledby="ev-toc-dialog-title">
+  <div class="ev-dialog__head">
+    <h2 class="ev-dialog__title" id="ev-toc-dialog-title">Plan de la recherche</h2>
+    <button class="ev-dialog__close" type="button" data-ev-close-dialog aria-label="Fermer">&times;</button>
+  </div>
+  <div class="ev-dialog__body">
+    <ul class="ev-toc__list" role="list">
+        <li><a class="ev-toc__link" href="#contexte"><span class="ev-toc__num">01</span><span>Contexte</span></a></li>
+        <li><a class="ev-toc__link" href="#arriere-plan"><span class="ev-toc__num">02</span><span>Arrière-plan</span></a></li>
+        <li><a class="ev-toc__link" href="#texte"><span class="ev-toc__num">03</span><span>Texte</span></a></li>
+        <li><a class="ev-toc__link" href="#structure"><span class="ev-toc__num">04</span><span>Structure</span></a></li>
+        <li><a class="ev-toc__link" href="#mots-cles"><span class="ev-toc__num">05</span><span>Mots-clés</span></a></li>
+        <li><a class="ev-toc__link" href="#commentateurs"><span class="ev-toc__num">06</span><span>Commentateurs</span></a></li>
+        <li><a class="ev-toc__link" href="#renvois"><span class="ev-toc__num">07</span><span>Parallèles</span></a></li>
+        <li><a class="ev-toc__link" href="#themes"><span class="ev-toc__num">08</span><span>Thèmes</span></a></li>
+        <li><a class="ev-toc__link" href="#reflexion"><span class="ev-toc__num">09</span><span>Réflexion</span></a></li>
+    </ul>
+    <div class="ev-toc__formats">
+      <a class="ev-btn ev-btn--compact" href="Recherche-MacArthur-Luc-21.pdf" target="_blank" rel="noopener">PDF</a>
+      <a class="ev-btn ev-btn--compact" href="Recherche-MacArthur-Luc-21.md">Markdown</a>
+    </div>
+  </div>
+</dialog>
 
-  function onScroll(){
-    var h = document.documentElement;
-    var max = h.scrollHeight - h.clientHeight;
-    var pct = max > 0 ? (h.scrollTop || document.body.scrollTop) / max * 100 : 0;
-    progress.style.width = pct + '%';
-    if (navProgress) navProgress.style.width = pct + '%';
-  }
-  window.addEventListener('scroll', onScroll, {passive:true});
-  onScroll();
+<dialog class="ev-dialog" id="ev-chapters-dialog" closedby="any" aria-labelledby="ev-chapters-title">
+  <div class="ev-dialog__head">
+    <h2 class="ev-dialog__title" id="ev-chapters-title">Chapitres de Luc</h2>
+    <button class="ev-dialog__close" type="button" data-ev-close-dialog aria-label="Fermer">&times;</button>
+  </div>
+  <div class="ev-dialog__body">
+    <div class="ev-dialog__filter">
+      <label class="vh" for="ev-chap-filter">Filtrer les chapitres</label>
+      <input class="ev-dialog__input" id="ev-chap-filter" type="search" data-ev-dialog-filter placeholder="Filtrer un chapitre ou un titre...">
+    </div>
+    <ul class="ev-chapters" role="list">
+      <li data-ev-dialog-item data-search="portail accueil plan serie Luc"><a class="ev-chapters__item" href="../index.html"><span class="ev-chapters__num" aria-hidden="true">P</span><span class="ev-chapters__label">Portail · Luc</span></a></li>
+      <li data-ev-dialog-item data-search="sommaire livre entier Luc 1-24"><a class="ev-chapters__item" href="../Sommaire/Recherche-MacArthur-Luc-1-24.html"><span class="ev-chapters__num" aria-hidden="true">S</span><span class="ev-chapters__label">Sommaire · Luc 1-24</span></a></li>
+      <li data-ev-dialog-item data-search="1 Luc 1 Le précurseur et le Fils du Très-Haut"><a class="ev-chapters__item" href="../01-Luc-1/Recherche-MacArthur-Luc-1.html"><span class="ev-chapters__num" aria-hidden="true">1</span><span class="ev-chapters__label">Luc 1 · Le précurseur et le Fils du Très-Haut</span></a></li>
+      <li data-ev-dialog-item data-search="2 Luc 2 La naissance du Sauveur et l&#x27;enfance du Fils"><a class="ev-chapters__item" href="../02-Luc-2/Recherche-MacArthur-Luc-2.html"><span class="ev-chapters__num" aria-hidden="true">2</span><span class="ev-chapters__label">Luc 2 · La naissance du Sauveur et l'enfance du Fils</span></a></li>
+      <li data-ev-dialog-item data-search="3 Luc 3 L&#x27;appel à la repentance et l&#x27;attestation du Messie"><a class="ev-chapters__item" href="../03-Luc-3/Recherche-MacArthur-Luc-3.html"><span class="ev-chapters__num" aria-hidden="true">3</span><span class="ev-chapters__label">Luc 3 · L'appel à la repentance et l'attestation du Messie</span></a></li>
+      <li data-ev-dialog-item data-search="4 Luc 4 La victoire sur Satan et l&#x27;inauguration en Galilée"><a class="ev-chapters__item" href="../04-Luc-4/Recherche-MacArthur-Luc-4.html"><span class="ev-chapters__num" aria-hidden="true">4</span><span class="ev-chapters__label">Luc 4 · La victoire sur Satan et l'inauguration en Galilée</span></a></li>
+      <li data-ev-dialog-item data-search="5 Luc 5 L&#x27;appel des pécheurs et l&#x27;exclusivité de l&#x27;Évangile"><a class="ev-chapters__item" href="../05-Luc-5/Recherche-MacArthur-Luc-5.html"><span class="ev-chapters__num" aria-hidden="true">5</span><span class="ev-chapters__label">Luc 5 · L'appel des pécheurs et l'exclusivité de l'Évangile</span></a></li>
+      <li data-ev-dialog-item data-search="6 Luc 6 Le Maître du sabbat, les Douze et le vrai disciple"><a class="ev-chapters__item" href="../06-Luc-6/Recherche-MacArthur-Luc-6.html"><span class="ev-chapters__num" aria-hidden="true">6</span><span class="ev-chapters__label">Luc 6 · Le Maître du sabbat, les Douze et le vrai disciple</span></a></li>
+      <li data-ev-dialog-item data-search="7 Luc 7 Autorité souveraine, compassion messianique et foi qui sauve"><a class="ev-chapters__item" href="../07-Luc-7/Recherche-MacArthur-Luc-7.html"><span class="ev-chapters__num" aria-hidden="true">7</span><span class="ev-chapters__label">Luc 7 · Autorité souveraine, compassion messianique et foi qui…</span></a></li>
+      <li data-ev-dialog-item data-search="8 Luc 8 L&#x27;écoute de la Parole et la souveraineté absolue du Roi"><a class="ev-chapters__item" href="../08-Luc-8/Recherche-MacArthur-Luc-8.html"><span class="ev-chapters__num" aria-hidden="true">8</span><span class="ev-chapters__label">Luc 8 · L'écoute de la Parole et la souveraineté absolue du Roi</span></a></li>
+      <li data-ev-dialog-item data-search="9 Luc 9 La gloire du Christ, le coût du discipulat et la montée vers Jérusalem"><a class="ev-chapters__item" href="../09-Luc-9/Recherche-MacArthur-Luc-9.html"><span class="ev-chapters__num" aria-hidden="true">9</span><span class="ev-chapters__label">Luc 9 · La gloire du Christ, le coût du discipulat et la…</span></a></li>
+      <li data-ev-dialog-item data-search="10 Luc 10 Mission urgente, joie souveraine du Fils et priorité unique de sa Parole"><a class="ev-chapters__item" href="../10-Luc-10/Recherche-MacArthur-Luc-10.html"><span class="ev-chapters__num" aria-hidden="true">10</span><span class="ev-chapters__label">Luc 10 · Mission urgente, joie souveraine du Fils et priorité…</span></a></li>
+      <li data-ev-dialog-item data-search="11 Luc 11 La prière filiale, le règne de Dieu et la condamnation de l&#x27;hypocrisie religieuse"><a class="ev-chapters__item" href="../11-Luc-11/Recherche-MacArthur-Luc-11.html"><span class="ev-chapters__num" aria-hidden="true">11</span><span class="ev-chapters__label">Luc 11 · La prière filiale, le règne de Dieu et la condamnation…</span></a></li>
+      <li data-ev-dialog-item data-search="12 Luc 12 Craindre Dieu, veiller pour le retour du Fils de l&#x27;homme et discerner le temps de grâce"><a class="ev-chapters__item" href="../12-Luc-12/Recherche-MacArthur-Luc-12.html"><span class="ev-chapters__num" aria-hidden="true">12</span><span class="ev-chapters__label">Luc 12 · Craindre Dieu, veiller pour le retour du Fils de…</span></a></li>
+      <li data-ev-dialog-item data-search="13 Luc 13 L&#x27;urgence de la repentance, la porte étroite du royaume et la lamentation sur Jérusalem"><a class="ev-chapters__item" href="../13-Luc-13/Recherche-MacArthur-Luc-13.html"><span class="ev-chapters__num" aria-hidden="true">13</span><span class="ev-chapters__label">Luc 13 · L'urgence de la repentance, la porte étroite du…</span></a></li>
+      <li data-ev-dialog-item data-search="14 Luc 14 L&#x27;humilité au festin du royaume et le coût radical du vrai discipulat"><a class="ev-chapters__item" href="../14-Luc-14/Recherche-MacArthur-Luc-14.html"><span class="ev-chapters__num" aria-hidden="true">14</span><span class="ev-chapters__label">Luc 14 · L'humilité au festin du royaume et le coût radical du…</span></a></li>
+      <li data-ev-dialog-item data-search="15 Luc 15 La joie du ciel dans la recherche et la restauration des pécheurs perdus"><a class="ev-chapters__item" href="../15-Luc-15/Recherche-MacArthur-Luc-15.html"><span class="ev-chapters__num" aria-hidden="true">15</span><span class="ev-chapters__label">Luc 15 · La joie du ciel dans la recherche et la restauration…</span></a></li>
+      <li data-ev-dialog-item data-search="16 Luc 16 L&#x27;intendance éternelle des biens, l&#x27;hypocrisie des pharisiens avares et la suffisance des Écritures face à l&#x27;enfer"><a class="ev-chapters__item" href="../16-Luc-16/Recherche-MacArthur-Luc-16.html"><span class="ev-chapters__num" aria-hidden="true">16</span><span class="ev-chapters__label">Luc 16 · L'intendance éternelle des biens, l'hypocrisie des…</span></a></li>
+      <li data-ev-dialog-item data-search="17 Luc 17 L&#x27;humilité des disciples, la gratitude salvatrice du lépreux samaritain et l&#x27;avènement du Fils de l&#x27;homme"><a class="ev-chapters__item" href="../17-Luc-17/Recherche-MacArthur-Luc-17.html"><span class="ev-chapters__num" aria-hidden="true">17</span><span class="ev-chapters__label">Luc 17 · L'humilité des disciples, la gratitude salvatrice du…</span></a></li>
+      <li data-ev-dialog-item data-search="18 Luc 18 La prière persévérante, la justification de l&#x27;humble, le coût du salut et la montée résolue vers la croix"><a class="ev-chapters__item" href="../18-Luc-18/Recherche-MacArthur-Luc-18.html"><span class="ev-chapters__num" aria-hidden="true">18</span><span class="ev-chapters__label">Luc 18 · La prière persévérante, la justification de l'humble…</span></a></li>
+      <li data-ev-dialog-item data-search="19 Luc 19 Du salut de Zachée à l&#x27;entrée du Roi dans son temple"><a class="ev-chapters__item" href="../19-Luc-19/Recherche-MacArthur-Luc-19.html"><span class="ev-chapters__num" aria-hidden="true">19</span><span class="ev-chapters__label">Luc 19 · Du salut de Zachée à l'entrée du Roi dans son temple</span></a></li>
+      <li data-ev-dialog-item data-search="20 Luc 20 L&#x27;autorité souveraine du Fils face aux chefs religieux"><a class="ev-chapters__item" href="../20-Luc-20/Recherche-MacArthur-Luc-20.html"><span class="ev-chapters__num" aria-hidden="true">20</span><span class="ev-chapters__label">Luc 20 · L'autorité souveraine du Fils face aux chefs religieux</span></a></li>
+      <li data-ev-dialog-item data-search="21 Luc 21 De la ruine du temple au retour glorieux du Fils de l&#x27;homme"><a class="ev-chapters__item" href="../21-Luc-21/Recherche-MacArthur-Luc-21.html" aria-current="page"><span class="ev-chapters__num" aria-hidden="true">21</span><span class="ev-chapters__label">Luc 21 · De la ruine du temple au retour glorieux du Fils de…</span></a></li>
+      <li data-ev-dialog-item data-search="22 Luc 22 De la Nouvelle Alliance dans la chambre haute au procès devant le sanhédrin"><a class="ev-chapters__item" href="../22-Luc-22/Recherche-MacArthur-Luc-22.html"><span class="ev-chapters__num" aria-hidden="true">22</span><span class="ev-chapters__label">Luc 22 · De la Nouvelle Alliance dans la chambre haute au…</span></a></li>
+      <li data-ev-dialog-item data-search="23 Luc 23 Du procès romain à la croix et au sépulcre : le Roi innocent crucifié et enseveli"><a class="ev-chapters__item" href="../23-Luc-23/Recherche-MacArthur-Luc-23.html"><span class="ev-chapters__num" aria-hidden="true">23</span><span class="ev-chapters__label">Luc 23 · Du procès romain à la croix et au sépulcre</span></a></li>
+      <li data-ev-dialog-item data-search="24 Luc 24 Résurrection, exposition des Écritures, Grande Commission et Ascension : du tombeau vide aux Actes"><a class="ev-chapters__item" href="../24-Luc-24/Recherche-MacArthur-Luc-24.html"><span class="ev-chapters__num" aria-hidden="true">24</span><span class="ev-chapters__label">Luc 24 · Résurrection, exposition des Écritures, Grande…</span></a></li>
+    </ul>
+  </div>
+</dialog>
 
-  // Apparition de la navigation après le hero
-  if ('IntersectionObserver' in window){
-    var navObs = new IntersectionObserver(function(entries){
-      entries.forEach(function(e){
-        if (e.isIntersecting) nav.classList.remove('show');
-        else nav.classList.add('show');
-      });
-    }, {rootMargin:'-70px 0px 0px 0px'});
-    navObs.observe(hero);
-
-    // Révélation au défilement
-    var revObs = new IntersectionObserver(function(entries){
-      entries.forEach(function(e){
-        if (e.isIntersecting){ e.target.classList.add('in'); revObs.unobserve(e.target); }
-      });
-    }, {rootMargin:'0px 0px -12% 0px'}); // pas de threshold : une section plus haute que 8 écrans n'atteindrait jamais 12 %
-    document.querySelectorAll('.reveal').forEach(function(el){ revObs.observe(el); });
-
-    // Section en cours : lien de navigation marqué (classe « actif », mise en forme par la page)
-    var liens = {};
-    document.querySelectorAll('.nav__links a').forEach(function(a){ liens[a.getAttribute('href').slice(1)] = a; });
-    var secObs = new IntersectionObserver(function(entries){
-      entries.forEach(function(e){
-        var a = liens[e.target.id];
-        if (!e.isIntersecting || !a) return;
-        Object.keys(liens).forEach(function(k){ liens[k].classList.remove('actif'); liens[k].removeAttribute('aria-current'); });
-        a.classList.add('actif'); a.setAttribute('aria-current', 'location');
-        var barre = a.parentNode;
-        barre.scrollLeft = a.offsetLeft - (barre.clientWidth - a.offsetWidth) / 2;
-      });
-    }, {rootMargin:'-40% 0px -55% 0px'});
-    document.querySelectorAll('main > article[id]').forEach(function(s){ secObs.observe(s); });
-
-    // Intertitre en cours : entrée du sommaire local marquée (classe « actif »)
-    var entrees = {};
-    document.querySelectorAll('.sommaire a').forEach(function(a){ entrees[a.getAttribute('href').slice(1)] = a; });
-    var titObs = new IntersectionObserver(function(entries){
-      entries.forEach(function(e){
-        if (!e.isIntersecting) return;
-        Object.keys(entrees).forEach(function(k){ entrees[k].classList.remove('actif'); });
-        entrees[e.target.id].classList.add('actif');
-      });
-    }, {rootMargin:'0px 0px -70% 0px'});
-    document.querySelectorAll('.intertitre[id]').forEach(function(t){ if (entrees[t.id]) titObs.observe(t); });
-  } else {
-    document.querySelectorAll('.reveal').forEach(function(el){ el.classList.add('in'); });
-  }
-</script>
 <!-- SS:SCRIPT:START -->
 <script src="../../../assets/nav.js" defer></script>
+<script src="../../assets/evangile.js" defer></script>
 <!-- SS:SCRIPT:END -->
 </body>
 </html>

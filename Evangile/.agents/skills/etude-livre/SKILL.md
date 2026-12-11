@@ -1,6 +1,6 @@
 ---
 name: etude-livre
-description: "Produire le dossier d'étude complet d'un livre de la Bible (Ancien ou Nouveau Testament, 4×N+7 fichiers) selon la théologie de John MacArthur : recherche exégétique sur le livre entier (Sommaire), recherches chapitre par chapitre (01 à N), plan de série homilétique à raison d'un sermon par chapitre (.md et .pdf), et portail HTML autonome sombre et orange (index.html)."
+description: "Produire le dossier d'étude complet d'un livre de la Bible (Ancien ou Nouveau Testament, 4×N+7 fichiers) selon la théologie de John MacArthur : recherche exégétique sur le livre entier (Sommaire), recherches chapitre par chapitre (01 à N), plan de série homilétique à raison d'un sermon par chapitre (.md et .pdf), et portail HTML Black Dark Orange Brûlée (index.html)."
 ---
 
 # Étude complète d'un livre de la Bible (`etude-livre`)
@@ -14,7 +14,7 @@ Pour un livre comptant `N` chapitres (`<Plage>` vaut `1-<N>`, ou `1` pour un liv
 1. `Sommaire/Recherche-MacArthur-<Livre>-<Plage>.{json,md,html,pdf}` : recherche exégétique sur le livre entier (`"passage": "<Nom du livre> <Plage>"`), où `"verses"` regroupe les versets clés représentatifs du livre.
 2. `01-<Livre>-1/` à `<pad(N)>-<Livre>-<N>/` : un sous-dossier par chapitre contenant `Recherche-MacArthur-<Livre>-<n>.{json,md,html,pdf}` (`"passage": "<Nom du livre> <n>"`), où `"verses"` contient l'intégralité des versets du chapitre dans la NEG79.
 3. `Plan-Serie-<Livre>-<Plage>.{md,pdf}` : plan de série homilétique comptant autant de prédications que le livre compte de chapitres (`N` chapitres = `N` sermons), regroupés selon les grands blocs structurels que dégage MacArthur.
-4. `index.html` : portail autonome (CSS et JS en ligne, thème sombre `#0a0a0a` et orange `#e8843c`, aucune ressource externe) donnant accès au plan de série, à la recherche globale et aux `N` recherches par chapitre.
+4. `index.html` : portail HTML (`body.ev-portal`, et `data-ev-single="true"` pour un livre à chapitre unique) appuyé sur les feuilles partagées `Evangile/assets/evangile.{css,js}` (thème « Black Dark Orange Brûlée » + modes Parchemin/Clair et tailles A-/A/A+, zéro dépendance réseau, compatible `file://` et GitHub Pages) donnant accès au plan de série, à la recherche globale et aux `N` recherches par chapitre.
 
 ---
 
@@ -49,10 +49,14 @@ uv run --with reportlab python "$env:USERPROFILE\.gemini\config\skills\sermon-re
 uv run python .agents/skills/etude-livre/scripts/etude_livre.py render `
   --plan-md "18 - Philémon/Plan-Serie-Philemon-1.md"
 
-# 5. Générer le portail autonome index.html à partir de sa spécification JSON
+# 5. Générer le portail index.html à partir de sa spécification JSON
 uv run python .agents/skills/etude-livre/scripts/etude_livre.py portal `
-  --spec "$env:APPDATA\..\Local\Temp\collect_phm\portal_spec.json" `
+  --spec .agents/skills/etude-livre/specs/18-Philemon.portal.json `
   --output "18 - Philémon/index.html"
+
+# 5b. Ou extraire / régénérer en lot les 27 portails du Nouveau Testament
+uv run python .agents/skills/etude-livre/scripts/etude_livre.py extract-portals
+uv run python .agents/skills/etude-livre/scripts/etude_livre.py build-portals
 
 # 6. Vérifier l'intégrité complète des 4*N+7 fichiers du dossier
 uv run python .agents/skills/etude-livre/scripts/etude_livre.py verify `
@@ -66,7 +70,7 @@ uv run python .agents/skills/etude-livre/scripts/etude_livre.py verify `
 
 ## Commandes du script CLI (`scripts/etude_livre.py`)
 
-Le script `scripts/etude_livre.py` intègre la table canonique des 66 livres de la Bible (noms français, slugs de dossier, codes USFM, slugs BibleHub, slugs d'apparat SBLGNT, slugs MyOpenBible et nombres de chapitres) et expose cinq sous-commandes :
+Le script `scripts/etude_livre.py` intègre la table canonique des 66 livres de la Bible (noms français, slugs de dossier, codes USFM, slugs BibleHub, slugs d'apparat SBLGNT, slugs MyOpenBible et nombres de chapitres) et expose huit sous-commandes :
 
 1. **`collect`** : télécharge pour une plage de chapitres (`--chapter-start`, `--chapter-end`) :
    - `verses_data.json` : texte NEG79 (BibleGateway et BibleAudio), LSG, Segond 21, Darby, NBS, texte original grec ou hébreu et éditions parallèles BibleHub.
@@ -76,8 +80,11 @@ Le script `scripts/etude_livre.py` intègre la table canonique des 66 livres de 
    - `gty_sermons.json` et `sermon_<code>.txt` : transcriptions intégrales des sermons Grace to You (`--max-sermons` sonde les codes séquentiels `<num_livre>-1..M`; `--sermon-codes` permet d'ajouter des codes hors séquence comme la série `90-*` pour l'Ancien Testament ou des codes à 4 chiffres).
 2. **`lexicon`** : récupère les définitions Thayer (`--lang greek`) ou Brown-Driver-Briggs (`--lang hebrew`) sur BibleHub pour une liste de numéros Strong (`--strong "1234,5678"`) et les sauvegarde dans `--output`.
 3. **`render`** : nettoie tout tiret cadratin éventuel dans `Plan-Serie-<Livre>-<Plage>.md` et génère `Plan-Serie-<Livre>-<Plage>.pdf` via `pandoc` et Chrome/Edge headless (format Letter, marges `18mm 18mm 16mm`, police Georgia `11pt`, titres `#1A2A40`, filets `#B8862B`).
-4. **`portal`** : génère `<Livre>/index.html` à partir d'un fichier JSON de spécification (`--spec`, schéma et exemple exécutable dans [`references/gabarits.md`](references/gabarits.md)). La mise en page s'adapte seule au livre : une rangée de pastilles de chapitres qui défile quand elles ne tiennent pas, et un sommaire de série d'au plus trois colonnes. Le portail porte en tête et en pied un lien de retour vers le portail racine du dépôt : `--accueil` (défaut `../../index.html#evangile`, depuis un dossier `<Rang> - <Livre>/` vers la section Évangile de `index.html` à la racine du dépôt; chaîne vide pour l'omettre) et `--accueil-libelle` (défaut `Évangile`).
-5. **`verify`** : contrôle l'existence et la non-vacuité des `4 × N + 7` fichiers, l'absence de tiret cadratin (`\u2014`) dans tous les `.json`, `.md` et `.html`, la conformité mot pour mot des versets avec la NEG79 (`--verses`), et la résolution de tous les liens relatifs et ancres (`#...`) dans `index.html` et `Plan-Serie-<Livre>-<Plage>.md`.
+4. **`portal`** : génère `<Livre>/index.html` à partir d'un fichier JSON de spécification (`--spec`, schéma et exemple exécutable dans [`references/gabarits.md`](references/gabarits.md)). Le gabarit suit le design system MWG « Black Dark Orange Brûlée » (`Evangile/assets/evangile.css` et `Evangile/assets/evangile.js`, chargés après `assets/nav.{css,js}`), inclut une sous-barre contextuelle `.ev-subbar`, un dialogue sélecteur de chapitres `#ev-chapters-dialog`, un filtre de sermons `.ev-portal-tools` et s'adapte automatiquement aux livres à chapitre unique (`data-ev-single="true"`). Le portail porte en tête et en pied la navigation unifiée et le lien de retour : `--accueil` (défaut `../../index.html#evangile`; chaîne vide pour le mode autonome) et `--accueil-libelle` (défaut `Évangile`).
+5. **`extract-portals`** : extrait sans perte les 27 portails existants `<Rang> - <Livre>/index.html` vers `.agents/skills/etude-livre/specs/<rang>-<slug>.portal.json` (hors dossiers de livres pour préserver exactement `4 × N + 7` fichiers).
+6. **`build-portals`** : régénère en lot les 27 portails `Evangile/<Rang> - <Livre>/index.html` à partir des spécifications JSON de `.agents/skills/etude-livre/specs/`.
+7. **`nav`** : exécute `scripts/nav_evangile.py` pour synchroniser de façon idempotente la navigation unifiée et les feuilles partagées sur les 314 HTML d'`Evangile/`.
+8. **`verify`** : contrôle l'existence et la non-vacuité des `4 × N + 7` fichiers, l'absence de tiret cadratin (`\u2014`) dans tous les `.json`, `.md` et `.html`, la conformité mot pour mot des versets avec la NEG79 (`--verses`), et la résolution de tous les liens relatifs et ancres (`#...`) dans `index.html` et `Plan-Serie-<Livre>-<Plage>.md`.
 
 ---
 

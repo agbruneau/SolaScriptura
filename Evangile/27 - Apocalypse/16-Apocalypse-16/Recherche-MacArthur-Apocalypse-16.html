@@ -3,696 +3,19 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
+<meta name="text-scale" content="scale">
 <title>Apocalypse 16 · Les sept coupes de la colère de Dieu et Harmaguédon · Recherche exégétique</title>
 <meta name="description" content="Recherche exégétique de Apocalypse 16 dans la perspective de John MacArthur : Les sept coupes de la colère de Dieu et Harmaguédon.">
 <meta name="author" content="André-Guy Bruneau">
-<meta name="color-scheme" content="dark">
-<style>
-  :root{
-    /* ---- Palette Noir + orange ---- */
-    --nuit:#0a0a0a;        /* fond noir profond */
-    --nuit-1:#121212;
-    --nuit-2:#1b1b1b;      /* panneaux */
-    --encre:#f3f0ec;       /* texte principal, contraste élevé */
-    --encre-doux:#c9c2ba;  /* texte secondaire, demeure lisible */
-    --or:#e8843c;          /* orange chaud (accent principal) */
-    --or-clair:#f6a85c;
-    --feuille:#f0b659;     /* ambre lumineux (accent secondaire) */
-    --feuille-vif:#f7c97a;
-    --filet:rgba(232,132,60,.28);
-    --filet-fort:rgba(232,132,60,.52);
-    /* Largeur de contenu proportionnelle : ~80% de l'écran sur grand écran,
-       plancher 58rem pour que mobile/tablette gardent une lecture confortable */
-    --max:max(58rem,80vw);
-  }
-
-  *{box-sizing:border-box;}
-  html{
-    scroll-behavior:smooth;-webkit-text-size-adjust:100%;
-    scrollbar-color:var(--or) var(--nuit);scrollbar-width:thin;
-  }
-
-  body{
-    margin:0;
-    font-family:"EB Garamond",Georgia,"Times New Roman",serif;
-    /* Lecture confortable pour personnes aînées : grands caractères, interligne aéré */
-    font-size:clamp(1.2rem,.95rem + .85vw,1.45rem);
-    line-height:1.85;
-    color:var(--encre);
-    background:var(--nuit);
-    background-image:
-      radial-gradient(120% 80% at 50% -10%, rgba(240,182,89,.10), transparent 55%),
-      radial-gradient(90% 60% at 85% 8%, rgba(232,132,60,.06), transparent 60%),
-      radial-gradient(100% 70% at 12% 35%, rgba(232,132,60,.05), transparent 58%);
-    background-attachment:fixed;
-    overflow-x:hidden;
-  }
-
-  /* Grain de parchemin, très discret pour ne pas gêner la lecture */
-  .grain{
-    position:fixed;inset:0;z-index:3;pointer-events:none;
-    opacity:.03;mix-blend-mode:overlay;
-    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
-  }
-  /* Voile sombre sur les bords, pour la profondeur */
-  .vignette{
-    position:fixed;inset:0;z-index:1;pointer-events:none;
-    background:radial-gradient(135% 105% at 50% 35%, transparent 56%, rgba(0,0,0,.42) 100%);
-  }
-
-  a{color:var(--feuille);text-decoration:none;}
-  a:focus-visible,.nav__links a:focus-visible{outline:2px solid var(--or);outline-offset:3px;border-radius:3px;}
-
-  ::selection{background:rgba(232,132,60,.34);color:#fff;}
-  ::-webkit-scrollbar{width:12px;}
-  ::-webkit-scrollbar-track{background:var(--nuit);}
-  ::-webkit-scrollbar-thumb{background:linear-gradient(var(--or),#7a4218);border:3px solid var(--nuit);border-radius:10px;}
-  ::-webkit-scrollbar-thumb:hover{background:var(--or-clair);}
-
-  /* ---- Barre de progression ---- */
-  .progress{
-    position:fixed;top:0;left:0;height:3px;width:0;z-index:60;
-    background:linear-gradient(90deg,var(--or),var(--or-clair),var(--feuille));
-    box-shadow:0 0 12px rgba(232,132,60,.6);
-    transition:width .1s linear;
-  }
-
-  /* ---- Navigation ---- */
-  .nav{
-    position:fixed;top:0;left:0;right:0;z-index:50;
-    display:flex;align-items:center;gap:1.5rem;
-    padding:.85rem clamp(1rem,4vw,2.5rem);
-    background:rgba(10,10,10,.82);
-    backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);
-    border-bottom:1px solid var(--filet);
-    transform:translateY(-110%);
-    transition:transform .45s cubic-bezier(.2,.7,.2,1);
-  }
-  .nav.show{transform:translateY(0);}
-  /* Barre de progression de lecture, intégrée au bas de la navigation */
-  .nav__progress{
-    position:absolute;left:0;bottom:-1px;height:2px;width:0;
-    background:linear-gradient(90deg,var(--or),var(--or-clair),var(--feuille));
-    box-shadow:0 0 10px rgba(232,132,60,.55);
-    transition:width .1s linear;
-  }
-  .nav__logo{
-    flex:none;display:block;
-  }
-  .nav__logo img{height:clamp(2.2rem,2rem + 1vw,2.9rem);width:auto;display:block;}
-  .nav__brand{
-    font-family:"Cormorant Garamond",serif;font-size:1.55rem;font-weight:600;
-    letter-spacing:.16em;text-transform:uppercase;color:var(--or-clair);
-    white-space:nowrap;
-  }
-  .nav__links{
-    display:flex;gap:.15rem;margin-left:auto;
-    overflow-x:auto;scrollbar-width:none;-ms-overflow-style:none;
-  }
-  .nav__links::-webkit-scrollbar{display:none;}
-  .nav__links a{
-    position:relative;
-    font-size:.86rem;letter-spacing:.14em;text-transform:uppercase;
-    color:var(--encre-doux);padding:.5rem .8rem;border-radius:2px;
-    white-space:nowrap;transition:color .25s;
-  }
-  .nav__links a::after{
-    content:"";position:absolute;left:.8rem;right:.8rem;bottom:.18rem;height:1px;
-    background:var(--or);transform:scaleX(0);transform-origin:left;transition:transform .3s;
-  }
-  .nav__links a:hover{color:var(--or-clair);}
-  .nav__links a:hover::after{transform:scaleX(1);}
-
-  /* ---- Hero / page-titre ---- */
-  .hero{
-    position:relative;min-height:100svh;
-    display:flex;flex-direction:column;align-items:center;justify-content:center;
-    text-align:center;padding:6rem 1.4rem 4rem;
-  }
-  .hero__frame{
-    position:absolute;inset:clamp(.9rem,3.5vw,2.4rem);
-    border:1px solid var(--filet);pointer-events:none;
-    opacity:0;animation:frameIn 1.5s ease .15s forwards;
-  }
-  .hero__frame::before,.hero__frame::after{
-    content:"";position:absolute;width:16px;height:16px;
-  }
-  .hero__frame::before{top:-1px;left:-1px;border-top:2px solid var(--or);border-left:2px solid var(--or);}
-  .hero__frame::after{bottom:-1px;right:-1px;border-bottom:2px solid var(--or);border-right:2px solid var(--or);}
-
-  .hero__kicker{
-    font-size:clamp(.85rem,.65rem + .6vw,1rem);
-    letter-spacing:.42em;text-transform:uppercase;
-    color:var(--or);margin:0 0 .2em .42em;
-  }
-  .hero__title{
-    font-family:"Cormorant Garamond",serif;
-    font-weight:600;
-    font-size:clamp(3.8rem,8vw + 1rem,9rem);
-    line-height:1;letter-spacing:.04em;margin:0;
-    /* Espace bas/côtés pour que les jambages du J et du q ne soient pas rognés par background-clip:text */
-    padding:.06em .08em .2em;
-    background:linear-gradient(176deg,#f9e1bb 0%,var(--or-clair) 45%,var(--or) 100%);
-    -webkit-background-clip:text;background-clip:text;
-    color:transparent;-webkit-text-fill-color:transparent;
-    filter:drop-shadow(0 0 34px rgba(240,182,89,.30)) drop-shadow(0 2px 3px rgba(0,0,0,.5));
-  }
-  .ornament{
-    display:flex;align-items:center;justify-content:center;gap:1rem;
-    margin:1.7rem 0;color:var(--or);width:min(22rem,80%);
-  }
-  .ornament::before,.ornament::after{
-    content:"";height:1px;flex:1;
-    background:linear-gradient(90deg,transparent,var(--filet-fort),transparent);
-  }
-  .ornament span{font-size:.8rem;}
-
-  .hero__verse{
-    font-family:"Cormorant Garamond",serif;font-style:italic;
-    font-weight:500;
-    font-size:clamp(1.5rem,1.1rem + 1.5vw,2.25rem);
-    line-height:1.55;color:var(--encre);
-    max-width:max(46rem,72vw);margin:0 auto;
-    text-wrap:balance;
-  }
-  .hero__verse .q{color:var(--or);font-style:normal;}
-  .hero__ref{
-    margin-top:1.7rem;font-size:.95rem;letter-spacing:.28em;
-    text-transform:uppercase;color:var(--or);
-  }
-  .hero__series{
-    margin-top:2.6rem;font-size:.88rem;letter-spacing:.28em;
-    text-transform:uppercase;color:var(--encre-doux);
-  }
-  .hero__series b{color:var(--feuille);font-weight:600;}
-  .scrollcue{
-    position:absolute;bottom:1.7rem;left:50%;transform:translateX(-50%);
-    color:var(--or);font-size:1.3rem;opacity:.75;
-    animation:bob 2.4s ease-in-out infinite;
-  }
-  @keyframes bob{0%,100%{transform:translate(-50%,0);}50%{transform:translate(-50%,7px);}}
-
-  /* Entrée orchestrée du hero (douce) */
-  @keyframes riseIn{from{opacity:0;transform:translateY(18px);}to{opacity:1;transform:none;}}
-  @keyframes frameIn{from{opacity:0;}to{opacity:1;}}
-  .hero__kicker,.hero__title,.ornament,.hero__verse,.hero__ref,.hero__series,.hero__meta{
-    opacity:0;animation:riseIn .95s cubic-bezier(.2,.7,.2,1) forwards;
-  }
-  .hero__kicker{animation-delay:.15s;}
-  .hero__title{animation-delay:.3s;}
-  .ornament{animation-delay:.6s;}
-  .hero__verse{animation-delay:.75s;}
-  .hero__ref{animation-delay:1s;}
-  .hero__series{animation-delay:1.15s;}
-  .hero__meta{animation-delay:1.3s;}
-
-  /* ---- Sections ---- */
-  main{position:relative;z-index:2;}
-  .section{
-    max-width:var(--max);margin:0 auto;
-    padding:clamp(3.5rem,9vw,7rem) clamp(1.4rem,5vw,2rem);
-    scroll-margin-top:5rem;
-  }
-  .sec-head{text-align:center;margin-bottom:2.8rem;}
-  .sec-num{
-    display:flex;align-items:center;justify-content:center;gap:1rem;
-    font-family:"Cormorant Garamond",serif;font-weight:500;
-    font-size:clamp(2.8rem,2rem + 3vw,4.2rem);line-height:1;
-    color:var(--or);letter-spacing:.05em;margin-bottom:.4rem;
-    filter:drop-shadow(0 0 22px rgba(232,132,60,.28));
-  }
-  .sec-num::before,.sec-num::after{
-    content:"";width:clamp(1.6rem,6vw,3rem);height:1px;
-    background:linear-gradient(90deg,transparent,var(--filet-fort));
-  }
-  .sec-num::after{background:linear-gradient(90deg,var(--filet-fort),transparent);}
-  .kicker{
-    font-size:.95rem;letter-spacing:.3em;text-transform:uppercase;
-    color:var(--or);margin:0 0 .65rem;
-  }
-  .sec-title{
-    font-family:"Cormorant Garamond",serif;font-weight:600;
-    font-size:clamp(2.1rem,1.4rem + 2.6vw,3.2rem);line-height:1.12;
-    color:var(--encre);margin:0;text-wrap:balance;
-  }
-  .sec-head .sec-title::after{
-    content:"";display:block;width:2.6rem;height:1px;
-    background:var(--filet-fort);margin:1.2rem auto 0;
-  }
-  .ref{
-    margin:1rem 0 0;font-size:.92rem;letter-spacing:.2em;
-    text-transform:uppercase;color:var(--encre-doux);
-  }
-
-  .lead{
-    font-size:1.22em;line-height:1.72;color:#faf3ec;
-    font-weight:500;
-    border-left:3px solid var(--or);
-    padding-left:1.3rem;margin:0 0 2.2rem;
-    text-wrap:pretty;
-  }
-  .section p{margin:0 0 1.45rem;text-wrap:pretty;}
-  .section .body p:first-of-type::first-letter{
-    font-family:"Cormorant Garamond",serif;font-weight:600;
-    float:left;font-size:3.6em;line-height:.66;
-    padding:.06em .14em 0 0;margin-top:.04em;
-    color:var(--or-clair);
-    text-shadow:0 0 22px rgba(232,132,60,.32);
-  }
-
-  /* ---- Points de forme structurés (repérage rapide) ---- */
-  .points{list-style:none;margin:0 0 2.2rem;padding:0;}
-  .points li{
-    position:relative;margin:0 0 1.5rem;padding-left:2rem;
-    text-wrap:pretty;
-  }
-  .points li:last-child{margin-bottom:0;}
-  .points li::before{
-    content:"\25C6";position:absolute;left:.2rem;top:.55em;
-    font-size:.6em;color:var(--or);
-    filter:drop-shadow(0 0 8px rgba(232,132,60,.4));
-  }
-  .points b{color:var(--or-clair);font-weight:600;}
-
-  /* ---- Texte souligné (mise en évidence) ; ajouter .italique pour l'italique ---- */
-  .surligne{
-    text-decoration:underline;
-    text-decoration-color:var(--or);
-    text-decoration-thickness:.08em;
-    text-underline-offset:.18em;
-  }
-  .surligne.italique{font-style:italic;}
-
-  /* ---- Texte justifié (lecture confortable, gauche et droite) ----
-     `.section > p` et `.section .body p` visent le corps du texte sans
-     toucher aux titres : les <p> de .sec-head sont des petits-enfants
-     de .section et restent donc centrés. */
-  .lead,.points li,.section > p,.section .body p{
-    text-align:justify;-webkit-hyphens:auto;hyphens:auto;
-  }
-
-  /* ---- Versets ---- */
-  .verses{margin:2.4rem 0;}
-  .verse{
-    position:relative;margin:0 0 1.1rem;
-    padding:1.3rem 1.4rem 1.3rem 1.6rem;
-    background:linear-gradient(180deg,rgba(232,132,60,.07),rgba(232,132,60,.03));
-    border:1px solid var(--filet);border-left:3px solid var(--or);
-    border-radius:0 5px 5px 0;
-    transition:border-left-color .3s,transform .3s,background .3s;
-  }
-  .verse:hover{border-left-color:var(--or-clair);transform:translateX(3px);}
-  .verse__text{
-    font-family:"Cormorant Garamond",serif;font-style:italic;
-    font-size:1.25em;line-height:1.55;color:var(--encre);margin:0;
-  }
-  .verse__text::before{content:"\201C";color:var(--or);font-size:1.1em;}
-  .verse__text::after{content:"\201D";color:var(--or);font-size:1.1em;}
-  .verse__ref{
-    display:block;margin-top:.8rem;
-    font-family:"EB Garamond",serif;font-style:normal;
-    font-size:.82rem;letter-spacing:.2em;text-transform:uppercase;
-    color:var(--or);
-  }
-
-  /* ---- Séparateur ---- */
-  .divider{
-    display:flex;align-items:center;justify-content:center;gap:1.4rem;
-    max-width:var(--max);margin:0 auto;
-    padding:0 2rem;color:var(--or);
-  }
-  .divider::before,.divider::after{
-    content:"";height:1px;width:min(7rem,22%);
-    background:linear-gradient(90deg,transparent,var(--filet-fort),transparent);
-  }
-  .divider span{font-size:.8rem;}
-
-  /* Variantes intro / conclusion */
-  .section--intro .sec-title,.section--conclusion .sec-title{color:var(--or-clair);}
-
-  /* ---- Pied de page ---- */
-  .footer{
-    position:relative;z-index:2;text-align:center;
-    border-top:1px solid var(--filet);
-    margin-top:2rem;padding:3.6rem 1.4rem 3.2rem;
-    background:linear-gradient(180deg,transparent,rgba(16,16,16,.7));
-  }
-  .footer__logo{
-    display:block;width:auto;
-    height:clamp(5rem,12vw,7rem);
-    margin:0 auto 1.6rem;
-  }
-  .footer__church{
-    font-family:"Cormorant Garamond",serif;font-size:1.7rem;font-weight:600;
-    letter-spacing:.04em;color:var(--encre);margin:0 0 .3rem;
-  }
-  .footer__line{font-size:1rem;color:var(--encre-doux);margin:.2rem 0;}
-  .footer__sdg{
-    margin-top:1.8rem;font-size:.86rem;letter-spacing:.36em;
-    text-transform:uppercase;color:var(--or);
-  }
-
-  /* ---- Révélation au défilement (groupes de contenu en cascade douce) ---- */
-  .reveal > *{
-    opacity:0;transform:translateY(16px);
-    transition:opacity .75s ease,transform .75s cubic-bezier(.2,.7,.2,1);
-  }
-  .reveal.in > *{opacity:1;transform:none;}
-  .reveal.in > *:nth-child(1){transition-delay:.04s;}
-  .reveal.in > *:nth-child(2){transition-delay:.13s;}
-  .reveal.in > *:nth-child(3){transition-delay:.22s;}
-  .reveal.in > *:nth-child(4){transition-delay:.31s;}
-  .reveal.in > *:nth-child(5){transition-delay:.40s;}
-  .reveal.in > *:nth-child(6){transition-delay:.49s;}
-
-  @media (max-width:560px){
-    .nav__brand{font-size:1.3rem;}
-    .lead{padding-left:1rem;}
-  }
-  @media (prefers-reduced-motion:reduce){
-    html{scroll-behavior:auto;}
-    .reveal > *{opacity:1;transform:none;transition:none;}
-    .scrollcue{animation:none;}
-    .hero__kicker,.hero__title,.ornament,.hero__verse,.hero__ref,.hero__series,.hero__meta,.hero__frame{
-      opacity:1;animation:none;
-    }
-  }
-
-  /* ============================================================
-     COMPOSANTS PROPRES À LA PAGE DE RECHERCHE
-     (s'ajoutent au gabarit, dans le même langage visuel)
-     ============================================================ */
-
-  /* Titre-héros thématique (plus long) + marque de nav (référence) */
-  .hero__title{font-size:clamp(3rem,5vw + 1.4rem,6rem);text-wrap:balance;}
-  .nav__brand{font-size:clamp(1.05rem,.9rem + .55vw,1.4rem);letter-spacing:.08em;}
-  .hero__meta{
-    margin-top:1.4rem;font-size:.8rem;letter-spacing:.26em;
-    text-transform:uppercase;color:var(--encre-doux);
-  }
-
-  /* ---- Tableau des mots-clés ---- */
-  .table-wrap{
-    margin:2.4rem 0 0;overflow-x:auto;-webkit-overflow-scrolling:touch;
-    border:1px solid var(--filet);border-radius:6px;
-  }
-  .mots{border-collapse:collapse;width:100%;min-width:52rem;}
-  .mots th,.mots td{
-    padding:1rem 1.15rem;text-align:left;vertical-align:top;
-    border-bottom:1px solid var(--filet);
-  }
-  .mots thead th{
-    background:var(--nuit-2);
-    font-family:"Cormorant Garamond",serif;font-weight:600;
-    font-size:.82rem;letter-spacing:.14em;text-transform:uppercase;
-    color:var(--or);border-bottom:1px solid var(--filet-fort);
-    white-space:nowrap;
-  }
-  .mots tbody tr:last-child td{border-bottom:none;}
-  .mots tbody tr:hover{background:rgba(232,132,60,.045);}
-  .mots td{font-size:.98rem;line-height:1.6;color:var(--encre-doux);}
-  .mot-fr{display:block;font-weight:600;color:var(--encre);}
-  .mot-gr{
-    display:block;margin-top:.25rem;
-    font-family:"Cormorant Garamond",serif;font-style:italic;
-    font-size:1.12em;color:var(--or-clair);
-  }
-  .col-sens{min-width:12rem;color:var(--encre);}
-  .trad{display:flex;flex-direction:column;gap:.3rem;font-size:.84rem;white-space:nowrap;}
-  .trad b{color:var(--or-clair);font-weight:600;letter-spacing:.03em;}
-
-  /* ---- Renvois / passages parallèles ---- */
-  .renvois{display:grid;gap:1.1rem;margin:2.4rem 0 0;grid-template-columns:1fr;}
-  @media (min-width:48rem){.renvois{grid-template-columns:1fr 1fr;}}
-  .renvoi{
-    border:1px solid var(--filet);border-left:3px solid var(--or);
-    border-radius:0 6px 6px 0;padding:1.1rem 1.3rem;
-    background:linear-gradient(180deg,rgba(232,132,60,.06),rgba(232,132,60,.015));
-  }
-  .renvoi__head{
-    display:flex;align-items:baseline;justify-content:space-between;
-    gap:.7rem;flex-wrap:wrap;margin-bottom:.55rem;
-  }
-  .renvoi__ref{
-    font-family:"Cormorant Garamond",serif;font-weight:600;
-    font-size:1.2rem;color:var(--or-clair);letter-spacing:.02em;
-  }
-  .renvoi__tag{
-    font-size:.66rem;letter-spacing:.16em;text-transform:uppercase;
-    color:var(--or);border:1px solid var(--filet-fort);
-    border-radius:999px;padding:.22rem .65rem;white-space:nowrap;
-  }
-  .renvoi__desc{margin:0;font-size:.95rem;line-height:1.6;color:var(--encre-doux);text-align:justify;hyphens:auto;}
-
-  /* ---- Thèmes théologiques (deux volets : texte / assemblée) ---- */
-  .theme{
-    margin:0;padding:1.6rem 1.7rem 1.5rem;
-    border:1px solid var(--filet);border-radius:9px;
-    background:linear-gradient(180deg,rgba(27,27,27,.55),rgba(18,18,18,.35));
-  }
-  .theme + .theme{margin-top:1.6rem;}
-  .theme__title{
-    display:flex;align-items:center;gap:.75rem;margin:0 0 1.2rem;
-    font-family:"Cormorant Garamond",serif;font-weight:600;
-    font-size:clamp(1.4rem,1.1rem + .9vw,1.8rem);color:var(--or-clair);
-  }
-  .theme__title::before{
-    content:"\25C6";font-size:.52em;color:var(--or);
-    filter:drop-shadow(0 0 8px rgba(232,132,60,.4));
-  }
-  .theme__grid{display:grid;gap:1.2rem;}
-  @media (min-width:47rem){.theme__grid{grid-template-columns:1fr 1fr;align-items:start;}}
-  .theme__label{
-    display:flex;align-items:center;gap:.6rem;margin:0 0 .55rem;
-    font-size:.74rem;letter-spacing:.2em;text-transform:uppercase;color:var(--or);
-  }
-  .theme__label::after{content:"";flex:1;height:1px;background:var(--filet);}
-  .theme__part p{margin:0;font-size:.95rem;line-height:1.64;color:var(--encre-doux);text-align:justify;hyphens:auto;}
-  .theme__part--app{
-    padding:1.05rem 1.15rem;border:1px solid var(--filet);border-radius:6px;
-    background:linear-gradient(180deg,rgba(232,132,60,.07),transparent);
-  }
-
-  /* ---- Pistes de réflexion (questions numérotées) ---- */
-  .questions{list-style:none;counter-reset:q;margin:2.4rem 0 0;padding:0;display:grid;gap:1.5rem;}
-  .questions li{
-    position:relative;counter-increment:q;padding-left:3.6rem;
-    text-align:justify;-webkit-hyphens:auto;hyphens:auto;
-  }
-  .questions li::before{
-    content:counter(q);position:absolute;left:0;top:-.15rem;
-    width:2.5rem;height:2.5rem;display:flex;align-items:center;justify-content:center;
-    font-family:"Cormorant Garamond",serif;font-weight:600;font-size:1.35rem;
-    color:var(--or);border:1px solid var(--filet-fort);border-radius:50%;
-    background:rgba(232,132,60,.06);
-    filter:drop-shadow(0 0 10px rgba(232,132,60,.18));
-  }
-
-  /* ============================================================
-     PAGE DE RECHERCHE : ERGONOMIE DE LECTURE (body.recherche)
-     Mêmes grands caractères, mais une colonne de texte d'environ
-     70 caractères; cartes, grilles et tableaux gardent plus de
-     largeur. Sans effet sur les autres pages du gabarit.
-     ============================================================ */
-  .recherche{--max:66rem;--colonne:44rem;}
-  .recherche .section > .lead,.recherche .section > .body,.recherche .section > p,
-  .recherche .verses,.recherche .points,.recherche .questions,
-  .recherche .sommaire,.recherche .sources,.recherche .mots-index,.recherche .mots-legende{
-    max-width:var(--colonne);margin-left:auto;margin-right:auto;
-  }
-  .recherche .lead{font-size:1.12em;}
-  .recherche .verse__text::before{content:"\00AB\00A0";}
-  .recherche .verse__text::after{content:"\00A0\00BB";}
-  .recherche .renvoi__desc,.recherche .theme__part p{font-size:1.04rem;line-height:1.7;}
-  .recherche .nav__links a.actif{color:var(--or-clair);}
-  .recherche .nav__links a.actif::after{transform:scaleX(1);}
-
-  /* Intertitres du corps (un par texte étudié) */
-  .intertitre{
-    font-family:"Cormorant Garamond",serif;font-weight:600;
-    font-size:clamp(1.55rem,1.2rem + 1vw,2rem);line-height:1.15;color:var(--or-clair);
-    margin:3.4rem 0 1.2rem;padding-top:1.6rem;border-top:1px solid var(--filet);
-    scroll-margin-top:5.5rem;text-wrap:balance;
-  }
-  .intertitre__ref{
-    display:block;margin-bottom:.45rem;
-    font-family:"EB Garamond",serif;font-weight:500;font-size:.46em;
-    letter-spacing:.24em;text-transform:uppercase;color:var(--or);
-  }
-  .recherche .body p.p-cle{margin-top:2.2rem;}
-  .recherche .body p.p-cle > b:first-child{color:var(--or-clair);}
-
-  /* Sommaire local d'une section */
-  .sommaire{margin-bottom:2.2rem;padding:1.15rem 1.3rem 1.3rem;border:1px solid var(--filet);border-radius:8px;
-    background:linear-gradient(180deg,rgba(27,27,27,.6),rgba(18,18,18,.3));}
-  .sommaire__titre{margin:0 0 .8rem !important;font-size:.74rem;letter-spacing:.24em;text-transform:uppercase;color:var(--or);text-align:left !important;}
-  .sommaire ol{list-style:none;margin:0;padding:0;counter-reset:s;
-    display:grid;gap:.55rem;grid-template-columns:repeat(auto-fill,minmax(12.5rem,1fr));}
-  .sommaire li{counter-increment:s;}
-  .sommaire a{position:relative;display:flex;flex-direction:column;height:100%;
-    padding:.55rem .8rem .6rem 2.3rem;border:1px solid var(--filet);border-radius:6px;
-    color:var(--encre);line-height:1.3;transition:border-color .25s,background .25s;}
-  .sommaire a::before{content:counter(s);position:absolute;left:.8rem;top:.5rem;
-    font-family:"Cormorant Garamond",serif;font-weight:600;font-size:1.15rem;color:var(--or);}
-  .sommaire a:hover{border-color:var(--or);background:rgba(232,132,60,.07);}
-  .sommaire__ref{font-size:.68rem;letter-spacing:.16em;text-transform:uppercase;color:var(--or);}
-  .sommaire__lib{font-size:1.02rem;}
-
-  /* Sources repliables : le niveau reste visible */
-  .sources{margin-bottom:2.6rem;border:1px solid var(--filet);border-radius:8px;background:rgba(18,18,18,.35);}
-  .sources > summary{
-    cursor:pointer;list-style:none;display:flex;align-items:center;gap:.8rem;
-    padding:.85rem 1.2rem;font-size:1rem;color:var(--encre-doux);
-  }
-  .sources > summary::-webkit-details-marker{display:none;}
-  .sources > summary::after{content:"+";margin-left:auto;font-size:1.4rem;line-height:1;color:var(--or);}
-  .sources[open] > summary::after{content:"\2212";}
-  .sources > summary:hover{color:var(--encre);}
-  .sources__niveau{
-    flex:none;padding:.18rem .7rem;border-radius:999px;background:var(--or);color:var(--nuit);
-    font-size:.72rem;font-weight:600;letter-spacing:.16em;text-transform:uppercase;
-  }
-  .sources__corps{padding:0 1.2rem 1.2rem;}
-  .sources__corps p{font-size:1rem;line-height:1.65;color:var(--encre-doux);text-align:justify;hyphens:auto;}
-  .sources .table-wrap{margin-top:1rem;}
-  .sources .mots{min-width:0;}
-
-  /* Mots-clés : une carte par mot (fiche de dictionnaire) */
-  .mots-index{display:flex;flex-wrap:wrap;justify-content:center;gap:.5rem;margin-bottom:1rem;}
-  .mots-index a{padding:.3rem .9rem;border:1px solid var(--filet-fort);border-radius:999px;
-    font-size:.95rem;color:var(--encre);transition:border-color .25s,color .25s;}
-  .mots-index a:hover{border-color:var(--or);color:var(--or-clair);}
-  .mots-legende{margin-bottom:2rem !important;font-size:.92rem;font-style:italic;color:var(--encre-doux);text-align:center !important;}
-  .mots-cartes{display:grid;gap:1.4rem;}
-  .mot{
-    display:grid;gap:1rem 2.2rem;align-content:start;padding:1.5rem 1.6rem;
-    border:1px solid var(--filet);border-left:3px solid var(--or);border-radius:0 8px 8px 0;
-    background:linear-gradient(180deg,rgba(27,27,27,.6),rgba(18,18,18,.35));scroll-margin-top:5.5rem;
-  }
-  @media (min-width:56rem){
-    .mot{grid-template-columns:15rem 1fr;grid-template-rows:auto auto 1fr;}
-    .mot__champ{grid-column:2;grid-row:1 / span 3;}
-  }
-  .mot__fr{margin:0;font-family:"Cormorant Garamond",serif;font-weight:600;font-size:1.75rem;line-height:1.15;color:var(--or-clair);}
-  .mot__translit{margin:.25rem 0 0 !important;font-family:"Cormorant Garamond",serif;font-style:italic;font-size:1.3rem;color:var(--feuille);}
-  .mot__sens{margin:0 !important;font-size:1rem;line-height:1.5;color:var(--encre);}
-  .mot__label{display:block;margin-bottom:.2rem;font-size:.7rem;letter-spacing:.2em;text-transform:uppercase;color:var(--or);}
-  .mot__champ{margin:0 !important;font-size:1.04rem;line-height:1.72;color:var(--encre-doux);text-align:justify;hyphens:auto;}
-  .mot__trad{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:.4rem;align-self:start;}
-  .mot__trad li{padding:.15rem .55rem;border:1px solid var(--filet);border-radius:4px;font-size:.86rem;color:var(--encre-doux);}
-  .mot__trad b{margin-right:.3rem;font-size:.86em;font-weight:600;letter-spacing:.04em;color:var(--or);}
-  .mot__trad li.ecart{border-color:var(--or);background:rgba(232,132,60,.12);color:var(--encre);}
-  @media (max-width:560px){.mot{padding:1.2rem 1.1rem;}}
-
-  /* Texte et marge : une colonne sur petit écran (ordre de lecture du balisage);
-     sur grand écran, texte à gauche (~75 caractères), marge à droite
-     (versets, détails, sommaire), collante quand elle accompagne un long texte. */
-  .recherche .grille{max-width:var(--colonne);margin:0 auto;}
-  .sommaire a.actif{border-color:var(--or);background:rgba(232,132,60,.13);}
-  .marge__titre{
-    margin:0 0 1.2rem !important;font-size:.8rem;letter-spacing:.2em;
-    text-transform:uppercase;color:var(--or);
-  }
-
-  /* État du texte, Structure et grammaire : variantes en fiches (comme .mot), témoins
-     et observations entre filets, plan à gouttière de références. Ces blocs, chargés
-     de translittérations, sont alignés à gauche : pas de rivières. */
-  h3.marge__titre{font-family:inherit;font-weight:500;line-height:1.4;}
-  h3.marge__titre:not(:first-child){margin-top:2.6rem !important;}
-  .critique{max-width:var(--colonne,46rem);margin:0 auto;}  /* sermon-series : section sans grille */
-  .grille--apparat > .grille__texte + .grille__marge{margin-top:2.6rem;}  /* une colonne : la marge suit le texte */
-  .grille--apparat > .grille__texte{padding-top:1.2rem;}
-  .grille--apparat .lead,.critique .lead{text-align:left;}
-  .rangs dd,.temoins li,.encadre p,.section .plan p,.observations dd{
-    margin:0;text-align:left;-webkit-hyphens:auto;hyphens:auto;overflow-wrap:break-word;text-wrap:pretty;
-  }
-  .variante{padding:1.2rem 1.5rem .5rem;border:1px solid var(--filet);border-left:3px solid var(--or);
-    border-radius:0 8px 8px 0;background:linear-gradient(180deg,rgba(27,27,27,.6),rgba(18,18,18,.35));}
-  .variante + .variante{margin-top:1.3rem;}
-  .variante__ref,.observations dt{font-family:"Cormorant Garamond",serif;font-weight:600;line-height:1.2;color:var(--or-clair);}
-  .variante__ref{margin:0 0 .6rem;font-size:1.45rem;}
-  .rangs{margin:0;}
-  .rangs > div{display:grid;grid-template-columns:5.6rem minmax(0,1fr);column-gap:1.2rem;padding:.75rem 0;border-top:1px solid var(--filet);}
-  .rangs dt{padding-top:.3rem;}
-  .rangs dd{font-size:.9em;line-height:1.7;color:var(--encre-doux);}
-  .rangs .rangs__portee{color:var(--encre);}
-  .temoins{list-style:none;margin:0 0 2.2rem;padding:0;border-bottom:1px solid var(--filet);}
-  .temoins li{padding:.75rem 0;border-top:1px solid var(--filet);font-size:.9em;line-height:1.62;color:var(--encre-doux);}
-  .encadre{padding:1.15rem 1.3rem 1.3rem;border:1px solid var(--filet);border-radius:8px;
-    background:linear-gradient(180deg,rgba(27,27,27,.6),rgba(18,18,18,.3));}
-  .encadre .marge__titre{margin-bottom:.7rem !important;}
-  .encadre p{font-size:.9em;line-height:1.65;color:var(--encre-doux);}
-  /* Plan : références en gouttière, un filet et un losange par mouvement, le marqueur sous son titre */
-  .plan{--gouttiere:9.6rem;--ecart:1.3rem;list-style:none;margin:0;padding:0;}
-  .plan li{position:relative;display:grid;grid-template-columns:var(--gouttiere) minmax(0,1fr);column-gap:var(--ecart);}
-  .plan li::before{content:"";position:absolute;left:calc(var(--gouttiere) + var(--ecart) - .22rem);top:.62rem;
-    width:.45rem;height:.45rem;background:var(--or);transform:rotate(45deg);}
-  .section .plan .plan__ref{padding-top:.05rem;text-align:right;font-family:"Cormorant Garamond",serif;font-weight:600;
-    font-size:1.25rem;line-height:1.2;color:var(--or-clair);}
-  .plan__ref span{white-space:nowrap;}
-  .plan__corps{padding:0 0 1.6rem 1.5rem;border-left:1px solid var(--filet-fort);}
-  .plan li:last-child .plan__corps{padding-bottom:.2rem;}
-  .plan li:first-child,.plan li:first-child .plan__corps{border-image:linear-gradient(transparent .7rem,var(--filet-fort) 0) 1;}
-  .section .plan .plan__titre{margin-bottom:.55rem;font-family:"Cormorant Garamond",serif;font-weight:600;
-    font-size:1.3rem;line-height:1.3;color:var(--encre);text-wrap:balance;}
-  .section .plan .plan__marqueur{font-size:.9em;line-height:1.62;color:var(--encre-doux);}
-  .rangs dt,.plan__marqueur .mot__label{font-size:.8rem;}
-  .observations{margin:0;}
-  .observations > div + div{margin-top:1.4rem;padding-top:1.3rem;border-top:1px solid var(--filet);}
-  .observations dt{margin-bottom:.4rem;font-size:1.25rem;}
-  .observations dd{font-size:.9em;line-height:1.72;color:var(--encre-doux);}
-  @media (max-width:35rem){
-    .rangs > div{grid-template-columns:1fr;}
-    .rangs dt{padding-top:0;}
-    .variante{padding:1rem 1.1rem .4rem;}
-    .plan li{display:block;padding:0 0 1.4rem 1.3rem;border-left:1px solid var(--filet-fort);}
-    .plan li:last-child{padding-bottom:.2rem;}
-    .plan li::before{left:-.25rem;top:.45rem;}
-    .section .plan .plan__ref{margin-bottom:.25rem;text-align:left;}
-    .plan__corps,.plan li:last-child .plan__corps{padding:0;border:0;}
-  }
-  @media (min-width:72rem){
-    .recherche{--max:min(96vw,100rem);--large:96rem;}
-    /* Sections à grille : l'exergue, l'index et la légende s'alignent sur la grille */
-    .recherche .section > .lead,.recherche .mots-index,.recherche .mots-legende{max-width:var(--large);}
-    .recherche .mots-index{justify-content:flex-start;}
-    .recherche .mots-legende{text-align:left !important;}
-    .recherche .grille{
-      max-width:var(--large);display:grid;align-items:start;
-      grid-template-columns:minmax(0,48rem) minmax(18rem,1fr);
-      grid-template-rows:auto 1fr;grid-template-areas:"tete marge" "texte marge";
-      column-gap:clamp(2.5rem,4vw,4.5rem);
-    }
-    .recherche .grille--apparat{grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);}
-    .grille--apparat > .grille__texte + .grille__marge{margin-top:0;}
-    .grille__tete{grid-area:tete;}
-    .grille__texte{grid-area:texte;}
-    .grille__marge{grid-area:marge;}
-    .grille__marge > :first-child{margin-top:0;}
-    .grille__marge--collante{
-      position:sticky;top:5.5rem;max-height:calc(100vh - 7rem);
-      overflow-y:auto;scrollbar-width:thin;
-    }
-    .grille__marge .sommaire ol{grid-template-columns:1fr;}
-    .recherche .mots-cartes{max-width:var(--large);margin:0 auto;grid-template-columns:1fr 1fr;}
-    .recherche .mot{grid-template-columns:1fr;grid-template-rows:none;}
-    .recherche .mot__champ{grid-column:auto;grid-row:auto;}
-    .recherche .renvois{max-width:var(--large);margin-left:auto;margin-right:auto;grid-template-columns:repeat(3,1fr);}
-    /* Thèmes : trois fiches par rangée, volets empilés (lignes d'environ 60 caractères) */
-    .recherche .themes{max-width:var(--large);margin:0 auto;display:grid;gap:1.6rem;grid-template-columns:repeat(3,1fr);}
-    .recherche .themes .theme + .theme{margin-top:0;}
-    .recherche .themes .theme__grid{grid-template-columns:1fr;}
-    .recherche .themes .theme__title{align-items:baseline;line-height:1.25;}
-    .recherche .questions{max-width:var(--large);grid-template-columns:1fr 1fr;column-gap:3.5rem;}
-  }
-</style>
 <!-- SS:HEAD:START -->
 <link rel="stylesheet" href="../../../assets/nav.css">
+<link rel="stylesheet" href="../../assets/evangile.css">
 <!-- SS:HEAD:END -->
 </head>
-<body class="recherche">
+<body class="ev-leaf">
 <!-- SS:BAR:START -->
-<a class="ss-skip" href="#hero">Aller au contenu</a>
+<a class="ss-skip" href="#contenu">Aller au contenu</a>
 <nav class="ss-bar" aria-label="Navigation du site">
   <div class="ss-bar__in">
     <a class="ss-bar__brand" href="../../../index.html" aria-label="Sola Scriptura : accueil du site">
@@ -720,15 +43,18 @@
   </div>
 </nav>
 <!-- SS:BAR:END -->
-<div class="grain" aria-hidden="true"></div>
-<div class="vignette" aria-hidden="true"></div>
-<div class="progress" id="progress" aria-hidden="true"></div>
-
-<header class="nav" id="nav">
-  <div class="nav__progress" id="navProgress" aria-hidden="true"></div>
-  <a class="nav__brand" href="#hero">Apocalypse 16</a>
-  <nav class="nav__links" aria-label="Sections"><a href="#contexte">Contexte</a><a href="#arriere-plan">Arrière-plan</a><a href="#texte">Texte</a><a href="#structure">Structure</a><a href="#mots-cles">Mots-clés</a><a href="#commentateurs">Commentateurs</a><a href="#renvois">Parallèles</a><a href="#themes">Thèmes</a><a href="#reflexion">Réflexion</a></nav>
-</header>
+<div class="ev-progress" aria-hidden="true"></div>
+<div class="ev-subbar" role="region" aria-label="Navigation de l'étude">
+  <div class="ev-subbar__in">
+    <a class="ev-subbar__brand" href="#hero">Apocalypse 16</a>
+    <div class="ev-subbar__group">
+      <button class="ev-btn ev-btn--compact ev-subbar__toc-btn" type="button" data-ev-open-dialog="ev-toc-dialog">Plan (9)</button>
+      <button class="ev-btn ev-btn--compact" type="button" data-ev-open-dialog="ev-chapters-dialog">Chapitres</button>
+      <a class="ev-btn ev-btn--compact" href="Recherche-MacArthur-Apocalypse-16.pdf" target="_blank" rel="noopener">PDF</a>
+      <a class="ev-btn ev-btn--compact" href="Recherche-MacArthur-Apocalypse-16.md">MD</a>
+    </div>
+  </div>
+</div>
 
 <!-- SS:CRUMB:START -->
 <nav class="ss-crumb" aria-label="Fil d'Ariane">
@@ -744,65 +70,137 @@
 </nav>
 <!-- SS:CRUMB:END -->
 
-<main>
-  <section class="hero" id="hero">
-    <div class="hero__frame" aria-hidden="true"></div>
-    <p class="hero__kicker">Recherche · <span style="white-space:nowrap">Apocalypse 16</span></p>
-    <h1 class="hero__title">Les sept coupes de la colère de Dieu et Harmaguédon</h1>
-    <div class="ornament" aria-hidden="true"><span>◆</span></div>
-    <p class="hero__verse"><span class="q">«</span>&nbsp;Et j’entendis une voix forte qui venait du temple, et qui disait aux sept anges: Allez, et versez sur la terre les sept coupes de la colère de Dieu.&nbsp;<span class="q">»</span></p>
-    <p class="hero__ref">Apocalypse 16.1 · NEG</p>
-    <p class="hero__series">Série : <b>L'Apocalypse</b></p>
-    <p class="hero__meta">Recherche exégétique · 5 décembre 2026 · André-Guy Bruneau</p>
-    <div class="scrollcue" aria-hidden="true">↓</div>
-  </section>
+<div class="ev-shell">
+  <aside class="ev-toc" aria-label="Plan de la recherche">
+    <p class="ev-toc__title">Sections</p>
+    <ul class="ev-toc__list" role="list">
+        <li><a class="ev-toc__link" href="#contexte"><span class="ev-toc__num">01</span><span>Contexte</span></a></li>
+        <li><a class="ev-toc__link" href="#arriere-plan"><span class="ev-toc__num">02</span><span>Arrière-plan</span></a></li>
+        <li><a class="ev-toc__link" href="#texte"><span class="ev-toc__num">03</span><span>Texte</span></a></li>
+        <li><a class="ev-toc__link" href="#structure"><span class="ev-toc__num">04</span><span>Structure</span></a></li>
+        <li><a class="ev-toc__link" href="#mots-cles"><span class="ev-toc__num">05</span><span>Mots-clés</span></a></li>
+        <li><a class="ev-toc__link" href="#commentateurs"><span class="ev-toc__num">06</span><span>Commentateurs</span></a></li>
+        <li><a class="ev-toc__link" href="#renvois"><span class="ev-toc__num">07</span><span>Parallèles</span></a></li>
+        <li><a class="ev-toc__link" href="#themes"><span class="ev-toc__num">08</span><span>Thèmes</span></a></li>
+        <li><a class="ev-toc__link" href="#reflexion"><span class="ev-toc__num">09</span><span>Réflexion</span></a></li>
+    </ul>
+    <div class="ev-toc__formats">
+      <a class="ev-btn ev-btn--compact" href="Recherche-MacArthur-Apocalypse-16.pdf" target="_blank" rel="noopener">PDF</a>
+      <a class="ev-btn ev-btn--compact" href="Recherche-MacArthur-Apocalypse-16.md">Markdown</a>
+    </div>
+  </aside>
 
-<article class="section section--intro reveal" id="contexte">
-<header class="sec-head"><p class="kicker">Le passage</p><h2 class="sec-title">Contexte du passage</h2><p class="ref">Apocalypse 16</p></header>
-<div class="grille"><div class="grille__tete"><p class="lead">Apocalypse 16 exécute sans délai l'ordre préparé au chapitre 15 : sitôt les sept anges revêtus de lin pur et dotés des sept coupes d'or pleines de la colère divine (15.5-⁠8), une voix forte issue du sanctuaire leur commande de les verser sur la terre (16.1; 66-⁠56). Le chapitre porte à son achèvement chronologique la grande tribulation, juste avant le retour glorieux de Jésus-Christ en Apocalypse 19.11-⁠21 (66-⁠56, 66-⁠58).</p></div><aside class="grille__marge"><div class="verses"><figure class="verse"><p class="verse__text">Et j’entendis une voix forte qui venait du temple, et qui disait aux sept anges: Allez, et versez sur la terre les sept coupes de la colère de Dieu.</p><cite class="verse__ref">Apocalypse 16.1 · NEG</cite></figure><figure class="verse"><p class="verse__text">Le premier alla, et il versa sa coupe sur la terre. Et un ulcère malin et douloureux frappa les hommes qui avaient la marque de la bête et qui adoraient son image.</p><cite class="verse__ref">Apocalypse 16.2 · NEG</cite></figure><figure class="verse"><p class="verse__text">Le second versa sa coupe dans la mer. Et elle devint du sang, comme celui d’un mort; et tout être vivant mourut, tout ce qui était dans la mer.</p><cite class="verse__ref">Apocalypse 16.3 · NEG</cite></figure><figure class="verse"><p class="verse__text">Le troisième versa sa coupe dans les fleuves et dans les sources d’eaux. Et ils devinrent du sang.</p><cite class="verse__ref">Apocalypse 16.4 · NEG</cite></figure><figure class="verse"><p class="verse__text">Et j’entendis l’ange des eaux qui disait: Tu es juste, toi qui es, et qui étais; tu es saint, parce que tu as exercé ce jugement.</p><cite class="verse__ref">Apocalypse 16.5 · NEG</cite></figure><figure class="verse"><p class="verse__text">Car ils ont versé le sang des saints et des prophètes, et tu leur as donné du sang à boire: ils le méritent.</p><cite class="verse__ref">Apocalypse 16.6 · NEG</cite></figure><figure class="verse"><p class="verse__text">Et j’entendis un autre ange qui, de l’autel, disait: Oui, Seigneur, Dieu tout-puissant, tes jugements sont véritables et justes.</p><cite class="verse__ref">Apocalypse 16.7 · NEG</cite></figure><figure class="verse"><p class="verse__text">Le quatrième versa sa coupe sur le soleil. Et il lui fut donné de brûler les hommes par le feu;</p><cite class="verse__ref">Apocalypse 16.8 · NEG</cite></figure><figure class="verse"><p class="verse__text">les hommes furent brûlés par une grande chaleur, et ils blasphémèrent le nom du Dieu qui a l’autorité sur ces fléaux, et ils ne se repentirent pas pour lui donner gloire.</p><cite class="verse__ref">Apocalypse 16.9 · NEG</cite></figure><figure class="verse"><p class="verse__text">Le cinquième versa sa coupe sur le trône de la bête. Et son royaume fut couvert de ténèbres; les hommes se mordaient la langue de douleur;</p><cite class="verse__ref">Apocalypse 16.10 · NEG</cite></figure><figure class="verse"><p class="verse__text">ils blasphémèrent le Dieu du ciel, à cause de leurs douleurs et de leurs ulcères, et ils ne se repentirent pas de leurs œuvres.</p><cite class="verse__ref">Apocalypse 16.11 · NEG</cite></figure><figure class="verse"><p class="verse__text">Le sixième versa sa coupe sur le grand fleuve, l’Euphrate. Et son eau tarit, pour préparer la voie aux rois qui viennent de l’Orient.</p><cite class="verse__ref">Apocalypse 16.12 · NEG</cite></figure><figure class="verse"><p class="verse__text">Je vis sortir de la gueule du dragon, de la gueule de la bête, et de la bouche du faux prophète, trois esprits impurs, semblables à des grenouilles.</p><cite class="verse__ref">Apocalypse 16.13 · NEG</cite></figure><figure class="verse"><p class="verse__text">Car ce sont des esprits de démons, qui font des prodiges, et qui vont vers les rois de toute la terre, afin de les rassembler pour le combat du grand jour du Dieu tout-puissant.</p><cite class="verse__ref">Apocalypse 16.14 · NEG</cite></figure><figure class="verse"><p class="verse__text">– Voici, je viens comme un voleur. Heureux celui qui veille, et qui garde ses vêtements, afin qu’il ne marche pas nu et qu’on ne voie pas sa honte! –</p><cite class="verse__ref">Apocalypse 16.15 · NEG</cite></figure><figure class="verse"><p class="verse__text">Ils les rassemblèrent dans le lieu appelé en hébreu Harmaguédon.</p><cite class="verse__ref">Apocalypse 16.16 · NEG</cite></figure><figure class="verse"><p class="verse__text">Le septième versa sa coupe dans l’air. Et il sortit du temple, du trône, une voix forte qui disait: C’en est fait!</p><cite class="verse__ref">Apocalypse 16.17 · NEG</cite></figure><figure class="verse"><p class="verse__text">Et il y eut des éclairs, des voix, des coups de tonnerre, et un grand tremblement de terre, tel qu’il n’y en avait jamais eu depuis que l’homme est sur la terre.</p><cite class="verse__ref">Apocalypse 16.18 · NEG</cite></figure><figure class="verse"><p class="verse__text">Et la grande ville fut divisée en trois parties, les villes des nations tombèrent, et Dieu se souvint de Babylone la grande, pour lui donner la coupe du vin de son ardente colère.</p><cite class="verse__ref">Apocalypse 16.19 · NEG</cite></figure><figure class="verse"><p class="verse__text">Toutes les îles s’enfuirent, et les montagnes ne furent pas retrouvées.</p><cite class="verse__ref">Apocalypse 16.20 · NEG</cite></figure><figure class="verse"><p class="verse__text">Et une grosse grêle, dont les grêlons pesaient un talent, tomba du ciel sur les hommes; et les hommes blasphémèrent Dieu à cause du fléau de la grêle, parce que ce fléau était très grand.</p><cite class="verse__ref">Apocalypse 16.21 · NEG</cite></figure></div></aside><div class="grille__texte"><div class="body"><p>Adressé par l'apôtre Jean depuis son exil à Patmos (vers 94-⁠96 apr. J.-C., sous Domitien) aux sept Églises historiques d'Asie Mineure, le livre appartient au genre apocalyptique et prophétique. Selon la lecture grammatico-historique et littérale de MacArthur, les fléaux décrits aux chapitres 6 à 19 sont des catastrophes futures, réelles et observables qui s'inscrivent dans la progression télescopique des sept sceaux, des sept trompettes et des sept coupes (introduction de la <i>MacArthur Study Bible</i>; 66-⁠56).</p><p>MacArthur souligne la différence d'échelle et de rythme entre les trois cycles de plaies de l'Écriture : les plaies d'Égypte (Exode 7-⁠12) ont été locales, les trompettes (Apocalypse 8-⁠11) ont touché un tiers de la terre, mais les coupes d'Apocalypse 16 sont totales, planétaires et se déchaînent en succession rapide, en quelques heures ou quelques jours à la toute fin des sept années (66-⁠56). Les chapitres 17 et 18 interrompront ensuite brièvement la chronologie pour revenir en détail sur la chute de Babylone annoncée en 16.19 (66-⁠56, 66-⁠58).</p></div></div></div>
-</article>
-<div class="divider" aria-hidden="true"><span>◆</span></div>
-<article class="section reveal" id="arriere-plan">
-<header class="sec-head"><p class="kicker">Monde du texte</p><h2 class="sec-title">Arrière-plan historique et culturel</h2><p class="ref">Apocalypse 16</p></header>
-<div class="grille"><div class="grille__texte"><p class="lead">Les sept coupes reprennent délibérément le répertoire des plaies de l'Exode : ulcères douloureux (Exode 9.10-⁠11), eaux changées en sang (Exode 7.19-⁠21), ténèbres palpables sur le siège du tyran (Exode 10.21-⁠22), grenouilles impures (Exode 8; Lévitique 11) et grêle dévastatrice (Exode 9.22-⁠26; 66-⁠56, 66-⁠57, 66-⁠58). Pour les premiers lecteurs d'Asie Mineure comme pour tout lecteur familier de l'Ancien Testament, ce parallélisme annonce un nouvel exode à l'échelle mondiale : le Dieu qui a humilié Pharaon et ses dieux juge désormais l'empire planétaire de la bête.</p><div class="body"><p>Deux repères géographiques ancrent le chapitre dans l'histoire d'Israël. Le grand fleuve Euphrate (environ 2 900 kilomètres depuis les monts d'Ararat jusqu'au golfe Persique) constitue dans la promesse faite à Abraham la frontière orientale de la terre promise (Genèse 15.18; Deutéronome 1.7; 11.24; Josué 1.4) et la barrière historique qui protégeait Israël des armées venues de l'est (66-⁠57). Quant à Harmaguédon (16.16), il renvoie au mont Meguiddo et à la vaste plaine d'Esdraélon (Jizréel), à une centaine de kilomètres au nord de Jérusalem, carrefour stratégique célèbre pour les victoires de Barak (Juges 4-⁠5) et de Gédéon (Juges 7) comme pour les défaites de Saül et de Josias (66-⁠57).</p></div></div><aside class="grille__marge"><p class="marge__titre">Trois détails échappent au lecteur moderne.</p><ul class="points"><li><b>Trois séries de plaies d'intensité croissante (16.1-⁠21).</b> MacArthur compare la portée des jugements : les dix plaies d'Égypte (Exode 7-⁠12) ont frappé une nation; les sept trompettes (Apocalypse 8-⁠11) ont atteint un tiers de la terre, des mers, des fleuves et des astres; les sept coupes frappent la totalité du globe sans répit, cumulant même leurs effets (les ulcères de la première coupe tourmentent encore les hommes sous la cinquième, 16.11; 66-⁠56).</li><li><b>L'image du veilleur surpris en service (16.15).</b> La béatitude de 16.15 (« Heureux celui qui veille, et qui garde ses vêtements ») évoque le soldat ou le gardien de nuit qui doit rester éveillé et vêtu à son poste pour ne pas être surpris à l'arrivée soudaine du chef et exposé nu dans la honte (66-⁠57). L'avertissement fait écho aux paroles du Seigneur sur le retour « comme un voleur » (Matthieu 24.42-⁠43; 1 Thessaloniciens 5.2; 2 Pierre 3.10; 66-⁠57).</li><li><b>Le poids d'un talent pour les grêlons (16.21).</b> Dans l'Antiquité, le talent représentait la plus lourde unité de poids courante, soit l'équivalent d'environ 40 à 60 kilogrammes selon MacArthur (90 à 135 livres, la charge maximale qu'un homme pouvait porter; 66-⁠58). Des blocs de glace de cette masse tombant du ciel réduisent en ruines tout ce que le séisme planétaire aurait laissé debout (66-⁠58).</li></ul></aside></div>
-</article>
-<div class="divider" aria-hidden="true"><span>◆</span></div>
-<article class="section reveal" id="texte">
-<header class="sec-head"><p class="kicker">Établir le texte</p><h2 class="sec-title">État du texte</h2><p class="ref">Apocalypse 16</p></header>
-<div class="grille grille--apparat"><div class="grille__tete"><p class="lead">Les variantes qui touchent le sens, la leçon que suit la NEG79 et leur portée, puis les témoins consultés et la numérotation.</p></div><div class="grille__texte"><h3 class="marge__titre">Variantes</h3><section class="variante"><h4 class="variante__ref">Apocalypse 16.5</h4><dl class="rangs"><div><dt class="mot__label">Leçons</dt><dd><i>ho hosios</i> (« le Saint », SBLGNT, Nestle 1904, Westcott-Hort, NA28, RP, Église orthodoxe grecque; Tregelles omet l'article <i>ho</i> et Stephanus 1550 porte <i>kai ho hosios</i>) face à <i>kai ho esomenos</i> (« et qui seras » ou « et qui viens ») dans le Textus Receptus de Scrivener 1894 (les deux éditions du Textus Receptus ajoutent aussi <i>Kyrie</i> après <i>Dikaios</i>).</dd></div><div><dt class="mot__label">NEG79</dt><dd>« Tu es juste, toi qui es, et qui étais; tu es saint » : la NEG79 suit <i>ho hosios</i>, comme S21, Darby, LSG, NBS et la NASB de MacArthur.</dd></div><div><dt class="mot__label">Portée</dt><dd class="rangs__portee">Comme en Apocalypse 11.17, l'absence de la formule « qui vient » souligne que Dieu n'est plus simplement sur le point de venir juger : il est déjà intervenu, et sa sainteté (<i>hosios</i>) fonde la droiture de sa sentence (66-⁠56).</dd></div></dl></section><section class="variante"><h4 class="variante__ref">Apocalypse 16.7</h4><dl class="rangs"><div><dt class="mot__label">Leçons</dt><dd><i>ēkousa tou thysiastēriou legontos</i> (« j’entendis l’autel qui disait », SBLGNT, Nestle 1904, Westcott-Hort, Tregelles, NA28, RP, Église orthodoxe grecque) face à l'ajout <i>allou ek tou thysiastēriou</i> (« un autre [ange] de l’autel ») dans le Textus Receptus (Scrivener 1894, Stephanus 1550).</dd></div><div><dt class="mot__label">NEG79</dt><dd>« Et j’entendis un autre ange qui, de l’autel, disait » : la NEG79 suit ici la leçon du Textus Receptus, alors que Darby, LSG, NBS et la NASB de MacArthur suivent « j’entendis l’autel » (la S21 rend par « de l’autel, une voix »).</dd></div><div><dt class="mot__label">Portée</dt><dd class="rangs__portee">Avec la leçon critique et byzantine retenue par MacArthur, l'autel personnifié (d'où montaient les prières des martyrs en 6.9 et 8.3) confirme lui-même la justice des jugements divins (66-⁠56); l'accord avec la leçon suivie par la NEG79 reste entier sur le contenu de l'acclamation.</dd></div></dl></section><section class="variante"><h4 class="variante__ref">Apocalypse 16.14</h4><dl class="rangs"><div><dt class="mot__label">Leçons</dt><dd><i>tēs hēmeras tēs megalēs</i> (« du grand jour », SBLGNT, Nestle 1904, Westcott-Hort, Tregelles, NA28) face à l'ajout du démonstratif <i>ekeinēs</i> (« de ce grand jour », RP, Église orthodoxe grecque, Textus Receptus, qui ajoute aussi <i>tēs gēs kai</i> avant <i>tēs oikoumenēs</i>).</dd></div><div><dt class="mot__label">NEG79</dt><dd>« pour le combat du grand jour du Dieu tout-puissant » : la NEG79 suit le texte court (comme LSG et NBS), tandis que S21 et Darby expriment « ce grand jour ».</dd></div><div><dt class="mot__label">Portée</dt><dd class="rangs__portee">Nuance démonstrative sans incidence exégétique, l'expression désignant dans tous les témoins le jour final du Seigneur.</dd></div></dl></section><section class="variante"><h4 class="variante__ref">Apocalypse 16.17</h4><dl class="rangs"><div><dt class="mot__label">Leçons</dt><dd><i>ek tou naou apo tou thronou</i> (« du temple, du trône », SBLGNT, Nestle 1904, Westcott-Hort, Tregelles, NA28) face à l'ajout <i>tou ouranou</i> (« du temple du ciel », RP, Église orthodoxe grecque, Textus Receptus).</dd></div><div><dt class="mot__label">NEG79</dt><dd>« du temple, du trône » : la NEG79 suit la leçon courte (comme LSG et NBS), tandis que S21 et Darby traduisent « du temple du ciel ».</dd></div><div><dt class="mot__label">Portée</dt><dd class="rangs__portee">La précision « du ciel » explicite ce que le contexte d'Apocalypse 15.5-⁠8 établit déjà clairement : la voix vient du trône céleste de Dieu (66-⁠58).</dd></div></dl></section><section class="variante"><h4 class="variante__ref">Apocalypse 16.18</h4><dl class="rangs"><div><dt class="mot__label">Leçons</dt><dd>Pluriel <i>anthrōpoi egenonto</i> (« les hommes », SBLGNT, Westcott-Hort; avec l'article <i>hoi</i> dans RP, Église orthodoxe grecque et Textus Receptus de Scrivener 1894 et Stephanus 1550) face au singulier générique <i>anthrōpos egeneto</i> (« l’homme », Tregelles, NA28, Nestle 1904).</dd></div><div><dt class="mot__label">NEG79</dt><dd>« depuis que l’homme est sur la terre » : la NEG79 suit le singulier collectif (comme LSG et S21), tandis que Darby et NBS emploient le pluriel.</dd></div><div><dt class="mot__label">Portée</dt><dd class="rangs__portee">Aucune différence de sens : les deux formes englobent toute l'histoire humaine depuis la création pour souligner le caractère sans précédent du séisme.</dd></div></dl></section></div><div class="grille__marge"><h3 class="marge__titre">Témoins consultés</h3><ul class="temoins" role="list"><li>grec : SBLGNT 2010 et son apparat critique (comparant Westcott-Hort 1881, Tregelles, NA28 et le texte byzantin RP 2005), consultés aux vingt-et-un versets</li><li>Nestle 1904, texte byzantin RP 2005, Église orthodoxe grecque 1904, Textus Receptus de Scrivener 1894 et de Stephanus 1550, lus sur les lieux variants</li><li>versions françaises : NEG79, LSG, S21, Darby et NBS, vérifiées verset par verset</li></ul><div class="encadre"><h3 class="marge__titre">Numérotation</h3><p>Aucun écart constaté : la NEG79 et la NASB suivie par MacArthur numérotent de manière identique les vingt-et-un versets d'Apocalypse 16 (16.1-⁠21).</p></div></div></div>
-</article>
-<div class="divider" aria-hidden="true"><span>◆</span></div>
-<article class="section reveal" id="structure">
-<header class="sec-head"><p class="kicker">Lire le texte</p><h2 class="sec-title">Structure et grammaire</h2><p class="ref">Apocalypse 16</p></header>
-<div class="grille grille--apparat"><div class="grille__tete"><p class="lead">Le plan de la péricope, appuyé sur les marqueurs du texte, puis les observations grammaticales qui portent le sens.</p></div><div class="grille__texte"><h3 class="marge__titre">Plan de la péricope</h3><ol class="plan" role="list"><li><p class="plan__ref"><span>Apocalypse</span> <span>16.1</span></p><div class="plan__corps"><p class="plan__titre">Commandement souverain issu du temple céleste</p><p class="plan__marqueur"><span class="mot__label">Marqueur</span> Audition <i>Kai ēkousa megalēs phōnēs ek tou naou</i> et double impératif <i>Hypagete kai ekcheete</i>.</p></div></li><li><p class="plan__ref"><span>Apocalypse</span> <span>16.2-⁠4</span></p><div class="plan__corps"><p class="plan__titre">Coupes 1 à 3 : ulcères sur les adorateurs de la bête, mer et eaux douces changées en sang</p><p class="plan__marqueur"><span class="mot__label">Marqueur</span> Série scandée par les ordinaux <i>ho prōtos</i>, <i>ho deuteros</i>, <i>ho tritos</i> et le verbe récurrent <i>execheen</i>.</p></div></li><li><p class="plan__ref"><span>Apocalypse</span> <span>16.5-⁠7</span></p><div class="plan__corps"><p class="plan__titre">Double proclamation céleste de la justice rétributive de Dieu</p><p class="plan__marqueur"><span class="mot__label">Marqueur</span> Deux auditions parallèles (<i>Kai ēkousa tou angelou tōn hydatōn</i>, 16.5; <i>Kai ēkousa tou thysiastēriou</i>, 16.7) encadrant la sentence <i>axioi eisin</i> (16.6).</p></div></li><li><p class="plan__ref"><span>Apocalypse</span> <span>16.8-⁠11</span></p><div class="plan__corps"><p class="plan__titre">Coupes 4 et 5 : feu solaire, ténèbres sur le trône de la bête et refus obstiné de repentance</p><p class="plan__marqueur"><span class="mot__label">Marqueur</span> Ordinaux <i>ho tetartos</i> et <i>ho pemptos</i> et refrain tragique <i>eblasphēmēsan ... kai ou metenoēsan</i> (16.9, 11).</p></div></li><li><p class="plan__ref"><span>Apocalypse</span> <span>16.12-⁠16</span></p><div class="plan__corps"><p class="plan__titre">Coupe 6 : assèchement de l'Euphrate, trois esprits démoniaques, béatitude et rassemblement à Harmaguédon</p><p class="plan__marqueur"><span class="mot__label">Marqueur</span> Ordinal <i>ho hektos</i> (16.12), vision <i>Kai eidon</i> (16.13), parenthèse directe de Christ <i>Idou erchomai ... makarios</i> (16.15) et verbe <i>synēgagen</i> (16.16).</p></div></li><li><p class="plan__ref"><span>Apocalypse</span> <span>16.17-⁠21</span></p><div class="plan__corps"><p class="plan__titre">Coupe 7 : « C’en est fait! », séisme planétaire, fracture urbaine, grêle d'un talent et ultime blasphème</p><p class="plan__marqueur"><span class="mot__label">Marqueur</span> Ordinal <i>ho hebdomos</i>, cri du trône <i>Gegonen</i> (16.17), théophanie d'orage et ultime <i>eblasphēmēsan</i> (16.21).</p></div></li></ol></div><div class="grille__marge"><h3 class="marge__titre">Observations grammaticales</h3><dl class="observations"><div><dt>Apocalypse 16.1-⁠4</dt><dd>L'ordre initial combine deux impératifs présents (<i>Hypagete kai ekcheete</i>, 16.1), mettant immédiatement en branle l'exécution, tandis que l'enchaînement des sept coupes emploie l'indicatif aoriste narratif <i>execheen</i> (16.2, 3, 4, 8, 10, 12, 17) qui présente chaque fléau en bloc dans une progression rapide. En 16.2, les participes présents substantivés <i>tous echontas</i> et <i>tous proskynountas</i> identifient la cible exclusive du premier fléau : les hommes caractérisés par la marque et le culte de la bête.</dd></div><div><dt>Apocalypse 16.5-⁠6</dt><dd>La proclamation de l'ange oppose l'aoriste actif du crime (<i>exechean</i>, « ils ont versé le sang ») au parfait actif du talion divin (<i>dedōkas</i>, « tu leur as donné du sang à boire »), qui présente la rétribution comme un état acquis et manifeste. L'infinitif aoriste <i>piein</i> indique l'usage auquel le sang est destiné, et la brève clause sans conjonction <i>axioi eisin</i> (« ils le méritent ») clôt le verdict avec une solennité abrupte.</dd></div><div><dt>Apocalypse 16.9-⁠11</dt><dd>L'imparfait moyen <i>emasōnto</i> (« ils se mordaient la langue », 16.10) décrit une agonie en cours sous la cinquième coupe, en contraste avec les aoristes <i>eblasphēmēsan</i> et <i>ou metenoēsan</i> (16.9, 11) qui constatent globalement l'hostilité et le refus de repentance. En 16.9, l'infinitif aoriste <i>dounai autō doxan</i> a pour valeur la plus probable un infinitif de but (« pour lui donner gloire »), précisant que la repentance véritable conduit à honorer Dieu (Thayer sous <i>metanoeō</i>).</dd></div><div><dt>Apocalypse 16.14-⁠15</dt><dd>En 16.14, le verbe au singulier <i>ekporeuetai</i> s'accorde selon l'usage grec classique avec le sujet neutre pluriel <i>ha</i> (les trois esprits impurs), suivi de l'infinitif aoriste de but <i>synagagein</i> (« afin de les rassembler »). En 16.15, le présent <i>erchomai</i> (« je viens comme un voleur ») a une valeur futuriste d'imminence certaine, et les deux participes présents substantivés <i>ho grēgorōn kai tērōn</i> (« celui qui veille et qui garde ») décrivent l'attitude habituelle de préparation qui évite la honte (finale négative <i>hina mē ... peripatē kai blepōsin</i>).</dd></div><div><dt>Apocalypse 16.17</dt><dd>Le verbe unique <i>Gegonen</i> (« C’en est fait! ») est un parfait indicatif actif à la troisième personne du singulier de <i>ginomai</i>. Selon sa valeur aspectuelle propre, le parfait exprime l'achèvement accompli de la série des jugements et l'état définitif qui en résulte (66-⁠58).</dd></div><div><dt>Apocalypse 16.18-⁠21</dt><dd>L'ampleur sans précédent du séisme est soulignée par le redoublement démonstratif <i>hoios ouk egeneto ... tēlikoutos seismos houtō megas</i> (16.18). En 16.19, l'aoriste passif <i>emnēsthē enōpion tou theou</i> (« vint en mémoire devant Dieu ») constitue un passif divin probable préparant l'infinitif de but <i>dounai</i>. En 16.21, le présent indicatif <i>katabainei</i> (« descend » ou « tombe ») rompt la série d'aoristes comme présent dramatique qui rend la chute de la grêle immédiatement présente dans la vision.</dd></div></dl></div></div>
-</article>
-<div class="divider" aria-hidden="true"><span>◆</span></div>
-<article class="section reveal" id="mots-cles">
-<header class="sec-head"><p class="kicker">Vocabulaire</p><h2 class="sec-title">Étude des mots-clés</h2><p class="ref">Cinq mots-clés</p></header>
-<p class="lead">Cinq mots portent le poids théologique du passage. Le sens vient du lexique; les versions montrent des rendus, non le sens.</p><nav class="mots-index" aria-label="Mots étudiés"><a href="#mot-1">méritent</a><a href="#mot-2">blasphémèrent</a><a href="#mot-3">se repentirent</a><a href="#mot-4">combat</a><a href="#mot-5">veille</a></nav><p class="mots-legende">Traductions comparées : en relief, les versions qui s'écartent de la NEG79.</p><div class="mots-cartes"><article class="mot" id="mot-1"><header class="mot__tete"><h3 class="mot__fr">méritent</h3><p class="mot__translit">axioi (axios)</p></header><p class="mot__sens"><span class="mot__label">Sens littéral</span>ayant le poids correspondant, digne de, méritant</p><p class="mot__champ"><span class="mot__label">Lexique · Thayer</span>Dans l'usage recensé par Thayer, <i>axios</i> exprime l'équivalence de poids ou de valeur : (a) qui pèse autant, de valeur équivalente; (b) convenable, proportionné à une conduite (Luc 23.41); (c) qui a mérité quelque chose, en bonne part (Matthieu 10.10; Apocalypse 3.4; 4.11; 5.2) comme en mauvaise part (Luc 12.48; Romains 1.32). Il cite expressément l'emploi absolu en Apocalypse 16.6 dans ce mauvais sens : méritant de boire du sang.<span class="mot__label" style="margin-top:.9rem">Lecture retenue</span>MacArthur reprend la nuance de justice proportionnée (loi du talion) : ceux qui ont versé le sang des saints et des prophètes reçoivent exactement ce que leurs actes pèsent dans la balance de Dieu (66-⁠56). Le lexique et l'exégèse concordent exactement.</p><ul class="mot__trad" aria-label="Traductions comparées"><li><b>S21</b> méritent</li><li><b>NEG79</b> méritent</li><li class="ecart"><b>Darby</b> en sont dignes</li><li class="ecart"><b>LSG</b> en sont dignes</li><li><b>NBS</b> méritent</li></ul></article><article class="mot" id="mot-2"><header class="mot__tete"><h3 class="mot__fr">blasphémèrent</h3><p class="mot__translit">eblasphēmēsan (blasphēmeō)</p></header><p class="mot__sens"><span class="mot__label">Sens littéral</span>outrager par la parole, insulter Dieu</p><p class="mot__champ"><span class="mot__label">Lexique · Thayer</span>Thayer définit <i>blasphēmeō</i> comme le fait de parler de façon outrageante, d'injurier ou de calomnier, et spécifiquement, envers Dieu ou les réalités sacrées, de manquer délibérément de respect par des paroles méprisantes. Il cite directement Apocalypse 16.9 (<i>to onoma tou theou</i>) ainsi que 16.11 et 16.21 (<i>ton theon</i>).<span class="mot__label" style="margin-top:.9rem">Lecture retenue</span>MacArthur relève que les hommes savent parfaitement que ces fléaux viennent du Dieu qui a autorité sur eux (16.9), mais que la souffrance seule ne brise jamais un cœur irrégénéré : au lieu de s'humilier, ils maudissent ouvertement Dieu à trois reprises (16.9, 11, 21; 66-⁠56, 66-⁠58). Le sens lexical et l'exposition coïncident pleinement.</p><ul class="mot__trad" aria-label="Traductions comparées"><li><b>S21</b> blasphémèrent</li><li><b>NEG79</b> blasphémèrent</li><li><b>Darby</b> blasphémèrent</li><li><b>LSG</b> blasphémèrent</li><li><b>NBS</b> blasphémèrent</li></ul></article><article class="mot" id="mot-3"><header class="mot__tete"><h3 class="mot__fr">se repentirent</h3><p class="mot__translit">metenoēsan (metanoeō)</p></header><p class="mot__sens"><span class="mot__label">Sens littéral</span>changer de pensée, se détourner de ses péchés</p><p class="mot__champ"><span class="mot__label">Lexique · Thayer</span>Thayer définit <i>metanoeō</i> comme changer d'avis ou de disposition intérieure, et en particulier dans le Nouveau Testament changer de pensée pour le mieux, se détourner sincèrement de ses péchés passés avec horreur du mal pour obtenir le pardon de Dieu. Il relève les deux constructions propres à Apocalypse 16 : suivi d'un infinitif de but (16.9, « pour lui donner gloire ») et suivi de <i>ek</i> marquant ce dont on se détourne (16.11, « de leurs œuvres »).<span class="mot__label" style="margin-top:.9rem">Lecture retenue</span>MacArthur souligne que la repentance véritable implique à la fois le renoncement aux œuvres mauvaises (16.11) et le retour à Dieu pour lui rendre gloire (16.9), et observe qu'Apocalypse 16.11 constitue la dernière mention du refus de se repentir dans le livre : l'endurcissement est désormais figé (66-⁠56). Le lexique confirme directement la lecture.</p><ul class="mot__trad" aria-label="Traductions comparées"><li class="ecart"><b>S21</b> changèrent d’attitude (v. 9) / se repentirent (v. 11)</li><li><b>NEG79</b> se repentirent</li><li><b>Darby</b> se repentirent</li><li><b>LSG</b> se repentirent</li><li class="ecart"><b>NBS</b> revinrent</li></ul></article><article class="mot" id="mot-4"><header class="mot__tete"><h3 class="mot__fr">combat</h3><p class="mot__translit">polemon (polemos)</p></header><p class="mot__sens"><span class="mot__label">Sens littéral</span>guerre, campagne armée, bataille</p><p class="mot__champ"><span class="mot__label">Lexique · Thayer</span>Thayer distingue : (1a) la guerre au sens propre (Matthieu 24.6; Apocalypse 11.7; 12.17; 13.7); (1b) un combat ou une bataille engagée (1 Corinthiens 14.8; Hébreux 11.34), catégorie sous laquelle il mentionne Apocalypse 16.14 et 20.8; (2) au figuré, une querelle ou un conflit (Jacques 4.1). Il note qu'en grec classique le sens de guerre l'emporte en attique et celui de bataille chez Homère.<span class="mot__label" style="margin-top:.9rem">Lecture retenue</span>MacArthur insiste sur le fait que <i>polemos</i> ne désigne pas une simple escarmouche mais une guerre majeure, une campagne totale qui rassemble les armées de la terre habitée pour livrer combat au Dieu tout-puissant sur un théâtre d'opérations s'étendant de la plaine de Meguiddo jusqu'à Jérusalem et au-delà (66-⁠57). Cette accentuation sur l'ampleur stratégique du mot s'appuie sur le sens premier de Thayer et sur les parallèles prophétiques (Zacharie 14; Apocalypse 19.19).</p><ul class="mot__trad" aria-label="Traductions comparées"><li class="ecart"><b>S21</b> bataille</li><li><b>NEG79</b> combat</li><li><b>Darby</b> combat</li><li><b>LSG</b> combat</li><li class="ecart"><b>NBS</b> guerre</li></ul></article><article class="mot" id="mot-5"><header class="mot__tete"><h3 class="mot__fr">veille</h3><p class="mot__translit">grēgorōn (grēgoreō)</p></header><p class="mot__sens"><span class="mot__label">Sens littéral</span>rester éveillé, être sur ses gardes</p><p class="mot__champ"><span class="mot__label">Lexique · Thayer</span>Thayer définit <i>grēgoreō</i> (forme verbale issue du parfait « être éveillé ») selon deux emplois attestés : (1) au sens propre, ne pas dormir (Matthieu 24.43; 26.38); (2) au figuré, veiller avec une attention vigilante afin de ne pas être surpris soudainement par une calamité (catégorie dans laquelle Thayer cite Apocalypse 16.15 avec Matthieu 24.42 et 25.13), ni détourné de Christ ou entraîné dans le péché (1 Pierre 5.8; Apocalypse 3.2-⁠3).<span class="mot__label" style="margin-top:.9rem">Lecture retenue</span>MacArthur applique cette vigilance à la préparation spirituelle des croyants de la tribulation (et par principe de tout croyant) qui se tiennent prêts, revêtus de la justice du salut, dans l'attente du retour soudain du Seigneur (66-⁠57). Le sens métaphorique de Thayer correspond exactement à la lecture exposée.</p><ul class="mot__trad" aria-label="Traductions comparées"><li class="ecart"><b>S21</b> reste vigilant</li><li><b>NEG79</b> veille</li><li><b>Darby</b> veille</li><li><b>LSG</b> veille</li><li><b>NBS</b> veille</li></ul></article></div>
-</article>
-<div class="divider" aria-hidden="true"><span>◆</span></div>
-<article class="section reveal" id="commentateurs">
-<header class="sec-head"><p class="kicker">Perspective MacArthur</p><h2 class="sec-title">Apports des commentateurs</h2><p class="ref">Apocalypse 16</p></header>
-<div class="grille"><div class="grille__tete"><p class="lead">Apocalypse 16 déroule en un seul mouvement implacable la consommation de la colère divine sur le royaume de l'Antéchrist. MacArthur montre que ces sept coupes manifestent à la fois la sainteté irréprochable de Dieu (acclamée au ciel), l'endurcissement tragique du cœur humain rebelle et l'aboutissement souverain de l'histoire vers le retour du Roi (66-⁠56 à 66-⁠58).</p></div><aside class="grille__marge grille__marge--collante"><nav class="sommaire" aria-label="Dans cette section"><p class="sommaire__titre">Dans cette section</p><ol><li><a href="#t1-apocalypse-16-1-7-les-trois-premieres-coupes-et-la-justice-du-talion"><span class="sommaire__ref">Apocalypse 16.1-⁠7</span><span class="sommaire__lib">Les trois premières coupes et la justice du talion</span></a></li><li><a href="#t2-apocalypse-16-8-11-chaleur-brulante-tenebres-et-refus-de-repentance"><span class="sommaire__ref">Apocalypse 16.8-⁠11</span><span class="sommaire__lib">Chaleur brûlante, ténèbres et refus de repentance</span></a></li><li><a href="#t3-apocalypse-16-12-16-l-euphrate-asseche-la-beatitude-et-harmaguedon"><span class="sommaire__ref">Apocalypse 16.12-⁠16</span><span class="sommaire__lib">L'Euphrate asséché, la béatitude et Harmaguédon</span></a></li><li><a href="#t4-apocalypse-16-17-21-cen-est-fait-le-grand-seisme-et-la-grele"><span class="sommaire__ref">Apocalypse 16.17-⁠21</span><span class="sommaire__lib">« C’en est fait! », le grand séisme et la grêle</span></a></li></ol></nav><details class="sources"><summary><span class="sources__niveau">Niveau 1</span>Sources de l'exposition : trois sermons Grace to You</summary><div class="sources__corps"><p>Niveau 1 : trois sermons Grace to You sur Apocalypse 16.1-⁠21 (66-⁠56 à 66-⁠58, du 30 janvier au 20 février 1994) et introduction de la MacArthur Study Bible</p><div class="table-wrap"><table class="mots"><thead><tr><th scope="col">Code</th><th scope="col">Sermon</th><th scope="col">Passage</th></tr></thead><tbody><tr><th scope="row"><span class="mot-fr">66-56</span></th><td><a href="https://www.gty.org/sermons/66-56" target="_blank" rel="noopener">The Seven Bowl Judgments, Part 1</a></td><td>Ap 16.1-⁠11</td></tr><tr><th scope="row"><span class="mot-fr">66-57</span></th><td><a href="https://www.gty.org/sermons/66-57" target="_blank" rel="noopener">The Seven Bowl Judgment, Part 2</a></td><td>Ap 16.12-⁠16</td></tr><tr><th scope="row"><span class="mot-fr">66-58</span></th><td><a href="https://www.gty.org/sermons/66-58" target="_blank" rel="noopener">The Seven Bowl Judgment, Part 3</a></td><td>Ap 16.17-⁠21</td></tr></tbody></table></div></div></details></aside><div class="grille__texte"><div class="body"><h3 class="intertitre" id="t1-apocalypse-16-1-7-les-trois-premieres-coupes-et-la-justice-du-talion"><span class="intertitre__ref">Apocalypse 16.1-⁠7</span>Les trois premières coupes et la justice du talion</h3><p>Répondant à la voix qui commande du temple céleste (16.1), les trois premiers anges frappent le corps des rebelles, puis toutes les eaux du globe (66-⁠56). La première coupe inflige un ulcère malin et douloureux (<i>helkos</i>, même mot que dans la Septante d'Exode 9 et de Deutéronome 28.27, 35, et en Luc 16.21) exclusivement aux adorateurs marqués de la bête, ce qui confirme la préservation des croyants sur la terre (16.2; 66-⁠56). La deuxième coupe change la totalité des mers en sang coagulé comme celui d'un mort, exterminant toute vie marine (16.3), et la troisième transforme tous les fleuves et toutes les sources d'eau douce en sang (16.4), redoublant la sécheresse déjà infligée durant le ministère des deux témoins (11.6) et l'arrêt des vents (7.1; 66-⁠56). Pour prévenir toute objection humaine contre la rigueur de ces fléaux, l'ange des eaux puis l'autel céleste (où reposent les prières des martyrs depuis 6.9) proclament solennellement la justice du talion : « ils ont versé le sang des saints et des prophètes, et tu leur as donné du sang à boire: ils le méritent » (16.5-⁠7; 66-⁠56).</p><h3 class="intertitre" id="t2-apocalypse-16-8-11-chaleur-brulante-tenebres-et-refus-de-repentance"><span class="intertitre__ref">Apocalypse 16.8-⁠11</span>Chaleur brûlante, ténèbres et refus de repentance</h3><p>La quatrième coupe frappe le soleil afin qu'il brûle les hommes par un feu intense (16.8-⁠9; cf. Deutéronome 32.22; Ésaïe 24.3-⁠6; Malachie 4.1). Loin d'ignorer l'origine du fléau, les hommes reconnaissent l'autorité de Dieu mais blasphèment son nom et refusent de se repentir pour lui rendre gloire (16.9; 66-⁠56). La cinquième coupe s'abat directement sur le trône de la bête et plonge son royaume dans d'épaisses ténèbres (16.10; cf. Joël 2.2; Marc 13.24), prouvant l'impuissance de l'Antéchrist au cœur même de sa capitale. Pris dans la douleur et toujours rongés par les ulcères de la première coupe, les hommes se mordent la langue et blasphèment encore le Dieu du ciel sans se repentir de leurs œuvres (16.10-⁠11). MacArthur observe que c'est la dernière fois que l'Apocalypse mentionne le refus de repentance : l'humanité impie est irrémédiablement endurcie, démontrant que le châtiment seul ne produit jamais la foi sans l'œuvre régénératrice de la grâce (66-⁠56).</p><h3 class="intertitre" id="t3-apocalypse-16-12-16-l-euphrate-asseche-la-beatitude-et-harmaguedon"><span class="intertitre__ref">Apocalypse 16.12-⁠16</span>L'Euphrate asséché, la béatitude et Harmaguédon</h3><p>La sixième coupe assèche le grand fleuve Euphrate (malgré la fonte des neiges des monts d'Ararat que MacArthur relève comme conséquence plausible de la quatrième coupe) pour ouvrir la route aux rois de l'Orient (16.12; cf. Ésaïe 11.15; 66-⁠57). Comme la mer Rouge ouverte pour piéger Pharaon, ce passage dégagé sert en réalité de piège divin qui attire les armées du monde vers leur destruction (66-⁠57). De la bouche du dragon, de la bête et du faux prophète (trinité impie dont la bouche représente l'influence trompeuse) sortent trois esprits démoniaques impurs, semblables à des grenouilles (animaux impurs selon Lévitique 11), qui accomplissent des prodiges mensongers (cf. 1 Rois 22) pour coaliser les rois de toute la terre habitée dans la guerre du grand jour du Dieu tout-puissant (16.13-⁠14; cf. Psaume 2; Joël 3.9-⁠14; Daniel 11.40-⁠45; 66-⁠57). Avant la catastrophe finale, Christ insère une brève parenthèse consolante (16.15, troisième béatitude du livre), comparable aux intermèdes des chapitres 7 et 10-⁠11, appelant les croyants de la tribulation à rester vigilants et revêtus en attendant sa venue soudaine (66-⁠57). Les armées sont alors réunies à Harmaguédon (16.16), point de rassemblement d'une campagne qui s'étendra de la plaine de Meguiddo jusqu'à Jérusalem et sur toute la longueur du pays (Zacharie 14.1-⁠4; Apocalypse 14.20; 19.11-⁠21; 66-⁠57).</p><h3 class="intertitre" id="t4-apocalypse-16-17-21-cen-est-fait-le-grand-seisme-et-la-grele"><span class="intertitre__ref">Apocalypse 16.17-⁠21</span>« C’en est fait! », le grand séisme et la grêle</h3><p>La septième coupe est versée dans l'air, purifiant le domaine du prince de la puissance de l'air et déclenchant un bouleversement atmosphérique mondial (16.17; 66-⁠58). Une voix forte issue du trône proclame : « C’en est fait! » (<i>Gegonen</i>), faisant contraste avec le « Tout est accompli » du Calvaire : là-bas s'achevait l'œuvre du salut, ici s'achève l'œuvre du jugement (66-⁠57, 66-⁠58). Aux éclairs, voix et tonnerres (qui rappellent le septième sceau en 8.5 et la septième trompette en 11.19) succède un séisme planétaire sans précédent depuis l'apparition de l'homme sur la terre (16.18; cf. Aggée 2.6; Ésaïe 24.19-⁠20). MacArthur y voit la rénovation topographique de la terre maudite qui prépare le royaume millénaire en nivelant îles et montagnes (16.20), tandis que la recréation définitive n'interviendra qu'après les mille ans (66-⁠58). Par une décision d'interprétation fondée sur le contexte immédiat et le parallèle d'Apocalypse 11.8, MacArthur identifie « la grande ville » divisée en trois parties (16.19) à Jérusalem, distincte de « Babylone la grande » nommée séparément dans le même verset : il rattache cette fracture au remodelage bienfaisant de Jérusalem annoncé en Zacharie 14.4, 8 pour le peuple déjà converti d'Apocalypse 11.13, tandis que les villes des nations s'effondrent et que Babylone reçoit la coupe d'ardente colère (16.19; 66-⁠58). Enfin, une grêle d'un talent par grêlon frappe les survivants, dont l'ultime réaction confirme l'irréductible révolte du cœur impénitent : ils blasphèment encore Dieu (16.21; 66-⁠58).</p></div><p class="marge__titre">Indices du texte</p><ul class="points"><li><b>Apocalypse 16.2.</b> La précision explicite « les hommes qui avaient la marque de la bête et qui adoraient son image » montre la portée sélective du premier fléau, qui épargne les croyants.</li><li><b>Apocalypse 16.5-⁠7.</b> Les paroles de l'ange des eaux et de l'autel énoncent explicitement la règle de justice qui régit tout le chapitre : Dieu donne du sang à boire à ceux qui ont versé le sang des saints et des prophètes.</li><li><b>Apocalypse 16.9, 11 et 21.</b> La triple répétition du verbe <i>eblasphēmēsan</i> (doublée en 16.9 et 16.11 de <i>ou metenoēsan</i>) prouve que l'intensification des jugements dévoile l'endurcissement au lieu de produire la repentance.</li><li><b>Apocalypse 16.15.</b> L'interruption soudaine à la première personne (« Voici, je viens comme un voleur ») marque une intervention directe de Christ au milieu de la sixième coupe pour soutenir la persévérance des fidèles.</li><li><b>Apocalypse 16.19.</b> La juxtaposition dans la même phrase de « la grande ville », des « villes des nations » et de « Babylone la grande » fournit l'indice textuel sur lequel s'appuie la distinction entre Jérusalem et Babylone.</li></ul></div></div>
-</article>
-<div class="divider" aria-hidden="true"><span>◆</span></div>
-<article class="section reveal" id="renvois">
-<header class="sec-head"><p class="kicker">Échos bibliques</p><h2 class="sec-title">Renvois et passages parallèles</h2><p class="ref">Sept passages</p></header>
-<p class="lead">Sept passages éclairent le texte.</p><div class="renvois"><article class="renvoi"><div class="renvoi__head"><span class="renvoi__ref">Exode 7.19-⁠21; 9.10-⁠11; 10.21-⁠22</span><span class="renvoi__tag">Citation ou allusion</span></div><p class="renvoi__desc">Allusion libre d'auteur aux plaies d'Égypte (eaux changées en sang, ulcères, ténèbres; même terme <i>helkos</i> dans la Septante d'Exode 9.10-⁠11 et de Deutéronome 28.27, 35, « un ulcère malin dont tu ne pourras guérir »). Dans l'Exode, ces plaies locales jugent Pharaon et ses faux dieux pour libérer Israël; Jean les reprend à l'échelle planétaire pour montrer le jugement final du royaume de la bête (66-⁠56).</p></article><article class="renvoi"><div class="renvoi__head"><span class="renvoi__ref">Genèse 15.18 et Ésaïe 11.15</span><span class="renvoi__tag">Citation ou allusion</span></div><p class="renvoi__desc">Allusion libre d'auteur (conforme au texte hébreu massorétique comme à la Septante sur l'assèchement d'un grand fleuve par l'intervention divine). En Genèse 15.18, la terre promise s'étend « jusqu’au grand fleuve, au fleuve d’Euphrate », et en Ésaïe 11.15 l'Éternel assèche les eaux pour ouvrir un chemin; Jean reprend le motif en 16.12 pour ouvrir la voie aux rois de l'Orient vers le piège d'Harmaguédon (66-⁠57).</p></article><article class="renvoi"><div class="renvoi__head"><span class="renvoi__ref">Psaume 2.1-⁠4 et Joël 3.12-⁠16</span><span class="renvoi__tag">Citation ou allusion</span></div><p class="renvoi__desc">Allusion libre d'auteur (conforme au sens du texte massorétique et de la Septante). Psaume 2.2 dépeint « les rois de la terre » ligués « Contre l’Eternel et contre son oint », et Joël 3.12 convoque les nations dans la vallée de Josaphat au jour du Seigneur; Jean applique ces oracles au rassemblement démoniaque de 16.14-⁠16 contre le Dieu tout-puissant (66-⁠57).</p></article><article class="renvoi"><div class="renvoi__head"><span class="renvoi__ref">Zacharie 14.4-⁠8 et 14.12</span><span class="renvoi__tag">Citation ou allusion</span></div><p class="renvoi__desc">Allusion prophétique (dans la continuité du texte massorétique) au remodelage topographique de Jérusalem au retour du Seigneur (le mont des Oliviers se fendant et des eaux vives coulant vers l'est et l'ouest) et aux plaies frappant les nations coalisées. MacArthur y rattache la division en trois parties de Jérusalem en 16.19 comme préparation physique du millénium (66-⁠56, 66-⁠58).</p></article><article class="renvoi"><div class="renvoi__head"><span class="renvoi__ref">Aggée 2.6 et Ésaïe 24.19-⁠20</span><span class="renvoi__tag">Citation ou allusion</span></div><p class="renvoi__desc">Allusion libre d'auteur (sens commun à l'hébreu massorétique et à la Septante). Aggée 2.6 promet : « Encore un peu de temps, Et j’ébranlerai les cieux et la terre, La mer et le sec », et Ésaïe 24.19 annonce : « La terre est déchirée, La terre se brise, La terre chancelle »; Jean voit l'accomplissement ultime de cet ébranlement universel dans le grand séisme de 16.18-⁠20 (66-⁠58).</p></article><article class="renvoi"><div class="renvoi__head"><span class="renvoi__ref">Matthieu 24.42-⁠43 et 1 Thessaloniciens 5.2</span><span class="renvoi__tag">Parallèle direct</span></div><p class="renvoi__desc">Enseignement du Seigneur et de Paul sur la venue du jour du Seigneur « comme un voleur » dans la nuit et sur l'appel à veiller, repris directement par Christ lui-même dans la troisième béatitude d'Apocalypse 16.15 (66-⁠57).</p></article><article class="renvoi"><div class="renvoi__head"><span class="renvoi__ref">Apocalypse 19.11-⁠21</span><span class="renvoi__tag">Parallèle direct</span></div><p class="renvoi__desc">Issue immédiate du rassemblement opéré sous la sixième coupe (16.12-⁠16) : les rois de la terre et leurs armées réunis à Harmaguédon sont anéantis par la parole du Roi des rois lors de son retour corporel (66-⁠57).</p></article></div>
-</article>
-<div class="divider" aria-hidden="true"><span>◆</span></div>
-<article class="section reveal" id="themes">
-<header class="sec-head"><p class="kicker">Doctrine</p><h2 class="sec-title">Thèmes théologiques</h2><p class="ref">Quatre axes</p></header>
-<p class="lead">Pour chaque thème, ce que le texte affirme, puis ce qu'il demande à l'assemblée.</p><div class="themes"><section class="theme"><h3 class="theme__title">La justice rétributive et sainte de Dieu</h3><div class="theme__grid"><div class="theme__part"><p class="theme__label">Dans le texte</p><p>L'ange des eaux déclare : « Tu es juste, toi qui es, et qui étais; tu es saint, parce que tu as exercé ce jugement. Car ils ont versé le sang des saints et des prophètes, et tu leur as donné du sang à boire: ils le méritent » (16.5-⁠6), et l'autel répond : « tes jugements sont véritables et justes » (16.7).</p></div><div class="theme__part"><p class="theme__label">Ancrage doctrinal</p><p>Théologie propre (justice rétributive, sainteté et vérité immuable de Dieu), exposée par MacArthur (66-⁠56) et rattachée à <i>Biblical Doctrine</i>.</p></div><div class="theme__part"><p class="theme__label">Révélation progressive</p><p>Enracinée dans le principe biblique de rétribution juste (Genèse 9.6; Deutéronome 32.35; Galates 6.7), la justice de Dieu envers les persécuteurs de son peuple atteint son plein accomplissement dans les coupes qui répondent aux cris des martyrs (Apocalypse 6.9-⁠10).</p></div><div class="theme__part theme__part--app"><p class="theme__label">Pour votre assemblée</p><p>Votre assemblée peut rejeter toute caricature d'un Dieu injuste ou capricieux : le jugement final est mesuré, saint et mérité, ce qui rend d'autant plus précieuse la grâce offerte en Christ qui a porté la condamnation à notre place.</p></div></div></section><section class="theme"><h3 class="theme__title">L'endurcissement irréductible du cœur humain sans grâce</h3><div class="theme__grid"><div class="theme__part"><p class="theme__label">Dans le texte</p><p>Sous la chaleur du soleil, les ténèbres et la grêle d'un talent, les hommes « blasphémèrent le nom du Dieu qui a l’autorité sur ces fléaux, et ils ne se repentirent pas pour lui donner gloire » (16.9; cf. 16.11, 21).</p></div><div class="theme__part"><p class="theme__label">Ancrage doctrinal</p><p>Anthropologie et hamartiologie (corruption totale et esclavage de la volonté humaine incapable de se repentir par la seule pression extérieure) ainsi que sotériologie (nécessité de la grâce régénératrice), rattachées à <i>Biblical Doctrine</i> (66-⁠56, 66-⁠58).</p></div><div class="theme__part"><p class="theme__label">Révélation progressive</p><p>Déjà illustré par l'endurcissement de Pharaon face aux dix plaies (Exode 7-⁠11) et par le refus de repentance sous les trompettes (Apocalypse 9.20-⁠21), cet état culmine dans le blasphème persistant sous les coupes ultimes.</p></div><div class="theme__part theme__part--app"><p class="theme__label">Pour votre assemblée</p><p>Ni la peur ni la souffrance ne convertissent une âme : en évangélisation comme en prédication, comptez sur l'Évangile et sur l'œuvre souveraine du Saint-Esprit pour briser un cœur rebelle et l'amener à la repentance.</p></div></div></section><section class="theme"><h3 class="theme__title">La souveraineté de Dieu sur les forces démoniaques et l'histoire</h3><div class="theme__grid"><div class="theme__part"><p class="theme__label">Dans le texte</p><p>L'Euphrate tarit « pour préparer la voie aux rois qui viennent de l’Orient » (16.12), et même la coalition suscitée par les trois esprits de démons rassemble les nations « pour le combat du grand jour du Dieu tout-puissant » (16.14), jusqu'au cri du trône : « C’en est fait! » (16.17).</p></div><div class="theme__part"><p class="theme__label">Ancrage doctrinal</p><p>Théologie propre (providence souveraine de Dieu sur le mal) et angélologie (limitation absolue de Satan et des démons sous le décret divin), rattachées à <i>Biblical Doctrine</i> (66-⁠57, 66-⁠58).</p></div><div class="theme__part"><p class="theme__label">Révélation progressive</p><p>De la souveraineté de Dieu sur l'esprit de mensonge en 1 Rois 22 et sur les nations rebelles en Psaume 2 jusqu'à la croix (Actes 4.27-⁠28), Dieu utilise les desseins mêmes de ses ennemis pour accomplir son plan de jugement et de règne.</p></div><div class="theme__part theme__part--app"><p class="theme__label">Pour votre assemblée</p><p>Face au déploiement de la tromperie spirituelle et des puissances hostiles, le croyant demeure dans une paix ferme : Satan ne mène jamais l'histoire hors du contrôle du Tout-Puissant.</p></div></div></section><section class="theme"><h3 class="theme__title">La vigilance dans l'attente du retour soudain de Christ</h3><div class="theme__grid"><div class="theme__part"><p class="theme__label">Dans le texte</p><p>« Voici, je viens comme un voleur. Heureux celui qui veille, et qui garde ses vêtements, afin qu’il ne marche pas nu et qu’on ne voie pas sa honte! » (16.15).</p></div><div class="theme__part"><p class="theme__label">Ancrage doctrinal</p><p>Eschatologie (imminence et caractère soudain du retour de Christ) et sanctification (persévérance vigilante du croyant revêtu de justice), rattachées à <i>Biblical Doctrine</i> (66-⁠57).</p></div><div class="theme__part"><p class="theme__label">Révélation progressive</p><p>En continuité directe avec les exhortations de Jésus dans le discours sur le mont des Oliviers (Matthieu 24.42-⁠44) et les lettres aux Églises (Apocalypse 3.3, 18), cette troisième béatitude soutient les fidèles jusqu'à la fin de la tribulation.</p></div><div class="theme__part theme__part--app"><p class="theme__label">Pour votre assemblée</p><p>L'attente prophétique n'est jamais une spéculation stérile : elle vous appelle à veiller dans la sainteté quotidienne et à garder intacts les vêtements de la fidélité chrétienne.</p></div></div></section></div>
-</article>
-<div class="divider" aria-hidden="true"><span>◆</span></div>
-<article class="section section--conclusion reveal" id="reflexion">
-<header class="sec-head"><p class="kicker">Vers la chaire</p><h2 class="sec-title">Pistes de réflexion</h2><p class="ref">Six questions</p></header>
-<p class="lead">Non des réponses toutes faites, mais les tensions que la prédication devra tenir.</p><ol class="questions"><li>Les hommes d'Apocalypse 16.9 savent clairement que Dieu a autorité sur ces fléaux, et pourtant ils le blasphèment au lieu de se repentir : comment exposerez-vous cette constatation à votre assemblée pour corriger l'idée selon laquelle davantage de preuves ou d'épreuves suffiraient à convaincre un cœur incrédule?</li><li>En 16.5-⁠7, le ciel célèbre la justice rétributive de Dieu envers ceux qui ont versé le sang des saints : comment aiderez-vous votre assemblée à recevoir ce passage sans gêne ni dureté, en le reliant à la croix où Christ a satisfait cette même justice pour les pécheurs?</li><li>La sixième coupe montre des esprits de démons accomplissant de vrais prodiges pour séduire les rois de la terre (16.13-⁠14) : quels critères bibliques rappellerez-vous à votre Église pour discerner la vérité de Dieu au-delà du spectaculaire?</li><li>Pourquoi Christ choisit-il d'insérer la béatitude de 16.15 (« Voici, je viens comme un voleur. Heureux celui qui veille ») précisément entre le rassemblement démoniaque d'Harmaguédon et le séisme de la septième coupe, et comment mettrez-vous cette halte consolante en valeur dans votre prédication?</li><li>MacArthur distingue le « Tout est accompli » de la croix (Jean 19.30) du « C’en est fait! » du trône (16.17) : comment mettrez-vous ce contraste au service d'un appel évangélique clair et urgent?</li><li>Dans quelle mesure la lecture de la division de « la grande ville » en 16.19 comme remodelage de Jérusalem (reliée à Zacharie 14.4-⁠8) éclaire-t-elle l'espérance concrète du royaume millénaire pour votre auditoire?</li></ol>
-</article>
+  <main class="ev-main" id="contenu" tabindex="-1">
+    <section class="hero" id="hero">
+      <p class="hero__kicker">Recherche · <span class="nw">Apocalypse 16</span></p>
+      <h1 class="hero__title">Les sept coupes de la colère de Dieu et Harmaguédon</h1>
+      <p class="hero__verse"><span class="q">«</span> Et j’entendis une voix forte qui venait du temple, et qui disait aux sept anges: Allez, et versez sur la terre les sept coupes de la colère de Dieu. <span class="q">»</span></p>
+      <p class="hero__ref">Apocalypse 16.1 · NEG79</p>
+      <p class="hero__meta">Recherche exégétique · Série : L'Apocalypse · 5 décembre 2026 · André-Guy Bruneau</p>
+      <div class="hero__actions">
+        <a class="ev-btn ev-btn--primary ev-btn--compact" href="#contexte">Commencer la lecture</a>
+        <a class="ev-btn ev-btn--compact" href="../index.html">Portail d'Apocalypse</a>
+        <a class="ev-btn ev-btn--compact" href="Recherche-MacArthur-Apocalypse-16.pdf" target="_blank" rel="noopener">Version PDF</a>
+        <a class="ev-btn ev-btn--compact" href="Recherche-MacArthur-Apocalypse-16.md">Markdown</a>
+      </div>
+    </section>
 
-</main>
+<article class="section" id="contexte" tabindex="-1">
+  <header class="sec-head">
+    <p class="kicker"><span class="sec-num">01</span>Le passage</p>
+    <h2 class="sec-title">Contexte du passage</h2>
+    <p class="ref">Apocalypse 16</p>
+  </header>
+  <p class="lead">Apocalypse 16 exécute sans délai l'ordre préparé au chapitre 15 : sitôt les sept anges revêtus de lin pur et dotés des sept coupes d'or pleines de la colère divine (15.5-⁠8), une voix forte issue du sanctuaire leur commande de les verser sur la terre (16.1; 66-⁠56). Le chapitre porte à son achèvement chronologique la grande tribulation, juste avant le retour glorieux de Jésus-Christ en Apocalypse 19.11-⁠21 (66-⁠56, 66-⁠58).</p><details class="ev-passage-box" data-view="flow">
+  <summary>
+    <span class="ev-passage-box__ref">Texte du passage · Apocalypse 16.1-21</span>
+    <span class="ev-passage-box__meta">21 versets · NEG79</span>
+  </summary>
+  <div class="ev-passage-box__body">
+    <div class="ev-passage-box__tools" role="group" aria-label="Mode d'affichage des versets">
+      <button class="ev-chip" type="button" data-ev-passage-view="flow" aria-pressed="true">Lecture continue</button>
+      <button class="ev-chip" type="button" data-ev-passage-view="list" aria-pressed="false">Verset par verset</button>
+    </div>
+    <div class="ev-passage-box__scroll" tabindex="0" aria-label="Texte biblique du passage">
+      <p class="ev-passage__flow"><span class="ev-passage__v"><sup class="ev-vnum">1</sup>Et j’entendis une voix forte qui venait du temple, et qui disait aux sept anges: Allez, et versez sur la terre les sept coupes de la colère de Dieu.</span><span class="ev-passage__v"><sup class="ev-vnum">2</sup>Le premier alla, et il versa sa coupe sur la terre. Et un ulcère malin et douloureux frappa les hommes qui avaient la marque de la bête et qui adoraient son image.</span><span class="ev-passage__v"><sup class="ev-vnum">3</sup>Le second versa sa coupe dans la mer. Et elle devint du sang, comme celui d’un mort; et tout être vivant mourut, tout ce qui était dans la mer.</span><span class="ev-passage__v"><sup class="ev-vnum">4</sup>Le troisième versa sa coupe dans les fleuves et dans les sources d’eaux. Et ils devinrent du sang.</span><span class="ev-passage__v"><sup class="ev-vnum">5</sup>Et j’entendis l’ange des eaux qui disait: Tu es juste, toi qui es, et qui étais; tu es saint, parce que tu as exercé ce jugement.</span><span class="ev-passage__v"><sup class="ev-vnum">6</sup>Car ils ont versé le sang des saints et des prophètes, et tu leur as donné du sang à boire: ils le méritent.</span><span class="ev-passage__v"><sup class="ev-vnum">7</sup>Et j’entendis un autre ange qui, de l’autel, disait: Oui, Seigneur, Dieu tout-puissant, tes jugements sont véritables et justes.</span><span class="ev-passage__v"><sup class="ev-vnum">8</sup>Le quatrième versa sa coupe sur le soleil. Et il lui fut donné de brûler les hommes par le feu;</span><span class="ev-passage__v"><sup class="ev-vnum">9</sup>les hommes furent brûlés par une grande chaleur, et ils blasphémèrent le nom du Dieu qui a l’autorité sur ces fléaux, et ils ne se repentirent pas pour lui donner gloire.</span><span class="ev-passage__v"><sup class="ev-vnum">10</sup>Le cinquième versa sa coupe sur le trône de la bête. Et son royaume fut couvert de ténèbres; les hommes se mordaient la langue de douleur;</span><span class="ev-passage__v"><sup class="ev-vnum">11</sup>ils blasphémèrent le Dieu du ciel, à cause de leurs douleurs et de leurs ulcères, et ils ne se repentirent pas de leurs œuvres.</span><span class="ev-passage__v"><sup class="ev-vnum">12</sup>Le sixième versa sa coupe sur le grand fleuve, l’Euphrate. Et son eau tarit, pour préparer la voie aux rois qui viennent de l’Orient.</span><span class="ev-passage__v"><sup class="ev-vnum">13</sup>Je vis sortir de la gueule du dragon, de la gueule de la bête, et de la bouche du faux prophète, trois esprits impurs, semblables à des grenouilles.</span><span class="ev-passage__v"><sup class="ev-vnum">14</sup>Car ce sont des esprits de démons, qui font des prodiges, et qui vont vers les rois de toute la terre, afin de les rassembler pour le combat du grand jour du Dieu tout-puissant.</span><span class="ev-passage__v"><sup class="ev-vnum">15</sup>– Voici, je viens comme un voleur. Heureux celui qui veille, et qui garde ses vêtements, afin qu’il ne marche pas nu et qu’on ne voie pas sa honte! –</span><span class="ev-passage__v"><sup class="ev-vnum">16</sup>Ils les rassemblèrent dans le lieu appelé en hébreu Harmaguédon.</span><span class="ev-passage__v"><sup class="ev-vnum">17</sup>Le septième versa sa coupe dans l’air. Et il sortit du temple, du trône, une voix forte qui disait: C’en est fait!</span><span class="ev-passage__v"><sup class="ev-vnum">18</sup>Et il y eut des éclairs, des voix, des coups de tonnerre, et un grand tremblement de terre, tel qu’il n’y en avait jamais eu depuis que l’homme est sur la terre.</span><span class="ev-passage__v"><sup class="ev-vnum">19</sup>Et la grande ville fut divisée en trois parties, les villes des nations tombèrent, et Dieu se souvint de Babylone la grande, pour lui donner la coupe du vin de son ardente colère.</span><span class="ev-passage__v"><sup class="ev-vnum">20</sup>Toutes les îles s’enfuirent, et les montagnes ne furent pas retrouvées.</span><span class="ev-passage__v"><sup class="ev-vnum">21</sup>Et une grosse grêle, dont les grêlons pesaient un talent, tomba du ciel sur les hommes; et les hommes blasphémèrent Dieu à cause du fléau de la grêle, parce que ce fléau était très grand.</span></p>
+    </div>
+  </div>
+</details><div class="body"><p>Adressé par l'apôtre Jean depuis son exil à Patmos (vers 94-⁠96 apr. J.-C., sous Domitien) aux sept Églises historiques d'Asie Mineure, le livre appartient au genre apocalyptique et prophétique. Selon la lecture grammatico-historique et littérale de MacArthur, les fléaux décrits aux chapitres 6 à 19 sont des catastrophes futures, réelles et observables qui s'inscrivent dans la progression télescopique des sept sceaux, des sept trompettes et des sept coupes (introduction de la <i lang="en">MacArthur Study Bible</i>; 66-⁠56).</p><p>MacArthur souligne la différence d'échelle et de rythme entre les trois cycles de plaies de l'Écriture : les plaies d'Égypte (Exode 7-⁠12) ont été locales, les trompettes (Apocalypse 8-⁠11) ont touché un tiers de la terre, mais les coupes d'Apocalypse 16 sont totales, planétaires et se déchaînent en succession rapide, en quelques heures ou quelques jours à la toute fin des sept années (66-⁠56). Les chapitres 17 et 18 interrompront ensuite brièvement la chronologie pour revenir en détail sur la chute de Babylone annoncée en 16.19 (66-⁠56, 66-⁠58).</p></div>
+</article>
+<div class="ev-divider" aria-hidden="true"><span>◆</span></div>
+<article class="section" id="arriere-plan" tabindex="-1">
+  <header class="sec-head">
+    <p class="kicker"><span class="sec-num">02</span>Monde du texte</p>
+    <h2 class="sec-title">Arrière-plan historique et culturel</h2>
+    <p class="ref">Apocalypse 16</p>
+  </header>
+  <p class="lead">Les sept coupes reprennent délibérément le répertoire des plaies de l'Exode : ulcères douloureux (Exode 9.10-⁠11), eaux changées en sang (Exode 7.19-⁠21), ténèbres palpables sur le siège du tyran (Exode 10.21-⁠22), grenouilles impures (Exode 8; Lévitique 11) et grêle dévastatrice (Exode 9.22-⁠26; 66-⁠56, 66-⁠57, 66-⁠58). Pour les premiers lecteurs d'Asie Mineure comme pour tout lecteur familier de l'Ancien Testament, ce parallélisme annonce un nouvel exode à l'échelle mondiale : le Dieu qui a humilié Pharaon et ses dieux juge désormais l'empire planétaire de la bête.</p><div class="body"><p>Deux repères géographiques ancrent le chapitre dans l'histoire d'Israël. Le grand fleuve Euphrate (environ 2 900 kilomètres depuis les monts d'Ararat jusqu'au golfe Persique) constitue dans la promesse faite à Abraham la frontière orientale de la terre promise (Genèse 15.18; Deutéronome 1.7; 11.24; Josué 1.4) et la barrière historique qui protégeait Israël des armées venues de l'est (66-⁠57). Quant à Harmaguédon (16.16), il renvoie au mont Meguiddo et à la vaste plaine d'Esdraélon (Jizréel), à une centaine de kilomètres au nord de Jérusalem, carrefour stratégique célèbre pour les victoires de Barak (Juges 4-⁠5) et de Gédéon (Juges 7) comme pour les défaites de Saül et de Josias (66-⁠57).</p></div><h3 class="marge__titre">Trois détails échappent au lecteur moderne.</h3><ul class="points"><li><b>Trois séries de plaies d'intensité croissante (16.1-⁠21).</b> MacArthur compare la portée des jugements : les dix plaies d'Égypte (Exode 7-⁠12) ont frappé une nation; les sept trompettes (Apocalypse 8-⁠11) ont atteint un tiers de la terre, des mers, des fleuves et des astres; les sept coupes frappent la totalité du globe sans répit, cumulant même leurs effets (les ulcères de la première coupe tourmentent encore les hommes sous la cinquième, 16.11; 66-⁠56).</li><li><b>L'image du veilleur surpris en service (16.15).</b> La béatitude de 16.15 (« Heureux celui qui veille, et qui garde ses vêtements ») évoque le soldat ou le gardien de nuit qui doit rester éveillé et vêtu à son poste pour ne pas être surpris à l'arrivée soudaine du chef et exposé nu dans la honte (66-⁠57). L'avertissement fait écho aux paroles du Seigneur sur le retour « comme un voleur » (Matthieu 24.42-⁠43; 1 Thessaloniciens 5.2; 2 Pierre 3.10; 66-⁠57).</li><li><b>Le poids d'un talent pour les grêlons (16.21).</b> Dans l'Antiquité, le talent représentait la plus lourde unité de poids courante, soit l'équivalent d'environ 40 à 60 kilogrammes selon MacArthur (90 à 135 livres, la charge maximale qu'un homme pouvait porter; 66-⁠58). Des blocs de glace de cette masse tombant du ciel réduisent en ruines tout ce que le séisme planétaire aurait laissé debout (66-⁠58).</li></ul>
+</article>
+<div class="ev-divider" aria-hidden="true"><span>◆</span></div>
+<article class="section" id="texte" tabindex="-1">
+  <header class="sec-head">
+    <p class="kicker"><span class="sec-num">03</span>Établir le texte</p>
+    <h2 class="sec-title">État du texte</h2>
+    <p class="ref">Apocalypse 16</p>
+  </header>
+  <div class="grille grille--apparat"><div class="grille__tete"><p class="lead">Les variantes qui touchent le sens, la leçon que suit la NEG79 et leur portée, puis les témoins consultés et la numérotation.</p></div><div class="grille__texte"><h3 class="marge__titre">Variantes</h3><section class="variante"><h4 class="variante__ref">Apocalypse 16.5</h4><dl class="rangs"><div><dt class="mot__label">Leçons</dt><dd><i lang="el">ho hosios</i> (« le Saint », SBLGNT, Nestle 1904, Westcott-Hort, NA28, RP, Église orthodoxe grecque; Tregelles omet l'article <i lang="el">ho</i> et Stephanus 1550 porte <i lang="el">kai ho hosios</i>) face à <i lang="el">kai ho esomenos</i> (« et qui seras » ou « et qui viens ») dans le Textus Receptus de Scrivener 1894 (les deux éditions du Textus Receptus ajoutent aussi <i lang="el">Kyrie</i> après <i lang="el">Dikaios</i>).</dd></div><div><dt class="mot__label">NEG79</dt><dd>« Tu es juste, toi qui es, et qui étais; tu es saint » : la NEG79 suit <i lang="el">ho hosios</i>, comme S21, Darby, LSG, NBS et la NASB de MacArthur.</dd></div><div><dt class="mot__label">Portée</dt><dd class="rangs__portee">Comme en Apocalypse 11.17, l'absence de la formule « qui vient » souligne que Dieu n'est plus simplement sur le point de venir juger : il est déjà intervenu, et sa sainteté (<i lang="el">hosios</i>) fonde la droiture de sa sentence (66-⁠56).</dd></div></dl></section><section class="variante"><h4 class="variante__ref">Apocalypse 16.7</h4><dl class="rangs"><div><dt class="mot__label">Leçons</dt><dd><i lang="el">ēkousa tou thysiastēriou legontos</i> (« j’entendis l’autel qui disait », SBLGNT, Nestle 1904, Westcott-Hort, Tregelles, NA28, RP, Église orthodoxe grecque) face à l'ajout <i lang="el">allou ek tou thysiastēriou</i> (« un autre [ange] de l’autel ») dans le Textus Receptus (Scrivener 1894, Stephanus 1550).</dd></div><div><dt class="mot__label">NEG79</dt><dd>« Et j’entendis un autre ange qui, de l’autel, disait » : la NEG79 suit ici la leçon du Textus Receptus, alors que Darby, LSG, NBS et la NASB de MacArthur suivent « j’entendis l’autel » (la S21 rend par « de l’autel, une voix »).</dd></div><div><dt class="mot__label">Portée</dt><dd class="rangs__portee">Avec la leçon critique et byzantine retenue par MacArthur, l'autel personnifié (d'où montaient les prières des martyrs en 6.9 et 8.3) confirme lui-même la justice des jugements divins (66-⁠56); l'accord avec la leçon suivie par la NEG79 reste entier sur le contenu de l'acclamation.</dd></div></dl></section><section class="variante"><h4 class="variante__ref">Apocalypse 16.14</h4><dl class="rangs"><div><dt class="mot__label">Leçons</dt><dd><i lang="el">tēs hēmeras tēs megalēs</i> (« du grand jour », SBLGNT, Nestle 1904, Westcott-Hort, Tregelles, NA28) face à l'ajout du démonstratif <i lang="el">ekeinēs</i> (« de ce grand jour », RP, Église orthodoxe grecque, Textus Receptus, qui ajoute aussi <i lang="el">tēs gēs kai</i> avant <i lang="el">tēs oikoumenēs</i>).</dd></div><div><dt class="mot__label">NEG79</dt><dd>« pour le combat du grand jour du Dieu tout-puissant » : la NEG79 suit le texte court (comme LSG et NBS), tandis que S21 et Darby expriment « ce grand jour ».</dd></div><div><dt class="mot__label">Portée</dt><dd class="rangs__portee">Nuance démonstrative sans incidence exégétique, l'expression désignant dans tous les témoins le jour final du Seigneur.</dd></div></dl></section><section class="variante"><h4 class="variante__ref">Apocalypse 16.17</h4><dl class="rangs"><div><dt class="mot__label">Leçons</dt><dd><i lang="el">ek tou naou apo tou thronou</i> (« du temple, du trône », SBLGNT, Nestle 1904, Westcott-Hort, Tregelles, NA28) face à l'ajout <i lang="el">tou ouranou</i> (« du temple du ciel », RP, Église orthodoxe grecque, Textus Receptus).</dd></div><div><dt class="mot__label">NEG79</dt><dd>« du temple, du trône » : la NEG79 suit la leçon courte (comme LSG et NBS), tandis que S21 et Darby traduisent « du temple du ciel ».</dd></div><div><dt class="mot__label">Portée</dt><dd class="rangs__portee">La précision « du ciel » explicite ce que le contexte d'Apocalypse 15.5-⁠8 établit déjà clairement : la voix vient du trône céleste de Dieu (66-⁠58).</dd></div></dl></section><section class="variante"><h4 class="variante__ref">Apocalypse 16.18</h4><dl class="rangs"><div><dt class="mot__label">Leçons</dt><dd>Pluriel <i lang="el">anthrōpoi egenonto</i> (« les hommes », SBLGNT, Westcott-Hort; avec l'article <i lang="el">hoi</i> dans RP, Église orthodoxe grecque et Textus Receptus de Scrivener 1894 et Stephanus 1550) face au singulier générique <i lang="el">anthrōpos egeneto</i> (« l’homme », Tregelles, NA28, Nestle 1904).</dd></div><div><dt class="mot__label">NEG79</dt><dd>« depuis que l’homme est sur la terre » : la NEG79 suit le singulier collectif (comme LSG et S21), tandis que Darby et NBS emploient le pluriel.</dd></div><div><dt class="mot__label">Portée</dt><dd class="rangs__portee">Aucune différence de sens : les deux formes englobent toute l'histoire humaine depuis la création pour souligner le caractère sans précédent du séisme.</dd></div></dl></section></div><div class="grille__marge"><h3 class="marge__titre">Témoins consultés</h3><ul class="temoins" role="list"><li>grec : SBLGNT 2010 et son apparat critique (comparant Westcott-Hort 1881, Tregelles, NA28 et le texte byzantin RP 2005), consultés aux vingt-et-un versets</li><li>Nestle 1904, texte byzantin RP 2005, Église orthodoxe grecque 1904, Textus Receptus de Scrivener 1894 et de Stephanus 1550, lus sur les lieux variants</li><li>versions françaises : NEG79, LSG, S21, Darby et NBS, vérifiées verset par verset</li></ul><div class="encadre"><h3 class="marge__titre">Numérotation</h3><p>Aucun écart constaté : la NEG79 et la NASB suivie par MacArthur numérotent de manière identique les vingt-et-un versets d'Apocalypse 16 (16.1-⁠21).</p></div></div></div>
+</article>
+<div class="ev-divider" aria-hidden="true"><span>◆</span></div>
+<article class="section" id="structure" tabindex="-1">
+  <header class="sec-head">
+    <p class="kicker"><span class="sec-num">04</span>Lire le texte</p>
+    <h2 class="sec-title">Structure et grammaire</h2>
+    <p class="ref">Apocalypse 16</p>
+  </header>
+  <div class="grille grille--apparat"><div class="grille__tete"><p class="lead">Le plan de la péricope, appuyé sur les marqueurs du texte, puis les observations grammaticales qui portent le sens.</p></div><div class="grille__texte"><h3 class="marge__titre">Plan de la péricope</h3><ol class="plan" role="list"><li><p class="plan__ref"><span>Apocalypse</span> <span>16.1</span></p><div class="plan__corps"><p class="plan__titre">Commandement souverain issu du temple céleste</p><p class="plan__marqueur"><span class="mot__label">Marqueur</span> Audition <i lang="el">Kai ēkousa megalēs phōnēs ek tou naou</i> et double impératif <i lang="el">Hypagete kai ekcheete</i>.</p></div></li><li><p class="plan__ref"><span>Apocalypse</span> <span>16.2-⁠4</span></p><div class="plan__corps"><p class="plan__titre">Coupes 1 à 3 : ulcères sur les adorateurs de la bête, mer et eaux douces changées en sang</p><p class="plan__marqueur"><span class="mot__label">Marqueur</span> Série scandée par les ordinaux <i lang="el">ho prōtos</i>, <i lang="el">ho deuteros</i>, <i lang="el">ho tritos</i> et le verbe récurrent <i lang="el">execheen</i>.</p></div></li><li><p class="plan__ref"><span>Apocalypse</span> <span>16.5-⁠7</span></p><div class="plan__corps"><p class="plan__titre">Double proclamation céleste de la justice rétributive de Dieu</p><p class="plan__marqueur"><span class="mot__label">Marqueur</span> Deux auditions parallèles (<i lang="el">Kai ēkousa tou angelou tōn hydatōn</i>, 16.5; <i lang="el">Kai ēkousa tou thysiastēriou</i>, 16.7) encadrant la sentence <i lang="el">axioi eisin</i> (16.6).</p></div></li><li><p class="plan__ref"><span>Apocalypse</span> <span>16.8-⁠11</span></p><div class="plan__corps"><p class="plan__titre">Coupes 4 et 5 : feu solaire, ténèbres sur le trône de la bête et refus obstiné de repentance</p><p class="plan__marqueur"><span class="mot__label">Marqueur</span> Ordinaux <i lang="el">ho tetartos</i> et <i lang="el">ho pemptos</i> et refrain tragique <i lang="el">eblasphēmēsan ... kai ou metenoēsan</i> (16.9, 11).</p></div></li><li><p class="plan__ref"><span>Apocalypse</span> <span>16.12-⁠16</span></p><div class="plan__corps"><p class="plan__titre">Coupe 6 : assèchement de l'Euphrate, trois esprits démoniaques, béatitude et rassemblement à Harmaguédon</p><p class="plan__marqueur"><span class="mot__label">Marqueur</span> Ordinal <i lang="el">ho hektos</i> (16.12), vision <i lang="el">Kai eidon</i> (16.13), parenthèse directe de Christ <i lang="el">Idou erchomai ... makarios</i> (16.15) et verbe <i lang="el">synēgagen</i> (16.16).</p></div></li><li><p class="plan__ref"><span>Apocalypse</span> <span>16.17-⁠21</span></p><div class="plan__corps"><p class="plan__titre">Coupe 7 : « C’en est fait! », séisme planétaire, fracture urbaine, grêle d'un talent et ultime blasphème</p><p class="plan__marqueur"><span class="mot__label">Marqueur</span> Ordinal <i lang="el">ho hebdomos</i>, cri du trône <i lang="el">Gegonen</i> (16.17), théophanie d'orage et ultime <i lang="el">eblasphēmēsan</i> (16.21).</p></div></li></ol></div><div class="grille__marge"><h3 class="marge__titre">Observations grammaticales</h3><dl class="observations"><div><dt>Apocalypse 16.1-⁠4</dt><dd>L'ordre initial combine deux impératifs présents (<i lang="el">Hypagete kai ekcheete</i>, 16.1), mettant immédiatement en branle l'exécution, tandis que l'enchaînement des sept coupes emploie l'indicatif aoriste narratif <i lang="el">execheen</i> (16.2, 3, 4, 8, 10, 12, 17) qui présente chaque fléau en bloc dans une progression rapide. En 16.2, les participes présents substantivés <i lang="el">tous echontas</i> et <i lang="el">tous proskynountas</i> identifient la cible exclusive du premier fléau : les hommes caractérisés par la marque et le culte de la bête.</dd></div><div><dt>Apocalypse 16.5-⁠6</dt><dd>La proclamation de l'ange oppose l'aoriste actif du crime (<i lang="el">exechean</i>, « ils ont versé le sang ») au parfait actif du talion divin (<i lang="el">dedōkas</i>, « tu leur as donné du sang à boire »), qui présente la rétribution comme un état acquis et manifeste. L'infinitif aoriste <i lang="el">piein</i> indique l'usage auquel le sang est destiné, et la brève clause sans conjonction <i lang="el">axioi eisin</i> (« ils le méritent ») clôt le verdict avec une solennité abrupte.</dd></div><div><dt>Apocalypse 16.9-⁠11</dt><dd>L'imparfait moyen <i lang="el">emasōnto</i> (« ils se mordaient la langue », 16.10) décrit une agonie en cours sous la cinquième coupe, en contraste avec les aoristes <i lang="el">eblasphēmēsan</i> et <i lang="el">ou metenoēsan</i> (16.9, 11) qui constatent globalement l'hostilité et le refus de repentance. En 16.9, l'infinitif aoriste <i lang="el">dounai autō doxan</i> a pour valeur la plus probable un infinitif de but (« pour lui donner gloire »), précisant que la repentance véritable conduit à honorer Dieu (Thayer sous <i lang="el">metanoeō</i>).</dd></div><div><dt>Apocalypse 16.14-⁠15</dt><dd>En 16.14, le verbe au singulier <i lang="el">ekporeuetai</i> s'accorde selon l'usage grec classique avec le sujet neutre pluriel <i lang="el">ha</i> (les trois esprits impurs), suivi de l'infinitif aoriste de but <i lang="el">synagagein</i> (« afin de les rassembler »). En 16.15, le présent <i lang="el">erchomai</i> (« je viens comme un voleur ») a une valeur futuriste d'imminence certaine, et les deux participes présents substantivés <i lang="el">ho grēgorōn kai tērōn</i> (« celui qui veille et qui garde ») décrivent l'attitude habituelle de préparation qui évite la honte (finale négative <i lang="el">hina mē ... peripatē kai blepōsin</i>).</dd></div><div><dt>Apocalypse 16.17</dt><dd>Le verbe unique <i lang="el">Gegonen</i> (« C’en est fait! ») est un parfait indicatif actif à la troisième personne du singulier de <i lang="el">ginomai</i>. Selon sa valeur aspectuelle propre, le parfait exprime l'achèvement accompli de la série des jugements et l'état définitif qui en résulte (66-⁠58).</dd></div><div><dt>Apocalypse 16.18-⁠21</dt><dd>L'ampleur sans précédent du séisme est soulignée par le redoublement démonstratif <i lang="el">hoios ouk egeneto ... tēlikoutos seismos houtō megas</i> (16.18). En 16.19, l'aoriste passif <i lang="el">emnēsthē enōpion tou theou</i> (« vint en mémoire devant Dieu ») constitue un passif divin probable préparant l'infinitif de but <i lang="el">dounai</i>. En 16.21, le présent indicatif <i lang="el">katabainei</i> (« descend » ou « tombe ») rompt la série d'aoristes comme présent dramatique qui rend la chute de la grêle immédiatement présente dans la vision.</dd></div></dl></div></div>
+</article>
+<div class="ev-divider" aria-hidden="true"><span>◆</span></div>
+<article class="section" id="mots-cles" tabindex="-1">
+  <header class="sec-head">
+    <p class="kicker"><span class="sec-num">05</span>Vocabulaire</p>
+    <h2 class="sec-title">Étude des mots-clés</h2>
+    <p class="ref">Cinq mots-clés</p>
+  </header>
+  <p class="lead">Cinq mots portent le poids théologique du passage. Le sens vient du lexique; les versions montrent des rendus, non le sens.</p><nav class="mots-index" aria-label="Mots étudiés"><a href="#mot-1">méritent</a><a href="#mot-2">blasphémèrent</a><a href="#mot-3">se repentirent</a><a href="#mot-4">combat</a><a href="#mot-5">veille</a></nav><p class="mots-legende">Traductions comparées : en relief, les versions qui s'écartent de la NEG79.</p><div class="mots-cartes"><article class="mot" id="mot-1"><header class="mot__tete"><h3 class="mot__fr">méritent</h3><p class="mot__translit" lang="el">axioi (axios)</p></header><p class="mot__sens"><span class="mot__label">Sens littéral</span>ayant le poids correspondant, digne de, méritant</p><p class="mot__lexique"><span class="mot__label">Lexique · Thayer</span>Dans l'usage recensé par Thayer, <i lang="el">axios</i> exprime l'équivalence de poids ou de valeur : (a) qui pèse autant, de valeur équivalente; (b) convenable, proportionné à une conduite (Luc 23.41); (c) qui a mérité quelque chose, en bonne part (Matthieu 10.10; Apocalypse 3.4; 4.11; 5.2) comme en mauvaise part (Luc 12.48; Romains 1.32). Il cite expressément l'emploi absolu en Apocalypse 16.6 dans ce mauvais sens : méritant de boire du sang.</p><p class="mot__lecture"><span class="mot__label">Lecture retenue</span>MacArthur reprend la nuance de justice proportionnée (loi du talion) : ceux qui ont versé le sang des saints et des prophètes reçoivent exactement ce que leurs actes pèsent dans la balance de Dieu (66-⁠56). Le lexique et l'exégèse concordent exactement.</p><ul class="mot__trad" aria-label="Traductions comparées"><li><b>S21</b> méritent</li><li><b>NEG79</b> méritent</li><li class="ecart"><b>Darby</b> en sont dignes</li><li class="ecart"><b>LSG</b> en sont dignes</li><li><b>NBS</b> méritent</li></ul></article><article class="mot" id="mot-2"><header class="mot__tete"><h3 class="mot__fr">blasphémèrent</h3><p class="mot__translit" lang="el">eblasphēmēsan (blasphēmeō)</p></header><p class="mot__sens"><span class="mot__label">Sens littéral</span>outrager par la parole, insulter Dieu</p><p class="mot__lexique"><span class="mot__label">Lexique · Thayer</span>Thayer définit <i lang="el">blasphēmeō</i> comme le fait de parler de façon outrageante, d'injurier ou de calomnier, et spécifiquement, envers Dieu ou les réalités sacrées, de manquer délibérément de respect par des paroles méprisantes. Il cite directement Apocalypse 16.9 (<i lang="el">to onoma tou theou</i>) ainsi que 16.11 et 16.21 (<i lang="el">ton theon</i>).</p><p class="mot__lecture"><span class="mot__label">Lecture retenue</span>MacArthur relève que les hommes savent parfaitement que ces fléaux viennent du Dieu qui a autorité sur eux (16.9), mais que la souffrance seule ne brise jamais un cœur irrégénéré : au lieu de s'humilier, ils maudissent ouvertement Dieu à trois reprises (16.9, 11, 21; 66-⁠56, 66-⁠58). Le sens lexical et l'exposition coïncident pleinement.</p><ul class="mot__trad" aria-label="Traductions comparées"><li><b>S21</b> blasphémèrent</li><li><b>NEG79</b> blasphémèrent</li><li><b>Darby</b> blasphémèrent</li><li><b>LSG</b> blasphémèrent</li><li><b>NBS</b> blasphémèrent</li></ul></article><article class="mot" id="mot-3"><header class="mot__tete"><h3 class="mot__fr">se repentirent</h3><p class="mot__translit" lang="el">metenoēsan (metanoeō)</p></header><p class="mot__sens"><span class="mot__label">Sens littéral</span>changer de pensée, se détourner de ses péchés</p><p class="mot__lexique"><span class="mot__label">Lexique · Thayer</span>Thayer définit <i lang="el">metanoeō</i> comme changer d'avis ou de disposition intérieure, et en particulier dans le Nouveau Testament changer de pensée pour le mieux, se détourner sincèrement de ses péchés passés avec horreur du mal pour obtenir le pardon de Dieu. Il relève les deux constructions propres à Apocalypse 16 : suivi d'un infinitif de but (16.9, « pour lui donner gloire ») et suivi de <i lang="el">ek</i> marquant ce dont on se détourne (16.11, « de leurs œuvres »).</p><p class="mot__lecture"><span class="mot__label">Lecture retenue</span>MacArthur souligne que la repentance véritable implique à la fois le renoncement aux œuvres mauvaises (16.11) et le retour à Dieu pour lui rendre gloire (16.9), et observe qu'Apocalypse 16.11 constitue la dernière mention du refus de se repentir dans le livre : l'endurcissement est désormais figé (66-⁠56). Le lexique confirme directement la lecture.</p><ul class="mot__trad" aria-label="Traductions comparées"><li class="ecart"><b>S21</b> changèrent d’attitude (v. 9) / se repentirent (v. 11)</li><li><b>NEG79</b> se repentirent</li><li><b>Darby</b> se repentirent</li><li><b>LSG</b> se repentirent</li><li class="ecart"><b>NBS</b> revinrent</li></ul></article><article class="mot" id="mot-4"><header class="mot__tete"><h3 class="mot__fr">combat</h3><p class="mot__translit" lang="el">polemon (polemos)</p></header><p class="mot__sens"><span class="mot__label">Sens littéral</span>guerre, campagne armée, bataille</p><p class="mot__lexique"><span class="mot__label">Lexique · Thayer</span>Thayer distingue : (1a) la guerre au sens propre (Matthieu 24.6; Apocalypse 11.7; 12.17; 13.7); (1b) un combat ou une bataille engagée (1 Corinthiens 14.8; Hébreux 11.34), catégorie sous laquelle il mentionne Apocalypse 16.14 et 20.8; (2) au figuré, une querelle ou un conflit (Jacques 4.1). Il note qu'en grec classique le sens de guerre l'emporte en attique et celui de bataille chez Homère.</p><p class="mot__lecture"><span class="mot__label">Lecture retenue</span>MacArthur insiste sur le fait que <i lang="el">polemos</i> ne désigne pas une simple escarmouche mais une guerre majeure, une campagne totale qui rassemble les armées de la terre habitée pour livrer combat au Dieu tout-puissant sur un théâtre d'opérations s'étendant de la plaine de Meguiddo jusqu'à Jérusalem et au-delà (66-⁠57). Cette accentuation sur l'ampleur stratégique du mot s'appuie sur le sens premier de Thayer et sur les parallèles prophétiques (Zacharie 14; Apocalypse 19.19).</p><ul class="mot__trad" aria-label="Traductions comparées"><li class="ecart"><b>S21</b> bataille</li><li><b>NEG79</b> combat</li><li><b>Darby</b> combat</li><li><b>LSG</b> combat</li><li class="ecart"><b>NBS</b> guerre</li></ul></article><article class="mot" id="mot-5"><header class="mot__tete"><h3 class="mot__fr">veille</h3><p class="mot__translit" lang="el">grēgorōn (grēgoreō)</p></header><p class="mot__sens"><span class="mot__label">Sens littéral</span>rester éveillé, être sur ses gardes</p><p class="mot__lexique"><span class="mot__label">Lexique · Thayer</span>Thayer définit <i lang="el">grēgoreō</i> (forme verbale issue du parfait « être éveillé ») selon deux emplois attestés : (1) au sens propre, ne pas dormir (Matthieu 24.43; 26.38); (2) au figuré, veiller avec une attention vigilante afin de ne pas être surpris soudainement par une calamité (catégorie dans laquelle Thayer cite Apocalypse 16.15 avec Matthieu 24.42 et 25.13), ni détourné de Christ ou entraîné dans le péché (1 Pierre 5.8; Apocalypse 3.2-⁠3).</p><p class="mot__lecture"><span class="mot__label">Lecture retenue</span>MacArthur applique cette vigilance à la préparation spirituelle des croyants de la tribulation (et par principe de tout croyant) qui se tiennent prêts, revêtus de la justice du salut, dans l'attente du retour soudain du Seigneur (66-⁠57). Le sens métaphorique de Thayer correspond exactement à la lecture exposée.</p><ul class="mot__trad" aria-label="Traductions comparées"><li class="ecart"><b>S21</b> reste vigilant</li><li><b>NEG79</b> veille</li><li><b>Darby</b> veille</li><li><b>LSG</b> veille</li><li><b>NBS</b> veille</li></ul></article></div>
+</article>
+<div class="ev-divider" aria-hidden="true"><span>◆</span></div>
+<article class="section" id="commentateurs" tabindex="-1">
+  <header class="sec-head">
+    <p class="kicker"><span class="sec-num">06</span>Perspective MacArthur</p>
+    <h2 class="sec-title">Apports des commentateurs</h2>
+    <p class="ref">Apocalypse 16</p>
+  </header>
+  <p class="lead">Apocalypse 16 déroule en un seul mouvement implacable la consommation de la colère divine sur le royaume de l'Antéchrist. MacArthur montre que ces sept coupes manifestent à la fois la sainteté irréprochable de Dieu (acclamée au ciel), l'endurcissement tragique du cœur humain rebelle et l'aboutissement souverain de l'histoire vers le retour du Roi (66-⁠56 à 66-⁠58).</p><nav class="sommaire" aria-label="Dans cette section"><p class="sommaire__titre">Dans cette section</p><ol><li><a href="#t1-apocalypse-16-1-7-les-trois-premieres-coupes-et-la-justice-du-talion"><span class="sommaire__ref">Apocalypse 16.1-⁠7</span><span class="sommaire__lib">Les trois premières coupes et la justice du talion</span></a></li><li><a href="#t2-apocalypse-16-8-11-chaleur-brulante-tenebres-et-refus-de-repentance"><span class="sommaire__ref">Apocalypse 16.8-⁠11</span><span class="sommaire__lib">Chaleur brûlante, ténèbres et refus de repentance</span></a></li><li><a href="#t3-apocalypse-16-12-16-l-euphrate-asseche-la-beatitude-et-harmaguedon"><span class="sommaire__ref">Apocalypse 16.12-⁠16</span><span class="sommaire__lib">L'Euphrate asséché, la béatitude et Harmaguédon</span></a></li><li><a href="#t4-apocalypse-16-17-21-cen-est-fait-le-grand-seisme-et-la-grele"><span class="sommaire__ref">Apocalypse 16.17-⁠21</span><span class="sommaire__lib">« C’en est fait! », le grand séisme et la grêle</span></a></li></ol></nav><details class="sources"><summary><span class="sources__niveau">Niveau 1</span><span>Sources de l'exposition : trois sermons <span lang="en">Grace to You</span></span></summary><div class="sources__corps"><p>Niveau 1 : trois sermons Grace to You sur Apocalypse 16.1-⁠21 (66-⁠56 à 66-⁠58, du 30 janvier au 20 février 1994) et introduction de la MacArthur Study Bible</p><p class="mot__label">Couverture des sources</p><p>Exposition verset par verset intégrale des vingt-et-un versets d'Apocalypse 16, couverts sans lacune par les trois sermons Grace to You lus en entier : v. 1-⁠11 (66-⁠56, coupes 1 à 5 et doxologie judiciaire); v. 12-⁠16 (66-⁠57, sixième coupe, rassemblement à Harmaguédon et béatitude de 16.15); v. 17-⁠21 (66-⁠58, septième coupe et bouleversement planétaire). Aucune portion du chapitre ne reste hors couverture.</p><div class="table-wrap" tabindex="0" role="region" aria-labelledby="cap-sermons-gty"><table class="ev-table"><caption id="cap-sermons-gty">Sermons <span lang="en">Grace to You</span></caption><thead><tr><th scope="col">Code</th><th scope="col">Sermon</th><th scope="col">Passage</th></tr></thead><tbody><tr><th scope="row">66-56</th><td data-label="Sermon"><a href="https://www.gty.org/sermons/66-56" target="_blank" rel="noopener" lang="en">The Seven Bowl Judgments, Part 1</a></td><td data-label="Passage">Ap 16.1-⁠11</td></tr><tr><th scope="row">66-57</th><td data-label="Sermon"><a href="https://www.gty.org/sermons/66-57" target="_blank" rel="noopener" lang="en">The Seven Bowl Judgment, Part 2</a></td><td data-label="Passage">Ap 16.12-⁠16</td></tr><tr><th scope="row">66-58</th><td data-label="Sermon"><a href="https://www.gty.org/sermons/66-58" target="_blank" rel="noopener" lang="en">The Seven Bowl Judgment, Part 3</a></td><td data-label="Passage">Ap 16.17-⁠21</td></tr></tbody></table></div></div></details><div class="body"><h3 class="intertitre" id="t1-apocalypse-16-1-7-les-trois-premieres-coupes-et-la-justice-du-talion"><span class="intertitre__ref">Apocalypse 16.1-⁠7</span>Les trois premières coupes et la justice du talion</h3><p>Répondant à la voix qui commande du temple céleste (16.1), les trois premiers anges frappent le corps des rebelles, puis toutes les eaux du globe (66-⁠56). La première coupe inflige un ulcère malin et douloureux (<i lang="el">helkos</i>, même mot que dans la Septante d'Exode 9 et de Deutéronome 28.27, 35, et en Luc 16.21) exclusivement aux adorateurs marqués de la bête, ce qui confirme la préservation des croyants sur la terre (16.2; 66-⁠56). La deuxième coupe change la totalité des mers en sang coagulé comme celui d'un mort, exterminant toute vie marine (16.3), et la troisième transforme tous les fleuves et toutes les sources d'eau douce en sang (16.4), redoublant la sécheresse déjà infligée durant le ministère des deux témoins (11.6) et l'arrêt des vents (7.1; 66-⁠56). Pour prévenir toute objection humaine contre la rigueur de ces fléaux, l'ange des eaux puis l'autel céleste (où reposent les prières des martyrs depuis 6.9) proclament solennellement la justice du talion : « ils ont versé le sang des saints et des prophètes, et tu leur as donné du sang à boire: ils le méritent » (16.5-⁠7; 66-⁠56).</p><h3 class="intertitre" id="t2-apocalypse-16-8-11-chaleur-brulante-tenebres-et-refus-de-repentance"><span class="intertitre__ref">Apocalypse 16.8-⁠11</span>Chaleur brûlante, ténèbres et refus de repentance</h3><p>La quatrième coupe frappe le soleil afin qu'il brûle les hommes par un feu intense (16.8-⁠9; cf. Deutéronome 32.22; Ésaïe 24.3-⁠6; Malachie 4.1). Loin d'ignorer l'origine du fléau, les hommes reconnaissent l'autorité de Dieu mais blasphèment son nom et refusent de se repentir pour lui rendre gloire (16.9; 66-⁠56). La cinquième coupe s'abat directement sur le trône de la bête et plonge son royaume dans d'épaisses ténèbres (16.10; cf. Joël 2.2; Marc 13.24), prouvant l'impuissance de l'Antéchrist au cœur même de sa capitale. Pris dans la douleur et toujours rongés par les ulcères de la première coupe, les hommes se mordent la langue et blasphèment encore le Dieu du ciel sans se repentir de leurs œuvres (16.10-⁠11). MacArthur observe que c'est la dernière fois que l'Apocalypse mentionne le refus de repentance : l'humanité impie est irrémédiablement endurcie, démontrant que le châtiment seul ne produit jamais la foi sans l'œuvre régénératrice de la grâce (66-⁠56).</p><h3 class="intertitre" id="t3-apocalypse-16-12-16-l-euphrate-asseche-la-beatitude-et-harmaguedon"><span class="intertitre__ref">Apocalypse 16.12-⁠16</span>L'Euphrate asséché, la béatitude et Harmaguédon</h3><p>La sixième coupe assèche le grand fleuve Euphrate (malgré la fonte des neiges des monts d'Ararat que MacArthur relève comme conséquence plausible de la quatrième coupe) pour ouvrir la route aux rois de l'Orient (16.12; cf. Ésaïe 11.15; 66-⁠57). Comme la mer Rouge ouverte pour piéger Pharaon, ce passage dégagé sert en réalité de piège divin qui attire les armées du monde vers leur destruction (66-⁠57). De la bouche du dragon, de la bête et du faux prophète (trinité impie dont la bouche représente l'influence trompeuse) sortent trois esprits démoniaques impurs, semblables à des grenouilles (animaux impurs selon Lévitique 11), qui accomplissent des prodiges mensongers (cf. 1 Rois 22) pour coaliser les rois de toute la terre habitée dans la guerre du grand jour du Dieu tout-puissant (16.13-⁠14; cf. Psaume 2; Joël 3.9-⁠14; Daniel 11.40-⁠45; 66-⁠57). Avant la catastrophe finale, Christ insère une brève parenthèse consolante (16.15, troisième béatitude du livre), comparable aux intermèdes des chapitres 7 et 10-⁠11, appelant les croyants de la tribulation à rester vigilants et revêtus en attendant sa venue soudaine (66-⁠57). Les armées sont alors réunies à Harmaguédon (16.16), point de rassemblement d'une campagne qui s'étendra de la plaine de Meguiddo jusqu'à Jérusalem et sur toute la longueur du pays (Zacharie 14.1-⁠4; Apocalypse 14.20; 19.11-⁠21; 66-⁠57).</p><h3 class="intertitre" id="t4-apocalypse-16-17-21-cen-est-fait-le-grand-seisme-et-la-grele"><span class="intertitre__ref">Apocalypse 16.17-⁠21</span>« C’en est fait! », le grand séisme et la grêle</h3><p>La septième coupe est versée dans l'air, purifiant le domaine du prince de la puissance de l'air et déclenchant un bouleversement atmosphérique mondial (16.17; 66-⁠58). Une voix forte issue du trône proclame : « C’en est fait! » (<i lang="el">Gegonen</i>), faisant contraste avec le « Tout est accompli » du Calvaire : là-bas s'achevait l'œuvre du salut, ici s'achève l'œuvre du jugement (66-⁠57, 66-⁠58). Aux éclairs, voix et tonnerres (qui rappellent le septième sceau en 8.5 et la septième trompette en 11.19) succède un séisme planétaire sans précédent depuis l'apparition de l'homme sur la terre (16.18; cf. Aggée 2.6; Ésaïe 24.19-⁠20). MacArthur y voit la rénovation topographique de la terre maudite qui prépare le royaume millénaire en nivelant îles et montagnes (16.20), tandis que la recréation définitive n'interviendra qu'après les mille ans (66-⁠58). Par une décision d'interprétation fondée sur le contexte immédiat et le parallèle d'Apocalypse 11.8, MacArthur identifie « la grande ville » divisée en trois parties (16.19) à Jérusalem, distincte de « Babylone la grande » nommée séparément dans le même verset : il rattache cette fracture au remodelage bienfaisant de Jérusalem annoncé en Zacharie 14.4, 8 pour le peuple déjà converti d'Apocalypse 11.13, tandis que les villes des nations s'effondrent et que Babylone reçoit la coupe d'ardente colère (16.19; 66-⁠58). Enfin, une grêle d'un talent par grêlon frappe les survivants, dont l'ultime réaction confirme l'irréductible révolte du cœur impénitent : ils blasphèment encore Dieu (16.21; 66-⁠58).</p></div><h3 class="marge__titre">Indices du texte</h3><ul class="points"><li><b>Apocalypse 16.2.</b> La précision explicite « les hommes qui avaient la marque de la bête et qui adoraient son image » montre la portée sélective du premier fléau, qui épargne les croyants.</li><li><b>Apocalypse 16.5-⁠7.</b> Les paroles de l'ange des eaux et de l'autel énoncent explicitement la règle de justice qui régit tout le chapitre : Dieu donne du sang à boire à ceux qui ont versé le sang des saints et des prophètes.</li><li><b>Apocalypse 16.9, 11 et 21.</b> La triple répétition du verbe <i lang="el">eblasphēmēsan</i> (doublée en 16.9 et 16.11 de <i lang="el">ou metenoēsan</i>) prouve que l'intensification des jugements dévoile l'endurcissement au lieu de produire la repentance.</li><li><b>Apocalypse 16.15.</b> L'interruption soudaine à la première personne (« Voici, je viens comme un voleur ») marque une intervention directe de Christ au milieu de la sixième coupe pour soutenir la persévérance des fidèles.</li><li><b>Apocalypse 16.19.</b> La juxtaposition dans la même phrase de « la grande ville », des « villes des nations » et de « Babylone la grande » fournit l'indice textuel sur lequel s'appuie la distinction entre Jérusalem et Babylone.</li></ul>
+</article>
+<div class="ev-divider" aria-hidden="true"><span>◆</span></div>
+<article class="section" id="renvois" tabindex="-1">
+  <header class="sec-head">
+    <p class="kicker"><span class="sec-num">07</span>Échos bibliques</p>
+    <h2 class="sec-title">Renvois et passages parallèles</h2>
+    <p class="ref">Sept passages</p>
+  </header>
+  <p class="lead">Sept passages éclairent le texte.</p><div class="renvois"><article class="renvoi"><div class="renvoi__head"><span class="renvoi__ref">Exode 7.19-⁠21; 9.10-⁠11; 10.21-⁠22</span><span class="renvoi__tag">Citation ou allusion</span></div><p class="renvoi__desc">Allusion libre d'auteur aux plaies d'Égypte (eaux changées en sang, ulcères, ténèbres; même terme <i lang="el">helkos</i> dans la Septante d'Exode 9.10-⁠11 et de Deutéronome 28.27, 35, « un ulcère malin dont tu ne pourras guérir »). Dans l'Exode, ces plaies locales jugent Pharaon et ses faux dieux pour libérer Israël; Jean les reprend à l'échelle planétaire pour montrer le jugement final du royaume de la bête (66-⁠56).</p></article><article class="renvoi"><div class="renvoi__head"><span class="renvoi__ref">Genèse 15.18 et Ésaïe 11.15</span><span class="renvoi__tag">Citation ou allusion</span></div><p class="renvoi__desc">Allusion libre d'auteur (conforme au texte hébreu massorétique comme à la Septante sur l'assèchement d'un grand fleuve par l'intervention divine). En Genèse 15.18, la terre promise s'étend « jusqu’au grand fleuve, au fleuve d’Euphrate », et en Ésaïe 11.15 l'Éternel assèche les eaux pour ouvrir un chemin; Jean reprend le motif en 16.12 pour ouvrir la voie aux rois de l'Orient vers le piège d'Harmaguédon (66-⁠57).</p></article><article class="renvoi"><div class="renvoi__head"><span class="renvoi__ref">Psaume 2.1-⁠4 et Joël 3.12-⁠16</span><span class="renvoi__tag">Citation ou allusion</span></div><p class="renvoi__desc">Allusion libre d'auteur (conforme au sens du texte massorétique et de la Septante). Psaume 2.2 dépeint « les rois de la terre » ligués « Contre l’Eternel et contre son oint », et Joël 3.12 convoque les nations dans la vallée de Josaphat au jour du Seigneur; Jean applique ces oracles au rassemblement démoniaque de 16.14-⁠16 contre le Dieu tout-puissant (66-⁠57).</p></article><article class="renvoi"><div class="renvoi__head"><span class="renvoi__ref">Zacharie 14.4-⁠8 et 14.12</span><span class="renvoi__tag">Citation ou allusion</span></div><p class="renvoi__desc">Allusion prophétique (dans la continuité du texte massorétique) au remodelage topographique de Jérusalem au retour du Seigneur (le mont des Oliviers se fendant et des eaux vives coulant vers l'est et l'ouest) et aux plaies frappant les nations coalisées. MacArthur y rattache la division en trois parties de Jérusalem en 16.19 comme préparation physique du millénium (66-⁠56, 66-⁠58).</p></article><article class="renvoi"><div class="renvoi__head"><span class="renvoi__ref">Aggée 2.6 et Ésaïe 24.19-⁠20</span><span class="renvoi__tag">Citation ou allusion</span></div><p class="renvoi__desc">Allusion libre d'auteur (sens commun à l'hébreu massorétique et à la Septante). Aggée 2.6 promet : « Encore un peu de temps, Et j’ébranlerai les cieux et la terre, La mer et le sec », et Ésaïe 24.19 annonce : « La terre est déchirée, La terre se brise, La terre chancelle »; Jean voit l'accomplissement ultime de cet ébranlement universel dans le grand séisme de 16.18-⁠20 (66-⁠58).</p></article><article class="renvoi"><div class="renvoi__head"><span class="renvoi__ref">Matthieu 24.42-⁠43 et 1 Thessaloniciens 5.2</span><span class="renvoi__tag">Parallèle direct</span></div><p class="renvoi__desc">Enseignement du Seigneur et de Paul sur la venue du jour du Seigneur « comme un voleur » dans la nuit et sur l'appel à veiller, repris directement par Christ lui-même dans la troisième béatitude d'Apocalypse 16.15 (66-⁠57).</p></article><article class="renvoi"><div class="renvoi__head"><span class="renvoi__ref">Apocalypse 19.11-⁠21</span><span class="renvoi__tag">Parallèle direct</span></div><p class="renvoi__desc">Issue immédiate du rassemblement opéré sous la sixième coupe (16.12-⁠16) : les rois de la terre et leurs armées réunis à Harmaguédon sont anéantis par la parole du Roi des rois lors de son retour corporel (66-⁠57).</p></article></div>
+</article>
+<div class="ev-divider" aria-hidden="true"><span>◆</span></div>
+<article class="section" id="themes" tabindex="-1">
+  <header class="sec-head">
+    <p class="kicker"><span class="sec-num">08</span>Doctrine</p>
+    <h2 class="sec-title">Thèmes théologiques</h2>
+    <p class="ref">Quatre axes</p>
+  </header>
+  <p class="lead">Pour chaque thème, ce que le texte affirme, puis ce qu'il demande à l'assemblée.</p><div class="themes"><section class="theme"><h3 class="theme__title">La justice rétributive et sainte de Dieu</h3><div class="theme__grid"><div class="theme__part"><p class="theme__label">Dans le texte</p><p>L'ange des eaux déclare : « Tu es juste, toi qui es, et qui étais; tu es saint, parce que tu as exercé ce jugement. Car ils ont versé le sang des saints et des prophètes, et tu leur as donné du sang à boire: ils le méritent » (16.5-⁠6), et l'autel répond : « tes jugements sont véritables et justes » (16.7).</p></div><div class="theme__part"><p class="theme__label">Ancrage doctrinal</p><p>Théologie propre (justice rétributive, sainteté et vérité immuable de Dieu), exposée par MacArthur (66-⁠56) et rattachée à <i lang="en">Biblical Doctrine</i>.</p></div><div class="theme__part"><p class="theme__label">Révélation progressive</p><p>Enracinée dans le principe biblique de rétribution juste (Genèse 9.6; Deutéronome 32.35; Galates 6.7), la justice de Dieu envers les persécuteurs de son peuple atteint son plein accomplissement dans les coupes qui répondent aux cris des martyrs (Apocalypse 6.9-⁠10).</p></div><div class="theme__part theme__part--app"><p class="theme__label">Pour votre assemblée</p><p>Votre assemblée peut rejeter toute caricature d'un Dieu injuste ou capricieux : le jugement final est mesuré, saint et mérité, ce qui rend d'autant plus précieuse la grâce offerte en Christ qui a porté la condamnation à notre place.</p></div></div></section><section class="theme"><h3 class="theme__title">L'endurcissement irréductible du cœur humain sans grâce</h3><div class="theme__grid"><div class="theme__part"><p class="theme__label">Dans le texte</p><p>Sous la chaleur du soleil, les ténèbres et la grêle d'un talent, les hommes « blasphémèrent le nom du Dieu qui a l’autorité sur ces fléaux, et ils ne se repentirent pas pour lui donner gloire » (16.9; cf. 16.11, 21).</p></div><div class="theme__part"><p class="theme__label">Ancrage doctrinal</p><p>Anthropologie et hamartiologie (corruption totale et esclavage de la volonté humaine incapable de se repentir par la seule pression extérieure) ainsi que sotériologie (nécessité de la grâce régénératrice), rattachées à <i lang="en">Biblical Doctrine</i> (66-⁠56, 66-⁠58).</p></div><div class="theme__part"><p class="theme__label">Révélation progressive</p><p>Déjà illustré par l'endurcissement de Pharaon face aux dix plaies (Exode 7-⁠11) et par le refus de repentance sous les trompettes (Apocalypse 9.20-⁠21), cet état culmine dans le blasphème persistant sous les coupes ultimes.</p></div><div class="theme__part theme__part--app"><p class="theme__label">Pour votre assemblée</p><p>Ni la peur ni la souffrance ne convertissent une âme : en évangélisation comme en prédication, comptez sur l'Évangile et sur l'œuvre souveraine du Saint-Esprit pour briser un cœur rebelle et l'amener à la repentance.</p></div></div></section><section class="theme"><h3 class="theme__title">La souveraineté de Dieu sur les forces démoniaques et l'histoire</h3><div class="theme__grid"><div class="theme__part"><p class="theme__label">Dans le texte</p><p>L'Euphrate tarit « pour préparer la voie aux rois qui viennent de l’Orient » (16.12), et même la coalition suscitée par les trois esprits de démons rassemble les nations « pour le combat du grand jour du Dieu tout-puissant » (16.14), jusqu'au cri du trône : « C’en est fait! » (16.17).</p></div><div class="theme__part"><p class="theme__label">Ancrage doctrinal</p><p>Théologie propre (providence souveraine de Dieu sur le mal) et angélologie (limitation absolue de Satan et des démons sous le décret divin), rattachées à <i lang="en">Biblical Doctrine</i> (66-⁠57, 66-⁠58).</p></div><div class="theme__part"><p class="theme__label">Révélation progressive</p><p>De la souveraineté de Dieu sur l'esprit de mensonge en 1 Rois 22 et sur les nations rebelles en Psaume 2 jusqu'à la croix (Actes 4.27-⁠28), Dieu utilise les desseins mêmes de ses ennemis pour accomplir son plan de jugement et de règne.</p></div><div class="theme__part theme__part--app"><p class="theme__label">Pour votre assemblée</p><p>Face au déploiement de la tromperie spirituelle et des puissances hostiles, le croyant demeure dans une paix ferme : Satan ne mène jamais l'histoire hors du contrôle du Tout-Puissant.</p></div></div></section><section class="theme"><h3 class="theme__title">La vigilance dans l'attente du retour soudain de Christ</h3><div class="theme__grid"><div class="theme__part"><p class="theme__label">Dans le texte</p><p>« Voici, je viens comme un voleur. Heureux celui qui veille, et qui garde ses vêtements, afin qu’il ne marche pas nu et qu’on ne voie pas sa honte! » (16.15).</p></div><div class="theme__part"><p class="theme__label">Ancrage doctrinal</p><p>Eschatologie (imminence et caractère soudain du retour de Christ) et sanctification (persévérance vigilante du croyant revêtu de justice), rattachées à <i lang="en">Biblical Doctrine</i> (66-⁠57).</p></div><div class="theme__part"><p class="theme__label">Révélation progressive</p><p>En continuité directe avec les exhortations de Jésus dans le discours sur le mont des Oliviers (Matthieu 24.42-⁠44) et les lettres aux Églises (Apocalypse 3.3, 18), cette troisième béatitude soutient les fidèles jusqu'à la fin de la tribulation.</p></div><div class="theme__part theme__part--app"><p class="theme__label">Pour votre assemblée</p><p>L'attente prophétique n'est jamais une spéculation stérile : elle vous appelle à veiller dans la sainteté quotidienne et à garder intacts les vêtements de la fidélité chrétienne.</p></div></div></section></div>
+</article>
+<div class="ev-divider" aria-hidden="true"><span>◆</span></div>
+<article class="section" id="reflexion" tabindex="-1">
+  <header class="sec-head">
+    <p class="kicker"><span class="sec-num">09</span>Vers la chaire</p>
+    <h2 class="sec-title">Pistes de réflexion</h2>
+    <p class="ref">Six questions</p>
+  </header>
+  <p class="lead">Non des réponses toutes faites, mais les tensions que la prédication devra tenir.</p><ol class="questions"><li>Les hommes d'Apocalypse 16.9 savent clairement que Dieu a autorité sur ces fléaux, et pourtant ils le blasphèment au lieu de se repentir : comment exposerez-vous cette constatation à votre assemblée pour corriger l'idée selon laquelle davantage de preuves ou d'épreuves suffiraient à convaincre un cœur incrédule?</li><li>En 16.5-⁠7, le ciel célèbre la justice rétributive de Dieu envers ceux qui ont versé le sang des saints : comment aiderez-vous votre assemblée à recevoir ce passage sans gêne ni dureté, en le reliant à la croix où Christ a satisfait cette même justice pour les pécheurs?</li><li>La sixième coupe montre des esprits de démons accomplissant de vrais prodiges pour séduire les rois de la terre (16.13-⁠14) : quels critères bibliques rappellerez-vous à votre Église pour discerner la vérité de Dieu au-delà du spectaculaire?</li><li>Pourquoi Christ choisit-il d'insérer la béatitude de 16.15 (« Voici, je viens comme un voleur. Heureux celui qui veille ») précisément entre le rassemblement démoniaque d'Harmaguédon et le séisme de la septième coupe, et comment mettrez-vous cette halte consolante en valeur dans votre prédication?</li><li>MacArthur distingue le « Tout est accompli » de la croix (Jean 19.30) du « C’en est fait! » du trône (16.17) : comment mettrez-vous ce contraste au service d'un appel évangélique clair et urgent?</li><li>Dans quelle mesure la lecture de la division de « la grande ville » en 16.19 comme remodelage de Jérusalem (reliée à Zacharie 14.4-⁠8) éclaire-t-elle l'espérance concrète du royaume millénaire pour votre auditoire?</li></ol>
+</article>
+  </main>
+</div>
 
 <!-- SS:PAGER:START -->
 <nav class="ss-pager" aria-label="Navigation entre pages">
@@ -826,79 +224,83 @@
 <footer class="footer">
   <p class="footer__church">André-Guy Bruneau</p>
   <p class="footer__line">Recherche exégétique · Apocalypse 16 · 5 décembre 2026</p>
-  <p class="footer__line">Série «&nbsp;L'Apocalypse&nbsp;»</p>
-  <p class="footer__line">Citations bibliques : Nouvelle Édition de Genève 1979 (NEG)</p>
-  <p class="footer__line"><a href="Recherche-MacArthur-Apocalypse-16.pdf" target="_blank" rel="noopener">Version PDF&nbsp;↗</a></p>
-  <p class="footer__sdg">Soli Deo Gloria</p>
+  <p class="footer__line">Série « L'Apocalypse »</p>
+  <p class="footer__line">Citations bibliques : Nouvelle Édition de Genève 1979 (NEG79)</p>
+  <div class="footer__retour">
+    <a class="ev-btn ev-btn--compact" href="Recherche-MacArthur-Apocalypse-16.pdf" target="_blank" rel="noopener">Version PDF ↗</a>
+    <a class="ev-btn ev-btn--compact" href="Recherche-MacArthur-Apocalypse-16.md">Markdown (.md)</a>
+    <a class="ev-btn ev-btn--compact" href="../index.html">Portail d'Apocalypse</a>
+    <a class="ev-btn ev-btn--compact" href="#hero">Haut de page</a>
+  </div>
+  <p class="footer__sdg" lang="la">Soli Deo Gloria</p>
 </footer>
 
-<script>
-  // Barre de progression de lecture
-  var progress = document.getElementById('progress');
-  var navProgress = document.getElementById('navProgress');
-  var nav = document.getElementById('nav');
-  var hero = document.getElementById('hero');
+<dialog class="ev-dialog ev-dialog--drawer" id="ev-toc-dialog" closedby="any" aria-labelledby="ev-toc-dialog-title">
+  <div class="ev-dialog__head">
+    <h2 class="ev-dialog__title" id="ev-toc-dialog-title">Plan de la recherche</h2>
+    <button class="ev-dialog__close" type="button" data-ev-close-dialog aria-label="Fermer">&times;</button>
+  </div>
+  <div class="ev-dialog__body">
+    <ul class="ev-toc__list" role="list">
+        <li><a class="ev-toc__link" href="#contexte"><span class="ev-toc__num">01</span><span>Contexte</span></a></li>
+        <li><a class="ev-toc__link" href="#arriere-plan"><span class="ev-toc__num">02</span><span>Arrière-plan</span></a></li>
+        <li><a class="ev-toc__link" href="#texte"><span class="ev-toc__num">03</span><span>Texte</span></a></li>
+        <li><a class="ev-toc__link" href="#structure"><span class="ev-toc__num">04</span><span>Structure</span></a></li>
+        <li><a class="ev-toc__link" href="#mots-cles"><span class="ev-toc__num">05</span><span>Mots-clés</span></a></li>
+        <li><a class="ev-toc__link" href="#commentateurs"><span class="ev-toc__num">06</span><span>Commentateurs</span></a></li>
+        <li><a class="ev-toc__link" href="#renvois"><span class="ev-toc__num">07</span><span>Parallèles</span></a></li>
+        <li><a class="ev-toc__link" href="#themes"><span class="ev-toc__num">08</span><span>Thèmes</span></a></li>
+        <li><a class="ev-toc__link" href="#reflexion"><span class="ev-toc__num">09</span><span>Réflexion</span></a></li>
+    </ul>
+    <div class="ev-toc__formats">
+      <a class="ev-btn ev-btn--compact" href="Recherche-MacArthur-Apocalypse-16.pdf" target="_blank" rel="noopener">PDF</a>
+      <a class="ev-btn ev-btn--compact" href="Recherche-MacArthur-Apocalypse-16.md">Markdown</a>
+    </div>
+  </div>
+</dialog>
 
-  function onScroll(){
-    var h = document.documentElement;
-    var max = h.scrollHeight - h.clientHeight;
-    var pct = max > 0 ? (h.scrollTop || document.body.scrollTop) / max * 100 : 0;
-    progress.style.width = pct + '%';
-    if (navProgress) navProgress.style.width = pct + '%';
-  }
-  window.addEventListener('scroll', onScroll, {passive:true});
-  onScroll();
+<dialog class="ev-dialog" id="ev-chapters-dialog" closedby="any" aria-labelledby="ev-chapters-title">
+  <div class="ev-dialog__head">
+    <h2 class="ev-dialog__title" id="ev-chapters-title">Chapitres d'Apocalypse</h2>
+    <button class="ev-dialog__close" type="button" data-ev-close-dialog aria-label="Fermer">&times;</button>
+  </div>
+  <div class="ev-dialog__body">
+    <div class="ev-dialog__filter">
+      <label class="vh" for="ev-chap-filter">Filtrer les chapitres</label>
+      <input class="ev-dialog__input" id="ev-chap-filter" type="search" data-ev-dialog-filter placeholder="Filtrer un chapitre ou un titre...">
+    </div>
+    <ul class="ev-chapters" role="list">
+      <li data-ev-dialog-item data-search="portail accueil plan serie Apocalypse"><a class="ev-chapters__item" href="../index.html"><span class="ev-chapters__num" aria-hidden="true">P</span><span class="ev-chapters__label">Portail · Apocalypse</span></a></li>
+      <li data-ev-dialog-item data-search="sommaire livre entier Apocalypse 1-22"><a class="ev-chapters__item" href="../Sommaire/Recherche-MacArthur-Apocalypse-1-22.html"><span class="ev-chapters__num" aria-hidden="true">S</span><span class="ev-chapters__label">Sommaire · Apocalypse 1-22</span></a></li>
+      <li data-ev-dialog-item data-search="1 Apocalypse 1 La révélation de Jésus-Christ et la vision du Fils glorifié"><a class="ev-chapters__item" href="../01-Apocalypse-1/Recherche-MacArthur-Apocalypse-1.html"><span class="ev-chapters__num" aria-hidden="true">1</span><span class="ev-chapters__label">Apocalypse 1 · La révélation de Jésus-Christ et la vision du Fils…</span></a></li>
+      <li data-ev-dialog-item data-search="2 Apocalypse 2 Lettres aux quatre premières Églises : Éphèse, Smyrne, Pergame et Thyatire"><a class="ev-chapters__item" href="../02-Apocalypse-2/Recherche-MacArthur-Apocalypse-2.html"><span class="ev-chapters__num" aria-hidden="true">2</span><span class="ev-chapters__label">Apocalypse 2 · Lettres aux quatre premières Églises</span></a></li>
+      <li data-ev-dialog-item data-search="3 Apocalypse 3 Lettres aux trois dernières Églises : Sardes, Philadelphie et Laodicée"><a class="ev-chapters__item" href="../03-Apocalypse-3/Recherche-MacArthur-Apocalypse-3.html"><span class="ev-chapters__num" aria-hidden="true">3</span><span class="ev-chapters__label">Apocalypse 3 · Lettres aux trois dernières Églises</span></a></li>
+      <li data-ev-dialog-item data-search="4 Apocalypse 4 Le trône dans le ciel : souveraineté, sainteté et adoration du Dieu Créateur"><a class="ev-chapters__item" href="../04-Apocalypse-4/Recherche-MacArthur-Apocalypse-4.html"><span class="ev-chapters__num" aria-hidden="true">4</span><span class="ev-chapters__label">Apocalypse 4 · Le trône dans le ciel</span></a></li>
+      <li data-ev-dialog-item data-search="5 Apocalypse 5 L&#x27;Agneau immolé et le livre scellé : le seul Rédempteur digne d&#x27;ouvrir les sceaux"><a class="ev-chapters__item" href="../05-Apocalypse-5/Recherche-MacArthur-Apocalypse-5.html"><span class="ev-chapters__num" aria-hidden="true">5</span><span class="ev-chapters__label">Apocalypse 5 · L'Agneau immolé et le livre scellé</span></a></li>
+      <li data-ev-dialog-item data-search="6 Apocalypse 6 L&#x27;ouverture des six premiers sceaux : la colère de l&#x27;Agneau sur la terre"><a class="ev-chapters__item" href="../06-Apocalypse-6/Recherche-MacArthur-Apocalypse-6.html"><span class="ev-chapters__num" aria-hidden="true">6</span><span class="ev-chapters__label">Apocalypse 6 · L'ouverture des six premiers sceaux</span></a></li>
+      <li data-ev-dialog-item data-search="7 Apocalypse 7 La grâce au cœur de la colère : les 144 000 scellés d&#x27;Israël et la grande foule des rachetés"><a class="ev-chapters__item" href="../07-Apocalypse-7/Recherche-MacArthur-Apocalypse-7.html"><span class="ev-chapters__num" aria-hidden="true">7</span><span class="ev-chapters__label">Apocalypse 7 · La grâce au cœur de la colère</span></a></li>
+      <li data-ev-dialog-item data-search="8 Apocalypse 8 Le septième sceau et les quatre premières trompettes : silence céleste et jugement de la création"><a class="ev-chapters__item" href="../08-Apocalypse-8/Recherche-MacArthur-Apocalypse-8.html"><span class="ev-chapters__num" aria-hidden="true">8</span><span class="ev-chapters__label">Apocalypse 8 · Le septième sceau et les quatre premières trompettes</span></a></li>
+      <li data-ev-dialog-item data-search="9 Apocalypse 9 Cinquième et sixième trompettes : l&#x27;abîme ouvert, le carnage démoniaque et l&#x27;impénitence finale"><a class="ev-chapters__item" href="../09-Apocalypse-9/Recherche-MacArthur-Apocalypse-9.html"><span class="ev-chapters__num" aria-hidden="true">9</span><span class="ev-chapters__label">Apocalypse 9 · Cinquième et sixième trompettes</span></a></li>
+      <li data-ev-dialog-item data-search="10 Apocalypse 10 L&#x27;ange puissant et le petit livre ouvert : fin du délai et mandat prophétique"><a class="ev-chapters__item" href="../10-Apocalypse-10/Recherche-MacArthur-Apocalypse-10.html"><span class="ev-chapters__num" aria-hidden="true">10</span><span class="ev-chapters__label">Apocalypse 10 · L'ange puissant et le petit livre ouvert</span></a></li>
+      <li data-ev-dialog-item data-search="11 Apocalypse 11 Le temple mesuré, les deux témoins et la septième trompette : le royaume remis à Christ"><a class="ev-chapters__item" href="../11-Apocalypse-11/Recherche-MacArthur-Apocalypse-11.html"><span class="ev-chapters__num" aria-hidden="true">11</span><span class="ev-chapters__label">Apocalypse 11 · Le temple mesuré, les deux témoins et la septième…</span></a></li>
+      <li data-ev-dialog-item data-search="12 Apocalypse 12 La femme, l&#x27;enfant mâle et le dragon : la guerre des âges dévoilée"><a class="ev-chapters__item" href="../12-Apocalypse-12/Recherche-MacArthur-Apocalypse-12.html"><span class="ev-chapters__num" aria-hidden="true">12</span><span class="ev-chapters__label">Apocalypse 12 · La femme, l'enfant mâle et le dragon</span></a></li>
+      <li data-ev-dialog-item data-search="13 Apocalypse 13 La bête de la mer et la bête de la terre : le règne de l&#x27;Antéchrist et du faux prophète"><a class="ev-chapters__item" href="../13-Apocalypse-13/Recherche-MacArthur-Apocalypse-13.html"><span class="ev-chapters__num" aria-hidden="true">13</span><span class="ev-chapters__label">Apocalypse 13 · La bête de la mer et la bête de la terre</span></a></li>
+      <li data-ev-dialog-item data-search="14 Apocalypse 14 L&#x27;Agneau sur Sion, les trois anges et la moisson de la terre"><a class="ev-chapters__item" href="../14-Apocalypse-14/Recherche-MacArthur-Apocalypse-14.html"><span class="ev-chapters__num" aria-hidden="true">14</span><span class="ev-chapters__label">Apocalypse 14 · L'Agneau sur Sion, les trois anges et la moisson de la…</span></a></li>
+      <li data-ev-dialog-item data-search="15 Apocalypse 15 Le prélude des sept coupes et le cantique de Moïse et de l&#x27;Agneau"><a class="ev-chapters__item" href="../15-Apocalypse-15/Recherche-MacArthur-Apocalypse-15.html"><span class="ev-chapters__num" aria-hidden="true">15</span><span class="ev-chapters__label">Apocalypse 15 · Le prélude des sept coupes et le cantique de Moïse et…</span></a></li>
+      <li data-ev-dialog-item data-search="16 Apocalypse 16 Les sept coupes de la colère de Dieu et Harmaguédon"><a class="ev-chapters__item" href="../16-Apocalypse-16/Recherche-MacArthur-Apocalypse-16.html" aria-current="page"><span class="ev-chapters__num" aria-hidden="true">16</span><span class="ev-chapters__label">Apocalypse 16 · Les sept coupes de la colère de Dieu et Harmaguédon</span></a></li>
+      <li data-ev-dialog-item data-search="17 Apocalypse 17 La grande prostituée, la bête et la chute de Babylone religieuse"><a class="ev-chapters__item" href="../17-Apocalypse-17/Recherche-MacArthur-Apocalypse-17.html"><span class="ev-chapters__num" aria-hidden="true">17</span><span class="ev-chapters__label">Apocalypse 17 · La grande prostituée, la bête et la chute de Babylone…</span></a></li>
+      <li data-ev-dialog-item data-search="18 Apocalypse 18 La chute de Babylone commerciale et le deuil des nations"><a class="ev-chapters__item" href="../18-Apocalypse-18/Recherche-MacArthur-Apocalypse-18.html"><span class="ev-chapters__num" aria-hidden="true">18</span><span class="ev-chapters__label">Apocalypse 18 · La chute de Babylone commerciale et le deuil des nations</span></a></li>
+      <li data-ev-dialog-item data-search="19 Apocalypse 19 Les Alléluia célestes, les noces de l&#x27;Agneau et le retour glorieux du Roi"><a class="ev-chapters__item" href="../19-Apocalypse-19/Recherche-MacArthur-Apocalypse-19.html"><span class="ev-chapters__num" aria-hidden="true">19</span><span class="ev-chapters__label">Apocalypse 19 · Les Alléluia célestes, les noces de l'Agneau et le…</span></a></li>
+      <li data-ev-dialog-item data-search="20 Apocalypse 20 Le règne millénaire de Christ, la défaite finale de Satan et le Grand Trône Blanc"><a class="ev-chapters__item" href="../20-Apocalypse-20/Recherche-MacArthur-Apocalypse-20.html"><span class="ev-chapters__num" aria-hidden="true">20</span><span class="ev-chapters__label">Apocalypse 20 · Le règne millénaire de Christ, la défaite finale de…</span></a></li>
+      <li data-ev-dialog-item data-search="21 Apocalypse 21 Un nouveau ciel, une nouvelle terre et la Nouvelle Jérusalem"><a class="ev-chapters__item" href="../21-Apocalypse-21/Recherche-MacArthur-Apocalypse-21.html"><span class="ev-chapters__num" aria-hidden="true">21</span><span class="ev-chapters__label">Apocalypse 21 · Un nouveau ciel, une nouvelle terre et la Nouvelle…</span></a></li>
+      <li data-ev-dialog-item data-search="22 Apocalypse 22 Le fleuve de vie, le retour imminent et l&#x27;invitation finale"><a class="ev-chapters__item" href="../22-Apocalypse-22/Recherche-MacArthur-Apocalypse-22.html"><span class="ev-chapters__num" aria-hidden="true">22</span><span class="ev-chapters__label">Apocalypse 22 · Le fleuve de vie, le retour imminent et l'invitation…</span></a></li>
+    </ul>
+  </div>
+</dialog>
 
-  // Apparition de la navigation après le hero
-  if ('IntersectionObserver' in window){
-    var navObs = new IntersectionObserver(function(entries){
-      entries.forEach(function(e){
-        if (e.isIntersecting) nav.classList.remove('show');
-        else nav.classList.add('show');
-      });
-    }, {rootMargin:'-70px 0px 0px 0px'});
-    navObs.observe(hero);
-
-    // Révélation au défilement
-    var revObs = new IntersectionObserver(function(entries){
-      entries.forEach(function(e){
-        if (e.isIntersecting){ e.target.classList.add('in'); revObs.unobserve(e.target); }
-      });
-    }, {rootMargin:'0px 0px -12% 0px'}); // pas de threshold : une section plus haute que 8 écrans n'atteindrait jamais 12 %
-    document.querySelectorAll('.reveal').forEach(function(el){ revObs.observe(el); });
-
-    // Section en cours : lien de navigation marqué (classe « actif », mise en forme par la page)
-    var liens = {};
-    document.querySelectorAll('.nav__links a').forEach(function(a){ liens[a.getAttribute('href').slice(1)] = a; });
-    var secObs = new IntersectionObserver(function(entries){
-      entries.forEach(function(e){
-        var a = liens[e.target.id];
-        if (!e.isIntersecting || !a) return;
-        Object.keys(liens).forEach(function(k){ liens[k].classList.remove('actif'); liens[k].removeAttribute('aria-current'); });
-        a.classList.add('actif'); a.setAttribute('aria-current', 'location');
-        var barre = a.parentNode;
-        barre.scrollLeft = a.offsetLeft - (barre.clientWidth - a.offsetWidth) / 2;
-      });
-    }, {rootMargin:'-40% 0px -55% 0px'});
-    document.querySelectorAll('main > article[id]').forEach(function(s){ secObs.observe(s); });
-
-    // Intertitre en cours : entrée du sommaire local marquée (classe « actif »)
-    var entrees = {};
-    document.querySelectorAll('.sommaire a').forEach(function(a){ entrees[a.getAttribute('href').slice(1)] = a; });
-    var titObs = new IntersectionObserver(function(entries){
-      entries.forEach(function(e){
-        if (!e.isIntersecting) return;
-        Object.keys(entrees).forEach(function(k){ entrees[k].classList.remove('actif'); });
-        entrees[e.target.id].classList.add('actif');
-      });
-    }, {rootMargin:'0px 0px -70% 0px'});
-    document.querySelectorAll('.intertitre[id]').forEach(function(t){ if (entrees[t.id]) titObs.observe(t); });
-  } else {
-    document.querySelectorAll('.reveal').forEach(function(el){ el.classList.add('in'); });
-  }
-</script>
 <!-- SS:SCRIPT:START -->
 <script src="../../../assets/nav.js" defer></script>
+<script src="../../assets/evangile.js" defer></script>
 <!-- SS:SCRIPT:END -->
 </body>
 </html>

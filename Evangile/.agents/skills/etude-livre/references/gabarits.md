@@ -79,22 +79,27 @@ Pour un livre de l'Ancien Testament où Grace to You ne compte aucun sermon séq
 
 ---
 
-## 2. Spécification JSON pour `etude_livre.py portal`
+## 2. Spécification JSON pour `etude_livre.py portal` / `build-portals`
 
-La sous-commande `portal` lit une spécification JSON (`--spec`) et écrit `<Livre>/index.html` : un portail autonome sombre et orange (`#0a0a0a` / `#e8843c`), avec CSS et JS en ligne. Le gabarit règle seul la mise en page qui dépend du livre :
+La sous-commande `portal` lit une spécification JSON (`--spec`) et écrit `<Livre>/index.html` selon le design system MWG « Black Dark Orange Brûlée » porté par les feuilles partagées `Evangile/assets/evangile.css` et `Evangile/assets/evangile.js` (chargées après `assets/nav.css` et `assets/nav.js`, sans CSS/JS inline redondant, 100 % autonome en `file://`, `localhost` et GitHub Pages). Les 27 spécifications du Nouveau Testament vivent dans `.agents/skills/etude-livre/specs/<rang>-<slug>.portal.json` (hors dossiers de livres pour préserver exactement `4 × N + 7` fichiers par livre) et se synchronisent via `extract-portals` et `build-portals` :
 
-- **Barre collante.** Une pastille de 44 px par sermon, sur une seule rangée. Quand les pastilles ne tiennent pas (13, 16, 24 ou 28 chapitres sur téléphone), la rangée défile horizontalement. Le bord qui cache des pastilles s'estompe, la molette fait défiler la rangée, et la pastille du sermon en cours reste visible.
-- **Sommaire de la série.** Au plus trois colonnes, en rangées équilibrées (6 blocs : 3 + 3; 5 : 3 + 2; 4 : 2 + 2). Trois colonnes à partir de 69 rem, une ou deux à partir de 60 rem.
-- **Navigation unifiée Sola Scriptura.** Lorsque `--accueil` est défini (défaut `../../index.html#evangile`) pour un livre du Nouveau Testament, le gabarit injecte la couche de navigation partagée (`../../assets/nav.css` et `../../assets/nav.js`, attribut `data-ss-root="../../"`, marqueurs idempotents `SS:HEAD`, `SS:BAR`, `SS:CRUMB`, `SS:PAGER`, `SS:SCRIPT`) : barre globale persistante, fil d'Ariane hiérarchique avec lien croisé vers le livre homologue dans `CoramDeo/3 - Pérégrination/`, et navigation Précédent / Collection / Suivant entre les 27 livres du NT. La sous-commande `etude_livre.py nav` (ou `scripts/nav_evangile.py`) synchronise également cette navigation de façon idempotente sur l'ensemble des 314 fichiers HTML d'`Evangile/` (27 portails + 27 sommaires + 260 chapitres).
-- **Lien de retour en pied de page.** `--accueil` (défaut `../../index.html#evangile`; chaîne vide pour omettre la navigation unifiée et le lien de retour) et `--accueil-libelle` (défaut `Évangile`).
+- **Sous-barre contextuelle (`.ev-subbar`) et sélecteur de chapitres (`#ev-chapters-dialog`).** Une seule barre active en lecture, accompagnée d'un dialogue `<dialog closedby="any">` filtrable listant le Sommaire et l'ensemble des chapitres du livre (aucune pastille tronquée sur Matthieu 28 ch. ou Luc 24 ch.).
+- **Filtrage des sermons (`.ev-portal-tools`).** Recherche instantanée par chapitre, titre, verset ou mot-clé, filtrage par bloc structurel, et bouton « Tout déplier / Tout replier » sur les panneaux `<details class="repli">`.
+- **Livres à chapitre unique (`data-ev-single="true"`).** Pour Philémon, 2 Jean, 3 Jean et Jude, les contrôles multi-chapitres (`.ev-portal-tools`, sommaire, rappel, bouton Chapitres) sont masqués tout en conservant les ancres `#sommaire`, `#sermon-1` et `#conclusion` dans le DOM pour `verify`.
+- **Navigation unifiée Sola Scriptura.** Lorsque `--accueil` est défini (défaut `../../index.html#evangile`) pour un livre du Nouveau Testament, le gabarit injecte la couche de navigation partagée (`../../assets/nav.css` + `../assets/evangile.css`, `../../assets/nav.js` + `../assets/evangile.js`, `data-ss-root="../../"`, lien d'évitement unique `.ss-skip` vers `#contenu`, marqueurs idempotents `SS:HEAD`, `SS:BAR`, `SS:CRUMB`, `SS:PAGER`, `SS:SCRIPT`). La sous-commande `etude_livre.py nav` (ou `scripts/nav_evangile.py`) synchronise cette navigation de façon idempotente sur l'ensemble des 314 fichiers HTML d'`Evangile/`.
+- **Lien de retour en pied de page.** `--accueil` (défaut `../../index.html#evangile`; chaîne vide pour omettre la navigation partagée et le lien de retour) et `--accueil-libelle` (défaut `Évangile`).
 
-**Exemple complet et exécutable :** [`portal_spec.exemple.json`](portal_spec.exemple.json). C'est la spécification de `17 - Tite/index.html` (trois blocs d'un sermon chacun, avec transitions et sermons GTY). La régénérer reproduit ce portail à l'identique, ce qui vérifie que le schéma décrit ici et le générateur concordent :
+**Exemple complet et exécutable :** [`portal_spec.exemple.json`](portal_spec.exemple.json) (identique à `specs/17-Tite.portal.json`). Régénérer un portail ou les 27 portails :
 
 ```powershell
+# Portail unique
 uv run python .agents/skills/etude-livre/scripts/etude_livre.py portal `
   --spec .agents/skills/etude-livre/references/portal_spec.exemple.json `
   --output "$env:TEMP\portail-tite\index.html"
-# puis comparer à "17 - Tite/index.html" (fins de ligne mises à part)
+
+# Extraction et régénération en lot des 27 portails NT
+uv run python .agents/skills/etude-livre/scripts/etude_livre.py extract-portals
+uv run python .agents/skills/etude-livre/scripts/etude_livre.py build-portals
 ```
 
 ### Champs de premier niveau
@@ -105,6 +110,8 @@ Les champs « HTML » acceptent du balisage en ligne (`<strong>`, `<em>`, `<abbr
 |---|---|---|
 | `book` | nom du livre, résolu par la table canonique (`"Tite"`, `"1 Timothée"`) | titres, liens et noms de fichiers |
 | `date_fr` | date réelle du plan de série, à ne pas reprendre de l'exemple (`"5 novembre 2026"`) | carte du plan et pied de page |
+| `research_date_fr` | *facultatif*; date de la recherche globale si distincte de `date_fr` (ex. `09 - Galates`) | carte « Recherche sur tout le livre » |
+| `pied_meta_html` | *facultatif*; HTML remplaçant la ligne de métadonnées du pied de page (ex. `09 - Galates`) | pied de page `.pied` |
 | `meta_description` | *facultatif*; texte | `<meta name="description">` (sinon, phrase générique) |
 | `duree_html` | *facultatif*; HTML (défaut : `environ 45 minutes par sermon, plus la lecture publique du chapitre`) | carte « Plan de série », « Durée visée » : à reprendre du plan |
 | `series_title` | HTML | `<h1>` |
@@ -133,6 +140,7 @@ Les champs « HTML » acceptent du balisage en ligne (`<strong>`, `<em>`, `<abbr
 | `key_verse` | `{"text", "ref"}` : verset clé NEG79 sans guillemets, référence |
 | `central_idea` | idée centrale (HTML) |
 | `steps[]` | `{"num", "name", "ref"}` : étiquette (`"I."`, `"Intro."`, `"Concl."`), intitulé (HTML), référence (`"(1.1-4)"`) |
+| `gty_note_html` | *facultatif* : HTML affiché en tête du panneau des sermons GTY (`.repli__note`, ex. Galates 5) |
 | `gty_sermons[]` | *facultatif* : `{"code", "title", "ref"}`, soit le code GTY, le titre anglais et le passage |
 | `transition` | `null` (ou absent) pour le dernier sermon, sinon `{"text", "next_num", "next_title"}` |
 | `rappel_short` | titre court repris dans le rappel de la conclusion |

@@ -61,7 +61,27 @@ def check_links(add):
                 add('liens', f'{rel(p)} -> {t}')
 
 
+def _has_print_css(page_path, page_html, css_cache):
+    if '@media print' in page_html:
+        return True
+    base = os.path.dirname(page_path)
+    for m in re.finditer(r'<link\b[^>]*\brel="stylesheet"[^>]*>', page_html, re.I):
+        hm = re.search(r'\bhref="([^"#?]+)"', m.group(0))
+        if not hm:
+            continue
+        href = hm.group(1)
+        if re.match(r'[a-z]+:', href):
+            continue
+        css_path = os.path.normpath(os.path.join(base, urllib.parse.unquote(href)))
+        if css_path not in css_cache:
+            css_cache[css_path] = os.path.isfile(css_path) and ('@media print' in read(css_path))
+        if css_cache[css_path]:
+            return True
+    return False
+
+
 def check_pages(add):
+    css_print_cache = {}
     for p in html_pages():
         s = read(p)
         for a in re.findall(r'<a\b([^>]*)>(.*?)</a>', s, re.S):
@@ -71,7 +91,7 @@ def check_pages(add):
                 add('liens-sans-nom', rel(p))
         if 'class="footer__line footer__ia"' not in s:
             add('declaration-ia', rel(p))
-        if '@media print' not in s:
+        if not _has_print_css(p, s, css_print_cache):
             add('impression', rel(p))
         for m in LIGATURES.finditer(re.sub(r'<(script|style)[^>]*>.*?</\1>', '', s, flags=re.S)):
             add('ligatures', f'{rel(p)} : {m.group(0)}')

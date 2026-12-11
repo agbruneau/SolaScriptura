@@ -263,10 +263,13 @@ Le dépôt compte **924 pages `index.html`** : les 4 pages de Vision, les 4 page
 pour Pérégrination une page de présentation par livre (30) plus une page par péricope (886),
 fédérées par le portail racine [`../index.html`](../index.html#coram-deo).
 
-Ce sont des **pages web autonomes** (HTML, CSS et JavaScript, sans dépendance de build) reprenant un
-même système visuel : thème sombre à accents ambrés, polices serif *Cormorant Garamond* et
-*EB Garamond*, barre de progression de lecture, barre de navigation escamotable, révélation au
-défilement. Une **feuille d'impression** rend chaque page en noir sur blanc, sans décor ni
+Ce sont des **pages web locales sans dépendance de build ni ressource réseau** qui partagent le système
+visuel **Black Dark Orange Brûlée** de Sola Scriptura ([`../assets/nav.css`](../assets/nav.css),
+[`../Evangile/assets/evangile.css`](../Evangile/assets/evangile.css) et
+[`assets/coramdeo.css`](assets/coramdeo.css)) : contrastes WCAG AA/AAA, modes confort *Nuit* /
+*Parchemin* / *Clair* (`Aa`), tailles `A-` / `A` / `A+`, table des matières latérale persistante
+(bureau) et tiroirs natifs (mobile), barre de progression de lecture et accès rapide `Ctrl+K`. Une
+**feuille d'impression** (`@media print`) rend chaque page en noir sur blanc, sans décor ni
 navigation. Le modèle de référence pour les livres est
 [`59 - Jacques/00 - Introduction/index.html`](<3 - Pérégrination/59 - Jacques/00 - Introduction/index.html>).
 
@@ -284,9 +287,9 @@ de la Faculté de Théologie Scriptura ; chaque lien porte un nom accessible (`a
 les **seuls liens externes** des pages, avec les liens vers les sermons Grace to You.
 
 **Pour consulter une page :** l'ouvrir dans un navigateur. Aucune page n'appelle de ressource
-externe (ni feuille de style, ni script, ni fonte distante) : *Cormorant Garamond* et *EB Garamond*
-sont simplement déclarées en CSS avec repli sur Georgia et Times New Roman. Tout fonctionne hors
-ligne.
+réseau distante (toutes les feuilles de style et scripts sont locaux au dépôt, sans `fetch()`) :
+*Cormorant Garamond* et *EB Garamond* sont simplement déclarées en CSS avec repli sur Georgia et
+Times New Roman. Tout fonctionne hors ligne (`file://`, serveur local et GitHub Pages).
 
 ---
 
@@ -299,6 +302,9 @@ Python standard, plus `reportlab` pour les PDF.
 - **[`tools/regen.py`](tools/regen.py)** : régénère `.md` et `.pdf` depuis le HTML
   (`python tools/regen.py [--only-md] [dossier ...]`) et pose la ligne de déclaration du pied
   (`--footers`), avec l'état de vérification lu dans [`tools/couverture.json`](tools/couverture.json).
+- **[`tools/modernize.py`](tools/modernize.py)** et **[`tools/nav.py`](tools/nav.py)** : migration
+  et déploiement idempotents de la coquille MWG, des barres de navigation, de la table des matières
+  et des dialogues sur les 924 pages publiées et les 2 gabarits (`--check` vérifie sans modifier).
 - **[`tools/check.py`](tools/check.py)** : liens internes, structure des pages et des recherches,
   noms accessibles, ligatures, empreinte des dérivés, déclaration, niveau de source, codes de sermon,
   sections interdites des séries, comptes du README. À lancer localement avant une poussée, avec

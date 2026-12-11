@@ -400,7 +400,7 @@
     ['12', '51', 'Colossiens', '4 ch.', '14 p\u00e9r.', 'paul colossiens preeminence suffisance christ'],
     ['13', '52', '1 Thessaloniciens', '5 ch.', '11 p\u00e9r.', 'paul 1 thessaloniciens retour christ saintete'],
     ['14', '53', '2 Thessaloniciens', '3 ch.', '7 p\u00e9r.', 'paul 2 thessaloniciens jour seigneur'],
-    ['15', '54', '1 Timoth\u00e9e', '6 ch.', '16 p\u00e9r.', 'paul pastorales 1 timothee maison dieu anciens'],
+    ['15', '54', '1 Timoth\u00e9e', '6 ch.', '18 p\u00e9r.', 'paul pastorales 1 timothee maison dieu anciens'],
     ['16', '55', '2 Timoth\u00e9e', '4 ch.', '13 p\u00e9r.', 'paul pastorales 2 timothee depot parole'],
     ['17', '56', 'Tite', '3 ch.', '8 p\u00e9r.', 'paul pastorales tite saine doctrine bonnes oeuvres'],
     ['18', '57', 'Phil\u00e9mon', '1 ch.', '4 p\u00e9r.', 'paul philemon reconciliation onesime'],

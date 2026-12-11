@@ -3,696 +3,19 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
+<meta name="text-scale" content="scale">
 <title>Apocalypse 2 · Lettres aux quatre premières Églises : Éphèse, Smyrne, Pergame et Thyatire · Recherche exégétique</title>
 <meta name="description" content="Recherche exégétique de Apocalypse 2 dans la perspective de John MacArthur : Lettres aux quatre premières Églises : Éphèse, Smyrne, Pergame et Thyatire.">
 <meta name="author" content="André-Guy Bruneau">
-<meta name="color-scheme" content="dark">
-<style>
-  :root{
-    /* ---- Palette Noir + orange ---- */
-    --nuit:#0a0a0a;        /* fond noir profond */
-    --nuit-1:#121212;
-    --nuit-2:#1b1b1b;      /* panneaux */
-    --encre:#f3f0ec;       /* texte principal, contraste élevé */
-    --encre-doux:#c9c2ba;  /* texte secondaire, demeure lisible */
-    --or:#e8843c;          /* orange chaud (accent principal) */
-    --or-clair:#f6a85c;
-    --feuille:#f0b659;     /* ambre lumineux (accent secondaire) */
-    --feuille-vif:#f7c97a;
-    --filet:rgba(232,132,60,.28);
-    --filet-fort:rgba(232,132,60,.52);
-    /* Largeur de contenu proportionnelle : ~80% de l'écran sur grand écran,
-       plancher 58rem pour que mobile/tablette gardent une lecture confortable */
-    --max:max(58rem,80vw);
-  }
-
-  *{box-sizing:border-box;}
-  html{
-    scroll-behavior:smooth;-webkit-text-size-adjust:100%;
-    scrollbar-color:var(--or) var(--nuit);scrollbar-width:thin;
-  }
-
-  body{
-    margin:0;
-    font-family:"EB Garamond",Georgia,"Times New Roman",serif;
-    /* Lecture confortable pour personnes aînées : grands caractères, interligne aéré */
-    font-size:clamp(1.2rem,.95rem + .85vw,1.45rem);
-    line-height:1.85;
-    color:var(--encre);
-    background:var(--nuit);
-    background-image:
-      radial-gradient(120% 80% at 50% -10%, rgba(240,182,89,.10), transparent 55%),
-      radial-gradient(90% 60% at 85% 8%, rgba(232,132,60,.06), transparent 60%),
-      radial-gradient(100% 70% at 12% 35%, rgba(232,132,60,.05), transparent 58%);
-    background-attachment:fixed;
-    overflow-x:hidden;
-  }
-
-  /* Grain de parchemin, très discret pour ne pas gêner la lecture */
-  .grain{
-    position:fixed;inset:0;z-index:3;pointer-events:none;
-    opacity:.03;mix-blend-mode:overlay;
-    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
-  }
-  /* Voile sombre sur les bords, pour la profondeur */
-  .vignette{
-    position:fixed;inset:0;z-index:1;pointer-events:none;
-    background:radial-gradient(135% 105% at 50% 35%, transparent 56%, rgba(0,0,0,.42) 100%);
-  }
-
-  a{color:var(--feuille);text-decoration:none;}
-  a:focus-visible,.nav__links a:focus-visible{outline:2px solid var(--or);outline-offset:3px;border-radius:3px;}
-
-  ::selection{background:rgba(232,132,60,.34);color:#fff;}
-  ::-webkit-scrollbar{width:12px;}
-  ::-webkit-scrollbar-track{background:var(--nuit);}
-  ::-webkit-scrollbar-thumb{background:linear-gradient(var(--or),#7a4218);border:3px solid var(--nuit);border-radius:10px;}
-  ::-webkit-scrollbar-thumb:hover{background:var(--or-clair);}
-
-  /* ---- Barre de progression ---- */
-  .progress{
-    position:fixed;top:0;left:0;height:3px;width:0;z-index:60;
-    background:linear-gradient(90deg,var(--or),var(--or-clair),var(--feuille));
-    box-shadow:0 0 12px rgba(232,132,60,.6);
-    transition:width .1s linear;
-  }
-
-  /* ---- Navigation ---- */
-  .nav{
-    position:fixed;top:0;left:0;right:0;z-index:50;
-    display:flex;align-items:center;gap:1.5rem;
-    padding:.85rem clamp(1rem,4vw,2.5rem);
-    background:rgba(10,10,10,.82);
-    backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);
-    border-bottom:1px solid var(--filet);
-    transform:translateY(-110%);
-    transition:transform .45s cubic-bezier(.2,.7,.2,1);
-  }
-  .nav.show{transform:translateY(0);}
-  /* Barre de progression de lecture, intégrée au bas de la navigation */
-  .nav__progress{
-    position:absolute;left:0;bottom:-1px;height:2px;width:0;
-    background:linear-gradient(90deg,var(--or),var(--or-clair),var(--feuille));
-    box-shadow:0 0 10px rgba(232,132,60,.55);
-    transition:width .1s linear;
-  }
-  .nav__logo{
-    flex:none;display:block;
-  }
-  .nav__logo img{height:clamp(2.2rem,2rem + 1vw,2.9rem);width:auto;display:block;}
-  .nav__brand{
-    font-family:"Cormorant Garamond",serif;font-size:1.55rem;font-weight:600;
-    letter-spacing:.16em;text-transform:uppercase;color:var(--or-clair);
-    white-space:nowrap;
-  }
-  .nav__links{
-    display:flex;gap:.15rem;margin-left:auto;
-    overflow-x:auto;scrollbar-width:none;-ms-overflow-style:none;
-  }
-  .nav__links::-webkit-scrollbar{display:none;}
-  .nav__links a{
-    position:relative;
-    font-size:.86rem;letter-spacing:.14em;text-transform:uppercase;
-    color:var(--encre-doux);padding:.5rem .8rem;border-radius:2px;
-    white-space:nowrap;transition:color .25s;
-  }
-  .nav__links a::after{
-    content:"";position:absolute;left:.8rem;right:.8rem;bottom:.18rem;height:1px;
-    background:var(--or);transform:scaleX(0);transform-origin:left;transition:transform .3s;
-  }
-  .nav__links a:hover{color:var(--or-clair);}
-  .nav__links a:hover::after{transform:scaleX(1);}
-
-  /* ---- Hero / page-titre ---- */
-  .hero{
-    position:relative;min-height:100svh;
-    display:flex;flex-direction:column;align-items:center;justify-content:center;
-    text-align:center;padding:6rem 1.4rem 4rem;
-  }
-  .hero__frame{
-    position:absolute;inset:clamp(.9rem,3.5vw,2.4rem);
-    border:1px solid var(--filet);pointer-events:none;
-    opacity:0;animation:frameIn 1.5s ease .15s forwards;
-  }
-  .hero__frame::before,.hero__frame::after{
-    content:"";position:absolute;width:16px;height:16px;
-  }
-  .hero__frame::before{top:-1px;left:-1px;border-top:2px solid var(--or);border-left:2px solid var(--or);}
-  .hero__frame::after{bottom:-1px;right:-1px;border-bottom:2px solid var(--or);border-right:2px solid var(--or);}
-
-  .hero__kicker{
-    font-size:clamp(.85rem,.65rem + .6vw,1rem);
-    letter-spacing:.42em;text-transform:uppercase;
-    color:var(--or);margin:0 0 .2em .42em;
-  }
-  .hero__title{
-    font-family:"Cormorant Garamond",serif;
-    font-weight:600;
-    font-size:clamp(3.8rem,8vw + 1rem,9rem);
-    line-height:1;letter-spacing:.04em;margin:0;
-    /* Espace bas/côtés pour que les jambages du J et du q ne soient pas rognés par background-clip:text */
-    padding:.06em .08em .2em;
-    background:linear-gradient(176deg,#f9e1bb 0%,var(--or-clair) 45%,var(--or) 100%);
-    -webkit-background-clip:text;background-clip:text;
-    color:transparent;-webkit-text-fill-color:transparent;
-    filter:drop-shadow(0 0 34px rgba(240,182,89,.30)) drop-shadow(0 2px 3px rgba(0,0,0,.5));
-  }
-  .ornament{
-    display:flex;align-items:center;justify-content:center;gap:1rem;
-    margin:1.7rem 0;color:var(--or);width:min(22rem,80%);
-  }
-  .ornament::before,.ornament::after{
-    content:"";height:1px;flex:1;
-    background:linear-gradient(90deg,transparent,var(--filet-fort),transparent);
-  }
-  .ornament span{font-size:.8rem;}
-
-  .hero__verse{
-    font-family:"Cormorant Garamond",serif;font-style:italic;
-    font-weight:500;
-    font-size:clamp(1.5rem,1.1rem + 1.5vw,2.25rem);
-    line-height:1.55;color:var(--encre);
-    max-width:max(46rem,72vw);margin:0 auto;
-    text-wrap:balance;
-  }
-  .hero__verse .q{color:var(--or);font-style:normal;}
-  .hero__ref{
-    margin-top:1.7rem;font-size:.95rem;letter-spacing:.28em;
-    text-transform:uppercase;color:var(--or);
-  }
-  .hero__series{
-    margin-top:2.6rem;font-size:.88rem;letter-spacing:.28em;
-    text-transform:uppercase;color:var(--encre-doux);
-  }
-  .hero__series b{color:var(--feuille);font-weight:600;}
-  .scrollcue{
-    position:absolute;bottom:1.7rem;left:50%;transform:translateX(-50%);
-    color:var(--or);font-size:1.3rem;opacity:.75;
-    animation:bob 2.4s ease-in-out infinite;
-  }
-  @keyframes bob{0%,100%{transform:translate(-50%,0);}50%{transform:translate(-50%,7px);}}
-
-  /* Entrée orchestrée du hero (douce) */
-  @keyframes riseIn{from{opacity:0;transform:translateY(18px);}to{opacity:1;transform:none;}}
-  @keyframes frameIn{from{opacity:0;}to{opacity:1;}}
-  .hero__kicker,.hero__title,.ornament,.hero__verse,.hero__ref,.hero__series,.hero__meta{
-    opacity:0;animation:riseIn .95s cubic-bezier(.2,.7,.2,1) forwards;
-  }
-  .hero__kicker{animation-delay:.15s;}
-  .hero__title{animation-delay:.3s;}
-  .ornament{animation-delay:.6s;}
-  .hero__verse{animation-delay:.75s;}
-  .hero__ref{animation-delay:1s;}
-  .hero__series{animation-delay:1.15s;}
-  .hero__meta{animation-delay:1.3s;}
-
-  /* ---- Sections ---- */
-  main{position:relative;z-index:2;}
-  .section{
-    max-width:var(--max);margin:0 auto;
-    padding:clamp(3.5rem,9vw,7rem) clamp(1.4rem,5vw,2rem);
-    scroll-margin-top:5rem;
-  }
-  .sec-head{text-align:center;margin-bottom:2.8rem;}
-  .sec-num{
-    display:flex;align-items:center;justify-content:center;gap:1rem;
-    font-family:"Cormorant Garamond",serif;font-weight:500;
-    font-size:clamp(2.8rem,2rem + 3vw,4.2rem);line-height:1;
-    color:var(--or);letter-spacing:.05em;margin-bottom:.4rem;
-    filter:drop-shadow(0 0 22px rgba(232,132,60,.28));
-  }
-  .sec-num::before,.sec-num::after{
-    content:"";width:clamp(1.6rem,6vw,3rem);height:1px;
-    background:linear-gradient(90deg,transparent,var(--filet-fort));
-  }
-  .sec-num::after{background:linear-gradient(90deg,var(--filet-fort),transparent);}
-  .kicker{
-    font-size:.95rem;letter-spacing:.3em;text-transform:uppercase;
-    color:var(--or);margin:0 0 .65rem;
-  }
-  .sec-title{
-    font-family:"Cormorant Garamond",serif;font-weight:600;
-    font-size:clamp(2.1rem,1.4rem + 2.6vw,3.2rem);line-height:1.12;
-    color:var(--encre);margin:0;text-wrap:balance;
-  }
-  .sec-head .sec-title::after{
-    content:"";display:block;width:2.6rem;height:1px;
-    background:var(--filet-fort);margin:1.2rem auto 0;
-  }
-  .ref{
-    margin:1rem 0 0;font-size:.92rem;letter-spacing:.2em;
-    text-transform:uppercase;color:var(--encre-doux);
-  }
-
-  .lead{
-    font-size:1.22em;line-height:1.72;color:#faf3ec;
-    font-weight:500;
-    border-left:3px solid var(--or);
-    padding-left:1.3rem;margin:0 0 2.2rem;
-    text-wrap:pretty;
-  }
-  .section p{margin:0 0 1.45rem;text-wrap:pretty;}
-  .section .body p:first-of-type::first-letter{
-    font-family:"Cormorant Garamond",serif;font-weight:600;
-    float:left;font-size:3.6em;line-height:.66;
-    padding:.06em .14em 0 0;margin-top:.04em;
-    color:var(--or-clair);
-    text-shadow:0 0 22px rgba(232,132,60,.32);
-  }
-
-  /* ---- Points de forme structurés (repérage rapide) ---- */
-  .points{list-style:none;margin:0 0 2.2rem;padding:0;}
-  .points li{
-    position:relative;margin:0 0 1.5rem;padding-left:2rem;
-    text-wrap:pretty;
-  }
-  .points li:last-child{margin-bottom:0;}
-  .points li::before{
-    content:"\25C6";position:absolute;left:.2rem;top:.55em;
-    font-size:.6em;color:var(--or);
-    filter:drop-shadow(0 0 8px rgba(232,132,60,.4));
-  }
-  .points b{color:var(--or-clair);font-weight:600;}
-
-  /* ---- Texte souligné (mise en évidence) ; ajouter .italique pour l'italique ---- */
-  .surligne{
-    text-decoration:underline;
-    text-decoration-color:var(--or);
-    text-decoration-thickness:.08em;
-    text-underline-offset:.18em;
-  }
-  .surligne.italique{font-style:italic;}
-
-  /* ---- Texte justifié (lecture confortable, gauche et droite) ----
-     `.section > p` et `.section .body p` visent le corps du texte sans
-     toucher aux titres : les <p> de .sec-head sont des petits-enfants
-     de .section et restent donc centrés. */
-  .lead,.points li,.section > p,.section .body p{
-    text-align:justify;-webkit-hyphens:auto;hyphens:auto;
-  }
-
-  /* ---- Versets ---- */
-  .verses{margin:2.4rem 0;}
-  .verse{
-    position:relative;margin:0 0 1.1rem;
-    padding:1.3rem 1.4rem 1.3rem 1.6rem;
-    background:linear-gradient(180deg,rgba(232,132,60,.07),rgba(232,132,60,.03));
-    border:1px solid var(--filet);border-left:3px solid var(--or);
-    border-radius:0 5px 5px 0;
-    transition:border-left-color .3s,transform .3s,background .3s;
-  }
-  .verse:hover{border-left-color:var(--or-clair);transform:translateX(3px);}
-  .verse__text{
-    font-family:"Cormorant Garamond",serif;font-style:italic;
-    font-size:1.25em;line-height:1.55;color:var(--encre);margin:0;
-  }
-  .verse__text::before{content:"\201C";color:var(--or);font-size:1.1em;}
-  .verse__text::after{content:"\201D";color:var(--or);font-size:1.1em;}
-  .verse__ref{
-    display:block;margin-top:.8rem;
-    font-family:"EB Garamond",serif;font-style:normal;
-    font-size:.82rem;letter-spacing:.2em;text-transform:uppercase;
-    color:var(--or);
-  }
-
-  /* ---- Séparateur ---- */
-  .divider{
-    display:flex;align-items:center;justify-content:center;gap:1.4rem;
-    max-width:var(--max);margin:0 auto;
-    padding:0 2rem;color:var(--or);
-  }
-  .divider::before,.divider::after{
-    content:"";height:1px;width:min(7rem,22%);
-    background:linear-gradient(90deg,transparent,var(--filet-fort),transparent);
-  }
-  .divider span{font-size:.8rem;}
-
-  /* Variantes intro / conclusion */
-  .section--intro .sec-title,.section--conclusion .sec-title{color:var(--or-clair);}
-
-  /* ---- Pied de page ---- */
-  .footer{
-    position:relative;z-index:2;text-align:center;
-    border-top:1px solid var(--filet);
-    margin-top:2rem;padding:3.6rem 1.4rem 3.2rem;
-    background:linear-gradient(180deg,transparent,rgba(16,16,16,.7));
-  }
-  .footer__logo{
-    display:block;width:auto;
-    height:clamp(5rem,12vw,7rem);
-    margin:0 auto 1.6rem;
-  }
-  .footer__church{
-    font-family:"Cormorant Garamond",serif;font-size:1.7rem;font-weight:600;
-    letter-spacing:.04em;color:var(--encre);margin:0 0 .3rem;
-  }
-  .footer__line{font-size:1rem;color:var(--encre-doux);margin:.2rem 0;}
-  .footer__sdg{
-    margin-top:1.8rem;font-size:.86rem;letter-spacing:.36em;
-    text-transform:uppercase;color:var(--or);
-  }
-
-  /* ---- Révélation au défilement (groupes de contenu en cascade douce) ---- */
-  .reveal > *{
-    opacity:0;transform:translateY(16px);
-    transition:opacity .75s ease,transform .75s cubic-bezier(.2,.7,.2,1);
-  }
-  .reveal.in > *{opacity:1;transform:none;}
-  .reveal.in > *:nth-child(1){transition-delay:.04s;}
-  .reveal.in > *:nth-child(2){transition-delay:.13s;}
-  .reveal.in > *:nth-child(3){transition-delay:.22s;}
-  .reveal.in > *:nth-child(4){transition-delay:.31s;}
-  .reveal.in > *:nth-child(5){transition-delay:.40s;}
-  .reveal.in > *:nth-child(6){transition-delay:.49s;}
-
-  @media (max-width:560px){
-    .nav__brand{font-size:1.3rem;}
-    .lead{padding-left:1rem;}
-  }
-  @media (prefers-reduced-motion:reduce){
-    html{scroll-behavior:auto;}
-    .reveal > *{opacity:1;transform:none;transition:none;}
-    .scrollcue{animation:none;}
-    .hero__kicker,.hero__title,.ornament,.hero__verse,.hero__ref,.hero__series,.hero__meta,.hero__frame{
-      opacity:1;animation:none;
-    }
-  }
-
-  /* ============================================================
-     COMPOSANTS PROPRES À LA PAGE DE RECHERCHE
-     (s'ajoutent au gabarit, dans le même langage visuel)
-     ============================================================ */
-
-  /* Titre-héros thématique (plus long) + marque de nav (référence) */
-  .hero__title{font-size:clamp(3rem,5vw + 1.4rem,6rem);text-wrap:balance;}
-  .nav__brand{font-size:clamp(1.05rem,.9rem + .55vw,1.4rem);letter-spacing:.08em;}
-  .hero__meta{
-    margin-top:1.4rem;font-size:.8rem;letter-spacing:.26em;
-    text-transform:uppercase;color:var(--encre-doux);
-  }
-
-  /* ---- Tableau des mots-clés ---- */
-  .table-wrap{
-    margin:2.4rem 0 0;overflow-x:auto;-webkit-overflow-scrolling:touch;
-    border:1px solid var(--filet);border-radius:6px;
-  }
-  .mots{border-collapse:collapse;width:100%;min-width:52rem;}
-  .mots th,.mots td{
-    padding:1rem 1.15rem;text-align:left;vertical-align:top;
-    border-bottom:1px solid var(--filet);
-  }
-  .mots thead th{
-    background:var(--nuit-2);
-    font-family:"Cormorant Garamond",serif;font-weight:600;
-    font-size:.82rem;letter-spacing:.14em;text-transform:uppercase;
-    color:var(--or);border-bottom:1px solid var(--filet-fort);
-    white-space:nowrap;
-  }
-  .mots tbody tr:last-child td{border-bottom:none;}
-  .mots tbody tr:hover{background:rgba(232,132,60,.045);}
-  .mots td{font-size:.98rem;line-height:1.6;color:var(--encre-doux);}
-  .mot-fr{display:block;font-weight:600;color:var(--encre);}
-  .mot-gr{
-    display:block;margin-top:.25rem;
-    font-family:"Cormorant Garamond",serif;font-style:italic;
-    font-size:1.12em;color:var(--or-clair);
-  }
-  .col-sens{min-width:12rem;color:var(--encre);}
-  .trad{display:flex;flex-direction:column;gap:.3rem;font-size:.84rem;white-space:nowrap;}
-  .trad b{color:var(--or-clair);font-weight:600;letter-spacing:.03em;}
-
-  /* ---- Renvois / passages parallèles ---- */
-  .renvois{display:grid;gap:1.1rem;margin:2.4rem 0 0;grid-template-columns:1fr;}
-  @media (min-width:48rem){.renvois{grid-template-columns:1fr 1fr;}}
-  .renvoi{
-    border:1px solid var(--filet);border-left:3px solid var(--or);
-    border-radius:0 6px 6px 0;padding:1.1rem 1.3rem;
-    background:linear-gradient(180deg,rgba(232,132,60,.06),rgba(232,132,60,.015));
-  }
-  .renvoi__head{
-    display:flex;align-items:baseline;justify-content:space-between;
-    gap:.7rem;flex-wrap:wrap;margin-bottom:.55rem;
-  }
-  .renvoi__ref{
-    font-family:"Cormorant Garamond",serif;font-weight:600;
-    font-size:1.2rem;color:var(--or-clair);letter-spacing:.02em;
-  }
-  .renvoi__tag{
-    font-size:.66rem;letter-spacing:.16em;text-transform:uppercase;
-    color:var(--or);border:1px solid var(--filet-fort);
-    border-radius:999px;padding:.22rem .65rem;white-space:nowrap;
-  }
-  .renvoi__desc{margin:0;font-size:.95rem;line-height:1.6;color:var(--encre-doux);text-align:justify;hyphens:auto;}
-
-  /* ---- Thèmes théologiques (deux volets : texte / assemblée) ---- */
-  .theme{
-    margin:0;padding:1.6rem 1.7rem 1.5rem;
-    border:1px solid var(--filet);border-radius:9px;
-    background:linear-gradient(180deg,rgba(27,27,27,.55),rgba(18,18,18,.35));
-  }
-  .theme + .theme{margin-top:1.6rem;}
-  .theme__title{
-    display:flex;align-items:center;gap:.75rem;margin:0 0 1.2rem;
-    font-family:"Cormorant Garamond",serif;font-weight:600;
-    font-size:clamp(1.4rem,1.1rem + .9vw,1.8rem);color:var(--or-clair);
-  }
-  .theme__title::before{
-    content:"\25C6";font-size:.52em;color:var(--or);
-    filter:drop-shadow(0 0 8px rgba(232,132,60,.4));
-  }
-  .theme__grid{display:grid;gap:1.2rem;}
-  @media (min-width:47rem){.theme__grid{grid-template-columns:1fr 1fr;align-items:start;}}
-  .theme__label{
-    display:flex;align-items:center;gap:.6rem;margin:0 0 .55rem;
-    font-size:.74rem;letter-spacing:.2em;text-transform:uppercase;color:var(--or);
-  }
-  .theme__label::after{content:"";flex:1;height:1px;background:var(--filet);}
-  .theme__part p{margin:0;font-size:.95rem;line-height:1.64;color:var(--encre-doux);text-align:justify;hyphens:auto;}
-  .theme__part--app{
-    padding:1.05rem 1.15rem;border:1px solid var(--filet);border-radius:6px;
-    background:linear-gradient(180deg,rgba(232,132,60,.07),transparent);
-  }
-
-  /* ---- Pistes de réflexion (questions numérotées) ---- */
-  .questions{list-style:none;counter-reset:q;margin:2.4rem 0 0;padding:0;display:grid;gap:1.5rem;}
-  .questions li{
-    position:relative;counter-increment:q;padding-left:3.6rem;
-    text-align:justify;-webkit-hyphens:auto;hyphens:auto;
-  }
-  .questions li::before{
-    content:counter(q);position:absolute;left:0;top:-.15rem;
-    width:2.5rem;height:2.5rem;display:flex;align-items:center;justify-content:center;
-    font-family:"Cormorant Garamond",serif;font-weight:600;font-size:1.35rem;
-    color:var(--or);border:1px solid var(--filet-fort);border-radius:50%;
-    background:rgba(232,132,60,.06);
-    filter:drop-shadow(0 0 10px rgba(232,132,60,.18));
-  }
-
-  /* ============================================================
-     PAGE DE RECHERCHE : ERGONOMIE DE LECTURE (body.recherche)
-     Mêmes grands caractères, mais une colonne de texte d'environ
-     70 caractères; cartes, grilles et tableaux gardent plus de
-     largeur. Sans effet sur les autres pages du gabarit.
-     ============================================================ */
-  .recherche{--max:66rem;--colonne:44rem;}
-  .recherche .section > .lead,.recherche .section > .body,.recherche .section > p,
-  .recherche .verses,.recherche .points,.recherche .questions,
-  .recherche .sommaire,.recherche .sources,.recherche .mots-index,.recherche .mots-legende{
-    max-width:var(--colonne);margin-left:auto;margin-right:auto;
-  }
-  .recherche .lead{font-size:1.12em;}
-  .recherche .verse__text::before{content:"\00AB\00A0";}
-  .recherche .verse__text::after{content:"\00A0\00BB";}
-  .recherche .renvoi__desc,.recherche .theme__part p{font-size:1.04rem;line-height:1.7;}
-  .recherche .nav__links a.actif{color:var(--or-clair);}
-  .recherche .nav__links a.actif::after{transform:scaleX(1);}
-
-  /* Intertitres du corps (un par texte étudié) */
-  .intertitre{
-    font-family:"Cormorant Garamond",serif;font-weight:600;
-    font-size:clamp(1.55rem,1.2rem + 1vw,2rem);line-height:1.15;color:var(--or-clair);
-    margin:3.4rem 0 1.2rem;padding-top:1.6rem;border-top:1px solid var(--filet);
-    scroll-margin-top:5.5rem;text-wrap:balance;
-  }
-  .intertitre__ref{
-    display:block;margin-bottom:.45rem;
-    font-family:"EB Garamond",serif;font-weight:500;font-size:.46em;
-    letter-spacing:.24em;text-transform:uppercase;color:var(--or);
-  }
-  .recherche .body p.p-cle{margin-top:2.2rem;}
-  .recherche .body p.p-cle > b:first-child{color:var(--or-clair);}
-
-  /* Sommaire local d'une section */
-  .sommaire{margin-bottom:2.2rem;padding:1.15rem 1.3rem 1.3rem;border:1px solid var(--filet);border-radius:8px;
-    background:linear-gradient(180deg,rgba(27,27,27,.6),rgba(18,18,18,.3));}
-  .sommaire__titre{margin:0 0 .8rem !important;font-size:.74rem;letter-spacing:.24em;text-transform:uppercase;color:var(--or);text-align:left !important;}
-  .sommaire ol{list-style:none;margin:0;padding:0;counter-reset:s;
-    display:grid;gap:.55rem;grid-template-columns:repeat(auto-fill,minmax(12.5rem,1fr));}
-  .sommaire li{counter-increment:s;}
-  .sommaire a{position:relative;display:flex;flex-direction:column;height:100%;
-    padding:.55rem .8rem .6rem 2.3rem;border:1px solid var(--filet);border-radius:6px;
-    color:var(--encre);line-height:1.3;transition:border-color .25s,background .25s;}
-  .sommaire a::before{content:counter(s);position:absolute;left:.8rem;top:.5rem;
-    font-family:"Cormorant Garamond",serif;font-weight:600;font-size:1.15rem;color:var(--or);}
-  .sommaire a:hover{border-color:var(--or);background:rgba(232,132,60,.07);}
-  .sommaire__ref{font-size:.68rem;letter-spacing:.16em;text-transform:uppercase;color:var(--or);}
-  .sommaire__lib{font-size:1.02rem;}
-
-  /* Sources repliables : le niveau reste visible */
-  .sources{margin-bottom:2.6rem;border:1px solid var(--filet);border-radius:8px;background:rgba(18,18,18,.35);}
-  .sources > summary{
-    cursor:pointer;list-style:none;display:flex;align-items:center;gap:.8rem;
-    padding:.85rem 1.2rem;font-size:1rem;color:var(--encre-doux);
-  }
-  .sources > summary::-webkit-details-marker{display:none;}
-  .sources > summary::after{content:"+";margin-left:auto;font-size:1.4rem;line-height:1;color:var(--or);}
-  .sources[open] > summary::after{content:"\2212";}
-  .sources > summary:hover{color:var(--encre);}
-  .sources__niveau{
-    flex:none;padding:.18rem .7rem;border-radius:999px;background:var(--or);color:var(--nuit);
-    font-size:.72rem;font-weight:600;letter-spacing:.16em;text-transform:uppercase;
-  }
-  .sources__corps{padding:0 1.2rem 1.2rem;}
-  .sources__corps p{font-size:1rem;line-height:1.65;color:var(--encre-doux);text-align:justify;hyphens:auto;}
-  .sources .table-wrap{margin-top:1rem;}
-  .sources .mots{min-width:0;}
-
-  /* Mots-clés : une carte par mot (fiche de dictionnaire) */
-  .mots-index{display:flex;flex-wrap:wrap;justify-content:center;gap:.5rem;margin-bottom:1rem;}
-  .mots-index a{padding:.3rem .9rem;border:1px solid var(--filet-fort);border-radius:999px;
-    font-size:.95rem;color:var(--encre);transition:border-color .25s,color .25s;}
-  .mots-index a:hover{border-color:var(--or);color:var(--or-clair);}
-  .mots-legende{margin-bottom:2rem !important;font-size:.92rem;font-style:italic;color:var(--encre-doux);text-align:center !important;}
-  .mots-cartes{display:grid;gap:1.4rem;}
-  .mot{
-    display:grid;gap:1rem 2.2rem;align-content:start;padding:1.5rem 1.6rem;
-    border:1px solid var(--filet);border-left:3px solid var(--or);border-radius:0 8px 8px 0;
-    background:linear-gradient(180deg,rgba(27,27,27,.6),rgba(18,18,18,.35));scroll-margin-top:5.5rem;
-  }
-  @media (min-width:56rem){
-    .mot{grid-template-columns:15rem 1fr;grid-template-rows:auto auto 1fr;}
-    .mot__champ{grid-column:2;grid-row:1 / span 3;}
-  }
-  .mot__fr{margin:0;font-family:"Cormorant Garamond",serif;font-weight:600;font-size:1.75rem;line-height:1.15;color:var(--or-clair);}
-  .mot__translit{margin:.25rem 0 0 !important;font-family:"Cormorant Garamond",serif;font-style:italic;font-size:1.3rem;color:var(--feuille);}
-  .mot__sens{margin:0 !important;font-size:1rem;line-height:1.5;color:var(--encre);}
-  .mot__label{display:block;margin-bottom:.2rem;font-size:.7rem;letter-spacing:.2em;text-transform:uppercase;color:var(--or);}
-  .mot__champ{margin:0 !important;font-size:1.04rem;line-height:1.72;color:var(--encre-doux);text-align:justify;hyphens:auto;}
-  .mot__trad{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:.4rem;align-self:start;}
-  .mot__trad li{padding:.15rem .55rem;border:1px solid var(--filet);border-radius:4px;font-size:.86rem;color:var(--encre-doux);}
-  .mot__trad b{margin-right:.3rem;font-size:.86em;font-weight:600;letter-spacing:.04em;color:var(--or);}
-  .mot__trad li.ecart{border-color:var(--or);background:rgba(232,132,60,.12);color:var(--encre);}
-  @media (max-width:560px){.mot{padding:1.2rem 1.1rem;}}
-
-  /* Texte et marge : une colonne sur petit écran (ordre de lecture du balisage);
-     sur grand écran, texte à gauche (~75 caractères), marge à droite
-     (versets, détails, sommaire), collante quand elle accompagne un long texte. */
-  .recherche .grille{max-width:var(--colonne);margin:0 auto;}
-  .sommaire a.actif{border-color:var(--or);background:rgba(232,132,60,.13);}
-  .marge__titre{
-    margin:0 0 1.2rem !important;font-size:.8rem;letter-spacing:.2em;
-    text-transform:uppercase;color:var(--or);
-  }
-
-  /* État du texte, Structure et grammaire : variantes en fiches (comme .mot), témoins
-     et observations entre filets, plan à gouttière de références. Ces blocs, chargés
-     de translittérations, sont alignés à gauche : pas de rivières. */
-  h3.marge__titre{font-family:inherit;font-weight:500;line-height:1.4;}
-  h3.marge__titre:not(:first-child){margin-top:2.6rem !important;}
-  .critique{max-width:var(--colonne,46rem);margin:0 auto;}  /* sermon-series : section sans grille */
-  .grille--apparat > .grille__texte + .grille__marge{margin-top:2.6rem;}  /* une colonne : la marge suit le texte */
-  .grille--apparat > .grille__texte{padding-top:1.2rem;}
-  .grille--apparat .lead,.critique .lead{text-align:left;}
-  .rangs dd,.temoins li,.encadre p,.section .plan p,.observations dd{
-    margin:0;text-align:left;-webkit-hyphens:auto;hyphens:auto;overflow-wrap:break-word;text-wrap:pretty;
-  }
-  .variante{padding:1.2rem 1.5rem .5rem;border:1px solid var(--filet);border-left:3px solid var(--or);
-    border-radius:0 8px 8px 0;background:linear-gradient(180deg,rgba(27,27,27,.6),rgba(18,18,18,.35));}
-  .variante + .variante{margin-top:1.3rem;}
-  .variante__ref,.observations dt{font-family:"Cormorant Garamond",serif;font-weight:600;line-height:1.2;color:var(--or-clair);}
-  .variante__ref{margin:0 0 .6rem;font-size:1.45rem;}
-  .rangs{margin:0;}
-  .rangs > div{display:grid;grid-template-columns:5.6rem minmax(0,1fr);column-gap:1.2rem;padding:.75rem 0;border-top:1px solid var(--filet);}
-  .rangs dt{padding-top:.3rem;}
-  .rangs dd{font-size:.9em;line-height:1.7;color:var(--encre-doux);}
-  .rangs .rangs__portee{color:var(--encre);}
-  .temoins{list-style:none;margin:0 0 2.2rem;padding:0;border-bottom:1px solid var(--filet);}
-  .temoins li{padding:.75rem 0;border-top:1px solid var(--filet);font-size:.9em;line-height:1.62;color:var(--encre-doux);}
-  .encadre{padding:1.15rem 1.3rem 1.3rem;border:1px solid var(--filet);border-radius:8px;
-    background:linear-gradient(180deg,rgba(27,27,27,.6),rgba(18,18,18,.3));}
-  .encadre .marge__titre{margin-bottom:.7rem !important;}
-  .encadre p{font-size:.9em;line-height:1.65;color:var(--encre-doux);}
-  /* Plan : références en gouttière, un filet et un losange par mouvement, le marqueur sous son titre */
-  .plan{--gouttiere:9.6rem;--ecart:1.3rem;list-style:none;margin:0;padding:0;}
-  .plan li{position:relative;display:grid;grid-template-columns:var(--gouttiere) minmax(0,1fr);column-gap:var(--ecart);}
-  .plan li::before{content:"";position:absolute;left:calc(var(--gouttiere) + var(--ecart) - .22rem);top:.62rem;
-    width:.45rem;height:.45rem;background:var(--or);transform:rotate(45deg);}
-  .section .plan .plan__ref{padding-top:.05rem;text-align:right;font-family:"Cormorant Garamond",serif;font-weight:600;
-    font-size:1.25rem;line-height:1.2;color:var(--or-clair);}
-  .plan__ref span{white-space:nowrap;}
-  .plan__corps{padding:0 0 1.6rem 1.5rem;border-left:1px solid var(--filet-fort);}
-  .plan li:last-child .plan__corps{padding-bottom:.2rem;}
-  .plan li:first-child,.plan li:first-child .plan__corps{border-image:linear-gradient(transparent .7rem,var(--filet-fort) 0) 1;}
-  .section .plan .plan__titre{margin-bottom:.55rem;font-family:"Cormorant Garamond",serif;font-weight:600;
-    font-size:1.3rem;line-height:1.3;color:var(--encre);text-wrap:balance;}
-  .section .plan .plan__marqueur{font-size:.9em;line-height:1.62;color:var(--encre-doux);}
-  .rangs dt,.plan__marqueur .mot__label{font-size:.8rem;}
-  .observations{margin:0;}
-  .observations > div + div{margin-top:1.4rem;padding-top:1.3rem;border-top:1px solid var(--filet);}
-  .observations dt{margin-bottom:.4rem;font-size:1.25rem;}
-  .observations dd{font-size:.9em;line-height:1.72;color:var(--encre-doux);}
-  @media (max-width:35rem){
-    .rangs > div{grid-template-columns:1fr;}
-    .rangs dt{padding-top:0;}
-    .variante{padding:1rem 1.1rem .4rem;}
-    .plan li{display:block;padding:0 0 1.4rem 1.3rem;border-left:1px solid var(--filet-fort);}
-    .plan li:last-child{padding-bottom:.2rem;}
-    .plan li::before{left:-.25rem;top:.45rem;}
-    .section .plan .plan__ref{margin-bottom:.25rem;text-align:left;}
-    .plan__corps,.plan li:last-child .plan__corps{padding:0;border:0;}
-  }
-  @media (min-width:72rem){
-    .recherche{--max:min(96vw,100rem);--large:96rem;}
-    /* Sections à grille : l'exergue, l'index et la légende s'alignent sur la grille */
-    .recherche .section > .lead,.recherche .mots-index,.recherche .mots-legende{max-width:var(--large);}
-    .recherche .mots-index{justify-content:flex-start;}
-    .recherche .mots-legende{text-align:left !important;}
-    .recherche .grille{
-      max-width:var(--large);display:grid;align-items:start;
-      grid-template-columns:minmax(0,48rem) minmax(18rem,1fr);
-      grid-template-rows:auto 1fr;grid-template-areas:"tete marge" "texte marge";
-      column-gap:clamp(2.5rem,4vw,4.5rem);
-    }
-    .recherche .grille--apparat{grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);}
-    .grille--apparat > .grille__texte + .grille__marge{margin-top:0;}
-    .grille__tete{grid-area:tete;}
-    .grille__texte{grid-area:texte;}
-    .grille__marge{grid-area:marge;}
-    .grille__marge > :first-child{margin-top:0;}
-    .grille__marge--collante{
-      position:sticky;top:5.5rem;max-height:calc(100vh - 7rem);
-      overflow-y:auto;scrollbar-width:thin;
-    }
-    .grille__marge .sommaire ol{grid-template-columns:1fr;}
-    .recherche .mots-cartes{max-width:var(--large);margin:0 auto;grid-template-columns:1fr 1fr;}
-    .recherche .mot{grid-template-columns:1fr;grid-template-rows:none;}
-    .recherche .mot__champ{grid-column:auto;grid-row:auto;}
-    .recherche .renvois{max-width:var(--large);margin-left:auto;margin-right:auto;grid-template-columns:repeat(3,1fr);}
-    /* Thèmes : trois fiches par rangée, volets empilés (lignes d'environ 60 caractères) */
-    .recherche .themes{max-width:var(--large);margin:0 auto;display:grid;gap:1.6rem;grid-template-columns:repeat(3,1fr);}
-    .recherche .themes .theme + .theme{margin-top:0;}
-    .recherche .themes .theme__grid{grid-template-columns:1fr;}
-    .recherche .themes .theme__title{align-items:baseline;line-height:1.25;}
-    .recherche .questions{max-width:var(--large);grid-template-columns:1fr 1fr;column-gap:3.5rem;}
-  }
-</style>
 <!-- SS:HEAD:START -->
 <link rel="stylesheet" href="../../../assets/nav.css">
+<link rel="stylesheet" href="../../assets/evangile.css">
 <!-- SS:HEAD:END -->
 </head>
-<body class="recherche">
+<body class="ev-leaf">
 <!-- SS:BAR:START -->
-<a class="ss-skip" href="#hero">Aller au contenu</a>
+<a class="ss-skip" href="#contenu">Aller au contenu</a>
 <nav class="ss-bar" aria-label="Navigation du site">
   <div class="ss-bar__in">
     <a class="ss-bar__brand" href="../../../index.html" aria-label="Sola Scriptura : accueil du site">
@@ -720,15 +43,18 @@
   </div>
 </nav>
 <!-- SS:BAR:END -->
-<div class="grain" aria-hidden="true"></div>
-<div class="vignette" aria-hidden="true"></div>
-<div class="progress" id="progress" aria-hidden="true"></div>
-
-<header class="nav" id="nav">
-  <div class="nav__progress" id="navProgress" aria-hidden="true"></div>
-  <a class="nav__brand" href="#hero">Apocalypse 2</a>
-  <nav class="nav__links" aria-label="Sections"><a href="#contexte">Contexte</a><a href="#arriere-plan">Arrière-plan</a><a href="#texte">Texte</a><a href="#structure">Structure</a><a href="#mots-cles">Mots-clés</a><a href="#commentateurs">Commentateurs</a><a href="#renvois">Parallèles</a><a href="#themes">Thèmes</a><a href="#reflexion">Réflexion</a></nav>
-</header>
+<div class="ev-progress" aria-hidden="true"></div>
+<div class="ev-subbar" role="region" aria-label="Navigation de l'étude">
+  <div class="ev-subbar__in">
+    <a class="ev-subbar__brand" href="#hero">Apocalypse 2</a>
+    <div class="ev-subbar__group">
+      <button class="ev-btn ev-btn--compact ev-subbar__toc-btn" type="button" data-ev-open-dialog="ev-toc-dialog">Plan (9)</button>
+      <button class="ev-btn ev-btn--compact" type="button" data-ev-open-dialog="ev-chapters-dialog">Chapitres</button>
+      <a class="ev-btn ev-btn--compact" href="Recherche-MacArthur-Apocalypse-2.pdf" target="_blank" rel="noopener">PDF</a>
+      <a class="ev-btn ev-btn--compact" href="Recherche-MacArthur-Apocalypse-2.md">MD</a>
+    </div>
+  </div>
+</div>
 
 <!-- SS:CRUMB:START -->
 <nav class="ss-crumb" aria-label="Fil d'Ariane">
@@ -744,65 +70,137 @@
 </nav>
 <!-- SS:CRUMB:END -->
 
-<main>
-  <section class="hero" id="hero">
-    <div class="hero__frame" aria-hidden="true"></div>
-    <p class="hero__kicker">Recherche · <span style="white-space:nowrap">Apocalypse 2</span></p>
-    <h1 class="hero__title">Lettres aux quatre premières Églises : Éphèse, Smyrne, Pergame et Thyatire</h1>
-    <div class="ornament" aria-hidden="true"><span>◆</span></div>
-    <p class="hero__verse"><span class="q">«</span>&nbsp;Ne crains pas ce que tu vas souffrir. Voici, le diable jettera quelques-uns d’entre vous en prison, afin que vous soyez éprouvés, et vous aurez une tribulation de dix jours. Sois fidèle jusqu’à la mort, et je te donnerai la couronne de vie.&nbsp;<span class="q">»</span></p>
-    <p class="hero__ref">Apocalypse 2.10 · NEG</p>
-    <p class="hero__series">Série : <b>L'Apocalypse</b></p>
-    <p class="hero__meta">Recherche exégétique · 5 décembre 2026 · André-Guy Bruneau</p>
-    <div class="scrollcue" aria-hidden="true">↓</div>
-  </section>
+<div class="ev-shell">
+  <aside class="ev-toc" aria-label="Plan de la recherche">
+    <p class="ev-toc__title">Sections</p>
+    <ul class="ev-toc__list" role="list">
+        <li><a class="ev-toc__link" href="#contexte"><span class="ev-toc__num">01</span><span>Contexte</span></a></li>
+        <li><a class="ev-toc__link" href="#arriere-plan"><span class="ev-toc__num">02</span><span>Arrière-plan</span></a></li>
+        <li><a class="ev-toc__link" href="#texte"><span class="ev-toc__num">03</span><span>Texte</span></a></li>
+        <li><a class="ev-toc__link" href="#structure"><span class="ev-toc__num">04</span><span>Structure</span></a></li>
+        <li><a class="ev-toc__link" href="#mots-cles"><span class="ev-toc__num">05</span><span>Mots-clés</span></a></li>
+        <li><a class="ev-toc__link" href="#commentateurs"><span class="ev-toc__num">06</span><span>Commentateurs</span></a></li>
+        <li><a class="ev-toc__link" href="#renvois"><span class="ev-toc__num">07</span><span>Parallèles</span></a></li>
+        <li><a class="ev-toc__link" href="#themes"><span class="ev-toc__num">08</span><span>Thèmes</span></a></li>
+        <li><a class="ev-toc__link" href="#reflexion"><span class="ev-toc__num">09</span><span>Réflexion</span></a></li>
+    </ul>
+    <div class="ev-toc__formats">
+      <a class="ev-btn ev-btn--compact" href="Recherche-MacArthur-Apocalypse-2.pdf" target="_blank" rel="noopener">PDF</a>
+      <a class="ev-btn ev-btn--compact" href="Recherche-MacArthur-Apocalypse-2.md">Markdown</a>
+    </div>
+  </aside>
 
-<article class="section section--intro reveal" id="contexte">
-<header class="sec-head"><p class="kicker">Le passage</p><h2 class="sec-title">Contexte du passage</h2><p class="ref">Apocalypse 2</p></header>
-<div class="grille"><div class="grille__tete"><p class="lead">Apocalypse 2 ouvre la deuxième grande division du livre selon le plan tiré d'Apocalypse 1.19, « ce qui est » (2.1-⁠3.22), en appliquant aussitôt la clé d'Apocalypse 1.20 : le Christ glorifié qui tient les sept étoiles et marche au milieu des sept chandeliers d'or s'adresse personnellement aux quatre premières Églises d'Asie Mineure (66-⁠4, 66-⁠6).</p></div><aside class="grille__marge"><div class="verses"><figure class="verse"><p class="verse__text">Ecris à l’ange de l’Eglise d’Ephèse: Voici ce que dit celui qui tient les sept étoiles dans sa main droite, celui qui marche au milieu des sept chandeliers d’or:</p><cite class="verse__ref">Apocalypse 2.1 · NEG</cite></figure><figure class="verse"><p class="verse__text">Je connais tes œuvres, ton travail, et ta persévérance. Je sais que tu ne peux supporter les méchants; que tu as éprouvé ceux qui se disent apôtres et qui ne le sont pas, et que tu les as trouvés menteurs;</p><cite class="verse__ref">Apocalypse 2.2 · NEG</cite></figure><figure class="verse"><p class="verse__text">que tu as de la persévérance, que tu as souffert à cause de mon nom, et que tu ne t’es point lassé.</p><cite class="verse__ref">Apocalypse 2.3 · NEG</cite></figure><figure class="verse"><p class="verse__text">Mais ce que j’ai contre toi, c’est que tu as abandonné ton premier amour.</p><cite class="verse__ref">Apocalypse 2.4 · NEG</cite></figure><figure class="verse"><p class="verse__text">Souviens-toi donc d’où tu es tombé, repens-toi, et pratique tes premières œuvres; sinon, je viendrai à toi, et j’ôterai ton chandelier de sa place, à moins que tu ne te repentes.</p><cite class="verse__ref">Apocalypse 2.5 · NEG</cite></figure><figure class="verse"><p class="verse__text">Tu as pourtant ceci, c’est que tu hais les œuvres des Nicolaïtes, œuvres que je hais aussi.</p><cite class="verse__ref">Apocalypse 2.6 · NEG</cite></figure><figure class="verse"><p class="verse__text">Que celui qui a des oreilles entende ce que l’Esprit dit aux Eglises: A celui qui vaincra je donnerai à manger de l’arbre de vie, qui est dans le paradis de Dieu.</p><cite class="verse__ref">Apocalypse 2.7 · NEG</cite></figure><figure class="verse"><p class="verse__text">Ecris à l’ange de l’Eglise de Smyrne: Voici ce que dit le premier et le dernier, celui qui était mort, et qui est revenu à la vie:</p><cite class="verse__ref">Apocalypse 2.8 · NEG</cite></figure><figure class="verse"><p class="verse__text">Je connais ton affliction et ta pauvreté (bien que tu sois riche), et les calomnies de la part de ceux qui se disent Juifs et ne le sont pas, mais qui sont une synagogue de Satan.</p><cite class="verse__ref">Apocalypse 2.9 · NEG</cite></figure><figure class="verse"><p class="verse__text">Ne crains pas ce que tu vas souffrir. Voici, le diable jettera quelques-uns d’entre vous en prison, afin que vous soyez éprouvés, et vous aurez une tribulation de dix jours. Sois fidèle jusqu’à la mort, et je te donnerai la couronne de vie.</p><cite class="verse__ref">Apocalypse 2.10 · NEG</cite></figure><figure class="verse"><p class="verse__text">Que celui qui a des oreilles entende ce que l’Esprit dit aux Eglises: Celui qui vaincra n’aura pas à souffrir la seconde mort.</p><cite class="verse__ref">Apocalypse 2.11 · NEG</cite></figure><figure class="verse"><p class="verse__text">Ecris à l’ange de l’Eglise de Pergame: Voici ce que dit celui qui a l’épée aiguë, à deux tranchants:</p><cite class="verse__ref">Apocalypse 2.12 · NEG</cite></figure><figure class="verse"><p class="verse__text">Je sais où tu demeures, je sais que là est le trône de Satan. Tu retiens mon nom, et tu n’as pas renié ma foi, même aux jours d’Antipas, mon témoin fidèle, qui a été mis à mort chez vous, là où Satan a sa demeure.</p><cite class="verse__ref">Apocalypse 2.13 · NEG</cite></figure><figure class="verse"><p class="verse__text">Mais j’ai quelque chose contre toi, c’est que tu as là des gens attachés à la doctrine de Balaam, qui enseignait à Balak à mettre une pierre d’achoppement devant les fils d’Israël, pour qu’ils mangent des viandes sacrifiées aux idoles et qu’ils se livrent à la débauche.</p><cite class="verse__ref">Apocalypse 2.14 · NEG</cite></figure><figure class="verse"><p class="verse__text">De même, toi aussi, tu as des gens attachés pareillement à la doctrine des Nicolaïtes.</p><cite class="verse__ref">Apocalypse 2.15 · NEG</cite></figure><figure class="verse"><p class="verse__text">Repens-toi donc; sinon, je viendrai à toi bientôt, et je les combattrai avec l’épée de ma bouche.</p><cite class="verse__ref">Apocalypse 2.16 · NEG</cite></figure><figure class="verse"><p class="verse__text">Que celui qui a des oreilles entende ce que l’Esprit dit aux Eglises: A celui qui vaincra je donnerai de la manne cachée, et je lui donnerai un caillou blanc; et sur ce caillou est écrit un nom nouveau, que personne ne connaît, si ce n’est celui qui le reçoit.</p><cite class="verse__ref">Apocalypse 2.17 · NEG</cite></figure><figure class="verse"><p class="verse__text">Ecris à l’ange de l’Eglise de Thyatire: Voici ce que dit le Fils de Dieu, celui qui a les yeux comme une flamme de feu, et dont les pieds sont semblables à de l’airain ardent:</p><cite class="verse__ref">Apocalypse 2.18 · NEG</cite></figure><figure class="verse"><p class="verse__text">Je connais tes œuvres, ton amour, ta foi, ton fidèle service, ta constance, et tes dernières œuvres plus nombreuses que les premières.</p><cite class="verse__ref">Apocalypse 2.19 · NEG</cite></figure><figure class="verse"><p class="verse__text">Mais ce que j’ai contre toi, c’est que tu laisses la femme Jézabel, qui se dit prophétesse, enseigner et séduire mes serviteurs, pour qu’ils se livrent à la débauche et qu’ils mangent des viandes sacrifiées aux idoles.</p><cite class="verse__ref">Apocalypse 2.20 · NEG</cite></figure><figure class="verse"><p class="verse__text">Je lui ai donné du temps afin qu’elle se repente, et elle ne veut pas se repentir de sa débauche.</p><cite class="verse__ref">Apocalypse 2.21 · NEG</cite></figure><figure class="verse"><p class="verse__text">Voici, je vais la jeter sur un lit, et envoyer une grande tribulation à ceux qui commettent adultère avec elle, à moins qu’ils ne se repentent de leurs œuvres.</p><cite class="verse__ref">Apocalypse 2.22 · NEG</cite></figure><figure class="verse"><p class="verse__text">Je frapperai de mort ses enfants; et toutes les Eglises connaîtront que je suis celui qui sonde les reins et les cœurs, et je rendrai à chacun de vous selon ses œuvres.</p><cite class="verse__ref">Apocalypse 2.23 · NEG</cite></figure><figure class="verse"><p class="verse__text">A vous, à tous les autres de Thyatire, qui ne reçoivent pas cette doctrine, et qui n’ont pas connu les profondeurs de Satan, comme ils les appellent, je vous dis: Je ne mets pas sur vous d’autre fardeau;</p><cite class="verse__ref">Apocalypse 2.24 · NEG</cite></figure><figure class="verse"><p class="verse__text">seulement, ce que vous avez, retenez-le jusqu’à ce que je vienne.</p><cite class="verse__ref">Apocalypse 2.25 · NEG</cite></figure><figure class="verse"><p class="verse__text">A celui qui vaincra, et qui gardera jusqu’à la fin mes œuvres, je donnerai autorité sur les nations.</p><cite class="verse__ref">Apocalypse 2.26 · NEG</cite></figure><figure class="verse"><p class="verse__text">Il les paîtra avec une verge de fer, comme on brise les vases d’argile, ainsi que moi-même j’en ai reçu le pouvoir de mon Père.</p><cite class="verse__ref">Apocalypse 2.27 · NEG</cite></figure><figure class="verse"><p class="verse__text">Et je lui donnerai l’étoile du matin.</p><cite class="verse__ref">Apocalypse 2.28 · NEG</cite></figure><figure class="verse"><p class="verse__text">Que celui qui a des oreilles entende ce que l’Esprit dit aux Eglises.</p><cite class="verse__ref">Apocalypse 2.29 · NEG</cite></figure></div></aside><div class="grille__texte"><div class="body"><p>Le genre littéraire est celui de la lettre prophétique et pastorale dictée par le Seigneur ressuscité à son apôtre pour des assemblées locales historiques. MacArthur montre que chaque lettre suit un schéma régulier en sept éléments : la présentation du correspondant (reprise des traits de Christ au chapitre 1, adaptée à l'état précis de l'assemblée), l'adresse à l'Église dans sa ville, l'éloge (« Je connais tes œuvres »), le reproche (absent pour Smyrne), l'exhortation ou l'avertissement, l'appel à écouter ce que l'Esprit dit aux Églises et la promesse finale au vainqueur (66-⁠6 à 66-⁠10). La formule récurrente « aux Eglises » au pluriel montre que ces lettres, tout en s'adressant d'abord à des assemblées réelles de la fin du premier siècle, représentent aussi des types permanents d'Églises à toutes les époques (66-⁠6, 66-⁠9).</p><p>Sur l'ensemble des chapitres 2 et 3, MacArthur relève un mouvement net : seules deux Églises ne reçoivent aucun reproche (Smyrne ici et Philadelphie au chapitre 3), tandis que les cinq autres tracent une pente descendante de déclin spirituel (66-⁠9, 66-⁠15). Le chapitre 2 en présente les trois premiers paliers : Éphèse garde la saine doctrine mais abandonne son premier amour; Pergame tolère des enseignements compromettants; Thyatire laisse l'immoralité et l'idolâtrie corrompre l'intérieur même de l'Église. Cette progression prépare directement la mort spirituelle de Sardes et l'apostasie de Laodicée au chapitre 3.</p></div></div></div>
-</article>
-<div class="divider" aria-hidden="true"><span>◆</span></div>
-<article class="section reveal" id="arriere-plan">
-<header class="sec-head"><p class="kicker">Monde du texte</p><h2 class="sec-title">Arrière-plan historique et culturel</h2><p class="ref">Apocalypse 2</p></header>
-<div class="grille"><div class="grille__texte"><p class="lead">Les quatre Églises d'Apocalypse 2 jalonnent la première moitié de la route postale de la province romaine d'Asie, vers 94-⁠96 apr. J.-C., sous le règne de Domitien (66-⁠4, 66-⁠7). Éphèse, située à une soixantaine de milles de Patmos, était un grand port commercial sur le fleuve Caystre (dont l'envasement finirait par faire disparaître la ville), carrefour de quatre grandes routes, ville libre célébrée pour ses jeux et surtout dominée par le temple d'Artémis (Diane), merveille du monde antique faisant office de banque, d'asile pour criminels et de centre de prostitution rituelle; MacArthur cite le philosophe Héraclite déplorant la corruption morale de la cité (66-⁠6). Après le ministère d'Aquilas, de Priscille et d'Apollos, Paul y avait enseigné trois ans (Actes 18-⁠20), suivi par Timothée, Tychique et l'apôtre Jean lui-même (66-⁠6).</p><div class="body"><p>Plus au nord, Smyrne, la « couronne de l’Asie », reconstruite vers 290 av. J.-C. et toujours habitée aujourd'hui sous le nom d'Izmir, se distinguait par sa loyauté fervente envers Rome : elle avait érigé un temple à la déesse Roma dès 195 av. J.-C., et le culte annuel à César y exposait les chrétiens fidèles à la spoliation, à la calomnie d'une synagogue juive hostile et à la mort, comme le rappellera plus tard le martyre de Polycarpe vers 155-⁠156 apr. J.-C. (66-⁠7). Pergame (aujourd'hui Bergama), capitale politique de la province pendant deux cent cinquante à trois cents ans, célèbre pour sa bibliothèque de deux cent mille volumes et la fabrication du parchemin, abritait le premier temple dédié à César en Asie, un autel colossal dédié à Zeus sur son acropole et le grand sanctuaire du dieu-serpent guérisseur Asclépios, lié à l'école médicale illustrée par Galien (66-⁠8).</p><p>Enfin, Thyatire, devenue romaine en 190 av. J.-C., était la plus petite des sept villes mais reçoit la lettre la plus longue. Ancien poste militaire avancé protégeant l'accès vers Pergame, souvent détruit et rebâti, elle était devenue un centre commercial florissant structuré autour de guildes professionnelles (laine, teinture pourpre de racine de garance et de coquillages, dont la marchande Lydie d'Actes 16.14-⁠15 était originaire), tandis qu'on y vénérait Apollon et qu'y siégeait l'oracle sibyllin de Sambathè (66-⁠9). Cette économie corporatiste plaçait les croyants devant une pression sociale constante pour participer aux repas sacrificiels et aux mœurs païennes des guildes.</p></div></div><aside class="grille__marge"><p class="marge__titre">Trois détails échappent au lecteur moderne.</p><ul class="points"><li><b>Le « trône de Satan » à Pergame.</b> Dans le sermon 66-⁠8, MacArthur relie cette désignation (2.13) à la concentration exceptionnelle de cultes païens et impériaux à Pergame : premier temple à César en Asie, autel monumental de Zeus dominant la cité en forme de trône et temple d'Asclépios où les malades dormaient au sol parmi des serpents inoffensifs censés transmettre une guérison. Il y voit le quartier général terrestre de Satan en Asie Mineure, d'où le climat hostile qui coûta la vie à Antipas.</li><li><b>Les guildes commerciales de Thyatire.</b> Thyatire comptait de nombreuses guildes d'artisans (laine, tissage et teinturerie pourpre), chacune placée sous une divinité tutélaire dont les banquets mêlaient viandes sacrifiées aux idoles et débauche sexuelle (66-⁠9). Refuser d'y participer exposait un chrétien à l'exclusion économique, ce qui donne toute sa portée concrète à l'influence séductrice de « Jézabel » en 2.20.</li><li><b>La manne cachée et le caillou blanc.</b> La « manne cachée » (2.17) renvoie à la manne déposée dans l'arche en Exode 16.33 et désigne Christ, le pain vivant descendu du ciel (Jean 6.51) (66-⁠8). Pour le « caillou blanc », MacArthur passe en revue plusieurs usages anciens (dont l'Urim et le Thummim ou un diamant) et retient la pierre blanche remise au vainqueur comme laissez-passer d'entrée au festin, figurant l'admission personnelle du croyant au banquet céleste avec un nom nouveau connu de lui seul (66-⁠8).</li></ul></aside></div>
-</article>
-<div class="divider" aria-hidden="true"><span>◆</span></div>
-<article class="section reveal" id="texte">
-<header class="sec-head"><p class="kicker">Établir le texte</p><h2 class="sec-title">État du texte</h2><p class="ref">Apocalypse 2</p></header>
-<div class="grille grille--apparat"><div class="grille__tete"><p class="lead">Les variantes qui touchent le sens, la leçon que suit la NEG79 et leur portée, puis les témoins consultés et la numérotation.</p></div><div class="grille__texte"><h3 class="marge__titre">Variantes</h3><section class="variante"><h4 class="variante__ref">Apocalypse 2.20</h4><dl class="rangs"><div><dt class="mot__label">Leçons</dt><dd><i>tēn gynaika Iezabel</i> (« la femme Jézabel », SBLGNT, Westcott et Hort, Tregelles, NA28, Nestle 1904, Textus Receptus) ou <i>tēn gynaika sou Iezabel</i> (« ta femme Jézabel », texte byzantin 2005).</dd></div><div><dt class="mot__label">NEG79</dt><dd>« la femme Jézabel » : la NEG79 suit la leçon sans pronom possessif, rejointe par la LSG, la S21, la Darby et la NBS.</dd></div><div><dt class="mot__label">Portée</dt><dd class="rangs__portee">L'ajout byzantin <i>sou</i> ferait de la fausse prophétesse l'épouse du pasteur ou messager de Thyatire; la leçon courte, suivie par MacArthur (66-⁠9), la présente simplement comme une femme influente tolérée dans l'assemblée.</dd></div></dl></section><section class="variante"><h4 class="variante__ref">Apocalypse 2.5, 2.9, 2.13 et 2.17</h4><dl class="rangs"><div><dt class="mot__label">Leçons</dt><dd>Quatre ajouts du texte byzantin (et repris tous les quatre dans le Textus Receptus, avec <i>tachei</i> chez Stephanus en 2.5 et <i>phagein apo</i> en 2.17) sont absents du SBLGNT, de Westcott et Hort, de Tregelles et de NA28 : <i>tachy</i> (« bientôt ») en 2.5; <i>ta erga kai</i> (« tes œuvres et ») en 2.9; <i>ta erga sou kai</i> (« tes œuvres et ») en 2.13; <i>phagein</i> (« à manger ») en 2.17.</dd></div><div><dt class="mot__label">NEG79</dt><dd>Suit la leçon courte aux quatre versets (avec la LSG, la Darby et la NBS), tandis que la S21 signale les quatre ajouts entre crochets critiques : « [bientôt] » (2.5), « [tes œuvres] » (2.9), « [tes œuvres et] » (2.13) et « [à manger] » (2.17).</dd></div><div><dt class="mot__label">Portée</dt><dd class="rangs__portee">MacArthur mentionne explicitement la variante « tes œuvres » en 2.9 tout en suivant la leçon courte (66-⁠7). Ces harmonisations avec le formulaire des autres lettres n'altèrent pas la portée théologique des quatre versets.</dd></div></dl></section><section class="variante"><h4 class="variante__ref">Apocalypse 2.27</h4><dl class="rangs"><div><dt class="mot__label">Leçons</dt><dd><i>syntribetai</i> (présent passif, « sont brisés », SBLGNT, Westcott et Hort, Tregelles, NA28, Textus Receptus) ou <i>syntribēsetai</i> (futur passif, « seront brisés », texte byzantin 2005).</dd></div><div><dt class="mot__label">NEG79</dt><dd>« comme on brise les vases d’argile » (présent à valeur générale, rejoint par la LSG, la S21, la Darby et la NBS).</dd></div><div><dt class="mot__label">Portée</dt><dd class="rangs__portee">Simple harmonisation du temps verbal avec le futur du Psaume 2.9 dans la tradition byzantine : aucun effet sur l'interprétation.</dd></div></dl></section></div><div class="grille__marge"><h3 class="marge__titre">Témoins consultés</h3><ul class="temoins" role="list"><li>grec : SBLGNT et son apparat (comparant Westcott et Hort, Tregelles, NA28 et le texte byzantin de Robinson et Pierpont), lus sur les vingt-neuf versets</li><li>éditions grecques Nestle 1904, texte byzantin 2005 et Textus Receptus (Scrivener 1894 et Stephanus 1550) vérifiées aux versets à variantes</li><li>cinq versions françaises (NEG79, LSG, S21, Darby, NBS) lues verset par verset</li></ul><div class="encadre"><h3 class="marge__titre">Numérotation</h3><p>Écart sur la frontière entre 2.27 et 2.28 : la NEG79, la LSG, la S21, la Darby et la traduction anglaise suivie par MacArthur (NASB) placent « ainsi que moi-même j’en ai reçu le pouvoir de mon Père » à la fin du verset 27, alors que la NBS, le SBLGNT et Nestle 1904 placent cette proposition (<i>hōs kagō eilēpha para tou patros mou</i>) au début du verset 28. Les deux traditions comptent vingt-neuf versets au chapitre 2.</p></div></div></div>
-</article>
-<div class="divider" aria-hidden="true"><span>◆</span></div>
-<article class="section reveal" id="structure">
-<header class="sec-head"><p class="kicker">Lire le texte</p><h2 class="sec-title">Structure et grammaire</h2><p class="ref">Apocalypse 2</p></header>
-<div class="grille grille--apparat"><div class="grille__tete"><p class="lead">Le plan de la péricope, appuyé sur les marqueurs du texte, puis les observations grammaticales qui portent le sens.</p></div><div class="grille__texte"><h3 class="marge__titre">Plan de la péricope</h3><ol class="plan" role="list"><li><p class="plan__ref"><span>Apocalypse</span> <span>2.1-⁠7</span></p><div class="plan__corps"><p class="plan__titre">Lettre à l'Église d'Éphèse : orthodoxie vigilante, abandon du premier amour et appel au retour</p><p class="plan__marqueur"><span class="mot__label">Marqueur</span> la formule d'ouverture <i>Tō angelō tēs en Ephesō ekklēsias grapson</i> (2.1), le contraste <i>alla echō kata sou</i> (2.4) et la clausule « Que celui qui a des oreilles entende » suivie de la promesse au vainqueur (2.7).</p></div></li><li><p class="plan__ref"><span>Apocalypse</span> <span>2.8-⁠11</span></p><div class="plan__corps"><p class="plan__titre">Lettre à l'Église de Smyrne : souffrance, pauvreté matérielle, calomnie et exhortation sans reproche</p><p class="plan__marqueur"><span class="mot__label">Marqueur</span> l'adresse à Smyrne (2.8), l'absence totale de reproche remplacée par l'impératif <i>Mēden phobou</i> (2.10) et la promesse contre la seconde mort (2.11).</p></div></li><li><p class="plan__ref"><span>Apocalypse</span> <span>2.12-⁠17</span></p><div class="plan__corps"><p class="plan__titre">Lettre à l'Église de Pergame : courage près du trône de Satan mais tolérance de doctrines séductrices</p><p class="plan__marqueur"><span class="mot__label">Marqueur</span> la présentation menaçante à l'épée aiguë (2.12), le reproche <i>all’ echō kata sou oliga</i> visant Balaam et les Nicolaïtes (2.14-⁠15) et la promesse de la manne cachée et du caillou blanc (2.17).</p></div></li><li><p class="plan__ref"><span>Apocalypse</span> <span>2.18-⁠29</span></p><div class="plan__corps"><p class="plan__titre">Lettre à l'Église de Thyatire : œuvres croissantes mais tolérance de Jézabel, jugement annoncé et promesse de règne</p><p class="plan__marqueur"><span class="mot__label">Marqueur</span> le titre unique « le Fils de Dieu » (2.18), le jugement prononcé sur Jézabel et ses partisans (2.20-⁠23), l'adresse au reste fidèle <i>hymin de legō tois loipois</i> (2.24) et la double promesse du règne sur les nations et de l'étoile du matin (2.26-⁠28).</p></div></li></ol></div><div class="grille__marge"><h3 class="marge__titre">Observations grammaticales</h3><dl class="observations"><div><dt>Apocalypse 2.4-⁠5</dt><dd>Au verset 4, l'aoriste <i>aphēkes</i> (« tu as abandonné ») constate le décrochage de l'amour premier. Au verset 5, l'ordre de redressement combine un impératif présent, <i>mnēmoneue</i> (« souviens-toi »), avec deux impératifs aoristes, <i>metanoēson</i> (« repens-toi ») et <i>poiēson</i> (« pratique »), suivis du présent d'imminence <i>erchomai</i> (« je viens ») exprimant la certitude du jugement si l'assemblée reste sourde.</dd></div><div><dt>Apocalypse 2.10</dt><dd>L'expression <i>ton stephanon tēs zōēs</i> (« la couronne de vie ») emploie un génitif épexégétique : la couronne qui consiste en la vie éternelle elle-même (Thayer; 66-⁠7). L'impératif présent <i>ginou pistos</i> (« sois fidèle ») appelle à demeurer fidèle jusqu'à la mort, sans faire de cette fidélité un mérite qui achèterait la vie.</dd></div><div><dt>Apocalypse 2.11</dt><dd>La promesse <i>ou mē adikēthē ek tou thanatou tou deuterou</i> (« n’aura pas à souffrir la seconde mort ») recourt à la double négation emphatique <i>ou mē</i> suivie du subjonctif aoriste passif, la forme la plus catégorique d'exclusion en grec néotestamentaire.</dd></div><div><dt>Apocalypse 2.13</dt><dd>Le verbe <i>katoikeis</i> (« tu demeures ») exprime une installation durable, non un séjour passager, là même où se trouve le trône de Satan. L'association du présent <i>krateis</i> (« tu retiens ») et de l'aoriste <i>ouk ērnēsō</i> (« tu n’as pas renié ») réunit la tenue présente de l'Église et sa fidélité éprouvée lors de la mort d'Antipas (66-⁠8).</dd></div><div><dt>Apocalypse 2.26-⁠27</dt><dd>Les deux participes présents substantivés <i>ho nikōn kai ho tērōn</i> (« celui qui vaincra, et qui gardera jusqu’à la fin mes œuvres ») qualifient un même sujet par sa persévérance caractéristique. Au verset 27, le futur <i>poimanei</i> reprend le verbe de la Septante en Psaume 2.9 (<i>poimaneis</i>) en le mettant à la troisième personne pour associer le vainqueur à l'autorité que Christ a déjà reçue du Père (parfait <i>eilēpha</i>, possession acquise et durable).</dd></div></dl></div></div>
-</article>
-<div class="divider" aria-hidden="true"><span>◆</span></div>
-<article class="section reveal" id="mots-cles">
-<header class="sec-head"><p class="kicker">Vocabulaire</p><h2 class="sec-title">Étude des mots-clés</h2><p class="ref">Cinq mots-clés</p></header>
-<p class="lead">Cinq mots portent le poids théologique du passage. Le sens vient du lexique; les versions montrent des rendus, non le sens.</p><nav class="mots-index" aria-label="Mots étudiés"><a href="#mot-1">repens-toi</a><a href="#mot-2">vaincra</a><a href="#mot-3">couronne</a><a href="#mot-4">témoin</a><a href="#mot-5">paîtra</a></nav><p class="mots-legende">Traductions comparées : en relief, les versions qui s'écartent de la NEG79.</p><div class="mots-cartes"><article class="mot" id="mot-1"><header class="mot__tete"><h3 class="mot__fr">repens-toi</h3><p class="mot__translit">metanoēson (metanoeō)</p></header><p class="mot__sens"><span class="mot__label">Sens littéral</span>changer de pensée, se repentir</p><p class="mot__champ"><span class="mot__label">Lexique · Thayer</span>Thayer définit <i>metanoeō</i> comme « changer de pensée », et dans l'usage moral du Nouveau Testament « se repentir avec regret de ses péchés et amender sa conduite en les prenant en horreur » (trad.), en notant son emploi répété dans les appels d'Apocalypse 2 et 3 (2.5, 16, 21; 3.3, 19). Le verbe implique donc à la fois le jugement lucide sur la faute et le changement concret de direction.<span class="mot__label" style="margin-top:.9rem">Lecture retenue</span>MacArthur insère cet impératif au centre d'une démarche en trois temps adressée à Éphèse : se souvenir de la hauteur d'où l'on est tombé, se repentir (se détourner du péché et du refroidissement) et pratiquer de nouveau les premières œuvres (66-⁠6). Le lexique et l'exposition concordent pleinement.</p><ul class="mot__trad" aria-label="Traductions comparées"><li><b>S21</b> repens-toi</li><li><b>NEG79</b> repens-toi</li><li><b>Darby</b> repens-toi</li><li><b>LSG</b> repens-toi</li><li class="ecart"><b>NBS</b> change radicalement</li></ul></article><article class="mot" id="mot-2"><header class="mot__tete"><h3 class="mot__fr">vaincra</h3><p class="mot__translit">nikōnti (nikaō)</p></header><p class="mot__sens"><span class="mot__label">Sens littéral</span>vaincre, remporter la victoire</p><p class="mot__champ"><span class="mot__label">Lexique · Thayer</span>Thayer définit <i>nikaō</i> comme « conquérir, vaincre, l’emporter » et, dans les lettres d'Apocalypse 2 et 3 (2.7, 11, 17, 26; 3.5, 12, 21), « conserver intacte sa foi jusqu’à la mort face aux puissances hostiles, aux tentations et aux persécutions » (trad.). Le lexique montre que la victoire porte sur la persévérance dans la foi, sans trancher seul si tous les croyants y sont inclus.<span class="mot__label" style="margin-top:.9rem">Lecture retenue</span>En s'appuyant sur le parallèle johannique direct de 1 Jean 5.4-⁠5 (« Qui est celui qui a triomphé du monde, sinon celui qui croit que Jésus est le Fils de Dieu? ») et sur l'opposition d'Apocalypse 21.7-⁠8 entre le vainqueur et les incrédules, MacArthur affirme que le « vainqueur » désigne tout vrai chrétien né de Dieu, dont la foi véritable triomphe du monde (66-⁠6, 66-⁠10). C'est une décision d'interprétation solidement appuyée sur le corpus de Jean.</p><ul class="mot__trad" aria-label="Traductions comparées"><li class="ecart"><b>S21</b> Au vainqueur</li><li><b>NEG79</b> A celui qui vaincra</li><li class="ecart"><b>Darby</b> À celui qui vaincra</li><li class="ecart"><b>LSG</b> À celui qui vaincra</li><li class="ecart"><b>NBS</b> Au vainqueur</li></ul></article><article class="mot" id="mot-3"><header class="mot__tete"><h3 class="mot__fr">couronne</h3><p class="mot__translit">stephanon (stephanos)</p></header><p class="mot__sens"><span class="mot__label">Sens littéral</span>couronne; guirlande du vainqueur</p><p class="mot__champ"><span class="mot__label">Lexique · Thayer</span>Thayer donne deux sens principaux : au propre, la couronne portée comme marque d'un rang royal ou élevé ainsi que la guirlande remise en prix aux vainqueurs des jeux publics; au figuré, la bénédiction éternelle donnée comme prix aux serviteurs fidèles de Dieu et de Christ, en classant Apocalypse 2.10 avec Jacques 1.12 comme un génitif épexégétique (« la couronne qui est la vie »). Thayer signale toutefois que des passages de la Septante empêchent de durcir la distinction entre <i>stephanos</i> et <i>diadēma</i>.<span class="mot__label" style="margin-top:.9rem">Lecture retenue</span>MacArthur suit exactement le sens épexégétique reconnu par Thayer : la « couronne de vie » n'est pas un objet matériel posé sur la tête, mais la vie éternelle elle-même comme aboutissement et récompense promise au croyant dont la foi véritable demeure fidèle jusqu'à la mort (66-⁠7). Le lexique et la lecture concordent.</p><ul class="mot__trad" aria-label="Traductions comparées"><li><b>S21</b> couronne</li><li><b>NEG79</b> couronne</li><li><b>Darby</b> couronne</li><li><b>LSG</b> couronne</li><li><b>NBS</b> couronne</li></ul></article><article class="mot" id="mot-4"><header class="mot__tete"><h3 class="mot__fr">témoin</h3><p class="mot__translit">martys</p></header><p class="mot__sens"><span class="mot__label">Sens littéral</span>témoin attestant un fait ou une vérité</p><p class="mot__champ"><span class="mot__label">Lexique · Thayer</span>Thayer distingue le témoin en justice ou en histoire, le témoin qui proclame ce qu'il a vu et appris de l'Évangile, et spécialement ceux qui, à l'exemple de Christ, ont attesté la vérité de leur confession au prix de leur vie : il cite explicitement Antipas en Apocalypse 2.13 aux côtés d'Étienne (Actes 22.20) et des témoins d'Apocalypse 17.6.<span class="mot__label" style="margin-top:.9rem">Lecture retenue</span>MacArthur souligne qu'Antipas reçoit le même titre de « témoin fidèle » attribué à Jésus en 1.5 et marque l'évolution historique par laquelle le mot « témoin » en est venu à désigner le martyr qui scelle son témoignage de son sang (66-⁠8). Le lexique et la lecture concordent.</p><ul class="mot__trad" aria-label="Traductions comparées"><li><b>S21</b> témoin</li><li><b>NEG79</b> témoin</li><li><b>Darby</b> témoin</li><li><b>LSG</b> témoin</li><li><b>NBS</b> témoin</li></ul></article><article class="mot" id="mot-5"><header class="mot__tete"><h3 class="mot__fr">paîtra</h3><p class="mot__translit">poimanei (poimainō)</p></header><p class="mot__sens"><span class="mot__label">Sens littéral</span>faire paître, gouverner en berger</p><p class="mot__champ"><span class="mot__label">Lexique · Thayer</span>Thayer définit <i>poimainō</i> comme « faire paître un troupeau » et, au figuré, « gouverner, régir » (trad.), en citant Apocalypse 2.27, 12.5 et 19.15 parmi les emplois appliqués aux souverains. En contexte, l'écho à la Septante de Psaume 2.9 et l'image de la « verge de fer » confèrent au verbe la nuance d'une domination ferme qui brise toute rébellion.<span class="mot__label" style="margin-top:.9rem">Lecture retenue</span>MacArthur lit cette promesse comme la participation réelle des croyants vainqueurs à l'autorité royale et judiciaire de Christ sur les nations durant son royaume terrestre millénaire (66-⁠10). Le lexique fonde l'idée d'un gouvernement souverain ferme; son rattachement au règne millénaire terrestre relève d'une décision d'interprétation harmonisée avec Apocalypse 19.15 et 20.4-⁠6.</p><ul class="mot__trad" aria-label="Traductions comparées"><li class="ecart"><b>S21</b> dirigera</li><li><b>NEG79</b> paîtra</li><li><b>Darby</b> paîtra</li><li><b>LSG</b> paîtra</li><li class="ecart"><b>NBS</b> fera paître</li></ul></article></div>
-</article>
-<div class="divider" aria-hidden="true"><span>◆</span></div>
-<article class="section reveal" id="commentateurs">
-<header class="sec-head"><p class="kicker">Perspective MacArthur</p><h2 class="sec-title">Apports des commentateurs</h2><p class="ref">Apocalypse 2</p></header>
-<div class="grille"><div class="grille__tete"><p class="lead">Avec les quatre premières lettres d'Apocalypse 2, le Christ glorifié qui marche au milieu des chandeliers passe du portrait à l'examen concret de ses assemblées. Dans les sermons 66-⁠6 à 66-⁠10, John MacArthur montre que la santé d'une Église ne se mesure ni à son prestige ni à son activité extérieure, mais à son amour fidèle pour Christ, à sa tenue sous l'épreuve et à son refus de tout compromis avec l'erreur et le péché.</p></div><aside class="grille__marge grille__marge--collante"><nav class="sommaire" aria-label="Dans cette section"><p class="sommaire__titre">Dans cette section</p><ol><li><a href="#t1-apocalypse-2-1-7-ephese-l-orthodoxie-qui-perd-son-premier-amour"><span class="sommaire__ref">Apocalypse 2.1-⁠7</span><span class="sommaire__lib">Éphèse : l'orthodoxie qui perd son premier amour</span></a></li><li><a href="#t2-apocalypse-2-8-11-smyrne-la-purete-dans-la-souffrance"><span class="sommaire__ref">Apocalypse 2.8-⁠11</span><span class="sommaire__lib">Smyrne : la pureté dans la souffrance</span></a></li><li><a href="#t3-apocalypse-2-12-17-pergame-fidelite-publique-et-compromis-doctrinal"><span class="sommaire__ref">Apocalypse 2.12-⁠17</span><span class="sommaire__lib">Pergame : fidélité publique et compromis doctrinal</span></a></li><li><a href="#t4-apocalypse-2-18-29-thyatire-la-tolerance-du-peche-et-le-regne-promis"><span class="sommaire__ref">Apocalypse 2.18-⁠29</span><span class="sommaire__lib">Thyatire : la tolérance du péché et le règne promis</span></a></li></ol></nav><details class="sources"><summary><span class="sources__niveau">Niveau 1</span>Sources de l'exposition : cinq sermons Grace to You</summary><div class="sources__corps"><p>Niveau 1 : sermons Grace to You sur Apocalypse 2.1-⁠29 (66-⁠6 à 66-⁠10)</p><div class="table-wrap"><table class="mots"><thead><tr><th scope="col">Code</th><th scope="col">Sermon</th><th scope="col">Passage</th></tr></thead><tbody><tr><th scope="row"><span class="mot-fr">66-6</span></th><td><a href="https://www.gty.org/sermons/66-6" target="_blank" rel="noopener">Ephesus: When Love Grows Cold</a></td><td>Ap 2.1-⁠7</td></tr><tr><th scope="row"><span class="mot-fr">66-7</span></th><td><a href="https://www.gty.org/sermons/66-7" target="_blank" rel="noopener">Smyrna: The Suffering Church</a></td><td>Ap 2.8-⁠11</td></tr><tr><th scope="row"><span class="mot-fr">66-8</span></th><td><a href="https://www.gty.org/sermons/66-8" target="_blank" rel="noopener">Pergamos: The Church at Satan's Throne</a></td><td>Ap 2.12-⁠17</td></tr><tr><th scope="row"><span class="mot-fr">66-9</span></th><td><a href="https://www.gty.org/sermons/66-9" target="_blank" rel="noopener">Thyatira: The Church That Tolerates Sin, Part 1</a></td><td>Ap 2.18-⁠20</td></tr><tr><th scope="row"><span class="mot-fr">66-10</span></th><td><a href="https://www.gty.org/sermons/66-10" target="_blank" rel="noopener">Thyatira: The Church That Tolerates Sin Part 2</a></td><td>Ap 2.18-⁠29</td></tr></tbody></table></div></div></details></aside><div class="grille__texte"><div class="body"><h3 class="intertitre" id="t1-apocalypse-2-1-7-ephese-l-orthodoxie-qui-perd-son-premier-amour"><span class="intertitre__ref">Apocalypse 2.1-⁠7</span>Éphèse : l'orthodoxie qui perd son premier amour</h3><p>Le sermon 66-⁠6 rappelle d'abord que l'amour pour Christ est au cœur même du salut (Matthieu 10.37-⁠38; 1 Corinthiens 16.22), mais qu'il peut se refroidir. Christ loue Éphèse pour son travail pénible jusqu'à la sueur (<i>kopos</i>), sa persévérance (<i>hypomonē</i>), sa discipline refusant les méchants, son discernement doctrinal qui éprouve les faux apôtres, son endurance sans lassitude pour son nom et sa haine des œuvres des Nicolaïtes (secte libertine que MacArthur rapproche, par le sens des noms, de Balaam et relie selon Irénée et Clément d'Alexandrie à une indulgence sensuelle abusive). Pourtant, l'Église a « abandonné » son premier amour (2.4), réduisant sa fidélité à une orthodoxie froide. Le remède tient en trois ordres (2.5) : se souvenir de la ferveur passée, se repentir et pratiquer les premières œuvres, sous peine de voir son chandelier retiré, jugement historiquement accompli puisque l'Église d'Éphèse s'est éteinte. Au vainqueur (tout vrai croyant selon 1 Jean 5.4-⁠5), Christ promet l'accès à l'arbre de vie dans le paradis de Dieu, c'est-à-dire la vie éternelle dans la présence divine (66-⁠6).</p><h3 class="intertitre" id="t2-apocalypse-2-8-11-smyrne-la-purete-dans-la-souffrance"><span class="intertitre__ref">Apocalypse 2.8-⁠11</span>Smyrne : la pureté dans la souffrance</h3><p>À l'assemblée de Smyrne (dont le nom évoque la myrrhe, résine aromatique qui dégage son parfum lorsqu'elle est broyée), le Seigneur n'adresse aucun reproche (66-⁠7). Il se présente comme « le premier et le dernier, celui qui était mort, et qui est revenu à la vie » (2.8), rassurant par sa propre victoire sur la mort des croyants menacés du martyre. Il connaît intimement (<i>oida</i>) leur tribulation écrasante (<i>thlipsis</i>), leur pauvreté absolue (MacArthur oppose <i>ptōchos</i>, le dénuement total de croyants souvent esclaves ou spoliés, à <i>penēs</i>, qui pourvoit au strict nécessaire), tout en les déclarant spirituellement riches, ainsi que les calomnies (<i>blasphēmia</i>) de Juifs incrédules appelés « synagogue de Satan » (2.9; Jean 8.44; Romains 2.28-⁠29). Il leur ordonne de ne pas craindre : le diable jettera certains en prison sous le contrôle souverain de Dieu pour éprouver et démontrer l'indestructibilité de leur foi (comme pour Job), pendant « dix jours », que MacArthur lit littéralement comme un emprisonnement bref et borné par Dieu (66-⁠7). À la fidélité jusqu'à la mort répondent la couronne qui est la vie éternelle et l'assurance absolue d'échapper à la seconde mort (2.10-⁠11).</p><h3 class="intertitre" id="t3-apocalypse-2-12-17-pergame-fidelite-publique-et-compromis-doctrinal"><span class="intertitre__ref">Apocalypse 2.12-⁠17</span>Pergame : fidélité publique et compromis doctrinal</h3><p>Pour la première fois, Christ s'introduit par un trait judiciaire menaçant : « celui qui a l’épée aiguë, à deux tranchants » (2.12; 1.16) (66-⁠8). Il loue Pergame de tenir ferme son nom et sa foi tout en demeurant en permanence près du « trône de Satan », même lorsque Antipas, son « témoin fidèle » (que la tradition ancienne dit brûlé dans un taureau d'airain), fut mis à mort (2.13). Mais la pression du monde a fait brèche par l'intérieur : l'Église tolère des partisans de la doctrine de Balaam (Nombres 22-⁠25, entraînant Israël dans les festins idolâtres et l'immoralité) et de celle des Nicolaïtes, qui transforment la grâce en licence (2.14-⁠15). Si elle ne se repent pas, Christ viendra combattre ces faux docteurs par l'épée de sa bouche, en écho à l'ange de l'Éternel tirant l'épée contre Balaam en Nombres 22 (66-⁠8). Au vainqueur sont promis la manne cachée (Christ, pain de vie, Jean 6.51), le caillou blanc (laissez-passer d'admission au banquet céleste) et un nom nouveau intime connu du seul bénéficiaire (2.17).</p><h3 class="intertitre" id="t4-apocalypse-2-18-29-thyatire-la-tolerance-du-peche-et-le-regne-promis"><span class="intertitre__ref">Apocalypse 2.18-⁠29</span>Thyatire : la tolérance du péché et le règne promis</h3><p>Dans 66-⁠9 et 66-⁠10, MacArthur souligne l'unique emploi du titre « le Fils de Dieu » dans toute l'Apocalypse (2.18), remplaçant le compatissant « fils d’homme » de 1.13 pour annoncer un jugement sévère : ses yeux de flamme sondent tout et ses pieds d'airain ardent foulent le péché. À l'inverse d'Éphèse, Thyatire croît dans l'amour, la foi, le service et la persévérance (2.19), mais au prix de la vérité et de la sainteté : elle tolère « Jézabel » (nom symbolique repris de la reine idolâtre d'Israël), une femme qui s'arroge un rôle de prophétesse et d'enseignante dans l'assemblée (en contravention avec l'interdiction biblique faite aux femmes d'enseigner et de prêcher dans l'Église) et séduit de vrais serviteurs de Christ vers la débauche et les repas idolâtres des guildes, sous couvert de dualisme ou de grâce pervertie (2.20) (66-⁠9). Le délai de repentance qu'il lui avait accordé (<i>edōka</i>, passé) ayant expiré sans fruit (2.21), Christ la jette sur un lit (MacArthur note que « de maladie » est suppléé en traduction et y voit un lit de mort et de jugement), frappe ses complices d'une « grande tribulation » (châtiment divin sévère selon Hébreux 12, distinct de la Grande Tribulation eschatologique, pouvant aller jusqu'à la mort physique selon 1 Jean 5.16) et fait périr ses « enfants » (les disciples qui propagent son hérésie) afin que toutes les Églises sachent qu'il sonde les reins et les cœurs (Jérémie 17.10) et rend à chacun selon ses œuvres (2.22-⁠23) (66-⁠10). Au reste fidèle qui n'a pas connu « les profondeurs de Satan, comme ils les appellent » (slogan vantard des libertins), Christ n'impose aucun autre fardeau que de tenir ferme (<i>kratēsate</i>) jusqu'à son retour (2.24-⁠25). Le vainqueur qui garde ses œuvres jusqu'à la fin recevra deux dons : l'autorité de paître les nations avec une verge de fer dans le royaume terrestre millénaire (Psaume 2.7-⁠9) et « l’étoile du matin », qui est Jésus-Christ lui-même (22.16) (2.26-⁠28) (66-⁠10).</p></div><p class="marge__titre">Indices du texte</p><ul class="points"><li><b>Apocalypse 2.2-⁠5.</b> L'éloge détaillé des œuvres, de la persévérance et du discernement doctrinal d'Éphèse précède immédiatement le « Mais ce que j’ai contre toi » du verset 4 : le texte montre que l'exactitude doctrinale ne compense jamais l'abandon du premier amour.</li><li><b>Apocalypse 2.8-⁠10.</b> La lettre à Smyrne ne contient aucun reproche et encadre l'annonce de la prison par « Ne crains pas » et « Sois fidèle jusqu’à la mort, et je te donnerai la couronne de vie » : l'épreuve y est bornée (« dix jours ») et ordonnée à la preuve de la foi.</li><li><b>Apocalypse 2.13-⁠16.</b> À Pergame, la fidélité passée devant le martyre d'Antipas n'empêche pas le reproche ciblé : « tu as là des gens attachés à la doctrine de Balaam » (2.14) et « tu as des gens attachés pareillement à la doctrine des Nicolaïtes » (2.15), tolérance interne d'erreurs morales qui appelle l'épée de Christ.</li><li><b>Apocalypse 2.19-⁠20.</b> Thyatire présente le symétrique exact d'Éphèse : ses dernières œuvres surpassent les premières dans l'amour et le service (2.19), mais le verset 20 dénonce aussitôt « tu laisses la femme Jézabel [...] enseigner et séduire mes serviteurs ».</li><li><b>Apocalypse 2.23.</b> Le Seigneur revendique explicitement la parole réservée à l'Éternel en Jérémie 17.10 (« je suis celui qui sonde les reins et les cœurs ») pour fonder la justice de son jugement devant « toutes les Eglises ».</li><li><b>Apocalypse 2.7, 11, 17, 29.</b> La formule invariable « Que celui qui a des oreilles entende ce que l’Esprit dit aux Eglises » élargit chaque diagnostic particulier à l'ensemble des assemblées et associe directement la voix du Christ glorifié à celle de l'Esprit.</li></ul></div></div>
-</article>
-<div class="divider" aria-hidden="true"><span>◆</span></div>
-<article class="section reveal" id="renvois">
-<header class="sec-head"><p class="kicker">Échos bibliques</p><h2 class="sec-title">Renvois et passages parallèles</h2><p class="ref">Huit passages</p></header>
-<p class="lead">Huit passages éclairent le texte.</p><div class="renvois"><article class="renvoi"><div class="renvoi__head"><span class="renvoi__ref">Actes 20.28-⁠31</span><span class="renvoi__tag">Lien thématique</span></div><p class="renvoi__desc">Paul avait averti les anciens d'Éphèse qu'après son départ s'introduiraient des « loups cruels » et des hommes enseignant « des choses pernicieuses » (NEG79). Quarante ans plus tard, Éphèse a retenu cette vigilance doctrinale (2.2), mais a laissé refroidir son premier amour (2.4) (66-⁠6).</p></article><article class="renvoi"><div class="renvoi__head"><span class="renvoi__ref">Genèse 2.9 et 3.22-⁠24</span><span class="renvoi__tag">Arrière-plan AT</span></div><p class="renvoi__desc">L'arbre de la vie planté « au milieu du jardin » d'Éden et devenu inaccessible après la chute (NEG79) est promis de nouveau au vainqueur en Apocalypse 2.7 (« dans le paradis de Dieu ») avant sa pleine restauration en Apocalypse 22.2 (66-⁠6).</p></article><article class="renvoi"><div class="renvoi__head"><span class="renvoi__ref">1 Jean 5.4-⁠5</span><span class="renvoi__tag">Parallèle direct</span></div><p class="renvoi__desc">« Qui est celui qui a triomphé du monde, sinon celui qui croit que Jésus est le Fils de Dieu? » (NEG79). Ce parallèle johannique fondamental fonde l'identification par MacArthur du « vainqueur » des sept lettres à tout véritable croyant (66-⁠6, 66-⁠10).</p></article><article class="renvoi"><div class="renvoi__head"><span class="renvoi__ref">Jacques 1.12</span><span class="renvoi__tag">Parallèle direct</span></div><p class="renvoi__desc">« Heureux l’homme qui supporte patiemment la tentation; car, après avoir été éprouvé, il recevra la couronne de vie » (NEG79). Thayer rapproche directement ce verset d'Apocalypse 2.10 pour le génitif épexégétique « couronne de vie ».</p></article><article class="renvoi"><div class="renvoi__head"><span class="renvoi__ref">Nombres 25.1-⁠2 et 31.16</span><span class="renvoi__tag">Arrière-plan AT</span></div><p class="renvoi__desc">Sur le conseil de Balaam, les filles de Moab avaient entraîné Israël dans la débauche et les sacrifices aux idoles à Sittim (NEG79). Apocalypse 2.14 reprend exactement ce double piège (viandes sacrifiées aux idoles et débauche) pour nommer le compromis toléré à Pergame (MacArthur renvoie à l'épisode de Nombres 22-⁠25 en 66-⁠8).</p></article><article class="renvoi"><div class="renvoi__head"><span class="renvoi__ref">1 Rois 16.30-⁠31 et 2 Rois 9.22</span><span class="renvoi__tag">Arrière-plan AT</span></div><p class="renvoi__desc">Jézabel, fille d'Ethbaal et épouse d'Achab, introduisit le culte de Baal en Israël et devint l'archétype des « prostitutions » et des « sortilèges » spirituels (NEG79), d'où le nom symbolique donné à la fausse prophétesse de Thyatire en Apocalypse 2.20 (66-⁠10).</p></article><article class="renvoi"><div class="renvoi__head"><span class="renvoi__ref">Jérémie 17.10</span><span class="renvoi__tag">Citation ou allusion</span></div><p class="renvoi__desc">« Moi, l’Eternel, j’éprouve le cœur, je sonde les reins, Pour rendre à chacun selon ses voies, Selon le fruit de ses œuvres » (NEG79). Apocalypse 2.23 reprend le sens du texte hébreu massorétique (comme la Septante, en inversant « reins et cœurs ») et l'attribue directement au Fils de Dieu (66-⁠10).</p></article><article class="renvoi"><div class="renvoi__head"><span class="renvoi__ref">Psaume 2.7-⁠9</span><span class="renvoi__tag">Citation ou allusion</span></div><p class="renvoi__desc">Là où le texte hébreu massorétique de Psaume 2.9 dit « Tu les briseras avec une verge de fer » (NEG79), Apocalypse 2.27 suit la Septante (<i>poimaneis autous en rhabdō sidēra</i>, « tu les paîtras avec une verge de fer ») en adaptant le verbe à la troisième personne (<i>poimanei</i>, « il les paîtra ») pour associer le vainqueur à l'autorité messianique du Fils sur les nations (66-⁠10).</p></article></div>
-</article>
-<div class="divider" aria-hidden="true"><span>◆</span></div>
-<article class="section reveal" id="themes">
-<header class="sec-head"><p class="kicker">Doctrine</p><h2 class="sec-title">Thèmes théologiques</h2><p class="ref">Quatre axes</p></header>
-<p class="lead">Pour chaque thème, ce que le texte affirme, puis ce qu'il demande à l'assemblée.</p><div class="themes"><section class="theme"><h3 class="theme__title">L'amour premier et le discernement doctrinal dans l'Église</h3><div class="theme__grid"><div class="theme__part"><p class="theme__label">Dans le texte</p><p>Christ loue Éphèse d'avoir éprouvé les faux apôtres et haï les œuvres des Nicolaïtes (2.2, 6), mais lui reproche d'avoir « abandonné ton premier amour » (2.4), tandis qu'il loue Thyatire pour son amour et son service croissants (2.19) mais lui reproche de laisser Jézabel enseigner et séduire ses serviteurs (2.20).</p></div><div class="theme__part"><p class="theme__label">Ancrage doctrinal</p><p>Ecclésiologie : marques d'une Église fidèle unissant amour pour Christ, vérité doctrinale et discipline (<i>Biblical Doctrine</i>), par rattachement; MacArthur montre qu'Éphèse et Thyatire incarnent deux déséquilibres opposés que Christ refuse également (66-⁠6, 66-⁠9).</p></div><div class="theme__part"><p class="theme__label">Révélation progressive</p><p>Déjà dans les prophètes (Jérémie 2.2) et dans l'enseignement de Jésus (Matthieu 22.37; Jean 14.21), la fidélité au Seigneur unit l'attachement du cœur et l'obéissance à la vérité; Paul avait prévenu les anciens d'Éphèse de ce double combat (Actes 20.28-⁠31).</p></div><div class="theme__part theme__part--app"><p class="theme__label">Pour votre assemblée</p><p>Votre assemblée penche-t-elle vers la rigueur froide d'Éphèse ou vers la bienveillance tolérante de Thyatire? Le chapitre montre que le Seigneur refuse autant la vérité sans amour que l'amour sans sainteté.</p></div></div></section><section class="theme"><h3 class="theme__title">La souffrance purificatrice et la promesse de la vie</h3><div class="theme__grid"><div class="theme__part"><p class="theme__label">Dans le texte</p><p>À Smyrne, Christ connaît « ton affliction et ta pauvreté (bien que tu sois riche) » (2.9), annonce une prison limitée à « dix jours » pour que les croyants soient éprouvés, puis promet : « Sois fidèle jusqu’à la mort, et je te donnerai la couronne de vie » (2.10), et « Celui qui vaincra n’aura pas à souffrir la seconde mort » (2.11).</p></div><div class="theme__part"><p class="theme__label">Ancrage doctrinal</p><p>Sotériologie et théologie propre : souveraineté providentielle de Dieu sur la persécution, persévérance des saints et assurance de la vie éternelle (<i>Biblical Doctrine</i>), par rattachement; MacArthur souligne que l'épreuve limite l'action de Satan et manifeste l'indestructibilité de la vraie foi (66-⁠7).</p></div><div class="theme__part"><p class="theme__label">Révélation progressive</p><p>Du livre de Job aux béatitudes de Jésus (Matthieu 5.10-⁠12) et à Jacques 1.12, la persécution purifie le peuple de Dieu et conduit à la vie qui triomphe de la seconde mort (Apocalypse 20.6, 14).</p></div><div class="theme__part theme__part--app"><p class="theme__label">Pour votre assemblée</p><p>Face à l'hostilité ou à la perte matérielle, votre assemblée doit mesurer sa richesse à l'aune du regard de Christ, non de son confort : même la prison et la mort restent sous la borne fixée par celui qui est revenu à la vie.</p></div></div></section><section class="theme"><h3 class="theme__title">Le jugement purificateur de Christ contre le compromis interne</h3><div class="theme__grid"><div class="theme__part"><p class="theme__label">Dans le texte</p><p>Christ avertit Pergame qu'il combattra les partisans de Balaam et des Nicolaïtes « avec l’épée de ma bouche » (2.16), et déclare à Thyatire qu'il jettera Jézabel sur un lit, frappera ses complices d'une « grande tribulation » et fera mourir ses enfants, car il est « celui qui sonde les reins et les cœurs » et rend « à chacun de vous selon ses œuvres » (2.22-⁠23).</p></div><div class="theme__part"><p class="theme__label">Ancrage doctrinal</p><p>Christologie et ecclésiologie : omniscience judiciaire du Fils de Dieu et discipline ecclésiale ou providentielle (<i>Biblical Doctrine</i>), par rattachement; MacArthur rappelle que lorsque l'Église renonce à exercer la discipline sur le péché toléré, Christ intervient lui-même en châtiment (66-⁠8, 66-⁠10).</p></div><div class="theme__part"><p class="theme__label">Révélation progressive</p><p>La sainteté jalouse de l'Éternel qui jugeait l'idolâtrie en Israël (Nombres 25; 2 Rois 9; Jérémie 17.10) s'exerce maintenant directement par le Fils de Dieu au milieu de ses assemblées (1 Corinthiens 11.30-⁠32; Hébreux 12.6).</p></div><div class="theme__part theme__part--app"><p class="theme__label">Pour votre assemblée</p><p>Tolérer un péché public ou un enseignement corrupteur au nom de la paix expose une Église au jugement même du Seigneur : la discipline fidèle est un acte d'obéissance et de miséricorde.</p></div></div></section><section class="theme"><h3 class="theme__title">La persévérance du vainqueur et l'héritage futur avec Christ</h3><div class="theme__grid"><div class="theme__part"><p class="theme__label">Dans le texte</p><p>À celui qui vaincra et garde jusqu'à la fin ses œuvres, Christ promet l'arbre de vie (2.7), l'exemption de la seconde mort (2.11), la manne cachée, le caillou blanc et un nom nouveau (2.17), l'autorité sur les nations avec une verge de fer (2.26-⁠27) et « l’étoile du matin » (2.28).</p></div><div class="theme__part"><p class="theme__label">Ancrage doctrinal</p><p>Eschatologie et sotériologie : persévérance de tous les vrais croyants (1 Jean 5.4-⁠5), participation des saints au royaume millénaire terrestre et communion éternelle avec Christ (<i>Biblical Doctrine</i>), par rattachement; MacArthur identifie « l’étoile du matin » à Christ lui-même (22.16) et le règne de 2.26-⁠27 au millénium (66-⁠10).</p></div><div class="theme__part"><p class="theme__label">Révélation progressive</p><p>La promesse messianique du Psaume 2.7-⁠9, accomplie par le Fils au retour en gloire (Apocalypse 19.15), est partagée avec les rachetés qui règnent avec lui (Apocalypse 20.4-⁠6) et jouissent de l'arbre de vie restauré (22.2).</p></div><div class="theme__part theme__part--app"><p class="theme__label">Pour votre assemblée</p><p>Les promesses aux vainqueurs s'adressent à tout vrai croyant et fortifient chaque fidèle en lui montrant que la persévérance dans l'obéissance débouche sur Christ lui-même et sur son règne.</p></div></div></section></div>
-</article>
-<div class="divider" aria-hidden="true"><span>◆</span></div>
-<article class="section section--conclusion reveal" id="reflexion">
-<header class="sec-head"><p class="kicker">Vers la chaire</p><h2 class="sec-title">Pistes de réflexion</h2><p class="ref">Six questions</p></header>
-<p class="lead">Non des réponses toutes faites, mais les tensions que la prédication devra tenir.</p><ol class="questions"><li>Si vous examinez votre assemblée à la lumière du contraste entre Éphèse (2.1-⁠7) et Thyatire (2.18-⁠29), lequel des deux glissements menace le plus directement votre communauté : une orthodoxie refroidie ou une bienveillance qui tolère le compromis?</li><li>Comment présenterez-vous la triade d'Éphèse (se souvenir, se repentir, pratiquer les premières œuvres, 2.5) de manière concrète sans la réduire à une simple nostalgie émotive?</li><li>À Smyrne, Christ ne promet pas d'éviter la prison ni la mort, mais donne la borne (« dix jours ») et « la couronne de vie » (2.10) : comment préparerez-vous votre assemblée à la fidélité dans l'épreuve sans promettre une délivrance matérielle que le texte ne promet pas?</li><li>Comment expliquerez-vous que le « vainqueur » des quatre lettres désigne tout vrai croyant (1 Jean 5.4-⁠5) tout en préservant le sérieux des appels à la repentance et à la persévérance jusqu'à la fin (2.5, 16, 25-⁠26)?</li><li>À Pergame et à Thyatire, la pression venait de l'insertion sociale et économique dans la cité païenne : quels compromis contemporains parallèles aux guildes de Thyatire devez-vous aider vos auditeurs à discerner?</li><li>Au verset 2.22, MacArthur lit la « grande tribulation » annoncée aux complices de Jézabel comme un châtiment divin sévère (Hébreux 12) plutôt que la Grande Tribulation finale : comment clarifierez-vous ce point pour éviter toute confusion avec la suite du livre?</li></ol>
-</article>
+  <main class="ev-main" id="contenu" tabindex="-1">
+    <section class="hero" id="hero">
+      <p class="hero__kicker">Recherche · <span class="nw">Apocalypse 2</span></p>
+      <h1 class="hero__title">Lettres aux quatre premières Églises : Éphèse, Smyrne, Pergame et Thyatire</h1>
+      <p class="hero__verse"><span class="q">«</span> Ne crains pas ce que tu vas souffrir. Voici, le diable jettera quelques-uns d’entre vous en prison, afin que vous soyez éprouvés, et vous aurez une tribulation de dix jours. Sois fidèle jusqu’à la mort, et je te donnerai la couronne de vie. <span class="q">»</span></p>
+      <p class="hero__ref">Apocalypse 2.10 · NEG79</p>
+      <p class="hero__meta">Recherche exégétique · Série : L'Apocalypse · 5 décembre 2026 · André-Guy Bruneau</p>
+      <div class="hero__actions">
+        <a class="ev-btn ev-btn--primary ev-btn--compact" href="#contexte">Commencer la lecture</a>
+        <a class="ev-btn ev-btn--compact" href="../index.html">Portail d'Apocalypse</a>
+        <a class="ev-btn ev-btn--compact" href="Recherche-MacArthur-Apocalypse-2.pdf" target="_blank" rel="noopener">Version PDF</a>
+        <a class="ev-btn ev-btn--compact" href="Recherche-MacArthur-Apocalypse-2.md">Markdown</a>
+      </div>
+    </section>
 
-</main>
+<article class="section" id="contexte" tabindex="-1">
+  <header class="sec-head">
+    <p class="kicker"><span class="sec-num">01</span>Le passage</p>
+    <h2 class="sec-title">Contexte du passage</h2>
+    <p class="ref">Apocalypse 2</p>
+  </header>
+  <p class="lead">Apocalypse 2 ouvre la deuxième grande division du livre selon le plan tiré d'Apocalypse 1.19, « ce qui est » (2.1-⁠3.22), en appliquant aussitôt la clé d'Apocalypse 1.20 : le Christ glorifié qui tient les sept étoiles et marche au milieu des sept chandeliers d'or s'adresse personnellement aux quatre premières Églises d'Asie Mineure (66-⁠4, 66-⁠6).</p><details class="ev-passage-box" data-view="flow">
+  <summary>
+    <span class="ev-passage-box__ref">Texte du passage · Apocalypse 2.1-29</span>
+    <span class="ev-passage-box__meta">29 versets · NEG79</span>
+  </summary>
+  <div class="ev-passage-box__body">
+    <div class="ev-passage-box__tools" role="group" aria-label="Mode d'affichage des versets">
+      <button class="ev-chip" type="button" data-ev-passage-view="flow" aria-pressed="true">Lecture continue</button>
+      <button class="ev-chip" type="button" data-ev-passage-view="list" aria-pressed="false">Verset par verset</button>
+    </div>
+    <div class="ev-passage-box__scroll" tabindex="0" aria-label="Texte biblique du passage">
+      <p class="ev-passage__flow"><span class="ev-passage__v"><sup class="ev-vnum">1</sup>Ecris à l’ange de l’Eglise d’Ephèse: Voici ce que dit celui qui tient les sept étoiles dans sa main droite, celui qui marche au milieu des sept chandeliers d’or:</span><span class="ev-passage__v"><sup class="ev-vnum">2</sup>Je connais tes œuvres, ton travail, et ta persévérance. Je sais que tu ne peux supporter les méchants; que tu as éprouvé ceux qui se disent apôtres et qui ne le sont pas, et que tu les as trouvés menteurs;</span><span class="ev-passage__v"><sup class="ev-vnum">3</sup>que tu as de la persévérance, que tu as souffert à cause de mon nom, et que tu ne t’es point lassé.</span><span class="ev-passage__v"><sup class="ev-vnum">4</sup>Mais ce que j’ai contre toi, c’est que tu as abandonné ton premier amour.</span><span class="ev-passage__v"><sup class="ev-vnum">5</sup>Souviens-toi donc d’où tu es tombé, repens-toi, et pratique tes premières œuvres; sinon, je viendrai à toi, et j’ôterai ton chandelier de sa place, à moins que tu ne te repentes.</span><span class="ev-passage__v"><sup class="ev-vnum">6</sup>Tu as pourtant ceci, c’est que tu hais les œuvres des Nicolaïtes, œuvres que je hais aussi.</span><span class="ev-passage__v"><sup class="ev-vnum">7</sup>Que celui qui a des oreilles entende ce que l’Esprit dit aux Eglises: A celui qui vaincra je donnerai à manger de l’arbre de vie, qui est dans le paradis de Dieu.</span><span class="ev-passage__v"><sup class="ev-vnum">8</sup>Ecris à l’ange de l’Eglise de Smyrne: Voici ce que dit le premier et le dernier, celui qui était mort, et qui est revenu à la vie:</span><span class="ev-passage__v"><sup class="ev-vnum">9</sup>Je connais ton affliction et ta pauvreté (bien que tu sois riche), et les calomnies de la part de ceux qui se disent Juifs et ne le sont pas, mais qui sont une synagogue de Satan.</span><span class="ev-passage__v"><sup class="ev-vnum">10</sup>Ne crains pas ce que tu vas souffrir. Voici, le diable jettera quelques-uns d’entre vous en prison, afin que vous soyez éprouvés, et vous aurez une tribulation de dix jours. Sois fidèle jusqu’à la mort, et je te donnerai la couronne de vie.</span><span class="ev-passage__v"><sup class="ev-vnum">11</sup>Que celui qui a des oreilles entende ce que l’Esprit dit aux Eglises: Celui qui vaincra n’aura pas à souffrir la seconde mort.</span><span class="ev-passage__v"><sup class="ev-vnum">12</sup>Ecris à l’ange de l’Eglise de Pergame: Voici ce que dit celui qui a l’épée aiguë, à deux tranchants:</span><span class="ev-passage__v"><sup class="ev-vnum">13</sup>Je sais où tu demeures, je sais que là est le trône de Satan. Tu retiens mon nom, et tu n’as pas renié ma foi, même aux jours d’Antipas, mon témoin fidèle, qui a été mis à mort chez vous, là où Satan a sa demeure.</span><span class="ev-passage__v"><sup class="ev-vnum">14</sup>Mais j’ai quelque chose contre toi, c’est que tu as là des gens attachés à la doctrine de Balaam, qui enseignait à Balak à mettre une pierre d’achoppement devant les fils d’Israël, pour qu’ils mangent des viandes sacrifiées aux idoles et qu’ils se livrent à la débauche.</span><span class="ev-passage__v"><sup class="ev-vnum">15</sup>De même, toi aussi, tu as des gens attachés pareillement à la doctrine des Nicolaïtes.</span><span class="ev-passage__v"><sup class="ev-vnum">16</sup>Repens-toi donc; sinon, je viendrai à toi bientôt, et je les combattrai avec l’épée de ma bouche.</span><span class="ev-passage__v"><sup class="ev-vnum">17</sup>Que celui qui a des oreilles entende ce que l’Esprit dit aux Eglises: A celui qui vaincra je donnerai de la manne cachée, et je lui donnerai un caillou blanc; et sur ce caillou est écrit un nom nouveau, que personne ne connaît, si ce n’est celui qui le reçoit.</span><span class="ev-passage__v"><sup class="ev-vnum">18</sup>Ecris à l’ange de l’Eglise de Thyatire: Voici ce que dit le Fils de Dieu, celui qui a les yeux comme une flamme de feu, et dont les pieds sont semblables à de l’airain ardent:</span><span class="ev-passage__v"><sup class="ev-vnum">19</sup>Je connais tes œuvres, ton amour, ta foi, ton fidèle service, ta constance, et tes dernières œuvres plus nombreuses que les premières.</span><span class="ev-passage__v"><sup class="ev-vnum">20</sup>Mais ce que j’ai contre toi, c’est que tu laisses la femme Jézabel, qui se dit prophétesse, enseigner et séduire mes serviteurs, pour qu’ils se livrent à la débauche et qu’ils mangent des viandes sacrifiées aux idoles.</span><span class="ev-passage__v"><sup class="ev-vnum">21</sup>Je lui ai donné du temps afin qu’elle se repente, et elle ne veut pas se repentir de sa débauche.</span><span class="ev-passage__v"><sup class="ev-vnum">22</sup>Voici, je vais la jeter sur un lit, et envoyer une grande tribulation à ceux qui commettent adultère avec elle, à moins qu’ils ne se repentent de leurs œuvres.</span><span class="ev-passage__v"><sup class="ev-vnum">23</sup>Je frapperai de mort ses enfants; et toutes les Eglises connaîtront que je suis celui qui sonde les reins et les cœurs, et je rendrai à chacun de vous selon ses œuvres.</span><span class="ev-passage__v"><sup class="ev-vnum">24</sup>A vous, à tous les autres de Thyatire, qui ne reçoivent pas cette doctrine, et qui n’ont pas connu les profondeurs de Satan, comme ils les appellent, je vous dis: Je ne mets pas sur vous d’autre fardeau;</span><span class="ev-passage__v"><sup class="ev-vnum">25</sup>seulement, ce que vous avez, retenez-le jusqu’à ce que je vienne.</span><span class="ev-passage__v"><sup class="ev-vnum">26</sup>A celui qui vaincra, et qui gardera jusqu’à la fin mes œuvres, je donnerai autorité sur les nations.</span><span class="ev-passage__v"><sup class="ev-vnum">27</sup>Il les paîtra avec une verge de fer, comme on brise les vases d’argile, ainsi que moi-même j’en ai reçu le pouvoir de mon Père.</span><span class="ev-passage__v"><sup class="ev-vnum">28</sup>Et je lui donnerai l’étoile du matin.</span><span class="ev-passage__v"><sup class="ev-vnum">29</sup>Que celui qui a des oreilles entende ce que l’Esprit dit aux Eglises.</span></p>
+    </div>
+  </div>
+</details><div class="body"><p>Le genre littéraire est celui de la lettre prophétique et pastorale dictée par le Seigneur ressuscité à son apôtre pour des assemblées locales historiques. MacArthur montre que chaque lettre suit un schéma régulier en sept éléments : la présentation du correspondant (reprise des traits de Christ au chapitre 1, adaptée à l'état précis de l'assemblée), l'adresse à l'Église dans sa ville, l'éloge (« Je connais tes œuvres »), le reproche (absent pour Smyrne), l'exhortation ou l'avertissement, l'appel à écouter ce que l'Esprit dit aux Églises et la promesse finale au vainqueur (66-⁠6 à 66-⁠10). La formule récurrente « aux Eglises » au pluriel montre que ces lettres, tout en s'adressant d'abord à des assemblées réelles de la fin du premier siècle, représentent aussi des types permanents d'Églises à toutes les époques (66-⁠6, 66-⁠9).</p><p>Sur l'ensemble des chapitres 2 et 3, MacArthur relève un mouvement net : seules deux Églises ne reçoivent aucun reproche (Smyrne ici et Philadelphie au chapitre 3), tandis que les cinq autres tracent une pente descendante de déclin spirituel (66-⁠9, 66-⁠15). Le chapitre 2 en présente les trois premiers paliers : Éphèse garde la saine doctrine mais abandonne son premier amour; Pergame tolère des enseignements compromettants; Thyatire laisse l'immoralité et l'idolâtrie corrompre l'intérieur même de l'Église. Cette progression prépare directement la mort spirituelle de Sardes et l'apostasie de Laodicée au chapitre 3.</p></div>
+</article>
+<div class="ev-divider" aria-hidden="true"><span>◆</span></div>
+<article class="section" id="arriere-plan" tabindex="-1">
+  <header class="sec-head">
+    <p class="kicker"><span class="sec-num">02</span>Monde du texte</p>
+    <h2 class="sec-title">Arrière-plan historique et culturel</h2>
+    <p class="ref">Apocalypse 2</p>
+  </header>
+  <p class="lead">Les quatre Églises d'Apocalypse 2 jalonnent la première moitié de la route postale de la province romaine d'Asie, vers 94-⁠96 apr. J.-C., sous le règne de Domitien (66-⁠4, 66-⁠7). Éphèse, située à une soixantaine de milles de Patmos, était un grand port commercial sur le fleuve Caystre (dont l'envasement finirait par faire disparaître la ville), carrefour de quatre grandes routes, ville libre célébrée pour ses jeux et surtout dominée par le temple d'Artémis (Diane), merveille du monde antique faisant office de banque, d'asile pour criminels et de centre de prostitution rituelle; MacArthur cite le philosophe Héraclite déplorant la corruption morale de la cité (66-⁠6). Après le ministère d'Aquilas, de Priscille et d'Apollos, Paul y avait enseigné trois ans (Actes 18-⁠20), suivi par Timothée, Tychique et l'apôtre Jean lui-même (66-⁠6).</p><div class="body"><p>Plus au nord, Smyrne, la « couronne de l’Asie », reconstruite vers 290 av. J.-C. et toujours habitée aujourd'hui sous le nom d'Izmir, se distinguait par sa loyauté fervente envers Rome : elle avait érigé un temple à la déesse Roma dès 195 av. J.-C., et le culte annuel à César y exposait les chrétiens fidèles à la spoliation, à la calomnie d'une synagogue juive hostile et à la mort, comme le rappellera plus tard le martyre de Polycarpe vers 155-⁠156 apr. J.-C. (66-⁠7). Pergame (aujourd'hui Bergama), capitale politique de la province pendant deux cent cinquante à trois cents ans, célèbre pour sa bibliothèque de deux cent mille volumes et la fabrication du parchemin, abritait le premier temple dédié à César en Asie, un autel colossal dédié à Zeus sur son acropole et le grand sanctuaire du dieu-serpent guérisseur Asclépios, lié à l'école médicale illustrée par Galien (66-⁠8).</p><p>Enfin, Thyatire, devenue romaine en 190 av. J.-C., était la plus petite des sept villes mais reçoit la lettre la plus longue. Ancien poste militaire avancé protégeant l'accès vers Pergame, souvent détruit et rebâti, elle était devenue un centre commercial florissant structuré autour de guildes professionnelles (laine, teinture pourpre de racine de garance et de coquillages, dont la marchande Lydie d'Actes 16.14-⁠15 était originaire), tandis qu'on y vénérait Apollon et qu'y siégeait l'oracle sibyllin de Sambathè (66-⁠9). Cette économie corporatiste plaçait les croyants devant une pression sociale constante pour participer aux repas sacrificiels et aux mœurs païennes des guildes.</p></div><h3 class="marge__titre">Trois détails échappent au lecteur moderne.</h3><ul class="points"><li><b>Le « trône de Satan » à Pergame.</b> Dans le sermon 66-⁠8, MacArthur relie cette désignation (2.13) à la concentration exceptionnelle de cultes païens et impériaux à Pergame : premier temple à César en Asie, autel monumental de Zeus dominant la cité en forme de trône et temple d'Asclépios où les malades dormaient au sol parmi des serpents inoffensifs censés transmettre une guérison. Il y voit le quartier général terrestre de Satan en Asie Mineure, d'où le climat hostile qui coûta la vie à Antipas.</li><li><b>Les guildes commerciales de Thyatire.</b> Thyatire comptait de nombreuses guildes d'artisans (laine, tissage et teinturerie pourpre), chacune placée sous une divinité tutélaire dont les banquets mêlaient viandes sacrifiées aux idoles et débauche sexuelle (66-⁠9). Refuser d'y participer exposait un chrétien à l'exclusion économique, ce qui donne toute sa portée concrète à l'influence séductrice de « Jézabel » en 2.20.</li><li><b>La manne cachée et le caillou blanc.</b> La « manne cachée » (2.17) renvoie à la manne déposée dans l'arche en Exode 16.33 et désigne Christ, le pain vivant descendu du ciel (Jean 6.51) (66-⁠8). Pour le « caillou blanc », MacArthur passe en revue plusieurs usages anciens (dont l'Urim et le Thummim ou un diamant) et retient la pierre blanche remise au vainqueur comme laissez-passer d'entrée au festin, figurant l'admission personnelle du croyant au banquet céleste avec un nom nouveau connu de lui seul (66-⁠8).</li></ul>
+</article>
+<div class="ev-divider" aria-hidden="true"><span>◆</span></div>
+<article class="section" id="texte" tabindex="-1">
+  <header class="sec-head">
+    <p class="kicker"><span class="sec-num">03</span>Établir le texte</p>
+    <h2 class="sec-title">État du texte</h2>
+    <p class="ref">Apocalypse 2</p>
+  </header>
+  <div class="grille grille--apparat"><div class="grille__tete"><p class="lead">Les variantes qui touchent le sens, la leçon que suit la NEG79 et leur portée, puis les témoins consultés et la numérotation.</p></div><div class="grille__texte"><h3 class="marge__titre">Variantes</h3><section class="variante"><h4 class="variante__ref">Apocalypse 2.20</h4><dl class="rangs"><div><dt class="mot__label">Leçons</dt><dd><i lang="el">tēn gynaika Iezabel</i> (« la femme Jézabel », SBLGNT, Westcott et Hort, Tregelles, NA28, Nestle 1904, Textus Receptus) ou <i lang="el">tēn gynaika sou Iezabel</i> (« ta femme Jézabel », texte byzantin 2005).</dd></div><div><dt class="mot__label">NEG79</dt><dd>« la femme Jézabel » : la NEG79 suit la leçon sans pronom possessif, rejointe par la LSG, la S21, la Darby et la NBS.</dd></div><div><dt class="mot__label">Portée</dt><dd class="rangs__portee">L'ajout byzantin <i lang="el">sou</i> ferait de la fausse prophétesse l'épouse du pasteur ou messager de Thyatire; la leçon courte, suivie par MacArthur (66-⁠9), la présente simplement comme une femme influente tolérée dans l'assemblée.</dd></div></dl></section><section class="variante"><h4 class="variante__ref">Apocalypse 2.5, 2.9, 2.13 et 2.17</h4><dl class="rangs"><div><dt class="mot__label">Leçons</dt><dd>Quatre ajouts du texte byzantin (et repris tous les quatre dans le Textus Receptus, avec <i lang="el">tachei</i> chez Stephanus en 2.5 et <i lang="el">phagein apo</i> en 2.17) sont absents du SBLGNT, de Westcott et Hort, de Tregelles et de NA28 : <i lang="el">tachy</i> (« bientôt ») en 2.5; <i lang="el">ta erga kai</i> (« tes œuvres et ») en 2.9; <i lang="el">ta erga sou kai</i> (« tes œuvres et ») en 2.13; <i lang="el">phagein</i> (« à manger ») en 2.17.</dd></div><div><dt class="mot__label">NEG79</dt><dd>Suit la leçon courte aux quatre versets (avec la LSG, la Darby et la NBS), tandis que la S21 signale les quatre ajouts entre crochets critiques : « [bientôt] » (2.5), « [tes œuvres] » (2.9), « [tes œuvres et] » (2.13) et « [à manger] » (2.17).</dd></div><div><dt class="mot__label">Portée</dt><dd class="rangs__portee">MacArthur mentionne explicitement la variante « tes œuvres » en 2.9 tout en suivant la leçon courte (66-⁠7). Ces harmonisations avec le formulaire des autres lettres n'altèrent pas la portée théologique des quatre versets.</dd></div></dl></section><section class="variante"><h4 class="variante__ref">Apocalypse 2.27</h4><dl class="rangs"><div><dt class="mot__label">Leçons</dt><dd><i lang="el">syntribetai</i> (présent passif, « sont brisés », SBLGNT, Westcott et Hort, Tregelles, NA28, Textus Receptus) ou <i lang="el">syntribēsetai</i> (futur passif, « seront brisés », texte byzantin 2005).</dd></div><div><dt class="mot__label">NEG79</dt><dd>« comme on brise les vases d’argile » (présent à valeur générale, rejoint par la LSG, la S21, la Darby et la NBS).</dd></div><div><dt class="mot__label">Portée</dt><dd class="rangs__portee">Simple harmonisation du temps verbal avec le futur du Psaume 2.9 dans la tradition byzantine : aucun effet sur l'interprétation.</dd></div></dl></section></div><div class="grille__marge"><h3 class="marge__titre">Témoins consultés</h3><ul class="temoins" role="list"><li>grec : SBLGNT et son apparat (comparant Westcott et Hort, Tregelles, NA28 et le texte byzantin de Robinson et Pierpont), lus sur les vingt-neuf versets</li><li>éditions grecques Nestle 1904, texte byzantin 2005 et Textus Receptus (Scrivener 1894 et Stephanus 1550) vérifiées aux versets à variantes</li><li>cinq versions françaises (NEG79, LSG, S21, Darby, NBS) lues verset par verset</li></ul><div class="encadre"><h3 class="marge__titre">Numérotation</h3><p>Écart sur la frontière entre 2.27 et 2.28 : la NEG79, la LSG, la S21, la Darby et la traduction anglaise suivie par MacArthur (NASB) placent « ainsi que moi-même j’en ai reçu le pouvoir de mon Père » à la fin du verset 27, alors que la NBS, le SBLGNT et Nestle 1904 placent cette proposition (<i lang="el">hōs kagō eilēpha para tou patros mou</i>) au début du verset 28. Les deux traditions comptent vingt-neuf versets au chapitre 2.</p></div></div></div>
+</article>
+<div class="ev-divider" aria-hidden="true"><span>◆</span></div>
+<article class="section" id="structure" tabindex="-1">
+  <header class="sec-head">
+    <p class="kicker"><span class="sec-num">04</span>Lire le texte</p>
+    <h2 class="sec-title">Structure et grammaire</h2>
+    <p class="ref">Apocalypse 2</p>
+  </header>
+  <div class="grille grille--apparat"><div class="grille__tete"><p class="lead">Le plan de la péricope, appuyé sur les marqueurs du texte, puis les observations grammaticales qui portent le sens.</p></div><div class="grille__texte"><h3 class="marge__titre">Plan de la péricope</h3><ol class="plan" role="list"><li><p class="plan__ref"><span>Apocalypse</span> <span>2.1-⁠7</span></p><div class="plan__corps"><p class="plan__titre">Lettre à l'Église d'Éphèse : orthodoxie vigilante, abandon du premier amour et appel au retour</p><p class="plan__marqueur"><span class="mot__label">Marqueur</span> la formule d'ouverture <i lang="el">Tō angelō tēs en Ephesō ekklēsias grapson</i> (2.1), le contraste <i lang="el">alla echō kata sou</i> (2.4) et la clausule « Que celui qui a des oreilles entende » suivie de la promesse au vainqueur (2.7).</p></div></li><li><p class="plan__ref"><span>Apocalypse</span> <span>2.8-⁠11</span></p><div class="plan__corps"><p class="plan__titre">Lettre à l'Église de Smyrne : souffrance, pauvreté matérielle, calomnie et exhortation sans reproche</p><p class="plan__marqueur"><span class="mot__label">Marqueur</span> l'adresse à Smyrne (2.8), l'absence totale de reproche remplacée par l'impératif <i lang="el">Mēden phobou</i> (2.10) et la promesse contre la seconde mort (2.11).</p></div></li><li><p class="plan__ref"><span>Apocalypse</span> <span>2.12-⁠17</span></p><div class="plan__corps"><p class="plan__titre">Lettre à l'Église de Pergame : courage près du trône de Satan mais tolérance de doctrines séductrices</p><p class="plan__marqueur"><span class="mot__label">Marqueur</span> la présentation menaçante à l'épée aiguë (2.12), le reproche <i lang="el">all’ echō kata sou oliga</i> visant Balaam et les Nicolaïtes (2.14-⁠15) et la promesse de la manne cachée et du caillou blanc (2.17).</p></div></li><li><p class="plan__ref"><span>Apocalypse</span> <span>2.18-⁠29</span></p><div class="plan__corps"><p class="plan__titre">Lettre à l'Église de Thyatire : œuvres croissantes mais tolérance de Jézabel, jugement annoncé et promesse de règne</p><p class="plan__marqueur"><span class="mot__label">Marqueur</span> le titre unique « le Fils de Dieu » (2.18), le jugement prononcé sur Jézabel et ses partisans (2.20-⁠23), l'adresse au reste fidèle <i lang="el">hymin de legō tois loipois</i> (2.24) et la double promesse du règne sur les nations et de l'étoile du matin (2.26-⁠28).</p></div></li></ol></div><div class="grille__marge"><h3 class="marge__titre">Observations grammaticales</h3><dl class="observations"><div><dt>Apocalypse 2.4-⁠5</dt><dd>Au verset 4, l'aoriste <i lang="el">aphēkes</i> (« tu as abandonné ») constate le décrochage de l'amour premier. Au verset 5, l'ordre de redressement combine un impératif présent, <i lang="el">mnēmoneue</i> (« souviens-toi »), avec deux impératifs aoristes, <i lang="el">metanoēson</i> (« repens-toi ») et <i lang="el">poiēson</i> (« pratique »), suivis du présent d'imminence <i lang="el">erchomai</i> (« je viens ») exprimant la certitude du jugement si l'assemblée reste sourde.</dd></div><div><dt>Apocalypse 2.10</dt><dd>L'expression <i lang="el">ton stephanon tēs zōēs</i> (« la couronne de vie ») emploie un génitif épexégétique : la couronne qui consiste en la vie éternelle elle-même (Thayer; 66-⁠7). L'impératif présent <i lang="el">ginou pistos</i> (« sois fidèle ») appelle à demeurer fidèle jusqu'à la mort, sans faire de cette fidélité un mérite qui achèterait la vie.</dd></div><div><dt>Apocalypse 2.11</dt><dd>La promesse <i lang="el">ou mē adikēthē ek tou thanatou tou deuterou</i> (« n’aura pas à souffrir la seconde mort ») recourt à la double négation emphatique <i lang="el">ou mē</i> suivie du subjonctif aoriste passif, la forme la plus catégorique d'exclusion en grec néotestamentaire.</dd></div><div><dt>Apocalypse 2.13</dt><dd>Le verbe <i lang="el">katoikeis</i> (« tu demeures ») exprime une installation durable, non un séjour passager, là même où se trouve le trône de Satan. L'association du présent <i lang="el">krateis</i> (« tu retiens ») et de l'aoriste <i lang="el">ouk ērnēsō</i> (« tu n’as pas renié ») réunit la tenue présente de l'Église et sa fidélité éprouvée lors de la mort d'Antipas (66-⁠8).</dd></div><div><dt>Apocalypse 2.26-⁠27</dt><dd>Les deux participes présents substantivés <i lang="el">ho nikōn kai ho tērōn</i> (« celui qui vaincra, et qui gardera jusqu’à la fin mes œuvres ») qualifient un même sujet par sa persévérance caractéristique. Au verset 27, le futur <i lang="el">poimanei</i> reprend le verbe de la Septante en Psaume 2.9 (<i lang="el">poimaneis</i>) en le mettant à la troisième personne pour associer le vainqueur à l'autorité que Christ a déjà reçue du Père (parfait <i lang="el">eilēpha</i>, possession acquise et durable).</dd></div></dl></div></div>
+</article>
+<div class="ev-divider" aria-hidden="true"><span>◆</span></div>
+<article class="section" id="mots-cles" tabindex="-1">
+  <header class="sec-head">
+    <p class="kicker"><span class="sec-num">05</span>Vocabulaire</p>
+    <h2 class="sec-title">Étude des mots-clés</h2>
+    <p class="ref">Cinq mots-clés</p>
+  </header>
+  <p class="lead">Cinq mots portent le poids théologique du passage. Le sens vient du lexique; les versions montrent des rendus, non le sens.</p><nav class="mots-index" aria-label="Mots étudiés"><a href="#mot-1">repens-toi</a><a href="#mot-2">vaincra</a><a href="#mot-3">couronne</a><a href="#mot-4">témoin</a><a href="#mot-5">paîtra</a></nav><p class="mots-legende">Traductions comparées : en relief, les versions qui s'écartent de la NEG79.</p><div class="mots-cartes"><article class="mot" id="mot-1"><header class="mot__tete"><h3 class="mot__fr">repens-toi</h3><p class="mot__translit" lang="el">metanoēson (metanoeō)</p></header><p class="mot__sens"><span class="mot__label">Sens littéral</span>changer de pensée, se repentir</p><p class="mot__lexique"><span class="mot__label">Lexique · Thayer</span>Thayer définit <i lang="el">metanoeō</i> comme « changer de pensée », et dans l'usage moral du Nouveau Testament « se repentir avec regret de ses péchés et amender sa conduite en les prenant en horreur » (trad.), en notant son emploi répété dans les appels d'Apocalypse 2 et 3 (2.5, 16, 21; 3.3, 19). Le verbe implique donc à la fois le jugement lucide sur la faute et le changement concret de direction.</p><p class="mot__lecture"><span class="mot__label">Lecture retenue</span>MacArthur insère cet impératif au centre d'une démarche en trois temps adressée à Éphèse : se souvenir de la hauteur d'où l'on est tombé, se repentir (se détourner du péché et du refroidissement) et pratiquer de nouveau les premières œuvres (66-⁠6). Le lexique et l'exposition concordent pleinement.</p><ul class="mot__trad" aria-label="Traductions comparées"><li><b>S21</b> repens-toi</li><li><b>NEG79</b> repens-toi</li><li><b>Darby</b> repens-toi</li><li><b>LSG</b> repens-toi</li><li class="ecart"><b>NBS</b> change radicalement</li></ul></article><article class="mot" id="mot-2"><header class="mot__tete"><h3 class="mot__fr">vaincra</h3><p class="mot__translit" lang="el">nikōnti (nikaō)</p></header><p class="mot__sens"><span class="mot__label">Sens littéral</span>vaincre, remporter la victoire</p><p class="mot__lexique"><span class="mot__label">Lexique · Thayer</span>Thayer définit <i lang="el">nikaō</i> comme « conquérir, vaincre, l’emporter » et, dans les lettres d'Apocalypse 2 et 3 (2.7, 11, 17, 26; 3.5, 12, 21), « conserver intacte sa foi jusqu’à la mort face aux puissances hostiles, aux tentations et aux persécutions » (trad.). Le lexique montre que la victoire porte sur la persévérance dans la foi, sans trancher seul si tous les croyants y sont inclus.</p><p class="mot__lecture"><span class="mot__label">Lecture retenue</span>En s'appuyant sur le parallèle johannique direct de 1 Jean 5.4-⁠5 (« Qui est celui qui a triomphé du monde, sinon celui qui croit que Jésus est le Fils de Dieu? ») et sur l'opposition d'Apocalypse 21.7-⁠8 entre le vainqueur et les incrédules, MacArthur affirme que le « vainqueur » désigne tout vrai chrétien né de Dieu, dont la foi véritable triomphe du monde (66-⁠6, 66-⁠10). C'est une décision d'interprétation solidement appuyée sur le corpus de Jean.</p><ul class="mot__trad" aria-label="Traductions comparées"><li class="ecart"><b>S21</b> Au vainqueur</li><li><b>NEG79</b> A celui qui vaincra</li><li class="ecart"><b>Darby</b> À celui qui vaincra</li><li class="ecart"><b>LSG</b> À celui qui vaincra</li><li class="ecart"><b>NBS</b> Au vainqueur</li></ul></article><article class="mot" id="mot-3"><header class="mot__tete"><h3 class="mot__fr">couronne</h3><p class="mot__translit" lang="el">stephanon (stephanos)</p></header><p class="mot__sens"><span class="mot__label">Sens littéral</span>couronne; guirlande du vainqueur</p><p class="mot__lexique"><span class="mot__label">Lexique · Thayer</span>Thayer donne deux sens principaux : au propre, la couronne portée comme marque d'un rang royal ou élevé ainsi que la guirlande remise en prix aux vainqueurs des jeux publics; au figuré, la bénédiction éternelle donnée comme prix aux serviteurs fidèles de Dieu et de Christ, en classant Apocalypse 2.10 avec Jacques 1.12 comme un génitif épexégétique (« la couronne qui est la vie »). Thayer signale toutefois que des passages de la Septante empêchent de durcir la distinction entre <i lang="el">stephanos</i> et <i lang="el">diadēma</i>.</p><p class="mot__lecture"><span class="mot__label">Lecture retenue</span>MacArthur suit exactement le sens épexégétique reconnu par Thayer : la « couronne de vie » n'est pas un objet matériel posé sur la tête, mais la vie éternelle elle-même comme aboutissement et récompense promise au croyant dont la foi véritable demeure fidèle jusqu'à la mort (66-⁠7). Le lexique et la lecture concordent.</p><ul class="mot__trad" aria-label="Traductions comparées"><li><b>S21</b> couronne</li><li><b>NEG79</b> couronne</li><li><b>Darby</b> couronne</li><li><b>LSG</b> couronne</li><li><b>NBS</b> couronne</li></ul></article><article class="mot" id="mot-4"><header class="mot__tete"><h3 class="mot__fr">témoin</h3><p class="mot__translit" lang="el">martys</p></header><p class="mot__sens"><span class="mot__label">Sens littéral</span>témoin attestant un fait ou une vérité</p><p class="mot__lexique"><span class="mot__label">Lexique · Thayer</span>Thayer distingue le témoin en justice ou en histoire, le témoin qui proclame ce qu'il a vu et appris de l'Évangile, et spécialement ceux qui, à l'exemple de Christ, ont attesté la vérité de leur confession au prix de leur vie : il cite explicitement Antipas en Apocalypse 2.13 aux côtés d'Étienne (Actes 22.20) et des témoins d'Apocalypse 17.6.</p><p class="mot__lecture"><span class="mot__label">Lecture retenue</span>MacArthur souligne qu'Antipas reçoit le même titre de « témoin fidèle » attribué à Jésus en 1.5 et marque l'évolution historique par laquelle le mot « témoin » en est venu à désigner le martyr qui scelle son témoignage de son sang (66-⁠8). Le lexique et la lecture concordent.</p><ul class="mot__trad" aria-label="Traductions comparées"><li><b>S21</b> témoin</li><li><b>NEG79</b> témoin</li><li><b>Darby</b> témoin</li><li><b>LSG</b> témoin</li><li><b>NBS</b> témoin</li></ul></article><article class="mot" id="mot-5"><header class="mot__tete"><h3 class="mot__fr">paîtra</h3><p class="mot__translit" lang="el">poimanei (poimainō)</p></header><p class="mot__sens"><span class="mot__label">Sens littéral</span>faire paître, gouverner en berger</p><p class="mot__lexique"><span class="mot__label">Lexique · Thayer</span>Thayer définit <i lang="el">poimainō</i> comme « faire paître un troupeau » et, au figuré, « gouverner, régir » (trad.), en citant Apocalypse 2.27, 12.5 et 19.15 parmi les emplois appliqués aux souverains. En contexte, l'écho à la Septante de Psaume 2.9 et l'image de la « verge de fer » confèrent au verbe la nuance d'une domination ferme qui brise toute rébellion.</p><p class="mot__lecture"><span class="mot__label">Lecture retenue</span>MacArthur lit cette promesse comme la participation réelle des croyants vainqueurs à l'autorité royale et judiciaire de Christ sur les nations durant son royaume terrestre millénaire (66-⁠10). Le lexique fonde l'idée d'un gouvernement souverain ferme; son rattachement au règne millénaire terrestre relève d'une décision d'interprétation harmonisée avec Apocalypse 19.15 et 20.4-⁠6.</p><ul class="mot__trad" aria-label="Traductions comparées"><li class="ecart"><b>S21</b> dirigera</li><li><b>NEG79</b> paîtra</li><li><b>Darby</b> paîtra</li><li><b>LSG</b> paîtra</li><li class="ecart"><b>NBS</b> fera paître</li></ul></article></div>
+</article>
+<div class="ev-divider" aria-hidden="true"><span>◆</span></div>
+<article class="section" id="commentateurs" tabindex="-1">
+  <header class="sec-head">
+    <p class="kicker"><span class="sec-num">06</span>Perspective MacArthur</p>
+    <h2 class="sec-title">Apports des commentateurs</h2>
+    <p class="ref">Apocalypse 2</p>
+  </header>
+  <p class="lead">Avec les quatre premières lettres d'Apocalypse 2, le Christ glorifié qui marche au milieu des chandeliers passe du portrait à l'examen concret de ses assemblées. Dans les sermons 66-⁠6 à 66-⁠10, John MacArthur montre que la santé d'une Église ne se mesure ni à son prestige ni à son activité extérieure, mais à son amour fidèle pour Christ, à sa tenue sous l'épreuve et à son refus de tout compromis avec l'erreur et le péché.</p><nav class="sommaire" aria-label="Dans cette section"><p class="sommaire__titre">Dans cette section</p><ol><li><a href="#t1-apocalypse-2-1-7-ephese-l-orthodoxie-qui-perd-son-premier-amour"><span class="sommaire__ref">Apocalypse 2.1-⁠7</span><span class="sommaire__lib">Éphèse : l'orthodoxie qui perd son premier amour</span></a></li><li><a href="#t2-apocalypse-2-8-11-smyrne-la-purete-dans-la-souffrance"><span class="sommaire__ref">Apocalypse 2.8-⁠11</span><span class="sommaire__lib">Smyrne : la pureté dans la souffrance</span></a></li><li><a href="#t3-apocalypse-2-12-17-pergame-fidelite-publique-et-compromis-doctrinal"><span class="sommaire__ref">Apocalypse 2.12-⁠17</span><span class="sommaire__lib">Pergame : fidélité publique et compromis doctrinal</span></a></li><li><a href="#t4-apocalypse-2-18-29-thyatire-la-tolerance-du-peche-et-le-regne-promis"><span class="sommaire__ref">Apocalypse 2.18-⁠29</span><span class="sommaire__lib">Thyatire : la tolérance du péché et le règne promis</span></a></li></ol></nav><details class="sources"><summary><span class="sources__niveau">Niveau 1</span><span>Sources de l'exposition : cinq sermons <span lang="en">Grace to You</span></span></summary><div class="sources__corps"><p>Niveau 1 : sermons Grace to You sur Apocalypse 2.1-⁠29 (66-⁠6 à 66-⁠10)</p><p class="mot__label">Couverture des sources</p><p>Les cinq sermons 66-⁠6 à 66-⁠10 exposent l'intégralité des vingt-neuf versets d'Apocalypse 2, dans le prolongement direct de la charnière d'Apocalypse 1.20 (expliquée en 66-⁠4, reprise en 66-⁠5 et appliquée dès 66-⁠6). Le sermon 66-⁠6 traite Éphèse (2.1-⁠7), 66-⁠7 traite Smyrne (2.8-⁠11) et 66-⁠8 traite Pergame (2.12-⁠17). La lettre à Thyatire, la plus longue du recueil, est couverte en deux sermons : 66-⁠9 (2.18-⁠20) et 66-⁠10 (2.18-⁠29, incluant un rappel des versets 18 à 20 avant l'exposition complète des versets 20 à 29). Aucun verset du chapitre n'est laissé de côté.</p><div class="table-wrap" tabindex="0" role="region" aria-labelledby="cap-sermons-gty"><table class="ev-table"><caption id="cap-sermons-gty">Sermons <span lang="en">Grace to You</span></caption><thead><tr><th scope="col">Code</th><th scope="col">Sermon</th><th scope="col">Passage</th></tr></thead><tbody><tr><th scope="row">66-6</th><td data-label="Sermon"><a href="https://www.gty.org/sermons/66-6" target="_blank" rel="noopener" lang="en">Ephesus: When Love Grows Cold</a></td><td data-label="Passage">Ap 2.1-⁠7</td></tr><tr><th scope="row">66-7</th><td data-label="Sermon"><a href="https://www.gty.org/sermons/66-7" target="_blank" rel="noopener" lang="en">Smyrna: The Suffering Church</a></td><td data-label="Passage">Ap 2.8-⁠11</td></tr><tr><th scope="row">66-8</th><td data-label="Sermon"><a href="https://www.gty.org/sermons/66-8" target="_blank" rel="noopener" lang="en">Pergamos: The Church at Satan's Throne</a></td><td data-label="Passage">Ap 2.12-⁠17</td></tr><tr><th scope="row">66-9</th><td data-label="Sermon"><a href="https://www.gty.org/sermons/66-9" target="_blank" rel="noopener" lang="en">Thyatira: The Church That Tolerates Sin, Part 1</a></td><td data-label="Passage">Ap 2.18-⁠20</td></tr><tr><th scope="row">66-10</th><td data-label="Sermon"><a href="https://www.gty.org/sermons/66-10" target="_blank" rel="noopener" lang="en">Thyatira: The Church That Tolerates Sin Part 2</a></td><td data-label="Passage">Ap 2.18-⁠29</td></tr></tbody></table></div></div></details><div class="body"><h3 class="intertitre" id="t1-apocalypse-2-1-7-ephese-l-orthodoxie-qui-perd-son-premier-amour"><span class="intertitre__ref">Apocalypse 2.1-⁠7</span>Éphèse : l'orthodoxie qui perd son premier amour</h3><p>Le sermon 66-⁠6 rappelle d'abord que l'amour pour Christ est au cœur même du salut (Matthieu 10.37-⁠38; 1 Corinthiens 16.22), mais qu'il peut se refroidir. Christ loue Éphèse pour son travail pénible jusqu'à la sueur (<i lang="el">kopos</i>), sa persévérance (<i lang="el">hypomonē</i>), sa discipline refusant les méchants, son discernement doctrinal qui éprouve les faux apôtres, son endurance sans lassitude pour son nom et sa haine des œuvres des Nicolaïtes (secte libertine que MacArthur rapproche, par le sens des noms, de Balaam et relie selon Irénée et Clément d'Alexandrie à une indulgence sensuelle abusive). Pourtant, l'Église a « abandonné » son premier amour (2.4), réduisant sa fidélité à une orthodoxie froide. Le remède tient en trois ordres (2.5) : se souvenir de la ferveur passée, se repentir et pratiquer les premières œuvres, sous peine de voir son chandelier retiré, jugement historiquement accompli puisque l'Église d'Éphèse s'est éteinte. Au vainqueur (tout vrai croyant selon 1 Jean 5.4-⁠5), Christ promet l'accès à l'arbre de vie dans le paradis de Dieu, c'est-à-dire la vie éternelle dans la présence divine (66-⁠6).</p><h3 class="intertitre" id="t2-apocalypse-2-8-11-smyrne-la-purete-dans-la-souffrance"><span class="intertitre__ref">Apocalypse 2.8-⁠11</span>Smyrne : la pureté dans la souffrance</h3><p>À l'assemblée de Smyrne (dont le nom évoque la myrrhe, résine aromatique qui dégage son parfum lorsqu'elle est broyée), le Seigneur n'adresse aucun reproche (66-⁠7). Il se présente comme « le premier et le dernier, celui qui était mort, et qui est revenu à la vie » (2.8), rassurant par sa propre victoire sur la mort des croyants menacés du martyre. Il connaît intimement (<i lang="el">oida</i>) leur tribulation écrasante (<i lang="el">thlipsis</i>), leur pauvreté absolue (MacArthur oppose <i lang="el">ptōchos</i>, le dénuement total de croyants souvent esclaves ou spoliés, à <i lang="el">penēs</i>, qui pourvoit au strict nécessaire), tout en les déclarant spirituellement riches, ainsi que les calomnies (<i lang="el">blasphēmia</i>) de Juifs incrédules appelés « synagogue de Satan » (2.9; Jean 8.44; Romains 2.28-⁠29). Il leur ordonne de ne pas craindre : le diable jettera certains en prison sous le contrôle souverain de Dieu pour éprouver et démontrer l'indestructibilité de leur foi (comme pour Job), pendant « dix jours », que MacArthur lit littéralement comme un emprisonnement bref et borné par Dieu (66-⁠7). À la fidélité jusqu'à la mort répondent la couronne qui est la vie éternelle et l'assurance absolue d'échapper à la seconde mort (2.10-⁠11).</p><h3 class="intertitre" id="t3-apocalypse-2-12-17-pergame-fidelite-publique-et-compromis-doctrinal"><span class="intertitre__ref">Apocalypse 2.12-⁠17</span>Pergame : fidélité publique et compromis doctrinal</h3><p>Pour la première fois, Christ s'introduit par un trait judiciaire menaçant : « celui qui a l’épée aiguë, à deux tranchants » (2.12; 1.16) (66-⁠8). Il loue Pergame de tenir ferme son nom et sa foi tout en demeurant en permanence près du « trône de Satan », même lorsque Antipas, son « témoin fidèle » (que la tradition ancienne dit brûlé dans un taureau d'airain), fut mis à mort (2.13). Mais la pression du monde a fait brèche par l'intérieur : l'Église tolère des partisans de la doctrine de Balaam (Nombres 22-⁠25, entraînant Israël dans les festins idolâtres et l'immoralité) et de celle des Nicolaïtes, qui transforment la grâce en licence (2.14-⁠15). Si elle ne se repent pas, Christ viendra combattre ces faux docteurs par l'épée de sa bouche, en écho à l'ange de l'Éternel tirant l'épée contre Balaam en Nombres 22 (66-⁠8). Au vainqueur sont promis la manne cachée (Christ, pain de vie, Jean 6.51), le caillou blanc (laissez-passer d'admission au banquet céleste) et un nom nouveau intime connu du seul bénéficiaire (2.17).</p><h3 class="intertitre" id="t4-apocalypse-2-18-29-thyatire-la-tolerance-du-peche-et-le-regne-promis"><span class="intertitre__ref">Apocalypse 2.18-⁠29</span>Thyatire : la tolérance du péché et le règne promis</h3><p>Dans 66-⁠9 et 66-⁠10, MacArthur souligne l'unique emploi du titre « le Fils de Dieu » dans toute l'Apocalypse (2.18), remplaçant le compatissant « fils d’homme » de 1.13 pour annoncer un jugement sévère : ses yeux de flamme sondent tout et ses pieds d'airain ardent foulent le péché. À l'inverse d'Éphèse, Thyatire croît dans l'amour, la foi, le service et la persévérance (2.19), mais au prix de la vérité et de la sainteté : elle tolère « Jézabel » (nom symbolique repris de la reine idolâtre d'Israël), une femme qui s'arroge un rôle de prophétesse et d'enseignante dans l'assemblée (en contravention avec l'interdiction biblique faite aux femmes d'enseigner et de prêcher dans l'Église) et séduit de vrais serviteurs de Christ vers la débauche et les repas idolâtres des guildes, sous couvert de dualisme ou de grâce pervertie (2.20) (66-⁠9). Le délai de repentance qu'il lui avait accordé (<i lang="el">edōka</i>, passé) ayant expiré sans fruit (2.21), Christ la jette sur un lit (MacArthur note que « de maladie » est suppléé en traduction et y voit un lit de mort et de jugement), frappe ses complices d'une « grande tribulation » (châtiment divin sévère selon Hébreux 12, distinct de la Grande Tribulation eschatologique, pouvant aller jusqu'à la mort physique selon 1 Jean 5.16) et fait périr ses « enfants » (les disciples qui propagent son hérésie) afin que toutes les Églises sachent qu'il sonde les reins et les cœurs (Jérémie 17.10) et rend à chacun selon ses œuvres (2.22-⁠23) (66-⁠10). Au reste fidèle qui n'a pas connu « les profondeurs de Satan, comme ils les appellent » (slogan vantard des libertins), Christ n'impose aucun autre fardeau que de tenir ferme (<i lang="el">kratēsate</i>) jusqu'à son retour (2.24-⁠25). Le vainqueur qui garde ses œuvres jusqu'à la fin recevra deux dons : l'autorité de paître les nations avec une verge de fer dans le royaume terrestre millénaire (Psaume 2.7-⁠9) et « l’étoile du matin », qui est Jésus-Christ lui-même (22.16) (2.26-⁠28) (66-⁠10).</p></div><h3 class="marge__titre">Indices du texte</h3><ul class="points"><li><b>Apocalypse 2.2-⁠5.</b> L'éloge détaillé des œuvres, de la persévérance et du discernement doctrinal d'Éphèse précède immédiatement le « Mais ce que j’ai contre toi » du verset 4 : le texte montre que l'exactitude doctrinale ne compense jamais l'abandon du premier amour.</li><li><b>Apocalypse 2.8-⁠10.</b> La lettre à Smyrne ne contient aucun reproche et encadre l'annonce de la prison par « Ne crains pas » et « Sois fidèle jusqu’à la mort, et je te donnerai la couronne de vie » : l'épreuve y est bornée (« dix jours ») et ordonnée à la preuve de la foi.</li><li><b>Apocalypse 2.13-⁠16.</b> À Pergame, la fidélité passée devant le martyre d'Antipas n'empêche pas le reproche ciblé : « tu as là des gens attachés à la doctrine de Balaam » (2.14) et « tu as des gens attachés pareillement à la doctrine des Nicolaïtes » (2.15), tolérance interne d'erreurs morales qui appelle l'épée de Christ.</li><li><b>Apocalypse 2.19-⁠20.</b> Thyatire présente le symétrique exact d'Éphèse : ses dernières œuvres surpassent les premières dans l'amour et le service (2.19), mais le verset 20 dénonce aussitôt « tu laisses la femme Jézabel [...] enseigner et séduire mes serviteurs ».</li><li><b>Apocalypse 2.23.</b> Le Seigneur revendique explicitement la parole réservée à l'Éternel en Jérémie 17.10 (« je suis celui qui sonde les reins et les cœurs ») pour fonder la justice de son jugement devant « toutes les Eglises ».</li><li><b>Apocalypse 2.7, 11, 17, 29.</b> La formule invariable « Que celui qui a des oreilles entende ce que l’Esprit dit aux Eglises » élargit chaque diagnostic particulier à l'ensemble des assemblées et associe directement la voix du Christ glorifié à celle de l'Esprit.</li></ul>
+</article>
+<div class="ev-divider" aria-hidden="true"><span>◆</span></div>
+<article class="section" id="renvois" tabindex="-1">
+  <header class="sec-head">
+    <p class="kicker"><span class="sec-num">07</span>Échos bibliques</p>
+    <h2 class="sec-title">Renvois et passages parallèles</h2>
+    <p class="ref">Huit passages</p>
+  </header>
+  <p class="lead">Huit passages éclairent le texte.</p><div class="renvois"><article class="renvoi"><div class="renvoi__head"><span class="renvoi__ref">Actes 20.28-⁠31</span><span class="renvoi__tag">Lien thématique</span></div><p class="renvoi__desc">Paul avait averti les anciens d'Éphèse qu'après son départ s'introduiraient des « loups cruels » et des hommes enseignant « des choses pernicieuses » (NEG79). Quarante ans plus tard, Éphèse a retenu cette vigilance doctrinale (2.2), mais a laissé refroidir son premier amour (2.4) (66-⁠6).</p></article><article class="renvoi"><div class="renvoi__head"><span class="renvoi__ref">Genèse 2.9 et 3.22-⁠24</span><span class="renvoi__tag">Arrière-plan AT</span></div><p class="renvoi__desc">L'arbre de la vie planté « au milieu du jardin » d'Éden et devenu inaccessible après la chute (NEG79) est promis de nouveau au vainqueur en Apocalypse 2.7 (« dans le paradis de Dieu ») avant sa pleine restauration en Apocalypse 22.2 (66-⁠6).</p></article><article class="renvoi"><div class="renvoi__head"><span class="renvoi__ref">1 Jean 5.4-⁠5</span><span class="renvoi__tag">Parallèle direct</span></div><p class="renvoi__desc">« Qui est celui qui a triomphé du monde, sinon celui qui croit que Jésus est le Fils de Dieu? » (NEG79). Ce parallèle johannique fondamental fonde l'identification par MacArthur du « vainqueur » des sept lettres à tout véritable croyant (66-⁠6, 66-⁠10).</p></article><article class="renvoi"><div class="renvoi__head"><span class="renvoi__ref">Jacques 1.12</span><span class="renvoi__tag">Parallèle direct</span></div><p class="renvoi__desc">« Heureux l’homme qui supporte patiemment la tentation; car, après avoir été éprouvé, il recevra la couronne de vie » (NEG79). Thayer rapproche directement ce verset d'Apocalypse 2.10 pour le génitif épexégétique « couronne de vie ».</p></article><article class="renvoi"><div class="renvoi__head"><span class="renvoi__ref">Nombres 25.1-⁠2 et 31.16</span><span class="renvoi__tag">Arrière-plan AT</span></div><p class="renvoi__desc">Sur le conseil de Balaam, les filles de Moab avaient entraîné Israël dans la débauche et les sacrifices aux idoles à Sittim (NEG79). Apocalypse 2.14 reprend exactement ce double piège (viandes sacrifiées aux idoles et débauche) pour nommer le compromis toléré à Pergame (MacArthur renvoie à l'épisode de Nombres 22-⁠25 en 66-⁠8).</p></article><article class="renvoi"><div class="renvoi__head"><span class="renvoi__ref">1 Rois 16.30-⁠31 et 2 Rois 9.22</span><span class="renvoi__tag">Arrière-plan AT</span></div><p class="renvoi__desc">Jézabel, fille d'Ethbaal et épouse d'Achab, introduisit le culte de Baal en Israël et devint l'archétype des « prostitutions » et des « sortilèges » spirituels (NEG79), d'où le nom symbolique donné à la fausse prophétesse de Thyatire en Apocalypse 2.20 (66-⁠10).</p></article><article class="renvoi"><div class="renvoi__head"><span class="renvoi__ref">Jérémie 17.10</span><span class="renvoi__tag">Citation ou allusion</span></div><p class="renvoi__desc">« Moi, l’Eternel, j’éprouve le cœur, je sonde les reins, Pour rendre à chacun selon ses voies, Selon le fruit de ses œuvres » (NEG79). Apocalypse 2.23 reprend le sens du texte hébreu massorétique (comme la Septante, en inversant « reins et cœurs ») et l'attribue directement au Fils de Dieu (66-⁠10).</p></article><article class="renvoi"><div class="renvoi__head"><span class="renvoi__ref">Psaume 2.7-⁠9</span><span class="renvoi__tag">Citation ou allusion</span></div><p class="renvoi__desc">Là où le texte hébreu massorétique de Psaume 2.9 dit « Tu les briseras avec une verge de fer » (NEG79), Apocalypse 2.27 suit la Septante (<i lang="el">poimaneis autous en rhabdō sidēra</i>, « tu les paîtras avec une verge de fer ») en adaptant le verbe à la troisième personne (<i lang="el">poimanei</i>, « il les paîtra ») pour associer le vainqueur à l'autorité messianique du Fils sur les nations (66-⁠10).</p></article></div>
+</article>
+<div class="ev-divider" aria-hidden="true"><span>◆</span></div>
+<article class="section" id="themes" tabindex="-1">
+  <header class="sec-head">
+    <p class="kicker"><span class="sec-num">08</span>Doctrine</p>
+    <h2 class="sec-title">Thèmes théologiques</h2>
+    <p class="ref">Quatre axes</p>
+  </header>
+  <p class="lead">Pour chaque thème, ce que le texte affirme, puis ce qu'il demande à l'assemblée.</p><div class="themes"><section class="theme"><h3 class="theme__title">L'amour premier et le discernement doctrinal dans l'Église</h3><div class="theme__grid"><div class="theme__part"><p class="theme__label">Dans le texte</p><p>Christ loue Éphèse d'avoir éprouvé les faux apôtres et haï les œuvres des Nicolaïtes (2.2, 6), mais lui reproche d'avoir « abandonné ton premier amour » (2.4), tandis qu'il loue Thyatire pour son amour et son service croissants (2.19) mais lui reproche de laisser Jézabel enseigner et séduire ses serviteurs (2.20).</p></div><div class="theme__part"><p class="theme__label">Ancrage doctrinal</p><p>Ecclésiologie : marques d'une Église fidèle unissant amour pour Christ, vérité doctrinale et discipline (<i lang="en">Biblical Doctrine</i>), par rattachement; MacArthur montre qu'Éphèse et Thyatire incarnent deux déséquilibres opposés que Christ refuse également (66-⁠6, 66-⁠9).</p></div><div class="theme__part"><p class="theme__label">Révélation progressive</p><p>Déjà dans les prophètes (Jérémie 2.2) et dans l'enseignement de Jésus (Matthieu 22.37; Jean 14.21), la fidélité au Seigneur unit l'attachement du cœur et l'obéissance à la vérité; Paul avait prévenu les anciens d'Éphèse de ce double combat (Actes 20.28-⁠31).</p></div><div class="theme__part theme__part--app"><p class="theme__label">Pour votre assemblée</p><p>Votre assemblée penche-t-elle vers la rigueur froide d'Éphèse ou vers la bienveillance tolérante de Thyatire? Le chapitre montre que le Seigneur refuse autant la vérité sans amour que l'amour sans sainteté.</p></div></div></section><section class="theme"><h3 class="theme__title">La souffrance purificatrice et la promesse de la vie</h3><div class="theme__grid"><div class="theme__part"><p class="theme__label">Dans le texte</p><p>À Smyrne, Christ connaît « ton affliction et ta pauvreté (bien que tu sois riche) » (2.9), annonce une prison limitée à « dix jours » pour que les croyants soient éprouvés, puis promet : « Sois fidèle jusqu’à la mort, et je te donnerai la couronne de vie » (2.10), et « Celui qui vaincra n’aura pas à souffrir la seconde mort » (2.11).</p></div><div class="theme__part"><p class="theme__label">Ancrage doctrinal</p><p>Sotériologie et théologie propre : souveraineté providentielle de Dieu sur la persécution, persévérance des saints et assurance de la vie éternelle (<i lang="en">Biblical Doctrine</i>), par rattachement; MacArthur souligne que l'épreuve limite l'action de Satan et manifeste l'indestructibilité de la vraie foi (66-⁠7).</p></div><div class="theme__part"><p class="theme__label">Révélation progressive</p><p>Du livre de Job aux béatitudes de Jésus (Matthieu 5.10-⁠12) et à Jacques 1.12, la persécution purifie le peuple de Dieu et conduit à la vie qui triomphe de la seconde mort (Apocalypse 20.6, 14).</p></div><div class="theme__part theme__part--app"><p class="theme__label">Pour votre assemblée</p><p>Face à l'hostilité ou à la perte matérielle, votre assemblée doit mesurer sa richesse à l'aune du regard de Christ, non de son confort : même la prison et la mort restent sous la borne fixée par celui qui est revenu à la vie.</p></div></div></section><section class="theme"><h3 class="theme__title">Le jugement purificateur de Christ contre le compromis interne</h3><div class="theme__grid"><div class="theme__part"><p class="theme__label">Dans le texte</p><p>Christ avertit Pergame qu'il combattra les partisans de Balaam et des Nicolaïtes « avec l’épée de ma bouche » (2.16), et déclare à Thyatire qu'il jettera Jézabel sur un lit, frappera ses complices d'une « grande tribulation » et fera mourir ses enfants, car il est « celui qui sonde les reins et les cœurs » et rend « à chacun de vous selon ses œuvres » (2.22-⁠23).</p></div><div class="theme__part"><p class="theme__label">Ancrage doctrinal</p><p>Christologie et ecclésiologie : omniscience judiciaire du Fils de Dieu et discipline ecclésiale ou providentielle (<i lang="en">Biblical Doctrine</i>), par rattachement; MacArthur rappelle que lorsque l'Église renonce à exercer la discipline sur le péché toléré, Christ intervient lui-même en châtiment (66-⁠8, 66-⁠10).</p></div><div class="theme__part"><p class="theme__label">Révélation progressive</p><p>La sainteté jalouse de l'Éternel qui jugeait l'idolâtrie en Israël (Nombres 25; 2 Rois 9; Jérémie 17.10) s'exerce maintenant directement par le Fils de Dieu au milieu de ses assemblées (1 Corinthiens 11.30-⁠32; Hébreux 12.6).</p></div><div class="theme__part theme__part--app"><p class="theme__label">Pour votre assemblée</p><p>Tolérer un péché public ou un enseignement corrupteur au nom de la paix expose une Église au jugement même du Seigneur : la discipline fidèle est un acte d'obéissance et de miséricorde.</p></div></div></section><section class="theme"><h3 class="theme__title">La persévérance du vainqueur et l'héritage futur avec Christ</h3><div class="theme__grid"><div class="theme__part"><p class="theme__label">Dans le texte</p><p>À celui qui vaincra et garde jusqu'à la fin ses œuvres, Christ promet l'arbre de vie (2.7), l'exemption de la seconde mort (2.11), la manne cachée, le caillou blanc et un nom nouveau (2.17), l'autorité sur les nations avec une verge de fer (2.26-⁠27) et « l’étoile du matin » (2.28).</p></div><div class="theme__part"><p class="theme__label">Ancrage doctrinal</p><p>Eschatologie et sotériologie : persévérance de tous les vrais croyants (1 Jean 5.4-⁠5), participation des saints au royaume millénaire terrestre et communion éternelle avec Christ (<i lang="en">Biblical Doctrine</i>), par rattachement; MacArthur identifie « l’étoile du matin » à Christ lui-même (22.16) et le règne de 2.26-⁠27 au millénium (66-⁠10).</p></div><div class="theme__part"><p class="theme__label">Révélation progressive</p><p>La promesse messianique du Psaume 2.7-⁠9, accomplie par le Fils au retour en gloire (Apocalypse 19.15), est partagée avec les rachetés qui règnent avec lui (Apocalypse 20.4-⁠6) et jouissent de l'arbre de vie restauré (22.2).</p></div><div class="theme__part theme__part--app"><p class="theme__label">Pour votre assemblée</p><p>Les promesses aux vainqueurs s'adressent à tout vrai croyant et fortifient chaque fidèle en lui montrant que la persévérance dans l'obéissance débouche sur Christ lui-même et sur son règne.</p></div></div></section></div>
+</article>
+<div class="ev-divider" aria-hidden="true"><span>◆</span></div>
+<article class="section" id="reflexion" tabindex="-1">
+  <header class="sec-head">
+    <p class="kicker"><span class="sec-num">09</span>Vers la chaire</p>
+    <h2 class="sec-title">Pistes de réflexion</h2>
+    <p class="ref">Six questions</p>
+  </header>
+  <p class="lead">Non des réponses toutes faites, mais les tensions que la prédication devra tenir.</p><ol class="questions"><li>Si vous examinez votre assemblée à la lumière du contraste entre Éphèse (2.1-⁠7) et Thyatire (2.18-⁠29), lequel des deux glissements menace le plus directement votre communauté : une orthodoxie refroidie ou une bienveillance qui tolère le compromis?</li><li>Comment présenterez-vous la triade d'Éphèse (se souvenir, se repentir, pratiquer les premières œuvres, 2.5) de manière concrète sans la réduire à une simple nostalgie émotive?</li><li>À Smyrne, Christ ne promet pas d'éviter la prison ni la mort, mais donne la borne (« dix jours ») et « la couronne de vie » (2.10) : comment préparerez-vous votre assemblée à la fidélité dans l'épreuve sans promettre une délivrance matérielle que le texte ne promet pas?</li><li>Comment expliquerez-vous que le « vainqueur » des quatre lettres désigne tout vrai croyant (1 Jean 5.4-⁠5) tout en préservant le sérieux des appels à la repentance et à la persévérance jusqu'à la fin (2.5, 16, 25-⁠26)?</li><li>À Pergame et à Thyatire, la pression venait de l'insertion sociale et économique dans la cité païenne : quels compromis contemporains parallèles aux guildes de Thyatire devez-vous aider vos auditeurs à discerner?</li><li>Au verset 2.22, MacArthur lit la « grande tribulation » annoncée aux complices de Jézabel comme un châtiment divin sévère (Hébreux 12) plutôt que la Grande Tribulation finale : comment clarifierez-vous ce point pour éviter toute confusion avec la suite du livre?</li></ol>
+</article>
+  </main>
+</div>
 
 <!-- SS:PAGER:START -->
 <nav class="ss-pager" aria-label="Navigation entre pages">
@@ -826,79 +224,83 @@
 <footer class="footer">
   <p class="footer__church">André-Guy Bruneau</p>
   <p class="footer__line">Recherche exégétique · Apocalypse 2 · 5 décembre 2026</p>
-  <p class="footer__line">Série «&nbsp;L'Apocalypse&nbsp;»</p>
-  <p class="footer__line">Citations bibliques : Nouvelle Édition de Genève 1979 (NEG)</p>
-  <p class="footer__line"><a href="Recherche-MacArthur-Apocalypse-2.pdf" target="_blank" rel="noopener">Version PDF&nbsp;↗</a></p>
-  <p class="footer__sdg">Soli Deo Gloria</p>
+  <p class="footer__line">Série « L'Apocalypse »</p>
+  <p class="footer__line">Citations bibliques : Nouvelle Édition de Genève 1979 (NEG79)</p>
+  <div class="footer__retour">
+    <a class="ev-btn ev-btn--compact" href="Recherche-MacArthur-Apocalypse-2.pdf" target="_blank" rel="noopener">Version PDF ↗</a>
+    <a class="ev-btn ev-btn--compact" href="Recherche-MacArthur-Apocalypse-2.md">Markdown (.md)</a>
+    <a class="ev-btn ev-btn--compact" href="../index.html">Portail d'Apocalypse</a>
+    <a class="ev-btn ev-btn--compact" href="#hero">Haut de page</a>
+  </div>
+  <p class="footer__sdg" lang="la">Soli Deo Gloria</p>
 </footer>
 
-<script>
-  // Barre de progression de lecture
-  var progress = document.getElementById('progress');
-  var navProgress = document.getElementById('navProgress');
-  var nav = document.getElementById('nav');
-  var hero = document.getElementById('hero');
+<dialog class="ev-dialog ev-dialog--drawer" id="ev-toc-dialog" closedby="any" aria-labelledby="ev-toc-dialog-title">
+  <div class="ev-dialog__head">
+    <h2 class="ev-dialog__title" id="ev-toc-dialog-title">Plan de la recherche</h2>
+    <button class="ev-dialog__close" type="button" data-ev-close-dialog aria-label="Fermer">&times;</button>
+  </div>
+  <div class="ev-dialog__body">
+    <ul class="ev-toc__list" role="list">
+        <li><a class="ev-toc__link" href="#contexte"><span class="ev-toc__num">01</span><span>Contexte</span></a></li>
+        <li><a class="ev-toc__link" href="#arriere-plan"><span class="ev-toc__num">02</span><span>Arrière-plan</span></a></li>
+        <li><a class="ev-toc__link" href="#texte"><span class="ev-toc__num">03</span><span>Texte</span></a></li>
+        <li><a class="ev-toc__link" href="#structure"><span class="ev-toc__num">04</span><span>Structure</span></a></li>
+        <li><a class="ev-toc__link" href="#mots-cles"><span class="ev-toc__num">05</span><span>Mots-clés</span></a></li>
+        <li><a class="ev-toc__link" href="#commentateurs"><span class="ev-toc__num">06</span><span>Commentateurs</span></a></li>
+        <li><a class="ev-toc__link" href="#renvois"><span class="ev-toc__num">07</span><span>Parallèles</span></a></li>
+        <li><a class="ev-toc__link" href="#themes"><span class="ev-toc__num">08</span><span>Thèmes</span></a></li>
+        <li><a class="ev-toc__link" href="#reflexion"><span class="ev-toc__num">09</span><span>Réflexion</span></a></li>
+    </ul>
+    <div class="ev-toc__formats">
+      <a class="ev-btn ev-btn--compact" href="Recherche-MacArthur-Apocalypse-2.pdf" target="_blank" rel="noopener">PDF</a>
+      <a class="ev-btn ev-btn--compact" href="Recherche-MacArthur-Apocalypse-2.md">Markdown</a>
+    </div>
+  </div>
+</dialog>
 
-  function onScroll(){
-    var h = document.documentElement;
-    var max = h.scrollHeight - h.clientHeight;
-    var pct = max > 0 ? (h.scrollTop || document.body.scrollTop) / max * 100 : 0;
-    progress.style.width = pct + '%';
-    if (navProgress) navProgress.style.width = pct + '%';
-  }
-  window.addEventListener('scroll', onScroll, {passive:true});
-  onScroll();
+<dialog class="ev-dialog" id="ev-chapters-dialog" closedby="any" aria-labelledby="ev-chapters-title">
+  <div class="ev-dialog__head">
+    <h2 class="ev-dialog__title" id="ev-chapters-title">Chapitres d'Apocalypse</h2>
+    <button class="ev-dialog__close" type="button" data-ev-close-dialog aria-label="Fermer">&times;</button>
+  </div>
+  <div class="ev-dialog__body">
+    <div class="ev-dialog__filter">
+      <label class="vh" for="ev-chap-filter">Filtrer les chapitres</label>
+      <input class="ev-dialog__input" id="ev-chap-filter" type="search" data-ev-dialog-filter placeholder="Filtrer un chapitre ou un titre...">
+    </div>
+    <ul class="ev-chapters" role="list">
+      <li data-ev-dialog-item data-search="portail accueil plan serie Apocalypse"><a class="ev-chapters__item" href="../index.html"><span class="ev-chapters__num" aria-hidden="true">P</span><span class="ev-chapters__label">Portail · Apocalypse</span></a></li>
+      <li data-ev-dialog-item data-search="sommaire livre entier Apocalypse 1-22"><a class="ev-chapters__item" href="../Sommaire/Recherche-MacArthur-Apocalypse-1-22.html"><span class="ev-chapters__num" aria-hidden="true">S</span><span class="ev-chapters__label">Sommaire · Apocalypse 1-22</span></a></li>
+      <li data-ev-dialog-item data-search="1 Apocalypse 1 La révélation de Jésus-Christ et la vision du Fils glorifié"><a class="ev-chapters__item" href="../01-Apocalypse-1/Recherche-MacArthur-Apocalypse-1.html"><span class="ev-chapters__num" aria-hidden="true">1</span><span class="ev-chapters__label">Apocalypse 1 · La révélation de Jésus-Christ et la vision du Fils…</span></a></li>
+      <li data-ev-dialog-item data-search="2 Apocalypse 2 Lettres aux quatre premières Églises : Éphèse, Smyrne, Pergame et Thyatire"><a class="ev-chapters__item" href="../02-Apocalypse-2/Recherche-MacArthur-Apocalypse-2.html" aria-current="page"><span class="ev-chapters__num" aria-hidden="true">2</span><span class="ev-chapters__label">Apocalypse 2 · Lettres aux quatre premières Églises</span></a></li>
+      <li data-ev-dialog-item data-search="3 Apocalypse 3 Lettres aux trois dernières Églises : Sardes, Philadelphie et Laodicée"><a class="ev-chapters__item" href="../03-Apocalypse-3/Recherche-MacArthur-Apocalypse-3.html"><span class="ev-chapters__num" aria-hidden="true">3</span><span class="ev-chapters__label">Apocalypse 3 · Lettres aux trois dernières Églises</span></a></li>
+      <li data-ev-dialog-item data-search="4 Apocalypse 4 Le trône dans le ciel : souveraineté, sainteté et adoration du Dieu Créateur"><a class="ev-chapters__item" href="../04-Apocalypse-4/Recherche-MacArthur-Apocalypse-4.html"><span class="ev-chapters__num" aria-hidden="true">4</span><span class="ev-chapters__label">Apocalypse 4 · Le trône dans le ciel</span></a></li>
+      <li data-ev-dialog-item data-search="5 Apocalypse 5 L&#x27;Agneau immolé et le livre scellé : le seul Rédempteur digne d&#x27;ouvrir les sceaux"><a class="ev-chapters__item" href="../05-Apocalypse-5/Recherche-MacArthur-Apocalypse-5.html"><span class="ev-chapters__num" aria-hidden="true">5</span><span class="ev-chapters__label">Apocalypse 5 · L'Agneau immolé et le livre scellé</span></a></li>
+      <li data-ev-dialog-item data-search="6 Apocalypse 6 L&#x27;ouverture des six premiers sceaux : la colère de l&#x27;Agneau sur la terre"><a class="ev-chapters__item" href="../06-Apocalypse-6/Recherche-MacArthur-Apocalypse-6.html"><span class="ev-chapters__num" aria-hidden="true">6</span><span class="ev-chapters__label">Apocalypse 6 · L'ouverture des six premiers sceaux</span></a></li>
+      <li data-ev-dialog-item data-search="7 Apocalypse 7 La grâce au cœur de la colère : les 144 000 scellés d&#x27;Israël et la grande foule des rachetés"><a class="ev-chapters__item" href="../07-Apocalypse-7/Recherche-MacArthur-Apocalypse-7.html"><span class="ev-chapters__num" aria-hidden="true">7</span><span class="ev-chapters__label">Apocalypse 7 · La grâce au cœur de la colère</span></a></li>
+      <li data-ev-dialog-item data-search="8 Apocalypse 8 Le septième sceau et les quatre premières trompettes : silence céleste et jugement de la création"><a class="ev-chapters__item" href="../08-Apocalypse-8/Recherche-MacArthur-Apocalypse-8.html"><span class="ev-chapters__num" aria-hidden="true">8</span><span class="ev-chapters__label">Apocalypse 8 · Le septième sceau et les quatre premières trompettes</span></a></li>
+      <li data-ev-dialog-item data-search="9 Apocalypse 9 Cinquième et sixième trompettes : l&#x27;abîme ouvert, le carnage démoniaque et l&#x27;impénitence finale"><a class="ev-chapters__item" href="../09-Apocalypse-9/Recherche-MacArthur-Apocalypse-9.html"><span class="ev-chapters__num" aria-hidden="true">9</span><span class="ev-chapters__label">Apocalypse 9 · Cinquième et sixième trompettes</span></a></li>
+      <li data-ev-dialog-item data-search="10 Apocalypse 10 L&#x27;ange puissant et le petit livre ouvert : fin du délai et mandat prophétique"><a class="ev-chapters__item" href="../10-Apocalypse-10/Recherche-MacArthur-Apocalypse-10.html"><span class="ev-chapters__num" aria-hidden="true">10</span><span class="ev-chapters__label">Apocalypse 10 · L'ange puissant et le petit livre ouvert</span></a></li>
+      <li data-ev-dialog-item data-search="11 Apocalypse 11 Le temple mesuré, les deux témoins et la septième trompette : le royaume remis à Christ"><a class="ev-chapters__item" href="../11-Apocalypse-11/Recherche-MacArthur-Apocalypse-11.html"><span class="ev-chapters__num" aria-hidden="true">11</span><span class="ev-chapters__label">Apocalypse 11 · Le temple mesuré, les deux témoins et la septième…</span></a></li>
+      <li data-ev-dialog-item data-search="12 Apocalypse 12 La femme, l&#x27;enfant mâle et le dragon : la guerre des âges dévoilée"><a class="ev-chapters__item" href="../12-Apocalypse-12/Recherche-MacArthur-Apocalypse-12.html"><span class="ev-chapters__num" aria-hidden="true">12</span><span class="ev-chapters__label">Apocalypse 12 · La femme, l'enfant mâle et le dragon</span></a></li>
+      <li data-ev-dialog-item data-search="13 Apocalypse 13 La bête de la mer et la bête de la terre : le règne de l&#x27;Antéchrist et du faux prophète"><a class="ev-chapters__item" href="../13-Apocalypse-13/Recherche-MacArthur-Apocalypse-13.html"><span class="ev-chapters__num" aria-hidden="true">13</span><span class="ev-chapters__label">Apocalypse 13 · La bête de la mer et la bête de la terre</span></a></li>
+      <li data-ev-dialog-item data-search="14 Apocalypse 14 L&#x27;Agneau sur Sion, les trois anges et la moisson de la terre"><a class="ev-chapters__item" href="../14-Apocalypse-14/Recherche-MacArthur-Apocalypse-14.html"><span class="ev-chapters__num" aria-hidden="true">14</span><span class="ev-chapters__label">Apocalypse 14 · L'Agneau sur Sion, les trois anges et la moisson de la…</span></a></li>
+      <li data-ev-dialog-item data-search="15 Apocalypse 15 Le prélude des sept coupes et le cantique de Moïse et de l&#x27;Agneau"><a class="ev-chapters__item" href="../15-Apocalypse-15/Recherche-MacArthur-Apocalypse-15.html"><span class="ev-chapters__num" aria-hidden="true">15</span><span class="ev-chapters__label">Apocalypse 15 · Le prélude des sept coupes et le cantique de Moïse et…</span></a></li>
+      <li data-ev-dialog-item data-search="16 Apocalypse 16 Les sept coupes de la colère de Dieu et Harmaguédon"><a class="ev-chapters__item" href="../16-Apocalypse-16/Recherche-MacArthur-Apocalypse-16.html"><span class="ev-chapters__num" aria-hidden="true">16</span><span class="ev-chapters__label">Apocalypse 16 · Les sept coupes de la colère de Dieu et Harmaguédon</span></a></li>
+      <li data-ev-dialog-item data-search="17 Apocalypse 17 La grande prostituée, la bête et la chute de Babylone religieuse"><a class="ev-chapters__item" href="../17-Apocalypse-17/Recherche-MacArthur-Apocalypse-17.html"><span class="ev-chapters__num" aria-hidden="true">17</span><span class="ev-chapters__label">Apocalypse 17 · La grande prostituée, la bête et la chute de Babylone…</span></a></li>
+      <li data-ev-dialog-item data-search="18 Apocalypse 18 La chute de Babylone commerciale et le deuil des nations"><a class="ev-chapters__item" href="../18-Apocalypse-18/Recherche-MacArthur-Apocalypse-18.html"><span class="ev-chapters__num" aria-hidden="true">18</span><span class="ev-chapters__label">Apocalypse 18 · La chute de Babylone commerciale et le deuil des nations</span></a></li>
+      <li data-ev-dialog-item data-search="19 Apocalypse 19 Les Alléluia célestes, les noces de l&#x27;Agneau et le retour glorieux du Roi"><a class="ev-chapters__item" href="../19-Apocalypse-19/Recherche-MacArthur-Apocalypse-19.html"><span class="ev-chapters__num" aria-hidden="true">19</span><span class="ev-chapters__label">Apocalypse 19 · Les Alléluia célestes, les noces de l'Agneau et le…</span></a></li>
+      <li data-ev-dialog-item data-search="20 Apocalypse 20 Le règne millénaire de Christ, la défaite finale de Satan et le Grand Trône Blanc"><a class="ev-chapters__item" href="../20-Apocalypse-20/Recherche-MacArthur-Apocalypse-20.html"><span class="ev-chapters__num" aria-hidden="true">20</span><span class="ev-chapters__label">Apocalypse 20 · Le règne millénaire de Christ, la défaite finale de…</span></a></li>
+      <li data-ev-dialog-item data-search="21 Apocalypse 21 Un nouveau ciel, une nouvelle terre et la Nouvelle Jérusalem"><a class="ev-chapters__item" href="../21-Apocalypse-21/Recherche-MacArthur-Apocalypse-21.html"><span class="ev-chapters__num" aria-hidden="true">21</span><span class="ev-chapters__label">Apocalypse 21 · Un nouveau ciel, une nouvelle terre et la Nouvelle…</span></a></li>
+      <li data-ev-dialog-item data-search="22 Apocalypse 22 Le fleuve de vie, le retour imminent et l&#x27;invitation finale"><a class="ev-chapters__item" href="../22-Apocalypse-22/Recherche-MacArthur-Apocalypse-22.html"><span class="ev-chapters__num" aria-hidden="true">22</span><span class="ev-chapters__label">Apocalypse 22 · Le fleuve de vie, le retour imminent et l'invitation…</span></a></li>
+    </ul>
+  </div>
+</dialog>
 
-  // Apparition de la navigation après le hero
-  if ('IntersectionObserver' in window){
-    var navObs = new IntersectionObserver(function(entries){
-      entries.forEach(function(e){
-        if (e.isIntersecting) nav.classList.remove('show');
-        else nav.classList.add('show');
-      });
-    }, {rootMargin:'-70px 0px 0px 0px'});
-    navObs.observe(hero);
-
-    // Révélation au défilement
-    var revObs = new IntersectionObserver(function(entries){
-      entries.forEach(function(e){
-        if (e.isIntersecting){ e.target.classList.add('in'); revObs.unobserve(e.target); }
-      });
-    }, {rootMargin:'0px 0px -12% 0px'}); // pas de threshold : une section plus haute que 8 écrans n'atteindrait jamais 12 %
-    document.querySelectorAll('.reveal').forEach(function(el){ revObs.observe(el); });
-
-    // Section en cours : lien de navigation marqué (classe « actif », mise en forme par la page)
-    var liens = {};
-    document.querySelectorAll('.nav__links a').forEach(function(a){ liens[a.getAttribute('href').slice(1)] = a; });
-    var secObs = new IntersectionObserver(function(entries){
-      entries.forEach(function(e){
-        var a = liens[e.target.id];
-        if (!e.isIntersecting || !a) return;
-        Object.keys(liens).forEach(function(k){ liens[k].classList.remove('actif'); liens[k].removeAttribute('aria-current'); });
-        a.classList.add('actif'); a.setAttribute('aria-current', 'location');
-        var barre = a.parentNode;
-        barre.scrollLeft = a.offsetLeft - (barre.clientWidth - a.offsetWidth) / 2;
-      });
-    }, {rootMargin:'-40% 0px -55% 0px'});
-    document.querySelectorAll('main > article[id]').forEach(function(s){ secObs.observe(s); });
-
-    // Intertitre en cours : entrée du sommaire local marquée (classe « actif »)
-    var entrees = {};
-    document.querySelectorAll('.sommaire a').forEach(function(a){ entrees[a.getAttribute('href').slice(1)] = a; });
-    var titObs = new IntersectionObserver(function(entries){
-      entries.forEach(function(e){
-        if (!e.isIntersecting) return;
-        Object.keys(entrees).forEach(function(k){ entrees[k].classList.remove('actif'); });
-        entrees[e.target.id].classList.add('actif');
-      });
-    }, {rootMargin:'0px 0px -70% 0px'});
-    document.querySelectorAll('.intertitre[id]').forEach(function(t){ if (entrees[t.id]) titObs.observe(t); });
-  } else {
-    document.querySelectorAll('.reveal').forEach(function(el){ el.classList.add('in'); });
-  }
-</script>
 <!-- SS:SCRIPT:START -->
 <script src="../../../assets/nav.js" defer></script>
+<script src="../../assets/evangile.js" defer></script>
 <!-- SS:SCRIPT:END -->
 </body>
 </html>

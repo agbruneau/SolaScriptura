@@ -19,6 +19,7 @@ import argparse
 import html
 import re
 import sys
+import time
 import urllib.parse
 from pathlib import Path
 from typing import Any
@@ -108,18 +109,36 @@ def extract_hero_title(html_text: str) -> str:
     return html.unescape(plain).strip()
 
 
-def render_head_block(root_prefix: str) -> str:
-    href = html.escape(f"{root_prefix}assets/nav.css", quote=True)
+def _resolve_evangile_prefix(root_prefix: str, evangile_prefix: str | None = None) -> str:
+    if evangile_prefix is not None:
+        return evangile_prefix
+    if root_prefix == "../../":
+        return "../"
+    if root_prefix == "../../../":
+        return "../../"
+    return f"{root_prefix}Evangile/"
+
+
+def render_head_block(root_prefix: str, evangile_prefix: str | None = None) -> str:
+    ev_prefix = _resolve_evangile_prefix(root_prefix, evangile_prefix)
+    nav_href = html.escape(f"{root_prefix}assets/nav.css", quote=True)
+    ev_href = html.escape(f"{ev_prefix}assets/evangile.css", quote=True)
     return (
         "<!-- SS:HEAD:START -->\n"
-        f'<link rel="stylesheet" href="{href}">\n'
+        f'<link rel="stylesheet" href="{nav_href}">\n'
+        f'<link rel="stylesheet" href="{ev_href}">\n'
         "<!-- SS:HEAD:END -->"
     )
 
 
-def render_bar_block(root_prefix: str, include_skip: bool) -> str:
+def render_bar_block(
+    root_prefix: str,
+    include_skip: bool = True,
+    skip_target: str = "#contenu",
+) -> str:
     r = html.escape(root_prefix, quote=True)
-    skip = '<a class="ss-skip" href="#hero">Aller au contenu</a>\n' if include_skip else ""
+    tgt = html.escape(skip_target, quote=True)
+    skip = f'<a class="ss-skip" href="{tgt}">Aller au contenu</a>\n' if include_skip else ""
     return (
         "<!-- SS:BAR:START -->\n"
         f"{skip}"
@@ -236,11 +255,14 @@ def render_pager_block(
     return "\n".join(parts)
 
 
-def render_script_block(root_prefix: str) -> str:
-    src = html.escape(f"{root_prefix}assets/nav.js", quote=True)
+def render_script_block(root_prefix: str, evangile_prefix: str | None = None) -> str:
+    ev_prefix = _resolve_evangile_prefix(root_prefix, evangile_prefix)
+    nav_src = html.escape(f"{root_prefix}assets/nav.js", quote=True)
+    ev_src = html.escape(f"{ev_prefix}assets/evangile.js", quote=True)
     return (
         "<!-- SS:SCRIPT:START -->\n"
-        f'<script src="{src}" defer></script>\n'
+        f'<script src="{nav_src}" defer></script>\n'
+        f'<script src="{ev_src}" defer></script>\n'
         "<!-- SS:SCRIPT:END -->"
     )
 
@@ -277,7 +299,7 @@ def portal_nav_blocks(book_num: int, root_prefix: str = "../../") -> dict[str, s
     return {
         "root_attr": f' data-ss-root="{html.escape(root_prefix, quote=True)}"',
         "head": render_head_block(root_prefix),
-        "bar": render_bar_block(root_prefix, include_skip=False),
+        "bar": render_bar_block(root_prefix, include_skip=True, skip_target="#contenu"),
         "crumb": render_crumb_block(
             crumb_items,
             cross_href=cross_href_coram_deo(book, root_prefix),
@@ -297,6 +319,60 @@ def _replace_or_insert_block(text: str, marker: str, block: str, insert_fn) -> s
     if pat.search(text):
         return pat.sub(lambda _m: block, text, count=1)
     return insert_fn(text, block)
+
+
+def _strip_outside_marker(text: str, marker: str, pattern: re.Pattern[str]) -> str:
+    """Supprime les occurrences correspondant a pattern en dehors d'un bloc SS:<marker>."""
+    blk_pat = re.compile(
+        rf"([ \t]*<!-- SS:{marker}:START -->.*?<!-- SS:{marker}:END -->)",
+        re.S,
+    )
+    parts = blk_pat.split(text)
+    for i in range(0, len(parts), 2):
+        parts[i] = pattern.sub("", parts[i])
+    return "".join(parts)
+
+
+_DUP_CSS_RE = re.compile(
+    r'[ \t]*<link\b[^>]*rel=["\']stylesheet["\'][^>]*href=["\'][^"\']*(?:assets/nav\.css|assets/evangile\.css)["\'][^>]*>\n?',
+    re.I,
+)
+_DUP_JS_RE = re.compile(
+    r'[ \t]*<script\b[^>]*src=["\'][^"\']*(?:assets/nav\.js|assets/evangile\.js)["\'][^>]*></script>\n?',
+    re.I,
+)
+_DUP_SKIP_RE = re.compile(
+    r'[ \t]*<a\b[^>]*class=["\'](?:ss-skip|evitement)["\'][^>]*>.*?</a>\n?',
+    re.I | re.S,
+)
+
+
+def _ensure_meta_tags(text: str) -> str:
+    """Garantit color-scheme=dark et text-scale=scale dans <head> sans duplication."""
+    for meta_name, meta_tag in (
+        ("color-scheme", '<meta name="color-scheme" content="dark">'),
+        ("text-scale", '<meta name="text-scale" content="scale">'),
+    ):
+        if re.search(rf'<meta\b[^>]*name=["\']{meta_name}["\']', text, re.I):
+            continue
+        out, n = re.subn(
+            r'(<meta\b[^>]*name=["\']viewport["\'][^>]*>\n)',
+            lambda m, tag=meta_tag: f"{m.group(1)}{tag}\n",
+            text,
+            count=1,
+            flags=re.I,
+        )
+        if n == 1:
+            text = out
+        else:
+            text = re.sub(
+                r"</head>",
+                lambda _m, tag=meta_tag: f"{tag}\n</head>",
+                text,
+                count=1,
+                flags=re.I,
+            )
+    return text
 
 
 def _set_html_root_attr(text: str, root_prefix: str) -> str:
@@ -321,8 +397,11 @@ def inject_portal(html_text: str, book: dict[str, Any]) -> str:
 
     blocks = portal_nav_blocks(book["cd_num"], root_prefix="../../")
     text = _set_html_root_attr(text, "../../")
+    text = _ensure_meta_tags(text)
 
-    # 1. HEAD (juste avant </head>)
+    # 1. HEAD (juste avant </head>, sans dupliquer nav.css / evangile.css)
+    text = _strip_outside_marker(text, "HEAD", _DUP_CSS_RE)
+
     def insert_head(s: str, blk: str) -> str:
         out, n = re.subn(r"</head>", lambda _m: f"{blk}\n</head>", s, count=1, flags=re.I)
         if n != 1:
@@ -331,22 +410,24 @@ def inject_portal(html_text: str, book: dict[str, Any]) -> str:
 
     text = _replace_or_insert_block(text, "HEAD", blocks["head"], insert_head)
 
-    # 2. BAR (juste apres le lien d'evitement .evitement, avant .grain et nav.barre)
+    # 2. BAR (un seul skip-link .ss-skip vers #contenu, juste apres <body>)
+    text = _strip_outside_marker(text, "BAR", _DUP_SKIP_RE)
+
     def insert_bar(s: str, blk: str) -> str:
         out, n = re.subn(
-            r'(<a class="evitement"[^>]*>.*?</a>\n)',
+            r"(<body[^>]*>\n)",
             lambda m: f"{m.group(1)}{blk}\n",
             s,
             count=1,
-            flags=re.S,
+            flags=re.I,
         )
         if n != 1:
-            raise ValueError("Lien .evitement introuvable dans portail")
+            raise ValueError("Balise <body> introuvable dans portail")
         return out
 
     text = _replace_or_insert_block(text, "BAR", blocks["bar"], insert_bar)
 
-    # 3. CRUMB (remplace <nav class="fil">...</nav> dans <header class="tete">)
+    # 3. CRUMB (remplace <nav class="fil">...</nav> ou insere dans <header class="tete"> / avant <main>)
     def insert_crumb(s: str, blk: str) -> str:
         out, n = re.subn(
             r'[ \t]*<nav class="fil"[^>]*>.*?</nav>',
@@ -363,13 +444,22 @@ def inject_portal(html_text: str, book: dict[str, Any]) -> str:
             s,
             count=1,
         )
+        if n == 1:
+            return out
+        out, n = re.subn(
+            r"(<main\b)",
+            lambda m: f"{blk}\n\n{m.group(1)}",
+            s,
+            count=1,
+            flags=re.I,
+        )
         if n != 1:
-            raise ValueError("En-tete <header class=\"tete\"> introuvable dans portail")
+            raise ValueError('En-tete <header class="tete"> ou <main> introuvable dans portail')
         return out
 
     text = _replace_or_insert_block(text, "CRUMB", blocks["crumb"], insert_crumb)
 
-    # 4. PAGER (entre </main> et <footer class="pied">)
+    # 4. PAGER (avant <footer)
     def insert_pager(s: str, blk: str) -> str:
         out, n = re.subn(
             r"(</main>\n)(\n*<footer\b)",
@@ -378,13 +468,24 @@ def inject_portal(html_text: str, book: dict[str, Any]) -> str:
             count=1,
             flags=re.I,
         )
+        if n == 1:
+            return out
+        out, n = re.subn(
+            r"(<footer\b)",
+            lambda m: f"{blk}\n\n{m.group(1)}",
+            s,
+            count=1,
+            flags=re.I,
+        )
         if n != 1:
-            raise ValueError("Frontiere </main> / <footer> introuvable dans portail")
+            raise ValueError("Balise <footer> introuvable dans portail")
         return out
 
     text = _replace_or_insert_block(text, "PAGER", blocks["pager"], insert_pager)
 
-    # 5. SCRIPT (juste avant </body>)
+    # 5. SCRIPT (juste avant </body>, sans dupliquer nav.js / evangile.js)
+    text = _strip_outside_marker(text, "SCRIPT", _DUP_JS_RE)
+
     def insert_script(s: str, blk: str) -> str:
         out, n = re.subn(r"</body>", lambda _m: f"{blk}\n</body>", s, count=1, flags=re.I)
         if n != 1:
@@ -410,29 +511,11 @@ def inject_leaf(
 
     root_prefix = "../../../"
     text = _set_html_root_attr(text, root_prefix)
+    text = _ensure_meta_tags(text)
 
-    # 0. <meta name="color-scheme" content="dark"> si absent
-    if 'name="color-scheme"' not in text:
-        out, n = re.subn(
-            r'(<meta name="author"[^>]*>\n)',
-            lambda m: f'{m.group(1)}<meta name="color-scheme" content="dark">\n',
-            text,
-            count=1,
-            flags=re.I,
-        )
-        if n == 1:
-            text = out
-        else:
-            text = re.sub(
-                r"(<style\b)",
-                '<meta name="color-scheme" content="dark">\n\\1',
-                text,
-                count=1,
-                flags=re.I,
-            )
-
-    # 1. HEAD (juste avant </head>)
+    # 1. HEAD (juste avant </head>, sans dupliquer nav.css / evangile.css)
     head_blk = render_head_block(root_prefix)
+    text = _strip_outside_marker(text, "HEAD", _DUP_CSS_RE)
 
     def insert_head(s: str, blk: str) -> str:
         out, n = re.subn(r"</head>", lambda _m: f"{blk}\n</head>", s, count=1, flags=re.I)
@@ -442,8 +525,9 @@ def inject_leaf(
 
     text = _replace_or_insert_block(text, "HEAD", head_blk, insert_head)
 
-    # 2. BAR (juste apres <body class="recherche">)
-    bar_blk = render_bar_block(root_prefix, include_skip=True)
+    # 2. BAR (juste apres <body>, un seul skip-link .ss-skip vers #contenu)
+    bar_blk = render_bar_block(root_prefix, include_skip=True, skip_target="#contenu")
+    text = _strip_outside_marker(text, "BAR", _DUP_SKIP_RE)
 
     def insert_bar(s: str, blk: str) -> str:
         out, n = re.subn(
@@ -459,7 +543,7 @@ def inject_leaf(
 
     text = _replace_or_insert_block(text, "BAR", bar_blk, insert_bar)
 
-    # 3. CRUMB (juste avant <main>)
+    # 3. CRUMB (juste avant <div class="ev-shell"> ou <main>)
     range_suffix = book_range_suffix(book)
     if chapter_num is None:
         current_label = f"Sommaire ({book['name']} {range_suffix})"
@@ -481,6 +565,15 @@ def inject_leaf(
 
     def insert_crumb(s: str, blk: str) -> str:
         out, n = re.subn(
+            r'(<div\b[^>]*class="ev-shell"[^>]*>)',
+            lambda m: f"{blk}\n\n{m.group(1)}",
+            s,
+            count=1,
+            flags=re.I,
+        )
+        if n == 1:
+            return out
+        out, n = re.subn(
             r"(<main\b)",
             lambda m: f"{blk}\n\n{m.group(1)}",
             s,
@@ -488,31 +581,32 @@ def inject_leaf(
             flags=re.I,
         )
         if n != 1:
-            raise ValueError("Balise <main> introuvable dans feuille")
+            raise ValueError("Conteneur .ev-shell ou <main> introuvable dans feuille")
         return out
 
     text = _replace_or_insert_block(text, "CRUMB", crumb_blk, insert_crumb)
 
-    # 4. PAGER (entre </main> et <footer)
+    # 4. PAGER (juste avant <footer)
     up_item = ("../index.html", "Sommaire", f"{book['name']} · Portail de l'étude")
     pager_blk = render_pager_block(prev_item, up_item, next_item)
 
     def insert_pager(s: str, blk: str) -> str:
         out, n = re.subn(
-            r"(</main>\n)(\n*<footer\b)",
-            lambda m: f"{m.group(1)}\n{blk}\n{m.group(2)}",
+            r"(<footer\b)",
+            lambda m: f"{blk}\n\n{m.group(1)}",
             s,
             count=1,
             flags=re.I,
         )
         if n != 1:
-            raise ValueError("Frontiere </main> / <footer> introuvable dans feuille")
+            raise ValueError("Balise <footer> introuvable dans feuille")
         return out
 
     text = _replace_or_insert_block(text, "PAGER", pager_blk, insert_pager)
 
-    # 5. SCRIPT (juste avant </body>)
+    # 5. SCRIPT (juste avant </body>, sans dupliquer nav.js / evangile.js)
     script_blk = render_script_block(root_prefix)
+    text = _strip_outside_marker(text, "SCRIPT", _DUP_JS_RE)
 
     def insert_script(s: str, blk: str) -> str:
         out, n = re.subn(r"</body>", lambda _m: f"{blk}\n</body>", s, count=1, flags=re.I)
@@ -526,7 +620,24 @@ def inject_leaf(
     return text.replace("\n", "\r\n") if crlf else text
 
 
-def process_evangile(evangile_dir: Path, dry_run: bool = False) -> dict[str, int]:
+def _write_text_retry(path: Path, content: str, retries: int = 5) -> None:
+    """Ecrit un fichier UTF-8 avec reessais brefs (antivirus/indexeur Windows)."""
+    for attempt in range(retries):
+        try:
+            path.write_text(content, encoding="utf-8")
+            return
+        except OSError:
+            if attempt == retries - 1:
+                raise
+            time.sleep(0.06 * (attempt + 1))
+
+
+def process_evangile(
+    evangile_dir: Path,
+    dry_run: bool = False,
+    leaves_only: bool = False,
+    portals_only: bool = False,
+) -> dict[str, int]:
     """Met a jour de facon idempotente les 314 fichiers HTML sous Evangile/."""
     stats = {"portals": 0, "sommaires": 0, "chapters": 0, "changed": 0}
 
@@ -542,14 +653,18 @@ def process_evangile(evangile_dir: Path, dry_run: bool = False) -> dict[str, int
         next_book = NT_BY_RANK.get(book["rank"] + 1)
 
         # 1. Portail index.html
-        portal_path = bdir / "index.html"
-        raw_portal = portal_path.read_text(encoding="utf-8")
-        new_portal = inject_portal(raw_portal, book)
-        stats["portals"] += 1
-        if new_portal != raw_portal:
-            stats["changed"] += 1
-            if not dry_run:
-                portal_path.write_text(new_portal, encoding="utf-8")
+        if not leaves_only:
+            portal_path = bdir / "index.html"
+            raw_portal = portal_path.read_text(encoding="utf-8")
+            new_portal = inject_portal(raw_portal, book)
+            stats["portals"] += 1
+            if new_portal != raw_portal:
+                stats["changed"] += 1
+                if not dry_run:
+                    _write_text_retry(portal_path, new_portal)
+
+        if portals_only:
+            continue
 
         # Pre-lecture des titres de chapitres pour des libelles de pager explicites
         ch_paths: dict[int, Path] = {}
@@ -587,7 +702,7 @@ def process_evangile(evangile_dir: Path, dry_run: bool = False) -> dict[str, int
         if new_som != raw_som:
             stats["changed"] += 1
             if not dry_run:
-                som_path.write_text(new_som, encoding="utf-8")
+                _write_text_retry(som_path, new_som)
 
         # 3. Chapitres 1..N
         for ch in range(1, n_chapters + 1):
@@ -617,7 +732,7 @@ def process_evangile(evangile_dir: Path, dry_run: bool = False) -> dict[str, int
             if new_ch != raw_ch:
                 stats["changed"] += 1
                 if not dry_run:
-                    ch_path.write_text(new_ch, encoding="utf-8")
+                    _write_text_retry(ch_path, new_ch)
 
     return stats
 
@@ -632,10 +747,26 @@ def main(argv: list[str] | None = None) -> int:
         help="Chemin du dossier Evangile/ (defaut: detecte depuis ce script).",
     )
     parser.add_argument("--dry-run", action="store_true", help="Analyse sans ecrire sur disque.")
+    scope = parser.add_mutually_exclusive_group()
+    scope.add_argument(
+        "--leaves-only",
+        action="store_true",
+        help="Traite uniquement les 287 feuilles (27 sommaires + 260 chapitres), sans toucher aux 27 portails.",
+    )
+    scope.add_argument(
+        "--portals-only",
+        action="store_true",
+        help="Traite uniquement les 27 portails de livres, sans toucher aux 287 feuilles.",
+    )
     args = parser.parse_args(argv)
 
     ev_dir = Path(args.evangile_dir).resolve()
-    stats = process_evangile(ev_dir, dry_run=args.dry_run)
+    stats = process_evangile(
+        ev_dir,
+        dry_run=args.dry_run,
+        leaves_only=args.leaves_only,
+        portals_only=args.portals_only,
+    )
     total = stats["portals"] + stats["sommaires"] + stats["chapters"]
     mode = "[dry-run] " if args.dry_run else ""
     print(

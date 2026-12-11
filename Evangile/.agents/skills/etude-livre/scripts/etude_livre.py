@@ -7,8 +7,10 @@ Sous-commandes :
               et les transcriptions de sermons Grace to You.
   - lexicon : récupère intégralement une entrée Thayer (grec) ou BDB (hébreu).
   - render  : génère Plan-Serie-<Livre>-1-<N>.pdf à partir de son fichier Markdown.
-  - portal  : génère le portail autonome index.html à partir d'une spécification JSON.
-  - nav     : injecte de façon idempotente la navigation unifiée dans Evangile/.
+  - portal          : génère le portail index.html (design system MWG Black Dark Orange Brûlée).
+  - extract-portals : extrait sans perte les spécifications JSON des 27 portails existants.
+  - build-portals   : régénère en lot les 27 portails d'Evangile/ depuis leurs spécifications JSON.
+  - nav             : injecte de façon idempotente la navigation unifiée dans Evangile/.
   - verify  : exécute les contrôles de clôture sur un dossier <Livre>/ (4*N+7 fichiers,
               absence de tiret cadratin, résolution des liens et ancres, exactitude NEG79).
 """
@@ -552,100 +554,94 @@ RESEARCH_SECTIONS = [
     ("reflexion", "Pistes de réflexion"),
 ]
 
-# Lien de retour du portail vers la section Évangile du portail racine (index.html#evangile).
-ACCUEIL_CSS = """  /* ---- Lien de retour vers l'accueil de la collection ---- */
-  .fil{margin:0 0 .5rem;}
-  .fil a{display:inline-flex;align-items:center;gap:.45rem;min-height:2.75rem;font-size:var(--etiq);letter-spacing:.2em;text-transform:uppercase;color:var(--feuille);text-decoration:none;}
-  .fil a:hover{color:var(--feuille-vif);text-decoration:underline;text-underline-offset:.2em;}
-  .pied__retour a{display:inline-flex;align-items:center;min-height:2.75rem;}
-  @media print{.fil,.pied__retour{display:none;}}
-"""
+DEFAULT_DUREE_HTML = "environ 45 minutes par sermon, plus la lecture publique du chapitre"
 
 
-def accueil_blocs(href: str, libelle: str) -> tuple[str, str, str]:
-    """Renvoie (CSS, lien d'en-tête, ligne du pied) du lien de retour; trois chaînes vides si href est vide."""
+def accueil_blocs(href: str, libelle: str) -> tuple[str, str]:
+    """Renvoie (lien d'en-tête autonome, ligne du pied) du lien de retour; deux chaînes vides si href est vide."""
     if not href:
-        return "", "", ""
+        return "", ""
     h = html.escape(href, quote=True)
     lib = html.escape(libelle)
     nav = (
-        f'  <nav class="fil" aria-label="Retour à l\'accueil">'
-        f'<a href="{h}"><span aria-hidden="true">←</span> Accueil<span aria-hidden="true"> ·</span> {lib}</a></nav>\n'
+        f'  <nav class="ss-crumb" aria-label="Retour à l\'accueil"><div class="ss-crumb__in">'
+        f'<ol class="ss-crumb__list"><li><a href="{h}"><span aria-hidden="true">←</span> Accueil · {lib}</a></li></ol>'
+        f"</div></nav>\n"
     )
     pied = f'  <p class="pied__retour"><a href="{h}">Retour à l\'accueil · {lib}</a></p>\n'
-    return ACCUEIL_CSS, nav, pied
+    return nav, pied
 
 
-# Pastilles de chapitres de la barre collante : une seule rangée de cibles de 44 px, quel que soit
-# le nombre de chapitres. Quand elles ne tiennent pas (13 ou 16 chapitres sur téléphone, ou à côté
-# du titre sur tablette), la rangée défile horizontalement au lieu de rétrécir les pastilles, de
-# passer à la ligne ou de faire déborder la page.
-# position:relative : la rangée sert de repère aux libellés .vh (position absolue) des pastilles,
-# qu'elle rogne ainsi au lieu de les laisser élargir la page.
-PUCES_CSS = """  .barre__puces{grid-column:1 / -1;display:flex;position:relative;gap:.2rem;min-width:0;overflow-x:auto;overscroll-behavior-x:contain;scrollbar-width:thin;scrollbar-color:var(--filet-fort) transparent;}
-  .barre__puces li{display:flex;align-items:center;justify-content:center;flex:1 0 2.75rem;}
-  .barre__puces a{display:inline-flex;align-items:center;justify-content:center;flex:none;width:2.75rem;height:2.75rem;border:1px solid var(--filet-fort);border-radius:50%;font-family:var(--titre);font-weight:600;font-size:1.35rem;line-height:1;color:var(--encre);}
-  /* Contour de focus à l'intérieur : la rangée défilante rognerait un contour extérieur */
-  .barre__puces a:focus-visible{outline-offset:-4px;}
-  .barre__puces a[aria-current]:focus-visible{outline-color:var(--nuit);}
-  /* Bord estompé du côté où des pastilles sont cachées (attribut posé par le script) */
-  .barre__puces[data-defile="d"]{-webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 2rem),transparent);mask-image:linear-gradient(90deg,#000 calc(100% - 2rem),transparent);}
-  .barre__puces[data-defile="g"]{-webkit-mask-image:linear-gradient(90deg,transparent,#000 2rem);mask-image:linear-gradient(90deg,transparent,#000 2rem);}
-  .barre__puces[data-defile="gd"]{-webkit-mask-image:linear-gradient(90deg,transparent,#000 2rem,#000 calc(100% - 2rem),transparent);mask-image:linear-gradient(90deg,transparent,#000 2rem,#000 calc(100% - 2rem),transparent);}
-"""
-
-def sommaire_colonnes(n_blocs: int) -> int:
-    """Colonnes du sommaire de série : au plus 3, en rangées aussi pleines que possible."""
-    rangees = -(-max(n_blocs, 1) // 3)
-    return -(-max(n_blocs, 1) // rangees)
+def _strip_tags(s: str) -> str:
+    return re.sub(r"\s+", " ", html.unescape(re.sub(r"<[^>]+>", " ", s))).strip()
 
 
-# Téléphone étroit : les références longues (plages de versets, listes de renvois) marquées .nw
-# peuvent passer à la ligne; à 320 px, « 1 Corinthiens 11.2 – 14.40 » faisait déborder la page.
-NW_CSS = """  @media (max-width:25.99rem){.mv__ref .nw,.carte__question .nw,.gty__ref .nw,figcaption .nw{white-space:normal;}}
-"""
-
-# Même rangée à partir de 48 rem : elle prend la place laissée par le titre et les liens.
-PUCES_CSS_LARGE = """    .barre__puces{flex:0 1 auto;gap:.3rem;}
-    .barre__puces li{flex:0 0 auto;}
-"""
-
-PUCES_JS = """(function(){
-  /* Pastilles : estompe le bord qui cache des pastilles, fait défiler la rangée à la molette
-     et garde visible la pastille du sermon en cours de lecture. */
-  var p=document.querySelector('.barre__puces');
-  if(!p)return;
-  function bords(){
-    var g=p.scrollLeft>1,d=p.scrollLeft+p.clientWidth<p.scrollWidth-1,v=(g?'g':'')+(d?'d':'');
-    if(v)p.setAttribute('data-defile',v);else p.removeAttribute('data-defile');
-  }
-  p.addEventListener('scroll',bords,{passive:true});
-  window.addEventListener('resize',bords);
-  p.addEventListener('wheel',function(e){
-    var dy=e.deltaMode===1?e.deltaY*16:e.deltaY;
-    if(p.scrollWidth<=p.clientWidth||Math.abs(dy)<=Math.abs(e.deltaX))return;
-    var avant=p.scrollLeft;p.scrollLeft+=dy;
-    if(p.scrollLeft!==avant)e.preventDefault();
-  },{passive:false});
-  if('MutationObserver' in window){
-    new MutationObserver(function(ms){ms.forEach(function(m){
-      var a=m.target;if(!a.hasAttribute('aria-current'))return;
-      var pr=p.getBoundingClientRect(),ar=a.getBoundingClientRect();
-      p.scrollLeft+=(ar.left+ar.width/2)-(pr.left+pr.width/2);
-    });}).observe(p,{subtree:true,attributes:true,attributeFilter:['aria-current']});
-  }
-  bords();
-})();
-"""
+def _ensure_evangile_head(ss_head_block: str) -> str:
+    """Garantit la présence de ../assets/evangile.css juste après assets/nav.css dans SS:HEAD."""
+    if not ss_head_block:
+        return '<link rel="stylesheet" href="../assets/evangile.css">\n'
+    if "evangile.css" in ss_head_block:
+        return f"{ss_head_block}\n"
+    return (
+        ss_head_block.replace(
+            "<!-- SS:HEAD:END -->",
+            '<link rel="stylesheet" href="../assets/evangile.css">\n<!-- SS:HEAD:END -->',
+            1,
+        )
+        + "\n"
+    )
 
 
-def cmd_portal(args: argparse.Namespace) -> None:
-    """Génère le portail autonome index.html à partir d'une spécification JSON."""
-    spec = json.loads(Path(args.spec).read_text(encoding="utf-8"))
+def _ensure_evangile_bar(ss_bar_block: str) -> str:
+    """Garantit un unique lien d'évitement .ss-skip vers #contenu dans SS:BAR (ou en mode autonome)."""
+    skip_tag = '<a class="ss-skip" href="#contenu">Aller au contenu</a>\n'
+    if not ss_bar_block:
+        return skip_tag
+    if 'class="ss-skip"' in ss_bar_block:
+        patched = re.sub(
+            r'(<a class="ss-skip"[^>]*href=")[^"]*(")',
+            r"\1#contenu\2",
+            ss_bar_block,
+            count=1,
+        )
+        return f"{patched}\n"
+    return (
+        ss_bar_block.replace(
+            "<!-- SS:BAR:START -->\n",
+            f"<!-- SS:BAR:START -->\n{skip_tag}",
+            1,
+        )
+        + "\n"
+    )
+
+
+def _ensure_evangile_script(ss_script_block: str) -> str:
+    """Garantit la présence de ../assets/evangile.js juste après assets/nav.js dans SS:SCRIPT."""
+    if not ss_script_block:
+        return '<script src="../assets/evangile.js" defer></script>\n'
+    if "evangile.js" in ss_script_block:
+        return f"{ss_script_block}\n"
+    return (
+        ss_script_block.replace(
+            "<!-- SS:SCRIPT:END -->",
+            '<script src="../assets/evangile.js" defer></script>\n<!-- SS:SCRIPT:END -->',
+            1,
+        )
+        + "\n"
+    )
+
+
+def render_portal_html(
+    spec: dict[str, Any],
+    accueil_href: str = "../../index.html#evangile",
+    accueil_libelle: str = "Évangile",
+) -> str:
+    """Rend le portail HTML complet d'un livre selon le contrat MWG Black Dark Orange Brûlée."""
     book = resolve_book(spec["book"])
     slug = book["slug"]
     bname = book["name"]
     n_chapters = book["chapters"]
+    is_single = n_chapters == 1
     pad = 3 if n_chapters >= 100 else 2
     range_suffix = f"1-{n_chapters}" if n_chapters > 1 else "1"
     range_label = f"{bname} {range_suffix}"
@@ -654,41 +650,32 @@ def cmd_portal(args: argparse.Namespace) -> None:
         "meta_description",
         f"Accueil de l'étude {de_livre}{range_label} dans la perspective de John MacArthur.",
     )
-    duree = spec.get("duree_html", "environ 45 minutes par sermon, plus la lecture publique du chapitre")
+    duree = spec.get("duree_html", DEFAULT_DUREE_HTML)
     date_fr = spec["date_fr"]
+    research_date_fr = spec.get("research_date_fr", date_fr)
     series_title = spec["series_title"]
     series_phrase = spec["series_phrase"]
-    accueil_href = getattr(args, "accueil", "../../index.html#evangile")
-    accueil_css, accueil_nav, accueil_pied = accueil_blocs(
-        accueil_href, getattr(args, "accueil_libelle", "Évangile")
+    pied_meta_html = spec.get(
+        "pied_meta_html",
+        f'Étude {de_livre}<span class="nw">{range_label}</span> · '
+        f'Recherches exégétiques et plan de série du <span class="nw">{date_fr}</span>',
     )
+
+    accueil_nav, accueil_pied = accueil_blocs(accueil_href, accueil_libelle)
     ss_blocks = (
         nav_evangile.portal_nav_blocks(book["num"], root_prefix="../../")
         if accueil_href and book["num"] >= 40
         else {"root_attr": "", "head": "", "bar": "", "crumb": "", "pager": "", "script": ""}
     )
     ss_root_attr = ss_blocks["root_attr"]
-    ss_head = f"{ss_blocks['head']}\n" if ss_blocks["head"] else ""
-    ss_bar = f"{ss_blocks['bar']}\n" if ss_blocks["bar"] else ""
+    ss_head = _ensure_evangile_head(ss_blocks["head"])
+    ss_bar = _ensure_evangile_bar(ss_blocks["bar"])
     header_nav = f"{ss_blocks['crumb']}\n" if ss_blocks["crumb"] else accueil_nav
     ss_pager = f"\n{ss_blocks['pager']}\n" if ss_blocks["pager"] else ""
-    ss_script = f"{ss_blocks['script']}\n" if ss_blocks["script"] else ""
+    ss_script = _ensure_evangile_script(ss_blocks["script"])
 
     blocks = spec["blocks"]
-    n_blocks = len(blocks)
-    # Sommaire de la série : au plus 3 colonnes, en rangées équilibrées (6 blocs -> 3+3, 5 -> 3+2,
-    # 4 -> 2+2). Six colonnes de 136 px faisaient déborder la page vers 1024-1280 px.
-    sommaire_cols = sommaire_colonnes(n_blocks)
-    # Trois colonnes exigent 69 rem, comme le portail de référence de Galates : entre 60 et 65 rem,
-    # les références insécables des sermons débordaient de leur colonne.
-    sommaire_seuil = "69rem" if sommaire_cols >= 3 else "60rem"
     all_sermons = [s for b in blocks for s in b["sermons"]]
-
-    puces_html = "".join(
-        f'<li><a href="#sermon-{s["num"]}"><span class="vh">Sermon </span>{s["num"]}'
-        f'<span class="vh"> ({bname} {s["num"]}\u00a0: {re.sub(r"<[^>]+>", "", s["title"])})</span></a></li>'
-        for s in all_sermons
-    )
 
     sommaire_base = f"Sommaire/Recherche-MacArthur-{slug}-{range_suffix}"
     sommaire_sections = "".join(
@@ -704,7 +691,16 @@ def cmd_portal(args: argparse.Namespace) -> None:
     )
 
     sommaire_blocs_html = []
-    for b in blocks:
+    bloc_filter_btns = [
+        f'<button class="ev-chip" type="button" data-ev-bloc-filter="tous" aria-pressed="true">Tous ({n_chapters})</button>'
+    ]
+    for b_idx, b in enumerate(blocks, start=1):
+        ch_label_plain = _strip_tags(b["ch_label"])
+        short_title_plain = _strip_tags(b["short_title"])
+        bloc_filter_btns.append(
+            f'<button class="ev-chip" type="button" data-ev-bloc-filter="bloc-{b_idx}" aria-pressed="false">'
+            f'{html.escape(ch_label_plain)}<span class="vh">\u00a0: {html.escape(short_title_plain)}</span></button>'
+        )
         s_items = "".join(
             f'<li><a href="#sermon-{s["num"]}"><span class="sommaire__n" aria-hidden="true">{s["num"]}</span>'
             f'<span class="sommaire__ref">Dimanche {s["num"]} · <span class="nw">{bname} {s["num"]}</span></span>'
@@ -718,13 +714,25 @@ def cmd_portal(args: argparse.Namespace) -> None:
             f'<ol role="list">{s_items}</ol></li>'
         )
     sommaire_nav_html = "".join(sommaire_blocs_html)
+    bloc_filters_html = (
+        f'<div class="ev-portal-tools__blocs" role="group" aria-label="Filtrer par bloc">'
+        f'{"".join(bloc_filter_btns)}</div>'
+        if len(blocks) > 1
+        else ""
+    )
 
     blocs_sections_html = []
+    dialog_chapters_items = [
+        f'<li data-ev-dialog-item data-search="sommaire livre entier {html.escape(bname.lower())}">'
+        f'<a class="ev-chapters__item" href="{sommaire_base}.html">'
+        f'<span class="ev-chapters__num" aria-hidden="true">S</span>'
+        f'<span class="ev-chapters__label">Sommaire · {html.escape(range_label)}</span></a></li>'
+    ]
     for b_idx, b in enumerate(blocks, start=1):
         cards_html = []
         for s in b["sermons"]:
             snum = s["num"]
-            stitle_plain = re.sub(r"<[^>]+>", "", s["title"])
+            stitle_plain = _strip_tags(s["title"])
             ch_dir = f"{snum:0{pad}d}-{slug}-{snum}"
             ch_base = f"{ch_dir}/Recherche-MacArthur-{slug}-{snum}"
             ch_sections = "".join(
@@ -740,6 +748,11 @@ def cmd_portal(args: argparse.Namespace) -> None:
             )
             gty_details = ""
             if s.get("gty_sermons"):
+                gty_note_block = (
+                    f'<p class="repli__note">{s["gty_note_html"]}</p>'
+                    if s.get("gty_note_html")
+                    else ""
+                )
                 gty_list = "".join(
                     f'<li><span class="gty__code"><span class="nw">{g["code"]}</span></span> '
                     f'<span><span class="gty__titre" lang="en">{g["title"]}</span> '
@@ -751,8 +764,8 @@ def cmd_portal(args: argparse.Namespace) -> None:
                     f'<summary><span>Sermons <abbr lang="en" title="Grace to You">GTY</abbr> de la '
                     f'<span class="nw">recherche ({len(s["gty_sermons"])})</span>'
                     f'<span class="vh"> du dimanche {snum}\u00a0: {html.escape(stitle_plain)}</span></span></summary>'
-                    f'<div class="repli__corps"><ul class="gty" role="list">{gty_list}</ul></div>'
-                    f'</details>'
+                    f'<div class="repli__corps">{gty_note_block}<ul class="gty" role="list">{gty_list}</ul></div>'
+                    f"</details>"
                 )
             trans_html = ""
             if s.get("transition"):
@@ -764,10 +777,27 @@ def cmd_portal(args: argparse.Namespace) -> None:
                     f'<p><a class="transition__lien" href="#sermon-{tr["next_num"]}">'
                     f'Vers le dimanche {tr["next_num"]}\u00a0: {tr["next_title"]}'
                     f'<span aria-hidden="true">\u00a0↓</span></a></p>'
-                    f'</div>'
+                    f"</div>"
                 )
+
+            search_tokens = " ".join(
+                [
+                    f"chapitre {snum}",
+                    f"dimanche {snum}",
+                    f"{bname} {snum}",
+                    stitle_plain,
+                    _strip_tags(s["phrase"]),
+                    _strip_tags(s["key_verse"]["ref"]),
+                    _strip_tags(s["central_idea"]),
+                    _strip_tags(b["short_title"]),
+                ]
+            )
+            retour_href = "#haut" if is_single else "#sommaire"
+            retour_label = "Haut de page" if is_single else "Retour au sommaire"
+
             cards_html.append(
-                f'<li class="sermon" id="sermon-{snum}" data-nav="sermon-{snum}">'
+                f'<li class="sermon" id="sermon-{snum}" data-nav="sermon-{snum}" '
+                f'data-bloc="bloc-{b_idx}" data-search="{html.escape(search_tokens, quote=True)}" tabindex="-1">'
                 f'<span class="s-n" aria-hidden="true">{snum}</span>'
                 f'<h4 class="s-titre"><span class="s-kicker">Dimanche {snum} · <span class="nw">{bname} {snum}</span></span>'
                 f'<span class="vh">\u00a0: </span><a href="{ch_base}.html">{s["title"]}<span class="vh"> (recherche exégétique)</span></a></h4>'
@@ -775,29 +805,35 @@ def cmd_portal(args: argparse.Namespace) -> None:
                 f'<p class="s-phrase"><span class="etiquette">Phrase à faire retenir</span> '
                 f'<span class="s-phrase__txt"><span class="q">«</span>\u00a0{s["phrase"]}\u00a0<span class="q">»</span></span></p>'
                 f'<div class="s-docs">'
-                f'<a class="btn btn--plein" href="{ch_base}.html"><span>Lire la recherche<span class="vh"> du dimanche {snum}\u00a0: {html.escape(stitle_plain)}</span></span></a>'
-                f'<a class="btn" href="{ch_base}.pdf"><span><span class="vh">Recherche du dimanche {snum}\u00a0: {html.escape(stitle_plain)}, version </span>PDF</span></a>'
-                f'<a class="btn" href="{ch_base}.md"><span><span class="vh">Recherche du dimanche {snum}\u00a0: {html.escape(stitle_plain)}, version </span>Texte (.md)</span></a>'
-                f'</div>'
+                f'<a class="ev-btn ev-btn--primary" href="{ch_base}.html"><span>Lire la recherche<span class="vh"> du dimanche {snum}\u00a0: {html.escape(stitle_plain)}</span></span></a>'
+                f'<a class="ev-btn" href="{ch_base}.pdf" target="_blank" rel="noopener"><span><span class="vh">Recherche du dimanche {snum}\u00a0: {html.escape(stitle_plain)}, version </span>PDF</span></a>'
+                f'<a class="ev-btn" href="{ch_base}.md"><span><span class="vh">Recherche du dimanche {snum}\u00a0: {html.escape(stitle_plain)}, version </span>Texte (.md)</span></a>'
+                f"</div>"
                 f'<div class="corps">'
                 f'<div class="corps__col">'
                 f'<p class="etiquette">Verset clé</p>'
-                f'<figure class="verset"><blockquote><p><span class="q">«</span>\u00a0{s["key_verse"]["text"]}\u00a0<span class="q">»</span></p></blockquote>'
-                f'<figcaption><span class="nw">{s["key_verse"]["ref"]}</span> · NEG79</figcaption></figure>'
-                f'</div>'
+                f'<figure class="verse"><blockquote><p class="verse__text"><span class="q">«</span>\u00a0{s["key_verse"]["text"]}\u00a0<span class="q">»</span></p></blockquote>'
+                f'<figcaption class="verse__ref"><span class="nw">{s["key_verse"]["ref"]}</span> · NEG79</figcaption></figure>'
+                f"</div>"
                 f'<div class="corps__col">'
                 f'<p class="etiquette">Idée centrale</p><p class="idee">{s["central_idea"]}</p>'
                 f'<p class="etiquette">Étapes</p><ol class="etapes" role="list">{steps_html}</ol>'
-                f'</div></div>'
+                f"</div></div>"
                 f'<div class="pied-fiche">'
                 f'<details class="repli"><summary><span>Sections de la recherche<span class="vh"> du dimanche {snum}\u00a0: {html.escape(stitle_plain)}</span></span></summary>'
                 f'<div class="repli__corps"><ul class="sections" role="list">{ch_sections}</ul></div></details>'
-                f'{gty_details}{trans_html}'
-                f'<a class="retour" href="#sommaire">Retour au sommaire\u00a0<span aria-hidden="true">↑</span></a>'
-                f'</div></li>'
+                f"{gty_details}{trans_html}"
+                f'<a class="retour" href="{retour_href}">{retour_label}\u00a0<span aria-hidden="true">↑</span></a>'
+                f"</div></li>"
+            )
+            dialog_chapters_items.append(
+                f'<li data-ev-dialog-item data-search="{html.escape(f"{snum} {bname} {snum} {stitle_plain}", quote=True)}">'
+                f'<a class="ev-chapters__item" href="#sermon-{snum}">'
+                f'<span class="ev-chapters__num" aria-hidden="true">{snum}</span>'
+                f'<span class="ev-chapters__label">{html.escape(bname)} {snum} · {html.escape(stitle_plain)}</span></a></li>'
             )
         blocs_sections_html.append(
-            f'<section class="bloc" id="bloc-{b_idx}" aria-labelledby="bloc-{b_idx}-titre">'
+            f'<section class="bloc" id="bloc-{b_idx}" aria-labelledby="bloc-{b_idx}-titre" tabindex="-1">'
             f'<h3 class="bloc__titre" id="bloc-{b_idx}-titre"><span class="bloc__ch">{b["ch_label"]}</span>'
             f'<span class="vh">\u00a0: </span><span class="bloc__nom">{b["full_title"]}</span></h3>'
             f'<ol class="sermons" role="list">{"".join(cards_html)}</ol></section>'
@@ -809,6 +845,22 @@ def cmd_portal(args: argparse.Namespace) -> None:
         for s in all_sermons
     )
 
+    body_attr = ' class="ev-portal" data-ev-single="true"' if is_single else ' class="ev-portal"'
+    sermons_nav_label = "Sermon" if is_single else "Sermons"
+    cta_sermons_label = "Voir le sermon" if is_single else f"Voir les {n_chapters} sermons"
+    status_default = (
+        "1 sermon affiché." if is_single else f"{n_chapters} sermons affichés."
+    )
+    dialog_filter_html = (
+        '<div class="ev-dialog__filter">'
+        '<label class="vh" for="ev-chap-filter">Filtrer les chapitres</label>'
+        '<input class="ev-dialog__input" id="ev-chap-filter" type="search" data-ev-dialog-filter '
+        'placeholder="Filtrer par numéro ou titre de chapitre...">'
+        "</div>"
+        if n_chapters > 4
+        else ""
+    )
+
     out_html = f"""<!doctype html>
 <html lang="fr"{ss_root_attr}>
 <head>
@@ -818,309 +870,63 @@ def cmd_portal(args: argparse.Namespace) -> None:
 <meta name="description" content="{html.escape(meta_description)}">
 <meta name="author" content="André-Guy Bruneau">
 <meta name="color-scheme" content="dark">
-<style>
-  :root{{
-    --nuit:#0a0a0a;--nuit-1:#121212;--nuit-2:#1b1b1b;
-    --encre:#f3f0ec;--encre-doux:#c9c2ba;
-    --or:#e8843c;--or-clair:#f6a85c;--feuille:#f0b659;--feuille-vif:#f7c97a;
-    --filet:rgba(232,132,60,.28);--filet-fort:rgba(232,132,60,.65);
-    --titre:"Cormorant Garamond","EB Garamond",Georgia,"Times New Roman",serif;
-    --texte:"EB Garamond",Georgia,"Times New Roman",serif;
-    --max:82rem;--colonne:46rem;--gout:clamp(1rem,4vw,2.5rem);
-    --etiq:max(.875rem,.7em);--barre:6.6rem;color-scheme:dark;
-  }}
-  @media (min-width:48rem){{:root{{--barre:3.7rem;}}}}
-  @media (max-height:30rem){{:root{{--barre:0rem;}}}}
-  *{{box-sizing:border-box;}}
-  html{{-webkit-text-size-adjust:100%;text-size-adjust:100%;scroll-padding-top:calc(var(--barre) + .9rem);}}
-  body{{
-    margin:0;font-family:var(--texte);font-size:clamp(1.2rem,.95rem + .85vw,1.45rem);line-height:1.75;
-    color:var(--encre);background:var(--nuit);
-    background-image:
-      radial-gradient(120% 70% at 50% -10%, rgba(240,182,89,.10), transparent 55%),
-      radial-gradient(90% 60% at 85% 8%, rgba(232,132,60,.06), transparent 60%),
-      radial-gradient(100% 70% at 12% 35%, rgba(232,132,60,.05), transparent 58%);
-    background-repeat:no-repeat;overflow-wrap:break-word;
-  }}
-  .grain{{
-    position:fixed;inset:0;z-index:3;pointer-events:none;opacity:.03;mix-blend-mode:overlay;
-    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
-  }}
-  .vignette{{position:fixed;inset:0;z-index:0;pointer-events:none;background:radial-gradient(135% 105% at 50% 35%, transparent 56%, rgba(0,0,0,.42) 100%);}}
-  .tete,main,.pied{{position:relative;z-index:1;}}
-  a{{color:var(--feuille);}}
-  :focus-visible{{outline:3px solid var(--feuille-vif);outline-offset:3px;border-radius:4px;}}
-  ::selection{{background:rgba(232,132,60,.34);color:#fff;}}
-  .nw{{white-space:nowrap;}}
-  .vh{{position:absolute !important;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap;border:0;}}
-  abbr[title]{{text-decoration:underline dotted;text-decoration-thickness:1px;text-underline-offset:.18em;cursor:help;}}
-  .q{{color:var(--or);font-style:normal;}}
-  .evitement{{position:absolute;left:1rem;top:-8rem;z-index:100;padding:.6rem 1rem;border-radius:4px;background:var(--or);color:var(--nuit);font-weight:600;text-decoration:none;}}
-  .evitement:focus{{top:.6rem;}}
-  .barre{{position:sticky;top:0;z-index:30;background:rgba(10,10,10,.95);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border-bottom:1px solid var(--filet);}}
-  @media (max-height:30rem){{.barre{{position:relative;}}}}
-  .barre__in{{max-width:var(--max);margin:0 auto;padding:.3rem var(--gout);display:grid;grid-template-columns:auto minmax(0,1fr);align-items:center;gap:.2rem .6rem;}}
-  .barre a{{text-decoration:none;}}
-  .barre__marque{{display:inline-flex;align-items:center;min-height:2.75rem;font-family:var(--titre);font-weight:600;font-size:1.3rem;letter-spacing:.06em;white-space:nowrap;color:var(--or-clair);}}
-  .barre ul{{margin:0;padding:0;list-style:none;}}
-  .barre__liens{{display:flex;justify-content:flex-end;gap:.2rem;}}
-  .barre__liens a{{display:inline-flex;align-items:center;justify-content:center;min-height:2.75rem;padding:0 .75rem;border-radius:5px;font-size:1.1rem;line-height:1.2;color:var(--encre);white-space:nowrap;}}
-  .barre__liens a:hover{{color:var(--or-clair);background:rgba(232,132,60,.1);}}
-  .barre__liens a[aria-current]{{color:var(--or-clair);box-shadow:inset 0 -2px 0 var(--or);}}
-{PUCES_CSS}  .barre__puces a:hover{{border-color:var(--or);color:var(--or-clair);background:rgba(232,132,60,.12);}}
-  .barre__puces a[aria-current]{{background:var(--or);border-color:var(--or);color:var(--nuit);}}
-  @supports (aspect-ratio:1){{.barre__puces a{{height:auto;aspect-ratio:1;}}}}
-  @media (max-width:25.99rem){{
-    .barre__in{{grid-template-columns:minmax(0,1fr);}}
-    .barre__marque{{display:none;}}
-    .barre__liens{{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));}}
-    .barre__liens a{{white-space:normal;text-align:center;}}
-  }}
-  @media (min-width:48rem){{
-    .barre__in{{display:flex;gap:.5rem 1rem;}}
-    .barre__marque{{margin-right:auto;}}
-{PUCES_CSS_LARGE}  }}
-  .tete{{max-width:var(--max);margin:0 auto;padding:clamp(1rem,2.5vw,1.8rem) var(--gout) 0;}}
-  .tete__cadre{{position:relative;text-align:center;padding:clamp(1.8rem,4.5vw,3.2rem) clamp(1rem,4vw,3rem) clamp(1.7rem,4vw,2.8rem);border:1px solid var(--filet);background:radial-gradient(80% 60% at 50% 0%, rgba(240,182,89,.06), transparent 70%);}}
-  .tete__cadre::before,.tete__cadre::after{{content:"";position:absolute;width:18px;height:18px;pointer-events:none;}}
-  .tete__cadre::before{{top:-1px;left:-1px;border-top:2px solid var(--or);border-left:2px solid var(--or);}}
-  .tete__cadre::after{{bottom:-1px;right:-1px;border-bottom:2px solid var(--or);border-right:2px solid var(--or);}}
-  .tete__kicker{{margin:0 0 .5rem;font-size:var(--etiq);letter-spacing:.34em;text-transform:uppercase;color:var(--or);}}
-  h1{{margin:0 auto;max-width:18em;padding:.04em .06em .16em;font-family:var(--titre);font-weight:600;font-size:clamp(2.2rem,1.35rem + 3.3vw,4.1rem);line-height:1.06;letter-spacing:.015em;text-wrap:balance;color:var(--or-clair);background:linear-gradient(176deg,#f9e1bb 0%,var(--or-clair) 48%,var(--or) 100%);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;filter:drop-shadow(0 0 30px rgba(240,182,89,.22));}}
-  @media (forced-colors:active){{h1{{background:none;-webkit-text-fill-color:CanvasText;filter:none;}}}}
-  .ornement{{display:flex;align-items:center;justify-content:center;gap:1rem;width:min(20rem,80%);margin:1.2rem auto;color:var(--or);}}
-  .ornement::before,.ornement::after{{content:"";height:1px;flex:1;background:linear-gradient(90deg,transparent,var(--filet-fort),transparent);}}
-  .ornement span{{font-size:.8rem;line-height:1;}}
-  .tete__verset{{margin:0 auto;max-width:48rem;}}
-  .tete__verset blockquote{{margin:0;}}
-  .tete__verset p{{margin:0;font-family:var(--titre);font-style:italic;font-weight:500;font-size:clamp(1.3rem,1rem + 1vw,1.85rem);line-height:1.55;color:var(--encre);text-wrap:balance;}}
-  .tete__verset figcaption{{margin-top:.9rem;font-size:var(--etiq);letter-spacing:.28em;text-transform:uppercase;color:var(--or);}}
-  .tete__serie{{margin:1.5rem 0 0;}}
-  .tete__serie .etiquette{{display:block;margin-bottom:.15rem;color:var(--encre-doux);}}
-  .tete__phrase{{font-family:var(--titre);font-weight:600;font-size:clamp(1.45rem,1.15rem + 1vw,2rem);line-height:1.3;color:var(--feuille);}}
-  .tete__meta{{margin:1.1rem auto 0;max-width:40rem;font-size:.92em;line-height:1.55;color:var(--encre-doux);}}
-  main{{max-width:var(--max);margin:0 auto;padding:0 var(--gout);}}
-  .sec{{padding-top:clamp(2.4rem,6vw,4rem);}}
-  .sec-tete{{text-align:center;margin-bottom:1.6rem;}}
-  .kicker{{margin:0 0 .5rem;font-size:var(--etiq);letter-spacing:.28em;text-transform:uppercase;color:var(--or);}}
-  .kicker::before{{content:"\\25C6";content:"\\25C6" / "";margin-right:.7em;font-size:.72em;vertical-align:.12em;}}
-  h2{{margin:0;font-family:var(--titre);font-weight:600;font-size:clamp(2.05rem,1.4rem + 2.2vw,3.1rem);line-height:1.1;color:var(--encre);text-wrap:balance;}}
-  .sec-tete h2::after{{content:"";display:block;width:2.6rem;height:1px;margin:1rem auto 0;background:var(--filet-fort);}}
-  .lead{{max-width:var(--colonne);margin:0 auto 1rem;padding-left:1.2rem;border-left:3px solid var(--or);font-size:1.04em;line-height:1.7;color:#faf3ec;text-wrap:pretty;}}
-  .question{{max-width:var(--colonne);margin:0 auto;padding-left:1.2rem;border-left:3px solid transparent;line-height:1.65;color:var(--encre);}}
-  .question strong,.carte__question strong{{font-family:var(--titre);font-style:italic;font-weight:600;font-size:1.12em;color:var(--feuille);}}
-  .divider{{display:flex;align-items:center;justify-content:center;gap:1.4rem;margin:clamp(2.2rem,5vw,3.4rem) auto 0;color:var(--or);}}
-  .divider::before,.divider::after{{content:"";height:1px;width:min(7rem,22%);background:linear-gradient(90deg,transparent,var(--filet-fort),transparent);}}
-  .divider span{{font-size:.8rem;}}
-  .etiquette{{margin:0;font-size:var(--etiq);font-weight:500;letter-spacing:.18em;text-transform:uppercase;color:var(--or);line-height:1.5;}}
-  .btn{{display:inline-flex;align-items:center;justify-content:center;min-height:2.9rem;padding:.35rem 1rem;border:1px solid var(--filet-fort);border-radius:6px;font-size:max(1.1rem,.95em);line-height:1.2;text-align:center;text-decoration:none;color:var(--encre);}}
-  .btn:hover{{border-color:var(--or);color:var(--or-clair);background:rgba(232,132,60,.1);}}
-  .btn--plein{{background:var(--or);border-color:var(--or);color:var(--nuit);font-weight:600;}}
-  .btn--plein:hover{{background:var(--or-clair);border-color:var(--or-clair);color:var(--nuit);}}
-  .actions{{display:flex;flex-wrap:wrap;gap:.55rem;}}
-  @media (max-width:29.99rem){{.actions{{display:grid;grid-template-columns:1fr 1fr;}}.actions .btn--plein{{grid-column:1 / -1;}}}}
-  .livre{{display:grid;gap:1.2rem;align-items:start;grid-template-columns:minmax(0,1fr);}}
-  @media (min-width:64rem){{.livre{{grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);}}}}
-  .carte{{display:flex;flex-direction:column;gap:.85rem;padding:clamp(1.15rem,3vw,1.6rem) clamp(1.05rem,3vw,1.7rem) clamp(1.2rem,3vw,1.6rem);border:1px solid var(--filet);border-left:3px solid var(--or);border-radius:0 10px 10px 0;background:linear-gradient(180deg,rgba(27,27,27,.78),rgba(18,18,18,.45));}}
-  .carte p{{margin:0;}}
-  .carte h3{{margin:0;font-family:var(--titre);font-weight:600;font-size:clamp(1.65rem,1.3rem + 1vw,2.2rem);line-height:1.12;color:var(--or-clair);}}
-  .carte__texte{{line-height:1.7;color:var(--encre);text-wrap:pretty;}}
-  @media (max-width:25.99rem){{.carte__sep{{display:none;}}.carte__date{{display:block;}}}}
-  .carte__question{{padding:.75rem 0 .1rem 1rem;border-top:1px solid var(--filet);line-height:1.65;color:var(--encre);border-left:2px solid var(--filet-fort);}}
-  .carte__duree{{padding:.75rem 1rem .8rem;border:1px solid var(--filet);border-radius:6px;background:rgba(232,132,60,.05);line-height:1.6;}}
-  .carte__duree .etiquette{{display:block;}}
-  .carte .actions{{margin-top:0;padding-top:.35rem;}}
-  .rubriques{{display:grid;gap:.15rem 1.4rem;grid-template-columns:repeat(auto-fill,minmax(min(100%,13rem),1fr));margin:.1rem 0 0;padding:0;list-style:none;}}
-  .rubriques li{{position:relative;padding-left:1.2rem;line-height:1.5;color:var(--encre);}}
-  .rubriques li::before{{content:"\\25C6";content:"\\25C6" / "";position:absolute;left:0;top:.55em;font-size:.55em;color:var(--or);}}
-  .sections{{display:flex;flex-wrap:wrap;gap:.45rem;margin:0;padding:0;list-style:none;}}
-  .sections a{{display:inline-flex;align-items:center;min-height:2.75rem;padding:.2rem .9rem;border:1px solid var(--filet-fort);border-radius:999px;font-size:.92em;line-height:1.25;color:var(--encre);text-decoration:none;}}
-  .sections a:hover{{border-color:var(--or);color:var(--or-clair);background:rgba(232,132,60,.08);}}
-  .mouvements{{margin-top:1.2rem;padding:clamp(1.15rem,3vw,1.6rem) clamp(1.05rem,3vw,1.7rem);border:1px solid var(--filet);border-radius:10px;background:linear-gradient(180deg,rgba(27,27,27,.6),rgba(18,18,18,.3));}}
-  .mouvements__tete{{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:.3rem 1.2rem;margin-bottom:1rem;}}
-  .mouvements h3{{margin:0;font-family:var(--titre);font-weight:600;font-size:clamp(1.55rem,1.25rem + .9vw,2rem);line-height:1.15;color:var(--or-clair);}}
-  .mouvements__lien{{display:inline-flex;align-items:center;min-height:2.75rem;font-size:.92em;}}
-  .mv{{list-style:none;margin:0;padding:0;counter-reset:mv;columns:2 24rem;column-gap:2.6rem;}}
-  .mv li{{counter-increment:mv;position:relative;break-inside:avoid;margin:0 0 .65rem;padding:.55rem .2rem .6rem 3.2rem;border-top:1px solid var(--filet);}}
-  .mv li::before{{content:counter(mv);position:absolute;left:0;top:.65rem;display:flex;align-items:center;justify-content:center;width:2.2rem;height:2.2rem;border:1px solid var(--filet-fort);border-radius:50%;background:rgba(232,132,60,.06);font-family:var(--titre);font-weight:600;font-size:1.2rem;line-height:1;color:var(--or);}}
-  .mv__ref{{display:block;font-size:var(--etiq);letter-spacing:.16em;text-transform:uppercase;color:var(--or);}}
-  .mv__lib{{display:block;line-height:1.5;color:var(--encre);}}
-  .sommaire{{display:grid;gap:1rem 1.4rem;margin:1.8rem 0 .4rem;padding:0;list-style:none;}}
-  .sommaire__bloc{{min-width:0;}}
-  @media (min-width:{sommaire_seuil}){{
-    .sommaire{{grid-template-columns:repeat({sommaire_cols},minmax(0,1fr));grid-template-rows:auto auto;}}
-    .sommaire__bloc{{display:grid;grid-template-rows:subgrid;grid-row:span 2;row-gap:0;}}
-    .sommaire__nom{{align-self:end;}}
-  }}
-  .sommaire__nom{{margin:0 0 .5rem;line-height:1.3;}}
-  .sommaire__ch{{display:block;font-size:var(--etiq);letter-spacing:.2em;text-transform:uppercase;color:var(--or);}}
-  .sommaire__titre{{font-family:var(--titre);font-weight:600;font-size:1.12em;color:var(--or-clair);}}
-  .sommaire ol{{display:grid;gap:.5rem;margin:0;padding:0;list-style:none;}}
-  .sommaire ol li{{display:flex;}}
-  .sommaire ol a{{flex:1;}}
-  .sommaire a{{position:relative;display:flex;flex-direction:column;justify-content:center;min-height:4.2rem;padding:.55rem .9rem .6rem 3.6rem;border:1px solid var(--filet-fort);border-radius:8px;color:var(--encre);text-decoration:none;line-height:1.3;background:rgba(18,18,18,.35);}}
-  .sommaire a:hover{{border-color:var(--or);background:rgba(232,132,60,.08);}}
-  .sommaire__n{{position:absolute;left:.75rem;top:50%;transform:translateY(-50%);display:flex;align-items:center;justify-content:center;width:2.2rem;height:2.2rem;border:1px solid var(--filet-fort);border-radius:50%;font-family:var(--titre);font-weight:600;font-size:1.25rem;line-height:1;color:var(--or-clair);}}
-  .sommaire__ref{{font-size:var(--etiq);letter-spacing:.14em;text-transform:uppercase;color:var(--encre-doux);}}
-  .sommaire__lib{{font-family:var(--titre);font-weight:600;font-size:1.15em;}}
-  .bloc{{margin-top:clamp(1.8rem,4vw,2.6rem);}}
-  .bloc__titre{{display:flex;flex-wrap:wrap;align-items:baseline;gap:.1rem 1rem;margin:0 0 1rem;padding:.65rem .8rem .55rem;border-bottom:1px solid var(--filet-fort);background:linear-gradient(90deg,rgba(232,132,60,.11),transparent 75%);font-weight:inherit;}}
-  .bloc__ch{{font-size:var(--etiq);letter-spacing:.22em;text-transform:uppercase;color:var(--or);}}
-  .bloc__ch::before{{content:"\\25C6";content:"\\25C6" / "";margin-right:.6em;font-size:.72em;vertical-align:.12em;}}
-  .bloc__nom{{font-family:var(--titre);font-weight:600;font-size:clamp(1.85rem,1.45rem + 1.3vw,2.6rem);line-height:1.2;color:var(--or-clair);}}
-  .sermons{{display:grid;gap:1.3rem;margin:0;padding:0;list-style:none;}}
-  .sermon{{position:relative;display:grid;column-gap:.9rem;row-gap:.75rem;grid-template-columns:auto minmax(0,1fr);grid-template-areas:"n titre" "gty gty" "phrase phrase" "docs docs" "corps corps" "pied pied";align-items:start;padding:clamp(1.1rem,3vw,1.6rem) clamp(1rem,3vw,1.7rem) clamp(1rem,2.5vw,1.3rem);border:1px solid var(--filet);border-left:3px solid var(--or);border-radius:0 10px 10px 0;background:linear-gradient(180deg,rgba(27,27,27,.78),rgba(18,18,18,.42));}}
-  .sermon:target{{border-color:var(--or);box-shadow:0 0 0 1px var(--or),0 0 32px rgba(232,132,60,.22);}}
-  .sermon > *{{margin:0;min-width:0;}}
-  .s-n{{grid-area:n;display:flex;align-items:center;justify-content:center;width:2.9rem;height:2.9rem;margin-top:.2rem;border:1px solid var(--filet-fort);border-radius:50%;background:rgba(232,132,60,.08);font-family:var(--titre);font-weight:600;font-size:1.65rem;line-height:1;color:var(--or-clair);}}
-  .s-titre{{grid-area:titre;font-weight:inherit;}}
-  .s-kicker{{display:block;margin-bottom:.15rem;font-size:var(--etiq);letter-spacing:.2em;text-transform:uppercase;color:var(--or);line-height:1.4;}}
-  @media (max-width:25.99rem){{.s-kicker{{letter-spacing:.16em;}}}}
-  .s-titre a{{font-family:var(--titre);font-weight:600;font-size:clamp(1.55rem,1.3rem + .8vw,2rem);line-height:1.12;color:var(--encre);text-decoration:underline;text-decoration-color:var(--filet-fort);text-decoration-thickness:1px;text-underline-offset:.16em;text-wrap:balance;}}
-  .s-titre a:hover{{color:var(--or-clair);text-decoration-color:var(--or);}}
-  .s-gty{{grid-area:gty;font-size:.92em;color:var(--encre-doux);}}
-  .s-phrase{{grid-area:phrase;}}
-  .s-phrase .etiquette{{display:block;}}
-  .s-phrase__txt{{font-family:var(--titre);font-style:italic;font-size:1.22em;line-height:1.4;color:#faf3ec;}}
-  .s-docs{{grid-area:docs;display:grid;grid-template-columns:1fr 1fr;gap:.5rem;}}
-  .s-docs .btn--plein{{grid-column:1 / -1;}}
-  .s-docs .btn{{padding:.35rem .6rem;}}
-  .corps{{grid-area:corps;display:grid;grid-template-columns:minmax(0,1fr);gap:1.2rem 2.2rem;padding-top:1.05rem;border-top:1px solid var(--filet);}}
-  @media (min-width:58rem){{.corps{{grid-template-columns:minmax(0,1fr) minmax(0,1.08fr);}}}}
-  .corps__col > .etiquette{{margin-bottom:.35rem;}}
-  .corps__col > .etiquette ~ .etiquette{{margin-top:1.1rem;}}
-  .idee{{margin:0;line-height:1.68;color:var(--encre);text-wrap:pretty;}}
-  .verset{{margin:0;padding:1.05rem 1.2rem 1rem 1.3rem;border:1px solid var(--filet);border-left:3px solid var(--or);border-radius:0 6px 6px 0;background:linear-gradient(180deg,rgba(232,132,60,.08),rgba(232,132,60,.02));}}
-  .verset blockquote{{margin:0;}}
-  .verset p{{margin:0;font-family:var(--titre);font-style:italic;font-size:1.12em;line-height:1.55;color:var(--encre);}}
-  .verset figcaption{{margin-top:.6rem;font-size:var(--etiq);letter-spacing:.2em;text-transform:uppercase;color:var(--or);}}
-  .etapes{{list-style:none;margin:0;padding:0;display:grid;gap:.6rem;}}
-  .etapes li{{display:grid;grid-template-columns:2.4em minmax(0,1fr);column-gap:.3rem;}}
-  .etape__num{{font-family:var(--titre);font-weight:600;font-size:1.08em;line-height:1.35;color:var(--or);}}
-  .etape__nom{{display:block;font-family:var(--titre);font-weight:600;font-size:1.1em;line-height:1.3;color:var(--encre);}}
-  .etape__ref{{display:block;font-size:.88em;line-height:1.45;color:var(--encre-doux);}}
-  .pied-fiche{{grid-area:pied;display:flex;flex-wrap:wrap;align-items:flex-start;gap:.6rem;padding-top:1rem;border-top:1px solid var(--filet);}}
-  .repli{{flex:0 1 auto;min-width:0;}}
-  .repli[open]{{flex-basis:100%;}}
-  .repli > summary{{display:inline-flex;align-items:center;gap:.6rem;min-height:2.9rem;padding:.3rem 1rem .3rem .75rem;border:1px solid var(--filet-fort);border-radius:6px;cursor:pointer;list-style:none;font-size:max(1.1rem,.95em);line-height:1.25;color:var(--feuille);}}
-  .repli > summary::-webkit-details-marker{{display:none;}}
-  .repli > summary::before{{content:"+";content:"+" / "";display:inline-flex;align-items:center;justify-content:center;flex:none;width:1.7rem;height:1.7rem;border:1px solid var(--filet-fort);border-radius:50%;font-size:1.15rem;line-height:1;color:var(--or);}}
-  .repli[open] > summary::before{{content:"\\2212";content:"\\2212" / "";}}
-  .repli > summary:hover{{border-color:var(--or);color:var(--feuille-vif);background:rgba(232,132,60,.08);}}
-  .repli__corps{{margin-top:.7rem;padding:1rem 1.1rem;border:1px solid var(--filet);border-radius:8px;background:rgba(10,10,10,.35);}}
-  .gty{{list-style:none;margin:0;padding:0;display:grid;gap:.55rem 2rem;grid-template-columns:repeat(auto-fill,minmax(min(100%,22rem),1fr));}}
-  .gty li{{display:grid;grid-template-columns:4.2em minmax(0,1fr);column-gap:.5rem;line-height:1.4;}}
-  .gty__code{{color:var(--or-clair);font-weight:600;}}
-  .gty__titre{{color:var(--encre);}}
-  .gty__ref{{display:block;font-size:.88em;color:var(--encre-doux);}}
-  .transition{{flex-basis:100%;margin-top:.3rem;padding:.85rem 1rem .9rem;border-left:2px solid var(--filet-fort);background:linear-gradient(90deg,rgba(232,132,60,.06),transparent 80%);}}
-  .transition p{{margin:0;}}
-  .transition__texte{{max-width:var(--colonne);line-height:1.65;color:var(--encre);text-wrap:pretty;}}
-  .transition__lien{{display:inline-block;padding:.45rem 0;font-weight:600;line-height:1.45;}}
-  .retour{{display:inline-flex;align-items:center;min-height:2.75rem;margin-left:auto;font-size:.95em;color:var(--feuille);}}
-  @media (min-width:48rem){{
-    .sermon{{grid-template-columns:3.6rem minmax(0,1fr);column-gap:1.4rem;grid-template-areas:"n titre" "n gty" "n phrase" "n docs" ". corps" ". pied";}}
-    .s-n{{width:3.4rem;height:3.4rem;font-size:1.95rem;}}
-    .s-docs{{display:flex;flex-wrap:wrap;}}
-    .s-docs .btn{{padding:.35rem 1rem;}}
-  }}
-  @media (min-width:64rem){{
-    .sermon{{grid-template-columns:3.6rem minmax(0,1fr) 17rem;grid-template-areas:"n titre docs" "n gty docs" "n phrase docs" ". corps corps" ". pied pied";}}
-    .s-docs{{display:grid;}}
-    .s-docs .btn{{padding:.35rem .6rem;}}
-  }}
-  .conclusion{{text-align:center;}}
-  .rappel{{display:grid;gap:.6rem;margin:0 auto;padding:0;list-style:none;max-width:68rem;text-align:left;grid-template-columns:repeat(auto-fit,minmax(min(100%,19rem),1fr));}}
-  .rappel a{{display:flex;align-items:center;gap:.85rem;min-height:3.4rem;height:100%;padding:.55rem 1rem;border:1px solid var(--filet-fort);border-radius:8px;text-decoration:none;color:var(--encre);background:rgba(18,18,18,.35);}}
-  .rappel a:hover{{border-color:var(--or);background:rgba(232,132,60,.08);}}
-  .rappel__n{{flex:none;display:flex;align-items:center;justify-content:center;width:2.2rem;height:2.2rem;border:1px solid var(--filet-fort);border-radius:50%;font-family:var(--titre);font-weight:600;font-size:1.2rem;line-height:1;color:var(--or-clair);}}
-  .rappel__t{{font-family:var(--titre);font-style:italic;font-size:1.18em;line-height:1.3;}}
-  .conclusion .ornement{{margin:1.8rem auto 1.4rem;}}
-  .conclusion__phrase{{margin:.2rem auto 0;max-width:26em;font-family:var(--titre);font-weight:600;font-size:clamp(1.6rem,1.25rem + 1.4vw,2.35rem);line-height:1.25;color:var(--feuille);text-wrap:balance;}}
-  .benediction{{max-width:46rem;margin:2rem auto 0;}}
-  .benediction .etiquette{{margin-bottom:.5rem;}}
-  .benediction .verset{{text-align:left;}}
-  .benediction .verset p{{font-size:1.2em;}}
-  /* ---- Texte justifié (aligné sur assets/nav.css, y compris en mode autonome) ---- */
-  .tete__verset blockquote,.tete__verset blockquote p,main .lead,.question,.carte__texte,.carte__question,.carte__duree,.idee,.mv__lib,.etape__nom,.s-phrase,.verset blockquote,.verset blockquote p,.benediction .verset blockquote,.benediction .verset p,.transition__texte,.transition > p:not(.etiquette){{
-    text-align:justify;text-justify:inter-word;-webkit-hyphens:auto;hyphens:auto;overflow-wrap:break-word;
-  }}
-  .s-phrase .etiquette,.carte__duree .etiquette{{text-align:left;-webkit-hyphens:none;hyphens:none;}}
-  .pied{{margin-top:clamp(2.6rem,6vw,4rem);padding:2rem var(--gout) 2.6rem;text-align:center;border-top:1px solid var(--filet);background:linear-gradient(180deg,transparent,rgba(16,16,16,.7));}}
-  .pied .ornement{{margin:0 auto 1.1rem;}}
-  .pied p{{margin:.25rem 0;font-size:.92em;line-height:1.55;color:var(--encre-doux);}}
-  .pied .pied__nom{{margin-bottom:.4rem;font-family:var(--titre);font-weight:600;font-size:1.6rem;color:var(--encre);}}
-  .pied .pied__sdg{{margin-top:1.3rem;font-size:var(--etiq);letter-spacing:.36em;text-transform:uppercase;color:var(--or);}}
-{NW_CSS}  @media (max-width:19.99rem){{
-    .nw{{white-space:normal;}}
-    .actions,.s-docs{{grid-template-columns:minmax(0,1fr);}}
-    .sections a,.sommaire a,.rappel a,.btn,.repli > summary{{min-width:0;overflow-wrap:anywhere;-webkit-hyphens:auto;hyphens:auto;}}
-  }}
-  @media (prefers-reduced-motion:no-preference){{
-    html{{scroll-behavior:smooth;}}
-    .btn,.sections a,.barre a,.sommaire a,.rappel a,.repli > summary,.sermon{{transition:background-color .2s,border-color .2s,color .2s,box-shadow .3s;}}
-  }}
-  @media print{{
-    :root{{--encre:#111;--encre-doux:#444;--or:#8a4510;--or-clair:#5c2e0a;--feuille:#5c2e0a;--feuille-vif:#5c2e0a;--filet:#bbb;--filet-fort:#888;color-scheme:light;}}
-    body{{background:#fff;color:#000;font-size:11pt;}}
-    .barre,.evitement,.grain,.vignette{{display:none;}}
-    h1{{background:none;-webkit-text-fill-color:#000;color:#000;filter:none;}}
-    .lead,.s-phrase__txt{{color:var(--encre);}}
-    .carte,.verset,.sermon,.mouvements,.bloc__titre,.tete__cadre{{background:none;}}
-    .sommaire a,.rappel a,.sections a,.repli__corps,.transition,.carte__duree,.s-n,.mv li::before{{background:none;}}
-    .btn--plein{{background:none;border-color:var(--or);color:var(--encre);}}
-    .sermon{{break-inside:avoid;}}
-    p,li,blockquote{{orphans:3;widows:3;}}
-    a{{color:#000;}}
-  }}
-{accueil_css}</style>
+<meta name="text-scale" content="scale">
 {ss_head}</head>
-<body>
-<a class="evitement" href="#contenu">Aller au contenu</a>
-{ss_bar}<div class="grain" aria-hidden="true"></div>
-<div class="vignette" aria-hidden="true"></div>
+<body{body_attr}>
+{ss_bar}<div class="ev-progress" aria-hidden="true"></div>
 
-<nav class="barre" aria-label="Accès rapide">
-  <div class="barre__in">
-    <a class="barre__marque" href="#haut"><span class="nw">{range_label}</span><span class="vh">\u00a0: haut de la page</span></a>
-    <ul class="barre__liens" role="list">
-      <li><a href="#livre">Livre et plan</a></li>
-      <li><a href="#sermons">Sermons</a></li>
-    </ul>
-    <ul class="barre__puces" role="list">{puces_html}</ul>
+<div class="ev-subbar" role="region" aria-label="Navigation du livre">
+  <div class="ev-subbar__in">
+    <a class="ev-subbar__brand" href="#haut"><span class="nw">{range_label}</span><span class="vh">\u00a0: haut de la page</span></a>
+    <nav aria-label="Sections du portail">
+      <ul class="ev-subbar__links" role="list">
+        <li><a href="#livre">Livre et plan</a></li>
+        <li><a href="#sermons">{sermons_nav_label}</a></li>
+        <li><a href="#conclusion">Conclusion</a></li>
+      </ul>
+    </nav>
+    <div class="ev-subbar__group">
+      <a class="ev-btn ev-btn--compact" href="{sommaire_base}.html">Sommaire</a>
+      <a class="ev-btn ev-btn--compact" href="Plan-Serie-{slug}-{range_suffix}.pdf" target="_blank" rel="noopener">Plan PDF</a>
+      <button class="ev-btn ev-btn--compact ev-subbar__chapters-btn" type="button" data-ev-open-dialog="ev-chapters-dialog">Chapitres ({n_chapters})</button>
+    </div>
   </div>
-</nav>
+</div>
 
 <header class="tete" id="haut" data-nav="">
 {header_nav}  <div class="tete__cadre">
     <p class="tete__kicker">Étude · <span class="nw">{range_label}</span></p>
     <h1>{series_title}</h1>
-    <div class="ornement" aria-hidden="true"><span>◆</span></div>
     <figure class="tete__verset">
       <blockquote><p><span class="q">«</span>\u00a0{spec["header_verse"]["text"]}\u00a0<span class="q">»</span></p></blockquote>
       <figcaption><span class="nw">{spec["header_verse"]["ref"]}</span> · NEG79</figcaption>
     </figure>
     <p class="tete__serie"><span class="etiquette">Phrase de la série</span><span class="vh">\u00a0: </span><span class="tete__phrase">{series_phrase}</span></p>
     <p class="tete__meta">Recherche exégétique et plan de série · Perspective John MacArthur · <span class="nw">André-Guy Bruneau</span></p>
+    <div class="tete__actions">
+      <a class="ev-btn ev-btn--primary" href="{sommaire_base}.html">Lire la recherche sur tout le livre</a>
+      <a class="ev-btn" href="Plan-Serie-{slug}-{range_suffix}.pdf" target="_blank" rel="noopener">Plan de série (PDF)</a>
+      <a class="ev-btn ev-btn--ghost" href="#sermons">{cta_sermons_label}</a>
+    </div>
   </div>
 </header>
 
-<main id="contenu">
-  <section class="sec" id="livre" aria-labelledby="livre-titre" data-nav="livre">
+<main id="contenu" tabindex="-1">
+  <section class="sec" id="livre" aria-labelledby="livre-titre" data-nav="livre" tabindex="-1">
     <div class="sec-tete">
       <p class="kicker">Vue d'ensemble</p>
       <h2 id="livre-titre">Le livre entier</h2>
     </div>
     <div class="livre">
       <article class="carte" aria-labelledby="carte-recherche">
-        <p class="etiquette"><span class="nw">{range_label}</span><span class="carte__sep"> · </span><span class="carte__date nw">{date_fr}</span></p>
+        <p class="etiquette"><span class="nw">{range_label}</span><span class="carte__sep"> · </span><span class="carte__date nw">{research_date_fr}</span></p>
         <h3 id="carte-recherche">Recherche sur tout le livre</h3>
         <p class="carte__texte">{spec["book_card"]["summary_html"]}</p>
         <p class="carte__question">{spec["book_card"]["question_html"]}</p>
         <div class="actions">
-          <a class="btn btn--plein" href="{sommaire_base}.html"><span>Lire la recherche<span class="vh"> sur tout le livre, <span class="nw">{range_label}</span></span></span></a>
-          <a class="btn" href="{sommaire_base}.pdf"><span><span class="vh">Recherche sur tout le livre, version </span>PDF</span></a>
-          <a class="btn" href="{sommaire_base}.md"><span><span class="vh">Recherche sur tout le livre, version </span>Texte (.md)</span></a>
+          <a class="ev-btn ev-btn--primary" href="{sommaire_base}.html"><span>Lire la recherche<span class="vh"> sur tout le livre, <span class="nw">{range_label}</span></span></span></a>
+          <a class="ev-btn" href="{sommaire_base}.pdf" target="_blank" rel="noopener"><span><span class="vh">Recherche sur tout le livre, version </span>PDF</span></a>
+          <a class="ev-btn" href="{sommaire_base}.md"><span><span class="vh">Recherche sur tout le livre, version </span>Texte (.md)</span></a>
         </div>
         <p class="etiquette">Sections de la recherche</p>
         <ul class="sections" role="list">{sommaire_sections}</ul>
@@ -1133,8 +939,8 @@ def cmd_portal(args: argparse.Namespace) -> None:
         <p class="etiquette">Pour chaque sermon</p>
         <ul class="rubriques" role="list"><li>Sermons <abbr lang="en" title="Grace to You">GTY</abbr></li><li>Textes d'appui</li><li>Idée centrale</li><li>Phrase à faire retenir</li><li>But</li><li>Étapes</li></ul>
         <div class="actions">
-          <a class="btn btn--plein" href="Plan-Serie-{slug}-{range_suffix}.pdf"><span>Lire le plan (PDF)<span class="vh"> de la série</span></span></a>
-          <a class="btn" href="Plan-Serie-{slug}-{range_suffix}.md"><span><span class="vh">Plan de série, version </span>Texte (.md)</span></a>
+          <a class="ev-btn ev-btn--primary" href="Plan-Serie-{slug}-{range_suffix}.pdf" target="_blank" rel="noopener"><span>Lire le plan (PDF)<span class="vh"> de la série</span></span></a>
+          <a class="ev-btn" href="Plan-Serie-{slug}-{range_suffix}.md"><span><span class="vh">Plan de série, version </span>Texte (.md)</span></a>
         </div>
       </article>
     </div>
@@ -1147,85 +953,505 @@ def cmd_portal(args: argparse.Namespace) -> None:
     </section>
   </section>
 
-  <div class="divider" aria-hidden="true"><span>◆</span></div>
+  <div class="ev-divider" aria-hidden="true"><span>◆</span></div>
 
-  <section class="sec" id="sermons" aria-labelledby="sermons-titre">
-    <div data-nav="sermons">
-      <div class="sec-tete">
-        <p class="kicker">Plan de série</p>
-        <h2 id="sermons-titre">{spec["sermons_section"]["heading"]}</h2>
-      </div>
-      <p class="lead">{spec["sermons_section"]["lead_html"]}</p>
-      <p class="question">{spec["sermons_section"]["question_html"]}</p>
-      <nav class="sommaire-nav" id="sommaire" aria-label="Sommaire de la série"><ol class="sommaire" role="list">{sommaire_nav_html}</ol></nav>
+  <section class="sec" id="sermons" aria-labelledby="sermons-titre" data-nav="sermons" tabindex="-1">
+    <div class="sec-tete">
+      <p class="kicker">Plan de série</p>
+      <h2 id="sermons-titre">{spec["sermons_section"]["heading"]}</h2>
     </div>
+    <p class="lead">{spec["sermons_section"]["lead_html"]}</p>
+    <p class="question">{spec["sermons_section"]["question_html"]}</p>
+    <div class="ev-portal-tools">
+      <div class="ev-portal-tools__row">
+        <label class="vh" for="ev-sermon-search">Filtrer les sermons</label>
+        <input class="ev-portal-tools__search" id="ev-sermon-search" type="search" placeholder="Filtrer par chapitre, titre, verset ou mot-clé...">
+        <button class="ev-btn ev-btn--compact is-hidden" type="button" data-ev-search-clear>Effacer</button>
+        <button class="ev-btn ev-btn--compact" type="button" data-ev-toggle-all aria-expanded="false"><span data-ev-toggle-label>Tout déplier</span></button>
+      </div>
+      {bloc_filters_html}
+      <p class="ev-portal-tools__status" data-ev-filter-status aria-live="polite">{status_default}</p>
+    </div>
+    <nav class="sommaire-nav" id="sommaire" aria-label="Sommaire de la série"><ol class="sommaire" role="list">{sommaire_nav_html}</ol></nav>
     {"".join(blocs_sections_html)}
   </section>
 
-  <div class="divider" aria-hidden="true"><span>◆</span></div>
+  <div class="ev-divider" aria-hidden="true"><span>◆</span></div>
 
-  <section class="sec conclusion" id="conclusion" aria-labelledby="conclusion-titre" data-nav="">
+  <section class="sec conclusion" id="conclusion" aria-labelledby="conclusion-titre" data-nav="conclusion" tabindex="-1">
     <div class="sec-tete">
       <p class="kicker">Conclusion de la série</p>
       <h2 id="conclusion-titre">{spec["conclusion"]["heading"]}</h2>
     </div>
     <ol class="rappel" role="list">{rappel_html}</ol>
-    <div class="ornement" aria-hidden="true"><span>◆</span></div>
+    <div class="ev-divider" aria-hidden="true"><span>◆</span></div>
     <p class="etiquette">Phrase de la série</p>
     <p class="conclusion__phrase">{series_phrase}</p>
     <div class="benediction">
       <p class="etiquette">Bénédiction</p>
-      <figure class="verset">
-        <blockquote><p><span class="q">«</span>\u00a0{spec["conclusion"]["benediction"]["text"]}\u00a0<span class="q">»</span></p></blockquote>
-        <figcaption><span class="nw">{spec["conclusion"]["benediction"]["ref"]}</span> · NEG79</figcaption>
+      <figure class="verse">
+        <blockquote><p class="verse__text"><span class="q">«</span>\u00a0{spec["conclusion"]["benediction"]["text"]}\u00a0<span class="q">»</span></p></blockquote>
+        <figcaption class="verse__ref"><span class="nw">{spec["conclusion"]["benediction"]["ref"]}</span> · NEG79</figcaption>
       </figure>
     </div>
   </section>
 </main>
+
+<dialog class="ev-dialog" id="ev-chapters-dialog" closedby="any" aria-labelledby="ev-chapters-title">
+  <div class="ev-dialog__head">
+    <h2 class="ev-dialog__title" id="ev-chapters-title">Chapitres {de_livre}{html.escape(bname)}</h2>
+    <button class="ev-dialog__close" type="button" data-ev-close-dialog aria-label="Fermer">&times;</button>
+  </div>
+  <div class="ev-dialog__body">
+    {dialog_filter_html}
+    <ul class="ev-chapters" role="list">{"".join(dialog_chapters_items)}</ul>
+  </div>
+</dialog>
 {ss_pager}
 <footer class="pied">
-  <div class="ornement" aria-hidden="true"><span>◆</span></div>
+  <div class="ev-divider" aria-hidden="true"><span>◆</span></div>
   <p class="pied__nom">André-Guy Bruneau</p>
-  <p>Étude {de_livre}<span class="nw">{range_label}</span> · Recherches exégétiques et plan de série du <span class="nw">{date_fr}</span></p>
+  <p>{pied_meta_html}</p>
   <p>Citations bibliques\u00a0: Nouvelle Édition de Genève <span class="nw">1979 (NEG79)</span></p>
 {accueil_pied}  <p class="pied__sdg" lang="la">Soli Deo Gloria</p>
 </footer>
-<script>
-{PUCES_JS}(function(){{
-  var barre=document.querySelector('.barre');
-  if(!barre||!('IntersectionObserver' in window))return;
-  var liens={{}};
-  [].forEach.call(barre.querySelectorAll('a[href^="#"]'),function(a){{liens[a.getAttribute('href').slice(1)]=a;}});
-  var zones=[].slice.call(document.querySelectorAll('[data-nav]'));
-  var vues=[],actif=null;
-  function marquer(id){{
-    var a=id?liens[id]||null:null;
-    if(a===actif)return;
-    if(actif)actif.removeAttribute('aria-current');
-    if(a)a.setAttribute('aria-current','location');
-    actif=a;
-  }}
-  var io=new IntersectionObserver(function(entrees){{
-    entrees.forEach(function(en){{
-      var i=vues.indexOf(en.target);
-      if(en.isIntersecting&&i<0)vues.push(en.target);
-      if(!en.isIntersecting&&i>=0)vues.splice(i,1);
-    }});
-    for(var k=0;k<zones.length;k++){{
-      if(vues.indexOf(zones[k])>=0){{marquer(zones[k].getAttribute('data-nav'));return;}}
-    }}
-  }},{{rootMargin:'-30% 0px -65% 0px'}});
-  zones.forEach(function(z){{io.observe(z);}});
-}})();
-</script>
 {ss_script}</body>
 </html>
 """
-    out_html = out_html.replace("\u2014", "-")
+    return out_html.replace("\u2014", "-")
+
+
+def cmd_portal(args: argparse.Namespace) -> None:
+    """Génère le portail index.html à partir d'une spécification JSON."""
+    spec = json.loads(Path(args.spec).read_text(encoding="utf-8"))
+    out_html = render_portal_html(
+        spec,
+        accueil_href=getattr(args, "accueil", "../../index.html#evangile"),
+        accueil_libelle=getattr(args, "accueil_libelle", "Évangile"),
+    )
     out_path = Path(args.output)
     out_path.parent.mkdir(parents=True, exist_ok=True)
     out_path.write_text(out_html, encoding="utf-8")
     print(f"Succès! Portail HTML écrit dans : {out_path} ({out_path.stat().st_size} octets)")
+
+
+def cmd_build_portals(args: argparse.Namespace) -> None:
+    """Régénère en lot les 27 portails <Rang> - <Livre>/index.html depuis specs/*.portal.json."""
+    ev_dir = Path(args.evangile_dir).resolve()
+    specs_dir = Path(args.specs_dir).resolve()
+    accueil_href = getattr(args, "accueil", "../../index.html#evangile")
+    accueil_libelle = getattr(args, "accueil_libelle", "Évangile")
+
+    count = 0
+    total_bytes = 0
+    for nt_book in nav_evangile.NT_BOOKS:
+        spec_path = specs_dir / f"{nt_book['rank']:02d}-{nt_book['slug']}.portal.json"
+        if not spec_path.exists():
+            raise FileNotFoundError(f"Spécification de portail introuvable : {spec_path}")
+        spec = json.loads(spec_path.read_text(encoding="utf-8"))
+        out_html = render_portal_html(spec, accueil_href=accueil_href, accueil_libelle=accueil_libelle)
+        out_path = ev_dir / nav_evangile.book_ev_dir(nt_book) / "index.html"
+        out_path.write_text(out_html, encoding="utf-8")
+        count += 1
+        total_bytes += len(out_html.encode("utf-8"))
+
+    print(
+        f"Succès! {count} portails HTML régénérés ({total_bytes:,} octets au total) "
+        f"depuis : {specs_dir}"
+    )
+
+
+def _require_match(pattern: str, text: str, label: str, book_name: str) -> re.Match[str]:
+    m = re.search(pattern, text, re.S)
+    if not m:
+        raise ValueError(f"[{book_name}] Champ introuvable lors de l'extraction du portail : {label}")
+    return m
+
+
+def _extract_sermon_blocks(bloc_body: str, book_name: str) -> list[tuple[int, str]]:
+    """Découpe proprement les <li class="sermon" id="sermon-N"> dans une section .bloc."""
+    starts = list(re.finditer(r'<li class="sermon" id="sermon-(\d+)"[^>]*>', bloc_body))
+    if not starts:
+        raise ValueError(f"[{book_name}] Aucun sermon trouvé dans un bloc du portail")
+    end_ol = bloc_body.rfind("</ol>")
+    if end_ol == -1:
+        end_ol = len(bloc_body)
+    out: list[tuple[int, str]] = []
+    for idx, m in enumerate(starts):
+        snum = int(m.group(1))
+        seg_start = m.end()
+        seg_end = starts[idx + 1].start() if idx + 1 < len(starts) else end_ol
+        seg = bloc_body[seg_start:seg_end]
+        # Retirer la balise fermante </li> du sermon en fin de segment
+        seg = re.sub(r"</li>\s*$", "", seg.rstrip())
+        out.append((snum, seg))
+    return out
+
+
+def extract_portal_spec(html_text: str, book: dict[str, Any]) -> dict[str, Any]:
+    """Extrait sans perte la spécification JSON complète depuis un portail <Livre>/index.html."""
+    text = html_text.replace("\r\n", "\n")
+    bname = book["name"]
+    n_chapters = book["chapters"]
+    range_suffix = f"1-{n_chapters}" if n_chapters > 1 else "1"
+    range_label = f"{bname} {range_suffix}"
+    de_livre = preposition_de(bname)
+
+    meta_desc = html.unescape(
+        _require_match(r'<meta name="description" content="([^"]*)"', text, "meta_description", bname).group(1)
+    )
+    series_title = _require_match(r"<h1>(.*?)</h1>", text, "series_title", bname).group(1).strip()
+    series_phrase = _require_match(
+        r'<span class="tete__phrase">(.*?)</span>', text, "series_phrase", bname
+    ).group(1).strip()
+
+    hv_m = _require_match(
+        r'<figure class="tete__verset">\s*<blockquote><p><span class="q">«</span>\u00a0(.*?)\u00a0<span class="q">»</span></p></blockquote>\s*'
+        r'<figcaption><span class="nw">(.*?)</span> · NEG79</figcaption>\s*</figure>',
+        text,
+        "header_verse",
+        bname,
+    )
+    header_verse = {"text": hv_m.group(1), "ref": hv_m.group(2)}
+
+    # Carte « Recherche sur tout le livre »
+    rc_art = _require_match(
+        r'<article class="carte" aria-labelledby="carte-recherche">(.*?)</article>',
+        text,
+        "book_card",
+        bname,
+    ).group(1)
+    research_date_fr = _require_match(
+        r'<span class="carte__date nw">([^<]+)</span>', rc_art, "research_date_fr", bname
+    ).group(1).strip()
+    book_card = {
+        "summary_html": _require_match(
+            r'<p class="carte__texte">(.*?)</p>', rc_art, "book_card.summary_html", bname
+        ).group(1).strip(),
+        "question_html": _require_match(
+            r'<p class="carte__question">(.*?)</p>', rc_art, "book_card.question_html", bname
+        ).group(1).strip(),
+    }
+
+    # Carte « Plan de série »
+    pc_art = _require_match(
+        r'<article class="carte" aria-labelledby="carte-plan">(.*?)</article>',
+        text,
+        "plan_card",
+        bname,
+    ).group(1)
+    date_fr = _require_match(
+        r'<span class="carte__date nw">([^<]+)</span>', pc_art, "date_fr", bname
+    ).group(1).strip()
+    plan_card = {
+        "heading": _require_match(
+            r'<h3 id="carte-plan">(.*?)</h3>', pc_art, "plan_card.heading", bname
+        ).group(1).strip(),
+        "summary_html": _require_match(
+            r'<p class="carte__texte">(.*?)</p>', pc_art, "plan_card.summary_html", bname
+        ).group(1).strip(),
+    }
+    duree_html = _require_match(
+        r'<p class="carte__duree"><span class="etiquette">Durée visée</span><span class="vh">\u00a0: </span>(.*?)</p>',
+        pc_art,
+        "duree_html",
+        bname,
+    ).group(1).strip()
+
+    # Mouvements
+    mv_sec = _require_match(
+        r'<section class="mouvements"[^>]*>(.*?)</section>', text, "mouvements", bname
+    ).group(1)
+    movements_heading = _require_match(
+        r'<h3 id="mouvements-titre">(.*?)</h3>', mv_sec, "movements_heading", bname
+    ).group(1).strip()
+    movements = [
+        {"ref": m.group(1), "label": m.group(2)}
+        for m in re.finditer(
+            r'<li><span class="mv__ref"><span class="nw">(.*?)</span></span> <span class="mv__lib">(.*?)</span></li>',
+            mv_sec,
+            re.S,
+        )
+    ]
+    if not movements:
+        raise ValueError(f"[{bname}] Liste movements vide")
+
+    # Section sermons (en-tête jusqu'au sommaire inclus, compatible ancien et nouveau gabarit)
+    serm_head = _require_match(
+        r'<section class="sec" id="sermons"[^>]*>(.*?<nav class="sommaire-nav"[^>]*>.*?</nav>)',
+        text,
+        "sermons_section",
+        bname,
+    ).group(1)
+    sermons_section = {
+        "heading": _require_match(
+            r'<h2 id="sermons-titre">(.*?)</h2>', serm_head, "sermons_section.heading", bname
+        ).group(1).strip(),
+        "lead_html": _require_match(
+            r'<p class="lead">(.*?)</p>', serm_head, "sermons_section.lead_html", bname
+        ).group(1).strip(),
+        "question_html": _require_match(
+            r'<p class="question">(.*?)</p>', serm_head, "sermons_section.question_html", bname
+        ).group(1).strip(),
+    }
+
+    # Sommaire (titres courts des blocs)
+    som_blocks = [
+        (m.group(1), m.group(2))
+        for m in re.finditer(
+            r'<li class="sommaire__bloc"><p class="sommaire__nom">'
+            r'<span class="sommaire__ch">(.*?)</span><span class="vh">\u00a0: </span>'
+            r'<span class="sommaire__titre">(.*?)</span></p>',
+            serm_head,
+            re.S,
+        )
+    ]
+
+    # Rappel dans la conclusion (rappel_short par numéro de sermon)
+    rappel_map: dict[int, str] = {}
+    for rm in re.finditer(
+        r'<li><a href="#sermon-(\d+)"><span class="rappel__n" aria-hidden="true">\d+</span>'
+        r'<span class="vh">[^<]*</span><span class="rappel__t">(.*?)</span></a></li>',
+        text,
+        re.S,
+    ):
+        rappel_map[int(rm.group(1))] = rm.group(2)
+
+    # Blocs et sermons
+    bloc_matches = list(
+        re.finditer(
+            r'<section class="bloc" id="bloc-(\d+)"[^>]*>'
+            r'\s*<h3 class="bloc__titre"[^>]*><span class="bloc__ch">(.*?)</span>'
+            r'<span class="vh">\u00a0: </span><span class="bloc__nom">(.*?)</span></h3>(.*?)</section>',
+            text,
+            re.S,
+        )
+    )
+    if not bloc_matches:
+        raise ValueError(f"[{bname}] Aucun bloc structurel trouvé")
+    if len(bloc_matches) != len(som_blocks):
+        raise ValueError(
+            f"[{bname}] Décalage blocs ({len(bloc_matches)}) vs sommaire ({len(som_blocks)})"
+        )
+
+    blocks: list[dict[str, Any]] = []
+    seen_nums: list[int] = []
+    for idx, bm in enumerate(bloc_matches):
+        som_ch, short_title = som_blocks[idx]
+        ch_label = bm.group(2)
+        full_title = bm.group(3)
+        bloc_body = bm.group(4)
+
+        sermons_list: list[dict[str, Any]] = []
+        for snum, seg in _extract_sermon_blocks(bloc_body, bname):
+            seen_nums.append(snum)
+            stitle = _require_match(
+                r'<h4 class="s-titre">.*?<a href="[^"]+">(.*?)<span class="vh"> \(recherche exégétique\)</span></a></h4>',
+                seg,
+                f"sermon-{snum}.title",
+                bname,
+            ).group(1)
+            gty_range = _require_match(
+                r'<p class="s-gty">(.*?)</p>', seg, f"sermon-{snum}.gty_range", bname
+            ).group(1)
+            phrase = _require_match(
+                r'<span class="s-phrase__txt"><span class="q">«</span>\u00a0(.*?)\u00a0<span class="q">»</span></span>',
+                seg,
+                f"sermon-{snum}.phrase",
+                bname,
+            ).group(1)
+            kv_m = _require_match(
+                r'<figure class="(?:verset|verse)">\s*<blockquote><p[^>]*><span class="q">«</span>\u00a0(.*?)\u00a0<span class="q">»</span></p></blockquote>\s*'
+                r'<figcaption[^>]*><span class="nw">(.*?)</span> · NEG79</figcaption>\s*</figure>',
+                seg,
+                f"sermon-{snum}.key_verse",
+                bname,
+            )
+            central_idea = _require_match(
+                r'<p class="idee">(.*?)</p>', seg, f"sermon-{snum}.central_idea", bname
+            ).group(1)
+
+            etapes_m = _require_match(
+                r'<ol class="etapes"[^>]*>(.*?)</ol>', seg, f"sermon-{snum}.steps", bname
+            ).group(1)
+            steps = [
+                {"num": sm.group(1), "name": sm.group(2), "ref": sm.group(3)}
+                for sm in re.finditer(
+                    r'<li><span class="etape__num" aria-hidden="true">(.*?)</span>'
+                    r'<span><span class="vh">.*?</span><span class="etape__nom">(.*?)</span> '
+                    r'<span class="etape__ref">(.*?)</span></span></li>',
+                    etapes_m,
+                    re.S,
+                )
+            ]
+            if not steps:
+                raise ValueError(f"[{bname}] Sermon {snum} : aucune étape extraite")
+
+            gty_note_html = ""
+            gty_note_m = re.search(r'<p class="repli__note">(.*?)</p>', seg, re.S)
+            if gty_note_m:
+                gty_note_html = gty_note_m.group(1).strip()
+
+            gty_sermons: list[dict[str, str]] = []
+            gty_ul = re.search(r'<ul class="gty"[^>]*>(.*?)</ul>', seg, re.S)
+            if gty_ul:
+                gty_sermons = [
+                    {"code": gm.group(1), "title": gm.group(2), "ref": gm.group(3)}
+                    for gm in re.finditer(
+                        r'<li><span class="gty__code"><span class="nw">(.*?)</span></span> '
+                        r'<span><span class="gty__titre" lang="en">(.*?)</span> '
+                        r'<span class="gty__ref"><span class="nw">(.*?)</span></span></span></li>',
+                        gty_ul.group(1),
+                        re.S,
+                    )
+                ]
+
+            transition: dict[str, Any] | None = None
+            tr_div = re.search(r'<div class="transition">(.*?)</div>', seg, re.S)
+            if tr_div:
+                tr_body = tr_div.group(1)
+                tr_text = _require_match(
+                    r'<p class="transition__texte">(.*?)</p>',
+                    tr_body,
+                    f"sermon-{snum}.transition.text",
+                    bname,
+                ).group(1)
+                tr_link = _require_match(
+                    r'<a class="transition__lien" href="#sermon-(\d+)">Vers le dimanche \d+\u00a0: (.*?)<span aria-hidden="true">\u00a0↓</span></a>',
+                    tr_body,
+                    f"sermon-{snum}.transition.link",
+                    bname,
+                )
+                transition = {
+                    "text": tr_text,
+                    "next_num": int(tr_link.group(1)),
+                    "next_title": tr_link.group(2),
+                }
+
+            if snum not in rappel_map:
+                raise ValueError(f"[{bname}] Sermon {snum} absent de .rappel")
+
+            s_obj: dict[str, Any] = {
+                "num": snum,
+                "title": stitle,
+                "gty_range": gty_range,
+                "phrase": phrase,
+                "key_verse": {"text": kv_m.group(1), "ref": kv_m.group(2)},
+                "central_idea": central_idea,
+                "steps": steps,
+            }
+            if gty_note_html:
+                s_obj["gty_note_html"] = gty_note_html
+            if gty_sermons:
+                s_obj["gty_sermons"] = gty_sermons
+            s_obj["transition"] = transition
+            s_obj["rappel_short"] = rappel_map[snum]
+            sermons_list.append(s_obj)
+
+        blocks.append(
+            {
+                "ch_label": ch_label or som_ch,
+                "short_title": short_title,
+                "full_title": full_title,
+                "sermons": sermons_list,
+            }
+        )
+
+    expected_nums = list(range(1, n_chapters + 1))
+    if seen_nums != expected_nums:
+        raise ValueError(f"[{bname}] Numéros de sermons extraits {seen_nums} != {expected_nums}")
+
+    # Conclusion & bénédiction
+    concl_sec = _require_match(
+        r'<section class="sec conclusion"[^>]*>(.*?)</section>', text, "conclusion", bname
+    ).group(1)
+    concl_heading = _require_match(
+        r'<h2 id="conclusion-titre">(.*?)</h2>', concl_sec, "conclusion.heading", bname
+    ).group(1).strip()
+    bened_m = _require_match(
+        r'<div class="benediction">.*?<blockquote><p[^>]*><span class="q">«</span>\u00a0(.*?)\u00a0<span class="q">»</span></p></blockquote>\s*'
+        r'<figcaption[^>]*><span class="nw">(.*?)</span> · NEG79</figcaption>',
+        concl_sec,
+        "conclusion.benediction",
+        bname,
+    )
+    conclusion = {
+        "heading": concl_heading,
+        "benediction": {"text": bened_m.group(1), "ref": bened_m.group(2)},
+    }
+
+    # Pied de page : vérifier s'il diffère du texte standard généré par cmd_portal
+    pied_sec = _require_match(
+        r'<footer class="pied">(.*?)</footer>', text, "footer.pied", bname
+    ).group(1)
+    pied_ps = re.findall(r"<p[^>]*>(.*?)</p>", pied_sec, re.S)
+    std_pied_meta = (
+        f'Étude {de_livre}<span class="nw">{range_label}</span> · '
+        f'Recherches exégétiques et plan de série du <span class="nw">{date_fr}</span>'
+    )
+    pied_meta_html = pied_ps[1].strip() if len(pied_ps) >= 2 else std_pied_meta
+
+    spec: dict[str, Any] = {
+        "book": bname,
+        "date_fr": date_fr,
+    }
+    if research_date_fr != date_fr:
+        spec["research_date_fr"] = research_date_fr
+    if pied_meta_html != std_pied_meta:
+        spec["pied_meta_html"] = pied_meta_html
+    spec["meta_description"] = meta_desc
+    if duree_html != DEFAULT_DUREE_HTML:
+        spec["duree_html"] = duree_html
+    spec.update(
+        {
+            "series_title": series_title,
+            "series_phrase": series_phrase,
+            "header_verse": header_verse,
+            "book_card": book_card,
+            "plan_card": plan_card,
+            "movements_heading": movements_heading,
+            "movements": movements,
+            "sermons_section": sermons_section,
+            "blocks": blocks,
+            "conclusion": conclusion,
+        }
+    )
+    return spec
+
+
+def cmd_extract_portals(args: argparse.Namespace) -> None:
+    """Extrait les spécifications JSON des 27 portails NT d'Evangile/ sans perte."""
+    ev_dir = Path(args.evangile_dir).resolve()
+    out_dir = Path(args.output_dir).resolve()
+    out_dir.mkdir(parents=True, exist_ok=True)
+
+    total_books = 0
+    total_sermons = 0
+    em_dash_errors: list[str] = []
+
+    for nt_book in nav_evangile.NT_BOOKS:
+        book = resolve_book(str(nt_book["cd_num"]))
+        bdir = ev_dir / nav_evangile.book_ev_dir(nt_book)
+        portal_path = bdir / "index.html"
+        if not portal_path.exists():
+            raise FileNotFoundError(f"Portail introuvable : {portal_path}")
+        raw = portal_path.read_text(encoding="utf-8")
+        spec = extract_portal_spec(raw, book)
+        payload = json.dumps(spec, ensure_ascii=False, indent=2) + "\n"
+        if "\u2014" in payload:
+            em_dash_errors.append(nt_book["name"])
+            payload = payload.replace("\u2014", "-")
+        spec_path = out_dir / f"{nt_book['rank']:02d}-{nt_book['slug']}.portal.json"
+        spec_path.write_text(payload, encoding="utf-8")
+        total_books += 1
+        total_sermons += sum(len(b["sermons"]) for b in spec["blocks"])
+
+    if em_dash_errors:
+        raise RuntimeError(f"Tiret cadratin détecté lors de l'extraction : {em_dash_errors}")
+    print(
+        f"Succès! {total_books} spécifications de portails extraites ({total_sermons} sermons) "
+        f"dans : {out_dir}"
+    )
 
 
 def cmd_nav(args: argparse.Namespace) -> None:
@@ -1393,6 +1619,44 @@ def build_parser() -> argparse.ArgumentParser:
     )
     p_por.add_argument("--accueil-libelle", default="Évangile", help="Nom de la collection dans le lien de retour.")
     p_por.set_defaults(func=cmd_portal)
+
+    p_ext = sub.add_parser(
+        "extract-portals",
+        help="Extraire les 27 spécifications JSON de portails depuis les index.html existants d'Evangile/.",
+    )
+    p_ext.add_argument(
+        "--evangile-dir",
+        default=str(Path(__file__).resolve().parents[4]),
+        help="Chemin du dossier Evangile/ (défaut : détecté depuis ce script).",
+    )
+    p_ext.add_argument(
+        "--output-dir",
+        default=str(Path(__file__).resolve().parents[1] / "specs"),
+        help="Dossier de sortie des fichiers <rang>-<slug>.portal.json (défaut : .agents/skills/etude-livre/specs).",
+    )
+    p_ext.set_defaults(func=cmd_extract_portals)
+
+    p_bpor = sub.add_parser(
+        "build-portals",
+        help="Régénérer en lot les 27 portails index.html d'Evangile/ depuis leurs spécifications JSON.",
+    )
+    p_bpor.add_argument(
+        "--evangile-dir",
+        default=str(Path(__file__).resolve().parents[4]),
+        help="Chemin du dossier Evangile/ (défaut : détecté depuis ce script).",
+    )
+    p_bpor.add_argument(
+        "--specs-dir",
+        default=str(Path(__file__).resolve().parents[1] / "specs"),
+        help="Dossier des fichiers <rang>-<slug>.portal.json (défaut : .agents/skills/etude-livre/specs).",
+    )
+    p_bpor.add_argument(
+        "--accueil",
+        default="../../index.html#evangile",
+        help="Lien relatif vers le portail racine (défaut : ../../index.html#evangile).",
+    )
+    p_bpor.add_argument("--accueil-libelle", default="Évangile", help="Nom de la collection dans le lien de retour.")
+    p_bpor.set_defaults(func=cmd_build_portals)
 
     p_nav = sub.add_parser(
         "nav",
