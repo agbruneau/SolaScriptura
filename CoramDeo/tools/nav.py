@@ -9,7 +9,7 @@ SS:LAYOUT_END, SS:PAGER, SS:DIALOGS, SS:SCRIPT) :
 - data-ss-root sur <html>
 - <link rel="stylesheet"> : assets/nav.css -> Evangile/assets/evangile.css -> CoramDeo/assets/coramdeo.css
 - lien d'évitement + barre de progression .ev-progress + barre globale .ss-bar en début de <body>
-- barre locale .ev-subbar (marque, bouton Plan, bouton Péricopes, accès rapides PDF/MD)
+- barre locale .ev-subbar (marque, bouton Plan, bouton Péricopes, accès rapide PDF)
 - fil d'Ariane .ss-crumb (+ lien croisé NT vers Evangile/)
 - coquille 2 colonnes <div class="ev-layout"><aside class="ev-toc">...</aside><main>...</main></div>
   (en préservant strictement <main> nu sans aucun attribut pour tools/pages.py et tools/check.py)
@@ -569,9 +569,8 @@ def build_plan():
                 num_str = pf.split(' - ', 1)[0]
                 h1 = extract_h1(phtml, pf)
                 passage = extract_passage(phtml)
-                md_file = os.path.basename(pages.research_md(pdir))
-                pdf_file = os.path.splitext(md_file)[0] + '.pdf'
-                pericopes.append((pf, num_str, h1, passage, ppath, md_file, pdf_file))
+                pdf_file = os.path.splitext(os.path.basename(pages.research_md(pdir)))[0] + '.pdf'
+                pericopes.append((pf, num_str, h1, passage, ppath, pdf_file))
 
             # Intro du livre
             prev_book = (
@@ -605,7 +604,7 @@ def build_plan():
                     quote_path('..', pf, 'index.html'),
                     False,
                 )
-                for pf, num_str, h1, passage, _, _, _ in pericopes
+                for pf, num_str, h1, passage, _, _ in pericopes
             ]
 
             plan.append({
@@ -633,7 +632,7 @@ def build_plan():
 
             # Péricopes du livre
             intro_rel = quote_path('..', '00 - Introduction', 'index.html')
-            for p_idx, (pf, num_str, h1, passage, ppath, md_file, pdf_file) in enumerate(pericopes):
+            for p_idx, (pf, num_str, h1, passage, ppath, pdf_file) in enumerate(pericopes):
                 p_label = f'{num_str} · {h1}'
                 if p_idx == 0:
                     prev_p = (intro_rel, f'Introduction · {b_lab}')
@@ -656,7 +655,7 @@ def build_plan():
                         '#hero' if j == p_idx else quote_path('..', t_pf, 'index.html'),
                         j == p_idx,
                     )
-                    for j, (t_pf, n_s, t_h1, t_pass, _, _, _) in enumerate(pericopes)
+                    for j, (t_pf, n_s, t_h1, t_pass, _, _) in enumerate(pericopes)
                 ]
 
                 plan.append({
@@ -669,7 +668,6 @@ def build_plan():
                     'brand': passage or f'{b_lab} · {num_str}',
                     'formats': (
                         (quote_path(pdf_file), 'PDF', True),
-                        (quote_path(md_file), 'MD', False),
                     ),
                     'pericopes_dialog': (b_lab, intro_rel, False, p_dialog_entries),
                     'crumb': [

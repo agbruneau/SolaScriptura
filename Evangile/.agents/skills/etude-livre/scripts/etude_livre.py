@@ -807,7 +807,6 @@ def render_portal_html(
                 f'<div class="s-docs">'
                 f'<a class="ev-btn ev-btn--primary" href="{ch_base}.html"><span>Lire la recherche<span class="vh"> du dimanche {snum}\u00a0: {html.escape(stitle_plain)}</span></span></a>'
                 f'<a class="ev-btn" href="{ch_base}.pdf" target="_blank" rel="noopener"><span><span class="vh">Recherche du dimanche {snum}\u00a0: {html.escape(stitle_plain)}, version </span>PDF</span></a>'
-                f'<a class="ev-btn" href="{ch_base}.md"><span><span class="vh">Recherche du dimanche {snum}\u00a0: {html.escape(stitle_plain)}, version </span>Texte (.md)</span></a>'
                 f"</div>"
                 f'<div class="corps">'
                 f'<div class="corps__col">'
@@ -926,7 +925,6 @@ def render_portal_html(
         <div class="actions">
           <a class="ev-btn ev-btn--primary" href="{sommaire_base}.html"><span>Lire la recherche<span class="vh"> sur tout le livre, <span class="nw">{range_label}</span></span></span></a>
           <a class="ev-btn" href="{sommaire_base}.pdf" target="_blank" rel="noopener"><span><span class="vh">Recherche sur tout le livre, version </span>PDF</span></a>
-          <a class="ev-btn" href="{sommaire_base}.md"><span><span class="vh">Recherche sur tout le livre, version </span>Texte (.md)</span></a>
         </div>
         <p class="etiquette">Sections de la recherche</p>
         <ul class="sections" role="list">{sommaire_sections}</ul>
@@ -940,7 +938,6 @@ def render_portal_html(
         <ul class="rubriques" role="list"><li>Sermons <abbr lang="en" title="Grace to You">GTY</abbr></li><li>Textes d'appui</li><li>Idée centrale</li><li>Phrase à faire retenir</li><li>But</li><li>Étapes</li></ul>
         <div class="actions">
           <a class="ev-btn ev-btn--primary" href="Plan-Serie-{slug}-{range_suffix}.pdf" target="_blank" rel="noopener"><span>Lire le plan (PDF)<span class="vh"> de la série</span></span></a>
-          <a class="ev-btn" href="Plan-Serie-{slug}-{range_suffix}.md"><span><span class="vh">Plan de série, version </span>Texte (.md)</span></a>
         </div>
       </article>
     </div>

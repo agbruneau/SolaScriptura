@@ -693,7 +693,6 @@ def render_leaf_html(
     de_livre = preposition_de(bname)
 
     pdf_name = f"{stem}.pdf"
-    md_name = f"{stem}.md"
 
     seen_ids: set[str] = {
         "contenu", "hero", "rappel", "contexte", "arriere-plan", "texte",
@@ -886,7 +885,6 @@ def render_leaf_html(
     footer_lines.append(
         '  <div class="footer__retour">\n'
         f'    <a class="ev-btn ev-btn--compact" href="{attr(pdf_name)}" target="_blank" rel="noopener">Version PDF\u00a0↗</a>\n'
-        f'    <a class="ev-btn ev-btn--compact" href="{attr(md_name)}">Markdown (.md)</a>\n'
         f'    <a class="ev-btn ev-btn--compact" href="../index.html">Portail {h(de_livre)}{h(bname)}</a>\n'
         '    <a class="ev-btn ev-btn--compact" href="#hero">Haut de page</a>\n'
         "  </div>"
@@ -906,7 +904,6 @@ def render_leaf_html(
         "    </ul>\n"
         '    <div class="ev-toc__formats">\n'
         f'      <a class="ev-btn ev-btn--compact" href="{attr(pdf_name)}" target="_blank" rel="noopener">PDF</a>\n'
-        f'      <a class="ev-btn ev-btn--compact" href="{attr(md_name)}">Markdown</a>\n'
         "    </div>\n"
         "  </div>\n"
         "</dialog>"
@@ -943,7 +940,6 @@ def render_leaf_html(
       <button class="ev-btn ev-btn--compact ev-subbar__toc-btn" type="button" data-ev-open-dialog="ev-toc-dialog">Plan ({n_sec})</button>
       <button class="ev-btn ev-btn--compact" type="button" data-ev-open-dialog="ev-chapters-dialog">Chapitres</button>
       <a class="ev-btn ev-btn--compact" href="{attr(pdf_name)}" target="_blank" rel="noopener">PDF</a>
-      <a class="ev-btn ev-btn--compact" href="{attr(md_name)}">MD</a>
     </div>
   </div>
 </div>
@@ -956,7 +952,6 @@ def render_leaf_html(
     </ul>
     <div class="ev-toc__formats">
       <a class="ev-btn ev-btn--compact" href="{attr(pdf_name)}" target="_blank" rel="noopener">PDF</a>
-      <a class="ev-btn ev-btn--compact" href="{attr(md_name)}">Markdown</a>
     </div>
   </aside>
 
@@ -971,7 +966,6 @@ def render_leaf_html(
         <a class="ev-btn ev-btn--primary ev-btn--compact" href="#contexte">Commencer la lecture</a>
         <a class="ev-btn ev-btn--compact" href="../index.html">Portail {h(de_livre)}{h(bname)}</a>
         <a class="ev-btn ev-btn--compact" href="{attr(pdf_name)}" target="_blank" rel="noopener">Version PDF</a>
-        <a class="ev-btn ev-btn--compact" href="{attr(md_name)}">Markdown</a>
       </div>
     </section>
 

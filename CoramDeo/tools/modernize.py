@@ -247,9 +247,15 @@ def _clean_pericope_main(s):
 
 
 def _clean_footer(s, kind, page_path=None):
-    """Supprime les style= inline dans .footer__retour et assure .pill + Serie.pdf sur intros."""
+    """Supprime les style= inline et liens .md dans .footer__retour et assure .pill + Serie.pdf sur intros."""
     def _clean_retour(m):
         inner = m.group(1)
+        inner = re.sub(
+            r'\n?[ \t]*<a\b[^>]*\bhref="[^"]*\.md(?:[#?][^"]*)?"[^>]*>.*?</a>',
+            '',
+            inner,
+            flags=re.S | re.I,
+        )
 
         def _clean_a(am):
             attrs = am.group(1)
