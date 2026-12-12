@@ -140,10 +140,17 @@ l'historique du dépôt le 15 septembre 2026.
   ⚠ *Coleman écrit depuis la tradition wesleyenne de sainteté ; l'essai comporte une section
   « limites et points de vigilance » qui redresse notamment son vocabulaire pneumatologique (second
   baptême de l'Esprit) au regard du cadre du dépôt.*
-- **[`Puritains/Guide Étude Biblique.md`](<3 - Pérégrination/00 - Avant-propos/Puritains/Guide Étude Biblique.md>)** (et son
-  `.pdf`) : une méthode d'étude personnelle (lecture quotidienne, notes manuscrites en Bible à marges larges,
-  archivage en Bible intercalaire, langues originales).
-  ⚠ *Ce guide décrit une méthode de travail ; il ne fait autorité sur aucun point doctrinal.*
+- **[`Puritains/Puritains.html`](<3 - Pérégrination/00 - Avant-propos/Puritains/Puritains.html>)** (avec
+  [`Puritains.md`](<3 - Pérégrination/00 - Avant-propos/Puritains/Puritains.md>) et
+  [`Puritains.pdf`](<3 - Pérégrination/00 - Avant-propos/Puritains/Puritains.pdf>)) : programme
+  personnel triennal de retraite d'études puritaines *Coram Deo* (6 phases, 18 modules sur 8
+  puritains : Owen, Goodwin, Charnock, Watson, Manton, Bunyan, Flavel et Baxter circonscrit),
+  intégrant la méthode d'étude biblique personnelle (langues originales, Bible à marges larges et
+  intercalaire, carnets de prière et de Providence), la stratégie d'acquisition `logos.com`
+  vérifiée et un cockpit interactif en thème Black Dark Orange Brûlée.
+  ⚠ *Programme personnel encadré par trois garde-fous baptistes réformés (sotériologie fédérale,
+  credobaptisme, prémillénarisme / distinction Israël–Église) ; les puritains y sont lus comme
+  maîtres ministériels subordonnés à l'Écriture.*
 
 Le recueil *La Vallée de la Vision* (Publications Chrétiennes, 2023), son étude PowerPoint et les
 documents puritains d'auteur non établi (essai, synthèse, présentation) ont été retirés du dépôt et
@@ -339,7 +346,7 @@ Python standard, plus `reportlab` pour les PDF.
     │   ├── Confession de foi-EBC.pdf         Confession de foi de l'Église (rév. 2016)
     │   ├── PrecisDicipulat.md / .pdf         Précis du discipulat chrétien
     │   ├── PlanEvangélisation.md / .pdf      Essai sur The Master Plan of Evangelism (Coleman)
-    │   ├── Puritains/Guide Étude Biblique.md / .pdf  Méthode d'étude personnelle
+    │   ├── Puritains/Puritains.html / .md / .pdf   Programme triennal de retraite d'études puritaines
     │   └── extract_nt.py, extract_at.py, md-to-pdf.py
     │
     ├── 01 - Genèse/                          AT : Genèse 1 à 11 (série complète)
