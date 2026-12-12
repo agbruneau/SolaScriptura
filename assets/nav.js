@@ -365,8 +365,8 @@
   var CATALOG = [
     /* Sections racine */
     { g: 'sections', name: 'Accueil · Portail Sola Scriptura', meta: 'Racine · Vue d\'ensemble et recherche', url: 'index.html', q: 'accueil portail racine recherche' },
-    { g: 'sections', name: 'Avant-propos confessionnel et pastoral', meta: 'Coram Deo · Confession, discipulat, \u00e9vang\u00e9lisation, \u00e9tudes puritaines', url: 'index.html#avant-propos', q: 'avant-propos confession foi discipulat evangelisation puritains etude biblique pdf' },
-    { g: 'sections', name: 'Programme d\'\u00e9tudes puritaines \u00b7 Coram Deo', meta: 'Avant-propos \u00b7 8 puritains, 3 ans, suivi interactif & PDF', url: 'CoramDeo/3%20-%20P%C3%A9r%C3%A9grination/00%20-%20Avant-propos/Puritains/Puritains.html', q: 'puritains programme etude biblique owen goodwin charnock watson manton bunyan flavel baxter logos providence' },
+    { g: 'sections', name: 'Avant-propos confessionnel et pastoral', meta: 'Coram Deo · Confession, discipulat, \u00e9vang\u00e9lisation, \u00e9tudes puritaines', url: 'index.html#avant-propos', q: 'avant-propos confession foi discipulat evangelisation puritains academique pdf' },
+    { g: 'sections', name: 'Programme acad\u00e9mique d\'\u00e9tudes puritaines \u00b7 Coram Deo', meta: 'Avant-propos \u00b7 2e/3e cycle \u00b7 8 puritains, 3 ans, 6 phases, 18 modules & PDF', url: 'CoramDeo/3%20-%20P%C3%A9r%C3%A9grination/00%20-%20Avant-propos/Puritains/Puritains.html', q: 'puritains programme academique etudes syllabus 2e 3e cycle mdiv mth phd thd owen goodwin charnock watson manton bunyan flavel baxter logos triennal' },
 
     /* Vision (4) */
     { g: 'vm', name: 'Bibliologie', meta: 'Vision 01 · 6 sections · 2 Timoth\u00e9e 3.16', url: 'CoramDeo/1%20-%20Vision/1%20-%20Bibliologie/index.html', q: 'vision bibliologie parole ecriture inspiration inerrance' },

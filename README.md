@@ -10,7 +10,7 @@ Le portail web unifié [`index.html`](index.html), à la racine du dépôt, féd
 
 | Projet | Contenu | Point d'entrée |
 |---|---|---|
-| [`CoramDeo/`](CoramDeo) | Ressource de l'Église Baptiste de Charlesbourg (Québec) en trois volets : **Vision** (4 traités de doctrine), **Mission** (4 pages sur la vie de l'homme racheté) et **Pérégrination** (886 péricopes en exposition suivie : le Nouveau Testament au complet, 27 livres et 848 péricopes, et 38 péricopes de l'Ancien Testament en trois séries : Genèse 1-11, Psaume 19, Psaume 119). | [`index.html#coram-deo`](index.html#coram-deo) |
+| [`CoramDeo/`](CoramDeo) | Ressource de l'Église Baptiste de Charlesbourg (Québec) en trois volets : **Vision** (4 traités de doctrine), **Mission** (4 pages sur la vie de l'homme racheté) et **Pérégrination** (avant-propos confessionnel et pastoral incluant le **Programme académique d'études puritaines** de 2e/3e cycle sur 8 puritains, puis 886 péricopes en exposition suivie : le Nouveau Testament au complet, 27 livres et 848 péricopes, et 38 péricopes de l'Ancien Testament en trois séries : Genèse 1-11, Psaume 19, Psaume 119). | [`index.html#coram-deo`](index.html#coram-deo) |
 | [`Evangile/`](Evangile) | Démarche de **théologie biblique thématique appliquée aux corpus**, consacrée à l'**Évangile** sur l'ensemble des **27 livres du Nouveau Testament** dans l'ordre canonique (`01 - Matthieu/` à `27 - Apocalypse/`) : **27 études complètes** (les quatre corpus canoniques : Évangiles et Actes, treize épîtres de Paul, huit épîtres générales et Apocalypse, soit l'intégralité du Nouveau Testament : 260 chapitres / sermons, 1 229 fichiers). Pour chaque livre : une recherche globale, une recherche par chapitre, un plan de série à raison d'un sermon par chapitre et un portail HTML. Le portail racine en présente les quatre divisions canoniques et donne un accès direct aux vingt-sept études. | [`index.html#evangile`](index.html#evangile) |
 
 Le détail de chaque projet (méthode, sources, conventions, couverture, audits) se trouve dans son
@@ -30,6 +30,7 @@ SolaScriptura/
 │   ├── 1 - Vision/           bibliologie, christologie, pneumatologie, ecclésiologie
 │   ├── 2 - Mission/          Trinité, autrui, travail, héritage
 │   ├── 3 - Pérégrination/    avant-propos, puis un dossier par livre (01 - Genèse … 66 - Apocalypse)
+│   │   └── 00 - Avant-propos/Puritains/   programme académique d'études puritaines (2e/3e cycle : .html, .md, .pdf)
 │   ├── tools/                génération et contrôle (Python)
 │   ├── .claude/skills/       skills sermon-research et sermon-series
 │   └── LICENSE

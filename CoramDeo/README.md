@@ -143,12 +143,12 @@ l'historique du dépôt le 15 septembre 2026.
 - **[`Puritains/Puritains.html`](<3 - Pérégrination/00 - Avant-propos/Puritains/Puritains.html>)** (avec
   [`Puritains.md`](<3 - Pérégrination/00 - Avant-propos/Puritains/Puritains.md>) et
   [`Puritains.pdf`](<3 - Pérégrination/00 - Avant-propos/Puritains/Puritains.pdf>)) : programme
-  personnel triennal d'études puritaines *Coram Deo* (6 phases, 18 modules sur 8
-  puritains : Owen, Goodwin, Charnock, Watson, Manton, Bunyan, Flavel et Baxter circonscrit),
-  intégrant la méthode d'étude biblique personnelle (langues originales, Bible à marges larges et
-  intercalaire, carnets de prière et de Providence), la stratégie d'acquisition `logos.com`
-  vérifiée et un cockpit interactif en thème Black Dark Orange Brûlée.
-  ⚠ *Programme personnel encadré par trois garde-fous baptistes réformés (sotériologie fédérale,
+  académique triennal d'études puritaines *Coram Deo* de niveau 2e cycle (M.Div. / M.Th.) avec
+  pointes de 3e cycle (Ph.D. / Th.D.) : 6 phases, 18 modules et 6 jalons de synthèse sur 8
+  puritains (Owen, Goodwin, Charnock, Watson, Manton, Bunyan, Flavel et Baxter circonscrit),
+  repérage bibliographique dans la bibliothèque Logos et suivi interactif en thème Black Dark
+  Orange Brûlée.
+  ⚠ *Cursus académique encadré par trois garde-fous baptistes réformés (sotériologie fédérale,
   credobaptisme, prémillénarisme / distinction Israël–Église) ; les puritains y sont lus comme
   maîtres ministériels subordonnés à l'Écriture.*
 
@@ -164,10 +164,13 @@ de son historique ; ils restent parmi les sources locales de l'auteur.
   exigent PyMuPDF).
 - **`md-to-pdf.py`** : rend un `.md` en PDF au style maison, noir et orange (exige reportlab).
   Usage : `python md-to-pdf.py <fichier.md> [sortie.pdf]`. Ce n'est **pas un parseur Markdown
-  général** : il ne couvre que les constructions présentes dans `PrecisDicipulat.md` (`#`, `##`,
-  `###`, citations `>`, listes `-`, tableaux `|`, `**`, `*`, plus `<!-- pagebreak -->` pour forcer
-  un saut de page ; les filets `---` sont ignorés) et insère une signature datée sous le sous-titre,
-  surchargeable par la variable d'environnement `MD2PDF_BYLINE`.
+  général** : il couvre les constructions présentes dans les documents de `00 - Avant-propos/`
+  (`PrecisDicipulat.md`, `PlanEvangélisation.md`, `Puritains/Puritains.md` : `#`, `##`, `###`,
+  `####`, citations `>`, listes `-` / `*` / sous-listes / `1.`, tableaux `|` à en-têtes répétés,
+  blocs et extraits de code, liens hypertextes, `**`, `*`, `***`, `<br/>`, `<!-- pagebreak -->`
+  pour forcer un saut de page ; les filets `---` sont ignorés), convertit les glyphes hors WinAnsi,
+  pagine le pied de page et insère une signature datée sous le sous-titre, surchargeable par la
+  variable d'environnement `MD2PDF_BYLINE`.
 
 ### Couverture biblique : 886 péricopes
 
@@ -281,8 +284,9 @@ navigation. Le modèle de référence pour les livres est
 [`59 - Jacques/00 - Introduction/index.html`](<3 - Pérégrination/59 - Jacques/00 - Introduction/index.html>).
 
 Le **portail racine** [`../index.html`](../index.html#coram-deo) fédère l'ensemble par sections :
-**Vision** (`#vision`), **Mission** (`#mission`), puis **Pérégrination** (`#peregrination` : Ancien
-Testament, Évangiles, Histoire, épîtres pauliniennes, épîtres générales, Apocalypse), et donne accès
+**Vision** (`#vision`), **Mission** (`#mission`), puis **Pérégrination** (`#peregrination` :
+Avant-propos, Ancien Testament, Évangiles, Histoire, épîtres pauliniennes, épîtres générales,
+Apocalypse), et donne accès
 à la ressource [`Coram Deo.pdf`](<Coram Deo.pdf>), au projet frère
 [`Evangile/`](../index.html#evangile) ainsi qu'au dépôt [SolaScriptura](../README.md). La navigation
 est **aller-retour** : chaque page de Vision, de Mission ou d'introduction de livre renvoie au
@@ -346,7 +350,7 @@ Python standard, plus `reportlab` pour les PDF.
     │   ├── Confession de foi-EBC.pdf         Confession de foi de l'Église (rév. 2016)
     │   ├── PrecisDicipulat.md / .pdf         Précis du discipulat chrétien
     │   ├── PlanEvangélisation.md / .pdf      Essai sur The Master Plan of Evangelism (Coleman)
-    │   ├── Puritains/Puritains.html / .md / .pdf   Programme triennal d'études puritaines
+    │   ├── Puritains/Puritains.html / .md / .pdf   Programme académique d'études puritaines (2e/3e cycle)
     │   └── extract_nt.py, extract_at.py, md-to-pdf.py
     │
     ├── 01 - Genèse/                          AT : Genèse 1 à 11 (série complète)
