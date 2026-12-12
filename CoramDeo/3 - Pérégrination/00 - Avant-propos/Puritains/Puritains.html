@@ -14,26 +14,126 @@
 <style>
 /* ==========================================================================
    Styles dedies : Programme d'etudes puritaines (Coram Deo)
-   Alignement integral sur les jetons Black Dark Orange Brulee (--ev-*),
-   compatibles avec les modes Parchemin (sepia), Clair, Forced Colors et Print.
+   Alignement integral sur les jetons Black Dark Orange Brulee (--ev-* / --ss-*),
+   compatibles avec les modes Parchemin (sepia), Clair, A-/A/A+, Forced Colors
+   et impression vectorielle.
    ========================================================================== */
 
+/* Typographie & justification francaise alignees sur les conventions partagees */
+body.cd-treatise main sup {
+  position: relative;
+  top: -0.36em;
+  vertical-align: baseline;
+  line-height: 0;
+  font-size: 0.72em;
+}
+
+body.cd-treatise .section .encadre p,
+body.cd-treatise .section .pur-card p,
+body.cd-treatise .section .pur-details__body li,
+body.cd-treatise .section .pur-mod__desc,
+body.cd-treatise .section .pur-phase__thread p,
+body.cd-treatise .section .pur-ps119__info p,
+body.cd-treatise .ev-dialog__body p,
+body.cd-treatise #tbl-corpus tbody td[data-label="Articulation"],
+body.cd-treatise #cadence .pur-table tbody td[data-label="Contenu"] {
+  text-align: justify;
+  text-justify: inter-word;
+  -webkit-hyphens: auto;
+  hyphens: auto;
+  hyphenate-limit-chars: 6 3 2;
+  -webkit-hyphenate-limit-before: 3;
+  -webkit-hyphenate-limit-after: 2;
+  overflow-wrap: break-word;
+  text-wrap: pretty;
+}
+
+/* Exclusions strictes : titres, metriques, badges, controles UI, listes courtes */
+body.cd-treatise .hero__series,
+body.cd-treatise .pur-metric__label,
+body.cd-treatise .pur-metric__val,
+body.cd-treatise .pur-metric__sub,
+body.cd-treatise .pur-badge,
+body.cd-treatise .pur-filter-label,
+body.cd-treatise .pur-chip,
+body.cd-treatise .pur-details summary,
+body.cd-treatise .pur-sim__label,
+body.cd-treatise .pur-sim__kpi,
+body.cd-treatise .pur-prog-item__row,
+body.cd-treatise .pur-phase__meta,
+body.cd-treatise .pur-check,
+body.cd-treatise .pur-mod__meta,
+body.cd-treatise .pur-pill-link,
+body.cd-treatise .pur-deliv__fmt,
+body.cd-treatise .pur-subbar-badge,
+body.cd-treatise .pur-inline-check,
+body.cd-treatise .pur-status-toast,
+body.cd-treatise .pur-table caption,
+body.cd-treatise .pur-table thead th,
+body.cd-treatise .pur-table tbody th[scope="row"],
+body.cd-treatise .pur-table tfoot th,
+body.cd-treatise .pur-table tfoot td {
+  text-align: start;
+  text-justify: auto;
+  -webkit-hyphens: none;
+  hyphens: none;
+}
+
+body.cd-treatise .pur-chip,
+body.cd-treatise .pur-sim__val,
+body.cd-treatise .pur-num,
+body.cd-treatise .pur-step-btn {
+  text-align: center;
+}
+
+body.cd-treatise .section .encadre h3,
+body.cd-treatise .section .pur-card h3,
+body.cd-treatise .section .pur-card h4,
+body.cd-treatise .section .pur-sim h3,
+body.cd-treatise .section .pur-cockpit__title,
+body.cd-treatise .section .pur-year__title,
+body.cd-treatise .section .pur-phase__head h4 {
+  text-align: start;
+  text-wrap: balance;
+  -webkit-hyphens: none;
+  hyphens: none;
+}
+
+/* Correctif titre h3 dans .encadre (evite la marge 2.2rem heritee de coramdeo.css) */
+body.cd-treatise .section .encadre h3 {
+  margin: 0 0 0.55rem;
+  padding: 0;
+  border-bottom: 0;
+  font-family: var(--ev-font-display);
+  font-size: clamp(1.28rem, 1.1rem + 0.5vw, 1.52rem);
+  font-weight: 600;
+  line-height: var(--ss-leading-heading, 1.16);
+  color: var(--ev-accent-bright);
+  max-inline-size: none;
+}
+
+body.cd-treatise .section .encadre p {
+  margin: 0;
+  line-height: var(--ss-leading, 1.72);
+}
+
+/* Metriques du hero (courtes, jamais justifiees) */
 .pur-metrics {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(min(13rem, 100%), 1fr));
   gap: 0.85rem;
-  margin-block-start: 1.35rem;
+  margin-block-start: 1.4rem;
 }
 
 .pur-metric {
-  padding: 0.9rem 1rem;
+  padding: 0.9rem 1.05rem;
   background: var(--ev-bg-2);
   border: 1px solid var(--ev-border);
   border-inline-start: 3px solid var(--ev-accent);
-  border-radius: var(--ev-radius-sm);
+  border-radius: 0 var(--ev-radius-sm) var(--ev-radius-sm) 0;
 }
 
-.pur-metric__label {
+body.cd-treatise .pur-metric__label {
   margin: 0;
   font-family: var(--ev-font-ui);
   font-size: var(--ev-label-size);
@@ -42,20 +142,20 @@
   color: var(--ev-ink-muted);
 }
 
-.pur-metric__val {
-  margin: 0.2rem 0 0.15rem;
+body.cd-treatise .pur-metric__val {
+  margin: 0.25rem 0 0.2rem;
   font-family: var(--ev-font-display);
-  font-size: clamp(1.25rem, 1.05rem + 0.45vw, 1.5rem);
+  font-size: clamp(1.28rem, 1.08rem + 0.45vw, 1.55rem);
   font-weight: 700;
-  line-height: 1.15;
+  line-height: var(--ss-leading-heading, 1.16);
   color: var(--ev-amber);
 }
 
-.pur-metric__sub {
+body.cd-treatise .pur-metric__sub {
   margin: 0;
   font-family: var(--ev-font-ui);
-  font-size: 0.875rem;
-  line-height: 1.4;
+  font-size: max(0.875rem, 0.72em);
+  line-height: 1.45;
   color: var(--ev-ink-soft);
 }
 
@@ -63,25 +163,27 @@
   display: flex;
   flex-wrap: wrap;
   gap: 0.65rem;
-  margin-block-start: 1.25rem;
+  margin-block-start: 1.35rem;
 }
 
-/* Grilles de cartes */
+/* Cartes editoriales en pile a mesure optimale (~60-66ch, zero rivieres) */
 .pur-grid-3 {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(17.5rem, 100%), 1fr));
-  gap: 1rem;
-  margin-block: 1.2rem;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1.05rem;
+  margin-block: 1.4rem var(--ss-block-gap, 1.65rem);
+  max-inline-size: var(--ev-measure, min(66ch, 46rem));
 }
 
 .pur-card {
   display: flex;
   flex-direction: column;
-  gap: 0.55rem;
-  padding: 1.15rem 1.2rem;
+  gap: 0.6rem;
+  padding: 1.2rem 1.4rem;
   background: var(--ev-bg-1);
   border: 1px solid var(--ev-border);
   border-radius: var(--ev-radius);
+  container-type: inline-size;
 }
 
 .pur-card--accent {
@@ -93,18 +195,29 @@
 .pur-card--guard {
   background: var(--ev-bg-quote);
   border-color: var(--ev-border-ui);
+  border-inline-start: 4px solid var(--ev-accent);
+  border-start-start-radius: 0;
+  border-end-start-radius: 0;
 }
 
-.pur-card h3,
-.pur-card h4 {
+body.cd-treatise .section .pur-card h3,
+body.cd-treatise .section .pur-card h4 {
   margin: 0;
+  padding: 0;
+  border-bottom: 0;
   max-inline-size: none;
+  font-family: var(--ev-font-display);
+  font-size: clamp(1.28rem, 1.1rem + 0.45vw, 1.52rem);
+  font-weight: 600;
+  line-height: var(--ss-leading-heading, 1.16);
   color: var(--ev-ink-strong);
 }
 
-.pur-card p {
+body.cd-treatise .section .pur-card p {
   margin: 0;
   max-inline-size: none;
+  font-size: max(0.98rem, 0.94em);
+  line-height: var(--ss-leading, 1.72);
   color: var(--ev-ink);
 }
 
@@ -114,13 +227,14 @@
   align-items: center;
   gap: 0.35rem;
   align-self: flex-start;
-  padding: 0.2rem 0.6rem;
+  padding: 0.22rem 0.68rem;
   border-radius: 999px;
   font-family: var(--ev-font-ui);
   font-size: var(--ev-label-size);
   font-weight: 600;
   letter-spacing: 0.05em;
   text-transform: uppercase;
+  line-height: 1.3;
   border: 1px solid var(--ev-border-ui);
   background: var(--ev-bg-tint);
   color: var(--ev-amber);
@@ -156,7 +270,7 @@
   flex-wrap: wrap;
   align-items: center;
   gap: 0.5rem;
-  margin-block: 1rem 1.2rem;
+  margin-block: 1.1rem 1.3rem;
 }
 
 .pur-filter-label {
@@ -204,9 +318,10 @@
   outline-offset: 2px;
 }
 
-/* Tableaux accessibles MWG */
+/* Tableaux accessibles MWG (compatibles Nuit / Parchemin / Clair & A-/A/A+) */
 .pur-table-wrap {
-  margin-block: 1rem 1.35rem;
+  container-type: inline-size;
+  margin-block: 1.15rem var(--ss-block-gap, 1.65rem);
   overflow-x: auto;
   border: 1px solid var(--ev-border);
   border-radius: var(--ev-radius);
@@ -217,24 +332,25 @@
   width: 100%;
   border-collapse: collapse;
   font-family: var(--ev-font-ui);
-  font-size: 0.94rem;
-  line-height: 1.5;
+  font-size: max(0.92rem, 0.82em);
+  line-height: var(--ss-leading-tight, 1.58);
   color: var(--ev-ink);
 }
 
 .pur-table caption {
-  padding: 0.75rem 1rem;
+  padding: 0.8rem 1.05rem;
   text-align: start;
   font-family: var(--ev-font-display);
-  font-size: 1.15rem;
+  font-size: 1.18rem;
   font-weight: 600;
+  line-height: 1.25;
   color: var(--ev-amber);
   background: var(--ev-bg-2);
   border-bottom: 1px solid var(--ev-border);
 }
 
 .pur-table thead th {
-  padding: 0.7rem 0.85rem;
+  padding: 0.75rem 0.9rem;
   text-align: start;
   font-size: var(--ev-label-size);
   letter-spacing: 0.06em;
@@ -246,7 +362,7 @@
 
 .pur-table tbody th[scope="row"],
 .pur-table tbody td {
-  padding: 0.75rem 0.85rem;
+  padding: 0.85rem 0.9rem;
   vertical-align: top;
   border-bottom: 1px solid var(--ev-border);
 }
@@ -257,13 +373,60 @@
   color: var(--ev-ink-strong);
 }
 
+.pur-table tbody th[scope="row"] small {
+  font-weight: 500;
+  color: var(--ev-ink-muted);
+}
+
 .pur-table tbody tr:nth-child(even) {
-  background: rgb(242 118 54 / 0.04);
+  background: var(--ev-bg-tint);
+}
+
+.pur-table tbody tr:hover {
+  background: var(--ev-bg-2);
+}
+
+.pur-table tbody tr:last-child th[scope="row"],
+.pur-table tbody tr:last-child td {
+  border-bottom: 0;
+}
+
+/* Proportions de colonnes & typographie specifique par colonne */
+#tbl-corpus thead th:nth-child(1) { width: 17%; }
+#tbl-corpus thead th:nth-child(2) { width: 35%; }
+#tbl-corpus thead th:nth-child(3) { width: 28%; }
+#tbl-corpus thead th:nth-child(4) { width: 20%; }
+
+body.cd-treatise #tbl-corpus tbody td[data-label="Écrits prioritaires"] {
+  text-align: start;
+  -webkit-hyphens: auto;
+  hyphens: auto;
+  overflow-wrap: break-word;
+}
+
+body.cd-treatise #tbl-corpus tbody td[data-label="Édition & vigilance"] {
+  text-align: start;
+  -webkit-hyphens: none;
+  hyphens: none;
+}
+
+#cadence .pur-table thead th:nth-child(1) { width: 25%; }
+#cadence .pur-table thead th:nth-child(2) { width: 11%; }
+#cadence .pur-table thead th:nth-child(3) { width: 13%; }
+#cadence .pur-table thead th:nth-child(4) { width: 51%; }
+
+body.cd-treatise #cadence .pur-table tbody td[data-label="Par jour"],
+body.cd-treatise #cadence .pur-table tbody td[data-label="Par semaine"] {
+  text-align: start;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+  -webkit-hyphens: none;
+  hyphens: none;
 }
 
 .pur-table tfoot th,
 .pur-table tfoot td {
-  padding: 0.8rem 0.85rem;
+  padding: 0.8rem 0.9rem;
   font-weight: 700;
   background: var(--ev-bg-quote);
   color: var(--ev-ink-strong);
@@ -281,11 +444,12 @@
   display: none !important;
 }
 
-/* Accordeons details natifs */
+/* Accordeons details natifs (bibliographie Logos) */
 .pur-details {
-  margin-block: 0.85rem;
+  margin-block: 1.1rem var(--ss-block-gap, 1.65rem);
+  max-inline-size: var(--ss-measure-wide, min(74ch, 50rem));
   border: 1px solid var(--ev-border);
-  border-radius: var(--ev-radius-sm);
+  border-radius: var(--ev-radius);
   background: var(--ev-bg-1);
 }
 
@@ -295,10 +459,11 @@
   justify-content: space-between;
   gap: 0.75rem;
   min-block-size: var(--ev-target);
-  padding: 0.65rem 1rem;
+  padding: 0.7rem 1.1rem;
   font-family: var(--ev-font-ui);
-  font-size: 0.95rem;
+  font-size: 0.96rem;
   font-weight: 600;
+  line-height: 1.35;
   color: var(--ev-ink-strong);
   cursor: pointer;
   list-style: none;
@@ -322,29 +487,54 @@
 
 .pur-details[open] summary {
   border-bottom: 1px solid var(--ev-border);
+  border-radius: var(--ev-radius) var(--ev-radius) 0 0;
   background: var(--ev-bg-2);
 }
 
 .pur-details__body {
-  padding: 0.9rem 1.05rem;
+  padding: 1.05rem 1.3rem 1.2rem;
 }
 
 .pur-details__body ul {
   margin: 0;
-  padding-inline-start: 1.25rem;
+  padding-inline-start: 1.3rem;
+  max-inline-size: var(--ev-measure, min(66ch, 46rem));
 }
 
-.pur-details__body li {
-  margin-block: 0.4rem;
+body.cd-treatise .section .pur-details__body li {
+  margin-block: 0 0.75rem;
+  font-size: max(0.96rem, 0.92em);
+  line-height: var(--ss-leading, 1.72);
+  color: var(--ev-ink);
+}
+
+body.cd-treatise .section .pur-details__body li:last-child {
+  margin-block-end: 0;
+}
+
+body.cd-treatise .section .pur-details__body li::marker {
+  color: var(--ev-accent);
 }
 
 /* Simulateur de cadence */
 .pur-sim {
-  padding: 1.15rem 1.25rem;
-  margin-block: 1.25rem;
+  padding: 1.25rem 1.35rem;
+  margin-block: 1.35rem var(--ss-block-gap, 1.65rem);
   background: var(--ev-bg-1);
   border: 1px solid var(--ev-border-ui);
   border-radius: var(--ev-radius);
+}
+
+body.cd-treatise .section .pur-sim h3 {
+  margin: 0 0 0.95rem;
+  padding: 0;
+  border-bottom: 0;
+  max-inline-size: none;
+  font-family: var(--ev-font-display);
+  font-size: clamp(1.32rem, 1.12rem + 0.5vw, 1.58rem);
+  font-weight: 600;
+  line-height: var(--ss-leading-heading, 1.16);
+  color: var(--ev-ink-strong);
 }
 
 .pur-sim__control {
@@ -352,7 +542,7 @@
   flex-wrap: wrap;
   align-items: center;
   gap: 0.85rem;
-  margin-block-end: 1rem;
+  margin-block-end: 1.05rem;
 }
 
 .pur-sim__label {
@@ -384,11 +574,11 @@
 .pur-sim__out {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(min(12rem, 100%), 1fr));
-  gap: 0.75rem;
+  gap: 0.8rem;
 }
 
 .pur-sim__kpi {
-  padding: 0.75rem 0.9rem;
+  padding: 0.8rem 0.95rem;
   background: var(--ev-bg-2);
   border: 1px solid var(--ev-border);
   border-radius: var(--ev-radius-sm);
@@ -403,16 +593,17 @@
 
 .pur-sim__kpi strong {
   display: block;
-  margin-block-start: 0.15rem;
+  margin-block-start: 0.2rem;
   font-family: var(--ev-font-display);
   font-size: 1.35rem;
+  line-height: 1.2;
   color: var(--ev-amber);
 }
 
 /* Cockpit de suivi de progression (localStorage) */
 .pur-cockpit {
-  padding: 1.2rem 1.25rem;
-  margin-block: 1.1rem 1.5rem;
+  padding: 1.25rem 1.35rem;
+  margin-block: 1.15rem var(--ss-block-gap, 1.65rem);
   background: var(--ev-bg-1);
   border: 1px solid var(--ev-border-ui);
   border-inline-start: 4px solid var(--ev-accent);
@@ -425,14 +616,18 @@
   align-items: center;
   justify-content: space-between;
   gap: 0.75rem;
-  margin-block-end: 0.9rem;
+  margin-block-end: 1rem;
 }
 
-.pur-cockpit__title {
+body.cd-treatise .section .pur-cockpit__title {
   margin: 0;
+  padding: 0;
+  border-bottom: 0;
+  max-inline-size: none;
   font-family: var(--ev-font-display);
-  font-size: 1.45rem;
+  font-size: clamp(1.32rem, 1.12rem + 0.5vw, 1.56rem);
   font-weight: 700;
+  line-height: var(--ss-leading-heading, 1.16);
   color: var(--ev-ink-strong);
 }
 
@@ -446,11 +641,11 @@
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(min(13rem, 100%), 1fr));
   gap: 0.85rem;
-  margin-block-end: 1rem;
+  margin-block-end: 1.05rem;
 }
 
 .pur-prog-item {
-  padding: 0.7rem 0.85rem;
+  padding: 0.75rem 0.9rem;
   background: var(--ev-bg-2);
   border: 1px solid var(--ev-border);
   border-radius: var(--ev-radius-sm);
@@ -463,7 +658,7 @@
   font-family: var(--ev-font-ui);
   font-size: var(--ev-label-size);
   color: var(--ev-ink-soft);
-  margin-block-end: 0.4rem;
+  margin-block-end: 0.45rem;
 }
 
 .pur-prog-item__row strong {
@@ -494,21 +689,22 @@
   align-items: center;
   justify-content: space-between;
   gap: 0.85rem;
-  padding: 0.85rem 1rem;
+  padding: 0.9rem 1.05rem;
   background: var(--ev-bg-quote);
   border: 1px solid var(--ev-border-ui);
   border-radius: var(--ev-radius-sm);
 }
 
 .pur-ps119__info {
-  flex: 1 1 16rem;
+  flex: 1 1 18rem;
 }
 
-.pur-ps119__info p {
+body.cd-treatise .section .pur-ps119__info p {
   margin: 0;
-  max-inline-size: none;
+  max-inline-size: var(--ev-measure, min(66ch, 46rem));
   font-family: var(--ev-font-ui);
-  font-size: 0.92rem;
+  font-size: max(0.92rem, 0.84em);
+  line-height: var(--ss-leading-tight, 1.58);
   color: var(--ev-ink);
 }
 
@@ -552,23 +748,25 @@
   color: var(--ev-on-deep);
 }
 
-/* Blocs d'annee, phases et modules */
+/* Blocs d'annee, phases et modules (lecture sequentielle a mesure confortable) */
 .pur-year {
-  margin-block: 1.6rem;
+  margin-block: 2rem;
 }
 
-.pur-year__title {
-  margin: 0 0 0.85rem;
-  padding-block-end: 0.45rem;
+body.cd-treatise .section .pur-year__title {
+  margin: 0 0 1.05rem;
+  padding-block-end: 0.5rem;
   border-bottom: 2px solid var(--ev-accent);
   font-family: var(--ev-font-display);
-  font-size: clamp(1.45rem, 1.2rem + 0.8vw, 1.9rem);
+  font-size: clamp(1.48rem, 1.22rem + 0.8vw, 1.92rem);
+  font-weight: 600;
+  line-height: var(--ss-leading-heading, 1.16);
   color: var(--ev-amber);
   max-inline-size: none;
 }
 
 .pur-phase {
-  margin-block: 1.15rem;
+  margin-block: 1.35rem;
   border: 1px solid var(--ev-border);
   border-radius: var(--ev-radius);
   overflow: hidden;
@@ -578,48 +776,55 @@
 .pur-phase__head {
   display: flex;
   flex-wrap: wrap;
-  align-items: center;
+  align-items: baseline;
   justify-content: space-between;
-  gap: 0.5rem;
-  padding: 0.8rem 1.05rem;
+  gap: 0.45rem 1rem;
+  padding: 0.9rem 1.2rem;
   background: var(--ev-bg-2);
   border-bottom: 1px solid var(--ev-border);
 }
 
-.pur-phase__head h4 {
+body.cd-treatise .section .pur-phase__head h4 {
   margin: 0;
+  padding: 0;
+  border-bottom: 0;
   max-inline-size: none;
   font-family: var(--ev-font-display);
-  font-size: 1.22rem;
+  font-size: clamp(1.22rem, 1.06rem + 0.4vw, 1.42rem);
+  font-weight: 600;
+  line-height: 1.22;
   color: var(--ev-ink-strong);
 }
 
 .pur-phase__meta {
   font-family: var(--ev-font-mono);
-  font-size: 0.82rem;
+  font-size: max(0.84rem, 0.72em);
   color: var(--ev-amber);
 }
 
 .pur-modules {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(18.5rem, 100%), 1fr));
-  gap: 0.9rem;
-  padding: 1rem;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 0.95rem;
+  padding: 1.1rem 1.2rem;
 }
 
 .pur-mod {
   display: flex;
   flex-direction: column;
-  gap: 0.55rem;
-  padding: 0.95rem 1rem;
+  gap: 0.5rem;
+  padding: 1.05rem 1.2rem;
   background: var(--ev-bg);
   border: 1px solid var(--ev-border);
-  border-radius: var(--ev-radius-sm);
+  border-inline-start: 3px solid var(--ev-border-ui);
+  border-radius: 0 var(--ev-radius-sm) var(--ev-radius-sm) 0;
   transition: border-color 140ms ease, background-color 140ms ease;
+  container-type: inline-size;
 }
 
 .pur-mod.is-done {
   border-color: var(--ev-accent);
+  border-inline-start-color: var(--ev-accent);
   background: var(--ev-bg-quote);
 }
 
@@ -630,9 +835,9 @@
   min-block-size: var(--ev-target);
   cursor: pointer;
   font-family: var(--ev-font-ui);
-  font-size: 0.96rem;
+  font-size: max(0.98rem, 0.88em);
   font-weight: 700;
-  line-height: 1.35;
+  line-height: 1.38;
   color: var(--ev-ink-strong);
 }
 
@@ -645,85 +850,102 @@
   cursor: pointer;
 }
 
-.pur-mod__meta {
+body.cd-treatise .section .pur-mod__meta {
   margin: 0;
+  max-inline-size: none;
   font-family: var(--ev-font-mono);
-  font-size: 0.8rem;
+  font-size: max(0.84rem, 0.72em);
+  line-height: 1.4;
   color: var(--ev-accent-bright);
 }
 
-.pur-mod__desc {
-  margin: 0;
-  font-size: 0.94rem;
-  line-height: 1.55;
+body.cd-treatise .section .pur-mod__desc {
+  margin: 0.1rem 0 0;
+  max-inline-size: var(--ev-measure, min(66ch, 46rem));
+  font-size: max(0.96rem, 0.9em);
+  line-height: var(--ss-leading-tight, 1.62);
   color: var(--ev-ink);
-  max-inline-size: none;
 }
 
 .pur-links {
   display: flex;
   flex-wrap: wrap;
-  gap: 0.4rem;
+  gap: 0.45rem;
   margin-block-start: auto;
-  padding-block-start: 0.35rem;
+  padding-block-start: 0.45rem;
 }
 
-.pur-pill-link {
+body.cd-treatise main .pur-pill-link {
   display: inline-flex;
   align-items: center;
-  min-block-size: 2.25rem;
-  padding: 0.2rem 0.65rem;
+  min-block-size: 2.35rem;
+  padding: 0.25rem 0.75rem;
   border-radius: 999px;
   border: 1px solid var(--ev-border-ui);
   background: var(--ev-bg-2);
   color: var(--ev-amber);
   font-family: var(--ev-font-ui);
-  font-size: 0.82rem;
+  font-size: 0.85rem;
+  line-height: 1.3;
   text-decoration: none;
 }
 
-.pur-pill-link:hover {
+body.cd-treatise main .pur-pill-link:hover {
   background: var(--ev-accent-deep);
   border-color: var(--ev-accent);
   color: var(--ev-on-deep);
+  text-decoration: none;
 }
 
-.pur-phase__thread {
-  padding: 0.65rem 1.05rem;
+body.cd-treatise .section .pur-phase__thread {
+  padding: 0.8rem 1.2rem;
   border-top: 1px solid var(--ev-border);
   background: var(--ev-bg-2);
   font-family: var(--ev-font-ui);
-  font-size: 0.88rem;
+  font-size: max(0.9rem, 0.82em);
+  line-height: var(--ss-leading-tight, 1.58);
   color: var(--ev-ink-soft);
 }
 
-/* Livrables EBC */
+body.cd-treatise .section .pur-phase__thread p {
+  margin: 0;
+  max-inline-size: var(--ev-measure, min(66ch, 46rem));
+}
+
+/* Livrables EBC (grille 2 colonnes equilibrees sur bureau, 1 colonne sur tablette/mobile) */
 .pur-deliverables {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(21rem, 100%), 1fr));
-  gap: 0.9rem;
-  margin-block: 1rem 1.5rem;
+  grid-template-columns: repeat(auto-fit, minmax(min(24rem, 100%), 1fr));
+  gap: 1.05rem;
+  margin-block: 1.2rem var(--ss-block-gap, 1.65rem);
 }
 
 .pur-deliv {
   display: flex;
   flex-direction: column;
-  gap: 0.45rem;
-  padding: 1rem;
+  gap: 0.55rem;
+  padding: 1.15rem 1.25rem;
   background: var(--ev-bg-1);
   border: 1px solid var(--ev-border);
-  border-radius: var(--ev-radius);
+  border-inline-start: 4px solid var(--ev-border-ui);
+  border-radius: 0 var(--ev-radius) var(--ev-radius) 0;
+  container-type: inline-size;
 }
 
 .pur-deliv.is-done {
   border-color: var(--ev-accent);
+  border-inline-start-color: var(--ev-accent);
   background: var(--ev-bg-quote);
 }
 
-.pur-deliv__fmt {
-  margin: 0;
+body.cd-treatise .section .pur-deliv__fmt {
+  margin: auto 0 0;
+  padding-block-start: 0.45rem;
+  border-top: 1px solid var(--ev-border);
+  max-inline-size: none;
   font-family: var(--ev-font-ui);
-  font-size: 0.85rem;
+  font-size: max(0.875rem, 0.78em);
+  line-height: 1.48;
   color: var(--ev-ink-muted);
 }
 
@@ -783,8 +1005,59 @@
   clip-path: inset(50%);
 }
 
-/* Mode tableaux empiles sur petit ecran (MWG responsive-table) */
-@media (max-width: 46rem) {
+/* Anti-rivieres : bascule douce en ferre a gauche sur cartes etroites, smartphone <= 480px ou A+ mobile */
+@container (inline-size < 28rem) {
+  body.cd-treatise .section .pur-card p {
+    text-align: start;
+    text-justify: auto;
+  }
+}
+
+@container (inline-size < 24rem) {
+  body.cd-treatise .section .pur-mod__desc {
+    text-align: start;
+    text-justify: auto;
+  }
+}
+
+@media screen and (max-width: 30rem) {
+  body.cd-treatise main > article.section > p,
+  body.cd-treatise .section .encadre p,
+  body.cd-treatise .section .pur-card p,
+  body.cd-treatise .section .pur-details__body li,
+  body.cd-treatise .section .pur-mod__desc,
+  body.cd-treatise .section .pur-phase__thread p,
+  body.cd-treatise .section .pur-ps119__info p,
+  body.cd-treatise .ev-dialog__body p,
+  body.cd-treatise #tbl-corpus tbody td[data-label="Articulation"],
+  body.cd-treatise #cadence .pur-table tbody td[data-label="Contenu"] {
+    text-align: start;
+    text-justify: auto;
+  }
+}
+
+@media screen and (max-width: 34rem) {
+  html[data-ss-size="lg"] body.cd-treatise main > article.section > p,
+  html[data-ss-size="lg"] body.cd-treatise .section .encadre p,
+  html[data-ss-size="lg"] body.cd-treatise .section .pur-card p,
+  html[data-ss-size="lg"] body.cd-treatise .section .pur-details__body li,
+  html[data-ss-size="lg"] body.cd-treatise .section .pur-mod__desc,
+  html[data-ss-size="lg"] body.cd-treatise .section .pur-phase__thread p,
+  html[data-ss-size="lg"] body.cd-treatise .section .pur-ps119__info p,
+  html[data-ss-size="lg"] body.cd-treatise .ev-dialog__body p,
+  html[data-ss-size="lg"] body.cd-treatise #tbl-corpus tbody td[data-label="Articulation"],
+  html[data-ss-size="lg"] body.cd-treatise #cadence .pur-table tbody td[data-label="Contenu"] {
+    text-align: start;
+    text-justify: auto;
+  }
+}
+
+/* Mode tableaux empiles sur conteneur etroit / tablette / mobile (MWG @container) */
+@container (inline-size < 48rem) {
+  .pur-table caption {
+    border-bottom: 1px solid var(--ev-border);
+    margin-block-end: 0.75rem;
+  }
   .pur-table thead {
     display: none;
   }
@@ -799,21 +1072,51 @@
   }
   .pur-table tbody tr,
   .pur-table tfoot tr {
-    padding: 0.65rem 0.8rem;
-    border-bottom: 2px solid var(--ev-border-ui);
+    width: auto;
+    margin: 0.75rem;
+    padding: 0.85rem 1rem;
+    border: 1px solid var(--ev-border);
+    border-inline-start: 3px solid var(--ev-accent);
+    border-radius: 0 var(--ev-radius-sm) var(--ev-radius-sm) 0;
+    background: var(--ev-bg-2);
   }
-  .pur-table tbody th[scope="row"],
+  .pur-table tbody tr:nth-child(even) {
+    background: var(--ev-bg-2);
+  }
+  .pur-table tbody th[scope="row"] {
+    padding: 0 0 0.5rem;
+    margin-block-end: 0.45rem;
+    border-bottom: 1px solid var(--ev-border);
+    color: var(--ev-accent-bright);
+  }
   .pur-table tbody td,
   .pur-table tfoot th,
   .pur-table tfoot td {
-    padding: 0.35rem 0;
+    padding: 0.4rem 0;
     border-bottom: 0;
-    text-align: start;
+  }
+  .pur-table tbody td + td {
+    margin-block-start: 0.35rem;
+    padding-block-start: 0.5rem;
+    border-top: 1px solid var(--ev-border);
   }
   .pur-table td[data-label]::before {
-    content: attr(data-label) " : ";
+    content: attr(data-label);
+    display: block;
+    margin-block-end: 0.2rem;
+    font-family: var(--ev-font-ui);
+    font-size: var(--ev-label-size);
     font-weight: 700;
-    color: var(--ev-amber);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--ev-accent);
+    text-align: start;
+    -webkit-hyphens: none;
+    hyphens: none;
+  }
+  body.cd-treatise #cadence .pur-table tbody td[data-label="Par jour"],
+  body.cd-treatise #cadence .pur-table tbody td[data-label="Par semaine"] {
+    white-space: normal;
   }
 }
 
@@ -823,10 +1126,11 @@
   .pur-metric,
   .pur-phase,
   .pur-mod,
+  .pur-deliv,
   .pur-cockpit,
   .pur-chip,
   .pur-badge,
-  .pur-pill-link {
+  body.cd-treatise main .pur-pill-link {
     border: 1px solid CanvasText;
     background: Canvas;
     color: CanvasText;
@@ -843,6 +1147,12 @@
   @page {
     size: letter portrait;
     margin: 14mm;
+  }
+  .pur-card,
+  .pur-mod,
+  .pur-deliv,
+  .pur-table-wrap {
+    container-type: normal !important;
   }
   .no-print,
   .ss-bar,
@@ -868,6 +1178,7 @@
   .pur-table-wrap,
   .pur-table caption,
   .pur-table thead th,
+  .pur-table tbody tr,
   .pur-table tfoot th,
   .pur-table tfoot td {
     background: #ffffff !important;
@@ -876,9 +1187,9 @@
     box-shadow: none !important;
   }
   .pur-badge,
-  .pur-pill-link,
-  .pur-metric__val,
-  .pur-year__title {
+  body.cd-treatise main .pur-pill-link,
+  body.cd-treatise .pur-metric__val,
+  body.cd-treatise .section .pur-year__title {
     color: #000000 !important;
     background: #ffffff !important;
   }
@@ -888,11 +1199,19 @@
   .pur-deliv {
     break-inside: avoid;
   }
+  .pur-grid-3,
+  .pur-details {
+    max-inline-size: 100% !important;
+  }
   table {
     font-size: 8.5pt !important;
   }
   tr {
     break-inside: avoid;
+  }
+  p, li {
+    orphans: 3;
+    widows: 3;
   }
 }
 </style>
@@ -1399,7 +1718,7 @@
             </div>
           </div>
         </div>
-        <div class="pur-phase__thread"><strong>Fil rouge Phase 1 :</strong> Manton, <i lang="en">Works, vol. 6</i> (<em>Psaume 119</em>, sermons 1–32).</div>
+        <div class="pur-phase__thread"><p><strong>Fil rouge Phase 1 :</strong> Manton, <i lang="en">Works, vol. 6</i> (<em>Psaume 119</em>, sermons 1–32).</p></div>
       </section>
 
       <section class="pur-phase" aria-labelledby="ph2-titre">
@@ -1445,7 +1764,7 @@
             </div>
           </div>
         </div>
-        <div class="pur-phase__thread"><strong>Fil rouge Phase 2 :</strong> Manton, <i lang="en">Works, vol. 6</i> (<em>Psaume 119</em>, sermons 33–64).</div>
+        <div class="pur-phase__thread"><p><strong>Fil rouge Phase 2 :</strong> Manton, <i lang="en">Works, vol. 6</i> (<em>Psaume 119</em>, sermons 33–64).</p></div>
       </section>
     </div>
 
@@ -1496,7 +1815,7 @@
             </div>
           </div>
         </div>
-        <div class="pur-phase__thread"><strong>Fil rouge Phase 3 :</strong> Manton, <i lang="en">Works, vol. 6–7</i> (<em>Psaume 119</em>, sermons 65–96).</div>
+        <div class="pur-phase__thread"><p><strong>Fil rouge Phase 3 :</strong> Manton, <i lang="en">Works, vol. 6–7</i> (<em>Psaume 119</em>, sermons 65–96).</p></div>
       </section>
 
       <section class="pur-phase" aria-labelledby="ph4-titre">
@@ -1543,7 +1862,7 @@
             </div>
           </div>
         </div>
-        <div class="pur-phase__thread"><strong>Fil rouge Phase 4 :</strong> Manton, <i lang="en">Works, vol. 7</i> (<em>Psaume 119</em>, sermons 97–128).</div>
+        <div class="pur-phase__thread"><p><strong>Fil rouge Phase 4 :</strong> Manton, <i lang="en">Works, vol. 7</i> (<em>Psaume 119</em>, sermons 97–128).</p></div>
       </section>
     </div>
 
@@ -1594,7 +1913,7 @@
             </div>
           </div>
         </div>
-        <div class="pur-phase__thread"><strong>Fil rouge Phase 5 :</strong> Manton, <i lang="en">Works, vol. 7–8</i> (<em>Psaume 119</em>, sermons 129–160).</div>
+        <div class="pur-phase__thread"><p><strong>Fil rouge Phase 5 :</strong> Manton, <i lang="en">Works, vol. 7–8</i> (<em>Psaume 119</em>, sermons 129–160).</p></div>
       </section>
 
       <section class="pur-phase" aria-labelledby="ph6-titre">
@@ -1640,7 +1959,7 @@
             </div>
           </div>
         </div>
-        <div class="pur-phase__thread"><strong>Fil rouge Phase 6 (clôture) :</strong> Manton, <i lang="en">Works, vol. 8</i> (<em>Psaume 119</em>, sermons 161–190), en parallèle avec <a href="../../19%20-%20Psaume%20119/00%20-%20Introduction/index.html">Coram Deo · Psaume 119</a>.</div>
+        <div class="pur-phase__thread"><p><strong>Fil rouge Phase 6 (clôture) :</strong> Manton, <i lang="en">Works, vol. 8</i> (<em>Psaume 119</em>, sermons 161–190), en parallèle avec <a href="../../19%20-%20Psaume%20119/00%20-%20Introduction/index.html">Coram Deo · Psaume 119</a>.</p></div>
       </section>
     </div>
   </article>

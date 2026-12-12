@@ -21,6 +21,16 @@
   --ss-texte: "EB Garamond", Georgia, "Times New Roman", serif;
   --ss-max: 84rem;
   --ss-gout: clamp(.85rem, 3.5vw, 2.2rem);
+
+  /* Jetons typographiques de lecture longue (partages Sola Scriptura) */
+  --ss-measure: min(66ch, 46rem);
+  --ss-measure-wide: min(74ch, 50rem);
+  --ss-leading: 1.72;
+  --ss-leading-tight: 1.58;
+  --ss-leading-heading: 1.16;
+  --ss-para-gap: 1.25em;
+  --ss-block-gap: 1.65rem;
+  --ss-section-gap: clamp(2.2rem, 4.8vw, 3.5rem);
 }
 
 html {
@@ -842,7 +852,7 @@ body:not(.recherche) main > article.section > .sommaire,
 body:not(.recherche) main > article.section > .liste,
 body:not(.recherche) main > article.section > blockquote,
 body:not(.recherche) main > article.section > .encadre {
-  max-width: 46rem;
+  max-width: var(--ss-measure);
   margin-left: auto;
   margin-right: auto;
 }
@@ -1009,78 +1019,157 @@ body:not(.recherche) main > article.section .sec-head {
   }
 }
 
-/* 8. Justification globale du texte (bureau, mobile, themes et impression) */
-main .lead,
-main .grille--apparat .lead,
-main .critique .lead,
-main .note,
-main .section > p,
-main .section .body p,
-main .points li,
-main .questions li,
-main .liste li,
-main blockquote,
-main blockquote.vers,
-main blockquote.citation,
-.hero__verset blockquote,
-.hero__verset blockquote p,
-.tete__verset blockquote,
-.tete__verset blockquote p,
-.pole-tete__sous,
-.verse__text,
-.verset blockquote,
-.verset blockquote p,
-.benediction .verset blockquote,
-.benediction .verset p,
-.maitre__texte,
-.carte__texte,
-.carte__question,
-.carte__duree,
-.livre__theme,
-.bloc__intro,
-.e-meta,
-.e-note,
-.recherche__statut,
-.semaine__idee,
-.question,
-.idee,
-.mv__lib,
-.etape__nom,
-.s-phrase,
-.transition__texte,
-.transition > p:not(.etiquette),
-.repli__note,
-.renvoi__desc,
-.theme__part p:not(.theme__label),
-.sources__corps p,
-.mot__sens,
-.mot__champ,
-main .rangs dd,
-main .temoins li,
-main .encadre p:not(.marge__titre),
-main .section .plan .plan__titre,
-main .section .plan .plan__marqueur,
-main .observations dd,
-.tableau tbody tr:not(.t-sect) td,
-.mots tbody td.col-sens,
-.mots tbody td.col-sens + td,
-#mots-cles .mots tbody td.col-sens,
-#mots-cles .mots tbody td:nth-of-type(2) {
-  text-align: justify;
-  text-justify: inter-word;
-  -webkit-hyphens: auto;
-  hyphens: auto;
-  overflow-wrap: break-word;
+/* 8. Justification globale du texte de prose (>= 481 px / tablette, bureau, themes et impression) */
+@media (min-width: 30.01rem), print {
+  main .lead,
+  main .grille--apparat .lead,
+  main .critique .lead,
+  main .note,
+  main .section > p:where(:not(.kicker, .ref, .etiquette, .p-cle, .mots-legende)),
+  main .section .body p:where(:not(.p-cle)),
+  main .points li,
+  main .questions li,
+  main .liste li,
+  main blockquote,
+  main blockquote.vers,
+  main blockquote.citation,
+  .hero__verset blockquote,
+  .hero__verset blockquote p,
+  .tete__verset blockquote,
+  .tete__verset blockquote p,
+  .ev-passage__flow,
+  .ev-passage__v,
+  .pole-tete__sous,
+  .verset blockquote,
+  .verset blockquote p,
+  .benediction .verset blockquote,
+  .benediction .verset p,
+  .maitre__texte,
+  .carte__texte,
+  .carte__question,
+  .carte__duree,
+  .bloc__intro,
+  .e-note,
+  .recherche__statut,
+  .semaine__idee,
+  .question,
+  .idee,
+  .mv__lib,
+  .s-phrase,
+  .transition__texte,
+  .transition > p:where(:not(.etiquette)),
+  .repli__note,
+  .renvoi__desc,
+  .theme__part p:where(:not(.theme__label)),
+  .sources__corps p:where(:not(.mot__label)),
+  .mot__sens,
+  .mot__champ,
+  .mot__lexique,
+  .mot__lecture,
+  .mots-legende,
+  main .rangs dd,
+  main .temoins li,
+  main .encadre p:where(:not(.marge__titre)),
+  main .section .plan .plan__marqueur,
+  main .observations dd,
+  .tableau tbody tr:where(:not(.t-sect)) td,
+  .mots tbody td.col-sens,
+  .mots tbody td.col-sens + td {
+    text-align: justify;
+    text-justify: inter-word;
+    -webkit-hyphens: auto;
+    hyphens: auto;
+    hyphenate-limit-chars: 6 3 2;
+    -webkit-hyphenate-limit-before: 3;
+    -webkit-hyphenate-limit-after: 2;
+    overflow-wrap: break-word;
+    text-wrap: pretty;
+  }
 }
-/* Etiquettes imbriquees dans un paragraphe justifie : restent ferrees a gauche sans cesure */
+/* Titres et sous-titres : equilibres (balance), sans cesure */
+h1, h2, h3, h4, h5, h6,
+.sec-title,
+.intertitre,
+.p-cle,
+.plan__titre,
+.e-serie,
+th {
+  text-wrap: balance;
+  -webkit-hyphens: none;
+  hyphens: none;
+}
+/* Epigraphes courts et phrases d'affiche en grand corps : ferres a gauche sans rivieres */
+.hero__verse,
+.verse__text,
+.tete__phrase,
+.conclusion__phrase {
+  text-align: start;
+  text-justify: auto;
+  -webkit-hyphens: none;
+  hyphens: none;
+  text-wrap: pretty;
+}
+/* Etiquettes imbriquees dans un paragraphe justifie : bloc distinct ferre a gauche sans cesure */
 .e-note .etiquette,
 .s-phrase .etiquette,
 .carte__duree .etiquette,
+.tete__serie .etiquette,
 .mot__label,
 .theme__part p.theme__label {
-  text-align: left;
+  display: block;
+  margin-bottom: .25rem;
+  text-align: start;
   -webkit-hyphens: none;
   hyphens: none;
+}
+/* Garde-fou anti-rivieres : A+ sur petits ecrans (<= 576 px) */
+@media screen and (max-width: 36rem) {
+  html[data-ss-size="lg"] :is(
+    main .lead,
+    main .note,
+    main .section > p,
+    main .section .body p,
+    main .points li,
+    main .questions li,
+    main .liste li,
+    main blockquote,
+    .hero__verset blockquote,
+    .hero__verset blockquote p,
+    .tete__verset blockquote,
+    .tete__verset blockquote p,
+    .ev-passage__flow,
+    .ev-passage__v,
+    .pole-tete__sous,
+    .verset blockquote,
+    .verset blockquote p,
+    .maitre__texte,
+    .carte__texte,
+    .carte__question,
+    .carte__duree,
+    .bloc__intro,
+    .e-note,
+    .recherche__statut,
+    .semaine__idee,
+    .question,
+    .idee,
+    .mv__lib,
+    .s-phrase,
+    .transition__texte,
+    .renvoi__desc,
+    .theme__part p,
+    .sources__corps p,
+    .mot__sens,
+    .mot__champ,
+    .mot__lexique,
+    .mot__lecture,
+    main .rangs dd,
+    main .temoins li,
+    main .encadre p,
+    main .plan__marqueur,
+    main .observations dd
+  ) {
+    text-align: start;
+  }
 }
 @media (max-width: 39.99rem) {
   .section .body p:first-of-type::first-letter {

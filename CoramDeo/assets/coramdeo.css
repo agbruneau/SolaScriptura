@@ -44,13 +44,15 @@ body:is(.cd-treatise, .cd-intro, .cd-pericope) .ev-layout > main {
   max-inline-size: none;
   margin: 0;
   padding: 0;
+  container-type: inline-size;
+  container-name: cd-main;
 }
 
 /* Surcharge propre des largeurs de assets/nav.css L829-851 */
 body:is(.cd-treatise, .cd-intro, .cd-pericope) main > article.section {
   max-inline-size: none;
   margin: 0;
-  padding: clamp(2.1rem, 4.8vw, 3.4rem) 0;
+  padding: var(--ss-section-gap, clamp(2.2rem, 4.8vw, 3.5rem)) 0;
   scroll-margin-top: calc(var(--ev-sticky-h) + 1.15rem);
 }
 
@@ -60,16 +62,16 @@ body:is(.cd-treatise, .cd-intro, .cd-pericope) main > article.section:nth-of-typ
 }
 
 body:is(.cd-treatise, .cd-intro, .cd-pericope) main > article.section > :is(
-  p, .lead, .body, .points, .verses, .liste, blockquote, .encadre, .sommaire, .questions, h3, h4
+  p:not([class^="pur-"]), .lead, .body, .points, .verses, .liste, blockquote, .encadre, .sommaire, .questions, h3:not(.mouvement-titre), h4
 ) {
-  max-inline-size: var(--ev-measure);
+  max-inline-size: var(--ss-measure, var(--ev-measure, min(66ch, 46rem)));
   margin-inline: 0;
 }
 
 body:is(.cd-treatise, .cd-intro, .cd-pericope) main > article.section > .sec-head {
   max-inline-size: none;
-  margin: 0 0 1.65rem;
-  padding-block-end: 0.9rem;
+  margin: 0 0 1.75rem;
+  padding-block-end: 0.95rem;
   border-bottom: 1px solid var(--ev-border);
   text-align: start;
 }
@@ -147,8 +149,8 @@ body:is(.cd-treatise, .cd-intro, .cd-pericope) .hero .ornament {
 }
 
 body:is(.cd-treatise, .cd-intro, .cd-pericope) .hero__verse {
-  margin: 0.9rem 0 0;
-  padding: 0.9rem 1.15rem;
+  margin: 1rem 0 0;
+  padding: 1rem 1.3rem;
   background: var(--ev-bg-quote);
   border: 1px solid var(--ev-border);
   border-inline-start: 3px solid var(--ev-accent);
@@ -156,9 +158,9 @@ body:is(.cd-treatise, .cd-intro, .cd-pericope) .hero__verse {
   font-family: var(--ev-font-display);
   font-style: italic;
   font-size: clamp(1.2rem, 1.04rem + 0.55vw, 1.52rem);
-  line-height: 1.54;
+  line-height: var(--ss-leading-tight, 1.58);
   color: var(--ev-ink-strong);
-  max-inline-size: var(--ev-measure);
+  max-inline-size: var(--ss-measure, var(--ev-measure, min(66ch, 46rem)));
   opacity: 1;
   animation: none;
 }
@@ -222,10 +224,11 @@ body:is(.cd-treatise, .cd-intro, .cd-pericope) .kicker {
 
 body:is(.cd-treatise, .cd-intro, .cd-pericope) .sec-title {
   margin: 0.15rem 0 0;
+  max-inline-size: 30ch;
   font-family: var(--ev-font-display);
   font-weight: 600;
   font-size: clamp(1.85rem, 1.35rem + 1.6vw, 2.6rem);
-  line-height: 1.14;
+  line-height: var(--ss-leading-heading, 1.16);
   color: var(--ev-ink-strong);
 }
 
@@ -235,30 +238,46 @@ body:is(.cd-treatise, .cd-intro, .cd-pericope) .sec-head .sec-title::after {
 
 body:is(.cd-treatise, .cd-intro, .cd-pericope) .ref {
   margin: 0.45rem 0 0;
+  max-inline-size: var(--ss-measure, var(--ev-measure, min(66ch, 46rem)));
   color: var(--ev-ink-muted);
 }
 
 body:is(.cd-treatise, .cd-intro, .cd-pericope) .lead {
-  margin: 0 0 1.5rem;
-  padding: 0.85rem 1.15rem;
+  margin: 0 0 var(--ss-block-gap, 1.65rem);
+  padding: 1rem 1.3rem;
   border-inline-start: 4px solid var(--ev-accent);
   background: var(--ev-bg-1);
   border-radius: 0 var(--ev-radius-sm) var(--ev-radius-sm) 0;
-  font-size: 1.07em;
-  line-height: 1.68;
+  font-size: 1.06em;
+  line-height: 1.66;
   color: var(--ev-ink-strong);
 }
 body:is(.cd-treatise, .cd-intro, .cd-pericope) .lead b {
   color: var(--ev-accent-bright);
 }
 
-body:is(.cd-treatise, .cd-intro, .cd-pericope) .section p {
-  margin: 0 0 1.2rem;
+body:is(.cd-treatise, .cd-intro, .cd-pericope) .section p:not([class^="pur-"]) {
+  margin: 0 0 var(--ss-para-gap, 1.25em);
+  line-height: var(--ss-leading, 1.72);
+}
+body:is(.cd-treatise, .cd-intro, .cd-pericope) .section > p:last-child,
+body:is(.cd-treatise, .cd-intro, .cd-pericope) .section .body > p:last-child {
+  margin-block-end: 0;
 }
 
-/* Reinitialisation alignement a gauche (WCAG 1.4.8) face a nav.css L1012-1075 */
+/* Exposants & numeros de versets : zero perturbation de l'interlignage */
+body:is(.cd-treatise, .cd-intro, .cd-pericope) main sup {
+  position: relative;
+  top: -0.36em;
+  vertical-align: baseline;
+  line-height: 0;
+  font-size: 0.72em;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Justification francaise soignee sur la prose CoramDeo (alignee sur --ss-*) */
 body:is(.cd-treatise, .cd-intro, .cd-pericope) main .lead,
-body:is(.cd-treatise, .cd-intro, .cd-pericope) main .section > p,
+body:is(.cd-treatise, .cd-intro, .cd-pericope) main .section > p:not(.cd-intro-tools__status):not([class^="pur-"]),
 body:is(.cd-treatise, .cd-intro, .cd-pericope) main .section .body p,
 body:is(.cd-treatise, .cd-intro, .cd-pericope) main .points li,
 body:is(.cd-treatise, .cd-intro, .cd-pericope) main .questions li,
@@ -266,20 +285,89 @@ body:is(.cd-treatise, .cd-intro, .cd-pericope) main .liste li,
 body:is(.cd-treatise, .cd-intro, .cd-pericope) main blockquote,
 body:is(.cd-treatise, .cd-intro, .cd-pericope) main blockquote.vers,
 body:is(.cd-treatise, .cd-intro, .cd-pericope) main blockquote.citation,
-body:is(.cd-treatise, .cd-intro, .cd-pericope) .verse__text,
-body:is(.cd-treatise, .cd-intro, .cd-pericope) .semaine__idee,
-body:is(.cd-treatise, .cd-intro, .cd-pericope) .renvoi__desc,
-body:is(.cd-treatise, .cd-intro, .cd-pericope) .theme__part p:not(.theme__label),
 body:is(.cd-treatise, .cd-intro, .cd-pericope) main .encadre p:not(.marge__titre),
-body:is(.cd-treatise, .cd-intro, .cd-pericope) .tableau tbody tr:not(.t-sect) td,
-body.cd-pericope #mots-cles .mots tbody td.col-sens,
-body.cd-pericope #mots-cles .mots tbody td:nth-of-type(2),
-body.cd-pericope .mots tbody td.col-sens,
-body.cd-pericope .mots tbody td.col-sens + td {
+body.cd-intro main .semaine__idee,
+body.cd-pericope main .renvoi__desc,
+body.cd-pericope main .theme__part p:not(.theme__label),
+body.cd-pericope #mots-cles .mots tbody td.col-sens + td {
+  text-align: justify;
+  text-justify: inter-word;
+  -webkit-hyphens: auto;
+  hyphens: auto;
+  hyphenate-limit-chars: 6 3 2;
+  -webkit-hyphenate-limit-before: 3;
+  -webkit-hyphenate-limit-after: 2;
+  overflow-wrap: break-word;
+  text-wrap: pretty;
+}
+
+/* Epigraphes & versets cles en grand italique : ferres a gauche, sans cesure (anti-rivieres) */
+body:is(.cd-treatise, .cd-intro, .cd-pericope) main .hero__verse,
+body:is(.cd-treatise, .cd-intro, .cd-pericope) main .verse__text {
   text-align: start;
   text-justify: auto;
   -webkit-hyphens: none;
   hyphens: none;
+  text-wrap: pretty;
+}
+
+/* Exclusions strictes : titres equilibres sans cesure */
+body:is(.cd-treatise, .cd-intro, .cd-pericope) main :is(
+  h1, h2, h3, h4, .hero__title, .sec-title, .mouvement-titre,
+  .theme__title, .semaine__titre, .renvoi__ref, figcaption
+) {
+  text-align: start;
+  text-wrap: balance;
+  -webkit-hyphens: none;
+  hyphens: none;
+}
+
+/* Exclusions strictes : UI, metadonnees, badges, codes, references courtes */
+body:is(.cd-treatise, .cd-intro, .cd-pericope) :is(
+  .hero__kicker, .hero__ref, .hero__series, .hero__meta,
+  .kicker, .ref, .sec-num, .mouvement-ref,
+  .sommaire li, .sommaire a, .cd-intro-tools__status,
+  .semaine__num, .semaine__ref, .verse__ref, .renvoi__tag,
+  .theme__label, .mot-fr, .mot-gr, .trad, .pill, code, kbd
+) {
+  text-align: start;
+  text-justify: auto;
+  -webkit-hyphens: none;
+  hyphens: none;
+}
+
+/* Tableaux courts / donnees structurees : pas de justification abusive */
+body.cd-treatise .tableau th,
+body.cd-treatise .tableau td {
+  text-align: start;
+  text-justify: auto;
+}
+body.cd-treatise .tableau th,
+body.cd-treatise .tableau tbody td:first-child {
+  -webkit-hyphens: none;
+  hyphens: none;
+}
+body.cd-treatise .tableau tbody td:not(:first-child) {
+  -webkit-hyphens: auto;
+  hyphens: auto;
+  hyphenate-limit-chars: 6 3 2;
+  overflow-wrap: break-word;
+}
+body.cd-pericope #commentateurs .mots :is(th, td),
+body.cd-pericope #mots-cles .mots tbody th[scope="row"],
+body.cd-pericope #mots-cles .mots tbody td:last-child {
+  text-align: start;
+  text-justify: auto;
+  -webkit-hyphens: none;
+  hyphens: none;
+}
+body.cd-pericope #mots-cles .mots tbody td.col-sens {
+  text-align: start;
+  text-justify: auto;
+  -webkit-hyphens: auto;
+  hyphens: auto;
+  hyphenate-limit-chars: 6 3 2;
+  overflow-wrap: break-word;
 }
 
 /* Suppression de la lettrine flottante instable */
@@ -305,24 +393,25 @@ body:is(.cd-treatise, .cd-intro, .cd-pericope) .surligne.italique {
 
 body:is(.cd-treatise, .cd-intro, .cd-pericope) .points {
   list-style: none;
-  margin: 0 0 1.6rem;
+  margin: 0 0 var(--ss-block-gap, 1.65rem);
   padding: 0;
   display: grid;
-  gap: 0.9rem;
+  gap: 1rem;
 }
 body:is(.cd-treatise, .cd-intro, .cd-pericope) .points li {
   position: relative;
-  padding: 0.85rem 1rem 0.85rem 1.85rem;
+  padding: 1rem 1.25rem 1rem 2.1rem;
   border: 1px solid var(--ev-border);
   border-radius: var(--ev-radius-sm);
   background: var(--ev-bg-1);
+  line-height: 1.66;
 }
 body:is(.cd-treatise, .cd-intro, .cd-pericope) .points li::before {
   content: "\25C6";
   content: "\25C6" / "";
   position: absolute;
-  inset-inline-start: 0.7rem;
-  inset-block-start: 1.05rem;
+  inset-inline-start: 0.85rem;
+  inset-block-start: 1.22rem;
   font-size: 0.65em;
   color: var(--ev-accent);
 }
@@ -331,7 +420,12 @@ body:is(.cd-treatise, .cd-intro, .cd-pericope) .points b {
 }
 
 body:is(.cd-treatise, .cd-intro, .cd-pericope) .verses {
-  margin: 0 0 1.6rem;
+  display: grid;
+  gap: 0.95rem;
+  margin: 0 0 var(--ss-block-gap, 1.65rem);
+}
+body:is(.cd-treatise, .cd-intro, .cd-pericope) .verses .verse {
+  margin: 0;
 }
 body:is(.cd-treatise, .cd-intro, .cd-pericope) .verse__text::before {
   content: "\00AB\00A0";
@@ -354,12 +448,15 @@ body.cd-treatise .section h3 {
   font-family: var(--ev-font-display);
   font-weight: 600;
   font-size: clamp(1.55rem, 1.25rem + 1vw, 2.05rem);
-  line-height: 1.18;
+  line-height: var(--ss-leading-heading, 1.16);
   color: var(--ev-accent-bright);
-  margin: 2.2rem 0 0.9rem;
-  padding-block-end: 0.45rem;
+  margin: 2.5rem 0 0.95rem;
+  padding-block-end: 0.5rem;
   border-bottom: 1px solid var(--ev-border);
   scroll-margin-top: calc(var(--ev-sticky-h) + 1.15rem);
+}
+body.cd-treatise .section :is(.sec-head, .sommaire) + h3 {
+  margin-block-start: 1.5rem;
 }
 
 body.cd-treatise .section h4 {
@@ -368,8 +465,11 @@ body.cd-treatise .section h4 {
   font-size: clamp(1.28rem, 1.08rem + 0.6vw, 1.58rem);
   line-height: 1.22;
   color: var(--ev-amber);
-  margin: 1.65rem 0 0.6rem;
+  margin: 1.85rem 0 0.65rem;
   scroll-margin-top: calc(var(--ev-sticky-h) + 1.15rem);
+}
+body.cd-treatise .section h3 + h4 {
+  margin-block-start: 0.9rem;
 }
 
 body.cd-treatise .sommaire {
@@ -410,11 +510,16 @@ body.cd-treatise .sommaire a:is(:target-current, .is-active, [aria-current="loca
 }
 
 body.cd-treatise .liste {
-  margin: 0 0 1.4rem;
+  margin: 0 0 var(--ss-block-gap, 1.65rem);
   padding-inline-start: 1.5rem;
+  line-height: var(--ss-leading, 1.72);
 }
 body.cd-treatise .liste li {
-  margin-block-end: 0.55rem;
+  margin-block-end: 0.7rem;
+  padding-inline-start: 0.25rem;
+}
+body.cd-treatise .liste li:last-child {
+  margin-block-end: 0;
 }
 body.cd-treatise .liste li::marker {
   color: var(--ev-accent);
@@ -425,12 +530,13 @@ body.cd-treatise .section p strong {
 }
 
 body.cd-treatise blockquote {
-  margin: 1.4rem 0;
-  padding: 0.9rem 1.2rem;
+  margin: 1.55rem 0;
+  padding: 1.05rem 1.35rem;
   border: 1px solid var(--ev-border);
   border-inline-start: 4px solid var(--ev-border-ui);
   border-radius: 0 var(--ev-radius-sm) var(--ev-radius-sm) 0;
   background: var(--ev-bg-1);
+  line-height: var(--ss-leading-tight, 1.58);
   color: var(--ev-ink-soft);
 }
 body.cd-treatise blockquote.vers {
@@ -439,26 +545,35 @@ body.cd-treatise blockquote.vers {
   font-family: var(--ev-font-display);
   font-style: italic;
   font-size: 1.15em;
-  line-height: 1.58;
+  line-height: var(--ss-leading-tight, 1.58);
   color: var(--ev-ink-strong);
 }
 body.cd-treatise blockquote.citation {
   background: var(--ev-bg-2);
   border-inline-start-color: var(--ev-amber);
+  line-height: 1.65;
   color: var(--ev-ink);
 }
 
 body.cd-treatise .encadre {
-  margin: 1.65rem 0;
-  padding: 1.2rem 1.35rem;
+  margin: 1.85rem 0;
+  padding: 1.3rem 1.5rem;
   border: 1px solid var(--ev-border-ui);
   border-inline-start: 4px solid var(--ev-accent);
   border-radius: 0 var(--ev-radius) var(--ev-radius) 0;
   background: var(--ev-bg-2);
+  line-height: 1.66;
 }
 body.cd-treatise .encadre h4 {
-  margin-block-start: 0;
+  margin-block: 0 0.55rem;
   color: var(--ev-accent-bright);
+}
+body.cd-treatise .encadre p + h4,
+body.cd-treatise .encadre .liste + h4 {
+  margin-block-start: 1.35rem;
+}
+body.cd-treatise .encadre p {
+  margin: 0 0 0.95rem;
 }
 body.cd-treatise .encadre > :last-child {
   margin-block-end: 0;
@@ -466,9 +581,9 @@ body.cd-treatise .encadre > :last-child {
 
 /* Tableaux analytiques des traites (figure.tableau) : >= 14 px & @container */
 body.cd-treatise figure.tableau {
-  margin: 1.85rem 0;
+  margin: 1.95rem 0;
   padding: 0;
-  max-inline-size: none;
+  max-inline-size: min(100%, 56rem);
 }
 body.cd-treatise figure.tableau figcaption {
   margin-block-end: 0.65rem;
@@ -643,6 +758,20 @@ body.cd-intro .mouvement-titre {
   max-inline-size: none;
 }
 
+/* Quand .mouvement-titre est le h2.sec-title dans .sec-head (Matthieu, Genese...) */
+body.cd-intro .sec-head .mouvement-titre {
+  display: block;
+  margin: 0.15rem 0 0;
+  padding: 0;
+  border-bottom: 0;
+  border-radius: 0;
+  background: transparent;
+  font-size: clamp(1.85rem, 1.35rem + 1.6vw, 2.6rem);
+  line-height: var(--ss-leading-heading, 1.16);
+  color: var(--ev-ink-strong);
+  max-inline-size: 30ch;
+}
+
 body.cd-intro .mouvement-ref {
   font-family: var(--ev-font-ui);
   font-size: var(--ev-label-size);
@@ -654,11 +783,11 @@ body.cd-intro .mouvement-ref {
 
 body.cd-intro .semaines {
   list-style: none;
-  margin: 1rem 0 0;
+  margin: 1.15rem 0 0;
   padding: 0;
   display: grid;
-  gap: 0.95rem;
-  grid-template-columns: repeat(auto-fill, minmax(min(100%, 19.5rem), 1fr));
+  gap: 1.05rem;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 21rem), 1fr));
 }
 
 body.cd-intro .semaine {
@@ -672,9 +801,9 @@ body.cd-intro .semaine a {
   flex: 1;
   display: flex;
   flex-direction: column;
-  gap: 0.45rem;
+  gap: 0.5rem;
   min-block-size: var(--ev-target);
-  padding: 1.05rem 1.15rem;
+  padding: 1.15rem 1.3rem;
   border: 1px solid var(--ev-border);
   border-inline-start: 4px solid var(--ev-accent);
   border-radius: 0 var(--ev-radius) var(--ev-radius) 0;
@@ -701,7 +830,7 @@ body.cd-intro .semaine__titre {
   font-family: var(--ev-font-display);
   font-weight: 600;
   font-size: 1.38rem;
-  line-height: 1.18;
+  line-height: 1.2;
   color: var(--ev-ink-strong);
 }
 body.cd-intro .semaine a:hover .semaine__titre {
@@ -710,8 +839,8 @@ body.cd-intro .semaine a:hover .semaine__titre {
 
 body.cd-intro .semaine__idee {
   margin: 0;
-  font-size: 0.95rem;
-  line-height: 1.5;
+  font-size: 0.96rem;
+  line-height: var(--ss-leading-tight, 1.58);
   color: var(--ev-ink-soft);
 }
 
@@ -750,6 +879,26 @@ body.cd-pericope .table-wrap {
 body.cd-pericope .mots {
   min-inline-size: 0 !important;
   inline-size: 100%;
+  line-height: var(--ss-leading-tight, 1.58);
+}
+
+@container (inline-size >= 40rem) {
+  body.cd-pericope #mots-cles .mots tbody th[scope="row"] {
+    inline-size: 16%;
+    min-inline-size: 8.5rem;
+  }
+  body.cd-pericope #mots-cles .mots tbody td.col-sens {
+    inline-size: 22%;
+    min-inline-size: 10.5rem;
+  }
+  body.cd-pericope #mots-cles .mots tbody td.col-sens + td {
+    inline-size: 46%;
+    min-inline-size: 18rem;
+  }
+  body.cd-pericope #mots-cles .mots tbody td:last-child {
+    inline-size: 16%;
+    min-inline-size: 8.5rem;
+  }
 }
 
 body.cd-pericope .mot-fr {
@@ -803,6 +952,16 @@ body.cd-pericope .trad b {
   body.cd-pericope .col-sens {
     min-inline-size: 0;
   }
+  body.cd-pericope #mots-cles .mots tbody td.col-sens {
+    text-align: justify;
+    text-justify: inter-word;
+  }
+  body.cd-pericope #mots-cles .mots tbody td::before,
+  body.cd-pericope #commentateurs .mots tbody td::before {
+    text-align: start;
+    -webkit-hyphens: none;
+    hyphens: none;
+  }
   body.cd-pericope .mots tbody tr {
     background: var(--ev-bg-1);
     border: 1px solid var(--ev-border);
@@ -816,7 +975,7 @@ body.cd-pericope .trad b {
     border-block-start: 1px solid var(--ev-border);
   }
   body.cd-pericope #commentateurs .mots tbody th[scope="row"] {
-    border: 1px solid var(--ev-border-strong);
+    border: 1px solid var(--ev-border-ui);
     color: var(--ev-accent-bright);
   }
   body.cd-pericope #mots-cles .mots tbody td[data-label]::before,
@@ -898,6 +1057,16 @@ body.cd-pericope .trad b {
   body.cd-pericope .col-sens {
     min-inline-size: 0;
   }
+  body.cd-pericope #mots-cles .mots tbody td.col-sens {
+    text-align: justify;
+    text-justify: inter-word;
+  }
+  body.cd-pericope #mots-cles .mots tbody td::before,
+  body.cd-pericope #commentateurs .mots tbody td::before {
+    text-align: start;
+    -webkit-hyphens: none;
+    hyphens: none;
+  }
   body.cd-pericope #mots-cles .mots tbody td[data-label]::before,
   body.cd-pericope #commentateurs .mots tbody td[data-label]::before {
     content: attr(data-label);
@@ -972,19 +1141,24 @@ body.cd-pericope .trad b {
   }
 }
 
-/* Renvois & passages paralleles */
+/* Renvois & passages paralleles : 2 colonnes seulement si <main> >= 54rem (anti-rivieres) */
 body.cd-pericope .renvois {
   display: grid;
-  gap: 1.1rem;
+  gap: 1.15rem;
   grid-template-columns: minmax(0, 1fr);
 }
-@media (min-width: 50rem) {
+@container cd-main (inline-size < 54rem) {
+  body.cd-pericope .renvois {
+    max-inline-size: var(--ss-measure-wide, min(74ch, 50rem));
+  }
+}
+@container cd-main (inline-size >= 54rem) {
   body.cd-pericope .renvois {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
 body.cd-pericope .renvoi {
-  padding: 1.1rem 1.25rem;
+  padding: 1.2rem 1.35rem;
   border: 1px solid var(--ev-border);
   border-inline-start: 4px solid var(--ev-accent);
   border-radius: 0 var(--ev-radius) var(--ev-radius) 0;
@@ -996,7 +1170,7 @@ body.cd-pericope .renvoi__head {
   align-items: baseline;
   justify-content: space-between;
   gap: 0.5rem;
-  margin-block-end: 0.5rem;
+  margin-block-end: 0.55rem;
 }
 body.cd-pericope .renvoi__ref {
   font-family: var(--ev-font-display);
@@ -1013,20 +1187,26 @@ body.cd-pericope .renvoi__tag {
 }
 body.cd-pericope .renvoi__desc {
   margin: 0;
+  line-height: 1.64;
   color: var(--ev-ink-soft);
 }
 
-/* Themes theologiques : 2 colonnes equilibrees sans toucher au DOM de pages.py */
+/* Themes theologiques : 2 colonnes equilibrees si <main> >= 58rem (anti-rivieres) */
 body.cd-pericope #themes {
   display: grid;
-  gap: 1.3rem;
+  gap: 1.35rem;
   grid-template-columns: minmax(0, 1fr);
 }
 body.cd-pericope #themes > .sec-head,
 body.cd-pericope #themes > .lead {
   grid-column: 1 / -1;
 }
-@media (min-width: 58rem) {
+@container cd-main (inline-size < 58rem) {
+  body.cd-pericope .theme {
+    max-inline-size: var(--ss-measure-wide, min(74ch, 50rem));
+  }
+}
+@container cd-main (inline-size >= 58rem) {
   body.cd-pericope #themes {
     grid-template-columns: repeat(2, minmax(0, 1fr));
     align-items: stretch;
@@ -1034,14 +1214,14 @@ body.cd-pericope #themes > .lead {
 }
 body.cd-pericope .theme {
   margin: 0;
-  padding: 1.3rem 1.4rem;
+  padding: 1.35rem 1.5rem;
   border: 1px solid var(--ev-border);
   border-top: 3px solid var(--ev-accent);
   border-radius: var(--ev-radius);
   background: var(--ev-bg-1);
   display: flex;
   flex-direction: column;
-  gap: 0.95rem;
+  gap: 1rem;
 }
 body.cd-pericope .theme__title {
   margin: 0;
@@ -1053,14 +1233,14 @@ body.cd-pericope .theme__title {
 }
 body.cd-pericope .theme__grid {
   display: grid;
-  gap: 0.95rem;
+  gap: 1rem;
   grid-template-columns: minmax(0, 1fr);
 }
 body.cd-pericope .theme__label {
   display: flex;
   align-items: center;
   gap: 0.55rem;
-  margin: 0 0 0.4rem;
+  margin: 0 0 0.45rem;
   color: var(--ev-accent);
 }
 body.cd-pericope .theme__label::after {
@@ -1072,13 +1252,23 @@ body.cd-pericope .theme__label::after {
 body.cd-pericope .theme__part p {
   margin: 0;
   color: var(--ev-ink);
-  line-height: 1.65;
+  line-height: 1.66;
 }
 body.cd-pericope .theme__part--app {
-  padding: 0.95rem 1.05rem;
+  padding: 1.05rem 1.2rem;
   border: 1px solid var(--ev-border);
   border-radius: var(--ev-radius-sm);
   background: var(--ev-bg-2);
+}
+
+/* En mode grand texte (A+), garder 1 colonne sur les grilles de prose denses */
+html[data-ss-size="lg"] body.cd-pericope .renvois,
+html[data-ss-size="lg"] body.cd-pericope #themes {
+  grid-template-columns: minmax(0, 1fr);
+}
+html[data-ss-size="lg"] body.cd-pericope .renvois,
+html[data-ss-size="lg"] body.cd-pericope .theme {
+  max-inline-size: var(--ss-measure-wide, min(74ch, 50rem));
 }
 
 /* Questions / Pistes de reflexion */
@@ -1088,21 +1278,22 @@ body.cd-pericope .questions {
   margin: 0;
   padding: 0;
   display: grid;
-  gap: 1.1rem;
+  gap: 1.15rem;
 }
 body.cd-pericope .questions li {
   position: relative;
   counter-increment: q;
-  padding: 1rem 1.15rem 1rem 3.8rem;
+  padding: 1.1rem 1.3rem 1.1rem 4rem;
   border: 1px solid var(--ev-border);
   border-radius: var(--ev-radius);
   background: var(--ev-bg-1);
+  line-height: 1.66;
 }
 body.cd-pericope .questions li::before {
   content: counter(q);
   position: absolute;
-  inset-inline-start: 0.9rem;
-  inset-block-start: 0.95rem;
+  inset-inline-start: 0.95rem;
+  inset-block-start: 1.05rem;
   inline-size: 2.2rem;
   block-size: 2.2rem;
   display: flex;
@@ -1115,6 +1306,49 @@ body.cd-pericope .questions li::before {
   font-weight: 700;
   font-size: 0.95rem;
   color: var(--ev-accent-bright);
+}
+
+/* Garde-fous anti-rivieres : mobile (<= 480px) & A+ sur ecran etroit (<= 576px) */
+@media screen and (max-width: 30rem) {
+  body:is(.cd-treatise, .cd-intro, .cd-pericope) main .lead,
+  body:is(.cd-treatise, .cd-intro, .cd-pericope) main .section > p:not(.cd-intro-tools__status):not([class^="pur-"]),
+  body:is(.cd-treatise, .cd-intro, .cd-pericope) main .section .body p,
+  body:is(.cd-treatise, .cd-intro, .cd-pericope) main .points li,
+  body:is(.cd-treatise, .cd-intro, .cd-pericope) main .questions li,
+  body:is(.cd-treatise, .cd-intro, .cd-pericope) main .liste li,
+  body:is(.cd-treatise, .cd-intro, .cd-pericope) main blockquote,
+  body:is(.cd-treatise, .cd-intro, .cd-pericope) main blockquote.vers,
+  body:is(.cd-treatise, .cd-intro, .cd-pericope) main blockquote.citation,
+  body:is(.cd-treatise, .cd-intro, .cd-pericope) main .encadre p:not(.marge__titre),
+  body.cd-intro main .semaine__idee,
+  body.cd-pericope main .renvoi__desc,
+  body.cd-pericope main .theme__part p:not(.theme__label),
+  body.cd-pericope #mots-cles .mots tbody td.col-sens,
+  body.cd-pericope #mots-cles .mots tbody td.col-sens + td {
+    text-align: start;
+    text-justify: auto;
+  }
+}
+
+@media screen and (max-width: 36rem) {
+  html[data-ss-size="lg"] body:is(.cd-treatise, .cd-intro, .cd-pericope) main .lead,
+  html[data-ss-size="lg"] body:is(.cd-treatise, .cd-intro, .cd-pericope) main .section > p:not(.cd-intro-tools__status):not([class^="pur-"]),
+  html[data-ss-size="lg"] body:is(.cd-treatise, .cd-intro, .cd-pericope) main .section .body p,
+  html[data-ss-size="lg"] body:is(.cd-treatise, .cd-intro, .cd-pericope) main .points li,
+  html[data-ss-size="lg"] body:is(.cd-treatise, .cd-intro, .cd-pericope) main .questions li,
+  html[data-ss-size="lg"] body:is(.cd-treatise, .cd-intro, .cd-pericope) main .liste li,
+  html[data-ss-size="lg"] body:is(.cd-treatise, .cd-intro, .cd-pericope) main blockquote,
+  html[data-ss-size="lg"] body:is(.cd-treatise, .cd-intro, .cd-pericope) main blockquote.vers,
+  html[data-ss-size="lg"] body:is(.cd-treatise, .cd-intro, .cd-pericope) main blockquote.citation,
+  html[data-ss-size="lg"] body:is(.cd-treatise, .cd-intro, .cd-pericope) main .encadre p:not(.marge__titre),
+  html[data-ss-size="lg"] body.cd-intro main .semaine__idee,
+  html[data-ss-size="lg"] body.cd-pericope main .renvoi__desc,
+  html[data-ss-size="lg"] body.cd-pericope main .theme__part p:not(.theme__label),
+  html[data-ss-size="lg"] body.cd-pericope #mots-cles .mots tbody td.col-sens,
+  html[data-ss-size="lg"] body.cd-pericope #mots-cles .mots tbody td.col-sens + td {
+    text-align: start;
+    text-justify: auto;
+  }
 }
 
 /* --------------------------------------------------------------------------
@@ -1207,6 +1441,15 @@ body:is(.cd-treatise, .cd-intro, .cd-pericope) .pill:hover {
   }
   body.cd-pericope .theme + .theme {
     margin-block-start: 1rem;
+  }
+
+  body:is(.cd-treatise, .cd-intro, .cd-pericope) main :is(h1, h2, h3, h4, .sec-head) {
+    break-after: avoid;
+  }
+
+  body:is(.cd-treatise, .cd-intro, .cd-pericope) main :is(p, li, blockquote) {
+    orphans: 3;
+    widows: 3;
   }
 
   body:is(.cd-treatise, .cd-intro, .cd-pericope) :is(.encadre, .sommaire, .semaine a, blockquote, .tableau__scroll, .table-wrap) {

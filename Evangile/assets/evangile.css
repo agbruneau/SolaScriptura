@@ -57,7 +57,14 @@
 
   /* Echelles & rythme */
   --ev-max: 84rem;
-  --ev-measure: min(65ch, 46rem);
+  --ev-measure: var(--ss-measure, min(66ch, 46rem));
+  --ev-measure-wide: var(--ss-measure-wide, min(74ch, 50rem));
+  --ev-leading: var(--ss-leading, 1.72);
+  --ev-leading-tight: var(--ss-leading-tight, 1.58);
+  --ev-leading-heading: var(--ss-leading-heading, 1.16);
+  --ev-para-gap: var(--ss-para-gap, 1.25em);
+  --ev-block-gap: var(--ss-block-gap, 1.65rem);
+  --ev-section-gap: var(--ss-section-gap, clamp(2.2rem, 4.8vw, 3.5rem));
   --ev-gutter: clamp(1rem, 3.6vw, 2.25rem);
   --ev-label-size: max(0.875rem, 0.72em); /* jamais sous 14 px */
   --ev-target: 2.75rem; /* 44 px minimum pour lecteurs aines et tactile */
@@ -238,8 +245,11 @@ html {
 body:is(.ev-home, .ev-portal, .ev-leaf, .cd-treatise, .cd-intro, .cd-pericope) {
   margin: 0;
   font-family: var(--ev-font-body);
-  font-size: clamp(1.18rem, 1.02rem + 0.55vw, 1.42rem);
-  line-height: 1.75;
+  font-size: clamp(1.16rem, 1.02rem + 0.5vw, 1.38rem);
+  line-height: var(--ev-leading);
+  font-kerning: normal;
+  font-variant-ligatures: common-ligatures contextual;
+  text-rendering: optimizeLegibility;
   color: var(--ev-ink);
   background-color: var(--ev-bg);
   background-image:
@@ -269,10 +279,19 @@ html[data-ss-theme="light"] body:is(.ev-home, .ev-portal, .ev-leaf, .cd-treatise
 
 /* Tailles A- / A / A+ gerees par assets/nav.js */
 html[data-ss-size="sm"] body:is(.ev-home, .ev-portal, .ev-leaf, .cd-treatise, .cd-intro, .cd-pericope) {
-  font-size: clamp(1.04rem, 0.92rem + 0.45vw, 1.24rem);
+  font-size: clamp(1.02rem, 0.92rem + 0.42vw, 1.22rem);
 }
 html[data-ss-size="lg"] body:is(.ev-home, .ev-portal, .ev-leaf, .cd-treatise, .cd-intro, .cd-pericope) {
-  font-size: clamp(1.34rem, 1.15rem + 0.65vw, 1.66rem);
+  font-size: clamp(1.28rem, 1.12rem + 0.6vw, 1.62rem);
+}
+
+/* Exposants & numeros de versets : zero perturbation de l'interlignage */
+body:is(.ev-home, .ev-portal, .ev-leaf, .cd-treatise, .cd-intro, .cd-pericope) sup {
+  font-variant-numeric: tabular-nums;
+  line-height: 0;
+  position: relative;
+  top: -0.36em;
+  vertical-align: baseline;
 }
 
 /* Suppression definitive des overlays GPU couteux, contenu masque et rebond infini */
@@ -352,29 +371,101 @@ body:is(.ev-home, .ev-portal, .ev-leaf, .cd-treatise, .cd-intro, .cd-pericope) a
   cursor: help;
 }
 
-/* Surcharge propre de la justification forcee dans assets/nav.css (zero rivieres) */
-body:is(.ev-home, .ev-portal, .ev-leaf, .cd-treatise, .cd-intro, .cd-pericope) :is(
-  p, li, dd, blockquote, .lead, .note, .question, .idee,
-  .maitre__texte, .carte__texte, .carte__question, .carte__duree,
-  .livre__theme, .bloc__intro, .e-meta, .e-note, .recherche__statut,
-  .mv__lib, .etape__nom, .s-phrase, .transition__texte, .repli__note,
-  .renvoi__desc, .theme__part p, .sources__corps p, .mot__sens, .mot__champ,
-  .rangs dd, .temoins li, .encadre p, .plan__titre, .plan__marqueur,
-  .observations dd, .pole-tete__sous, .verse__text, .mots td
+/* Justification francaise soignee sur la prose de lecture longue (>= 481 px et impression) */
+@media (min-width: 30.01rem), print {
+  body:is(.ev-home, .ev-portal, .ev-leaf, .cd-treatise, .cd-intro, .cd-pericope) :where(
+    .lead, .note, .question, .idee,
+    .maitre__texte, .carte__texte, .carte__question, .carte__duree,
+    .bloc__intro, .e-note, .recherche__statut,
+    .mv__lib, .s-phrase, .transition__texte, .transition > p:not(.etiquette),
+    .repli__note, .renvoi__desc, .theme__part p:not(.theme__label),
+    .sources__corps p:not(.mot__label),
+    .mot__sens, .mot__champ, .mot__lexique, .mot__lecture, .mots-legende,
+    .rangs dd, .temoins li, .encadre p:not(.marge__titre),
+    .plan__marqueur, .observations dd,
+    .pole-tete__sous,
+    .hero__verset blockquote, .hero__verset blockquote p,
+    .tete__verset blockquote, .tete__verset blockquote p,
+    .ev-passage__flow, .ev-passage__v,
+    .verset blockquote, .verset p,
+    .section > p:not(.kicker):not(.ref):not(.etiquette):not(.p-cle):not(.mots-legende),
+    .section .body p:not(.p-cle),
+    .points li, .questions li, .liste li,
+    main blockquote
+  ) {
+    text-align: justify;
+    text-justify: inter-word;
+    -webkit-hyphens: auto;
+    hyphens: auto;
+    hyphenate-limit-chars: 6 3 2;
+    -webkit-hyphenate-limit-before: 3;
+    -webkit-hyphenate-limit-after: 2;
+    overflow-wrap: break-word;
+    text-wrap: pretty;
+  }
+}
+
+/* Epigraphes courts & phrases d'affiche en grand corps : ferres a gauche sans rivieres */
+body:is(.ev-home, .ev-portal, .ev-leaf, .cd-treatise, .cd-intro, .cd-pericope) :where(
+  .hero__verse, .verse__text, .tete__phrase, .conclusion__phrase
 ) {
   text-align: start;
   text-justify: auto;
-  -webkit-hyphens: auto;
-  hyphens: auto;
-  overflow-wrap: break-word;
+  -webkit-hyphens: none;
+  hyphens: none;
+  text-wrap: pretty;
 }
 
-/* Habillage typographique cible (MWG : balance sur titres, pretty sur corps, jamais *) */
-body:is(.ev-home, .ev-portal, .ev-leaf, .cd-treatise, .cd-intro, .cd-pericope) :is(h1, h2, h3, h4, th, .sec-title, .intertitre) {
-  text-wrap: balance;
+/* Garde-fou anti-rivieres par conteneur : cartes/blocs etroits (< 26rem de texte utile) */
+body:is(.ev-home, .ev-portal, .ev-leaf) :is(.carte, .maitre, .mot, .theme, .renvoi, .variante, .encadre) {
+  container-type: inline-size;
+  container-name: ev-card;
 }
-body:is(.ev-home, .ev-portal, .ev-leaf, .cd-treatise, .cd-intro, .cd-pericope) :is(p, blockquote, li, dd) {
-  text-wrap: pretty;
+@container ev-card (inline-size < 26rem) {
+  body:is(.ev-home, .ev-portal, .ev-leaf) :is(.carte, .maitre, .mot, .theme, .renvoi, .variante, .encadre) :where(
+    p, li, dd, blockquote
+  ) {
+    text-align: start;
+    text-justify: auto;
+    -webkit-hyphens: none;
+    hyphens: none;
+  }
+}
+
+/* Titres & sous-titres : equilibres (balance), ferres a gauche, sans cesure */
+body:is(.ev-home, .ev-portal, .ev-leaf, .cd-treatise, .cd-intro, .cd-pericope) :where(
+  h1, h2, h3, h4, h5, h6, th,
+  .sec-title, .intertitre, .p-cle, .plan__titre, .plan__ref,
+  .variante__ref, .marge__titre, .mot__fr, .mot__translit,
+  .theme__title, .renvoi__ref, .observations dt,
+  .carte__titre, .livre__titre, .e-titre, .e-serie, .bloc__nom
+) {
+  text-align: start;
+  text-wrap: balance;
+  -webkit-hyphens: none;
+  hyphens: none;
+}
+
+/* Exclusions strictes : UI, boutons, badges, stats, listes courtes, metas, code */
+body:is(.ev-home, .ev-portal, .ev-leaf, .cd-treatise, .cd-intro, .cd-pericope) :where(
+  nav, button, .btn, .ev-btn, .mini-btn, .ev-chip, .filtre-btn, code, pre, kbd
+) {
+  text-justify: auto;
+  -webkit-hyphens: none;
+  hyphens: none;
+}
+body:is(.ev-home, .ev-portal, .ev-leaf, .cd-treatise, .cd-intro, .cd-pericope) :where(
+  .tete__meta, .s-gty, .e-meta, .livre__theme,
+  .maitre__stats li, .mot__trad li, .rubriques li, .sections li, .gty li,
+  .etapes li, .etape__nom, .sommaire li, .sommaire__nom, .rappel li,
+  .acces li, .ev-toc__title, .ev-toc__list li, .ev-chapters li,
+  .ev-portal-tools__status, .ev-passage-box__meta,
+  .ev-table th, .ev-table td
+) {
+  text-align: start;
+  text-justify: auto;
+  -webkit-hyphens: none;
+  hyphens: none;
 }
 
 /* H1 & titres nobles en couleur solide contraste AAA (jamais background-clip: text transparent) */
@@ -404,8 +495,22 @@ body:is(.ev-home, .ev-portal, .ev-leaf, .cd-treatise, .cd-intro, .cd-pericope) :
   letter-spacing: 0.1em;
   text-transform: uppercase;
   text-align: start;
+  text-justify: auto;
   -webkit-hyphens: none;
   hyphens: none;
+}
+body:is(.ev-home, .ev-portal, .ev-leaf, .cd-treatise, .cd-intro, .cd-pericope) .etiquette {
+  color: var(--ev-accent);
+  font-weight: 600;
+}
+body:is(.ev-home, .ev-portal, .ev-leaf, .cd-treatise, .cd-intro, .cd-pericope) :is(
+  .e-note .etiquette,
+  .s-phrase .etiquette,
+  .carte__duree .etiquette,
+  .tete__serie .etiquette
+) {
+  display: block;
+  margin-block-end: 0.28rem;
 }
 
 /* Langues etrangeres / grec / hebreu */
@@ -1390,6 +1495,20 @@ body:is(.ev-home, .ev-portal, .ev-leaf, .cd-treatise, .cd-intro, .cd-pericope) :
   color: var(--ev-ink-strong);
   font-weight: 600;
 }
+body:is(.ev-home, .ev-portal, .ev-leaf, .cd-treatise, .cd-intro, .cd-pericope) .ev-table tbody th[scope="row"] {
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+@media (min-width: 30.01rem), print {
+  body:is(.ev-home, .ev-portal, .ev-leaf, .cd-treatise, .cd-intro, .cd-pericope) .mots tbody td.col-sens,
+  body:is(.ev-home, .ev-portal, .ev-leaf, .cd-treatise, .cd-intro, .cd-pericope) .mots tbody td.col-sens + td {
+    text-align: justify;
+    text-justify: inter-word;
+    -webkit-hyphens: auto;
+    hyphens: auto;
+    hyphenate-limit-chars: 6 3 2;
+  }
+}
 
 body:is(.ev-home, .ev-portal, .ev-leaf, .cd-treatise, .cd-intro, .cd-pericope) :is(.mots, .ev-table) tbody tr:last-child :is(th, td) {
   border-bottom: 0;
@@ -1450,8 +1569,8 @@ body:is(.ev-home, .ev-portal, .ev-leaf, .cd-treatise, .cd-intro, .cd-pericope) :
    10. Citations bibliques & lecteur biblique continu repliable (.ev-passage-box)
    -------------------------------------------------------------------------- */
 body:is(.ev-home, .ev-portal, .ev-leaf, .cd-treatise, .cd-intro, .cd-pericope) :is(.verse, .verset) {
-  margin: 0 0 1.1rem;
-  padding: 1.15rem 1.35rem;
+  margin: 0 0 1.25rem;
+  padding: 1.2rem 1.45rem;
   background: var(--ev-bg-quote);
   border: 1px solid var(--ev-border);
   border-inline-start: 4px solid var(--ev-accent);
@@ -1472,19 +1591,20 @@ body:is(.ev-home, .ev-portal, .ev-leaf, .cd-treatise, .cd-intro, .cd-pericope) .
   font-style: italic;
   font-weight: 500;
   font-size: 1.18em;
-  line-height: 1.58;
+  line-height: 1.62;
   color: var(--ev-ink-strong);
 }
 body:is(.ev-home, .ev-portal, .ev-leaf, .cd-treatise, .cd-intro, .cd-pericope) .verse__ref,
 body:is(.ev-home, .ev-portal, .ev-leaf, .cd-treatise, .cd-intro, .cd-pericope) .verset figcaption {
   display: block;
-  margin-block-start: 0.65rem;
+  margin-block-start: 0.72rem;
   color: var(--ev-accent);
 }
 
 /* Lecteur biblique continu repliable (elimine les murs de 10 000 px) */
 .ev-passage-box {
-  margin: 0 0 2rem;
+  max-inline-size: var(--ev-measure-wide);
+  margin: 0 0 var(--ev-block-gap);
   border: 1px solid var(--ev-border-ui);
   border-inline-start: 4px solid var(--ev-accent);
   border-radius: 0 var(--ev-radius) var(--ev-radius) 0;
@@ -1536,10 +1656,11 @@ body:is(.ev-home, .ev-portal, .ev-leaf, .cd-treatise, .cd-intro, .cd-pericope) .
 }
 
 .ev-passage__flow {
+  max-inline-size: var(--ev-measure);
   margin: 0;
   font-family: var(--ev-font-body);
   font-size: 1.05em;
-  line-height: 1.8;
+  line-height: 1.82;
   color: var(--ev-ink-strong);
 }
 
@@ -1553,18 +1674,24 @@ body:is(.ev-home, .ev-portal, .ev-leaf, .cd-treatise, .cd-intro, .cd-pericope) .
   font-family: var(--ev-font-ui);
   font-size: 0.72em;
   font-weight: 700;
+  font-variant-numeric: tabular-nums;
   line-height: 0;
-  vertical-align: super;
+  position: relative;
+  top: -0.36em;
+  vertical-align: baseline;
   color: var(--ev-accent);
-  margin-inline-end: 0.25em;
+  padding-inline-end: 0.24em;
 }
 
 /* Mode verset par verset (bascule par evangile.js) */
 .ev-passage-box[data-view="list"] .ev-passage__v {
   display: block;
-  padding: 0.45rem 0 0.45rem 0.85rem;
+  padding: 0.55rem 0.25rem 0.55rem 0.95rem;
   border-inline-start: 2px solid var(--ev-border);
-  margin-block-end: 0.45rem;
+  margin-block-end: 0.5rem;
+}
+.ev-passage-box[data-view="list"] .ev-passage__v:last-child {
+  margin-block-end: 0;
 }
 .ev-passage-box[data-view="list"] .ev-passage__v + .ev-passage__v::before {
   content: none;
@@ -1727,9 +1854,11 @@ body.ev-leaf .ev-shell {
   border-top: 1px solid var(--ev-border);
 }
 
-/* Colonne principale des feuilles */
+/* Colonne principale des feuilles (conteneur inline pour seuils anti-rivieres) */
 body.ev-leaf .ev-main {
   min-inline-size: 0;
+  container-type: inline-size;
+  container-name: ev-main;
 }
 
 /* Hero compact des feuilles (acces immediat au contenu) */
@@ -1755,15 +1884,15 @@ body.ev-leaf .hero__title {
   max-inline-size: 24ch;
 }
 body.ev-leaf .hero__verse {
-  margin: 1rem 0 0;
-  padding: 0.9rem 1.15rem;
+  margin: 1.05rem 0 0;
+  padding: 1rem 1.3rem;
   background: var(--ev-bg-quote);
   border-inline-start: 3px solid var(--ev-accent);
   border-radius: 0 var(--ev-radius-sm) var(--ev-radius-sm) 0;
   font-family: var(--ev-font-display);
   font-style: italic;
-  font-size: clamp(1.22rem, 1.05rem + 0.6vw, 1.55rem);
-  line-height: 1.52;
+  font-size: clamp(1.2rem, 1.04rem + 0.55vw, 1.5rem);
+  line-height: 1.62;
   color: var(--ev-ink-strong);
   max-inline-size: var(--ev-measure);
 }
@@ -1823,12 +1952,12 @@ body.ev-leaf .ref {
 
 body.ev-leaf .lead {
   max-inline-size: var(--ev-measure);
-  margin: 0 0 1.6rem;
-  padding: 0.85rem 1.15rem;
+  margin: 0 0 var(--ev-block-gap);
+  padding: 1rem 1.3rem;
   border-inline-start: 4px solid var(--ev-accent);
   background: var(--ev-bg-1);
   border-radius: 0 var(--ev-radius-sm) var(--ev-radius-sm) 0;
-  font-size: 1.08em;
+  font-size: 1.07em;
   line-height: 1.68;
   color: var(--ev-ink-strong);
 }
@@ -1837,13 +1966,38 @@ body.ev-leaf .body,
 body.ev-leaf .section > p,
 body.ev-leaf .points,
 body.ev-leaf .questions,
-body.ev-leaf .critique,
-body.ev-leaf .sources {
+body.ev-leaf .critique {
   max-inline-size: var(--ev-measure);
 }
 
 body.ev-leaf .section p {
-  margin: 0 0 1.25rem;
+  margin: 0 0 var(--ev-para-gap);
+}
+body.ev-leaf .body > p:last-child,
+body.ev-leaf .sources__corps > p:last-child {
+  margin-block-end: 0;
+}
+
+/* Sous-titres internes .p-cle & intertitres de marge .marge__titre */
+body.ev-leaf .p-cle {
+  margin: 1.85rem 0 0.65rem;
+  font-family: var(--ev-font-display);
+  font-size: clamp(1.24rem, 1.08rem + 0.5vw, 1.5rem);
+  font-weight: 600;
+  line-height: 1.28;
+  color: var(--ev-amber);
+}
+body.ev-leaf .p-cle b {
+  font-weight: 600;
+  color: inherit;
+}
+body.ev-leaf .marge__titre {
+  margin: 2rem 0 0.85rem;
+  color: var(--ev-accent);
+  font-weight: 700;
+}
+body.ev-leaf :is(.grille__texte, .grille__marge, .encadre) > .marge__titre:first-child {
+  margin-block-start: 0;
 }
 
 /* Desactive la lettrine flottante instable sur petits ecrans et la rend propre sinon */
@@ -1867,17 +2021,18 @@ body.ev-leaf .points {
 }
 body.ev-leaf .points li {
   position: relative;
-  padding: 0.85rem 1rem 0.85rem 1.85rem;
+  padding: 1rem 1.25rem 1rem 2rem;
   border: 1px solid var(--ev-border);
   border-radius: var(--ev-radius-sm);
   background: var(--ev-bg-1);
+  line-height: 1.7;
 }
 body.ev-leaf .points li::before {
   content: "\25C6";
   content: "\25C6" / "";
   position: absolute;
-  inset-inline-start: 0.7rem;
-  inset-block-start: 1.05rem;
+  inset-inline-start: 0.78rem;
+  inset-block-start: 1.2rem;
   font-size: 0.65em;
   color: var(--ev-accent);
 }
@@ -1885,19 +2040,27 @@ body.ev-leaf .points b {
   color: var(--ev-accent-bright);
 }
 
-/* Grille texte + marge sur feuilles */
+/* Grille texte + marge sur feuilles (seuil @container ev-main anti-rivieres) */
 body.ev-leaf .grille {
   display: grid;
-  gap: 1.75rem;
+  gap: 1.85rem;
   grid-template-columns: minmax(0, 1fr);
 }
-@media (min-width: 60rem) {
+body.ev-leaf .grille--apparat .grille__texte,
+body.ev-leaf .grille--apparat .grille__marge {
+  max-inline-size: var(--ev-measure);
+}
+@container ev-main (inline-size >= 56rem) {
   body.ev-leaf .grille--apparat {
-    grid-template-columns: minmax(0, 1.25fr) minmax(17rem, 0.9fr);
+    grid-template-columns: minmax(0, 1.25fr) minmax(20rem, 0.95fr);
     align-items: start;
   }
   body.ev-leaf .grille--apparat .grille__tete {
     grid-column: 1 / -1;
+  }
+  body.ev-leaf .grille--apparat .grille__texte,
+  body.ev-leaf .grille--apparat .grille__marge {
+    max-inline-size: none;
   }
 }
 
@@ -1935,10 +2098,12 @@ body.ev-leaf .rangs > div {
 }
 body.ev-leaf .rangs dt {
   color: var(--ev-accent);
+  padding-block-start: 0.14rem;
 }
 body.ev-leaf .rangs dd {
   margin: 0;
   color: var(--ev-ink-soft);
+  line-height: 1.66;
 }
 body.ev-leaf .rangs .rangs__portee {
   color: var(--ev-ink);
@@ -2059,12 +2224,14 @@ body.ev-leaf .mots-legende {
 }
 body.ev-leaf .mots-cartes {
   display: grid;
-  gap: 1.25rem;
+  gap: 1.35rem;
   grid-template-columns: minmax(0, 1fr);
+  max-inline-size: var(--ev-measure);
 }
-@media (min-width: 58rem) {
+@container ev-main (inline-size >= 55rem) {
   body.ev-leaf .mots-cartes {
     grid-template-columns: repeat(2, minmax(0, 1fr));
+    max-inline-size: none;
   }
 }
 body.ev-leaf .mot {
@@ -2154,8 +2321,9 @@ body.ev-leaf .intertitre__ref {
 }
 
 body.ev-leaf .sommaire {
-  margin: 0 0 1.6rem;
-  padding: 1rem 1.15rem;
+  max-inline-size: var(--ev-measure-wide);
+  margin: 0 0 var(--ev-block-gap);
+  padding: 1.05rem 1.25rem;
   border: 1px solid var(--ev-border);
   border-radius: var(--ev-radius);
   background: var(--ev-bg-1);
@@ -2213,7 +2381,8 @@ body.ev-leaf .sommaire__lib {
 }
 
 body.ev-leaf .sources {
-  margin-block-end: 1.6rem;
+  max-inline-size: var(--ev-measure-wide);
+  margin-block-end: var(--ev-block-gap);
 }
 body.ev-leaf .sources__niveau {
   padding: 0.18rem 0.65rem;
@@ -2223,22 +2392,24 @@ body.ev-leaf .sources__niveau {
   font-weight: 700;
 }
 body.ev-leaf .sources__corps {
-  padding: 0 1.15rem 1.15rem;
+  padding: 0.4rem 1.25rem 1.25rem;
 }
 
-/* Renvois & passages paralleles */
+/* Renvois & passages paralleles (seuil @container ev-main anti-rivieres) */
 body.ev-leaf .renvois {
   display: grid;
-  gap: 1.1rem;
+  gap: 1.2rem;
   grid-template-columns: minmax(0, 1fr);
+  max-inline-size: var(--ev-measure);
 }
-@media (min-width: 50rem) {
+@container ev-main (inline-size >= 54rem) {
   body.ev-leaf .renvois {
     grid-template-columns: repeat(2, minmax(0, 1fr));
+    max-inline-size: none;
   }
 }
 body.ev-leaf .renvoi {
-  padding: 1.1rem 1.25rem;
+  padding: 1.15rem 1.35rem;
   border: 1px solid var(--ev-border);
   border-inline-start: 4px solid var(--ev-accent);
   border-radius: 0 var(--ev-radius) var(--ev-radius) 0;
@@ -2250,7 +2421,7 @@ body.ev-leaf .renvoi__head {
   align-items: baseline;
   justify-content: space-between;
   gap: 0.5rem;
-  margin-block-end: 0.5rem;
+  margin-block-end: 0.55rem;
 }
 body.ev-leaf .renvoi__ref {
   font-family: var(--ev-font-display);
@@ -2268,17 +2439,20 @@ body.ev-leaf .renvoi__tag {
 body.ev-leaf .renvoi__desc {
   margin: 0;
   color: var(--ev-ink-soft);
+  line-height: 1.66;
 }
 
-/* Themes theologiques : 2 colonnes equilibrees sur bureau (jamais 3 colonnes ecrasees) */
+/* Themes theologiques : 2 colonnes equilibrees via @container ev-main (>= 55rem) */
 body.ev-leaf .themes {
   display: grid;
   gap: 1.35rem;
   grid-template-columns: minmax(0, 1fr);
+  max-inline-size: var(--ev-measure);
 }
-@media (min-width: 58rem) {
+@container ev-main (inline-size >= 55rem) {
   body.ev-leaf .themes {
     grid-template-columns: repeat(2, minmax(0, 1fr));
+    max-inline-size: none;
   }
 }
 body.ev-leaf .theme {
@@ -2330,6 +2504,15 @@ body.ev-leaf .theme__part--app {
   background: var(--ev-bg-2);
 }
 
+/* Mode A+ sur feuilles : retour en 1 colonne pour conserver 55-66ch sans rivieres */
+html[data-ss-size="lg"] body.ev-leaf :is(.mots-cartes, .renvois, .themes, .grille--apparat) {
+  grid-template-columns: minmax(0, 1fr);
+  max-inline-size: var(--ev-measure);
+}
+html[data-ss-size="lg"] body.ev-leaf .grille--apparat :is(.grille__texte, .grille__marge) {
+  max-inline-size: var(--ev-measure);
+}
+
 /* Questions / Pistes de reflexion */
 body.ev-leaf .questions {
   list-style: none;
@@ -2342,10 +2525,11 @@ body.ev-leaf .questions {
 body.ev-leaf .questions li {
   position: relative;
   counter-increment: q;
-  padding: 1rem 1.15rem 1rem 3.8rem;
+  padding: 1.1rem 1.3rem 1.1rem 3.9rem;
   border: 1px solid var(--ev-border);
   border-radius: var(--ev-radius);
   background: var(--ev-bg-1);
+  line-height: 1.7;
 }
 body.ev-leaf .questions li::before {
   content: counter(q);
@@ -2401,9 +2585,9 @@ body.ev-portal h1 {
   line-height: 1.08;
 }
 body.ev-portal .tete__verset {
-  margin: 1rem 0 0;
+  margin: 1.05rem 0 0;
   max-inline-size: var(--ev-measure);
-  padding: 0.95rem 1.2rem;
+  padding: 1.05rem 1.35rem;
   background: var(--ev-bg-quote);
   border-inline-start: 3px solid var(--ev-accent);
   border-radius: 0 var(--ev-radius-sm) var(--ev-radius-sm) 0;
@@ -2415,24 +2599,25 @@ body.ev-portal .tete__verset p {
   margin: 0;
   font-family: var(--ev-font-display);
   font-style: italic;
-  font-size: clamp(1.2rem, 1.02rem + 0.65vw, 1.55rem);
-  line-height: 1.52;
+  font-size: clamp(1.18rem, 1.02rem + 0.6vw, 1.5rem);
+  line-height: 1.64;
   color: var(--ev-ink-strong);
 }
 body.ev-portal .tete__verset figcaption {
-  margin-block-start: 0.6rem;
+  margin-block-start: 0.65rem;
   color: var(--ev-accent);
 }
 body.ev-portal .tete__serie {
-  margin: 1.15rem 0 0;
+  max-inline-size: var(--ev-measure);
+  margin: 1.25rem 0 0;
 }
 body.ev-portal .tete__phrase {
   display: block;
   font-family: var(--ev-font-display);
   font-weight: 600;
-  font-size: clamp(1.3rem, 1.1rem + 0.75vw, 1.75rem);
+  font-size: clamp(1.26rem, 1.08rem + 0.65vw, 1.65rem);
   color: var(--ev-amber);
-  line-height: 1.3;
+  line-height: 1.44;
 }
 body.ev-portal .tete__meta {
   margin: 0.75rem 0 0;
@@ -2468,14 +2653,16 @@ body.ev-portal h2 {
 }
 body.ev-portal .lead {
   max-inline-size: var(--ev-measure);
-  margin: 0 0 1rem;
-  padding-inline-start: 1.1rem;
+  margin: 0 0 1.15rem;
+  padding: 0.25rem 0 0.25rem 1.15rem;
   border-inline-start: 4px solid var(--ev-accent);
+  line-height: 1.68;
   color: var(--ev-ink-strong);
 }
 body.ev-portal .question {
   max-inline-size: var(--ev-measure);
-  margin: 0 0 1.4rem;
+  margin: 0 0 1.5rem;
+  line-height: 1.68;
   color: var(--ev-ink-soft);
 }
 body.ev-portal .question strong,
@@ -2514,15 +2701,17 @@ body.ev-portal .carte h3 {
   color: var(--ev-accent-bright);
 }
 body.ev-portal .carte__question {
-  padding: 0.75rem 0 0 0.95rem;
+  padding: 0.85rem 0 0 1rem;
   border-top: 1px solid var(--ev-border);
   border-inline-start: 2px solid var(--ev-border-ui);
+  line-height: 1.66;
 }
 body.ev-portal .carte__duree {
-  padding: 0.75rem 0.95rem;
+  padding: 0.85rem 1.05rem;
   border: 1px solid var(--ev-border);
   border-radius: var(--ev-radius-sm);
   background: var(--ev-bg-2);
+  line-height: 1.6;
 }
 body.ev-portal .rubriques {
   list-style: none;
@@ -2630,6 +2819,11 @@ body.ev-portal .mv li::before {
 body.ev-portal .mv__ref {
   display: block;
   color: var(--ev-accent);
+}
+body.ev-portal .mv__lib {
+  display: block;
+  margin-block-start: 0.22rem;
+  line-height: 1.62;
 }
 
 /* Barre d'outils / filtre des sermons sur les portails (.ev-portal-tools) */
@@ -2834,12 +3028,28 @@ body.ev-portal .s-gty {
   font-size: 0.9rem;
   color: var(--ev-ink-muted);
 }
-body.ev-portal .s-phrase { grid-area: phrase; }
+body.ev-portal .s-phrase {
+  grid-area: phrase;
+  max-inline-size: var(--ev-measure);
+  padding-block-start: 0.15rem;
+}
 body.ev-portal .s-phrase__txt {
+  display: block;
   font-family: var(--ev-font-display);
   font-style: italic;
-  font-size: 1.2em;
+  font-size: 1.18em;
+  line-height: 1.54;
   color: var(--ev-ink-strong);
+}
+body.ev-portal .corps__col .etiquette {
+  margin: 0 0 0.45rem;
+}
+body.ev-portal .corps__col .idee {
+  margin: 0 0 1.15rem;
+  line-height: 1.68;
+}
+body.ev-portal .corps__col .verse {
+  margin: 0;
 }
 body.ev-portal .s-docs {
   grid-area: docs;
@@ -2942,12 +3152,20 @@ body.ev-portal .gty__ref {
 }
 body.ev-portal .transition {
   flex-basis: 100%;
-  padding: 0.8rem 1rem;
+  padding: 0.95rem 1.15rem;
   border-inline-start: 3px solid var(--ev-border-ui);
   background: var(--ev-bg-2);
   border-radius: 0 var(--ev-radius-sm) var(--ev-radius-sm) 0;
 }
 body.ev-portal .transition p { margin: 0; }
+body.ev-portal .transition .etiquette {
+  margin: 0 0 0.35rem;
+}
+body.ev-portal .transition__texte {
+  max-inline-size: var(--ev-measure);
+  margin: 0 0 0.35rem;
+  line-height: 1.66;
+}
 body.ev-portal .transition__lien {
   display: inline-flex;
   align-items: center;
@@ -3003,10 +3221,12 @@ body.ev-portal .rappel__n {
   color: var(--ev-accent-bright);
 }
 body.ev-portal .conclusion__phrase {
-  margin: 0.5rem 0 1.25rem;
+  max-inline-size: var(--ev-measure);
+  margin: 0.45rem 0 1.5rem;
   font-family: var(--ev-font-display);
   font-weight: 600;
-  font-size: clamp(1.6rem, 1.3rem + 1.2vw, 2.25rem);
+  font-size: clamp(1.5rem, 1.25rem + 1vw, 2.05rem);
+  line-height: 1.42;
   color: var(--ev-amber);
 }
 body.ev-portal .benediction { max-inline-size: var(--ev-measure); }
@@ -3075,6 +3295,8 @@ body.ev-home h1 {
   max-inline-size: 20ch;
   font-size: clamp(2.1rem, 1.45rem + 2.8vw, 3.7rem);
   line-height: 1.06;
+  text-align: center;
+  text-wrap: balance;
 }
 body.ev-home .hero__sous-titre {
   margin: 0.45rem auto 0;
@@ -3082,9 +3304,10 @@ body.ev-home .hero__sous-titre {
   font-family: var(--ev-font-display);
   font-weight: 600;
   font-size: clamp(1.15rem, 0.95rem + 0.7vw, 1.55rem);
-  line-height: 1.3;
+  line-height: 1.34;
   color: var(--ev-amber);
   text-align: center;
+  text-wrap: balance;
 }
 body.ev-home .ev-hero-cta {
   display: flex;
@@ -3112,32 +3335,36 @@ body.ev-home .ev-hero-verse {
   border-color: var(--ev-border);
 }
 body.ev-home .ev-hero-verse .hero__verset {
-  padding: 0 1.15rem 1.1rem;
+  padding: 0.35rem 1.35rem 1.3rem;
   margin: 0;
 }
 body.ev-home .hero__verset blockquote {
-  margin: 0;
+  max-inline-size: var(--ev-measure);
+  margin: 0 auto;
 }
 body.ev-home .hero__verset p {
   margin: 0;
   font-family: var(--ev-font-display);
   font-style: italic;
-  font-size: clamp(1.12rem, 0.98rem + 0.4vw, 1.34rem);
-  line-height: 1.62;
+  font-size: clamp(1.12rem, 0.98rem + 0.4vw, 1.32rem);
+  line-height: 1.68;
   color: var(--ev-ink-strong);
 }
 body.ev-home .hero__verset p + p {
-  margin-block-start: 0.65rem;
+  margin-block-start: 0.85em;
 }
 body.ev-home .hero__v {
   font-family: var(--ev-font-ui);
   font-style: normal;
   font-weight: 700;
+  font-variant-numeric: tabular-nums;
   font-size: 0.68em;
   line-height: 0;
-  vertical-align: super;
+  position: relative;
+  top: -0.36em;
+  vertical-align: baseline;
   color: var(--ev-accent);
-  margin-inline-end: 0.2em;
+  padding-inline-end: 0.22em;
 }
 
 /* Sections & poles du portail racine */
@@ -3188,14 +3415,17 @@ body.ev-home .sous-sec__tete h4 {
 }
 body.ev-home .lead {
   max-inline-size: var(--ev-measure);
-  margin: 0 0 1rem;
-  padding-inline-start: 1.05rem;
+  margin: 0 0 1.25rem;
+  padding: 0.25rem 0 0.25rem 1.15rem;
   border-inline-start: 4px solid var(--ev-accent);
+  line-height: 1.68;
   color: var(--ev-ink-strong);
 }
 body.ev-home .note {
   max-inline-size: var(--ev-measure);
-  margin: 0 0 1rem;
+  margin: 0 0 1.2rem;
+  font-size: 0.96em;
+  line-height: 1.6;
   color: var(--ev-ink-soft);
 }
 
@@ -3251,7 +3481,10 @@ body.ev-home .maitre__stats li {
   font-size: var(--ev-label-size);
   color: var(--ev-amber);
 }
-body.ev-home .maitre__texte { margin: 0; }
+body.ev-home .maitre__texte {
+  margin: 0;
+  line-height: 1.68;
+}
 body.ev-home .maitre .actions { margin-block-start: auto; }
 
 /* Barre de recherche & filtres sur index.html */
@@ -3354,6 +3587,7 @@ body.ev-home .carte {
   background: var(--ev-bg-1);
 }
 body.ev-home .carte p { margin: 0; }
+body.ev-home .carte__texte { line-height: 1.66; }
 body.ev-home .carte :is(h3, h4, .carte__titre) {
   margin: 0;
   font-family: var(--ev-font-display);
@@ -3419,6 +3653,8 @@ body.ev-home .livre__titre-lien:hover {
 body.ev-home .livre__theme {
   margin: 0;
   font-style: italic;
+  line-height: 1.48;
+  text-wrap: balance;
   color: var(--ev-ink-soft);
 }
 body.ev-home .livre__ref {
@@ -3442,7 +3678,7 @@ body.ev-home .docs-grille {
   grid-template-columns: repeat(auto-fill, minmax(min(100%, 22rem), 1fr));
 }
 body.ev-home .doc-card { display: flex; }
-body.ev-home .doc-card .carte { flex: 1; }
+body.ev-home .doc-card .carte { flex: 1; inline-size: 100%; min-inline-size: 0; }
 
 /* Schema SVG Trinite */
 body.ev-home .schema { margin: 1.25rem auto 0; max-inline-size: 58rem; }
@@ -3469,7 +3705,7 @@ body.ev-home .piliers {
   body.ev-home .piliers { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 body.ev-home .piliers > li { display: flex; }
-body.ev-home .piliers .carte { flex: 1; }
+body.ev-home .piliers .carte { flex: 1; inline-size: 100%; min-inline-size: 0; }
 
 body.ev-home .acces {
   list-style: none;
@@ -3546,9 +3782,10 @@ body.ev-home .bloc__nom {
 }
 body.ev-home .bloc__intro {
   max-inline-size: var(--ev-measure);
-  margin: 0 0 1rem;
-  padding-inline-start: 1rem;
+  margin: 0 0 1.25rem;
+  padding: 0.2rem 0 0.2rem 1.05rem;
   border-inline-start: 3px solid var(--ev-border-ui);
+  line-height: 1.68;
 }
 
 body.ev-home .epitres {
@@ -3612,9 +3849,12 @@ body.ev-home .e-titre a:hover {
   text-decoration-color: var(--ev-accent);
 }
 body.ev-home .e-serie {
+  max-inline-size: var(--ev-measure);
+  margin-block-start: 0.2rem;
   font-family: var(--ev-font-display);
   font-style: italic;
   font-size: 1.12rem;
+  line-height: 1.36;
   color: var(--ev-ink-strong);
 }
 body.ev-home .e-meta {
@@ -3625,8 +3865,10 @@ body.ev-home .e-meta {
 }
 body.ev-home .e-note {
   grid-area: note;
-  padding-block-start: 0.6rem;
+  max-inline-size: var(--ev-measure);
+  padding-block-start: 0.75rem;
   border-top: 1px solid var(--ev-border);
+  line-height: 1.68;
   color: var(--ev-ink);
 }
 body.ev-home .e-docs {
@@ -3670,6 +3912,8 @@ body:is(.ev-home, .ev-portal, .ev-leaf, .cd-treatise, .cd-intro, .cd-pericope) :
   margin: 0.25rem auto;
   max-inline-size: 54rem;
   text-align: center;
+  -webkit-hyphens: none;
+  hyphens: none;
 }
 body:is(.ev-home, .ev-portal, .ev-leaf, .cd-treatise, .cd-intro, .cd-pericope) .footer__ia {
   margin-block-start: 0.8rem;
@@ -3697,7 +3941,7 @@ body:is(.ev-home, .ev-portal, .ev-leaf, .cd-treatise, .cd-intro, .cd-pericope) :
 }
 
 /* --------------------------------------------------------------------------
-   16. Fort zoom / 320 px (WCAG 1.4.10 Reflow : zero debordement horizontal)
+   16. Fort zoom / 320 px (WCAG 1.4.10 Reflow : zero debordement, zero rivieres)
    -------------------------------------------------------------------------- */
 @media (max-width: 24rem) {
   body:is(.ev-home, .ev-portal, .ev-leaf, .cd-treatise, .cd-intro, .cd-pericope) .nw {
@@ -3706,6 +3950,16 @@ body:is(.ev-home, .ev-portal, .ev-leaf, .cd-treatise, .cd-intro, .cd-pericope) :
   body:is(.ev-home, .ev-portal, .ev-leaf, .cd-treatise, .cd-intro, .cd-pericope) :is(.btn, .ev-btn, .mini-btn, .ev-chip, .filtre-btn, .sections a, .acces a, .sommaire a) {
     min-inline-size: 0;
     overflow-wrap: anywhere;
+  }
+}
+@media screen and (max-width: 36rem) {
+  html[data-ss-size="lg"] body:is(.ev-home, .ev-portal, .ev-leaf, .cd-treatise, .cd-intro, .cd-pericope) :where(
+    main p, main li, main dd, main blockquote,
+    .hero__verset blockquote, .hero__verset blockquote p,
+    .tete__verset blockquote, .tete__verset blockquote p,
+    .ev-passage__flow, .ev-passage__v
+  ) {
+    text-align: start;
   }
 }
 
