@@ -1,18 +1,18 @@
-# Programme de retraite d'études puritaines Coram Deo
+# Programme d'études puritaines Coram Deo
 
 ### Vision, Mission et Pérégrination : architecture théologique baptiste réformée, ingénierie méthodologique et parcours triennal à l'école des Puritains
 
-> « Ils portent encore des fruits dans la vieillesse, ils sont pleins de sève et verdoyants, pour faire connaître que l'Éternel est juste. » (*Psaume 92.15-16*, NEG79)
+> « Écoutons la fin du discours : Crains Dieu et observe ses commandements. C'est là ce que doit faire tout homme. » (*Ecclésiaste 12.13 · 2 Timothée 2.2*, NEG79)
 >
-> Ce programme concrétise un **projet personnel de retraite d'étude** d'André-Guy Bruneau (M.Sc. en informatique, plus de trente années d'expérience en architecture et ingénierie logicielle), inscrit dans la théologie biblique de la retraite exposée dans *Mission · Héritage* (ch. 21) : **changer d'affectation sans se retirer du service** (*Nombres 8.25-26* ; *Psaume 71.18* ; *Tite 2.2* ; *2 Timothée 2.2*). Il unifie l'ancien *Guide d'étude biblique* personnel et un parcours triennal sur les sources primaires puritaines du XVIIe siècle, afin d'irriguer les deux corpus déjà bâtis dans `SolaScriptura` (`CoramDeo`, 886 péricopes ; `Evangile`, 260 chapitres) et de transmettre des ressources mûres à l'Église Baptiste de Charlesbourg (EBC).
+> Ce programme concrétise un **parcours personnel d'études puritaines** d'André-Guy Bruneau (M.Sc. en informatique, plus de trente années d'expérience en architecture et ingénierie logicielle), ancré dans la vocation biblique de **croissance doctrinale, d'étude rigoureuse des Écritures et de transmission fidèle dans l'Église locale** (*Ecclésiaste 12.13-14* ; *2 Timothée 2.2*, NEG79). Il unifie l'ancien *Guide d'étude biblique* personnel et un itinéraire triennal sur les sources primaires puritaines du XVIIe siècle, afin d'irriguer les deux corpus déjà bâtis dans `SolaScriptura` (`CoramDeo`, 886 péricopes ; `Evangile`, 260 chapitres) et de transmettre des ressources mûres à l'Église Baptiste de Charlesbourg (EBC).
 
 ---
 
-## 1. Vocation de la retraite d'étude et architecture théologique Coram Deo
+## 1. Vocation du parcours d'étude et architecture théologique Coram Deo
 
-### 1.1. Une retraite féconde : conjurer l'oisiveté et transmettre à l'Église locale
+### 1.1. Croissance doctrinale, étude rigoureuse des Écritures et transmission dans l'Église locale
 
-L'Écriture ne connaît aucune retraite du discipulat, de la prière ni du service de l'assemblée. Les Lévites quittaient le portage pénible à cinquante ans tout en continuant d'assister leurs frères (*Nombres 8.25-26*). Un projet de retraite d'étude répond directement aux trois pièges de cette saison relevés dans *Mission · Héritage* : l'**auto-indulgence** (vivre la retraite comme une récompense centrée sur soi, *Luc 12.19*), l'**oisiveté** (l'absence d'horaire et d'œuvre qui engendre l'aigreur) et le **repli** hors de l'assemblée locale (*Hébreux 10.24-25*).
+L'Écriture appelle tout disciple à unir la crainte révérencielle de Dieu, la discipline persévérante de la Parole et la transmission fidèle au sein de l'assemblée (*Ecclésiaste 12.13-14* ; *2 Timothée 2.2*, NEG79). Un programme structuré d'études puritaines s'inscrit directement dans cette vocation : **approfondir la croissance doctrinale** pour affermir la foi dans la vérité révélée, **exercer une étude rigoureuse des Écritures** qui maintient la Parole inspirée comme norme souveraine, et **servir l'Église locale** par un enseignement et un mentorat durables (*Hébreux 10.24-25*).
 
 Dans l'économie de `SolaScriptura`, ce chantier joue un rôle précis : après l'analyse verset par verset des péricopes (`CoramDeo`) et la synthèse canonique chapitre par chapitre (`Evangile`), la fréquentation lente et directe des grands théologiens puritains du XVIIe siècle approfondit la contemplation trinitaire, affûte la casuistique pastorale et produit des synthèses transmissibles (études bibliques, mentorat, catéchèse d'adultes) pour l'Église locale.
 
@@ -129,7 +129,7 @@ L'expérience en architecture logicielle transforme la lecture d'ouvrages denses
 * **Traçabilité stricte et contrôle qualité** : toute fiche cite la référence primaire exacte (auteur, volume, traité, chapitre, page), sépare nettement l'exégèse du texte biblique (norme souveraine) du commentaire puritain (norme subordonnée), et rattache la note aux dossiers existants de `CoramDeo/` et d'`Evangile/`.
 
 ```yaml
-# Configuration Logos Bible Software : Retraite Coram Deo (8 puritains)
+# Configuration Logos Bible Software : Parcours Coram Deo (8 puritains)
 collections_dynamiques:
   - nom: "Corpus Puritain - Coram Deo (8 auteurs)"
     regle: >
@@ -156,7 +156,7 @@ requetes_transversales_logos:
   sacerdoce_et_esprit:   'bible:"Hebrews 4:14-16" OR bible:"Romans 8:13-16"'
   vision_et_gloire:      '("beholding" OR "contemplation") NEAR ("glory of Christ" OR "image")'
   office_paraclet:       '("Comforter" OR "Advocate") NEAR ("Spirit" OR "Holy Ghost")'
-  teleologie_retraite:   '("chief end" OR "utmost end") NEAR ("glory" OR "enjoy")'
+  teleologie_gloire:     '("chief end" OR "utmost end") NEAR ("glory" OR "enjoy")'
   garde_du_coeur:        '("keep" OR "keeping") WITHIN 4 WORDS "heart"'
 ```
 
@@ -187,9 +187,9 @@ requetes_transversales_logos:
 
 <!-- pagebreak -->
 
-## 5. Architecture temporelle de retraite (3 ans · 6 phases · ~11 h/semaine)
+## 5. Architecture temporelle du parcours (3 ans · 6 phases · ~11 h/semaine)
 
-Le premier brouillon imposait un sprint scolaire de 60 semaines à ~115 pages/semaine d'anglais théologique du XVIIe siècle, incompatible avec la rumination priante et l'assimilation réelle. Le programme finalisé adopte une **cadence d'ingénieur à la retraite : soutenable, modulaire et auto-régulée sur 36 mois**.
+Le premier brouillon imposait un sprint scolaire de 60 semaines à ~115 pages/semaine d'anglais théologique du XVIIe siècle, incompatible avec la rumination priante et l'assimilation réelle. Le programme finalisé adopte une **cadence d'ingénieur : soutenable, modulaire et auto-régulée sur 36 mois**.
 
 * **Découpage en 6 phases semestrielles de 24 semaines chacune** :
   - **18 semaines d'étude active** par semestre : 3 modules de 6 semaines (~330 à 400 pages par module, soit **~55 à 65 pages par semaine**).
@@ -256,7 +256,7 @@ Le premier brouillon imposait un sprint scolaire de 60 semaines à ~115 pages/se
 
 * **Module 6.1 (Sem. 91–96 · ~400 p.) : Endurance de la foi et discipline paternelle** : **Manton**, *Works, vol. 13–15* (*Sermons on Hebrews 11*, sélection de 25 sermons + *Treatise on the Life of Faith* et *Treatise on Self-Denial*) + **Owen**, *Works, vol. 24* (*Exposition of Hebrews 12* : persévérance et discipline filiale). *Ponts SolaScriptura* : `Hébreux 11–13` (`CoramDeo` & `Evangile`).
 * **Module 6.2 (Sem. 97–102 · ~360 p.) : Discernement de la Providence divine** : **Flavel**, *Whole Works, vol. 4* (*The Mystery of Providence*, intégral) + **Charnock**, *Works, vol. 1* (*A Discourse of Divine Providence*, intégral), relus en miroir avec les trois années du *Registre binaire de Providence*. *Ponts SolaScriptura* : `Genèse` ; `Romains 8` ; `Mission · Héritage`.
-* **Module 6.3 (Sem. 103–108 · ~420 p.) : Pérégrination narrative, mentorat et vision béatifique** : **Bunyan**, *Grace Abounding to the Chief of Sinners*, *The Heavenly Footman* et *The Pilgrim's Progress* (Partie I : course personnelle ; Partie II : accompagnement communautaire de *Great-heart*) + **Owen**, *Works, vol. 1* (*Meditations and Discourses on the Glory of Christ*, écrit à la veille de sa mort : passage de la foi à la vue). *Ponts SolaScriptura* : `Mission · Héritage` (ch. 21–22 : Retraite et préparation à la mort) ; `Apocalypse 21–22`.
+* **Module 6.3 (Sem. 103–108 · ~420 p.) : Pérégrination narrative, mentorat et vision béatifique** : **Bunyan**, *Grace Abounding to the Chief of Sinners*, *The Heavenly Footman* et *The Pilgrim's Progress* (Partie I : course personnelle ; Partie II : accompagnement communautaire de *Great-heart*) + **Owen**, *Works, vol. 1* (*Meditations and Discourses on the Glory of Christ*, écrit à la veille de sa mort : passage de la foi à la vue). *Ponts SolaScriptura* : `Mission · Héritage` (ch. 20 et 22 : Persévérance et préparation à la gloire et à la mort) ; `Apocalypse 21–22`.
 * **Fil rouge Phase 6 (clôture)** : **Manton**, *Works, vol. 8* (*Psaume 119*, sermons 161–190), en parallèle avec la conclusion de `19 - Psaume 119` (`CoramDeo`).
 
 ---

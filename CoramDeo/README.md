@@ -143,7 +143,7 @@ l'historique du dépôt le 15 septembre 2026.
 - **[`Puritains/Puritains.html`](<3 - Pérégrination/00 - Avant-propos/Puritains/Puritains.html>)** (avec
   [`Puritains.md`](<3 - Pérégrination/00 - Avant-propos/Puritains/Puritains.md>) et
   [`Puritains.pdf`](<3 - Pérégrination/00 - Avant-propos/Puritains/Puritains.pdf>)) : programme
-  personnel triennal de retraite d'études puritaines *Coram Deo* (6 phases, 18 modules sur 8
+  personnel triennal d'études puritaines *Coram Deo* (6 phases, 18 modules sur 8
   puritains : Owen, Goodwin, Charnock, Watson, Manton, Bunyan, Flavel et Baxter circonscrit),
   intégrant la méthode d'étude biblique personnelle (langues originales, Bible à marges larges et
   intercalaire, carnets de prière et de Providence), la stratégie d'acquisition `logos.com`
@@ -346,7 +346,7 @@ Python standard, plus `reportlab` pour les PDF.
     │   ├── Confession de foi-EBC.pdf         Confession de foi de l'Église (rév. 2016)
     │   ├── PrecisDicipulat.md / .pdf         Précis du discipulat chrétien
     │   ├── PlanEvangélisation.md / .pdf      Essai sur The Master Plan of Evangelism (Coleman)
-    │   ├── Puritains/Puritains.html / .md / .pdf   Programme triennal de retraite d'études puritaines
+    │   ├── Puritains/Puritains.html / .md / .pdf   Programme triennal d'études puritaines
     │   └── extract_nt.py, extract_at.py, md-to-pdf.py
     │
     ├── 01 - Genèse/                          AT : Genèse 1 à 11 (série complète)
