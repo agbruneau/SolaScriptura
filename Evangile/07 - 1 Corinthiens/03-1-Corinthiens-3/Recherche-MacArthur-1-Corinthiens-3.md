@@ -10,15 +10,51 @@
 
 ## Contexte du passage
 
-> « Pour moi, frères, ce n’est pas comme à des hommes spirituels que j’ai pu vous parler, mais comme à des hommes charnels, comme à des enfants en Christ. Je vous ai donné du lait, non de la nourriture solide, car vous ne pouviez pas la supporter; et vous ne le pouvez pas même à présent, parce que vous êtes encore charnels. En effet, puisqu’il y a parmi vous de la jalousie et des disputes, n’êtes-vous pas charnels, et ne marchez-vous pas selon l’homme? » (1 Corinthiens 3.1-3, NEG)
+> « Pour moi, frères, ce n’est pas comme à des hommes spirituels que j’ai pu vous parler, mais comme à des hommes charnels, comme à des enfants en Christ. » (1 Corinthiens 3.1, NEG)
+
+> « Je vous ai donné du lait, non de la nourriture solide, car vous ne pouviez pas la supporter; et vous ne le pouvez pas même à présent, parce que vous êtes encore charnels. » (1 Corinthiens 3.2, NEG)
+
+> « En effet, puisqu’il y a parmi vous de la jalousie et des disputes, n’êtes-vous pas charnels, et ne marchez-vous pas selon l’homme? » (1 Corinthiens 3.3, NEG)
+
+> « Quand l’un dit: Moi, je suis de Paul! et un autre: Moi, d’Apollos! n’êtes-vous pas des hommes? » (1 Corinthiens 3.4, NEG)
+
+> « Qu’est-ce donc qu’Apollos, et qu’est-ce que Paul? Des serviteurs, par le moyen desquels vous avez cru, selon que le Seigneur l’a donné à chacun. » (1 Corinthiens 3.5, NEG)
+
+> « J’ai planté, Apollos a arrosé, mais Dieu a fait croître, » (1 Corinthiens 3.6, NEG)
 
 > « en sorte que ce n’est pas celui qui plante qui est quelque chose, ni celui qui arrose, mais Dieu qui fait croître. » (1 Corinthiens 3.7, NEG)
 
-> « car le jour la fera connaître, parce qu’elle se révélera dans le feu, et le feu éprouvera ce qu’est l’œuvre de chacun. Si l’œuvre bâtie par quelqu’un sur le fondement subsiste, il recevra une récompense. Si l’œuvre de quelqu’un est consumée, il perdra sa récompense; pour lui, il sera sauvé, mais comme au travers du feu. » (1 Corinthiens 3.13-15, NEG)
+> « Celui qui plante et celui qui arrose sont égaux, et chacun recevra sa propre récompense selon son propre travail. » (1 Corinthiens 3.8, NEG)
 
-> « Ne savez-vous pas que vous êtes le temple de Dieu, et que l’Esprit de Dieu habite en vous? Si quelqu’un détruit le temple de Dieu, Dieu le détruira; car le temple de Dieu est saint, et c’est ce que vous êtes. » (1 Corinthiens 3.16-17, NEG)
+> « Car nous sommes ouvriers avec Dieu. Vous êtes le champ de Dieu, l’édifice de Dieu. » (1 Corinthiens 3.9, NEG)
 
-> « Que personne donc ne mette sa gloire dans des hommes; car tout est à vous, soit Paul, soit Apollos, soit Céphas, soit le monde, soit la vie, soit la mort, soit les choses présentes, soit les choses à venir. Tout est à vous; et vous êtes à Christ, et Christ est à Dieu. » (1 Corinthiens 3.21-23, NEG)
+> « Selon la grâce de Dieu qui m’a été donnée, j’ai posé le fondement comme un sage architecte, et un autre bâtit dessus. Mais que chacun prenne garde à la manière dont il bâtit dessus. » (1 Corinthiens 3.10, NEG)
+
+> « Car personne ne peut poser un autre fondement que celui qui a été posé, savoir Jésus-Christ. » (1 Corinthiens 3.11, NEG)
+
+> « Or, si quelqu’un bâtit sur ce fondement avec de l’or, de l’argent, des pierres précieuses, du bois, du foin, du chaume, l’œuvre de chacun sera manifestée; » (1 Corinthiens 3.12, NEG)
+
+> « car le jour la fera connaître, parce qu’elle se révélera dans le feu, et le feu éprouvera ce qu’est l’œuvre de chacun. » (1 Corinthiens 3.13, NEG)
+
+> « Si l’œuvre bâtie par quelqu’un sur le fondement subsiste, il recevra une récompense. » (1 Corinthiens 3.14, NEG)
+
+> « Si l’œuvre de quelqu’un est consumée, il perdra sa récompense; pour lui, il sera sauvé, mais comme au travers du feu. » (1 Corinthiens 3.15, NEG)
+
+> « Ne savez-vous pas que vous êtes le temple de Dieu, et que l’Esprit de Dieu habite en vous? » (1 Corinthiens 3.16, NEG)
+
+> « Si quelqu’un détruit le temple de Dieu, Dieu le détruira; car le temple de Dieu est saint, et c’est ce que vous êtes. » (1 Corinthiens 3.17, NEG)
+
+> « Que nul ne s’abuse lui-même: si quelqu’un parmi vous pense être sage selon ce siècle, qu’il devienne fou, afin de devenir sage. » (1 Corinthiens 3.18, NEG)
+
+> « Car la sagesse de ce monde est une folie devant Dieu. Aussi est-il écrit: Il prend les sages dans leur ruse. » (1 Corinthiens 3.19, NEG)
+
+> « Et encore: Le Seigneur connaît les pensées des sages, Il sait qu’elles sont vaines. » (1 Corinthiens 3.20, NEG)
+
+> « Que personne donc ne mette sa gloire dans des hommes; car tout est à vous, » (1 Corinthiens 3.21, NEG)
+
+> « soit Paul, soit Apollos, soit Céphas, soit le monde, soit la vie, soit la mort, soit les choses présentes, soit les choses à venir. Tout est à vous; » (1 Corinthiens 3.22, NEG)
+
+> « et vous êtes à Christ, et Christ est à Dieu. » (1 Corinthiens 3.23, NEG)
 
 Après avoir opposé à la fin du chapitre 2 l'homme naturel inconverti (*psychikos*, 2.14) et l'homme spirituel régénéré et illuminé par l'Esprit (*pneumatikos*, 2.15-16), Paul applique directement cette grille d'analyse aux Corinthiens dès 3.1-4. Bien qu'ils possèdent l'Esprit et « la pensée de Christ », Paul n'a pas pu leur parler comme à des hommes spirituels matures, mais comme à des hommes charnels (*sarkinois* / *sarkikois*), comme à des nourrissons en Christ (*nēpiois en Christō*) qui ne supportent encore que du lait tant leurs jalousies et leurs disputes partisanes prouvent qu'ils marchent « selon l'homme ».
 

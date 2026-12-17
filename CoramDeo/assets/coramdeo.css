@@ -27,6 +27,7 @@ body:is(.cd-treatise, .cd-intro, .cd-pericope) .ev-layout {
     display: block;
     position: sticky;
     inset-block-start: calc(var(--ev-sticky-h) + 1rem);
+    max-block-size: calc(100vh - var(--ev-sticky-h) - 2rem);
     max-block-size: calc(100dvh - var(--ev-sticky-h) - 2rem);
     overflow-y: auto;
     padding: 1rem 0.9rem;
@@ -54,11 +55,6 @@ body:is(.cd-treatise, .cd-intro, .cd-pericope) main > article.section {
   margin: 0;
   padding: var(--ss-section-gap, clamp(2.2rem, 4.8vw, 3.5rem)) 0;
   scroll-margin-top: calc(var(--ev-sticky-h) + 1.15rem);
-}
-
-body:is(.cd-treatise, .cd-intro, .cd-pericope) main > article.section:nth-of-type(n+2) {
-  content-visibility: auto;
-  contain-intrinsic-block-size: auto 32rem;
 }
 
 body:is(.cd-treatise, .cd-intro, .cd-pericope) main > article.section > :is(
@@ -92,9 +88,8 @@ body:is(.cd-treatise, .cd-intro, .cd-pericope) main > .hero {
   scroll-margin-top: calc(var(--ev-sticky-h) + 1rem);
 }
 
-body:is(.cd-treatise, .cd-intro, .cd-pericope) .hero__frame,
 body:is(.cd-treatise, .cd-intro, .cd-pericope) main > .hero > p:has(> a.pill) {
-  display: none !important;
+  display: none;
 }
 
 body:is(.cd-treatise, .cd-intro, .cd-pericope) .hero .logos {
@@ -564,12 +559,18 @@ body.cd-treatise .encadre {
   background: var(--ev-bg-2);
   line-height: 1.66;
 }
-body.cd-treatise .encadre h4 {
-  margin-block: 0 0.55rem;
+body.cd-treatise .section .encadre > :is(h3, h4) {
+  margin: 0 0 0.55rem;
+  padding-block-end: 0;
+  border-bottom: 0;
+  font-family: var(--ev-font-display);
+  font-size: clamp(1.28rem, 1.08rem + 0.6vw, 1.58rem);
+  font-weight: 600;
+  line-height: 1.22;
   color: var(--ev-accent-bright);
+  max-inline-size: none;
 }
-body.cd-treatise .encadre p + h4,
-body.cd-treatise .encadre .liste + h4 {
+body.cd-treatise .section .encadre :is(p, .liste) + :is(h3, h4) {
   margin-block-start: 1.35rem;
 }
 body.cd-treatise .encadre p {
@@ -876,8 +877,8 @@ body.cd-pericope .table-wrap {
   background: var(--ev-bg-1);
 }
 
-body.cd-pericope .mots {
-  min-inline-size: 0 !important;
+body.cd-pericope .table-wrap .mots {
+  min-inline-size: 0;
   inline-size: 100%;
   line-height: var(--ss-leading-tight, 1.58);
 }
@@ -941,13 +942,60 @@ body.cd-pericope .trad b {
   font-weight: 700;
 }
 
-/* Surcharge explicite (#mots-cles/#commentateurs) > nav.css L911-1010 :
-   elimine le bug d'echappement CSS (COMPARwS) et theme les cartes empilees */
-@media (max-width: 47.99rem) {
+/* Basculement autonome de .mots en cartes empilees sur conteneur < 40rem (MWG @container) */
+@container cd-main (inline-size < 40rem) {
   body.cd-pericope .table-wrap {
     overflow-x: visible;
     border: none;
     background: transparent;
+  }
+}
+
+@container (inline-size < 40rem) {
+  body.cd-pericope .mots,
+  body.cd-pericope .mots :is(tbody, tr, th, td) {
+    display: block;
+    inline-size: 100%;
+  }
+  body.cd-pericope .mots thead {
+    display: none;
+  }
+  body.cd-pericope .mots tbody tr {
+    margin: 0 0 0.85rem;
+    padding: 0.85rem 1rem;
+    background: var(--ev-bg-1);
+    border: 1px solid var(--ev-border);
+    border-inline-start: 3px solid var(--ev-accent);
+    border-radius: 0 var(--ev-radius-sm) var(--ev-radius-sm) 0;
+  }
+  body.cd-pericope .mots tbody tr:last-child {
+    margin-block-end: 0;
+  }
+  body.cd-pericope .mots tbody th[scope="row"] {
+    position: static;
+    background: transparent;
+    padding: 0 0 0.5rem;
+    margin-block-end: 0.45rem;
+    border-block-end: 1px solid var(--ev-border);
+    color: var(--ev-accent-bright);
+  }
+  body.cd-pericope #commentateurs .mots tbody th[scope="row"] {
+    display: inline-block;
+    inline-size: auto;
+    padding: 0.15rem 0.55rem;
+    border: 1px solid var(--ev-border-ui);
+    border-radius: var(--ev-radius-sm);
+    background: var(--ev-bg-2);
+    color: var(--ev-accent-bright);
+  }
+  body.cd-pericope .mots tbody td {
+    padding: 0.4rem 0;
+    border: 0;
+  }
+  body.cd-pericope .mots tbody td + td {
+    margin-block-start: 0.35rem;
+    padding-block-start: 0.5rem;
+    border-block-start: 1px solid var(--ev-border);
   }
   body.cd-pericope .col-sens {
     min-inline-size: 0;
@@ -961,22 +1009,6 @@ body.cd-pericope .trad b {
     text-align: start;
     -webkit-hyphens: none;
     hyphens: none;
-  }
-  body.cd-pericope .mots tbody tr {
-    background: var(--ev-bg-1);
-    border: 1px solid var(--ev-border);
-    border-inline-start: 3px solid var(--ev-accent);
-    border-radius: 0 var(--ev-radius-sm) var(--ev-radius-sm) 0;
-  }
-  body.cd-pericope .mots tbody th[scope="row"] {
-    border-block-end: 1px solid var(--ev-border);
-  }
-  body.cd-pericope .mots tbody td + td {
-    border-block-start: 1px solid var(--ev-border);
-  }
-  body.cd-pericope #commentateurs .mots tbody th[scope="row"] {
-    border: 1px solid var(--ev-border-ui);
-    color: var(--ev-accent-bright);
   }
   body.cd-pericope #mots-cles .mots tbody td[data-label]::before,
   body.cd-pericope #commentateurs .mots tbody td[data-label]::before {
@@ -1047,94 +1079,6 @@ body.cd-pericope .trad b {
   }
   body.cd-pericope .mots .trad {
     display: flex;
-    flex-direction: row;
-    flex-wrap: wrap;
-    gap: 0.35rem 0.75rem;
-  }
-}
-
-@container (inline-size < 40rem) {
-  body.cd-pericope .col-sens {
-    min-inline-size: 0;
-  }
-  body.cd-pericope #mots-cles .mots tbody td.col-sens {
-    text-align: justify;
-    text-justify: inter-word;
-  }
-  body.cd-pericope #mots-cles .mots tbody td::before,
-  body.cd-pericope #commentateurs .mots tbody td::before {
-    text-align: start;
-    -webkit-hyphens: none;
-    hyphens: none;
-  }
-  body.cd-pericope #mots-cles .mots tbody td[data-label]::before,
-  body.cd-pericope #commentateurs .mots tbody td[data-label]::before {
-    content: attr(data-label);
-    display: block;
-    margin-block-end: 0.18rem;
-    font-family: var(--ev-font-ui);
-    font-size: var(--ev-label-size);
-    font-weight: 700;
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
-    color: var(--ev-accent);
-  }
-  body.cd-pericope #mots-cles .mots tbody td.col-sens:not([data-label])::before {
-    content: "Sens littéral";
-    display: block;
-    margin-block-end: 0.18rem;
-    font-family: var(--ev-font-ui);
-    font-size: var(--ev-label-size);
-    font-weight: 700;
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
-    color: var(--ev-accent);
-  }
-  body.cd-pericope #mots-cles .mots tbody td:not([data-label]):nth-of-type(2)::before {
-    content: "Champ sémantique";
-    display: block;
-    margin-block-end: 0.18rem;
-    font-family: var(--ev-font-ui);
-    font-size: var(--ev-label-size);
-    font-weight: 700;
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
-    color: var(--ev-accent);
-  }
-  body.cd-pericope #mots-cles .mots tbody td:not([data-label]):nth-of-type(3)::before {
-    content: "Traductions comparées";
-    display: block;
-    margin-block-end: 0.2rem;
-    font-family: var(--ev-font-ui);
-    font-size: var(--ev-label-size);
-    font-weight: 700;
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
-    color: var(--ev-accent);
-  }
-  body.cd-pericope #commentateurs .mots tbody td:not([data-label]):nth-of-type(1)::before {
-    content: "Sermon";
-    display: block;
-    margin-block-end: 0.18rem;
-    font-family: var(--ev-font-ui);
-    font-size: var(--ev-label-size);
-    font-weight: 700;
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
-    color: var(--ev-accent);
-  }
-  body.cd-pericope #commentateurs .mots tbody td:not([data-label]):nth-of-type(2)::before {
-    content: "Passage";
-    display: block;
-    margin-block-end: 0.18rem;
-    font-family: var(--ev-font-ui);
-    font-size: var(--ev-label-size);
-    font-weight: 700;
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
-    color: var(--ev-accent);
-  }
-  body.cd-pericope .mots .trad {
     flex-direction: row;
     flex-wrap: wrap;
     gap: 0.35rem 0.75rem;
@@ -1423,6 +1367,12 @@ body:is(.cd-treatise, .cd-intro, .cd-pericope) .pill:hover {
     max-inline-size: 100% !important;
   }
 
+  body:is(.cd-treatise, .cd-intro, .cd-pericope) .ev-layout > main,
+  body.cd-treatise .tableau__scroll,
+  body.cd-pericope .table-wrap {
+    container-type: normal !important;
+  }
+
   body:is(.cd-treatise, .cd-intro, .cd-pericope) .cd-intro-tools,
   body:is(.cd-treatise, .cd-intro, .cd-pericope) .footer__retour,
   body:is(.cd-treatise, .cd-intro, .cd-pericope) .ev-toc,
@@ -1430,7 +1380,6 @@ body:is(.cd-treatise, .cd-intro, .cd-pericope) .pill:hover {
     display: none !important;
   }
 
-  body:is(.cd-treatise, .cd-intro, .cd-pericope) main > article.section:nth-of-type(n+2),
   body.cd-intro .semaine {
     content-visibility: visible !important;
     contain-intrinsic-block-size: auto !important;
@@ -1452,8 +1401,17 @@ body:is(.cd-treatise, .cd-intro, .cd-pericope) .pill:hover {
     widows: 3;
   }
 
-  body:is(.cd-treatise, .cd-intro, .cd-pericope) :is(.encadre, .sommaire, .semaine a, blockquote, .tableau__scroll, .table-wrap) {
+  body:is(.cd-treatise, .cd-intro, .cd-pericope) :is(.encadre, .sommaire, .semaine a, blockquote) {
     background: #ffffff !important;
+    break-inside: avoid;
+  }
+
+  body:is(.cd-treatise, .cd-intro, .cd-pericope) :is(.tableau__scroll, .table-wrap) {
+    background: #ffffff !important;
+    overflow: visible !important;
+  }
+
+  body:is(.cd-treatise, .cd-intro, .cd-pericope) table tr {
     break-inside: avoid;
   }
 

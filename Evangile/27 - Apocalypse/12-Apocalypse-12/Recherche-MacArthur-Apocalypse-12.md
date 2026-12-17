@@ -119,11 +119,11 @@ Exposition intégrale des dix-huit versets d'Apocalypse 12 selon la versificatio
 
 | Code | Sermon | Passage |
 |---|---|---|
-| 66-41 | [The War of the Ages, Part 1](https://www.gty.org/sermons/66-41/the-war-of-the-ages-part-1) | Ap 12.1-6 |
-| 66-42 | [The War of the Ages, Part 2](https://www.gty.org/sermons/66-42/the-war-of-the-ages-part-2) | Ap 12.7-12 |
-| 66-43 | [The War of the Ages, Part 3](https://www.gty.org/sermons/66-43/the-war-of-the-ages-part-3) | Ap 12.13-17 |
-| 66-44 | [The Beast Out of the Sea, Part 1](https://www.gty.org/sermons/66-44/the-beast-out-of-the-sea-part-1) | Ap 12.18 (13.1a NASB); 13.1 |
-| 66-45 | [The Beast Out of the Sea, Part 2](https://www.gty.org/sermons/66-45/the-beast-out-of-the-sea-part-2) | Ap 12.18 (13.1a NASB); 13.1-4 |
+| 66-41 | [The War of the Ages, Part 1](https://www.gty.org/sermons/66-41) | Ap 12.1-6 |
+| 66-42 | [The War of the Ages, Part 2](https://www.gty.org/sermons/66-42) | Ap 12.7-12 |
+| 66-43 | [The War of the Ages, Part 3](https://www.gty.org/sermons/66-43) | Ap 12.13-17 |
+| 66-44 | [The Beast Out of the Sea, Part 1](https://www.gty.org/sermons/66-44) | Ap 12.18 (13.1a NASB); 13.1 |
+| 66-45 | [The Beast Out of the Sea, Part 2](https://www.gty.org/sermons/66-45) | Ap 12.18 (13.1a NASB); 13.1-4 |
 
 La question centrale d'Apocalypse 12 est de dévoiler la racine spirituelle du conflit de la Tribulation : qui sont la femme, l'enfant mâle et le dragon, pourquoi Satan se déchaîne-t-il avec une telle fureur dans les trois ans et demi finaux, et comment Dieu assure-t-il la victoire de son peuple? Dans sa trilogie « La guerre des âges » (66-41 à 66-43), complétée en 66-44 et 66-45 pour la charnière de 12.18, MacArthur lit ce chapitre comme le résumé prophétique du combat millénaire de Satan contre Israël, le Messie et les saints.
 

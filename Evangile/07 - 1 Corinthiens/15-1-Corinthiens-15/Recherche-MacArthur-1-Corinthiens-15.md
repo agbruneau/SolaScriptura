@@ -10,17 +10,121 @@
 
 ## Contexte du passage
 
-> « Je vous rappelle, frères, l’Evangile que je vous ai annoncé, que vous avez reçu, dans lequel vous avez persévéré, et par lequel vous êtes sauvés, si vous le retenez dans les termes où je vous l’ai annoncé; autrement, vous auriez cru en vain. Je vous ai enseigné avant tout, comme je l’avais aussi reçu, que Christ est mort pour nos péchés, selon les Ecritures; il a été enseveli, et il est ressuscité le troisième jour, selon les Ecritures; » (1 Corinthiens 15.1-4, NEG)
+> « Je vous rappelle, frères, l’Evangile que je vous ai annoncé, que vous avez reçu, dans lequel vous avez persévéré, » (1 Corinthiens 15.1, NEG)
+
+> « et par lequel vous êtes sauvés, si vous le retenez dans les termes où je vous l’ai annoncé; autrement, vous auriez cru en vain. » (1 Corinthiens 15.2, NEG)
+
+> « Je vous ai enseigné avant tout, comme je l’avais aussi reçu, que Christ est mort pour nos péchés, selon les Ecritures; » (1 Corinthiens 15.3, NEG)
+
+> « il a été enseveli, et il est ressuscité le troisième jour, selon les Ecritures; » (1 Corinthiens 15.4, NEG)
+
+> « et il est apparu à Céphas, puis aux douze. » (1 Corinthiens 15.5, NEG)
+
+> « Ensuite, il est apparu à plus de cinq cents frères à la fois, dont la plupart sont encore vivants, et dont quelques-uns sont morts. » (1 Corinthiens 15.6, NEG)
+
+> « Ensuite, il est apparu à Jacques, puis à tous les apôtres. » (1 Corinthiens 15.7, NEG)
+
+> « Après eux tous, il m’est aussi apparu à moi, comme à l’avorton; » (1 Corinthiens 15.8, NEG)
+
+> « car je suis le moindre des apôtres, je ne suis pas digne d’être appelé apôtre, parce que j’ai persécuté l’Eglise de Dieu. » (1 Corinthiens 15.9, NEG)
+
+> « Par la grâce de Dieu je suis ce que je suis, et sa grâce envers moi n’a pas été vaine; loin de là, j’ai travaillé plus qu’eux tous, non pas moi toutefois, mais la grâce de Dieu qui est avec moi. » (1 Corinthiens 15.10, NEG)
+
+> « Ainsi donc, que ce soit moi, que ce soient eux, voilà ce que nous prêchons, et c’est ce que vous avez cru. » (1 Corinthiens 15.11, NEG)
+
+> « Or, si l’on prêche que Christ est ressuscité des morts, pourquoi quelques-uns parmi vous disent-ils qu’il n’y a point de résurrection des morts? » (1 Corinthiens 15.12, NEG)
+
+> « S’il n’y a point de résurrection des morts, Christ non plus n’est pas ressuscité. » (1 Corinthiens 15.13, NEG)
 
 > « Et si Christ n’est pas ressuscité, notre prédication est donc vaine, et votre foi aussi est vaine. » (1 Corinthiens 15.14, NEG)
 
-> « Mais maintenant, Christ est ressuscité des morts, il est les prémices de ceux qui sont morts. Car, puisque la mort est venue par un homme, c’est aussi par un homme qu’est venue la résurrection des morts. Et comme tous meurent en Adam, de même aussi tous revivront en Christ, » (1 Corinthiens 15.20-22, NEG)
+> « Il se trouve même que nous sommes de faux témoins à l’égard de Dieu, puisque nous avons témoigné contre Dieu qu’il a ressuscité Christ, tandis qu’il ne l’aurait pas ressuscité, si les morts ne ressuscitent point. » (1 Corinthiens 15.15, NEG)
 
-> « Ainsi en est-il de la résurrection des morts. Le corps est semé corruptible, il ressuscite incorruptible; il est semé méprisable, il ressuscite glorieux; il est semé infirme, il ressuscite plein de force; il est semé corps naturel, il ressuscite corps spirituel. S’il y a un corps naturel, il y a aussi un corps spirituel. » (1 Corinthiens 15.42-44, NEG)
+> « Car si les morts ne ressuscitent point, Christ non plus n’est pas ressuscité. » (1 Corinthiens 15.16, NEG)
 
-> « Voici, je vous dis un mystère: nous ne mourrons pas tous, mais tous nous serons changés, en un instant, en un clin d’œil, à la dernière trompette. La trompette sonnera, et les morts ressusciteront incorruptibles, et nous, nous serons changés. » (1 Corinthiens 15.51-52, NEG)
+> « Et si Christ n’est pas ressuscité, votre foi est vaine, vous êtes encore dans vos péchés, » (1 Corinthiens 15.17, NEG)
 
-> « Mais grâces soient rendues à Dieu, qui nous donne la victoire par notre Seigneur Jésus-Christ! Ainsi, mes frères bien-aimés, soyez fermes, inébranlables, travaillant de mieux en mieux à l’œuvre du Seigneur, sachant que votre travail ne sera pas vain dans le Seigneur. » (1 Corinthiens 15.57-58, NEG)
+> « et par conséquent aussi ceux qui sont morts en Christ sont perdus. » (1 Corinthiens 15.18, NEG)
+
+> « Si c’est dans cette vie seulement que nous espérons en Christ, nous sommes les plus malheureux de tous les hommes. » (1 Corinthiens 15.19, NEG)
+
+> « Mais maintenant, Christ est ressuscité des morts, il est les prémices de ceux qui sont morts. » (1 Corinthiens 15.20, NEG)
+
+> « Car, puisque la mort est venue par un homme, c’est aussi par un homme qu’est venue la résurrection des morts. » (1 Corinthiens 15.21, NEG)
+
+> « Et comme tous meurent en Adam, de même aussi tous revivront en Christ, » (1 Corinthiens 15.22, NEG)
+
+> « mais chacun en son rang, Christ comme prémices, puis ceux qui appartiennent à Christ, lors de son avènement. » (1 Corinthiens 15.23, NEG)
+
+> « Ensuite viendra la fin, quand il remettra le royaume à celui qui est Dieu et Père, après avoir réduit à l’impuissance toute domination, toute autorité et toute puissance. » (1 Corinthiens 15.24, NEG)
+
+> « Car il faut qu’il règne jusqu’à ce qu’il ait mis tous ses ennemis sous ses pieds. » (1 Corinthiens 15.25, NEG)
+
+> « Le dernier ennemi qui sera réduit à l’impuissance, c’est la mort. » (1 Corinthiens 15.26, NEG)
+
+> « Dieu, en effet, a tout mis sous ses pieds. Mais lorsqu’il dit que tout lui a été soumis, il est évident que celui qui lui a soumis toutes choses est excepté. » (1 Corinthiens 15.27, NEG)
+
+> « Et lorsque toutes choses lui auront été soumises, alors le Fils lui-même sera soumis à celui qui lui a soumis toutes choses, afin que Dieu soit tout en tous. » (1 Corinthiens 15.28, NEG)
+
+> « Autrement, que feraient ceux qui se font baptiser pour les morts? Si les morts ne ressuscitent absolument pas, pourquoi se font-ils baptiser pour eux? » (1 Corinthiens 15.29, NEG)
+
+> « Et nous, pourquoi sommes-nous à toute heure en péril? » (1 Corinthiens 15.30, NEG)
+
+> « Chaque jour je suis exposé à la mort, je l’atteste, frères, par la gloire dont vous êtes pour moi le sujet, en Jésus-Christ notre Seigneur. » (1 Corinthiens 15.31, NEG)
+
+> « Si c’est dans des vues humaines que j’ai combattu contre les bêtes à Ephèse, quel avantage m’en revient-il? Si les morts ne ressuscitent pas, Mangeons et buvons, car demain nous mourrons. » (1 Corinthiens 15.32, NEG)
+
+> « Ne vous y trompez pas: les mauvaises compagnies corrompent les bonnes mœurs. » (1 Corinthiens 15.33, NEG)
+
+> « Revenez à vous-mêmes, comme il est convenable, et ne péchez point; car quelques-uns ne connaissent pas Dieu, je le dis à votre honte. » (1 Corinthiens 15.34, NEG)
+
+> « Mais quelqu’un dira: Comment les morts ressuscitent-ils, et avec quel corps viennent-ils? » (1 Corinthiens 15.35, NEG)
+
+> « Insensé! ce que tu sèmes ne reprend point vie, s’il ne meurt. » (1 Corinthiens 15.36, NEG)
+
+> « Et ce que tu sèmes, ce n’est pas le corps qui naîtra; c’est un simple grain, de blé peut-être, ou d’une autre semence; » (1 Corinthiens 15.37, NEG)
+
+> « puis Dieu lui donne un corps comme il lui plaît, et à chaque semence il donne un corps qui lui est propre. » (1 Corinthiens 15.38, NEG)
+
+> « Toute chair n’est pas la même chair; mais autre est la chair des hommes, autre celle des quadrupèdes, autre celle des oiseaux, autre celle des poissons. » (1 Corinthiens 15.39, NEG)
+
+> « Il y a aussi des corps célestes et des corps terrestres; mais autre est l’éclat des corps célestes, autre celui des corps terrestres. » (1 Corinthiens 15.40, NEG)
+
+> « Autre est l’éclat du soleil, autre l’éclat de la lune, et autre l’éclat des étoiles; même une étoile diffère en éclat d’une autre étoile. » (1 Corinthiens 15.41, NEG)
+
+> « Ainsi en est-il de la résurrection des morts. Le corps est semé corruptible, il ressuscite incorruptible; » (1 Corinthiens 15.42, NEG)
+
+> « il est semé méprisable, il ressuscite glorieux; il est semé infirme, il ressuscite plein de force; » (1 Corinthiens 15.43, NEG)
+
+> « il est semé corps naturel, il ressuscite corps spirituel. S’il y a un corps naturel, il y a aussi un corps spirituel. » (1 Corinthiens 15.44, NEG)
+
+> « C’est pourquoi il est écrit: Le premier homme, Adam, devint une âme vivante. Le dernier Adam est devenu un Esprit vivifiant. » (1 Corinthiens 15.45, NEG)
+
+> « Mais ce qui est spirituel n’est pas le premier, c’est ce qui est naturel; ce qui est spirituel vient ensuite. » (1 Corinthiens 15.46, NEG)
+
+> « Le premier homme, tiré de la terre, est terrestre; le second homme est du ciel. » (1 Corinthiens 15.47, NEG)
+
+> « Tel est le terrestre, tels sont aussi les terrestres; et tel est le céleste, tels sont aussi les célestes. » (1 Corinthiens 15.48, NEG)
+
+> « Et de même que nous avons porté l’image du terrestre, nous porterons aussi l’image du céleste. » (1 Corinthiens 15.49, NEG)
+
+> « Ce que je dis, frères, c’est que la chair et le sang ne peuvent hériter le royaume de Dieu, et que la corruption n’hérite pas l’incorruptibilité. » (1 Corinthiens 15.50, NEG)
+
+> « Voici, je vous dis un mystère: nous ne mourrons pas tous, mais tous nous serons changés, » (1 Corinthiens 15.51, NEG)
+
+> « en un instant, en un clin d’œil, à la dernière trompette. La trompette sonnera, et les morts ressusciteront incorruptibles, et nous, nous serons changés. » (1 Corinthiens 15.52, NEG)
+
+> « Car il faut que ce corps corruptible revête l’incorruptibilité, et que ce corps mortel revête l’immortalité. » (1 Corinthiens 15.53, NEG)
+
+> « Lorsque ce corps corruptible aura revêtu l’incorruptibilité, et que ce corps mortel aura revêtu l’immortalité, alors s’accomplira la parole qui est écrite: La mort a été engloutie dans la victoire. » (1 Corinthiens 15.54, NEG)
+
+> « O mort, où est ta victoire? O mort, où est ton aiguillon? » (1 Corinthiens 15.55, NEG)
+
+> « L’aiguillon de la mort, c’est le péché; et la puissance du péché, c’est la loi. » (1 Corinthiens 15.56, NEG)
+
+> « Mais grâces soient rendues à Dieu, qui nous donne la victoire par notre Seigneur Jésus-Christ! » (1 Corinthiens 15.57, NEG)
+
+> « Ainsi, mes frères bien-aimés, soyez fermes, inébranlables, travaillant de mieux en mieux à l’œuvre du Seigneur, sachant que votre travail ne sera pas vain dans le Seigneur. » (1 Corinthiens 15.58, NEG)
 
 Après avoir réglé les désordres comportementaux, matrimoniaux et liturgiques de l'assemblée aux chapitres 1 à 14, Paul aborde au chapitre 15 l'hérésie doctrinale la plus grave qui menaçait Corinthe : certains membres de l'église, intoxiqués par le dualisme platonicien et épicurien grec (cf. Ac 17.32), affirmaient « qu'il n'y a point de résurrection des morts » (15.12). Tout en croyant à l'immortalité de l'âme et même à la résurrection passée de Jésus, ils jugeaient le corps matériel intrinsèquement vil (« le corps est le tombeau de l'âme », *sōma sēma*) et refusaient l'idée d'une résurrection physique future des croyants.
 

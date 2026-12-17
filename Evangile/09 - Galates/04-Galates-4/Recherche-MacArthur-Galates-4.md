@@ -10,9 +10,65 @@
 
 ## Contexte du passage
 
-> « mais, lorsque les temps ont été accomplis, Dieu a envoyé son Fils, né d’une femme, né sous la loi, afin qu’il rachète ceux qui étaient sous la loi, afin que nous recevions l’adoption. » (Galates 4.4-5, NEG)
+> « Or, aussi longtemps que l’héritier est enfant, je dis qu’il ne diffère en rien d’un esclave, quoiqu’il soit le maître de tout; » (Galates 4.1, NEG)
+
+> « mais il est sous des tuteurs et des administrateurs jusqu’au temps marqué par le père. » (Galates 4.2, NEG)
+
+> « Nous aussi, de la même manière, lorsque nous étions enfants, nous étions sous l’esclavage des principes élémentaires du monde; » (Galates 4.3, NEG)
+
+> « mais, lorsque les temps ont été accomplis, Dieu a envoyé son Fils, né d’une femme, né sous la loi, » (Galates 4.4, NEG)
+
+> « afin qu’il rachète ceux qui étaient sous la loi, afin que nous recevions l’adoption. » (Galates 4.5, NEG)
+
+> « Et parce que vous êtes fils, Dieu a envoyé dans nos cœurs l’Esprit de son Fils, lequel crie: Abba! Père! » (Galates 4.6, NEG)
+
+> « Ainsi tu n’es plus esclave, mais fils; et si tu es fils, tu es aussi héritier par la grâce de Dieu. » (Galates 4.7, NEG)
+
+> « Autrefois, ne connaissant pas Dieu, vous serviez des dieux qui ne le sont pas de leur nature; » (Galates 4.8, NEG)
+
+> « mais à présent que vous avez connu Dieu, ou plutôt que vous avez été connus de Dieu, comment retournez-vous à ces faibles et pauvres principes élémentaires auxquels vous voulez vous asservir encore? » (Galates 4.9, NEG)
+
+> « Vous observez les jours, les mois, les temps et les années! » (Galates 4.10, NEG)
+
+> « Je crains d’avoir inutilement travaillé pour vous. » (Galates 4.11, NEG)
+
+> « Soyez comme moi, car moi aussi je suis comme vous. Frères, je vous en supplie. » (Galates 4.12, NEG)
+
+> « Vous ne m’avez fait aucun tort. Vous savez que ce fut à cause d’une infirmité de la chair que je vous ai annoncé pour la première fois l’Evangile. » (Galates 4.13, NEG)
+
+> « Et mis à l’épreuve par ma chair, vous n’avez témoigné ni mépris ni dégoût; vous m’avez, au contraire, reçu comme un ange de Dieu, comme Jésus-Christ. » (Galates 4.14, NEG)
+
+> « Où donc est l’expression de votre bonheur? Car je vous atteste que, si cela avait été possible, vous vous seriez arraché les yeux pour me les donner. » (Galates 4.15, NEG)
+
+> « Suis-je devenu votre ennemi en vous disant la vérité? » (Galates 4.16, NEG)
+
+> « Le zèle qu’ils ont pour vous n’est pas pur, mais ils veulent vous détacher de nous, afin que vous soyez zélés pour eux. » (Galates 4.17, NEG)
+
+> « Il est beau d’avoir du zèle pour ce qui est bien et en tout temps, et non pas seulement quand je suis présent parmi vous. » (Galates 4.18, NEG)
 
 > « Mes enfants, pour qui j’éprouve de nouveau les douleurs de l’enfantement, jusqu’à ce que Christ soit formé en vous, » (Galates 4.19, NEG)
+
+> « je voudrais être maintenant auprès de vous, et changer de langage, car je suis dans l’inquiétude à votre sujet. » (Galates 4.20, NEG)
+
+> « Dites-moi, vous qui voulez être sous la loi, ne comprenez-vous point la loi? » (Galates 4.21, NEG)
+
+> « Car il est écrit qu’Abraham eut deux fils, un de la femme esclave, et un de la femme libre. » (Galates 4.22, NEG)
+
+> « Mais celui de l’esclave naquit selon la chair, et celui de la femme libre naquit en vertu de la promesse. » (Galates 4.23, NEG)
+
+> « Ces faits ont une valeur allégorique; car ces femmes sont deux alliances. L’une du mont Sinaï, enfantant pour la servitude, c’est Agar » (Galates 4.24, NEG)
+
+> « – car Agar, c’est le mont Sina en Arabie – et elle correspond à la Jérusalem actuelle, qui est dans la servitude avec ses enfants. » (Galates 4.25, NEG)
+
+> « Mais la Jérusalem d’en haut est libre, c’est notre mère; » (Galates 4.26, NEG)
+
+> « car il est écrit: Réjouis-toi, stérile, toi qui n’enfantes point! Eclate et pousse des cris, toi qui n’as pas éprouvé les douleurs de l’enfantement! Car les enfants de la délaissée seront plus nombreux Que les enfants de celle qui était mariée. » (Galates 4.27, NEG)
+
+> « Pour vous, frères, comme Isaac, vous êtes enfants de la promesse; » (Galates 4.28, NEG)
+
+> « et de même qu’alors celui qui était né selon la chair persécutait celui qui était né selon l’Esprit, ainsi en est-il encore maintenant. » (Galates 4.29, NEG)
+
+> « Mais que dit l’Ecriture? Chasse l’esclave et son fils, car le fils de l’esclave n’héritera pas avec le fils de la femme libre. » (Galates 4.30, NEG)
 
 > « C’est pourquoi, frères, nous ne sommes pas enfants de l’esclave, mais de la femme libre. » (Galates 4.31, NEG)
 

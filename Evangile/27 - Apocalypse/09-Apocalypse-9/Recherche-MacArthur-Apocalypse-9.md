@@ -127,8 +127,8 @@ Exposition intégrale des vingt et un versets d'Apocalypse 9 : 9.1-12 (précéd�
 
 | Code | Sermon | Passage |
 |---|---|---|
-| 66-33 | [Hell on Earth](https://www.gty.org/sermons/66-33/hell-on-earth) | Ap 9.1-12 |
-| 66-34 | [Satanic Slaughter](https://www.gty.org/sermons/66-34/satanic-slaughter) | Ap 9.13-21 |
+| 66-33 | [Hell on Earth](https://www.gty.org/sermons/66-33) | Ap 9.1-12 |
+| 66-34 | [Satanic Slaughter](https://www.gty.org/sermons/66-34) | Ap 9.13-21 |
 
 La question centrale d'Apocalypse 9 est d'identifier la nature des agents qui exécutent les cinquième et sixième trompettes et de comprendre pourquoi des fléaux d'une telle horreur laissent les survivants obstinément impénitents. MacArthur expose que Dieu déchaîne ici deux vagues successives d'armées démoniaques sous sa stricte souveraineté, révélant l'endurcissement radical d'une humanité qui aime son péché jusqu'à la mort (66-33, 66-34).
 

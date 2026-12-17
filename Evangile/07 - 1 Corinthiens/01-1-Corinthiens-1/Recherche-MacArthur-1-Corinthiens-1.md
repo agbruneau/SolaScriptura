@@ -10,13 +10,67 @@
 
 ## Contexte du passage
 
+> « Paul, appelé à être apôtre de Jésus-Christ par la volonté de Dieu, et le frère Sosthène, » (1 Corinthiens 1.1, NEG)
+
 > « à l’Eglise de Dieu qui est à Corinthe, à ceux qui ont été sanctifiés en Jésus-Christ, saints par vocation, et à tous ceux qui invoquent en quelque lieu que ce soit le nom de notre Seigneur Jésus-Christ, leur Seigneur et le nôtre: » (1 Corinthiens 1.2, NEG)
+
+> « Que la grâce et la paix vous soient données de la part de Dieu notre Père et du Seigneur Jésus-Christ! » (1 Corinthiens 1.3, NEG)
+
+> « Je rends à mon Dieu de continuelles actions de grâces à votre sujet, pour la grâce de Dieu qui vous a été accordée en Jésus-Christ. » (1 Corinthiens 1.4, NEG)
+
+> « Car en lui vous avez été comblés de toutes les richesses qui concernent la parole et la connaissance, » (1 Corinthiens 1.5, NEG)
+
+> « le témoignage de Christ ayant été solidement établi parmi vous, » (1 Corinthiens 1.6, NEG)
+
+> « de sorte qu’il ne vous manque aucun don, dans l’attente où vous êtes de la manifestation de notre Seigneur Jésus-Christ. » (1 Corinthiens 1.7, NEG)
+
+> « Il vous affermira aussi jusqu’à la fin, pour que vous soyez irréprochables au jour de notre Seigneur Jésus-Christ. » (1 Corinthiens 1.8, NEG)
+
+> « Dieu est fidèle, lui qui vous a appelés à la communion de son Fils, Jésus-Christ notre Seigneur. » (1 Corinthiens 1.9, NEG)
 
 > « Je vous exhorte, frères, par le nom de notre Seigneur Jésus-Christ, à tenir tous un même langage, et à ne point avoir de divisions parmi vous, mais à être parfaitement unis dans un même esprit et dans un même sentiment. » (1 Corinthiens 1.10, NEG)
 
-> « nous, nous prêchons Christ crucifié, scandale pour les Juifs et folie pour les païens, mais puissance de Dieu et sagesse de Dieu pour ceux qui sont appelés, tant Juifs que Grecs. » (1 Corinthiens 1.23-24, NEG)
+> « Car, mes frères, j’ai appris à votre sujet, par les gens de Chloé, qu’il y a des rivalités au milieu de vous. » (1 Corinthiens 1.11, NEG)
 
-> « Or, c’est par lui que vous êtes en Jésus-Christ qui, par la volonté de Dieu, a été fait pour nous sagesse, justice, sanctification et rédemption, afin, comme il est écrit, Que celui qui se glorifie se glorifie dans le Seigneur. » (1 Corinthiens 1.30-31, NEG)
+> « Je veux dire que chacun de vous parle ainsi: Moi, je suis de Paul! – et moi, d’Apollos! – et moi, de Céphas! – et moi, de Christ! » (1 Corinthiens 1.12, NEG)
+
+> « Christ est-il divisé? Paul a-t-il été crucifié pour vous, ou est-ce au nom de Paul que vous avez été baptisés? » (1 Corinthiens 1.13, NEG)
+
+> « Je rends grâces à Dieu de ce que je n’ai baptisé aucun de vous, excepté Crispus et Gaïus, » (1 Corinthiens 1.14, NEG)
+
+> « afin que personne ne dise que vous avez été baptisés en mon nom. » (1 Corinthiens 1.15, NEG)
+
+> « J’ai encore baptisé la famille de Stéphanas; du reste, que je sache, je n’ai baptisé personne d’autre. » (1 Corinthiens 1.16, NEG)
+
+> « Ce n’est pas pour baptiser que Christ m’a envoyé, c’est pour annoncer l’Evangile, et cela sans la sagesse du langage, afin que la croix de Christ ne soit pas rendue vaine. » (1 Corinthiens 1.17, NEG)
+
+> « Car la prédication de la croix est une folie pour ceux qui périssent; mais pour nous qui sommes sauvés elle est une puissance de Dieu. » (1 Corinthiens 1.18, NEG)
+
+> « Aussi est-il écrit: Je détruirai la sagesse des sages, Et je rendrai nulle l’intelligence des intelligents. » (1 Corinthiens 1.19, NEG)
+
+> « Où est le sage? où est le scribe? où est le raisonneur de ce siècle? Dieu n’a-t-il pas convaincu de folie la sagesse du monde? » (1 Corinthiens 1.20, NEG)
+
+> « Car puisque le monde, avec sa sagesse, n’a point connu Dieu, il a plu à Dieu dans sa sagesse de sauver les croyants par la folie de la prédication. » (1 Corinthiens 1.21, NEG)
+
+> « Les Juifs demandent des miracles et les Grecs cherchent la sagesse: » (1 Corinthiens 1.22, NEG)
+
+> « nous, nous prêchons Christ crucifié, scandale pour les Juifs et folie pour les païens, » (1 Corinthiens 1.23, NEG)
+
+> « mais puissance de Dieu et sagesse de Dieu pour ceux qui sont appelés, tant Juifs que Grecs. » (1 Corinthiens 1.24, NEG)
+
+> « Car la folie de Dieu est plus sage que les hommes, et la faiblesse de Dieu est plus forte que les hommes. » (1 Corinthiens 1.25, NEG)
+
+> « Considérez, frères, que parmi vous qui avez été appelés il n’y a ni beaucoup de sages selon la chair, ni beaucoup de puissants, ni beaucoup de nobles. » (1 Corinthiens 1.26, NEG)
+
+> « Mais Dieu a choisi les choses folles du monde pour confondre les sages; Dieu a choisi les choses faibles du monde pour confondre les fortes; » (1 Corinthiens 1.27, NEG)
+
+> « et Dieu a choisi les choses viles du monde et celles qu’on méprise, celles qui ne sont point, pour réduire à néant celles qui sont, » (1 Corinthiens 1.28, NEG)
+
+> « afin que personne ne se glorifie devant Dieu. » (1 Corinthiens 1.29, NEG)
+
+> « Or, c’est par lui que vous êtes en Jésus-Christ qui, par la volonté de Dieu, a été fait pour nous sagesse, justice, sanctification et rédemption, » (1 Corinthiens 1.30, NEG)
+
+> « afin, comme il est écrit, Que celui qui se glorifie se glorifie dans le Seigneur. » (1 Corinthiens 1.31, NEG)
 
 Le premier chapitre de 1 Corinthiens ouvre l'épître en posant d'emblée le contraste saisissant qui traverse tout le livre : d'un côté, la perfection de la position spirituelle des croyants en Jésus-Christ (1.1-9); de l'autre, la misère de leur comportement charnel manifesté par les factions qui déchirent l'assemblée (1.10-17). Pour guérir cet esprit de parti nourri par l'admiration de la philosophie et de la rhétorique grecques, Paul entame son premier grand bloc argumentatif (1.10-4.21) en opposant frontalement « la parole de la croix » à la sagesse orgueilleuse de l'homme (1.18-31).
 

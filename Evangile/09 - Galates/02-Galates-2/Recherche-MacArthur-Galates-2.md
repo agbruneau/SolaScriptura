@@ -10,11 +10,47 @@
 
 ## Contexte du passage
 
+> « Quatorze ans après, je montai de nouveau à Jérusalem avec Barnabas, ayant aussi pris Tite avec moi; » (Galates 2.1, NEG)
+
+> « et ce fut d’après une révélation que j’y montai. Je leur exposai l’Evangile que je prêche parmi les païens; je l’exposai en particulier à ceux qui sont les plus considérés, afin de ne pas courir ou avoir couru en vain. » (Galates 2.2, NEG)
+
+> « Mais Tite, qui était avec moi, et qui était Grec, ne fut même pas contraint de se faire circoncire. » (Galates 2.3, NEG)
+
+> « Et cela, à cause des faux frères qui s’étaient secrètement introduits et glissés parmi nous, pour épier la liberté que nous avons en Jésus-Christ, avec l’intention de nous asservir. » (Galates 2.4, NEG)
+
 > « Nous ne leur cédâmes pas un instant et nous résistâmes à leurs exigences, afin que la vérité de l’Evangile soit maintenue parmi vous. » (Galates 2.5, NEG)
+
+> « Ceux qui sont les plus considérés – quels qu’ils aient été jadis, cela ne m’importe pas: Dieu ne fait point de favoritisme – ceux qui sont les plus considérés ne m’imposèrent rien. » (Galates 2.6, NEG)
+
+> « Au contraire, voyant que l’Evangile m’avait été confié pour les incirconcis, comme à Pierre pour les circoncis » (Galates 2.7, NEG)
+
+> « – car celui qui a fait de Pierre l’apôtre des circoncis a aussi fait de moi l’apôtre des païens – » (Galates 2.8, NEG)
+
+> « et ayant reconnu la grâce qui m’avait été accordée, Jacques, Céphas et Jean, qui sont regardés comme des colonnes, me donnèrent, à moi et à Barnabas, la main d’association, afin que nous allions, nous vers les païens, et eux vers les circoncis. » (Galates 2.9, NEG)
+
+> « Ils nous recommandèrent seulement de nous souvenir des pauvres, ce que j’ai eu bien soin de faire. » (Galates 2.10, NEG)
+
+> « Mais lorsque Céphas vint à Antioche, je lui résistai en face, parce qu’il était répréhensible. » (Galates 2.11, NEG)
+
+> « En effet, avant l’arrivée de quelques personnes de l’entourage de Jacques, il mangeait avec les païens, et, quand elles furent venues, il s’esquiva et se tint à l’écart, par crainte des circoncis. » (Galates 2.12, NEG)
+
+> « Avec lui les autres Juifs usèrent aussi de dissimulation, en sorte que Barnabas même fut entraîné par leur hypocrisie. » (Galates 2.13, NEG)
 
 > « Voyant qu’ils ne marchaient pas droit selon la vérité de l’Evangile, je dis à Céphas en présence de tous: Si toi qui es Juif, tu vis à la manière des païens et non à la manière des Juifs, pourquoi forces-tu les païens à judaïser? » (Galates 2.14, NEG)
 
+> « Nous, nous sommes Juifs de naissance, et non pécheurs d’entre les païens. » (Galates 2.15, NEG)
+
+> « Néanmoins, sachant que ce n’est pas par les œuvres de la loi que l’homme est justifié, mais par la foi en Jésus-Christ, nous aussi nous avons cru en Jésus-Christ, afin d’être justifiés par la foi en Christ et non par les œuvres de la loi, parce que personne ne sera justifié par les œuvres de la loi. » (Galates 2.16, NEG)
+
+> « Mais, tandis que nous cherchons à être justifiés par Christ, si nous étions aussi nous-mêmes trouvés pécheurs, Christ serait-il un ministre du péché? Loin de là! » (Galates 2.17, NEG)
+
+> « Car, si je rebâtis les choses que j’ai détruites, je me constitue moi-même un transgresseur, » (Galates 2.18, NEG)
+
+> « car c’est par la loi que je suis mort à la loi, afin de vivre pour Dieu. » (Galates 2.19, NEG)
+
 > « J’ai été crucifié avec Christ; et si je vis, ce n’est plus moi qui vis, c’est Christ qui vit en moi; si je vis maintenant dans la chair, je vis dans la foi au Fils de Dieu, qui m’a aimé et qui s’est livré lui-même pour moi. » (Galates 2.20, NEG)
+
+> « Je ne rejette pas la grâce de Dieu; car si la justice s’obtient par la loi, Christ est donc mort en vain. » (Galates 2.21, NEG)
 
 Galates 2 achève la défense de l'apostolat de Paul et ouvre l'exposé de l'Évangile : Jérusalem reconnaît le message que Paul prêche aux païens (2.1-10), Antioche le voit contredit par la conduite de Pierre (2.11-14), et Paul en tire la formule de la justification par la foi en Christ (2.15-21).
 

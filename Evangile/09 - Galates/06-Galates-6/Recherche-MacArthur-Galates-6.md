@@ -10,11 +10,41 @@
 
 ## Contexte du passage
 
-> « Frères, si un homme vient à être surpris en faute, vous qui êtes spirituels, redressez-le avec un esprit de douceur. Prends garde à toi-même, de peur que tu ne sois aussi tenté. Portez les fardeaux les uns des autres, et vous accomplirez ainsi la loi de Christ. » (Galates 6.1-2, NEG)
+> « Frères, si un homme vient à être surpris en faute, vous qui êtes spirituels, redressez-le avec un esprit de douceur. Prends garde à toi-même, de peur que tu ne sois aussi tenté. » (Galates 6.1, NEG)
 
-> « Ne vous y trompez pas: on ne se moque pas de Dieu. Ce qu’un homme aura semé, il le moissonnera aussi. Celui qui sème pour sa chair moissonnera de la chair la corruption; mais celui qui sème pour l’Esprit moissonnera de l’Esprit la vie éternelle. » (Galates 6.7-8, NEG)
+> « Portez les fardeaux les uns des autres, et vous accomplirez ainsi la loi de Christ. » (Galates 6.2, NEG)
 
-> « Car ce n’est rien d’être circoncis ou incirconcis; ce qui est quelque chose, c’est d’être une nouvelle création. Paix et miséricorde sur tous ceux qui suivront cette règle, et sur l’Israël de Dieu! » (Galates 6.15-16, NEG)
+> « Si quelqu’un pense être quelque chose, quoiqu’il ne soit rien, il s’abuse lui-même. » (Galates 6.3, NEG)
+
+> « Que chacun examine ses propres œuvres, et alors il aura sujet de se glorifier pour lui seul, et non par rapport à autrui; » (Galates 6.4, NEG)
+
+> « car chacun portera sa propre charge. » (Galates 6.5, NEG)
+
+> « Que celui à qui l’on enseigne la parole fasse part de tous ses biens à celui qui l’enseigne. » (Galates 6.6, NEG)
+
+> « Ne vous y trompez pas: on ne se moque pas de Dieu. Ce qu’un homme aura semé, il le moissonnera aussi. » (Galates 6.7, NEG)
+
+> « Celui qui sème pour sa chair moissonnera de la chair la corruption; mais celui qui sème pour l’Esprit moissonnera de l’Esprit la vie éternelle. » (Galates 6.8, NEG)
+
+> « Ne nous lassons pas de faire le bien; car nous moissonnerons au temps convenable, si nous ne nous relâchons pas. » (Galates 6.9, NEG)
+
+> « Ainsi donc, pendant que nous en avons l’occasion, pratiquons le bien envers tous, et surtout envers les frères en la foi. » (Galates 6.10, NEG)
+
+> « Voyez avec quelles grandes lettres je vous ai écrit de ma propre main. » (Galates 6.11, NEG)
+
+> « Tous ceux qui veulent se rendre agréables selon la chair vous contraignent à vous faire circoncire, uniquement afin de n’être pas persécutés pour la croix de Christ. » (Galates 6.12, NEG)
+
+> « Car les circoncis eux-mêmes n’observent point la loi; mais ils veulent que vous soyez circoncis, pour se glorifier dans votre chair. » (Galates 6.13, NEG)
+
+> « Pour ce qui me concerne, loin de moi la pensée de me glorifier d’autre chose que de la croix de notre Seigneur Jésus-Christ, par qui le monde est crucifié pour moi, comme je le suis pour le monde! » (Galates 6.14, NEG)
+
+> « Car ce n’est rien d’être circoncis ou incirconcis; ce qui est quelque chose, c’est d’être une nouvelle création. » (Galates 6.15, NEG)
+
+> « Paix et miséricorde sur tous ceux qui suivront cette règle, et sur l’Israël de Dieu! » (Galates 6.16, NEG)
+
+> « Que personne désormais ne me fasse de la peine, car je porte sur mon corps les marques de Jésus. » (Galates 6.17, NEG)
+
+> « Frères, que la grâce de notre Seigneur Jésus-Christ soit avec votre esprit! Amen! » (Galates 6.18, NEG)
 
 Galates 6 achève la lettre en deux temps : la marche selon l'Esprit vue dans la vie de l'Église (6.1-10), puis une conclusion de la main de Paul, où la gloire de la croix s'oppose une dernière fois à la gloire de la chair (6.11-18).
 

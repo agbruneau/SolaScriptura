@@ -13,18 +13,19 @@ from __future__ import annotations
 
 import argparse
 import html
+from html.parser import HTMLParser
 import json
 import re
 import sys
-import time
 import unicodedata
 from pathlib import Path
 from typing import Any
 
-_SCRIPT_DIR = str(Path(__file__).resolve().parent)
-if _SCRIPT_DIR not in sys.path:
-    sys.path.insert(0, _SCRIPT_DIR)
-import nav_evangile  # noqa: E402
+try:
+    from . import evangile_common, nav_evangile
+except ImportError:
+    import evangile_common
+    import nav_evangile
 
 
 AUTEUR = "André-Guy Bruneau"
@@ -39,25 +40,22 @@ NOMBRES = (
     "Zéro", "Un", "Deux", "Trois", "Quatre", "Cinq",
     "Six", "Sept", "Huit", "Neuf", "Dix",
 )
-PLURIEL_DE = {"Nombres", "Juges", "Psaumes", "Proverbes", "Lamentations", "Actes"}
 
-NAV_SECTIONS: tuple[tuple[str, str], ...] = (
-    ("contexte", "Contexte"),
-    ("arriere-plan", "Arrière-plan"),
-    ("texte", "Texte"),
-    ("structure", "Structure"),
-    ("mots-cles", "Mots-clés"),
-    ("commentateurs", "Commentateurs"),
-    ("renvois", "Parallèles"),
-    ("themes", "Thèmes"),
-    ("reflexion", "Réflexion"),
-)
+NAV_SECTIONS = evangile_common.NAV_SECTIONS
+preposition_de = evangile_common.preposition_de
+sermon_code = evangile_common.sermon_code
 
 _INTERTITRE_RE = re.compile(r"<b>([^<]{1,90})</b>")
 _ABREVIATION_FINALE_RE = re.compile(r"\b(?:éd|etc|cf|vol|chap|trad|p|v)\.$")
 
 # Classification de langue pour les balises <i>...</i> issues des JSON.
-_SEMITIC_CHARS_RE = re.compile(r"[ḥṣšʾʿəṭḍṯḏġḵḇḤṢŠṬ\u0590-\u05FF]")
+_SEMITIC_CHARS_RE = re.compile(r"[ḥṣšʾʿəṭḍṯḏġḵḇḤṢŠṬāūĕśăŏĀĪŪĔŚᵉ\u0590-\u05FF]")
+_HEBREW_CIRCUMFLEX_RE = re.compile(r"[âêîôûÂÊÎÔÛ]")
+_HEBREW_CIRCUMFLEX_HINTS_RE = re.compile(
+    r"(?:['’ʾʿ]|sh|ts|kh|bh|yhwh|yahweh|hinn[ôō]m|berît|ashrê|pidyôn|rahamîm|"
+    r"rabbîm|taznût|kāvôd|malqôsh|yôreh|yehî|kôs|dôr|mûl|sîm|hôy|hêlîl|hêkāl|\bgê\b)",
+    re.I,
+)
 _HEBREW_TERMS = {
     "shekinah", "shékinah", "halakha", "halakhah", "qal", "hiphil", "piel",
     "niphal", "hithpael", "pual", "hophal", "torah", "talmud", "midrash",
@@ -67,6 +65,14 @@ _HEBREW_TERMS = {
     "targum", "targumim", "pesher", "qumran", "shéol", "sheol", "yahvé",
     "yahweh", "yhwh", "berakhah", "qiddush", "mezuzah", "tefillin", "tzitzit",
     "eloï, eloï, lama sabachthani", "eli, eli, lema sabachthani",
+    "adonaï", "el shaddaï", "shaddaï", "gê hinnôm", "gê ben-hinnôm",
+    "gê (ben-)hinnom", "gê hinnōm", "gê ben-hinnōm", "yahweh tsebâ'ôth",
+    "berît chadashah", "ashrê", "dôr", "kôs", "mûl", "sîm", "hôy",
+    "hêkāl", "hêlîl", "pidyôn", "rabbîm", "rahamîm", "taznût", "tsaddîq",
+    "tsûr", "yehî 'ôr", "yôreh", "malqôsh", "kāvôd", "kayyôlēdâ", "'ôth",
+}
+_GREEK_EXPLICIT_TERMS = {
+    "iouniân",
 }
 _LATIN_TERMS = {
     "sola fide", "sola gratia", "sola scriptura", "solus christus",
@@ -82,31 +88,57 @@ _LATIN_TERMS = {
     "sitz im leben", "extra nos", "pro nobis", "in christo", "lex orandi",
     "creatio ex nihilo", "fides quaerens intellectum", "ordo salutis",
     "historia salutis", "pactum salutis", "unio mystica", "communicatio idiomatum",
+    "patria potestas", "lectio difficilior", "lectio brevior",
+    "servile supplicium", "pro rabirio",
 }
 _ENGLISH_HINTS_RE = re.compile(
     r"\b(?:MacArthur|Study Bible|Biblical Doctrine|Grace to You|King James|"
     r"New American|Master's|Gospel|Lordship|Kingdom|Materialism|Salvation|"
     r"Christian|Scripture|Church|Harvest|Laborers|Preview|Second Coming|"
     r"Overcoming|Equality|Forgiveness|Freedom|The|of|and|for|with|from|into|"
-    r"Part|Book|Commentary|Sermon|Series|Epistle|Letters|Christ's|God's|Paul's)\b"
+    r"Part|Book|Commentary|Sermon|Series|Epistle|Letters|Christ's|God's|Paul's|"
+    r"What Happens to Christians Who Die)\b"
 )
-_FRENCH_ACCENTS_RE = re.compile(r"[éèêëàâçùûœæÉÈÊËÀÂÇÙÛŒÆ]")
+_FRENCH_ACCENTS_RE = re.compile(r"[éèêëàâçùûïîôœæÉÈÊËÀÂÇÙÛÏÎÔŒÆ]")
 _FRENCH_WORDS_RE = re.compile(
     r"\b(?:le|la|les|du|des|un|une|et|dans|sur|pour|avec|par|notre|votre|"
     r"sans|contre|selon|histoire|antiquites|homelie|evangile|epitre|lettre|"
-    r"decision|interpretation|souvenir|exemple|devant|hommes|dieu|seigneur)\b",
+    r"decision|interpretation|souvenir|exemple|devant|hommes|dieu|seigneur|"
+    r"pourquoi|comment|qui|quoi|quand|mais|foi|amour|joie|assomption|moise|"
+    r"abstenir|exige|est-ce)\b",
     re.I,
 )
+_FRENCH_ONLY_WORDS: frozenset[str] = frozenset({
+    "avec", "mais", "foi", "amour", "joie", "quand", "pourquoi", "qui",
+    "comment", "quoi", "avant", "comme", "dans", "et", "le", "la", "les",
+    "un", "une", "du", "des", "au", "aux", "par", "pour", "sur", "sous",
+    "sans", "vers", "chez", "donc", "car", "or", "ni", "si", "est", "sont",
+    "soit", "dieu", "christ", "seigneur", "esprit", "homme", "hommes",
+    "femme", "femmes", "fils", "maison", "monde", "terre", "ciel", "roi",
+    "royaume", "peuple", "vie", "mort", "paix", "loi", "salut", "parole",
+    "corps", "sang", "jour", "nuit", "temps", "oui", "non", "rien", "tout",
+    "toute", "toutes", "plus", "moins", "bien", "mal", "bon", "bonne",
+    "vrai", "vraie", "faux", "saint", "sainte", "saints", "seul", "seule",
+    "autre", "autres", "grand", "grande", "petit", "petite", "nouveau",
+    "vieux", "faire", "dire", "voir", "savoir", "pouvoir", "vouloir",
+    "devoir", "aller", "venir", "prendre", "donner", "aimer", "croire",
+    "vivre", "mourir", "suivre", "garder", "porter", "parler", "chercher",
+    "trouver", "demander", "recevoir", "rendre", "tenir", "mettre",
+    "laisser", "passer", "rester", "celui", "celle", "ceux", "celles",
+    "ceci", "cela", "notre", "votre", "leur", "leurs", "mon", "son", "mes",
+    "tes", "ses", "vous", "elle", "elles", "ils", "moi", "toi", "lui",
+    "eux", "ici", "loin", "encore", "toujours", "jamais", "maintenant",
+    "alors", "aussi", "contre", "entre", "selon", "puisque", "parce",
+})
 _GREEK_MACRONS_RE = re.compile(r"[ēōĒŌ\u0370-\u03FF\u1F00-\u1FFF]")
+_GREEK_CLAUSE_HINTS_RE = re.compile(
+    r"\b(?:ho|to|tou|ton|hoi|hai|ta|tois|tais|tous|tas|kai|gar|oun|eis|ek|ex|"
+    r"dia|pros|kata|meta|para|peri|hypo|hyper|epi|apo|hina|hoti|ouk|ouch|alla|"
+    r"pasa|panta|hou|autou|auton|theou|theon|christou|kyriou)\b",
+    re.I,
+)
 _ABBREV_RE = re.compile(r"^(?:LXX|MT|TM|SBLGNT|NA28|NA27|TR|BHS|NEG79|LSG|S21|NBS|GTY|AT|NT)$")
 _GREEK_TOKEN_RE = re.compile(r"^[A-Za-zēōĒŌïüÏÜ'’\-.,;:?!…\s/()]+$")
-
-
-def preposition_de(nom: str) -> str:
-    if nom in PLURIEL_DE:
-        return "des "
-    initiale = unicodedata.normalize("NFD", nom)[:1].lower()
-    return "d'" if initiale in "aeiouyh" else "de "
 
 
 def date_fr(iso: str) -> str:
@@ -130,15 +162,6 @@ def liste(data: dict[str, Any], cle: str) -> list[Any]:
 def niveau(texte: str | None) -> str:
     m = re.match(r"Niveau ([1-5]|∅)(?!\d)", str(texte or ""))
     return m.group(1) if m else "1"
-
-
-def sermon_code(url: str | None) -> str:
-    u = str(url or "")
-    m = re.search(r"/sermons/series/(\d+)", u)
-    if m:
-        return "Série " + m.group(1)
-    m = re.search(r"/(?:sermons|sermons-library)/([^/?#]+)", u)
-    return m.group(1) if m else ""
 
 
 def intertitre(p: str) -> str | None:
@@ -178,55 +201,125 @@ def _classify_italic_lang(content: str, greek_context: bool = False) -> str | No
     if not low:
         return None
 
-    # 1. Hébreu / araméen (diacritiques sémitiques ou lexique connu)
+    # 1. Hébreu / araméen (diacritiques sémitiques, circonf. sémitiques ou lexique connu)
     if _SEMITIC_CHARS_RE.search(raw) or low in _HEBREW_TERMS:
         return "he"
+    if ("ī" in raw or "Ī" in raw) and not _GREEK_MACRONS_RE.search(raw) and not low.startswith(("poieī", "homoī")):
+        return "he"
+    if _HEBREW_CIRCUMFLEX_RE.search(raw) and _HEBREW_CIRCUMFLEX_HINTS_RE.search(raw):
+        return "he"
 
-    # 2. Latin connu
+    # 2. Translittérations grecques explicites portant un circonflexe (ex. Iouniân)
+    if low in _GREEK_EXPLICIT_TERMS:
+        return "el"
+
+    # 3. Latin connu
     if low in _LATIN_TERMS:
         return "la"
 
-    # 3. Anglais (titres d'ouvrages / expressions anglaises)
+    # 4. Anglais (titres d'ouvrages / expressions anglaises)
     if _ENGLISH_HINTS_RE.search(raw) and not _GREEK_MACRONS_RE.search(raw):
         return "en"
 
-    # 4. Français accentué (sauf grec avec tréma comme praütēs)
+    # 5. Français accentué (y compris ï comme « Assomption de Moïse »)
     if _FRENCH_ACCENTS_RE.search(raw):
         return None
 
-    # 5. Grec explicite (macrons ē/ō ou script grec)
+    # 6. Grec explicite (macrons ē/ō ou script grec)
     if _GREEK_MACRONS_RE.search(raw):
         return "el"
 
-    # 6. Phrases françaises sans accents (ex. titres ou locutions)
+    # 7. Mots uniques français non ambigus (avec, mais, foi, amour, Pourquoi?, Qui?, Comment?, joie, quand...)
+    if low in _FRENCH_ONLY_WORDS:
+        return None
+
+    # 8. Phrases françaises sans accents (ex. titres, questions ou locutions)
     if " " in raw and _FRENCH_WORDS_RE.search(raw) and not greek_context:
         return None
 
-    # 7. Translittérations grecques NT (mots ou courtes expressions latines non françaises)
+    # 9. Translittérations grecques NT (mots ou expressions latines non françaises)
     if _GREEK_TOKEN_RE.match(raw):
         if greek_context:
             return "el"
-        # Mots courts sans majuscule initiale ou expressions grecques reconnues
         words = raw.split()
-        if len(words) <= 6 and not raw.isupper():
+        if (len(words) <= 6 or _GREEK_CLAUSE_HINTS_RE.search(raw)) and not raw.isupper():
             return "el"
 
     return None
 
 
+class _SafeInlineParser(HTMLParser):
+    """Parseur HTML stdlib n'autorisant que les balises équilibrées <i> et <b> sans attributs.
+
+    Toute autre balise (<script>, <img onerror=...>, attributs, commentaires) est neutralisée
+    en texte échappé. Les balises <i> (même contenant <b>...</b>) reçoivent leur attribut lang.
+    """
+
+    def __init__(self, greek_context: bool) -> None:
+        super().__init__(convert_charrefs=True)
+        self.greek_context = greek_context
+        # Pile de cadres : (tag_ou_None, morceaux_html, morceaux_texte_brut)
+        self.stack: list[tuple[str | None, list[str], list[str]]] = [(None, [], [])]
+
+    def _emit_escaped_text(self, raw_text: str) -> None:
+        esc = html.escape(raw_text, quote=False)
+        self.stack[-1][1].append(esc)
+        self.stack[-1][2].append(raw_text)
+
+    def handle_starttag(self, tag: str, attrs: list[tuple[str, str | None]]) -> None:
+        if tag in ("i", "b") and not attrs:
+            self.stack.append((tag, [], []))
+            return
+        raw = self.get_starttag_text() or f"<{tag}>"
+        self._emit_escaped_text(raw)
+
+    def handle_startendtag(self, tag: str, attrs: list[tuple[str, str | None]]) -> None:
+        raw = self.get_starttag_text() or f"<{tag}/>"
+        self._emit_escaped_text(raw)
+
+    def handle_endtag(self, tag: str) -> None:
+        if tag in ("i", "b") and len(self.stack) > 1 and self.stack[-1][0] == tag:
+            _, inner_html_parts, inner_text_parts = self.stack.pop()
+            inner_html = "".join(inner_html_parts)
+            inner_plain = "".join(inner_text_parts)
+            if tag == "i":
+                lang = _classify_italic_lang(inner_plain, greek_context=self.greek_context)
+                rendered = f'<i lang="{lang}">{inner_html}</i>' if lang else f"<i>{inner_html}</i>"
+            else:
+                rendered = f"<b>{inner_html}</b>"
+            self.stack[-1][1].append(rendered)
+            self.stack[-1][2].append(inner_plain)
+            return
+        self._emit_escaped_text(f"</{tag}>")
+
+    def handle_data(self, data: str) -> None:
+        self._emit_escaped_text(data)
+
+    def handle_comment(self, data: str) -> None:
+        self._emit_escaped_text(f"<!--{data}-->")
+
+    def handle_decl(self, decl: str) -> None:
+        self._emit_escaped_text(f"<!{decl}>")
+
+    def handle_pi(self, data: str) -> None:
+        self._emit_escaped_text(f"<?{data}>")
+
+    def result(self) -> str:
+        # Toute balise <i>/<b> non refermée est neutralisée en texte échappé.
+        while len(self.stack) > 1:
+            tag, inner_html_parts, inner_text_parts = self.stack.pop()
+            self.stack[-1][1].append(f"&lt;{tag}&gt;{''.join(inner_html_parts)}")
+            self.stack[-1][2].append(f"<{tag}>{''.join(inner_text_parts)}")
+        return "".join(self.stack[0][1])
+
+
 def h(s: Any, *, greek_context: bool = False) -> str:
-    """Échappe les « & » nues et balise la langue sur les <i>...</i> validés."""
-    text = re.sub(r"&(?!#?\w+;)", "&amp;", str(s))
-    text = text.replace("\u2014", "-")
-
-    def _tag_i(m: re.Match[str]) -> str:
-        inner = m.group(1)
-        lang = _classify_italic_lang(inner, greek_context=greek_context)
-        if lang:
-            return f'<i lang="{lang}">{inner}</i>'
-        return f"<i>{inner}</i>"
-
-    return re.sub(r"<i>([^<]*)</i>", _tag_i, text)
+    """Échappe le HTML dangereux et ne conserve que les balises équilibrées <i> et <b>."""
+    text = str(s).replace("\u2014", "-")
+    parser = _SafeInlineParser(greek_context=greek_context)
+    parser.feed(text)
+    parser.close()
+    return parser.result()
 
 
 def attr(s: Any) -> str:
@@ -299,8 +392,8 @@ def html_sommaire(titres: list[tuple[str, str, str]]) -> str:
     items = "".join(
         f'<li><a href="#{a}">'
         + (f'<span class="sommaire__ref">{h(r)}</span>' if r else "")
-        + f'<span class="sommaire__lib">{h(_majuscule(l))}</span></a></li>'
-        for a, r, l in titres
+        + f'<span class="sommaire__lib">{h(_majuscule(lib))}</span></a></li>'
+        for a, r, lib in titres
     )
     return (
         '<nav class="sommaire" aria-label="Dans cette section">'
@@ -331,7 +424,6 @@ def html_passage_box(verses: list[dict[str, Any]], passage: str, book_name: str)
     if not verses:
         return ""
 
-    # Détermine si tous les versets forment un chapitre continu 1..N.
     chapters_seen: set[str] = set()
     single_nums: list[int] = []
     all_single = True
@@ -352,7 +444,14 @@ def html_passage_box(verses: list[dict[str, Any]], passage: str, book_name: str)
         all_single
         and is_single_chapter
         and len(single_nums) >= 2
-        and single_nums == list(range(single_nums[0], single_nums[0] + len(single_nums)))
+        and (
+            single_nums == list(range(single_nums[0], single_nums[0] + len(single_nums)))
+            or (
+                book_name == "Marc"
+                and next(iter(chapters_seen)) == "9"
+                and single_nums == [n for n in range(1, 52) if n not in (44, 46)]
+            )
+        )
     )
 
     n_verses = len(verses)
@@ -523,11 +622,11 @@ def html_sources(data: dict[str, Any], n: str) -> str:
     if liens:
         rows = "".join(
             "<tr>"
-            f'<th scope="row">{h(sermon_code(l["url"]))}</th>'
-            f'<td data-label="Sermon"><a href="{attr(l["url"])}" target="_blank" rel="noopener" lang="en">{h(l["title"])}</a></td>'
-            f'<td data-label="Passage">{h(l.get("passage", ""))}</td>'
+            f'<th scope="row">{h(sermon_code(lien["url"]))}</th>'
+            f'<td data-label="Sermon"><a href="{attr(lien["url"])}" target="_blank" rel="noopener" lang="en">{h(lien["title"])}</a></td>'
+            f'<td data-label="Passage">{h(lien.get("passage", ""))}</td>'
             "</tr>"
-            for l in liens
+            for lien in liens
         )
         table_html = (
             '<div class="table-wrap" tabindex="0" role="region" aria-labelledby="cap-sermons-gty">'
@@ -611,7 +710,6 @@ def render_chapters_dialog(
     de_livre = preposition_de(bname)
 
     items: list[str] = []
-    # 1. Portail du livre
     items.append(
         f'<li data-ev-dialog-item data-search="portail accueil plan serie {attr(bname)}">'
         f'<a class="ev-chapters__item" href="../index.html">'
@@ -619,7 +717,6 @@ def render_chapters_dialog(
         f'<span class="ev-chapters__label">Portail · {h(bname)}</span>'
         f"</a></li>"
     )
-    # 2. Sommaire du livre
     som_file = f"Recherche-MacArthur-{slug}-{range_suffix}.html"
     som_href = f"../Sommaire/{som_file}"
     som_cur = ' aria-current="page"' if chapter_num is None else ""
@@ -630,7 +727,6 @@ def render_chapters_dialog(
         f'<span class="ev-chapters__label">Sommaire · {h(bname)} {h(range_suffix)}</span>'
         f"</a></li>"
     )
-    # 3. Chapitres 1..N
     for ch in range(1, n_chapters + 1):
         ch_dir = f"{ch:0{pad}d}-{slug}-{ch}"
         ch_file = f"Recherche-MacArthur-{slug}-{ch}.html"
@@ -702,7 +798,6 @@ def render_leaf_html(
         "cap-sermons-gty",
     }
 
-    # --- Préparation des sections ---
     nav_entries: list[tuple[str, str]] = []
     sections_html: list[str] = []
     sec_num = 0
@@ -856,7 +951,6 @@ def render_leaf_html(
         html_section("reflexion", sec_num, "Vers la chaire", "Pistes de réflexion", f"{nombre(len(qs))} questions", reflexion_corps)
     )
 
-    # --- TOC latérale et mobile ---
     toc_items = "\n".join(
         f'        <li><a class="ev-toc__link" href="#{sec_id}">'
         f'<span class="ev-toc__num">{idx:02d}</span><span>{h(sec_lbl)}</span></a></li>'
@@ -864,7 +958,6 @@ def render_leaf_html(
     )
     n_sec = len(nav_entries)
 
-    # --- Hero ---
     kv = data["key_verse"]
     meta_parts = ["Recherche exégétique"]
     if serie:
@@ -872,16 +965,17 @@ def render_leaf_html(
     meta_parts.extend([date, author])
     hero_meta = " · ".join(meta_parts)
 
-    # --- Pied de page ---
     footer_lines = [
         f'  <p class="footer__church">{h(author)}</p>',
         f'  <p class="footer__line">Recherche exégétique · {h(p)} · {h(date)}</p>',
     ]
     if serie:
         footer_lines.append(f'  <p class="footer__line">Série «\u00a0{h(serie)}\u00a0»</p>')
-    footer_lines.append('  <p class="footer__line">Citations bibliques : Nouvelle Édition de Genève 1979 (NEG79)</p>')
+    footer_lines.append('  <p class="footer__line">Citations bibliques\u00a0: Nouvelle Édition de Genève 1979 (NEG79)</p>')
     if isinstance(excursus, dict) and excursus.get("version") and excursus["version"] not in ("NEG", "NEG79"):
-        footer_lines.append(f'  <p class="footer__line">{h(excursus["ref"])} : {h(excursus["version"])}</p>')
+        footer_lines.append(f'  <p class="footer__line">{h(excursus["ref"])}\u00a0: {h(excursus["version"])}</p>')
+    footer_lines.append(f'  <p class="footer__line footer__ia">{html.escape(evangile_common.FOOTER_IA_TEXT)}</p>')
+    footer_lines.append(f'  <p class="footer__line">{evangile_common.footer_license_html("../../../LICENSE")}</p>')
     footer_lines.append(
         '  <div class="footer__retour">\n'
         f'    <a class="ev-btn ev-btn--compact" href="{attr(pdf_name)}" target="_blank" rel="noopener">Version PDF\u00a0↗</a>\n'
@@ -891,7 +985,6 @@ def render_leaf_html(
     )
     footer_lines.append('  <p class="footer__sdg" lang="la">Soli Deo Gloria</p>')
 
-    # --- Dialogues ---
     toc_dialog = (
         '<dialog class="ev-dialog ev-dialog--drawer" id="ev-toc-dialog" closedby="any" aria-labelledby="ev-toc-dialog-title">\n'
         '  <div class="ev-dialog__head">\n'
@@ -924,7 +1017,7 @@ def render_leaf_html(
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="color-scheme" content="dark">
+<meta name="color-scheme" content="dark light">
 <meta name="text-scale" content="scale">
 <title>{attr(doc_title)}</title>
 <meta name="description" content="{attr(doc_desc)}">
@@ -988,18 +1081,6 @@ def render_leaf_html(
     return page.replace("\u2014", "-")
 
 
-def _write_text_retry(path: Path, content: str, retries: int = 5) -> None:
-    """Écrit un fichier UTF-8 avec réessais brefs (antivirus/indexeur Windows)."""
-    for attempt in range(retries):
-        try:
-            path.write_text(content, encoding="utf-8")
-            return
-        except OSError:
-            if attempt == retries - 1:
-                raise
-            time.sleep(0.06 * (attempt + 1))
-
-
 def render_book_leaves(
     evangile_dir: Path,
     book: dict[str, Any],
@@ -1016,7 +1097,6 @@ def render_book_leaves(
     pad = 3 if n_chapters >= 100 else 2
     range_suffix = nav_evangile.book_range_suffix(book)
 
-    # 1. Pré-lecture des JSON de chapitres pour peupler #ev-chapters-dialog avec leurs titres.
     ch_records: list[tuple[int, Path, Path, dict[str, Any]]] = []
     chapter_titles: dict[int, str] = {}
     for ch in range(1, n_chapters + 1):
@@ -1032,7 +1112,6 @@ def render_book_leaves(
 
     stats = {"sommaires": 0, "chapters": 0, "written": 0}
 
-    # 2. Sommaire
     som_stem = f"Recherche-MacArthur-{slug}-{range_suffix}"
     som_json = bdir / "Sommaire" / f"{som_stem}.json"
     som_html = bdir / "Sommaire" / f"{som_stem}.html"
@@ -1048,10 +1127,9 @@ def render_book_leaves(
     )
     stats["sommaires"] += 1
     if not dry_run:
-        _write_text_retry(som_html, rendered_som)
+        evangile_common.atomic_write_text(som_html, rendered_som)
         stats["written"] += 1
 
-    # 3. Chapitres 1..N
     for ch, _json_path, html_path, data in ch_records:
         stem = f"Recherche-MacArthur-{slug}-{ch}"
         rendered_ch = render_leaf_html(
@@ -1063,7 +1141,7 @@ def render_book_leaves(
         )
         stats["chapters"] += 1
         if not dry_run:
-            _write_text_retry(html_path, rendered_ch)
+            evangile_common.atomic_write_text(html_path, rendered_ch)
             stats["written"] += 1
 
     return stats
@@ -1078,19 +1156,13 @@ def render_all_leaves(
 ) -> dict[str, int]:
     """Régénère les 287 feuilles HTML d'Evangile/ (ou d'un seul livre si book_filter)."""
     totals = {"books": 0, "sommaires": 0, "chapters": 0, "written": 0}
-    target_ident = book_filter.strip().lower()
+    target_ident = book_filter.strip()
 
-    books_to_run = []
-    for b in nav_evangile.NT_BOOKS:
-        if not target_ident or target_ident in (
-            str(b["rank"]),
-            str(b["cd_num"]),
-            b["name"].lower(),
-            b["slug"].lower(),
-        ):
-            books_to_run.append(b)
-    if not books_to_run:
-        raise ValueError(f"Livre introuvable : {book_filter!r}")
+    books_to_run = (
+        [evangile_common.resolve_nt_book(target_ident)]
+        if target_ident
+        else list(nav_evangile.NT_BOOKS)
+    )
 
     for book in books_to_run:
         st = render_book_leaves(evangile_dir, book, dry_run=dry_run)
@@ -1099,8 +1171,13 @@ def render_all_leaves(
         totals["chapters"] += st["chapters"]
         totals["written"] += st["written"]
 
-    if with_nav and not dry_run and not target_ident:
-        nav_evangile.process_evangile(evangile_dir, dry_run=False, leaves_only=True)
+    if with_nav and not dry_run:
+        nav_evangile.process_evangile(
+            evangile_dir,
+            dry_run=False,
+            leaves_only=True,
+            book_filter=target_ident,
+        )
 
     return totals
 
@@ -1132,12 +1209,17 @@ def main(argv: list[str] | None = None) -> int:
     args = parser.parse_args(argv)
 
     ev_dir = Path(args.evangile_dir).resolve()
-    stats = render_all_leaves(
-        ev_dir,
-        book_filter=args.book,
-        dry_run=args.dry_run,
-        with_nav=not args.no_nav,
-    )
+    try:
+        stats = render_all_leaves(
+            ev_dir,
+            book_filter=args.book,
+            dry_run=args.dry_run,
+            with_nav=not args.no_nav,
+        )
+    except (FileNotFoundError, ValueError, OSError, json.JSONDecodeError) as exc:
+        print(f"Erreur : {exc}", file=sys.stderr)
+        return 1
+
     total = stats["sommaires"] + stats["chapters"]
     mode = "[dry-run] " if args.dry_run else ""
     print(

@@ -14,40 +14,26 @@ Règle d'appariement : un sermon est retenu si l'un de ses passages chevauche la
 sermons au niveau du verset priment, ceux qui portent sur un chapitre entier ou plus ne sont retenus
 qu'à défaut ; un sermon sans chapitre (« Matthew ») n'est jamais retenu.
 """
+import argparse
+import html as html_lib
 import json
 import os
 import re
 import sys
 
-sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-import pages  # noqa: E402
+if __package__:
+    from . import common, pages
+else:
+    import common
+    import pages
 
 INDEX = os.path.join(pages.ROOT, 'tools', 'gty-index.json')
-SOURCES = os.environ.get('CORAMDEO_SOURCES') or os.path.join(os.path.expanduser('~'), 'CoramDeo-sources')
+SOURCES = common.sources_dir()
 END = 999  # « fin du chapitre »
 
-# dossier du corpus -> (nom français dans les passages, nom anglais gty.org, abréviation des notes)
-BOOKS = {
-    '01 - Genèse': ('Genèse', 'Genesis', 'Gn'), '19 - Psaume 19': ('Psaume', 'Psalm', 'Ps'),
-    '19 - Psaume 119': ('Psaume', 'Psalm', 'Ps'), '40 - Matthieu': ('Matthieu', 'Matthew', 'Mt'),
-    '41 - Marc': ('Marc', 'Mark', 'Mc'), '42 - Luc': ('Luc', 'Luke', 'Lc'), '43 - Jean': ('Jean', 'John', 'Jn'),
-    '44 - Actes': ('Actes', 'Acts', 'Ac'), '45 - Romains': ('Romains', 'Romans', 'Rm'),
-    '46 - 1 Corinthiens': ('1 Corinthiens', '1 Corinthians', '1 Co'),
-    '47 - 2 Corinthiens': ('2 Corinthiens', '2 Corinthians', '2 Co'), '48 - Galates': ('Galates', 'Galatians', 'Ga'),
-    '49 - Éphésiens': ('Éphésiens', 'Ephesians', 'Ep'), '50 - Philippiens': ('Philippiens', 'Philippians', 'Ph'),
-    '51 - Colossiens': ('Colossiens', 'Colossians', 'Col'),
-    '52 - 1 Thessaloniciens': ('1 Thessaloniciens', '1 Thessalonians', '1 Th'),
-    '53 - 2 Thessaloniciens': ('2 Thessaloniciens', '2 Thessalonians', '2 Th'),
-    '54 - 1 Timothée': ('1 Timothée', '1 Timothy', '1 Tm'), '55 - 2 Timothée': ('2 Timothée', '2 Timothy', '2 Tm'),
-    '56 - Tite': ('Tite', 'Titus', 'Tt'), '57 - Philémon': ('Philémon', 'Philemon', 'Phm'),
-    '58 - Hébreux': ('Hébreux', 'Hebrews', 'Hé'), '59 - Jacques': ('Jacques', 'James', 'Jc'),
-    '60 - 1 Pierre': ('1 Pierre', '1 Peter', '1 P'), '61 - 2 Pierre': ('2 Pierre', '2 Peter', '2 P'),
-    '62 - 1 Jean': ('1 Jean', '1 John', '1 Jn'), '63 - 2 Jean': ('2 Jean', '2 John', '2 Jn'),
-    '64 - 3 Jean': ('3 Jean', '3 John', '3 Jn'), '65 - Jude': ('Jude', 'Jude', 'Jude'),
-    '66 - Apocalypse': ('Apocalypse', 'Revelation', 'Ap'),
-}
-EN_FR = {en: fr for fr, en, _ in BOOKS.values()}
-SINGLE = {'Philemon', '2 John', '3 John', 'Jude', 'Obadiah'}
+BOOKS = common.BOOKS
+EN_FR = common.EN_FR
+SINGLE = common.SINGLE
 PSALM_TITLE_SHIFT = {19: 1}  # psaumes du corpus dont la suscription est le verset 1 en NEG
 
 
@@ -57,7 +43,7 @@ def parse_scripture(s):
     s = s.replace('\xad', '').replace('–', '-').replace('—', '-')
     s = re.sub(r'\s*:\s*', ':', s)
     s = re.sub(r'\s*-\s*', '-', s)
-    s = re.sub(r'(\d)[a-d]-[a-d]\b', r'\1', s).replace(' and ', ', ')  # « 2:13a-b » : un seul verset
+    s = re.sub(r'(\d)[a-d]-[a-d]\b', r'\1', s).replace(' and ', ', ')
     for seg in s.split(';'):
         seg = seg.strip()
         m = re.match(r'^((?:[123] )?[A-Z][a-z]+(?: of [A-Z][a-z]+)?)\s*(.*)$', seg)
@@ -91,7 +77,6 @@ def parse_scripture(s):
 
 def parse_passage(passage):
     """« Genèse 1.3-2.3 » -> ('Genèse', (1, 3), (2, 3))."""
-    # « 9.1-19a » : le demi-verset compte comme le verset entier ; « 21.37 à 22.21 » : plage
     m = re.fullmatch(r'((?:[123] )?\D+?) (\d+)\.(\d+)[ab]?(?:(?:-| à )(?:(\d+)\.)?(\d+)[ab]?)?', passage.strip())
     if not m:
         raise ValueError(f'passage illisible : {passage!r}')
@@ -126,7 +111,6 @@ def build_index(capture):
     return sorted(out, key=lambda x: x['code'])
 
 
-# Références corrigées à la main là où les métadonnées gty sont plus étroites que le sermon (vérifié à la transcription).
 REF_OVERRIDES = {'63-1': [['2 John', 1, 1, 1, 4]], '63-2': [['2 John', 1, 1, 1, 4]]}
 
 
@@ -172,7 +156,7 @@ def jma_notes(d, passage=None):
     """Amorces des notes de la Bible d'étude qui couvrent la péricope : ['1.1', '1.2', '1.9-10', ...]."""
     folder = os.path.basename(os.path.dirname(d))
     fr, en, abbr = BOOKS[folder]
-    path = os.path.join(SOURCES, folder, f'JMA - {folder.split(" - ", 1)[1]}.md')
+    path = common.require_sources_path(folder, f'JMA - {folder.split(" - ", 1)[1]}.md')
     with open(path, encoding='utf-8') as f:
         notes = f.read().partition('## Notes verset par verset')[2]
     _, p1, p2 = parse_passage(passage or pages.load(d)['passage'])
@@ -196,8 +180,10 @@ def jma_notes(d, passage=None):
 
 def level_html(d, sermons, notes):
     fr, en, abbr = book_of(d)
-    passage = pages.load(d)['passage']
-    note_txt = (f'notes de <i>La Bible d\'étude MacArthur</i> sur {abbr} {", ".join(notes)}' if notes
+    passage = html_lib.escape(pages.load(d)['passage'], quote=True)
+    abbr_esc = html_lib.escape(abbr, quote=True)
+    notes_esc = html_lib.escape(', '.join(notes), quote=True)
+    note_txt = (f'notes de <i>La Bible d\'étude MacArthur</i> sur {abbr_esc} {notes_esc}' if notes
                 else 'aucune note de <i>La Bible d\'étude MacArthur</i> sur ce passage')
     if sermons:
         lead = f'Niveau 1, sermons Grace to You sur {passage} (tableau ci-dessous) ; {note_txt}.'
@@ -211,22 +197,42 @@ def level_html(d, sermons, notes):
                 '          <tr><th scope="col">Code</th><th scope="col">Sermon</th><th scope="col">Passage</th></tr>',
                 '        </thead>', '        <tbody>']
         for s in sermons:
-            title = s['title'].replace('&', '&amp;').replace('<', '&lt;')
-            out += ['          <tr>', f'            <th scope="row"><span class="mot-fr">{s["code"]}</span></th>',
-                    f'            <td><a href="{s["url"]}" target="_blank" rel="noopener">{title}</a></td>',
-                    f'            <td>{s["passage"]}</td>', '          </tr>']
+            code = html_lib.escape(str(s['code']), quote=True)
+            url = html_lib.escape(str(s['url']), quote=True)
+            title = html_lib.escape(str(s['title']), quote=True)
+            p_txt = html_lib.escape(str(s['passage']), quote=True)
+            out += ['          <tr>', f'            <th scope="row"><span class="mot-fr">{code}</span></th>',
+                    f'            <td><a href="{url}" lang="en" target="_blank" rel="noopener">{title}</a></td>',
+                    f'            <td>{p_txt}</td>', '          </tr>']
         out += ['        </tbody>', '      </table>', '    </div>']
     return '\n'.join(out) + '\n'
 
 
+def _strip_leading_table_wrap(rest):
+    """Retire un éventuel `<div class="table-wrap">...</div>` équilibré en tête de `rest`."""
+    m = re.match(r'^[ \t]*<div\b[^>]*class="[^"]*\btable-wrap\b[^"]*"[^>]*>', rest)
+    if not m:
+        return rest
+    depth = 1
+    pos = m.end()
+    for tag_m in re.finditer(r'<(/?)div\b[^>]*>', rest[pos:], re.I):
+        depth += -1 if tag_m.group(1) else 1
+        if depth == 0:
+            end_pos = pos + tag_m.end()
+            nl_m = re.match(r'[ \t]*\r?\n?', rest[end_pos:])
+            return rest[end_pos + (nl_m.end() if nl_m else 0):]
+    return rest
+
+
 def inject(page_html, block):
     """Remplace (ou pose) le bloc de niveau de source en tête de #commentateurs."""
-    m = re.search(r'(<article class="section[^"]*" id="commentateurs">.*?</header>\n)', page_html, re.S)
+    m = re.search(r'(<article\b[^>]*\bid="commentateurs"[^>]*>.*?</header>\r?\n)', page_html, re.S)
     if not m:
         raise ValueError('#commentateurs introuvable')
     rest = page_html[m.end():]
-    rest = re.sub(r'^    <p class="lead"><b>Niveau de source :</b>.*?</p>\n'
-                  r'(?:    <div class="table-wrap">.*?\n    </div>\n)?', '', rest, count=1, flags=re.S)
+    lead_m = re.match(r'^[ \t]*<p class="lead"><b>Niveau de source :</b>.*?</p>[ \t]*\r?\n?', rest, re.S)
+    if lead_m:
+        rest = _strip_leading_table_wrap(rest[lead_m.end():])
     return page_html[:m.end()] + block + rest
 
 
@@ -242,8 +248,6 @@ def _selftest():
     assert parse_scripture('1 Corinthians 13:4d–5c') == [('1 Corinthians', (13, 4), (13, 5))]
     assert parse_scripture('1 Corinthians 10 and 11') == [('1 Corinthians', (10, 1), (10, END)),
                                                           ('1 Corinthians', (11, 1), (11, END))]
-    assert parse_scripture('1 Corinthians 13:4d–5c') == [('1 Corinthians', (13, 4), (13, 5))]
-    assert parse_scripture('1 Corinthians 10 and 11') == [('1 Corinthians', (10, 1), (10, END)), ('1 Corinthians', (11, 1), (11, END))]
     assert parse_scripture('Genesis 1:26–2:3') == [('Genesis', (1, 26), (2, 3))]
     assert parse_scripture('Matthew 13:3a, 10–17') == [('Matthew', (13, 3), (13, 3)), ('Matthew', (13, 10), (13, 17))]
     assert parse_passage('Genèse 1.3-2.3') == ('Genèse', (1, 3), (2, 3))
@@ -254,43 +258,66 @@ def _selftest():
     assert to_english('Psalm', (119, 1), (119, 8)) == ((119, 1), (119, 8))
     assert overlaps((1, 1), (1, 12), (1, 12), (1, 20)) and not overlaps((1, 1), (1, 11), (1, 12), (1, 20))
     assert fr_ref('James', (1, 1), (1, END)) == 'Jacques 1'
-    html = '<article class="section reveal" id="commentateurs">\n    <header>h</header>\n    <p class="lead">x</p>'
+    sample = '<article class="section" id="commentateurs">\n  <header>h</header>\n  <p class="lead">x</p>'
     b = '    <p class="lead"><b>Niveau de source :</b> Niveau 3, a.</p>\n'
-    once = inject(html, b)
+    once = inject(sample, b)
     assert inject(once, b) == once and once.count('Niveau de source') == 1
+    nested = (
+        '<article class="section" id="commentateurs">\n<header>h</header>\n'
+        '<p class="lead"><b>Niveau de source :</b> ancien</p>\n'
+        '<div class="table-wrap"><div class="inner">x</div></div>\n<p>suite</p>'
+    )
+    replaced = inject(nested, b)
+    assert 'ancien' not in replaced and 'inner' not in replaced and '<p>suite</p>' in replaced
     print('selftest OK')
 
 
-def main(argv):
+def _build_parser():
+    p = argparse.ArgumentParser(description='Gestion de l\'index GTY et des niveaux de source MacArthur.')
+    p.add_argument('--selftest', action='store_true', help='Exécute les auto-tests.')
+    sub = p.add_subparsers(dest='cmd')
+    p_idx = sub.add_parser('index', help='Reconstruit tools/gty-index.json depuis une capture JSON.')
+    p_idx.add_argument('capture', help='Fichier capture.json issu de gty.org.')
+    p_match = sub.add_parser('match', help='Affiche les sermons et notes retenus par péricope.')
+    p_match.add_argument('targets', nargs='*', help='Dossiers de péricopes ou livres ciblés.')
+    p_inj = sub.add_parser('inject', help='Pose le bloc de niveau de source dans les HTML.')
+    p_inj.add_argument('targets', nargs='*', help='Dossiers de péricopes ou livres ciblés.')
+    return p
+
+
+def main(argv=None):
     sys.stdout.reconfigure(encoding='utf-8')
-    if argv[:1] == ['--selftest']:
-        return _selftest()
-    cmd, args = argv[0], argv[1:]
-    if cmd == 'index':
-        with open(args[0], encoding='utf-8') as f:
+    parser = _build_parser()
+    args = parser.parse_args(argv)
+    if args.selftest:
+        _selftest()
+        return 0
+    if not args.cmd:
+        parser.error('commande requise : index | match | inject (ou --selftest)')
+    if args.cmd == 'index':
+        with open(args.capture, encoding='utf-8') as f:
             idx = build_index(json.load(f))
-        with open(INDEX, 'w', encoding='utf-8', newline='\n') as f:
-            json.dump(idx, f, ensure_ascii=False, indent=0)
+        common.atomic_write_json(INDEX, idx, indent=0)
         print(len(idx), 'sermons indexés')
-        return
-    targets = [os.path.abspath(a) for a in args]
+        return 0
+    targets = [os.path.abspath(a) for a in args.targets]
     dirs = [d for d in pages.pericope_dirs()
             if not targets or any(d == t or d.startswith(t + os.sep) for t in targets)]
     index = load_index()
     for d in dirs:
         sermons, notes = sermons_for(d, index), jma_notes(d)
-        if cmd == 'match':
+        if args.cmd == 'match':
             print(f'{pages.load(d)["passage"]} | {len(sermons)} sermon(s) : '
                   + ', '.join(f'{s["code"]} ({s["passage"]})' for s in sermons) + f' | notes : {", ".join(notes)}')
-        elif cmd == 'inject':
+        elif args.cmd == 'inject':
             p = os.path.join(d, 'index.html')
             with open(p, encoding='utf-8') as f:
                 s = f.read()
             new = inject(s, level_html(d, sermons, notes))
             if new != s:
-                with open(p, 'w', encoding='utf-8', newline='') as f:
-                    f.write(new)
+                common.atomic_write_text(p, new)
+    return 0
 
 
 if __name__ == '__main__':
-    main(sys.argv[1:])
+    sys.exit(main())

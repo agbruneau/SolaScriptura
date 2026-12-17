@@ -10,15 +10,53 @@
 
 ## Contexte du passage
 
-> « Béni soit Dieu, le Père de notre Seigneur Jésus-Christ, le Père des miséricordes et le Dieu de toute consolation, qui nous console dans toutes nos afflictions, afin que par la consolation dont nous sommes l’objet de la part de Dieu, nous puissions consoler ceux qui se trouvent dans l’affliction! Car, de même que les souffrances de Christ abondent en nous, de même notre consolation abonde par Christ. » (2 Corinthiens 1.3-5, NEG)
+> « Paul, apôtre de Jésus-Christ par la volonté de Dieu, et le frère Timothée, à l’Eglise de Dieu qui est à Corinthe, et à tous les saints qui sont dans toute l’Achaïe: » (2 Corinthiens 1.1, NEG)
 
-> « Nous ne voulons pas, en effet, vous laisser ignorer, frères, au sujet de l’affliction qui nous est survenue en Asie, que nous avons été excessivement accablés, au-delà de nos forces, de telle sorte que nous désespérions même de conserver la vie. Et nous regardions comme certain notre arrêt de mort, afin de ne pas placer notre confiance en nous-mêmes, mais de la placer en Dieu qui ressuscite les morts. C’est lui qui nous a délivrés et qui nous délivrera d’une telle mort, lui de qui nous espérons qu’il nous délivrera encore; » (2 Corinthiens 1.8-10, NEG)
+> « Que la grâce et la paix vous soient données de la part de Dieu notre Père et du Seigneur Jésus-Christ! » (2 Corinthiens 1.2, NEG)
+
+> « Béni soit Dieu, le Père de notre Seigneur Jésus-Christ, le Père des miséricordes et le Dieu de toute consolation, » (2 Corinthiens 1.3, NEG)
+
+> « qui nous console dans toutes nos afflictions, afin que par la consolation dont nous sommes l’objet de la part de Dieu, nous puissions consoler ceux qui se trouvent dans l’affliction! » (2 Corinthiens 1.4, NEG)
+
+> « Car, de même que les souffrances de Christ abondent en nous, de même notre consolation abonde par Christ. » (2 Corinthiens 1.5, NEG)
+
+> « Si nous sommes affligés, c’est pour votre consolation et pour votre salut; si nous sommes consolés, c’est pour votre consolation, qui se réalise par la patience à supporter les mêmes souffrances que nous endurons. » (2 Corinthiens 1.6, NEG)
+
+> « Et notre espérance à votre égard est ferme, parce que nous savons que, si vous avez part aux souffrances, vous avez part aussi à la consolation. » (2 Corinthiens 1.7, NEG)
+
+> « Nous ne voulons pas, en effet, vous laisser ignorer, frères, au sujet de l’affliction qui nous est survenue en Asie, que nous avons été excessivement accablés, au-delà de nos forces, de telle sorte que nous désespérions même de conserver la vie. » (2 Corinthiens 1.8, NEG)
+
+> « Et nous regardions comme certain notre arrêt de mort, afin de ne pas placer notre confiance en nous-mêmes, mais de la placer en Dieu qui ressuscite les morts. » (2 Corinthiens 1.9, NEG)
+
+> « C’est lui qui nous a délivrés et qui nous délivrera d’une telle mort, lui de qui nous espérons qu’il nous délivrera encore; » (2 Corinthiens 1.10, NEG)
+
+> « vous nous assistez vous-mêmes de vos prières, afin que la grâce obtenue pour nous par plusieurs soit pour plusieurs une occasion de rendre grâces à notre sujet. » (2 Corinthiens 1.11, NEG)
 
 > « Car ce qui fait notre gloire, c’est ce témoignage de notre conscience, que nous nous sommes conduits dans le monde, et surtout à votre égard, avec sainteté et pureté devant Dieu, non point avec une sagesse charnelle, mais avec la grâce de Dieu. » (2 Corinthiens 1.12, NEG)
 
-> « Car le Fils de Dieu, Jésus-Christ, qui a été prêché par nous au milieu de vous, par moi, par Silvain, et par Timothée, n’a pas été oui et non, mais en lui, il n’y a que oui; car, pour ce qui concerne toutes les promesses de Dieu, c’est en lui qu’est le oui; c’est pourquoi encore l’Amen par lui est prononcé par nous à la gloire de Dieu. » (2 Corinthiens 1.19-20, NEG)
+> « Nous ne vous écrivons pas autre chose que ce que vous lisez, et vous-mêmes le reconnaissez. Et j’espère que vous le reconnaîtrez jusqu’à la fin, » (2 Corinthiens 1.13, NEG)
 
-> « Et celui qui nous affermit avec vous en Christ, et qui nous a oints, c’est Dieu, lequel nous a aussi marqués d’un sceau et a mis dans nos cœurs les arrhes de l’Esprit. » (2 Corinthiens 1.21-22, NEG)
+> « comme vous avez déjà reconnu en partie que nous sommes votre gloire, de même que vous serez aussi la nôtre au jour du Seigneur Jésus. » (2 Corinthiens 1.14, NEG)
+
+> « Dans cette persuasion, je voulais aller d’abord vers vous, afin que vous ayez une seconde faveur; » (2 Corinthiens 1.15, NEG)
+
+> « je voulais passer chez vous pour me rendre en Macédoine, puis revenir de la Macédoine chez vous, et vous m’auriez fait accompagner en Judée. » (2 Corinthiens 1.16, NEG)
+
+> « Est-ce que, en voulant cela, j’ai donc usé de légèreté? Ou bien, mes résolutions sont-elles des résolutions selon la chair, de sorte qu’il y ait en moi le oui et le non? » (2 Corinthiens 1.17, NEG)
+
+> « Aussi vrai que Dieu est fidèle, la parole que nous vous avons adressée n’a pas été oui et non. » (2 Corinthiens 1.18, NEG)
+
+> « Car le Fils de Dieu, Jésus-Christ, qui a été prêché par nous au milieu de vous, par moi, par Silvain, et par Timothée, n’a pas été oui et non, mais en lui, il n’y a que oui; » (2 Corinthiens 1.19, NEG)
+
+> « car, pour ce qui concerne toutes les promesses de Dieu, c’est en lui qu’est le oui; c’est pourquoi encore l’Amen par lui est prononcé par nous à la gloire de Dieu. » (2 Corinthiens 1.20, NEG)
+
+> « Et celui qui nous affermit avec vous en Christ, et qui nous a oints, c’est Dieu, » (2 Corinthiens 1.21, NEG)
+
+> « lequel nous a aussi marqués d’un sceau et a mis dans nos cœurs les arrhes de l’Esprit. » (2 Corinthiens 1.22, NEG)
+
+> « Or, je prends Dieu à témoin sur mon âme, que c’est pour vous épargner que je ne suis plus allé à Corinthe; » (2 Corinthiens 1.23, NEG)
+
+> « non pas que nous dominions sur votre foi, mais nous contribuons à votre joie, car vous êtes fermes dans la foi. » (2 Corinthiens 1.24, NEG)
 
 Rédigée depuis la Macédoine après que Tite eut apporté la nouvelle de la repentance de la majorité des Corinthiens (7.5-16), la deuxième épître aux Corinthiens s'ouvre sur le chapitre 1 par une double réponse aux épreuves et aux calomnies : d'une part, Paul bénit le Père des miséricordes qui l'a consolé et délivré d'un péril de mort en Asie (1.1-11); d'autre part, face aux faux apôtres qui l'accusaient d'inconstance et de duplicité parce qu'il avait modifié son itinéraire initial pour épargner l'assemblée, il fait appel au témoignage de sa conscience et à la fidélité immuable de Dieu en Christ (1.12-24, unité qui se prolonge jusqu'en 2.4).
 

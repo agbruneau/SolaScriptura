@@ -10,17 +10,47 @@
 
 ## Contexte du passage
 
+> « Ainsi, qu’on nous regarde comme des serviteurs de Christ, et des dispensateurs des mystères de Dieu. » (1 Corinthiens 4.1, NEG)
+
+> « Du reste, ce qu’on demande des dispensateurs, c’est que chacun soit trouvé fidèle. » (1 Corinthiens 4.2, NEG)
+
+> « Pour moi, il m’importe fort peu d’être jugé par vous, ou par un tribunal humain. Je ne me juge pas non plus moi-même, car je ne me sens coupable de rien; » (1 Corinthiens 4.3, NEG)
+
+> « mais ce n’est pas pour cela que je suis justifié. Celui qui me juge, c’est le Seigneur. » (1 Corinthiens 4.4, NEG)
+
 > « C’est pourquoi ne jugez de rien avant le temps, jusqu’à ce que vienne le Seigneur, qui mettra en lumière ce qui est caché dans les ténèbres, et qui manifestera les desseins des cœurs. Alors chacun recevra de Dieu la louange qui lui sera due. » (1 Corinthiens 4.5, NEG)
+
+> « C’est à cause de vous, frères, que j’ai fait de ces choses une application à ma personne et à celle d’Apollos, afin que vous appreniez en nos personnes à ne pas aller au-delà de ce qui est écrit, et que nul de vous ne conçoive de l’orgueil en faveur de l’un contre l’autre. » (1 Corinthiens 4.6, NEG)
 
 > « Car qui est-ce qui te distingue? Qu’as-tu que tu n’aies reçu? Et si tu l’as reçu, pourquoi te glorifies-tu, comme si tu ne l’avais pas reçu? » (1 Corinthiens 4.7, NEG)
 
+> « Déjà vous êtes rassasiés, déjà vous êtes riches, sans nous vous avez commencé à régner. Et puissiez-vous régner en effet, afin que nous aussi nous régnions avec vous! » (1 Corinthiens 4.8, NEG)
+
 > « Car Dieu, il me semble, a fait de nous, apôtres, les derniers des hommes, des condamnés à mort en quelque sorte, puisque nous avons été en spectacle au monde, aux anges et aux hommes. » (1 Corinthiens 4.9, NEG)
+
+> « Nous sommes fous à cause de Christ; mais vous, vous êtes sages en Christ; nous sommes faibles, mais vous êtes forts. Vous êtes honorés, et nous sommes méprisés! » (1 Corinthiens 4.10, NEG)
+
+> « Jusqu’à cette heure, nous souffrons la faim, la soif, la nudité; nous sommes maltraités, errants çà et là; » (1 Corinthiens 4.11, NEG)
+
+> « nous nous fatiguons à travailler de nos propres mains; injuriés, nous bénissons; persécutés, nous supportons; » (1 Corinthiens 4.12, NEG)
 
 > « calomniés, nous parlons avec bonté; nous sommes devenus comme les balayures du monde, le rebut de tous, jusqu’à maintenant. » (1 Corinthiens 4.13, NEG)
 
-> « Car, même si vous aviez dix mille maîtres en Christ, vous n’avez cependant pas plusieurs pères, puisque c’est moi qui vous ai engendrés en Jésus-Christ par l’Evangile. Je vous en conjure donc, soyez mes imitateurs. » (1 Corinthiens 4.15-16, NEG)
+> « Ce n’est pas pour vous faire honte que j’écris ces choses; mais je vous avertis comme mes enfants bien-aimés. » (1 Corinthiens 4.14, NEG)
+
+> « Car, même si vous aviez dix mille maîtres en Christ, vous n’avez cependant pas plusieurs pères, puisque c’est moi qui vous ai engendrés en Jésus-Christ par l’Evangile. » (1 Corinthiens 4.15, NEG)
+
+> « Je vous en conjure donc, soyez mes imitateurs. » (1 Corinthiens 4.16, NEG)
+
+> « Pour cela je vous ai envoyé Timothée, qui est mon enfant bien-aimé et fidèle dans le Seigneur; il vous rappellera quelles sont mes voies en Christ, quelle est la manière dont j’enseigne partout dans toutes les Eglises. » (1 Corinthiens 4.17, NEG)
+
+> « Quelques-uns se sont enflés d’orgueil, comme si je ne devais pas aller chez vous. » (1 Corinthiens 4.18, NEG)
+
+> « Mais j’irai bientôt chez vous, si c’est la volonté du Seigneur, et je connaîtrai, non les paroles, mais la puissance de ceux qui se sont enflés. » (1 Corinthiens 4.19, NEG)
 
 > « Car le royaume de Dieu ne consiste pas en paroles, mais en puissance. » (1 Corinthiens 4.20, NEG)
+
+> « Que voulez-vous? Que j’aille chez vous avec une verge, ou avec amour et dans un esprit de douceur? » (1 Corinthiens 4.21, NEG)
 
 Le chapitre 4 constitue l'aboutissement et la péroraison de tout le premier grand bloc structurel de l'épître (1.10-4.21) consacré à la guérison des divisions et à la réfutation de l'orgueil mondain. Après avoir ramené les prédicateurs à leur rôle d'ouvriers agricoles et de bâtisseurs au chapitre 3, Paul tire dès 4.1 (« Ainsi, qu'on nous regarde comme... ») la conclusion pratique sur la manière dont l'Église doit considérer ses conducteurs et sur l'unique tribunal habilité à juger les cœurs.
 

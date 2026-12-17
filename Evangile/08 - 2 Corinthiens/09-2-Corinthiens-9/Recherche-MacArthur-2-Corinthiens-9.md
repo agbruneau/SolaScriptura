@@ -10,15 +10,35 @@
 
 ## Contexte du passage
 
-> « Il est superflu que je vous écrive touchant l’assistance destinée aux saints. Je connais, en effet, votre bonne volonté, dont je me glorifie pour vous auprès des Macédoniens, en déclarant que l’Achaïe est prête depuis l’année dernière; et ce zèle de votre part a stimulé le plus grand nombre. » (2 Corinthiens 9.1-2, NEG)
+> « Il est superflu que je vous écrive touchant l’assistance destinée aux saints. » (2 Corinthiens 9.1, NEG)
+
+> « Je connais, en effet, votre bonne volonté, dont je me glorifie pour vous auprès des Macédoniens, en déclarant que l’Achaïe est prête depuis l’année dernière; et ce zèle de votre part a stimulé le plus grand nombre. » (2 Corinthiens 9.2, NEG)
+
+> « J’envoie les frères, afin que l’éloge que nous avons fait de vous ne soit pas réduit à néant sur ce point-là, et que vous soyez prêts, comme je l’ai dit. » (2 Corinthiens 9.3, NEG)
+
+> « Je ne voudrais pas, si les Macédoniens m’accompagnent et ne vous trouvent pas prêts, que cette assurance tourne à notre confusion, pour ne pas dire à la vôtre. » (2 Corinthiens 9.4, NEG)
 
 > « J’ai donc jugé nécessaire d’inviter les frères à se rendre auparavant chez vous, et à s’occuper de votre libéralité déjà promise, afin qu’elle soit prête, de manière à être une libéralité, et non un acte d’avarice. » (2 Corinthiens 9.5, NEG)
 
-> « Sachez-le, celui qui sème peu moissonnera peu, et celui qui sème abondamment moissonnera abondamment. Que chacun donne comme il l’a résolu en son cœur, sans tristesse ni contrainte; car Dieu aime celui qui donne avec joie. Et Dieu peut vous combler de toutes ses grâces, afin que, possédant toujours en toutes choses de quoi satisfaire à tous vos besoins, vous ayez encore en abondance pour toute bonne œuvre, » (2 Corinthiens 9.6-8, NEG)
+> « Sachez-le, celui qui sème peu moissonnera peu, et celui qui sème abondamment moissonnera abondamment. » (2 Corinthiens 9.6, NEG)
 
-> « selon qu’il est écrit: Il a fait des largesses, il a donné aux indigents; Sa justice subsiste à jamais. Celui qui fournit de la semence au semeur, et du pain pour sa nourriture, vous fournira et vous multipliera la semence, et il augmentera les fruits de votre justice. Vous serez de la sorte enrichis à tous égards pour toute espèce de libéralités qui, par notre moyen, feront offrir à Dieu des actions de grâces. » (2 Corinthiens 9.9-11, NEG)
+> « Que chacun donne comme il l’a résolu en son cœur, sans tristesse ni contrainte; car Dieu aime celui qui donne avec joie. » (2 Corinthiens 9.7, NEG)
 
-> « Car le secours de cette assistance non seulement pourvoit aux besoins des saints, mais il est encore une source abondante de nombreuses actions de grâces envers Dieu. En considération de ce secours dont ils font l’expérience, ils glorifient Dieu de votre obéissance dans la profession de l’Evangile de Christ, et de la libéralité de vos dons envers eux et envers tous; ils prient pour vous, parce qu’ils vous aiment à cause de la grâce éminente que Dieu vous a faite. Grâces soient rendues à Dieu pour son don merveilleux! » (2 Corinthiens 9.12-15, NEG)
+> « Et Dieu peut vous combler de toutes ses grâces, afin que, possédant toujours en toutes choses de quoi satisfaire à tous vos besoins, vous ayez encore en abondance pour toute bonne œuvre, » (2 Corinthiens 9.8, NEG)
+
+> « selon qu’il est écrit: Il a fait des largesses, il a donné aux indigents; Sa justice subsiste à jamais. » (2 Corinthiens 9.9, NEG)
+
+> « Celui qui Fournit de la semence au semeur, Et du pain pour sa nourriture, vous fournira et vous multipliera la semence, et il augmentera les fruits de votre justice. » (2 Corinthiens 9.10, NEG)
+
+> « Vous serez de la sorte enrichis à tous égards pour toute espèce de libéralités qui, par notre moyen, feront offrir à Dieu des actions de grâces. » (2 Corinthiens 9.11, NEG)
+
+> « Car le secours de cette assistance non seulement pourvoit aux besoins des saints, mais il est encore une source abondante de nombreuses actions de grâces envers Dieu. » (2 Corinthiens 9.12, NEG)
+
+> « En considération de ce secours dont ils font l’expérience, ils glorifient Dieu de votre obéissance dans la profession de l’Evangile de Christ, et de la libéralité de vos dons envers eux et envers tous; » (2 Corinthiens 9.13, NEG)
+
+> « ils prient pour vous, parce qu’ils vous aiment à cause de la grâce éminente que Dieu vous a faite. » (2 Corinthiens 9.14, NEG)
+
+> « Grâces soient rendues à Dieu pour son don merveilleux! » (2 Corinthiens 9.15, NEG)
 
 Poursuivant sans interruption l'argumentation du chapitre 8 (la charnière 8.10-9.5 traite de la mission préparatoire de Tite et des deux frères délégués), le chapitre 9 mène à son couronnement toute la section sur la collecte pour les saints de Jérusalem (chapitres 8 et 9) : 1) Paul explique pourquoi il envoie les frères à l'avance en Achaïe afin que l'offrande promise soit prête comme une bénédiction généreuse (*eulogia*) et non comme une extorsion arrachée à l'avarice (*pleonexia*, 9.1-5); 2) il énonce la loi spirituelle des semailles et de la moisson et l'amour de Dieu pour celui qui donne avec joie, en garantissant la suffisance que Dieu accorde à ses intendants (9.6-11); 3) il dévoile les retombées spirituelles de ce ministère (*leitourgia*) - le soulagement des saints, l'abondance d'actions de grâces envers Dieu, la glorification de Dieu pour leur obéissance à l'Évangile et la prière fraternelle - avant d'éclater en doxologie pour « son don inexprimable » (9.12-15).
 

@@ -10,15 +10,47 @@
 
 ## Contexte du passage
 
-> « Je connais un homme en Christ qui fut, il y a quatorze ans, ravi jusqu’au troisième ciel (si ce fut dans son corps je ne sais, si ce fut hors de son corps je ne sais, Dieu le sait). Et je sais que cet homme (si ce fut dans son corps ou sans son corps, je ne sais, Dieu le sait) fut enlevé dans le paradis, et qu’il entendit des paroles merveilleuses qu’il n’est pas permis à un homme d’exprimer. » (2 Corinthiens 12.2-4, NEG)
+> « Il faut se glorifier… Cela n’est pas bon. J’en viendrai néanmoins à des visions et à des révélations du Seigneur. » (2 Corinthiens 12.1, NEG)
 
-> « Et pour que je ne sois pas enflé d’orgueil, à cause de l’excellence de ces révélations, il m’a été mis une écharde dans la chair, un ange de Satan pour me souffleter et m’empêcher de m’enorgueillir. Trois fois j’ai prié le Seigneur de l’éloigner de moi, » (2 Corinthiens 12.7-8, NEG)
+> « Je connais un homme en Christ qui fut, il y a quatorze ans, ravi jusqu’au troisième ciel (si ce fut dans son corps je ne sais, si ce fut hors de son corps je ne sais, Dieu le sait). » (2 Corinthiens 12.2, NEG)
 
-> « et il m’a dit: Ma grâce te suffit, car ma puissance s’accomplit dans la faiblesse. Je me glorifierai donc bien plus volontiers de mes faiblesses, afin que la puissance de Christ repose sur moi. C’est pourquoi je me plais dans les faiblesses, dans les outrages, dans les calamités, dans les persécutions, dans les détresses, pour Christ; car, quand je suis faible, c’est alors que je suis fort. » (2 Corinthiens 12.9-10, NEG)
+> « Et je sais que cet homme (si ce fut dans son corps ou sans son corps, je ne sais, Dieu le sait) » (2 Corinthiens 12.3, NEG)
+
+> « fut enlevé dans le paradis, et qu’il entendit des paroles merveilleuses qu’il n’est pas permis à un homme d’exprimer. » (2 Corinthiens 12.4, NEG)
+
+> « Je me glorifierai d’un tel homme, mais de moi-même je ne me glorifierai pas, sinon de mes infirmités. » (2 Corinthiens 12.5, NEG)
+
+> « Si je voulais me glorifier, je ne serais pas un insensé, car je dirais la vérité; mais je m’en abstiens, afin que personne n’ait à mon sujet une opinion supérieure à ce qu’il voit en moi ou à ce qu’il entend de moi. » (2 Corinthiens 12.6, NEG)
+
+> « Et pour que je ne sois pas enflé d’orgueil, à cause de l’excellence de ces révélations, il m’a été mis une écharde dans la chair, un ange de Satan pour me souffleter et m’empêcher de m’enorgueillir. » (2 Corinthiens 12.7, NEG)
+
+> « Trois fois j’ai prié le Seigneur de l’éloigner de moi, » (2 Corinthiens 12.8, NEG)
+
+> « et il m’a dit: Ma grâce te suffit, car ma puissance s’accomplit dans la faiblesse. Je me glorifierai donc bien plus volontiers de mes faiblesses, afin que la puissance de Christ repose sur moi. » (2 Corinthiens 12.9, NEG)
+
+> « C’est pourquoi je me plais dans les faiblesses, dans les outrages, dans les calamités, dans les persécutions, dans les détresses, pour Christ; car, quand je suis faible, c’est alors que je suis fort. » (2 Corinthiens 12.10, NEG)
+
+> « J’ai été un insensé: vous m’y avez contraint. C’est par vous que je devais être recommandé, car je n’ai été inférieur en rien aux apôtres par excellence, quoique je ne sois rien. » (2 Corinthiens 12.11, NEG)
 
 > « Les preuves de mon apostolat ont éclaté au milieu de vous par une patience à toute épreuve, par des signes, des prodiges et des miracles. » (2 Corinthiens 12.12, NEG)
 
-> « Voici, pour la troisième fois je suis prêt à aller chez vous, et je ne serai point à votre charge; car ce ne sont pas vos biens que je cherche, c’est vous-mêmes. Ce n’est pas, en effet, aux enfants à amasser pour leurs parents, mais aux parents pour leurs enfants. Pour moi, je ferai très volontiers des dépenses, et je me dépenserai moi-même pour vos âmes. En vous aimant davantage, serais-je moins aimé de vous? » (2 Corinthiens 12.14-15, NEG)
+> « En quoi avez-vous été traités moins favorablement que les autres Eglises, sinon en ce que je n’ai point été à votre charge? Pardonnez-moi ce tort. » (2 Corinthiens 12.13, NEG)
+
+> « Voici, pour la troisième fois je suis prêt à aller chez vous, et je ne serai point à votre charge; car ce ne sont pas vos biens que je cherche, c’est vous-mêmes. Ce n’est pas, en effet, aux enfants à amasser pour leurs parents, mais aux parents pour leurs enfants. » (2 Corinthiens 12.14, NEG)
+
+> « Pour moi, je ferai très volontiers des dépenses, et je me dépenserai moi-même pour vos âmes. En vous aimant davantage, serais-je moins aimé de vous? » (2 Corinthiens 12.15, NEG)
+
+> « Soit! je n’ai point été à votre charge; mais, en homme astucieux, je vous ai pris par ruse! » (2 Corinthiens 12.16, NEG)
+
+> « Ai-je tiré du profit de vous par quelqu’un de ceux que je vous ai envoyés? » (2 Corinthiens 12.17, NEG)
+
+> « J’ai engagé Tite à aller chez vous, et avec lui j’ai envoyé le frère: est-ce que Tite a exigé quelque chose de vous? N’avons-nous pas marché dans le même esprit, sur les mêmes traces? » (2 Corinthiens 12.18, NEG)
+
+> « Vous vous imaginez depuis longtemps que nous nous justifions auprès de vous. C’est devant Dieu, en Christ, que nous parlons; et tout cela, bien-aimés, nous le disons pour votre édification. » (2 Corinthiens 12.19, NEG)
+
+> « Car je crains de ne pas vous trouver, à mon arrivée, tels que je voudrais, et d’être moi-même trouvé par vous tel que vous ne voudriez pas. Je crains de trouver des querelles, de la jalousie, des animosités, des rivalités, des médisances, des calomnies, de l’orgueil, des troubles. » (2 Corinthiens 12.20, NEG)
+
+> « Je crains qu’à mon arrivée mon Dieu ne m’humilie de nouveau à votre sujet, et que je n’aie à pleurer sur plusieurs de ceux qui ont péché précédemment, et qui ne se sont pas repentis de l’impureté, de la débauche et des dérèglements auxquels ils se sont livrés. » (2 Corinthiens 12.21, NEG)
 
 Le chapitre 12 amène le « discours de folie » (11.1-12.13) à son sommet théologique et pastoral avant de préparer la troisième visite de Paul à Corinthe (12.14-13.10). Aux versets 1 à 10, contraint d'aborder le terrain des « visions et révélations du Seigneur » dont se vantaient les faux apôtres, Paul mentionne avec une pudeur extrême son ravissement au troisième ciel quatorze ans plus tôt (12.1-4), mais refuse d'en tirer gloire : il raconte plutôt comment Dieu lui a donné « une écharde dans la chair, un ange de Satan pour me souffleter » afin de le garder de l'orgueil, et comment le Seigneur lui a révélé l'axiome central de toute l'épître : « Ma grâce te suffit, car ma puissance s'accomplit dans la faiblesse » (12.5-10). Après avoir rappelé que les signes miraculeux d'un apôtre ont été produits au milieu d'eux (12.11-13), il exprime à l'avance son amour sacrificiel de père pour leur troisième rencontre et sa douleur à l'idée que certains ne se soient pas repentis (12.14-21, unité qui se poursuit directement en 13.1-10).
 

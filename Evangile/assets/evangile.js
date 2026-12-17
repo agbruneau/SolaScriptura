@@ -20,7 +20,11 @@
 
   function norm(s) {
     if (!s) return '';
-    var t = String(s).toLowerCase().replace(/\u0153/g, 'oe').replace(/\u00e6/g, 'ae');
+    var t = String(s)
+      .toLowerCase()
+      .replace(/[\u2018\u2019\u02BC]/g, "'")
+      .replace(/\u0153/g, 'oe')
+      .replace(/\u00e6/g, 'ae');
     if (t.normalize) t = t.normalize('NFD').replace(/[\u0300-\u036f]/g, '');
     return t.replace(/\s+/g, ' ').trim();
   }
@@ -37,7 +41,7 @@
      1. Barre de progression : fallback compositor-only scaleX()
         Active uniquement si animation-timeline: scroll() n'est pas supporte.
      ------------------------------------------------------------------------ */
-  var progressEl = document.querySelector('.ev-progress') || document.getElementById('progress');
+  var progressEl = document.querySelector('.ev-progress');
   var hasScrollTimeline = supportsCSS('animation-timeline', 'scroll()');
   var prefersReduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
@@ -129,9 +133,76 @@
   }
 
   /* ------------------------------------------------------------------------
-     3. Scrollspy moderne (scroll-target-group + aria-current) & fallback IO
+     3. Atterrissage exact des ancres profondes (#hash) au chargement direct
+        Garantit que la cible est visible apres calcul des hauteurs sticky.
      ------------------------------------------------------------------------ */
-  function setupScrollspy(linkSelector, targetSelector) {
+  function alignInitialHash() {
+    var rawHash = window.location.hash;
+    if (!rawHash || rawHash.length < 2) return;
+    var id = rawHash.slice(1);
+    try {
+      id = decodeURIComponent(id);
+    } catch (e) { /* noop */ }
+    var target = document.getElementById(id);
+    if (!target) return;
+    syncStickyMetrics();
+    var rect = target.getBoundingClientRect();
+    var sticky = barH + subH;
+    var vh = window.innerHeight || docEl.clientHeight || 0;
+    if (rect.top < sticky - 2 || rect.top >= vh - 24) {
+      var prevBehavior = docEl.style.scrollBehavior;
+      docEl.style.scrollBehavior = 'auto';
+      target.scrollIntoView({ behavior: 'instant', block: 'start' });
+      docEl.style.scrollBehavior = prevBehavior;
+    }
+  }
+
+  if (window.location.hash && window.location.hash.length > 1) {
+    alignInitialHash();
+    window.requestAnimationFrame(alignInitialHash);
+    window.addEventListener('load', alignInitialHash, { once: true });
+  }
+
+  /* ------------------------------------------------------------------------
+     4. Ouverture temporaire des <details> de contenu a l'impression
+        Couvre beforeprint/afterprint et l'emulation media print.
+     ------------------------------------------------------------------------ */
+  var PRINT_DETAILS_SEL = 'details.ev-passage-box, details.sources, details.repli, details.ev-hero-verse, details.pur-details';
+
+  function openDetailsForPrint() {
+    [].forEach.call(document.querySelectorAll(PRINT_DETAILS_SEL), function (d) {
+      if (!d.open) {
+        d.setAttribute('data-ev-print-opened', 'true');
+        d.open = true;
+      }
+    });
+  }
+
+  function restoreDetailsAfterPrint() {
+    [].forEach.call(document.querySelectorAll('details[data-ev-print-opened="true"]'), function (d) {
+      d.open = false;
+      d.removeAttribute('data-ev-print-opened');
+    });
+  }
+
+  window.addEventListener('beforeprint', openDetailsForPrint);
+  window.addEventListener('afterprint', restoreDetailsAfterPrint);
+  if (window.matchMedia) {
+    var printMql = window.matchMedia('print');
+    var onPrintMedia = function (ev) {
+      if (ev.matches) openDetailsForPrint();
+      else restoreDetailsAfterPrint();
+    };
+    if (typeof printMql.addEventListener === 'function') {
+      printMql.addEventListener('change', onPrintMedia);
+    }
+    if (printMql.matches) openDetailsForPrint();
+  }
+
+  /* ------------------------------------------------------------------------
+     5. Scrollspy moderne (scroll-target-group + aria-current) & fallback IO
+     ------------------------------------------------------------------------ */
+  function setupScrollspy(linkSelector) {
     var links = [].slice.call(document.querySelectorAll(linkSelector));
     if (!links.length) return;
 
@@ -210,17 +281,17 @@
   }
 
   if (isLeaf || isCd) {
-    setupScrollspy('.ev-toc__list a[href^="#"]', 'main > article[id]');
-    setupScrollspy('.ev-subbar__links a[href^="#"]', 'main > article[id]');
-    setupScrollspy('.sommaire a[href^="#"]', '.intertitre[id], h3[id]');
+    setupScrollspy('.ev-toc__list a[href^="#"]');
+    setupScrollspy('.ev-subbar__links a[href^="#"]');
+    setupScrollspy('.sommaire a[href^="#"]');
   } else if (isPortal) {
-    setupScrollspy('.ev-subbar__links a[href^="#"]', '[data-nav], main > section[id]');
+    setupScrollspy('.ev-subbar__links a[href^="#"]');
   } else if (isHome) {
-    setupScrollspy('.ss-bar__links a[href^="#"]', '[data-nav]');
+    setupScrollspy('.ss-bar__links a[href^="#"]');
   }
 
   /* ------------------------------------------------------------------------
-     4. Dialogues natifs (<dialog class="ev-dialog" closedby="any">)
+     6. Dialogues natifs (<dialog class="ev-dialog" closedby="any">)
         Ouverture declarative + fallback Safari light-dismiss + filtre interne.
      ------------------------------------------------------------------------ */
   var supportsClosedBy = ('HTMLDialogElement' in window) && ('closedBy' in HTMLDialogElement.prototype);
@@ -307,7 +378,7 @@
   });
 
   /* ------------------------------------------------------------------------
-     5. Lecteur biblique continu repliable (.ev-passage-box)
+     7. Lecteur biblique continu repliable (.ev-passage-box)
      ------------------------------------------------------------------------ */
   [].forEach.call(document.querySelectorAll('.ev-passage-box'), function (box) {
     var btns = [].slice.call(box.querySelectorAll('[data-ev-passage-view]'));
@@ -324,7 +395,7 @@
   });
 
   /* ------------------------------------------------------------------------
-     6. Outils de filtrage & tout deplier/replier sur portails (body.ev-portal)
+     8. Outils de filtrage & tout deplier/replier sur portails (body.ev-portal)
      ------------------------------------------------------------------------ */
   if (isPortal) {
     var pInput = document.getElementById('ev-sermon-search');
@@ -456,7 +527,7 @@
   }
 
   /* ------------------------------------------------------------------------
-     7. Filtrage ameliore sur le portail racine (body.ev-home : index.html)
+     9. Filtrage ameliore sur le portail racine (body.ev-home : index.html)
         Corrige : synchronisation .acces (27 pastilles), .divider orphelins,
         et reinitialisation automatique sur clic pont .mini-btn--pont.
      ------------------------------------------------------------------------ */
@@ -490,21 +561,48 @@
       'evangile': 'Nouveau Testament · \u00c9vangile'
     };
 
+    function isDividerEl(el) {
+      return !!(el && (el.classList.contains('divider') || el.classList.contains('ev-divider')));
+    }
+
     function syncOrphanDividers(filtering) {
-      hDividers.forEach(function (div) {
-        if (!filtering) {
+      if (!filtering) {
+        hDividers.forEach(function (div) {
           div.classList.remove('is-hidden');
-          return;
+        });
+        return;
+      }
+      var containers = [];
+      hDividers.forEach(function (div) {
+        var p = div.parentElement;
+        if (p && containers.indexOf(p) === -1) containers.push(p);
+      });
+      containers.forEach(function (parent) {
+        var lastKind = 'none';
+        var lastVisibleDivider = null;
+        var children = parent.children;
+        for (var i = 0; i < children.length; i++) {
+          var child = children[i];
+          if (isDividerEl(child)) {
+            if (lastKind === 'content') {
+              child.classList.remove('is-hidden');
+              lastKind = 'divider';
+              lastVisibleDivider = child;
+            } else {
+              child.classList.add('is-hidden');
+            }
+          } else if (child.classList.contains('is-hidden')) {
+            continue;
+          } else if (child.classList.contains('pole-tete')) {
+            if (lastKind === 'none') lastKind = 'header';
+          } else {
+            lastKind = 'content';
+            lastVisibleDivider = null;
+          }
         }
-        var prev = div.previousElementSibling;
-        while (prev && (prev.classList.contains('is-hidden') || prev.classList.contains('divider') || prev.classList.contains('ev-divider'))) {
-          prev = prev.previousElementSibling;
+        if (lastKind === 'divider' && lastVisibleDivider) {
+          lastVisibleDivider.classList.add('is-hidden');
         }
-        var next = div.nextElementSibling;
-        while (next && (next.classList.contains('is-hidden') || next.classList.contains('divider') || next.classList.contains('ev-divider'))) {
-          next = next.nextElementSibling;
-        }
-        div.classList.toggle('is-hidden', !prev || !next);
       });
     }
 

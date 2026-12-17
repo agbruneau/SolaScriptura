@@ -10,15 +10,53 @@
 
 ## Contexte du passage
 
-> « Nous vous faisons connaître, frères, la grâce de Dieu qui s’est manifestée dans les Eglises de la Macédoine. A travers la grande épreuve de leurs afflictions, leur joie débordante et leur pauvreté profonde ont produit avec abondance de riches libéralités de leur part. Ils ont, je l’atteste, donné volontairement selon leurs moyens, et même au-delà de leurs moyens, nous demandant avec de grandes instances la grâce de prendre part à l’assistance destinée aux saints. » (2 Corinthiens 8.1-4, NEG)
+> « Nous vous faisons connaître, frères, la grâce de Dieu qui s’est manifestée dans les Eglises de la Macédoine. » (2 Corinthiens 8.1, NEG)
+
+> « A travers la grande épreuve de leurs afflictions, leur joie débordante et leur pauvreté profonde ont produit avec abondance de riches libéralités de leur part. » (2 Corinthiens 8.2, NEG)
+
+> « Ils ont, je l’atteste, donné volontairement selon leurs moyens, et même au-delà de leurs moyens, » (2 Corinthiens 8.3, NEG)
+
+> « nous demandant avec de grandes instances la grâce de prendre part à l’assistance destinée aux saints. » (2 Corinthiens 8.4, NEG)
 
 > « Et non seulement ils ont contribué comme nous l’espérions, mais ils se sont d’abord donnés eux-mêmes au Seigneur, puis à nous, par la volonté de Dieu. » (2 Corinthiens 8.5, NEG)
 
-> « De même que vous excellez en toutes choses, en foi, en parole, en connaissance, en zèle à tous égards, et dans votre amour pour nous, faites en sorte d’exceller aussi dans cette œuvre de bienfaisance. Je ne dis pas cela pour donner un ordre, mais pour éprouver, par l’exemple du zèle des autres, la sincérité de votre amour. Car vous connaissez la grâce de notre Seigneur Jésus-Christ, qui pour vous s’est fait pauvre, de riche qu’il était, afin que par sa pauvreté vous soyez enrichis. » (2 Corinthiens 8.7-9, NEG)
+> « Nous avons donc engagé Tite à achever chez vous cette œuvre de bienfaisance, comme il l’avait commencée. » (2 Corinthiens 8.6, NEG)
 
-> « Car il s’agit, non de vous exposer à la détresse pour soulager les autres, mais de suivre une règle d’égalité: dans la circonstance présente votre superflu pourvoira à leurs besoins, afin que leur superflu pourvoie pareillement aux vôtres, en sorte qu’il y ait égalité, selon qu’il est écrit: Celui qui avait ramassé beaucoup n’avait rien de trop, et celui qui avait ramassé peu n’en manquait pas. » (2 Corinthiens 8.13-15, NEG)
+> « De même que vous excellez en toutes choses, en foi, en parole, en connaissance, en zèle à tous égards, et dans votre amour pour nous, faites en sorte d’exceller aussi dans cette œuvre de bienfaisance. » (2 Corinthiens 8.7, NEG)
 
-> « Nous agissons ainsi, afin que personne ne nous blâme au sujet de cette abondante collecte dont nous avons la charge; car nous recherchons ce qui est bien, non seulement devant le Seigneur, mais aussi devant les hommes. » (2 Corinthiens 8.20-21, NEG)
+> « Je ne dis pas cela pour donner un ordre, mais pour éprouver, par l’exemple du zèle des autres, la sincérité de votre amour. » (2 Corinthiens 8.8, NEG)
+
+> « Car vous connaissez la grâce de notre Seigneur Jésus-Christ, qui pour vous s’est fait pauvre, de riche qu’il était, afin que par sa pauvreté vous soyez enrichis. » (2 Corinthiens 8.9, NEG)
+
+> « C’est un avis que je donne là-dessus, car cela vous convient, à vous qui non seulement avez commencé à agir, mais qui en avez eu la volonté dès l’année dernière. » (2 Corinthiens 8.10, NEG)
+
+> « Achevez donc maintenant d’agir, afin que l’accomplissement selon vos moyens réponde à l’empressement que vous avez mis à vouloir. » (2 Corinthiens 8.11, NEG)
+
+> « La bonne volonté, quand elle existe, est agréable en raison de ce qu’elle peut avoir à sa disposition, et non de ce qu’elle n’a pas. » (2 Corinthiens 8.12, NEG)
+
+> « Car il s’agit, non de vous exposer à la détresse pour soulager les autres, mais de suivre une règle d’égalité: dans la circonstance présente votre superflu pourvoira à leurs besoins, » (2 Corinthiens 8.13, NEG)
+
+> « afin que leur superflu pourvoie pareillement aux vôtres, en sorte qu’il y ait égalité, » (2 Corinthiens 8.14, NEG)
+
+> « selon qu’il est écrit: Celui qui avait ramassé beaucoup n’avait rien de trop, et celui qui avait ramassé peu n’en manquait pas. » (2 Corinthiens 8.15, NEG)
+
+> « Grâces soient rendues à Dieu de ce qu’il a mis dans le cœur de Tite le même empressement pour vous; » (2 Corinthiens 8.16, NEG)
+
+> « car il a accueilli notre demande, et c’est avec un nouveau zèle et de son plein gré qu’il part pour aller chez vous. » (2 Corinthiens 8.17, NEG)
+
+> « Nous envoyons avec lui le frère dont la louange en ce qui concerne l’Evangile est répandue dans toutes les Eglises; » (2 Corinthiens 8.18, NEG)
+
+> « de plus, il a été choisi par les Eglises pour être notre compagnon de voyage dans cette œuvre de bienfaisance, que nous accomplissons à la gloire du Seigneur lui-même et en témoignage de notre bonne volonté. » (2 Corinthiens 8.19, NEG)
+
+> « Nous agissons ainsi, afin que personne ne nous blâme au sujet de cette abondante collecte dont nous avons la charge; » (2 Corinthiens 8.20, NEG)
+
+> « car nous recherchons ce qui est bien, non seulement devant le Seigneur, mais aussi devant les hommes. » (2 Corinthiens 8.21, NEG)
+
+> « Nous envoyons avec eux notre frère, dont nous avons souvent éprouvé le zèle dans beaucoup d’occasions, et qui en montre plus encore cette fois à cause de sa grande confiance en vous. » (2 Corinthiens 8.22, NEG)
+
+> « Ainsi, pour ce qui est de Tite, il est notre associé et notre compagnon d’œuvre auprès de vous; et pour ce qui est de nos frères, ils sont les envoyés des Eglises, la gloire de Christ. » (2 Corinthiens 8.23, NEG)
+
+> « Donnez-leur donc, à la face des Eglises, la preuve de votre amour, et montrez-leur que nous avons sujet de nous glorifier de vous. » (2 Corinthiens 8.24, NEG)
 
 Une fois la réconciliation entre Paul et la majorité de l'assemblée de Corinthe scellée (ch. 7), l'apôtre ouvre la deuxième grande partie de l'épître (chapitres 8 et 9), entièrement consacrée à la grande collecte pour les saints pauvres de Jérusalem. Les Corinthiens avaient commencé cette collecte avec enthousiasme un an plus tôt (cf. 1 Co 16.1-4; 2 Co 8.10; 9.2), mais la crise provoquée par les faux apôtres avait interrompu leur effort. Au chapitre 8, Paul les encourage à mener cette œuvre de grâce à son terme : 1) en leur proposant l'exemple bouleversant des Églises de Macédoine qui, au sein d'une profonde pauvreté, se sont d'abord données elles-mêmes au Seigneur (8.1-6); 2) en fondant la générosité chrétienne sur l'incarnation et le sacrifice rédempteur de Jésus-Christ (8.7-9); 3) en énonçant les principes de proportionnalité et de secours mutuel (8.10-15); 4) en détaillant les mesures strictes de contrôle financier mises en place avec Tite et deux frères mandatés par les Églises (8.16-24, unité qui se prolonge jusqu'en 9.5).
 

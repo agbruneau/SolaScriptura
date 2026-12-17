@@ -9,6 +9,7 @@ interdit (propositions de titre et slogans, arc narratif, fil conducteur, recomm
 lancement) et calcule depuis tools/gty-index.json le niveau de source et la colonne Source.
 La base du découpage et les textes exigeants sont à rédiger dans Serie.json, puis à régénérer.
 """
+import argparse
 import glob
 import importlib.util
 import json
@@ -17,9 +18,12 @@ import re
 import sys
 import tempfile
 
-sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-import pages  # noqa: E402
-import sources  # noqa: E402
+if __package__:
+    from . import common, pages, sources
+else:
+    import common
+    import pages
+    import sources
 
 GEN = os.path.join(pages.ROOT, '.claude', 'skills', 'sermon-series', 'assets', 'generate-pdf.py')
 
@@ -40,7 +44,7 @@ def _bold_block(text, label):
 
 
 def _cells(row):
-    return [c.strip().replace('\\|', '|') for c in re.split(r'(?<!\\)\|', row.strip().strip('|'))]
+    return [common.md_unescape_cell(c) for c in re.split(r'(?<!\\)\|', row.strip().strip('|'))]
 
 
 def convert_md(md, book_dir, index):
@@ -49,7 +53,7 @@ def convert_md(md, book_dir, index):
     folder = os.path.basename(book_dir)
     fr_book = sources.BOOKS[folder][0]
     parts = title.split(' : ')
-    if parts[0] == folder.split(' - ', 1)[1]:  # « Luc : venu sauver les perdus : slogan »
+    if parts[0] == folder.split(' - ', 1)[1]:
         parts = parts[1:]
     meta = [m.strip('* ') for m in md.splitlines()[2].split('·')]
     units = []
@@ -85,7 +89,7 @@ def enrich(data, book_dir, index, fr_book=None):
         passage = u['passage'] if u['passage'].startswith(fr_book) else f'{fr_book} {u["passage"]}'
         codes = [s['code'] for s in sources.sermons_for(probe, index, passage)]
         u['macarthur_source'] = ('GTY ' + ', '.join(codes)) if codes else 'Notes de la Bible d\'étude'
-        if u.get('source_override'):  # jugement documenté (sermon thématique, index incomplet) : prime sur le calcul
+        if u.get('source_override'):
             u['macarthur_source'] = u['source_override']
             codes = [] if u['source_override'].startswith('Aucune') else codes or ['override']
         if not codes:
@@ -105,9 +109,7 @@ def enrich(data, book_dir, index, fr_book=None):
 
 
 def write_json(path, data):
-    with open(path, 'w', encoding='utf-8', newline='\n') as f:
-        json.dump(data, f, ensure_ascii=False, indent=2)
-        f.write('\n')
+    common.atomic_write_json(path, data, indent=2)
 
 
 def generate(book_dir, gen, index):
@@ -119,19 +121,32 @@ def generate(book_dir, gen, index):
     data.pop('source_hash', None)
     write_json(path, data)
     data['source_hash'] = pages.source_hash(data)
-    with tempfile.NamedTemporaryFile('w', suffix='.json', delete=False, encoding='utf-8') as tmp:
+    with tempfile.NamedTemporaryFile('w', suffix='.json', delete=False, encoding='utf-8', newline='\n') as tmp:
         json.dump(data, tmp, ensure_ascii=False)
+        tmp_name = tmp.name
     try:
-        gen.generate_pdf(tmp.name, os.path.join(intro, 'Serie.pdf'))
+        gen.generate_pdf(tmp_name, os.path.join(intro, 'Serie.pdf'))
     finally:
-        os.unlink(tmp.name)
+        os.unlink(tmp_name)
 
 
-def main(argv):
+def _build_parser():
+    p = argparse.ArgumentParser(description='Génère Serie.md et Serie.pdf depuis Serie.json (ou convertit).')
+    p.add_argument('args', nargs='*', help='[convert] [dossier de livre ...]')
+    return p
+
+
+def main(argv=None):
     sys.stdout.reconfigure(encoding='utf-8')
-    convert = argv[:1] == ['convert']
-    targets = [os.path.abspath(a) for a in (argv[1:] if convert else argv)]
+    parsed = _build_parser().parse_args(argv)
+    raw_args = list(parsed.args)
+    convert = bool(raw_args and raw_args[0] == 'convert')
+    target_args = raw_args[1:] if convert else raw_args
+    targets = [os.path.abspath(a) for a in target_args]
     dirs = [d for d in book_dirs() if not targets or d in targets]
+    if target_args and not dirs:
+        print('Erreur : aucun dossier de livre correspondant.', file=sys.stderr)
+        return 2
     if convert:
         index = sources.load_index()
         for d in dirs:
@@ -140,7 +155,7 @@ def main(argv):
                 data = convert_md(f.read(), d, index)
             write_json(os.path.join(intro, 'Serie.json'), data)
             print(os.path.basename(d), len(data['pericope_division']), 'unités')
-        return
+        return 0
     from reportlab import rl_config
     rl_config.invariant = 1
     spec = importlib.util.spec_from_file_location('series_gen', GEN)
@@ -150,7 +165,8 @@ def main(argv):
     for d in dirs:
         generate(d, gen, index)
     print(len(dirs), 'plans de série régénérés')
+    return 0
 
 
 if __name__ == '__main__':
-    main(sys.argv[1:])
+    sys.exit(main())

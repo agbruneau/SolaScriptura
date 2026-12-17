@@ -20,7 +20,7 @@ Pour un livre comptant `N` chapitres (`<Plage>` vaut `1-<N>`, ou `1` pour un liv
 
 ## Dépendances et compétences liées
 
-- **`sermon-research`** (`%USERPROFILE%\.gemini\config\skills\sermon-research\SKILL.md`, hors dépôt : ni cette skill, ni son générateur `generate.py`, ni ses modules partagés de `%USERPROFILE%\.gemini\config\shared\` ne sont versionnés; à ne pas confondre avec `CoramDeo/.claude/skills/sermon-research/`, d'un autre schéma) : définit le schéma JSON à 9 sections des fichiers `Recherche-MacArthur-*.json`, l'échelle de couverture MacArthur (niveaux 1 à 5 et `∅`), l'encadré méthodologique sur les variantes textuelles et le générateur `generate.py`. Lire ses instructions avant de rédiger les fichiers `.json`. Écart connu (7 novembre 2026) : la version actuelle de `generate.py` tire le nom de fichier attendu du champ `passage`, accents compris (`Recherche-MacArthur-Éphésiens-1.json`), et refuse donc les fichiers nommés d'après le slug sans accents de ce dépôt (Éphésiens, Philémon, 1 et 2 Timothée, Hébreux) ; pour ces livres, régénérer dans une copie renommée, puis reprendre les dérivés sous le nom du slug.
+- **Générateurs locaux versionnés (`scripts/`)** : `scripts/render_pdf.py` (avec `--ascii-slug`, déterminisme SHA-256 `rl_config.invariant = 1` et repli Unicode sans `.notdef`) produit les `.pdf` et `.md` à partir des fichiers `Recherche-MacArthur-*.json` ; `scripts/render_leaves.py` produit les 287 feuilles `.html` autonomes ; `scripts/nav_evangile.py` injecte la navigation unifiée. La skill externe `sermon-research` (`%USERPROFILE%\.gemini\config\skills\sermon-research\SKILL.md`) reste la référence du schéma JSON à 9 sections et des règles exégétiques.
 - **`uv`** : utilisé pour exécuter `generate.py` avec `reportlab` (`uv run --with reportlab python ...`).
 - **`pandoc` et Chrome/Edge headless** : pilotés par la sous-commande `render` de `scripts/etude_livre.py` pour produire `Plan-Serie-<Livre>-<Plage>.pdf`.
 
@@ -41,9 +41,10 @@ uv run python .agents/skills/etude-livre/scripts/etude_livre.py lexicon `
   --strong "4698,2842,3685,1677,4355" `
   --output "$env:APPDATA\..\Local\Temp\collect_phm\lexicon.json"
 
-# 3. Générer .md, .html et .pdf pour chaque fichier Recherche-MacArthur-*.json
-uv run --with reportlab python "$env:USERPROFILE\.gemini\config\skills\sermon-research\assets\generate.py" `
-  "18 - Philémon/Sommaire/Recherche-MacArthur-Philemon-1.json"
+# 3. Générer .pdf et .md (render_pdf.py --ascii-slug) puis .html (render_leaves.py)
+python -B .agents/skills/etude-livre/scripts/render_pdf.py `
+  --ascii-slug "18 - Philémon/Sommaire/Recherche-MacArthur-Philemon-1.json"
+python -B .agents/skills/etude-livre/scripts/render_leaves.py --book 18
 
 # 4. Rendre le PDF du plan de série à partir du Markdown
 uv run python .agents/skills/etude-livre/scripts/etude_livre.py render `
@@ -74,10 +75,10 @@ Le script `scripts/etude_livre.py` intègre la table canonique des 66 livres de 
 
 1. **`collect`** : télécharge pour une plage de chapitres (`--chapter-start`, `--chapter-end`) :
    - `verses_data.json` : texte NEG79 (BibleGateway et BibleAudio), LSG, Segond 21, Darby, NBS, texte original grec ou hébreu et éditions parallèles BibleHub.
-   - `apparatus_ch<n>.html` : apparat critique SBLGNT (Nouveau Testament) ou panneau textuel BibleHub (Ancien Testament).
-   - `interlinear_ch<n>.json` : mots originaux, numéros Strong, translittérations et codes morphologiques verset par verset.
-   - `intro_macarthur.txt` : introduction du livre par John MacArthur sur MyOpenBible (lorsqu'elle est publiée).
-   - `gty_sermons.json` et `sermon_<code>.txt` : transcriptions intégrales des sermons Grace to You (`--max-sermons` sonde les codes séquentiels `<num_livre>-1..M`; `--sermon-codes` permet d'ajouter des codes hors séquence comme la série `90-*` pour l'Ancien Testament ou des codes à 4 chiffres).
+   - `sblgntapp_<sbl>.txt` : apparat critique SBLGNT pour le Nouveau Testament uniquement (sauté pour l'Ancien Testament, où le champ `sbl` est vide).
+   - `interlinear_parsed.json` : mots originaux, numéros Strong, translittérations et codes morphologiques verset par verset pour la plage de chapitres collectée.
+   - `intro_<mob>.txt` : introduction du livre par John MacArthur sur MyOpenBible (lorsqu'elle est publiée).
+   - `sermons/summary.json` et `sermons/<code>.txt` : transcriptions intégrales des sermons Grace to You (`--max-sermons` sonde les codes séquentiels `<num_livre>-1..M`; `--sermon-codes` permet d'ajouter des codes hors séquence comme la série `90-*` pour l'Ancien Testament ou des codes à 4 chiffres).
 2. **`lexicon`** : récupère les définitions Thayer (`--lang greek`) ou Brown-Driver-Briggs (`--lang hebrew`) sur BibleHub pour une liste de numéros Strong (`--strong "1234,5678"`) et les sauvegarde dans `--output`.
 3. **`render`** : nettoie tout tiret cadratin éventuel dans `Plan-Serie-<Livre>-<Plage>.md` et génère `Plan-Serie-<Livre>-<Plage>.pdf` via `pandoc` et Chrome/Edge headless (format Letter, marges `18mm 18mm 16mm`, police Georgia `11pt`, titres `#1A2A40`, filets `#B8862B`).
 4. **`portal`** : génère `<Livre>/index.html` à partir d'un fichier JSON de spécification (`--spec`, schéma et exemple exécutable dans [`references/gabarits.md`](references/gabarits.md)). Le gabarit suit le design system MWG « Black Dark Orange Brûlée » (`Evangile/assets/evangile.css` et `Evangile/assets/evangile.js`, chargés après `assets/nav.{css,js}`), inclut une sous-barre contextuelle `.ev-subbar`, un dialogue sélecteur de chapitres `#ev-chapters-dialog`, un filtre de sermons `.ev-portal-tools` et s'adapte automatiquement aux livres à chapitre unique (`data-ev-single="true"`). Le portail porte en tête et en pied la navigation unifiée et le lien de retour : `--accueil` (défaut `../../index.html#evangile`; chaîne vide pour le mode autonome) et `--accueil-libelle` (défaut `Évangile`).
@@ -93,7 +94,7 @@ Le script `scripts/etude_livre.py` intègre la table canonique des 66 livres de 
 ### Étape 1 : Collecte des sources primaires
 - Exécuter `etude_livre.py collect` dans un répertoire de travail temporaire (`scratch/<slug>`). Pour un livre volumineux (p. ex. Isaïe ou Psaumes), procéder par tranches avec `--chapter-start` et `--chapter-end`.
 - Pour un livre de l'Ancien Testament où la série séquentielle `<num_livre>-*` sur `gty.org` est absente ou partielle, chercher les sermons de MacArthur portant sur ce livre (souvent indexés sous `90-*` ou des codes à 4 chiffres) et les passer via `--sermon-codes`. S'appuyer également sur l'échelle de couverture à 5 niveaux de `sermon-research` (niveau 2 : *MacArthur Study Bible* / *MacArthur Bible Commentary*; niveaux 3 à 5 : sermons thématiques et ouvrages de MacArthur).
-- Extraire les numéros Strong des termes structurants à partir de `interlinear_ch<n>.json` et lancer `etude_livre.py lexicon` (`--lang greek` pour le NT, `--lang hebrew` pour l'AT).
+- Extraire les numéros Strong des termes structurants à partir de `interlinear_parsed.json` et lancer `etude_livre.py lexicon` (`--lang greek` pour le NT, `--lang hebrew` pour l'AT).
 
 ### Étape 2 : Recherche exégétique globale (`Sommaire/`)
 - Créer `<Livre>/Sommaire/Recherche-MacArthur-<Livre>-<Plage>.json` conformément au schéma de `sermon-research` (`"passage": "<Nom du livre> <Plage>"`).

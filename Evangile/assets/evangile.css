@@ -3,9 +3,14 @@
    Theme canonique « Black Dark Orange Brulee » (WCAG AA/AAA, lecture ainee)
    S'applique a : body.ev-home, body.ev-portal, body.ev-leaf,
    body.cd-treatise, body.cd-intro, body.cd-pericope.
-   Charge APRES assets/nav.css : zero impact sur CoramDeo/ (924 pages).
+   Charge APRES assets/nav.css et AVANT CoramDeo/assets/coramdeo.css
+   (empilement : nav.css -> evangile.css -> coramdeo.css).
    Zero dependance reseau : autonome en file://, localhost et GitHub Pages.
    ========================================================================== */
+
+@layer ss-nav, ss-evangile;
+
+@layer ss-evangile {
 
 /* --------------------------------------------------------------------------
    1. Jetons canoniques « Black Dark Orange Brulee » & mappage retrocompatible
@@ -24,7 +29,7 @@
   --ev-bg-tint: rgb(242 118 54 / 0.1);
   --ev-bg-tint-strong: rgb(242 118 54 / 0.18);
 
-  /* Encres (AAA >= 10:1 sur toutes les surfaces) */
+  /* Encres (--ev-ink / --ev-ink-strong AAA >= 11:1 ; --ev-ink-soft / --ev-ink-muted AA >= 5.3:1 sur toutes les surfaces) */
   --ev-ink: #f3ede4;
   --ev-ink-strong: #fbf7f1;
   --ev-ink-soft: #cec4b8;
@@ -180,7 +185,7 @@ html[data-ss-theme="light"] {
   --ev-shadow: 0 10px 28px rgb(22 19 16 / 0.14);
 }
 
-/* Contraste eleve systeme */
+/* Contraste eleve systeme (dark, sepia et light) */
 @media (prefers-contrast: more) {
   :root:not([data-ss-theme="sepia"]):not([data-ss-theme="light"]) {
     --ev-bg: #000000;
@@ -195,6 +200,46 @@ html[data-ss-theme="light"] {
     --ev-border-ui: #f27636;
     --ev-scroll-thumb: #ff9b4a;
     --ev-scroll-track: #000000;
+  }
+  html[data-ss-theme="sepia"] {
+    --ev-bg: #fffdf8;
+    --ev-bg-1: #f7f0e2;
+    --ev-bg-2: #ede2cc;
+    --ev-bg-3: #e0d0b2;
+    --ev-bg-quote: #f7eedb;
+    --ev-ink: #000000;
+    --ev-ink-strong: #000000;
+    --ev-ink-soft: #261d14;
+    --ev-ink-muted: #33271c;
+    --ev-accent: #6e2604;
+    --ev-accent-deep: #521b02;
+    --ev-accent-bright: #521b02;
+    --ev-amber: #521b02;
+    --ev-focus: #521b02;
+    --ev-border: #8a6d4b;
+    --ev-border-ui: #5e2408;
+    --ev-scroll-thumb: #5e2408;
+    --ev-scroll-track: #f7f0e2;
+  }
+  html[data-ss-theme="light"] {
+    --ev-bg: #ffffff;
+    --ev-bg-1: #f5f3ef;
+    --ev-bg-2: #eae5dc;
+    --ev-bg-3: #ded7cb;
+    --ev-bg-quote: #f7f2eb;
+    --ev-ink: #000000;
+    --ev-ink-strong: #000000;
+    --ev-ink-soft: #1f1c19;
+    --ev-ink-muted: #2e2924;
+    --ev-accent: #6e2402;
+    --ev-accent-deep: #4f1901;
+    --ev-accent-bright: #4f1901;
+    --ev-amber: #571d03;
+    --ev-focus: #4f1901;
+    --ev-border: #7a7064;
+    --ev-border-ui: #5e2206;
+    --ev-scroll-thumb: #5e2206;
+    --ev-scroll-track: #f5f3ef;
   }
 }
 
@@ -294,28 +339,13 @@ body:is(.ev-home, .ev-portal, .ev-leaf, .cd-treatise, .cd-intro, .cd-pericope) s
   vertical-align: baseline;
 }
 
-/* Suppression definitive des overlays GPU couteux, contenu masque et rebond infini */
-body:is(.ev-home, .ev-portal, .ev-leaf, .cd-treatise, .cd-intro, .cd-pericope) .grain,
-body:is(.ev-home, .ev-portal, .ev-leaf, .cd-treatise, .cd-intro, .cd-pericope) .vignette,
-body:is(.ev-home, .ev-portal, .ev-leaf, .cd-treatise, .cd-intro, .cd-pericope) .scrollcue,
-body:is(.ev-home, .ev-portal, .ev-leaf, .cd-treatise, .cd-intro, .cd-pericope) .evitement {
-  display: none !important;
-}
-
-body:is(.ev-home, .ev-portal, .ev-leaf, .cd-treatise, .cd-intro, .cd-pericope) .reveal,
-body:is(.ev-home, .ev-portal, .ev-leaf, .cd-treatise, .cd-intro, .cd-pericope) .reveal > * {
-  opacity: 1 !important;
-  transform: none !important;
-  transition: none !important;
-}
-
 /* Liens, focus, selection, media */
 body:is(.ev-home, .ev-portal, .ev-leaf, .cd-treatise, .cd-intro, .cd-pericope) a {
   color: var(--ev-amber);
   text-underline-offset: 0.2em;
   text-decoration-thickness: 1.5px;
 }
-body:is(.ev-home, .ev-portal, .ev-leaf, .cd-treatise, .cd-intro, .cd-pericope) main a:not(.btn):not(.mini-btn):not(.ev-btn):not(.ev-chip):not(.ss-pager__link):not(.ss-resume__go):not(.ev-toc__link):not(.acces__link):not(.sommaire__link):not(.rappel__link) {
+:where(body:is(.ev-home, .ev-portal, .ev-leaf, .cd-treatise, .cd-intro, .cd-pericope)) :where(main a:not(.btn):not(.mini-btn):not(.ev-btn):not(.ev-chip):not(.ss-pager__link):not(.ss-resume__go):not(.ev-toc__link)) {
   text-decoration: underline;
   text-decoration-color: var(--ev-border-ui);
 }
@@ -342,26 +372,13 @@ body:is(.ev-home, .ev-portal, .ev-leaf, .cd-treatise, .cd-intro, .cd-pericope) :
 
 body:is(.ev-home, .ev-portal, .ev-leaf, .cd-treatise, .cd-intro, .cd-pericope) code {
   font-family: var(--ev-font-mono);
-  font-size: 0.86em;
+  font-size: max(0.875rem, 0.86em);
   color: var(--ev-amber);
   overflow-wrap: anywhere;
 }
 
 body:is(.ev-home, .ev-portal, .ev-leaf, .cd-treatise, .cd-intro, .cd-pericope) .nw {
   white-space: nowrap;
-}
-
-body:is(.ev-home, .ev-portal, .ev-leaf, .cd-treatise, .cd-intro, .cd-pericope) .vh,
-body:is(.ev-home, .ev-portal, .ev-leaf, .cd-treatise, .cd-intro, .cd-pericope) .ss-vh {
-  position: absolute !important;
-  width: 1px !important;
-  height: 1px !important;
-  padding: 0 !important;
-  margin: -1px !important;
-  overflow: hidden !important;
-  clip-path: inset(50%) !important;
-  white-space: nowrap !important;
-  border: 0 !important;
 }
 
 body:is(.ev-home, .ev-portal, .ev-leaf, .cd-treatise, .cd-intro, .cd-pericope) abbr[title] {
@@ -380,14 +397,13 @@ body:is(.ev-home, .ev-portal, .ev-leaf, .cd-treatise, .cd-intro, .cd-pericope) a
     .mv__lib, .s-phrase, .transition__texte, .transition > p:not(.etiquette),
     .repli__note, .renvoi__desc, .theme__part p:not(.theme__label),
     .sources__corps p:not(.mot__label),
-    .mot__sens, .mot__champ, .mot__lexique, .mot__lecture, .mots-legende,
+    .mot__sens, .mot__lexique, .mot__lecture, .mots-legende,
     .rangs dd, .temoins li, .encadre p:not(.marge__titre),
     .plan__marqueur, .observations dd,
     .pole-tete__sous,
     .hero__verset blockquote, .hero__verset blockquote p,
     .tete__verset blockquote, .tete__verset blockquote p,
     .ev-passage__flow, .ev-passage__v,
-    .verset blockquote, .verset p,
     .section > p:not(.kicker):not(.ref):not(.etiquette):not(.p-cle):not(.mots-legende),
     .section .body p:not(.p-cle),
     .points li, .questions li, .liste li,
@@ -416,13 +432,13 @@ body:is(.ev-home, .ev-portal, .ev-leaf, .cd-treatise, .cd-intro, .cd-pericope) :
   text-wrap: pretty;
 }
 
-/* Garde-fou anti-rivieres par conteneur : cartes/blocs etroits (< 26rem de texte utile) */
-body:is(.ev-home, .ev-portal, .ev-leaf) :is(.carte, .maitre, .mot, .theme, .renvoi, .variante, .encadre) {
+/* Garde-fou anti-rivieres par conteneur : cartes/blocs etroits (< 26rem de texte utile, hors SVG) */
+body:is(.ev-home, .ev-portal, .ev-leaf) :is(.carte, .maitre, .mot, .theme, .renvoi:not(svg *), .variante, .encadre) {
   container-type: inline-size;
   container-name: ev-card;
 }
 @container ev-card (inline-size < 26rem) {
-  body:is(.ev-home, .ev-portal, .ev-leaf) :is(.carte, .maitre, .mot, .theme, .renvoi, .variante, .encadre) :where(
+  body:is(.ev-home, .ev-portal, .ev-leaf) :is(.carte, .maitre, .mot, .theme, .renvoi:not(svg *), .variante, .encadre) :where(
     p, li, dd, blockquote
   ) {
     text-align: start;
@@ -472,12 +488,12 @@ body:is(.ev-home, .ev-portal, .ev-leaf, .cd-treatise, .cd-intro, .cd-pericope) :
 body:is(.ev-home, .ev-portal, .ev-leaf, .cd-treatise, .cd-intro, .cd-pericope) :is(h1, .hero__title, .pole-tete__titre) {
   font-family: var(--ev-font-display);
   font-weight: 600;
-  background: none !important;
-  -webkit-background-clip: border-box !important;
-  background-clip: border-box !important;
-  -webkit-text-fill-color: var(--ev-accent-bright) !important;
-  color: var(--ev-accent-bright) !important;
-  filter: none !important;
+  background: none;
+  -webkit-background-clip: border-box;
+  background-clip: border-box;
+  -webkit-text-fill-color: var(--ev-accent-bright);
+  color: var(--ev-accent-bright);
+  filter: none;
 }
 
 /* Plancher >= 14 px + police UI sans-serif pour etiquettes, badges, kickers */
@@ -487,7 +503,7 @@ body:is(.ev-home, .ev-portal, .ev-leaf, .cd-treatise, .cd-intro, .cd-pericope) :
   .sommaire__titre, .marge__titre, .mot__label, .theme__label, .renvoi__tag,
   .sources__niveau, .verse__ref, .intertitre__ref, .ref, .livre__num,
   .livre__badge, .livre__ref, .acces__date, .ss-resume__kicker, .ss-pager__label,
-  .ss-prefs__label, .ss-modal__meta, .ev-kicker, .ev-badge
+  .ss-prefs__label, .ss-modal__meta
 ) {
   font-family: var(--ev-font-ui);
   font-size: var(--ev-label-size);
@@ -523,18 +539,10 @@ body:is(.ev-home, .ev-portal, .ev-leaf, .cd-treatise, .cd-intro, .cd-pericope) :
   font-weight: 500;
 }
 
-/* Masquage filtrage uniquement a l'ecran */
-@media screen {
-  body:is(.ev-home, .ev-portal, .ev-leaf, .cd-treatise, .cd-intro, .cd-pericope) .is-hidden {
-    display: none !important;
-  }
-}
-
 /* --------------------------------------------------------------------------
    3. Barre de progression unique (compositor-only, scroll-driven + fallback)
    -------------------------------------------------------------------------- */
-body:is(.ev-home, .ev-portal, .ev-leaf, .cd-treatise, .cd-intro, .cd-pericope) .ev-progress,
-body:is(.ev-home, .ev-portal, .ev-leaf, .cd-treatise, .cd-intro, .cd-pericope) #progress {
+body:is(.ev-home, .ev-portal, .ev-leaf, .cd-treatise, .cd-intro, .cd-pericope) .ev-progress {
   position: fixed;
   inset-block-start: 0;
   inset-inline: 0;
@@ -554,8 +562,7 @@ body:is(.ev-home, .ev-portal, .ev-leaf, .cd-treatise, .cd-intro, .cd-pericope) #
       from { transform: scaleX(0); }
       to   { transform: scaleX(1); }
     }
-    body:is(.ev-home, .ev-portal, .ev-leaf, .cd-treatise, .cd-intro, .cd-pericope) .ev-progress,
-    body:is(.ev-home, .ev-portal, .ev-leaf, .cd-treatise, .cd-intro, .cd-pericope) #progress {
+    body:is(.ev-home, .ev-portal, .ev-leaf, .cd-treatise, .cd-intro, .cd-pericope) .ev-progress {
       animation: ev-grow-progress auto linear;
       animation-timeline: scroll(root block);
     }
@@ -715,9 +722,10 @@ body:is(.ev-home, .ev-portal, .ev-leaf, .cd-treatise, .cd-intro, .cd-pericope) .
 body:is(.ev-home, .ev-portal, .ev-leaf, .cd-treatise, .cd-intro, .cd-pericope) .ss-bar__kbd {
   border-color: var(--ev-border-ui);
   color: var(--ev-ink-soft);
+  font-size: var(--ev-label-size);
 }
 
-/* Popover Aa & modale Ctrl+K harmonises Black Dark Orange Brulee + cibles 44 px */
+/* Popover Aa & modale Ctrl+K (<dialog>) harmonises Black Dark Orange Brulee + cibles 44 px */
 body:is(.ev-home, .ev-portal, .ev-leaf, .cd-treatise, .cd-intro, .cd-pericope) .ss-prefs {
   background: var(--ev-bg-2);
   border-color: var(--ev-border-ui);
@@ -738,8 +746,17 @@ body:is(.ev-home, .ev-portal, .ev-leaf, .cd-treatise, .cd-intro, .cd-pericope) .
   color: var(--ev-on-accent);
 }
 
-body:is(.ev-home, .ev-portal, .ev-leaf, .cd-treatise, .cd-intro, .cd-pericope) .ss-modal {
+body:is(.ev-home, .ev-portal, .ev-leaf, .cd-treatise, .cd-intro, .cd-pericope) dialog.ss-modal {
   font-family: var(--ev-font-ui);
+}
+body:is(.ev-home, .ev-portal, .ev-leaf, .cd-treatise, .cd-intro, .cd-pericope) dialog.ss-modal::backdrop {
+  background: rgb(4 3 2 / 0.78);
+  -webkit-backdrop-filter: blur(6px);
+  backdrop-filter: blur(6px);
+}
+html[data-ss-theme="sepia"] body:is(.ev-home, .ev-portal, .ev-leaf, .cd-treatise, .cd-intro, .cd-pericope) dialog.ss-modal::backdrop,
+html[data-ss-theme="light"] body:is(.ev-home, .ev-portal, .ev-leaf, .cd-treatise, .cd-intro, .cd-pericope) dialog.ss-modal::backdrop {
+  background: rgb(24 18 12 / 0.52);
 }
 body:is(.ev-home, .ev-portal, .ev-leaf, .cd-treatise, .cd-intro, .cd-pericope) .ss-modal__panel {
   background: var(--ev-bg-1);
@@ -751,6 +768,9 @@ body:is(.ev-home, .ev-portal, .ev-leaf, .cd-treatise, .cd-intro, .cd-pericope) .
 body:is(.ev-home, .ev-portal, .ev-leaf, .cd-treatise, .cd-intro, .cd-pericope) .ss-modal__foot {
   background: var(--ev-bg-2);
   border-color: var(--ev-border);
+}
+body:is(.ev-home, .ev-portal, .ev-leaf, .cd-treatise, .cd-intro, .cd-pericope) .ss-modal__foot {
+  font-size: var(--ev-label-size);
 }
 body:is(.ev-home, .ev-portal, .ev-leaf, .cd-treatise, .cd-intro, .cd-pericope) .ss-modal__input {
   min-block-size: var(--ev-target);
@@ -765,6 +785,10 @@ body:is(.ev-home, .ev-portal, .ev-leaf, .cd-treatise, .cd-intro, .cd-pericope) .
   min-block-size: var(--ev-target);
   min-inline-size: var(--ev-target);
   font-family: var(--ev-font-ui);
+}
+body:is(.ev-home, .ev-portal, .ev-leaf, .cd-treatise, .cd-intro, .cd-pericope) .ss-modal__tab,
+body:is(.ev-home, .ev-portal, .ev-leaf, .cd-treatise, .cd-intro, .cd-pericope) .ss-modal__pill {
+  font-size: var(--ev-label-size);
 }
 body:is(.ev-home, .ev-portal, .ev-leaf, .cd-treatise, .cd-intro, .cd-pericope) .ss-modal__tab[aria-pressed="true"],
 body:is(.ev-home, .ev-portal, .ev-leaf, .cd-treatise, .cd-intro, .cd-pericope) .ss-modal__pill--primary {
@@ -876,6 +900,11 @@ body:is(.ev-home, .ev-portal, .ev-leaf, .cd-treatise, .cd-intro, .cd-pericope) .
 }
 body:is(.ev-home, .ev-portal, .ev-leaf, .cd-treatise, .cd-intro, .cd-pericope) .ss-pager__title {
   color: var(--ev-ink-strong);
+}
+body:is(.ev-home, .ev-portal, .ev-leaf, .cd-treatise, .cd-intro, .cd-pericope) .ss-pager__extra a {
+  min-block-size: var(--ev-target);
+  min-inline-size: var(--ev-target);
+  font-size: var(--ev-label-size);
 }
 
 /* Bouton flottant Retour en haut (.ss-top) : 44x44 px + safe-area */
@@ -1108,17 +1137,6 @@ body:is(.ev-home, .ev-portal, .ev-leaf, .cd-treatise, .cd-intro, .cd-pericope) .
   gap: 0.55rem;
 }
 
-.ev-badge {
-  display: inline-flex;
-  align-items: center;
-  padding: 0.2rem 0.65rem;
-  border-radius: 999px;
-  background: var(--ev-accent-deep);
-  color: var(--ev-on-deep);
-  font-weight: 600;
-  letter-spacing: 0.08em;
-}
-
 .ev-chip {
   display: inline-flex;
   align-items: center;
@@ -1163,7 +1181,9 @@ body:is(.ev-home, .ev-portal, .ev-leaf, .cd-treatise, .cd-intro, .cd-pericope) .
 .ev-dialog {
   margin: auto;
   padding: 0;
+  inline-size: min(44rem, calc(100vw - 1.5rem));
   inline-size: min(44rem, calc(100dvw - 1.5rem));
+  max-block-size: min(84vh, 46rem);
   max-block-size: min(84dvh, 46rem);
   border: 1px solid var(--ev-border-ui);
   border-radius: var(--ev-radius-lg);
@@ -1192,8 +1212,11 @@ body:is(.ev-home, .ev-portal, .ev-leaf, .cd-treatise, .cd-intro, .cd-pericope) .
 /* Variante tiroir lateral pour TOC mobile */
 .ev-dialog--drawer {
   margin: 0 auto 0 0;
+  inline-size: min(22rem, 88vw);
   inline-size: min(22rem, 88dvw);
+  max-block-size: 100vh;
   max-block-size: 100svh;
+  block-size: 100vh;
   block-size: 100svh;
   border-radius: 0 var(--ev-radius-lg) var(--ev-radius-lg) 0;
   border-inline-start: 0;
@@ -1390,7 +1413,7 @@ body:is(.ev-home, .ev-portal, .ev-leaf, .cd-treatise, .cd-intro, .cd-pericope) d
 }
 
 body:is(.ev-home, .ev-portal, .ev-leaf, .cd-treatise, .cd-intro, .cd-pericope) details:is(.repli, .sources, .ev-details, .ev-passage-box) > summary::after {
-  content: none !important;
+  content: none;
 }
 
 body:is(.ev-home, .ev-portal, .ev-leaf, .cd-treatise, .cd-intro, .cd-pericope) details:is(.repli, .sources, .ev-details, .ev-passage-box)[open] > summary::before {
@@ -1568,24 +1591,23 @@ body:is(.ev-home, .ev-portal, .ev-leaf, .cd-treatise, .cd-intro, .cd-pericope) :
 /* --------------------------------------------------------------------------
    10. Citations bibliques & lecteur biblique continu repliable (.ev-passage-box)
    -------------------------------------------------------------------------- */
-body:is(.ev-home, .ev-portal, .ev-leaf, .cd-treatise, .cd-intro, .cd-pericope) :is(.verse, .verset) {
+body:is(.ev-home, .ev-portal, .ev-leaf, .cd-treatise, .cd-intro, .cd-pericope) .verse {
   margin: 0 0 1.25rem;
   padding: 1.2rem 1.45rem;
   background: var(--ev-bg-quote);
   border: 1px solid var(--ev-border);
   border-inline-start: 4px solid var(--ev-accent);
   border-radius: 0 var(--ev-radius) var(--ev-radius) 0;
-  transform: none !important; /* zero decalage trompeur au survol */
+  transform: none;
 }
-body:is(.ev-home, .ev-portal, .ev-leaf, .cd-treatise, .cd-intro, .cd-pericope) :is(.verse, .verset):hover {
-  transform: none !important;
+body:is(.ev-home, .ev-portal, .ev-leaf, .cd-treatise, .cd-intro, .cd-pericope) .verse:hover {
+  transform: none;
   border-inline-start-color: var(--ev-accent);
 }
-body:is(.ev-home, .ev-portal, .ev-leaf, .cd-treatise, .cd-intro, .cd-pericope) :is(.verse, .verset) blockquote {
+body:is(.ev-home, .ev-portal, .ev-leaf, .cd-treatise, .cd-intro, .cd-pericope) .verse blockquote {
   margin: 0;
 }
-body:is(.ev-home, .ev-portal, .ev-leaf, .cd-treatise, .cd-intro, .cd-pericope) .verse__text,
-body:is(.ev-home, .ev-portal, .ev-leaf, .cd-treatise, .cd-intro, .cd-pericope) .verset p {
+body:is(.ev-home, .ev-portal, .ev-leaf, .cd-treatise, .cd-intro, .cd-pericope) .verse__text {
   margin: 0;
   font-family: var(--ev-font-display);
   font-style: italic;
@@ -1594,8 +1616,7 @@ body:is(.ev-home, .ev-portal, .ev-leaf, .cd-treatise, .cd-intro, .cd-pericope) .
   line-height: 1.62;
   color: var(--ev-ink-strong);
 }
-body:is(.ev-home, .ev-portal, .ev-leaf, .cd-treatise, .cd-intro, .cd-pericope) .verse__ref,
-body:is(.ev-home, .ev-portal, .ev-leaf, .cd-treatise, .cd-intro, .cd-pericope) .verset figcaption {
+body:is(.ev-home, .ev-portal, .ev-leaf, .cd-treatise, .cd-intro, .cd-pericope) .verse__ref {
   display: block;
   margin-block-start: 0.72rem;
   color: var(--ev-accent);
@@ -1648,6 +1669,7 @@ body:is(.ev-home, .ev-portal, .ev-leaf, .cd-treatise, .cd-intro, .cd-pericope) .
 }
 
 .ev-passage-box__scroll {
+  max-block-size: min(56vh, 30rem);
   max-block-size: min(56dvh, 30rem);
   overflow-y: auto;
   padding-inline-end: 0.45rem;
@@ -1719,23 +1741,6 @@ body:is(.ev-home, .ev-portal, .ev-leaf, .cd-treatise, .cd-intro, .cd-pericope) .
   background: linear-gradient(90deg, transparent, var(--ev-border-ui), transparent);
 }
 
-.ornement {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 1rem;
-  inline-size: min(18rem, 78%);
-  margin: 1rem auto;
-  color: var(--ev-accent);
-}
-.ornement::before,
-.ornement::after {
-  content: "";
-  block-size: 1px;
-  flex: 1;
-  background: linear-gradient(90deg, transparent, var(--ev-border-ui), transparent);
-}
-
 .kicker::before,
 .bloc__ch::before {
   content: "\25C6";
@@ -1773,6 +1778,7 @@ body.ev-leaf .ev-shell {
     display: block;
     position: sticky;
     inset-block-start: calc(var(--ev-sticky-h) + 1rem);
+    max-block-size: calc(100vh - var(--ev-sticky-h) - 2rem);
     max-block-size: calc(100dvh - var(--ev-sticky-h) - 2rem);
     overflow-y: auto;
     padding: 1rem 0.9rem;
@@ -1841,7 +1847,7 @@ body.ev-leaf .ev-shell {
 .ev-toc__num {
   flex: none;
   font-family: var(--ev-font-mono);
-  font-size: 0.8rem;
+  font-size: var(--ev-label-size);
   color: var(--ev-accent);
 }
 
@@ -1911,16 +1917,12 @@ body.ev-leaf .hero__actions {
   margin-block-start: 1.15rem;
 }
 
-/* Sections des feuilles : content-visibility: auto sous la ligne de flottaison */
+/* Sections des feuilles (sans content-visibility: auto pour atterrissage exact des ancres) */
 body.ev-leaf main > article.section {
   max-inline-size: none;
   margin: 0;
   padding: clamp(2.2rem, 5vw, 3.6rem) 0;
   scroll-margin-top: calc(var(--ev-sticky-h) + 1.15rem);
-}
-body.ev-leaf main > article.section:nth-of-type(n+2) {
-  content-visibility: auto;
-  contain-intrinsic-block-size: auto 32rem;
 }
 
 body.ev-leaf .sec-head {
@@ -1965,8 +1967,7 @@ body.ev-leaf .lead {
 body.ev-leaf .body,
 body.ev-leaf .section > p,
 body.ev-leaf .points,
-body.ev-leaf .questions,
-body.ev-leaf .critique {
+body.ev-leaf .questions {
   max-inline-size: var(--ev-measure);
 }
 
@@ -2260,7 +2261,6 @@ body.ev-leaf .mot__translit {
   font-size: 1.25rem;
 }
 body.ev-leaf .mot__sens,
-body.ev-leaf .mot__champ,
 body.ev-leaf .mot__lexique,
 body.ev-leaf .mot__lecture {
   margin: 0;
@@ -2368,7 +2368,7 @@ body.ev-leaf .sommaire a::before {
   color: var(--ev-accent);
 }
 body.ev-leaf .sommaire a:hover,
-body.ev-leaf .sommaire a.actif {
+body.ev-leaf .sommaire a:is(:target-current, .is-active, [aria-current="location"]) {
   border-color: var(--ev-accent);
   background: var(--ev-bg-tint);
   color: var(--ev-accent-bright);
@@ -2772,10 +2772,18 @@ body.ev-portal .mouvements {
 body.ev-portal .mouvements__tete {
   display: flex;
   flex-wrap: wrap;
-  align-items: baseline;
+  align-items: center;
   justify-content: space-between;
   gap: 0.4rem 1rem;
   margin-block-end: 1rem;
+}
+body.ev-portal .mouvements__lien {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  min-block-size: var(--ev-target);
+  min-inline-size: var(--ev-target);
+  padding: 0.25rem 0.2rem;
 }
 body.ev-portal .mouvements h3 {
   margin: 0;
@@ -2984,8 +2992,6 @@ body.ev-portal .sermon {
   border-radius: 0 var(--ev-radius) var(--ev-radius) 0;
   background: var(--ev-bg-1);
   scroll-margin-top: calc(var(--ev-sticky-h) + 1.15rem);
-  content-visibility: auto;
-  contain-intrinsic-block-size: auto 460px;
 }
 body.ev-portal .sermon:target {
   border-color: var(--ev-accent);
@@ -3010,6 +3016,11 @@ body.ev-portal .s-n {
 body.ev-portal .s-titre { grid-area: titre; }
 body.ev-portal .s-kicker { display: block; color: var(--ev-accent); }
 body.ev-portal .s-titre a {
+  display: inline-flex;
+  align-items: center;
+  min-block-size: var(--ev-target);
+  min-inline-size: var(--ev-target);
+  padding-block: 0.2rem;
   font-family: var(--ev-font-display);
   font-weight: 600;
   font-size: clamp(1.5rem, 1.25rem + 0.8vw, 1.95rem);
@@ -3274,7 +3285,9 @@ body.ev-home .logos {
 body.ev-home .logos a {
   display: inline-flex;
   align-items: center;
+  justify-content: center;
   min-block-size: var(--ev-target);
+  min-inline-size: var(--ev-target);
   padding: 0.25rem;
 }
 body.ev-home .hero__logo {
@@ -3451,6 +3464,11 @@ body.ev-home .maitre h3 {
   color: var(--ev-accent-bright);
 }
 body.ev-home .maitre h3 a {
+  display: inline-flex;
+  align-items: center;
+  min-block-size: var(--ev-target);
+  min-inline-size: var(--ev-target);
+  padding-block: 0.15rem;
   color: inherit;
   text-decoration: none;
 }
@@ -3635,6 +3653,11 @@ body.ev-home .livre__titre {
   color: var(--ev-ink-strong);
 }
 body.ev-home .livre__titre-lien {
+  display: inline-flex;
+  align-items: center;
+  min-block-size: var(--ev-target);
+  min-inline-size: var(--ev-target);
+  padding-block: 0.2rem;
   color: inherit;
   text-decoration: underline;
   text-decoration-color: var(--ev-border-ui);
@@ -3800,8 +3823,6 @@ body.ev-home .epitre {
   border-radius: 0 var(--ev-radius) var(--ev-radius) 0;
   background: var(--ev-bg-1);
   scroll-margin-top: calc(var(--ev-sticky-h) + 1.15rem);
-  content-visibility: auto;
-  contain-intrinsic-block-size: auto 280px;
 }
 body.ev-home .epitre:target {
   border-color: var(--ev-accent);
@@ -3832,6 +3853,11 @@ body.ev-home .e-titre {
   color: var(--ev-ink-strong);
 }
 body.ev-home .e-titre a {
+  display: inline-flex;
+  align-items: center;
+  min-block-size: var(--ev-target);
+  min-inline-size: var(--ev-target);
+  padding-block: 0.2rem;
   color: inherit;
   text-decoration: underline;
   text-decoration-color: var(--ev-border-ui);
@@ -3953,14 +3979,38 @@ body:is(.ev-home, .ev-portal, .ev-leaf, .cd-treatise, .cd-intro, .cd-pericope) :
   }
 }
 
+} /* fin @layer ss-evangile */
+
 /* --------------------------------------------------------------------------
-   17. Forced Colors Mode (Windows High Contrast)
+   17. Utilitaires hors couche (accessibilite & filtrage client)
+   -------------------------------------------------------------------------- */
+body:is(.ev-home, .ev-portal, .ev-leaf, .cd-treatise, .cd-intro, .cd-pericope) .vh,
+body:is(.ev-home, .ev-portal, .ev-leaf, .cd-treatise, .cd-intro, .cd-pericope) .ss-vh {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+}
+
+@media screen {
+  body:is(.ev-home, .ev-portal, .ev-leaf, .cd-treatise, .cd-intro, .cd-pericope) .is-hidden {
+    display: none !important;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   18. Forced Colors Mode (Windows High Contrast)
    -------------------------------------------------------------------------- */
 @media (forced-colors: active) {
   body:is(.ev-home, .ev-portal, .ev-leaf, .cd-treatise, .cd-intro, .cd-pericope) :is(h1, .hero__title, .pole-tete__titre) {
-    color: CanvasText !important;
-    -webkit-text-fill-color: CanvasText !important;
-    background: none !important;
+    color: CanvasText;
+    -webkit-text-fill-color: CanvasText;
+    background: none;
   }
   body:is(.ev-home, .ev-portal, .ev-leaf, .cd-treatise, .cd-intro, .cd-pericope) :focus-visible {
     outline: 3px solid Highlight;
@@ -3979,7 +4029,7 @@ body:is(.ev-home, .ev-portal, .ev-leaf, .cd-treatise, .cd-intro, .cd-pericope) :
 }
 
 /* --------------------------------------------------------------------------
-   18. Impression (@media print) : noir & orange brulee sur papier blanc
+   19. Impression (@media print) : noir & orange brulee sur papier blanc
    -------------------------------------------------------------------------- */
 @media print {
   :root,
@@ -3999,6 +4049,9 @@ body:is(.ev-home, .ev-portal, .ev-leaf, .cd-treatise, .cd-intro, .cd-pericope) :
     --ev-accent-deep: #8c3208;
     --ev-accent-bright: #8c3208;
     --ev-amber: #8c3208;
+    --ev-focus: #14110f;
+    --ev-on-accent: #ffffff;
+    --ev-on-deep: #ffffff;
     --ev-border: #bbbbbb;
     --ev-border-ui: #777777;
   }
@@ -4019,12 +4072,12 @@ body:is(.ev-home, .ev-portal, .ev-leaf, .cd-treatise, .cd-intro, .cd-pericope) :
   .ss-prefs,
   .ss-resume,
   .ss-top,
+  dialog.ss-modal,
   .ss-modal,
   .ev-subbar,
   .ev-toc,
   .ev-dialog,
   .ev-progress,
-  #progress,
   .ev-portal-tools,
   .ev-hero-cta,
   .ev-passage-box__tools,
@@ -4038,9 +4091,7 @@ body:is(.ev-home, .ev-portal, .ev-leaf, .cd-treatise, .cd-intro, .cd-pericope) :
   .footer__retour,
   .retour,
   .divider,
-  .ev-divider,
-  header.nav,
-  nav.barre {
+  .ev-divider {
     display: none !important;
   }
 
@@ -4050,11 +4101,25 @@ body:is(.ev-home, .ev-portal, .ev-leaf, .cd-treatise, .cd-intro, .cd-pericope) :
     max-inline-size: 100% !important;
   }
 
-  body.ev-leaf main > article.section:nth-of-type(n+2),
+  /* Desactivation de tous les conteneurs de requetes CSS a l'impression */
+  body:is(.ev-home, .ev-portal, .ev-leaf, .cd-treatise, .cd-intro, .cd-pericope) :is(
+    .ev-main, .ev-layout > main, .table-wrap, .tableau__scroll,
+    .carte, .maitre, .mot, .theme, .renvoi:not(svg *), .variante, .encadre
+  ) {
+    container-type: normal !important;
+  }
+
+  body.ev-leaf main > article.section,
   body.ev-portal .sermon,
   body.ev-home .epitre {
     content-visibility: visible !important;
     contain-intrinsic-block-size: auto !important;
+  }
+
+  /* Deploiement secours CSS des <details> de contenu en complement de beforeprint */
+  details:is(.ev-passage-box, .sources, .repli, .ev-hero-verse, .pur-details)::details-content {
+    content-visibility: visible !important;
+    block-size: auto !important;
   }
 
   .ev-passage-box__scroll {
@@ -4077,12 +4142,20 @@ body:is(.ev-home, .ev-portal, .ev-leaf, .cd-treatise, .cd-intro, .cd-pericope) :
     -webkit-text-fill-color: #14110f !important;
   }
 
-  .verse, .verset, .mot, .theme, .variante, .sermon, .epitre, .renvoi, .carte, .maitre, .livre__carte, figure {
-    break-inside: avoid;
+  .verse, .mot, .theme, .variante, .sermon, .epitre, .renvoi:not(svg *), .carte, .maitre, .livre__carte, .table-wrap, .tableau__scroll, figure {
     background: #ffffff !important;
   }
 
-  .verse, .verset, .ev-passage-box {
+  /* break-inside: avoid limite aux lignes de tableaux et courts encadres */
+  tr, .verse, .variante, .renvoi:not(svg *), .livre__carte {
+    break-inside: avoid;
+  }
+
+  .sermon, .epitre, .mot, .theme, .carte, .maitre, .table-wrap, .tableau__scroll, figure {
+    break-inside: auto;
+  }
+
+  .verse, .ev-passage-box {
     border-inline-start: 2.5pt solid #8c3208 !important;
   }
 

@@ -7,13 +7,17 @@ Imprime, pour chaque péricope : les phrases qui nomment MacArthur (avec leur se
 transcriptions locales des sermons retenus et le texte des notes de la Bible d'étude qui couvrent
 le passage. Les sources vivent hors dépôt (CORAMDEO_SOURCES) : ce dossier ne s'écrit pas dans le dépôt.
 """
+import argparse
 import os
 import re
 import sys
 
-sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-import pages  # noqa: E402
-import sources  # noqa: E402
+if __package__:
+    from . import common, pages, sources
+else:
+    import common
+    import pages
+    import sources
 
 SECTIONS = [('passage_context', 'contexte'), ('historical_background', 'arriere-plan'),
             ('word_studies', 'mots-cles'), ('commentary_insights', 'commentateurs'),
@@ -40,7 +44,7 @@ def sentences_naming(data):
 
 def note_texts(d, passage):
     folder = os.path.basename(os.path.dirname(d))
-    path = os.path.join(sources.SOURCES, folder, f'JMA - {folder.split(" - ", 1)[1]}.md')
+    path = common.require_sources_path(folder, f'JMA - {folder.split(" - ", 1)[1]}.md')
     with open(path, encoding='utf-8') as f:
         notes = f.read().partition('## Notes verset par verset')[2]
     wanted = set(sources.jma_notes(d, passage))
@@ -52,7 +56,6 @@ def note_texts(d, passage):
             single = '.' not in head.split('-')[0]
             label = f'1.{head}' if single and sources.book_of(d)[1] in sources.SINGLE else head
             keep = label in wanted or head in wanted
-        # sous-note (« **lemme.** ») ou suite : rattachée à la dernière note numérotée
         if keep and para.strip():
             kept.append(para.strip())
     return path, kept
@@ -66,9 +69,10 @@ def dossier(d):
     for i, (sid, s) in enumerate(sentences_naming(data), 1):
         lines.append(f'{i}. [#{sid}] {s}')
     lines += ['', '## Sermons Grace to You retenus (transcriptions locales)', '']
+    sources_root = common.sources_dir()
     for link in data.get('sermon_links', []):
         code = link['url'].rsplit('/', 1)[-1]
-        path = os.path.join(sources.SOURCES, 'gty', f'{code}.txt')
+        path = os.path.join(sources_root, 'gty', f'{code}.txt')
         state = path if os.path.exists(path) else 'TRANSCRIPTION ABSENTE'
         lines.append(f'- {code} « {link["title"]} » ({link["passage"]}) : {state}')
     path, notes = note_texts(d, passage)
@@ -76,7 +80,19 @@ def dossier(d):
     return '\n'.join(lines) + '\n'
 
 
-if __name__ == '__main__':
+def _build_parser():
+    p = argparse.ArgumentParser(description='Imprime le dossier de vérification d\'attribution d\'une péricope.')
+    p.add_argument('dossiers', nargs='+', help='Un ou plusieurs dossiers de péricope.')
+    return p
+
+
+def main(argv=None):
     sys.stdout.reconfigure(encoding='utf-8')
-    for arg in sys.argv[1:]:
+    args = _build_parser().parse_args(argv)
+    for arg in args.dossiers:
         print(dossier(os.path.abspath(arg)))
+    return 0
+
+
+if __name__ == '__main__':
+    sys.exit(main())

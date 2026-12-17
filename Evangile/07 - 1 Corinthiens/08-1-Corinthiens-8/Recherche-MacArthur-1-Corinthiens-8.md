@@ -10,13 +10,31 @@
 
 ## Contexte du passage
 
-> « Pour ce qui est donc de manger des viandes sacrifiées aux idoles, nous savons qu’il n’y a point d’idole dans le monde et qu’il n’y a qu’un seul Dieu. Car, s’il est des êtres qui sont appelés dieux, soit dans le ciel, soit sur la terre, comme il existe réellement plusieurs dieux et plusieurs seigneurs, néanmoins pour nous il n’y a qu’un seul Dieu, le Père, de qui viennent toutes choses et pour qui nous sommes, et un seul Seigneur, Jésus-Christ, par qui sont toutes choses et par qui nous sommes. » (1 Corinthiens 8.4-6, NEG)
+> « Pour ce qui concerne les viandes sacrifiées aux idoles, nous savons que nous avons tous la connaissance. – La connaissance enfle, mais l’amour édifie. » (1 Corinthiens 8.1, NEG)
+
+> « Si quelqu’un croit savoir quelque chose, il n’a pas encore connu comme il faut connaître. » (1 Corinthiens 8.2, NEG)
+
+> « Mais si quelqu’un aime Dieu, celui-là est connu de lui. – » (1 Corinthiens 8.3, NEG)
+
+> « Pour ce qui est donc de manger des viandes sacrifiées aux idoles, nous savons qu’il n’y a point d’idole dans le monde et qu’il n’y a qu’un seul Dieu. » (1 Corinthiens 8.4, NEG)
+
+> « Car, s’il est des êtres qui sont appelés dieux, soit dans le ciel, soit sur la terre, comme il existe réellement plusieurs dieux et plusieurs seigneurs, » (1 Corinthiens 8.5, NEG)
+
+> « néanmoins pour nous il n’y a qu’un seul Dieu, le Père, de qui viennent toutes choses et pour qui nous sommes, et un seul Seigneur, Jésus-Christ, par qui sont toutes choses et par qui nous sommes. » (1 Corinthiens 8.6, NEG)
 
 > « Mais cette connaissance n’est pas chez tous. Quelques-uns, d’après la manière dont ils envisagent encore l’idole, mangent de ces viandes comme étant sacrifiées aux idoles, et leur conscience, qui est faible, en est souillée. » (1 Corinthiens 8.7, NEG)
 
+> « Ce n’est pas un aliment qui nous rapproche de Dieu: si nous en mangeons, nous n’avons rien de plus; si nous n’en mangeons pas, nous n’avons rien de moins. » (1 Corinthiens 8.8, NEG)
+
 > « Prenez garde, toutefois, que votre liberté ne devienne une pierre d’achoppement pour les faibles. » (1 Corinthiens 8.9, NEG)
 
-> « Et ainsi le faible périra par ta connaissance, le frère pour lequel Christ est mort! En péchant de la sorte contre les frères, et en blessant leur conscience faible, vous péchez contre Christ. C’est pourquoi, si un aliment scandalise mon frère, je ne mangerai jamais de viande, afin de ne pas scandaliser mon frère. » (1 Corinthiens 8.11-13, NEG)
+> « Car, si quelqu’un te voit, toi qui as de la connaissance, assis à table dans un temple d’idoles, sa conscience, à lui qui est faible, ne le portera-t-elle pas à manger des viandes sacrifiées aux idoles? » (1 Corinthiens 8.10, NEG)
+
+> « Et ainsi le faible périra par ta connaissance, le frère pour lequel Christ est mort! » (1 Corinthiens 8.11, NEG)
+
+> « En péchant de la sorte contre les frères, et en blessant leur conscience faible, vous péchez contre Christ. » (1 Corinthiens 8.12, NEG)
+
+> « C’est pourquoi, si un aliment scandalise mon frère, je ne mangerai jamais de viande, afin de ne pas scandaliser mon frère. » (1 Corinthiens 8.13, NEG)
 
 Avec la formule *Peri de tōn eidōlothytōn* (« Pour ce qui concerne les viandes sacrifiées aux idoles », 8.1), Paul aborde la deuxième grande question soulevée dans la lettre des Corinthiens et inaugure un vaste développement unifié qui s'étend de 8.1 jusqu'à 11.1. Au chapitre 8, il pose le principe fondamental : la liberté chrétienne éclairée par la connaissance doit toujours être gouvernée et limitée par l'amour fraternel pour ne pas blesser la conscience du faible; au chapitre 9, il illustrera ce renoncement volontaire par son propre exemple d'apôtre; et au chapitre 10 (jusqu'à 11.1), il avertira les « forts » du danger mortel de flirter avec l'idolâtrie démoniaque.
 

@@ -10,9 +10,21 @@
 
 ## Contexte du passage
 
+> « Paul, Silvain et Timothée, à l’Eglise des Thessaloniciens, qui est en Dieu le Père et en Jésus-Christ le Seigneur: Que la grâce et la paix vous soient données! » (1 Thessaloniciens 1.1, NEG)
+
+> « Nous rendons continuellement grâces à Dieu pour vous tous, faisant mention de vous dans nos prières, » (1 Thessaloniciens 1.2, NEG)
+
 > « nous rappelant sans cesse l’œuvre de votre foi, le travail de votre amour, et la fermeté de votre espérance en notre Seigneur Jésus-Christ, devant Dieu notre Père. » (1 Thessaloniciens 1.3, NEG)
 
+> « Nous savons, frères bien-aimés de Dieu, que vous avez été élus; » (1 Thessaloniciens 1.4, NEG)
+
 > « notre Evangile ne vous a pas été prêché en paroles seulement, mais avec puissance, avec l’Esprit-Saint, et avec une pleine persuasion; car vous n’ignorez pas que nous nous sommes montrés ainsi parmi vous, à cause de vous. » (1 Thessaloniciens 1.5, NEG)
+
+> « Et vous-mêmes, vous avez été mes imitateurs et ceux du Seigneur, en recevant la parole au milieu de beaucoup d’afflictions, avec la joie du Saint-Esprit, » (1 Thessaloniciens 1.6, NEG)
+
+> « en sorte que vous êtes devenus un modèle pour tous les croyants de la Macédoine et de l’Achaïe. » (1 Thessaloniciens 1.7, NEG)
+
+> « Non seulement, en effet, la parole du Seigneur a retenti de chez vous dans la Macédoine et dans l’Achaïe, mais encore votre foi en Dieu s’est fait connaître en tout lieu, de telle manière que nous n’avons pas besoin d’en parler. » (1 Thessaloniciens 1.8, NEG)
 
 > « Car on raconte, à notre sujet, quel accès nous avons eu auprès de vous, et comment vous vous êtes convertis à Dieu, en abandonnant les idoles pour servir le Dieu vivant et vrai, » (1 Thessaloniciens 1.9, NEG)
 

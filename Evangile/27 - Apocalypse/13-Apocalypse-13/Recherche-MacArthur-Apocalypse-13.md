@@ -121,11 +121,11 @@ Exposition intégrale des dix-huit versets d'Apocalypse 13 à travers cinq sermo
 
 | Code | Sermon | Passage |
 |---|---|---|
-| 66-44 | [The Beast Out of the Sea, Part 1](https://www.gty.org/sermons/66-44/the-beast-out-of-the-sea-part-1) | Ap 12.18 (13.1a NASB); 13.1 |
-| 66-45 | [The Beast Out of the Sea, Part 2](https://www.gty.org/sermons/66-45/the-beast-out-of-the-sea-part-2) | Ap 12.18 (13.1a NASB); 13.1-4 |
-| 66-46 | [The Beast Out of the Sea, Part 3](https://www.gty.org/sermons/66-46/the-beast-out-of-the-sea-part-3) | Ap 13.5-10 |
-| 66-47 | [The Final False Prophet, Part 1](https://www.gty.org/sermons/66-47/the-final-false-prophet-part-1) | Ap 13.11-14 |
-| 66-48 | [The Final False Prophet, Part 2](https://www.gty.org/sermons/66-48/the-final-false-prophet-part-2) | Ap 13.15-18 |
+| 66-44 | [The Beast Out of the Sea, Part 1](https://www.gty.org/sermons/66-44) | Ap 12.18 (13.1a NASB); 13.1 |
+| 66-45 | [The Beast Out of the Sea, Part 2](https://www.gty.org/sermons/66-45) | Ap 12.18 (13.1a NASB); 13.1-4 |
+| 66-46 | [The Beast Out of the Sea, Part 3](https://www.gty.org/sermons/66-46) | Ap 13.5-10 |
+| 66-47 | [The Final False Prophet, Part 1](https://www.gty.org/sermons/66-47) | Ap 13.11-14 |
+| 66-48 | [The Final False Prophet, Part 2](https://www.gty.org/sermons/66-48) | Ap 13.15-18 |
 
 La question centrale d'Apocalypse 13 est de discerner la nature, la puissance et les limites des deux agents terrestres par lesquels Satan tente d'usurper le règne et l'adoration dus à Dieu seul durant la seconde moitié de la Grande Tribulation. Dans les cinq sermons 66-44 à 66-48, MacArthur expose l'Antéchrist (la bête de la mer, 13.1-10) et le faux prophète (la bête de la terre, 13.11-18) à la lumière constante de Daniel 2, 7, 8, 9, 11 et de 2 Thessaloniciens 2, sans jamais perdre de vue la souveraineté absolue de Dieu sur cette heure sombre.
 

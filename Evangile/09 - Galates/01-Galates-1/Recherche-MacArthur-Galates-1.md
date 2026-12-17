@@ -10,11 +10,53 @@
 
 ## Contexte du passage
 
+> « Paul, apôtre, non de la part des hommes, ni par un homme, mais par Jésus-Christ et Dieu le Père, qui l’a ressuscité des morts, » (Galates 1.1, NEG)
+
+> « et tous les frères qui sont avec moi, aux Eglises de la Galatie: » (Galates 1.2, NEG)
+
+> « Que la grâce et la paix vous soient données de la part de Dieu le Père et de notre Seigneur Jésus-Christ, » (Galates 1.3, NEG)
+
 > « qui s’est donné lui-même pour nos péchés, afin de nous arracher du présent siècle mauvais, selon la volonté de notre Dieu et Père, » (Galates 1.4, NEG)
+
+> « à qui soit la gloire aux siècles des siècles! Amen! » (Galates 1.5, NEG)
+
+> « Je m’étonne que vous vous détourniez si promptement de celui qui vous a appelés par la grâce de Christ, pour passer à un autre évangile. » (Galates 1.6, NEG)
+
+> « Non pas qu’il y ait un autre évangile, mais il y a des gens qui vous troublent, et qui veulent altérer l’Evangile de Christ. » (Galates 1.7, NEG)
 
 > « Mais, si nous-mêmes, si un ange du ciel annonçait un évangile s’écartant de celui que nous vous avons prêché, qu’il soit anathème! » (Galates 1.8, NEG)
 
-> « Je vous déclare, frères, que l’Evangile qui a été annoncé par moi n’est pas de l’homme; car je ne l’ai ni reçu ni appris d’un homme, mais par une révélation de Jésus-Christ. » (Galates 1.11-12, NEG)
+> « Nous l’avons dit précédemment, et je le répète à cette heure: si quelqu’un vous annonce un évangile s’écartant de celui que vous avez reçu, qu’il soit anathème! » (Galates 1.9, NEG)
+
+> « Et maintenant, est-ce la faveur des hommes que je désire, ou celle de Dieu? Est-ce que je cherche à plaire aux hommes? Si je plaisais encore aux hommes, je ne serais pas serviteur de Christ. » (Galates 1.10, NEG)
+
+> « Je vous déclare, frères, que l’Evangile qui a été annoncé par moi n’est pas de l’homme; » (Galates 1.11, NEG)
+
+> « car je ne l’ai ni reçu ni appris d’un homme, mais par une révélation de Jésus-Christ. » (Galates 1.12, NEG)
+
+> « Vous avez su, en effet, quelle était autrefois ma conduite dans le judaïsme, comment je persécutais à outrance et ravageais l’Eglise de Dieu, » (Galates 1.13, NEG)
+
+> « et comment j’étais plus avancé dans le judaïsme que beaucoup de ceux de mon âge et de ma nation, étant animé d’un zèle excessif pour les traditions de mes pères. » (Galates 1.14, NEG)
+
+> « Mais, lorsqu’il plut à celui qui m’avait mis à part dès le sein de ma mère, et qui m’a appelé par sa grâce, » (Galates 1.15, NEG)
+
+> « de révéler en moi son Fils, afin que je l’annonce parmi les païens, aussitôt, je ne consultai ni la chair ni le sang, » (Galates 1.16, NEG)
+
+> « et je ne montai point à Jérusalem vers ceux qui furent apôtres avant moi, mais je partis pour l’Arabie. Puis je revins encore à Damas. » (Galates 1.17, NEG)
+
+> « Trois ans plus tard, je montai à Jérusalem pour faire la connaissance de Céphas, et je demeurai quinze jours chez lui. » (Galates 1.18, NEG)
+
+> « Mais je ne vis aucun autre des apôtres, si ce n’est Jacques, le frère du Seigneur. » (Galates 1.19, NEG)
+
+> « Dans ce que je vous écris, voici, devant Dieu, je ne mens point. » (Galates 1.20, NEG)
+
+> « J’allai ensuite dans les contrées de la Syrie et de la Cilicie. » (Galates 1.21, NEG)
+
+> « Or, j’étais inconnu de visage aux Eglises de Judée qui sont en Christ; » (Galates 1.22, NEG)
+
+> « elles avaient seulement entendu dire: Celui qui autrefois nous persécutait annonce maintenant la foi qu’il s’efforçait alors de détruire. » (Galates 1.23, NEG)
+
+> « Et elles glorifiaient Dieu à mon sujet. » (Galates 1.24, NEG)
 
 Galates 1 ouvre la lettre sans un mot d'éloge : une salutation chargée de doctrine (1.1-5), un étonnement suivi d'une double malédiction (1.6-10), puis un récit qui montre que l'Évangile de Paul vient de Dieu et non des hommes (1.11-24). Un seul Évangile, reçu par révélation, que personne ne peut retoucher, pas même l'apôtre qui l'a prêché.
 

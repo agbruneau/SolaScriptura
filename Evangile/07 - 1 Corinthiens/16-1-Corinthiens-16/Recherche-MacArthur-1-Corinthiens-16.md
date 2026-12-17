@@ -10,15 +10,53 @@
 
 ## Contexte du passage
 
-> « Pour ce qui concerne la collecte en faveur des saints, agissez, vous aussi, comme je l’ai ordonné aux Eglises de la Galatie. Que chacun de vous, le premier jour de la semaine, mette à part chez lui ce qu’il pourra, selon sa prospérité, afin qu’on n’attende pas mon arrivée pour recueillir les dons. » (1 Corinthiens 16.1-2, NEG)
+> « Pour ce qui concerne la collecte en faveur des saints, agissez, vous aussi, comme je l’ai ordonné aux Eglises de la Galatie. » (1 Corinthiens 16.1, NEG)
+
+> « Que chacun de vous, le premier jour de la semaine, mette à part chez lui ce qu’il pourra, selon sa prospérité, afin qu’on n’attende pas mon arrivée pour recueillir les dons. » (1 Corinthiens 16.2, NEG)
+
+> « Et quand je serai venu, j’enverrai avec des lettres, pour porter vos libéralités à Jérusalem, les personnes que vous aurez approuvées. » (1 Corinthiens 16.3, NEG)
+
+> « Si la chose mérite que j’y aille moi-même, elles feront le voyage avec moi. » (1 Corinthiens 16.4, NEG)
+
+> « J’irai chez vous quand j’aurai traversé la Macédoine, car je traverserai la Macédoine. » (1 Corinthiens 16.5, NEG)
+
+> « Peut-être séjournerai-je auprès de vous, ou même y passerai-je l’hiver, afin que vous m’accompagniez là où je me rendrai. » (1 Corinthiens 16.6, NEG)
+
+> « Je ne veux pas cette fois vous voir en passant, mais j’espère demeurer quelque temps auprès de vous, si le Seigneur le permet. » (1 Corinthiens 16.7, NEG)
+
+> « Je resterai néanmoins à Ephèse jusqu’à la Pentecôte; » (1 Corinthiens 16.8, NEG)
 
 > « car une porte grande et d’un accès efficace m’est ouverte, et les adversaires sont nombreux. » (1 Corinthiens 16.9, NEG)
 
-> « Veillez, demeurez fermes dans la foi, soyez des hommes, fortifiez-vous. Que tout ce que vous faites se fasse avec amour! » (1 Corinthiens 16.13-14, NEG)
+> « Si Timothée arrive, faites en sorte qu’il soit sans crainte parmi vous, car il travaille comme moi à l’œuvre du Seigneur. » (1 Corinthiens 16.10, NEG)
 
-> « Encore une recommandation que je vous adresse, frères. Vous savez que la famille de Stéphanas est les prémices de l’Achaïe, et qu’elle s’est dévouée au service des saints. Ayez vous aussi de la déférence pour de tels hommes, et pour tous ceux qui travaillent à la même œuvre. » (1 Corinthiens 16.15-16, NEG)
+> « Que personne donc ne le méprise. Accompagnez-le en paix, afin qu’il vienne vers moi, car je l’attends avec les frères. » (1 Corinthiens 16.11, NEG)
 
-> « Si quelqu’un n’aime pas le Seigneur, qu’il soit anathème! Maranatha. Que la grâce du Seigneur Jésus soit avec vous! Mon amour est avec vous tous en Jésus-Christ. » (1 Corinthiens 16.22-24, NEG)
+> « Pour ce qui est du frère Apollos, je l’ai beaucoup exhorté à se rendre chez vous avec les frères, mais ce n’était décidément pas sa volonté de le faire maintenant; il partira quand il en aura l’occasion. » (1 Corinthiens 16.12, NEG)
+
+> « Veillez, demeurez fermes dans la foi, soyez des hommes, fortifiez-vous. » (1 Corinthiens 16.13, NEG)
+
+> « Que tout ce que vous faites se fasse avec amour! » (1 Corinthiens 16.14, NEG)
+
+> « Encore une recommandation que je vous adresse, frères. Vous savez que la famille de Stéphanas est les prémices de l’Achaïe, et qu’elle s’est dévouée au service des saints. » (1 Corinthiens 16.15, NEG)
+
+> « Ayez vous aussi de la déférence pour de tels hommes, et pour tous ceux qui travaillent à la même œuvre. » (1 Corinthiens 16.16, NEG)
+
+> « Je me réjouis de la présence de Stéphanas, de Fortunatus et d’Achaïcus; ils ont suppléé à votre absence, » (1 Corinthiens 16.17, NEG)
+
+> « car ils ont tranquillisé mon esprit et le vôtre. Sachez donc apprécier de tels hommes. » (1 Corinthiens 16.18, NEG)
+
+> « Les Eglises d’Asie vous saluent. Aquilas et Priscille, avec l’Eglise qui est dans leur maison, vous saluent beaucoup dans le Seigneur. » (1 Corinthiens 16.19, NEG)
+
+> « Tous les frères vous saluent. Saluez-vous les uns les autres par un saint baiser. » (1 Corinthiens 16.20, NEG)
+
+> « Je vous salue, moi Paul, de ma propre main. » (1 Corinthiens 16.21, NEG)
+
+> « Si quelqu’un n’aime pas le Seigneur, qu’il soit anathème! Maranatha. » (1 Corinthiens 16.22, NEG)
+
+> « Que la grâce du Seigneur Jésus soit avec vous! » (1 Corinthiens 16.23, NEG)
+
+> « Mon amour est avec vous tous en Jésus-Christ. » (1 Corinthiens 16.24, NEG)
 
 Loin d'être un simple post-scriptum administratif détaché du reste de l'épître, le chapitre 16 met immédiatement en pratique l'exhortation culminante de 15.58 (« abondant toujours dans l'œuvre du Seigneur ») et la suprématie de l'amour exposée au chapitre 13. Après avoir proclamé la gloire de la résurrection future, Paul redescend sur le terrain le plus concret de la vie d'église : le portefeuille des croyants (16.1-4), l'agenda missionnaire et la coopération entre serviteurs de Dieu (16.5-12), la soumission aux conducteurs spirituels dévoués (16.15-18) et l'affection fraternelle entre assemblées (16.19-24).
 

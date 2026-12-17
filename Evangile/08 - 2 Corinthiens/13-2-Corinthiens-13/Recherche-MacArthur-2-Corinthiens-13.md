@@ -10,15 +10,31 @@
 
 ## Contexte du passage
 
-> « Je vais chez vous pour la troisième fois. Toute affaire se réglera sur la déclaration de deux ou de trois témoins. Lorsque j’étais présent pour la seconde fois, j’ai déjà dit, et aujourd’hui que je suis absent je dis encore d’avance à ceux qui ont péché précédemment et à tous les autres que, si je retourne chez vous, je n’userai d’aucun ménagement, » (2 Corinthiens 13.1-2, NEG)
+> « Je vais chez vous pour la troisième fois. Toute affaire se réglera sur la déclaration de deux ou de trois témoins. » (2 Corinthiens 13.1, NEG)
 
-> « puisque vous cherchez une preuve que Christ parle en moi, lui qui n’est pas faible à votre égard, mais qui est puissant parmi vous. Car il a été crucifié à cause de sa faiblesse, mais il vit par la puissance de Dieu; nous aussi, nous sommes faibles en lui, mais nous vivrons avec lui par la puissance de Dieu pour agir envers vous. » (2 Corinthiens 13.3-4, NEG)
+> « Lorsque j’étais présent pour la seconde fois, j’ai déjà dit, et aujourd’hui que je suis absent je dis encore d’avance à ceux qui ont péché précédemment et à tous les autres que, si je retourne chez vous, je n’userai d’aucun ménagement, » (2 Corinthiens 13.2, NEG)
+
+> « puisque vous cherchez une preuve que Christ parle en moi, lui qui n’est pas faible à votre égard, mais qui est puissant parmi vous. » (2 Corinthiens 13.3, NEG)
+
+> « Car il a été crucifié à cause de sa faiblesse, mais il vit par la puissance de Dieu; nous aussi, nous sommes faibles en lui, mais nous vivrons avec lui par la puissance de Dieu pour agir envers vous. » (2 Corinthiens 13.4, NEG)
 
 > « Examinez-vous vous-mêmes, pour savoir si vous êtes dans la foi; éprouvez-vous vous-mêmes. Ne reconnaissez-vous pas que Jésus-Christ est en vous? à moins peut-être que vous ne soyez désapprouvés. » (2 Corinthiens 13.5, NEG)
 
-> « Car nous n’avons pas de puissance contre la vérité; nous n’en avons que pour la vérité. Nous nous réjouissons lorsque nous sommes faibles, tandis que vous êtes forts; et ce que nous demandons dans nos prières, c’est votre perfectionnement. C’est pourquoi j’écris ces choses étant absent, afin que, présent, je n’aie pas à user de rigueur, selon l’autorité que le Seigneur m’a donnée pour l’édification et non pour la destruction. » (2 Corinthiens 13.8-10, NEG)
+> « Mais j’espère que vous reconnaîtrez que nous, nous ne sommes pas désapprouvés. » (2 Corinthiens 13.6, NEG)
 
-> « Au reste, frères, soyez dans la joie, perfectionnez-vous, consolez-vous, ayez un même sentiment, vivez en paix; et le Dieu d’amour et de paix sera avec vous. Saluez-vous les uns les autres par un saint baiser. Tous les saints vous saluent. Que la grâce du Seigneur Jésus-Christ, l’amour de Dieu, et la communion du Saint-Esprit, soient avec vous tous! » (2 Corinthiens 13.11-13, NEG)
+> « Cependant nous prions Dieu que vous ne fassiez rien de mal, non pour paraître nous-mêmes approuvés, mais afin que vous pratiquiez ce qui est bien et que nous, nous soyons comme désapprouvés. » (2 Corinthiens 13.7, NEG)
+
+> « Car nous n’avons pas de puissance contre la vérité; nous n’en avons que pour la vérité. » (2 Corinthiens 13.8, NEG)
+
+> « Nous nous réjouissons lorsque nous sommes faibles, tandis que vous êtes forts; et ce que nous demandons dans nos prières, c’est votre perfectionnement. » (2 Corinthiens 13.9, NEG)
+
+> « C’est pourquoi j’écris ces choses étant absent, afin que, présent, je n’aie pas à user de rigueur, selon l’autorité que le Seigneur m’a donnée pour l’édification et non pour la destruction. » (2 Corinthiens 13.10, NEG)
+
+> « Au reste, frères, soyez dans la joie, perfectionnez-vous, consolez-vous, ayez un même sentiment, vivez en paix; et le Dieu d’amour et de paix sera avec vous. » (2 Corinthiens 13.11, NEG)
+
+> « Saluez-vous les uns les autres par un saint baiser. Tous les saints vous saluent. » (2 Corinthiens 13.12, NEG)
+
+> « Que la grâce du Seigneur Jésus-Christ, l’amour de Dieu, et la communion du Saint-Esprit, soient avec vous tous! » (2 Corinthiens 13.13, NEG)
 
 Prolongeant directement l'annonce de sa troisième visite en 12.14-21 (la charnière 12.19-13.10 est encadrée par le mot *oikodomē*, « édification »), le chapitre 13 mène toute l'épître de 2 Corinthiens à sa conclusion solennelle : 1) Paul avertit les pécheurs impénitents et les rebelles qu'à sa troisième venue, toute affaire sera réglée selon la règle deutéronomique de deux ou trois témoins et qu'il n'épargnera personne, car le Christ qui parle en lui vit et agit par la puissance de Dieu (13.1-4); 2) retournant l'accusation de ses détracteurs qui lui demandaient une preuve que Christ parlait en lui, il ordonne aux Corinthiens de s'examiner eux-mêmes pour vérifier s'ils sont authentiquement dans la foi, tout en priant pour leur perfectionnement afin de ne pas avoir à sévir (13.5-10); 3) il clôt la lettre par cinq impératifs d'adieu, les salutations fraternelles et la bénédiction trinitaire la plus complète du Nouveau Testament (13.11-13).
 

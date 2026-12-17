@@ -1,31 +1,53 @@
 #!/usr/bin/env python3
 """
-Sermon Research PDF Generator (perspective John MacArthur)
-Converts structured sermon research JSON into a formatted PDF document
-and an accompanying Markdown document.
+Générateur PDF de recherche exégétique (perspective John MacArthur).
+Convertit un JSON structuré de recherche exégétique en document PDF formaté
+et en document Markdown miroir.
 
-Usage: python generate-pdf.py <input.json> [output.pdf]
-
-Required: pip install reportlab
+Usage : python generate-pdf.py <input.json> [output.pdf]
+        python generate-pdf.py --selftest
 """
 
+import argparse
+import hashlib
+import importlib.util
 import json
+import os
 import re
 import sys
-import os
+import tempfile
 
-_here = os.path.dirname(os.path.abspath(__file__))
-sys.path.insert(0, os.path.join(_here, "..", "..", "..", "shared"))
-
-from pdf_utils import (
-    NAVY, GOLD, LIGHT_BG, RULE_GRAY, CONTENT_WIDTH, SMALL_CAPS,
-    build_styles, section_header, add_section, add_title_banner,
-    make_page_footer, create_doc,
-)
-from reportlab.platypus import Paragraph, Spacer, Table, TableStyle, KeepTogether
+from reportlab.platypus import KeepTogether, Paragraph, Spacer, Table, TableStyle
 
 
-# --- Sermon-specific layout functions ---
+def _load_pdf_utils():
+    if "coramdeo_pdf_utils" in sys.modules:
+        return sys.modules["coramdeo_pdf_utils"]
+    here = os.path.dirname(os.path.abspath(__file__))
+    path = os.path.normpath(os.path.join(here, "..", "..", "..", "shared", "pdf_utils.py"))
+    spec = importlib.util.spec_from_file_location("coramdeo_pdf_utils", path)
+    mod = importlib.util.module_from_spec(spec)
+    sys.modules["coramdeo_pdf_utils"] = mod
+    spec.loader.exec_module(mod)
+    return mod
+
+
+_pdf = _load_pdf_utils()
+NAVY = _pdf.NAVY
+GOLD = _pdf.GOLD
+LIGHT_BG = _pdf.LIGHT_BG
+RULE_GRAY = _pdf.RULE_GRAY
+CONTENT_WIDTH = _pdf.CONTENT_WIDTH
+SMALL_CAPS = _pdf.SMALL_CAPS
+build_styles = _pdf.build_styles
+section_header = _pdf.section_header
+add_section = _pdf.add_section
+add_title_banner = _pdf.add_title_banner
+make_page_footer = _pdf.make_page_footer
+create_doc = _pdf.create_doc
+escape_rl = _pdf.escape_rl
+md_escape_cell = _pdf.md_escape_cell
+atomic_write_text = _pdf.atomic_write_text
 
 
 # Map des types de renvois utilisés dans `cross_references[].type`.
@@ -41,7 +63,7 @@ CROSS_REF_TYPE_LABELS = {
 
 
 def add_word_studies(story, word_studies, styles):
-    """Quiet Doctrine table: open editorial, no fills, hairline rules between rows."""
+    """Tableau « Quiet Doctrine » : éditorial ouvert, sans aplat, filets fins."""
     section_header(story, "Étude des mots-clés", styles)
 
     if not word_studies:
@@ -50,51 +72,46 @@ def add_word_studies(story, word_studies, styles):
 
     headers = [
         "Français", "Translit.",
-        "Sens littéral", "Champ sémantique", "Traductions comparées"
+        "Sens littéral", "Champ sémantique", "Traductions comparées",
     ]
 
-    header_row = [Paragraph(h, styles["table_header"]) for h in headers]
+    header_row = [Paragraph(escape_rl(h), styles["table_header"]) for h in headers]
     table_data = [header_row]
 
     for ws in word_studies:
-        translations = ws.get("translations", {})
-        # Translation list rendered with small caps source label + serif value
+        translations = ws.get("translations", {}) or {}
         trans_parts = []
         for k, v in translations.items():
             trans_parts.append(
-                f'<font name="{SMALL_CAPS}" size="8" color="#5A5A5A">{k}</font>'
-                f'&nbsp;{v}'
+                f'<font name="{SMALL_CAPS}" size="8" color="#5A5A5A">{escape_rl(k)}</font>'
+                f'&nbsp;{escape_rl(v)}'
             )
         trans_text = " &nbsp;·&nbsp; ".join(trans_parts) if trans_parts else ""
 
         row = [
-            Paragraph(ws.get("english", ""), styles["table_cell_bold"]),
-            Paragraph(f'<i>{ws.get("transliteration", "")}</i>', styles["table_cell"]),
-            Paragraph(ws.get("literal_meaning", ""), styles["table_cell"]),
-            Paragraph(ws.get("range_of_meaning", ""), styles["table_cell"]),
+            Paragraph(escape_rl(ws.get("english", "")), styles["table_cell_bold"]),
+            Paragraph(f'<i>{escape_rl(ws.get("transliteration", ""))}</i>', styles["table_cell"]),
+            Paragraph(escape_rl(ws.get("literal_meaning", "")), styles["table_cell"]),
+            Paragraph(escape_rl(ws.get("range_of_meaning", "")), styles["table_cell"]),
             Paragraph(trans_text, styles["table_cell"]),
         ]
         table_data.append(row)
 
-    # Column widths sum to CONTENT_WIDTH (auto-scales with page margins)
-    col_fractions = [0.146, 0.131, 0.162, 0.277, 0.284]  # sums to 1.0
+    col_fractions = [0.146, 0.131, 0.162, 0.277, 0.284]
     col_widths = [f * CONTENT_WIDTH for f in col_fractions]
 
     table = Table(table_data, colWidths=col_widths, repeatRows=1)
 
     style_commands = [
-        # Header row — open, no fill; bold rule above, hairline rule below
         ("LINEABOVE", (0, 0), (-1, 0), 1.2, NAVY),
         ("LINEBELOW", (0, 0), (-1, 0), 0.4, NAVY),
         ("TOPPADDING", (0, 0), (-1, 0), 9),
         ("BOTTOMPADDING", (0, 0), (-1, 0), 7),
-        # All cells
         ("LEFTPADDING", (0, 0), (-1, -1), 6),
         ("RIGHTPADDING", (0, 0), (-1, -1), 8),
         ("TOPPADDING", (0, 1), (-1, -1), 9),
         ("BOTTOMPADDING", (0, 1), (-1, -1), 9),
         ("VALIGN", (0, 0), (-1, -1), "TOP"),
-        # Hairline rules between rows only — no vertical lines, no alternating fills
         ("LINEBELOW", (0, 1), (-1, -2), 0.25, RULE_GRAY),
         ("LINEBELOW", (0, -1), (-1, -1), 0.6, NAVY),
     ]
@@ -105,26 +122,18 @@ def add_word_studies(story, word_studies, styles):
 
 
 def add_commentary_insights(story, insights, source_level, styles, sermon_links=None):
-    """Exposition section, preceded by the mandatory source-ladder statement.
-
-    `source_level` records which rung of the MacArthur source ladder actually
-    backs this exposition (or that none does). It is rendered before the body
-    so a reader can never mistake a level-5 or level-empty file for documented
-    MacArthur exposition.
-    """
+    """Section d'exposition précédée de la déclaration obligatoire du niveau de source."""
     section_header(story, "Apports des commentateurs", styles)
 
+    story.append(Paragraph("Niveau de source", styles["body_label"]))
     if source_level:
-        story.append(Paragraph("Niveau de source", styles["body_label"]))
-        story.append(Paragraph(source_level, styles["body_content_tight"]))
-        story.append(Spacer(1, 6))
+        story.append(Paragraph(escape_rl(source_level), styles["body_content_tight"]))
     else:
-        story.append(Paragraph("Niveau de source", styles["body_label"]))
         story.append(Paragraph(
             "Non déclaré. Traiter cette section comme non attribuée à John MacArthur.",
             styles["body_content_tight"],
         ))
-        story.append(Spacer(1, 6))
+    story.append(Spacer(1, 6))
 
     if sermon_links:
         add_sermon_links(story, sermon_links, styles)
@@ -132,20 +141,11 @@ def add_commentary_insights(story, insights, source_level, styles, sermon_links=
     for para in str(insights or "").split("\n\n"):
         para = para.strip()
         if para:
-            story.append(Paragraph(para, styles["body"]))
+            story.append(Paragraph(escape_rl(para), styles["body"]))
 
 
 def sermon_code(url):
-    """Extrait le code Grace to You de l'URL, pour la colonne « Code » du tableau.
-
-    https://www.gty.org/sermons/90-226              -> 90-226
-    .../sermons/90-208/creation-believe-it-or-not   -> 90-208
-    .../library/sermons-library/90-221/the-rest...  -> 90-221
-    .../sermons/series/255/the-battle-for-the-...   -> Série 255
-
-    Retourne une chaîne vide si l'URL n'a aucune de ces formes : la colonne
-    reste alors vide plutôt que d'afficher un code deviné.
-    """
+    """Extrait le code Grace to You de l'URL pour la colonne « Code » du tableau."""
     url = str(url or "")
     m = re.search(r"/sermons/series/(\d+)", url)
     if m:
@@ -157,50 +157,45 @@ def sermon_code(url):
 
 
 def add_sermon_links(story, links, styles):
-    """Tableau des sermons Grace to You qui appuient l'exposition.
-
-    Trois colonnes : code, titre cliquable, passage couvert. Le code est déduit
-    de l'URL, il n'y a pas de champ JSON à remplir.
-
-    Forme d'URL canonique : https://www.gty.org/sermons/<code> (gty.org redirige
-    vers le titre complet). Ne jamais fabriquer de slug.
-    """
+    """Tableau des sermons Grace to You qui appuient l'exposition."""
     story.append(Paragraph("Sermons Grace to You", styles["body_label"]))
 
     headers = ["Code", "Sermon", "Passage"]
-    table_data = [[Paragraph(h, styles["table_header"]) for h in headers]]
+    table_data = [[Paragraph(escape_rl(h), styles["table_header"]) for h in headers]]
 
     for link in links:
         url = str(link.get("url", "")).strip()
-        title = str(link.get("title", "")).strip() or url
+        title_raw = str(link.get("title", "")).strip() or url
         passage = str(link.get("passage", "")).strip()
         if url:
-            title = f'<a href="{url}" color="#1A2A40"><u>{title}</u></a>'
+            title_cell = (
+                f'<a href="{escape_rl(url)}" color="#1A2A40">'
+                f'<u>{escape_rl(title_raw)}</u></a>'
+            )
+        else:
+            title_cell = escape_rl(title_raw)
         table_data.append([
-            Paragraph(sermon_code(url), styles["table_cell_bold"]),
-            Paragraph(title, styles["table_cell"]),
-            Paragraph(passage, styles["table_cell"]),
+            Paragraph(escape_rl(sermon_code(url)), styles["table_cell_bold"]),
+            Paragraph(title_cell, styles["table_cell"]),
+            Paragraph(escape_rl(passage), styles["table_cell"]),
         ])
 
-    col_fractions = [0.15, 0.62, 0.23]  # somme = 1.0
+    col_fractions = [0.15, 0.62, 0.23]
     table = Table(
         table_data,
         colWidths=[f * CONTENT_WIDTH for f in col_fractions],
         repeatRows=1,
     )
     table.setStyle(TableStyle([
-        # En-tête : ouvert, sans aplat, filet fort au-dessus, hairline en dessous
         ("LINEABOVE", (0, 0), (-1, 0), 1.2, NAVY),
         ("LINEBELOW", (0, 0), (-1, 0), 0.4, NAVY),
         ("TOPPADDING", (0, 0), (-1, 0), 9),
         ("BOTTOMPADDING", (0, 0), (-1, 0), 7),
-        # Toutes les cellules
         ("LEFTPADDING", (0, 0), (-1, -1), 6),
         ("RIGHTPADDING", (0, 0), (-1, -1), 8),
         ("TOPPADDING", (0, 1), (-1, -1), 6),
         ("BOTTOMPADDING", (0, 1), (-1, -1), 6),
         ("VALIGN", (0, 0), (-1, -1), "TOP"),
-        # Filets entre les lignes seulement, aucun trait vertical
         ("LINEBELOW", (0, 1), (-1, -2), 0.25, RULE_GRAY),
         ("LINEBELOW", (0, -1), (-1, -1), 0.6, NAVY),
     ]))
@@ -210,23 +205,22 @@ def add_sermon_links(story, links, styles):
 
 
 def add_cross_references(story, cross_refs, styles):
-    """Quiet Doctrine: definition-list format. Bold reference + small-caps type tag,
-    connection set on a new line with a hanging indent."""
-    section_header(story, "Renvois et passages parall\u00e8les", styles)
+    """Renvois au format liste de définitions."""
+    section_header(story, "Renvois et passages parallèles", styles)
 
     if not cross_refs:
         story.append(Paragraph("Aucun renvoi fourni.", styles["body"]))
         return
 
     for ref in cross_refs:
-        reference = ref.get("reference", "")
-        connection = ref.get("connection", "")
+        reference = escape_rl(ref.get("reference", ""))
+        connection = escape_rl(ref.get("connection", ""))
         conn_type = ref.get("type", "")
         conn_type_fr = CROSS_REF_TYPE_LABELS.get(conn_type, conn_type)
 
         type_html = (
             f' &nbsp;<font name="{SMALL_CAPS}" size="8" color="#5A5A5A">'
-            f'\u00b7&nbsp;{conn_type_fr}</font>'
+            f'·&nbsp;{escape_rl(conn_type_fr)}</font>'
         ) if conn_type_fr else ""
 
         story.append(Paragraph(reference + type_html, styles["xref_head"]))
@@ -234,7 +228,7 @@ def add_cross_references(story, cross_refs, styles):
 
 
 def add_theological_themes(story, themes, styles):
-    """Quiet Doctrine: serif theme name, no underline; small caps quiet labels in slate."""
+    """Thèmes théologiques : titre serif gras et étiquettes discrètes."""
     section_header(story, "Thèmes théologiques", styles)
 
     if not themes:
@@ -246,47 +240,36 @@ def add_theological_themes(story, themes, styles):
         in_text = theme.get("in_text", "")
         implication = theme.get("implication", "")
 
-        # Theme name in serif bold; spacing handled by style spaceAfter
-        story.append(Paragraph(name, styles["body_bold"]))
+        story.append(Paragraph(escape_rl(name), styles["body_bold"]))
 
         if in_text:
             story.append(Paragraph("Dans le texte", styles["body_label"]))
-            story.append(Paragraph(in_text, styles["body_content_tight"]))
+            story.append(Paragraph(escape_rl(in_text), styles["body_content_tight"]))
 
         if implication:
             story.append(Paragraph("Pour votre assemblée", styles["body_label"]))
-            story.append(Paragraph(implication, styles["body_content_tight"]))
+            story.append(Paragraph(escape_rl(implication), styles["body_content_tight"]))
 
         story.append(Spacer(1, 8))
 
 
 def _shaded_prompts_table(rows, top_pad, bot_pad):
-    """Build one segment of the prompts shaded box.
-
-    Each prompt is its own row in the table so reportlab can split the box
-    naturally across pages while preserving the gold-bar + cream-background
-    visual treatment on every continuation.
-    """
+    """Segment de l'encadré crème à filet doré pour les pistes de réflexion."""
     gold_bar_width = 4
     content_col_width = CONTENT_WIDTH - gold_bar_width - 2
     t = Table(rows, colWidths=[gold_bar_width, content_col_width])
     cmds = [
-        # Gold bar (col 0)
         ("BACKGROUND", (0, 0), (0, -1), GOLD),
         ("LEFTPADDING", (0, 0), (0, -1), 0),
         ("RIGHTPADDING", (0, 0), (0, -1), 0),
         ("TOPPADDING", (0, 0), (0, -1), 0),
         ("BOTTOMPADDING", (0, 0), (0, -1), 0),
-        # Cream content (col 1)
         ("BACKGROUND", (1, 0), (1, -1), LIGHT_BG),
         ("LEFTPADDING", (1, 0), (1, -1), 14),
         ("RIGHTPADDING", (1, 0), (1, -1), 14),
-        # Inter-row vertical breathing
         ("TOPPADDING", (1, 0), (1, -1), 4),
         ("BOTTOMPADDING", (1, 0), (1, -1), 4),
-        # First-row top padding (closes the box top)
         ("TOPPADDING", (1, 0), (1, 0), top_pad),
-        # Last-row bottom padding (closes the box bottom)
         ("BOTTOMPADDING", (1, -1), (1, -1), bot_pad),
         ("VALIGN", (0, 0), (-1, -1), "TOP"),
     ]
@@ -295,26 +278,18 @@ def _shaded_prompts_table(rows, top_pad, bot_pad):
 
 
 def add_thinking_prompts(story, prompts, styles):
-    """Render prompts as a shaded box with a gold left border.
-
-    Strategy: bind the section header to the FIRST prompt only (KeepTogether)
-    so the header never orphans, but let the remaining prompts flow as a
-    separate splittable table. The visual look is a single continuous box,
-    even when the box breaks across pages.
-    """
+    """Pistes de réflexion dans un encadré crème fractionnable sans titre orphelin."""
     if not prompts:
         section_header(story, "Pistes de réflexion", styles)
         story.append(Paragraph("Aucune piste fournie.", styles["body"]))
         return
 
     rows = [
-        [None, Paragraph(f"<b>{i}.</b>  {prompt}", styles["prompt"])]
+        [None, Paragraph(f"<b>{i}.</b>  {escape_rl(prompt)}", styles["prompt"])]
         for i, prompt in enumerate(prompts, 1)
     ]
 
     section_para = Paragraph("Pistes de réflexion", styles["section_header"])
-
-    # First prompt: glued to the section header (anti-orphan)
     first_table = _shaded_prompts_table(
         [rows[0]],
         top_pad=12,
@@ -322,31 +297,27 @@ def add_thinking_prompts(story, prompts, styles):
     )
     story.append(KeepTogether([section_para, first_table]))
 
-    # Remaining prompts: free-flowing splittable table
     if len(rows) > 1:
         rest_table = _shaded_prompts_table(rows[1:], top_pad=4, bot_pad=12)
         story.append(rest_table)
 
 
-# --- Markdown Generator ---
+# --- Générateur Markdown ---
 
 
 def _md_escape_cell(text):
-    """Escape pipe and newline characters so the cell stays inside one Markdown table row."""
-    if text is None:
-        return ""
-    return str(text).replace("\\", "\\\\").replace("|", "\\|").replace("\n", " ")
+    """Alias conservé pour compatibilité ; délègue à `pdf_utils.md_escape_cell`."""
+    return md_escape_cell(text)
 
 
 def _md_paragraphs(text):
-    """Normalize a multi-paragraph string for Markdown output (strip trailing whitespace)."""
     if not text:
         return ""
     return text.strip()
 
 
 def generate_markdown(data, output_path):
-    """Write a Markdown file mirroring the PDF structure."""
+    """Écrit le fichier Markdown miroir en UTF-8 / LF de façon atomique."""
     lines = []
 
     passage = data.get("passage", "")
@@ -383,11 +354,11 @@ def generate_markdown(data, output_path):
             trans_text = " · ".join(f"_{k}_ {v}" for k, v in translations.items())
             lines.append(
                 "| {english} | {translit} | {literal} | {range_} | {trans} |".format(
-                    english=f"**{_md_escape_cell(ws.get('english', ''))}**",
-                    translit=f"_{_md_escape_cell(ws.get('transliteration', ''))}_",
-                    literal=_md_escape_cell(ws.get("literal_meaning", "")),
-                    range_=_md_escape_cell(ws.get("range_of_meaning", "")),
-                    trans=_md_escape_cell(trans_text),
+                    english=f"**{md_escape_cell(ws.get('english', ''))}**",
+                    translit=f"_{md_escape_cell(ws.get('transliteration', ''))}_",
+                    literal=md_escape_cell(ws.get("literal_meaning", "")),
+                    range_=md_escape_cell(ws.get("range_of_meaning", "")),
+                    trans=md_escape_cell(trans_text),
                 )
             )
         lines.append("")
@@ -409,8 +380,8 @@ def generate_markdown(data, output_path):
             lines.append("|---|---|---|")
             for link in data["sermon_links"]:
                 url = str(link.get("url", "")).strip()
-                title = _md_escape_cell(str(link.get("title", "")).strip() or url)
-                passage = _md_escape_cell(str(link.get("passage", "")).strip())
+                title = md_escape_cell(str(link.get("title", "")).strip() or url)
+                passage = md_escape_cell(str(link.get("passage", "")).strip())
                 if url:
                     title = f"[{title}]({url})"
                 lines.append(f"| {sermon_code(url)} | {title} | {passage} |")
@@ -467,17 +438,14 @@ def generate_markdown(data, output_path):
     if data.get("source_hash"):
         lines.append(f"<!-- source_hash: {data['source_hash']} -->")
 
-    with open(output_path, "w", encoding="utf-8") as f:
-        f.write("\n".join(lines).rstrip() + "\n")
-
+    atomic_write_text(output_path, "\n".join(lines).rstrip() + "\n")
     return os.path.abspath(output_path)
 
 
-# --- Main Generator ---
+# --- Générateur principal ---
 
 def generate_pdf(json_path, output_path=None):
-    """Generate a formatted PDF from sermon research JSON data."""
-
+    """Génère le PDF formaté et le Markdown miroir depuis le JSON de recherche."""
     with open(json_path, "r", encoding="utf-8") as f:
         data = json.load(f)
 
@@ -496,25 +464,24 @@ def generate_pdf(json_path, output_path=None):
     styles = build_styles()
     story = []
 
-    # Title banner
-    meta_parts = []
-    if data.get("date"):
-        meta_parts.append(data["date"])
-    if data.get("pastor_name"):
-        meta_parts.append(data["pastor_name"])
-    if data.get("church_name"):
-        meta_parts.append(data["church_name"])
+    meta_parts = [p for p in (data.get("date"), data.get("pastor_name"), data.get("church_name")) if p]
+    add_title_banner(
+        story,
+        "RECHERCHE EXÉGÉTIQUE (PERSPECTIVE MACARTHUR)",
+        data.get("passage", ""),
+        meta_parts,
+        styles,
+    )
 
-    add_title_banner(story, "RECHERCHE EXÉGÉTIQUE (PERSPECTIVE MACARTHUR)", data.get("passage", ""), meta_parts, styles)
-
-    # Sections
     if data.get("passage_context"):
         add_section(story, "Contexte du passage", data["passage_context"], styles)
 
     if data.get("historical_background"):
         add_section(
-            story, "Arrière-plan historique et culturel",
-            data["historical_background"], styles
+            story,
+            "Arrière-plan historique et culturel",
+            data["historical_background"],
+            styles,
         )
 
     if data.get("word_studies"):
@@ -522,8 +489,10 @@ def generate_pdf(json_path, output_path=None):
 
     if data.get("commentary_insights") or data.get("source_level"):
         add_commentary_insights(
-            story, data.get("commentary_insights", ""),
-            data.get("source_level", ""), styles,
+            story,
+            data.get("commentary_insights", ""),
+            data.get("source_level", ""),
+            styles,
             data.get("sermon_links"),
         )
 
@@ -537,7 +506,8 @@ def generate_pdf(json_path, output_path=None):
         add_thinking_prompts(story, data["thinking_prompts"], styles)
 
     page_footer = make_page_footer(
-        "church", language="fr",
+        "church",
+        language="fr",
         label="Recherche exégétique · perspective John MacArthur · produit avec l'assistance de l'IA",
     )
     doc.build(story, onFirstPage=page_footer, onLaterPages=page_footer)
@@ -548,10 +518,10 @@ def generate_pdf(json_path, output_path=None):
     return os.path.abspath(output_path), md_result
 
 
-# --- CLI Entry ---
+# --- Entrée CLI ---
 
 def _selftest():
-    """Vérifie l'extraction du code de sermon depuis les formes d'URL gty.org."""
+    """Vérifie sermon_code(), l'échappement XML ReportLab et le déterminisme binaire."""
     cases = {
         "https://www.gty.org/sermons/90-226": "90-226",
         "https://www.gty.org/sermons/90-208/creation-believe-it-or-not-part-1": "90-208",
@@ -565,22 +535,80 @@ def _selftest():
     for url, expected in cases.items():
         got = sermon_code(url)
         assert got == expected, f"sermon_code({url!r}) = {got!r}, attendu {expected!r}"
-    print("selftest OK :", len(cases), "cas")
+
+    # Test d'échappement XML ReportLab (&, <, >, ") et déterminisme binaire
+    sample = {
+        "passage": 'Jacques 1.1-12 "test"',
+        "date": "2026-06-06",
+        "pastor_name": "R&D",
+        "church_name": "EBC",
+        "passage_context": 'Texte avec <b>non ferme. Comparaison <mot> en contexte. R&D et "quote".',
+        "historical_background": "A < B & C > D",
+        "word_studies": [{
+            "english": "<b>mot</b>",
+            "transliteration": "pōs <gr>",
+            "literal_meaning": "R&D",
+            "range_of_meaning": '"sens"',
+            "translations": {"NEG": "R&D <1>"},
+        }],
+        "source_level": "Niveau 1 & <test>",
+        "sermon_links": [{
+            "title": 'Grace & Peace <Part 1> "live"',
+            "passage": "Jc 1.1-12",
+            "url": "https://www.gty.org/sermons/59-1?a=1&b=2",
+        }],
+        "commentary_insights": "Exposition <b>non ferme. R&D <mot>.",
+        "cross_references": [{"reference": "1 P 1.6-7", "type": "Parallèle direct", "connection": "A & B < C"}],
+        "theological_themes": [{"name": "Thème & <test>", "in_text": "<b>ouvert", "implication": '"quote"'}],
+        "thinking_prompts": ['Question <b>non ferme. <mot> R&D "quote"'],
+        "source_hash": "0123456789abcdef",
+    }
+    with tempfile.TemporaryDirectory() as td:
+        jp = os.path.join(td, "in.json")
+        p1 = os.path.join(td, "out1.pdf")
+        p2 = os.path.join(td, "out2.pdf")
+        atomic_write_text(jp, json.dumps(sample, ensure_ascii=False))
+        _, md1 = generate_pdf(jp, p1)
+        generate_pdf(jp, p2)
+        with open(p1, "rb") as f1, open(p2, "rb") as f2:
+            b1, b2 = f1.read(), f2.read()
+        assert hashlib.sha256(b1).hexdigest() == hashlib.sha256(b2).hexdigest(), "PDF non déterministe"
+        with open(md1, "rb") as fm:
+            assert b"\r\n" not in fm.read(), "CRLF détecté dans le .md généré"
+        try:
+            import pymupdf
+        except ImportError:
+            pymupdf = None
+        if pymupdf is not None:
+            with pymupdf.open(p1) as doc:
+                full = "\n".join(page.get_text("text") for page in doc)
+            for expected in ("<b>non ferme.", "<mot>", "R&D", '"quote"'):
+                assert expected in full, f"Chaîne absente du PDF : {expected!r}"
+    print("selftest OK :", len(cases), "cas + échappement XML + déterminisme")
+
+
+def _build_parser():
+    p = argparse.ArgumentParser(description="Génère un PDF et un Markdown de recherche exégétique.")
+    p.add_argument("--selftest", action="store_true", help="Exécute les auto-tests.")
+    p.add_argument("input_json", nargs="?", help="Fichier JSON de recherche.")
+    p.add_argument("output_pdf", nargs="?", help="Chemin du PDF de sortie (optionnel).")
+    return p
+
+
+def main(argv=None):
+    sys.stdout.reconfigure(encoding="utf-8")
+    parser = _build_parser()
+    args = parser.parse_args(argv)
+    if args.selftest:
+        _selftest()
+        return 0
+    if not args.input_json:
+        parser.error("argument requis : <input.json> (ou --selftest)")
+    pdf_path, md_path = generate_pdf(args.input_json, args.output_pdf)
+    print(f"PDF généré : {pdf_path}")
+    print(f"Markdown généré : {md_path}")
+    return 0
 
 
 if __name__ == "__main__":
-    if len(sys.argv) > 1 and sys.argv[1] == "--selftest":
-        _selftest()
-        sys.exit(0)
-
-    if len(sys.argv) < 2:
-        print("Usage: python generate-pdf.py <input.json> [output.pdf]")
-        print("       python generate-pdf.py --selftest")
-        sys.exit(1)
-
-    json_input = sys.argv[1]
-    pdf_output = sys.argv[2] if len(sys.argv) > 2 else None
-
-    pdf_path, md_path = generate_pdf(json_input, pdf_output)
-    print(f"PDF généré : {pdf_path}")
-    print(f"Markdown généré : {md_path}")
+    sys.exit(main())

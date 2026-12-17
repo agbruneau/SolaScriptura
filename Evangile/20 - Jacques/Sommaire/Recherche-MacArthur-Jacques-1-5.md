@@ -224,7 +224,7 @@ Jacques 2.23 cite Genèse 15.6 selon la Septante grecque (avec le passif *elogis
 
 **Proverbes 3.34** · *Citation ou allusion*
 
-Cité mot pour mot en Jacques 4.6 (comme en 1 Pierre 5.5) selon la version grecque de la Septante (*Kύριος / Ho theos hyperēphanois antitasσεtai, tapeinois de didōsin charin*, qui explicite par « résiste aux orgueilleux » le verbe de moquerie de l'hébreu massorétique), cet axiome sapientiel fonde tout l'appel de l'épître à l'humilité repentante devant la souveraineté de Dieu (59-2, 59-23, 59-24).
+Cité mot pour mot en Jacques 4.6 (comme en 1 Pierre 5.5) selon la version grecque de la Septante (*Κύριος / Ho theos hyperēphanois antitassetai, tapeinois de didōsin charin*, qui explicite par « résiste aux orgueilleux » le verbe de moquerie de l'hébreu massorétique), cet axiome sapientiel fonde tout l'appel de l'épître à l'humilité repentante devant la souveraineté de Dieu (59-2, 59-23, 59-24).
 
 **1 Pierre 1.1, 6-7, 23-25; 5.5-9** · *Parallèle direct*
 

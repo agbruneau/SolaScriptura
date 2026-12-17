@@ -12,9 +12,55 @@
 
 > « C’est pour la liberté que Christ nous a affranchis. Demeurez donc fermes, et ne vous laissez pas mettre de nouveau sous le joug de la servitude. » (Galates 5.1, NEG)
 
+> « Voici, moi Paul, je vous dis que si vous vous faites circoncire, Christ ne vous servira à rien. » (Galates 5.2, NEG)
+
+> « Et j’affirme encore une fois à tout homme qui se fait circoncire, qu’il est tenu de pratiquer la loi tout entière. » (Galates 5.3, NEG)
+
+> « Vous êtes séparés de Christ, vous tous qui cherchez la justification dans la loi; vous êtes déchus de la grâce. » (Galates 5.4, NEG)
+
+> « Pour nous, c’est de la foi que nous attendons, par l’Esprit, l’espérance de la justice. » (Galates 5.5, NEG)
+
+> « Car, en Jésus-Christ, ni la circoncision ni l’incirconcision n’ont de valeur, mais seulement la foi qui est agissante par l’amour. » (Galates 5.6, NEG)
+
+> « Vous couriez bien: qui vous a arrêtés pour vous empêcher d’obéir à la vérité? » (Galates 5.7, NEG)
+
+> « Cette influence ne vient pas de celui qui vous appelle. » (Galates 5.8, NEG)
+
+> « Un peu de levain fait lever toute la pâte. » (Galates 5.9, NEG)
+
+> « J’ai cette confiance en vous, dans le Seigneur, que vous ne penserez pas autrement. Mais celui qui vous trouble, quel qu’il soit, en portera la peine. » (Galates 5.10, NEG)
+
+> « Pour moi, frères, si je prêche encore la circoncision, pourquoi suis-je encore persécuté? Le scandale de la croix est donc aboli! » (Galates 5.11, NEG)
+
+> « Puissent-ils être retranchés, ceux qui mettent le trouble parmi vous! » (Galates 5.12, NEG)
+
+> « Frères, vous avez été appelés à la liberté; seulement ne faites pas de cette liberté un prétexte de vivre selon la chair; mais rendez-vous, par amour, serviteurs les uns des autres. » (Galates 5.13, NEG)
+
+> « Car toute la loi est accomplie dans une seule parole, celle-ci: Tu aimeras ton prochain comme toi-même. » (Galates 5.14, NEG)
+
+> « Mais si vous vous mordez et vous dévorez les uns les autres, prenez garde que vous ne soyez détruits les uns par les autres. » (Galates 5.15, NEG)
+
 > « Je dis donc: Marchez selon l’Esprit, et vous n’accomplirez pas les désirs de la chair. » (Galates 5.16, NEG)
 
-> « Mais le fruit de l’Esprit, c’est l’amour, la joie, la paix, la patience, la bonté, la bienveillance, la foi, la douceur, la maîtrise de soi; la loi n’est pas contre ces choses. » (Galates 5.22-23, NEG)
+> « Car la chair a des désirs contraires à ceux de l’Esprit, et l’Esprit en a de contraires à ceux de la chair; ils sont opposés entre eux, afin que vous ne fassiez point ce que vous voudriez. » (Galates 5.17, NEG)
+
+> « Si vous êtes conduits par l’Esprit, vous n’êtes point sous la loi. » (Galates 5.18, NEG)
+
+> « Or, les œuvres de la chair sont évidentes; ce sont la débauche, l’impureté, le dérèglement, » (Galates 5.19, NEG)
+
+> « l’idolâtrie, la magie, les rivalités, les querelles, les jalousies, les animosités, les disputes, les divisions, les sectes, » (Galates 5.20, NEG)
+
+> « l’envie, l’ivrognerie, les excès de table, et les choses semblables. Je vous dis d’avance, comme je l’ai déjà dit, que ceux qui commettent de telles choses n’hériteront point le royaume de Dieu. » (Galates 5.21, NEG)
+
+> « Mais le fruit de l’Esprit, c’est l’amour, la joie, la paix, la patience, la bonté, la bienveillance, la foi, la douceur, la maîtrise de soi; » (Galates 5.22, NEG)
+
+> « la loi n’est pas contre ces choses. » (Galates 5.23, NEG)
+
+> « Ceux qui sont à Jésus-Christ ont crucifié la chair avec ses passions et ses désirs. » (Galates 5.24, NEG)
+
+> « Si nous vivons par l’Esprit, marchons aussi selon l’Esprit. » (Galates 5.25, NEG)
+
+> « Ne cherchons pas une vaine gloire, en nous provoquant les uns les autres, en nous portant envie les uns aux autres. » (Galates 5.26, NEG)
 
 Galates 5 fait passer la lettre de la défense de l'Évangile à la vie de ceux qui l'ont reçu. Il s'ouvre sur une déclaration et un ordre, « C’est pour la liberté que Christ nous a affranchis. Demeurez donc fermes » (5.1), puis défend cette liberté sur deux fronts : contre le joug de la loi (5.2-12) et contre la chair qui voudrait s'en servir (5.13-26). MacArthur voit dans 5.1 le résumé de l'illustration d'Agar et Sara, et même de toute la lettre (48-27).
 

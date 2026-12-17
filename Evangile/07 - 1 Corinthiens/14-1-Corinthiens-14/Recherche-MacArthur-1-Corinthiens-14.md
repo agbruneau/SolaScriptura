@@ -12,17 +12,83 @@
 
 > « Recherchez l’amour. Aspirez aussi aux dons spirituels, mais surtout à celui de prophétie. » (1 Corinthiens 14.1, NEG)
 
-> « Celui qui prophétise, au contraire, parle aux hommes, les édifie, les exhorte, les console. Celui qui parle en langue s’édifie lui-même; celui qui prophétise édifie l’Eglise. » (1 Corinthiens 14.3-4, NEG)
+> « En effet, celui qui parle en langue ne parle pas aux hommes, mais à Dieu, car personne ne le comprend, et c’est en esprit qu’il dit des mystères. » (1 Corinthiens 14.2, NEG)
+
+> « Celui qui prophétise, au contraire, parle aux hommes, les édifie, les exhorte, les console. » (1 Corinthiens 14.3, NEG)
+
+> « Celui qui parle en langue s’édifie lui-même; celui qui prophétise édifie l’Eglise. » (1 Corinthiens 14.4, NEG)
+
+> « Je désire que vous parliez tous en langues, mais encore plus que vous prophétisiez. Celui qui prophétise est plus grand que celui qui parle en langues, à moins que ce dernier n’interprète pour que l’Eglise en reçoive de l’édification. » (1 Corinthiens 14.5, NEG)
+
+> « Et maintenant, frères, de quelle utilité vous serais-je, si je venais à vous en parlant en langues, et si je ne vous parlais pas par révélation, ou par connaissance, ou par prophétie, ou par doctrine? » (1 Corinthiens 14.6, NEG)
+
+> « Si les objets inanimés qui rendent un son, comme une flûte ou une harpe, ne rendent pas des sons distincts, comment reconnaîtra-t-on ce qui est joué sur la flûte ou sur la harpe? » (1 Corinthiens 14.7, NEG)
+
+> « Et si la trompette rend un son confus, qui se préparera au combat? » (1 Corinthiens 14.8, NEG)
+
+> « De même vous, si par la langue vous ne donnez pas une parole distincte, comment saura-t-on ce que vous dites? Car vous parlerez en l’air. » (1 Corinthiens 14.9, NEG)
+
+> « Aussi nombreuses que puissent être dans le monde les diverses langues, il n’en est aucune qui soit sans signification; » (1 Corinthiens 14.10, NEG)
+
+> « si donc je ne connais pas le sens de la langue, je serai un barbare pour celui qui parle, et celui qui parle sera un barbare pour moi. » (1 Corinthiens 14.11, NEG)
 
 > « De même vous, puisque vous aspirez aux dons spirituels, que ce soit pour l’édification de l’Eglise que vous cherchiez à en posséder abondamment. » (1 Corinthiens 14.12, NEG)
 
-> « mais, dans l’Eglise, j’aime mieux dire cinq paroles avec mon intelligence, afin d’instruire aussi les autres, que dix mille paroles en langue. Frères, ne soyez pas des enfants sous le rapport du jugement; mais pour la méchanceté, soyez des enfants, et, à l’égard du jugement, soyez des hommes faits. » (1 Corinthiens 14.19-20, NEG)
+> « C’est pourquoi, que celui qui parle en langue prie pour avoir le don d’interpréter. » (1 Corinthiens 14.13, NEG)
+
+> « Car si je prie en langue, mon esprit est en prière, mais mon intelligence demeure stérile. » (1 Corinthiens 14.14, NEG)
+
+> « Que faire donc? Je prierai par l’esprit, mais je prierai aussi avec l’intelligence; je chanterai par l’esprit, mais je chanterai aussi avec l’intelligence. » (1 Corinthiens 14.15, NEG)
+
+> « Autrement, si tu rends grâces par l’esprit, comment celui qui est dans les rangs des simples auditeurs répondra-t-il: Amen! à ton action de grâces, puisqu’il ne sait pas ce que tu dis? » (1 Corinthiens 14.16, NEG)
+
+> « Tu rends, il est vrai, d’excellentes actions de grâces, mais l’autre n’est pas édifié. » (1 Corinthiens 14.17, NEG)
+
+> « Je rends grâces à Dieu de ce que je parle en langue plus que vous tous; » (1 Corinthiens 14.18, NEG)
+
+> « mais, dans l’Eglise, j’aime mieux dire cinq paroles avec mon intelligence, afin d’instruire aussi les autres, que dix mille paroles en langue. » (1 Corinthiens 14.19, NEG)
+
+> « Frères, ne soyez pas des enfants sous le rapport du jugement; mais pour la méchanceté, soyez des enfants, et, à l’égard du jugement, soyez des hommes faits. » (1 Corinthiens 14.20, NEG)
+
+> « Il est écrit dans la loi: C’est par des hommes d’une autre langue Et par des lèvres d’étrangers Que je parlerai à ce peuple, Et ils ne m’écouteront pas même ainsi, dit le Seigneur. » (1 Corinthiens 14.21, NEG)
 
 > « Par conséquent, les langues sont un signe, non pour les croyants, mais pour les non-croyants; la prophétie, au contraire, est un signe, non pour les non-croyants, mais pour les croyants. » (1 Corinthiens 14.22, NEG)
 
+> « Si donc, dans une assemblée de l’Eglise entière, tous parlent en langues, et qu’il entre de simples auditeurs ou des non-croyants, ne diront-ils pas que vous êtes fous? » (1 Corinthiens 14.23, NEG)
+
+> « Mais si tous prophétisent, et qu’il entre un non-croyant ou un simple auditeur, il est convaincu par tous, il est jugé par tous, » (1 Corinthiens 14.24, NEG)
+
+> « les secrets de son cœur sont dévoilés, de telle sorte que, tombant sur sa face, il adorera Dieu, et publiera que Dieu est réellement au milieu de vous. » (1 Corinthiens 14.25, NEG)
+
 > « Que faire donc, frères? Lorsque vous vous assemblez, les uns ou les autres parmi vous ont-ils un cantique, une instruction, une révélation, une langue, une interprétation, que tout se fasse pour l’édification. » (1 Corinthiens 14.26, NEG)
 
-> « car Dieu n’est pas un Dieu de désordre, mais de paix. Comme dans toutes les Eglises des saints, que les femmes se taisent dans les assemblées, car il ne leur est pas permis d’y parler; mais qu’elles soient soumises, comme le dit aussi la loi. » (1 Corinthiens 14.33-34, NEG)
+> « En est-il qui parlent en langue, que deux ou trois au plus parlent, chacun à son tour, et que quelqu’un interprète; » (1 Corinthiens 14.27, NEG)
+
+> « s’il n’y a point d’interprète, qu’on se taise dans l’Eglise, et qu’on parle à soi-même et à Dieu. » (1 Corinthiens 14.28, NEG)
+
+> « Pour ce qui est des prophètes, que deux ou trois parlent, et que les autres jugent; » (1 Corinthiens 14.29, NEG)
+
+> « et si un autre qui est assis a une révélation, que le premier se taise. » (1 Corinthiens 14.30, NEG)
+
+> « Car vous pouvez tous prophétiser successivement, afin que tous soient instruits et que tous soient exhortés. » (1 Corinthiens 14.31, NEG)
+
+> « Les esprits des prophètes sont soumis aux prophètes; » (1 Corinthiens 14.32, NEG)
+
+> « car Dieu n’est pas un Dieu de désordre, mais de paix. Comme dans toutes les Eglises des saints, » (1 Corinthiens 14.33, NEG)
+
+> « que les femmes se taisent dans les assemblées, car il ne leur est pas permis d’y parler; mais qu’elles soient soumises, comme le dit aussi la loi. » (1 Corinthiens 14.34, NEG)
+
+> « Si elles veulent s’instruire sur quelque chose, qu’elles interrogent leur mari à la maison; car il est malséant à une femme de parler dans l’Eglise. » (1 Corinthiens 14.35, NEG)
+
+> « Est-ce de chez vous que la parole de Dieu est sortie? ou est-ce à vous seuls qu’elle est parvenue? » (1 Corinthiens 14.36, NEG)
+
+> « Si quelqu’un croit être prophète ou spirituel, qu’il reconnaisse que ce que je vous écris est un commandement du Seigneur. » (1 Corinthiens 14.37, NEG)
+
+> « Et si quelqu’un l’ignore, qu’il l’ignore. » (1 Corinthiens 14.38, NEG)
+
+> « Ainsi donc, frères, aspirez au don de prophétie, et n’empêchez pas de parler en langues. » (1 Corinthiens 14.39, NEG)
+
+> « Mais que tout se fasse avec bienséance et avec ordre. » (1 Corinthiens 14.40, NEG)
 
 Point d'aboutissement de la trilogie sur les dons spirituels (chapitres 12 à 14) et de toute la section sur les rassemblements de l'Église (11.2-14.40), le chapitre 14 s'ouvre par la charnière impérative *Diōkete tēn agapēn, zēloute de ta pneumatika, mallon de hina prophēteuēte* (« Recherchez l'amour. Aspirez aussi aux dons spirituels, mais surtout à celui de prophétie », 14.1). Appliquant la loi de l'amour exposée au chapitre 13 au problème brûlant du culte corinthien, Paul corrige l'engouement désordonné des Corinthiens pour le parler en langues en lui opposant la primauté de la prophétie (la proclamation intelligible de la Parole de Dieu).
 

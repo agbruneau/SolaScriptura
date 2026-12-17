@@ -12,16 +12,22 @@ Sous-commandes :
   - build-portals   : régénère en lot les 27 portails d'Evangile/ depuis leurs spécifications JSON.
   - nav             : injecte de façon idempotente la navigation unifiée dans Evangile/.
   - verify  : exécute les contrôles de clôture sur un dossier <Livre>/ (4*N+7 fichiers,
-              absence de tiret cadratin, résolution des liens et ancres, exactitude NEG79).
+              absence d'orphelins, PDF sains sans .notdef, liens/ancres sensibles à la casse,
+              unicité des id, JSON valides, continuité NEG79 1..V_max, script mixte, tirets).
 """
 
 from __future__ import annotations
 
 import argparse
+from collections import Counter
+from datetime import datetime, timezone
+from email.utils import parsedate_to_datetime
 import html
+from html.parser import HTMLParser
 import json
 import os
 import re
+import shutil
 import subprocess
 import sys
 import tempfile
@@ -33,118 +39,58 @@ import urllib.request
 from pathlib import Path
 from typing import Any
 
-_SCRIPT_DIR = str(Path(__file__).resolve().parent)
-if _SCRIPT_DIR not in sys.path:
-    sys.path.insert(0, _SCRIPT_DIR)
-import nav_evangile  # noqa: E402
+try:
+    from . import evangile_common, nav_evangile
+except ImportError:
+    import evangile_common
+    import nav_evangile
+
+try:
+    import pymupdf
+except ImportError:
+    pymupdf = None
+
+
+BOOKS_TABLE = evangile_common.BOOKS_TABLE
+PLURIEL_DE = evangile_common.PLURIEL_DE
+preposition_de = evangile_common.preposition_de
+resolve_book = evangile_common.resolve_book
+RESEARCH_SECTIONS = evangile_common.RESEARCH_SECTIONS
 
 
 class RateLimitError(RuntimeError):
     """Erreur levée lorsque le serveur distant renvoie HTTP 429 (Too Many Requests)."""
 
 
-BOOKS_TABLE: list[dict[str, Any]] = [
-    {"num": 1, "name": "Genèse", "slug": "Genese", "usfm": "GEN", "bh": "genesis", "sbl": "", "mob": "gen", "chapters": 50},
-    {"num": 2, "name": "Exode", "slug": "Exode", "usfm": "EXO", "bh": "exodus", "sbl": "", "mob": "exo", "chapters": 40},
-    {"num": 3, "name": "Lévitique", "slug": "Levitique", "usfm": "LEV", "bh": "leviticus", "sbl": "", "mob": "lev", "chapters": 27},
-    {"num": 4, "name": "Nombres", "slug": "Nombres", "usfm": "NUM", "bh": "numbers", "sbl": "", "mob": "num", "chapters": 36},
-    {"num": 5, "name": "Deutéronome", "slug": "Deuteronome", "usfm": "DEU", "bh": "deuteronomy", "sbl": "", "mob": "deu", "chapters": 34},
-    {"num": 6, "name": "Josué", "slug": "Josue", "usfm": "JOS", "bh": "joshua", "sbl": "", "mob": "jos", "chapters": 24},
-    {"num": 7, "name": "Juges", "slug": "Juges", "usfm": "JDG", "bh": "judges", "sbl": "", "mob": "jdg", "chapters": 21},
-    {"num": 8, "name": "Ruth", "slug": "Ruth", "usfm": "RUT", "bh": "ruth", "sbl": "", "mob": "rut", "chapters": 4},
-    {"num": 9, "name": "1 Samuel", "slug": "1-Samuel", "usfm": "1SA", "bh": "1_samuel", "sbl": "", "mob": "1sa", "chapters": 31},
-    {"num": 10, "name": "2 Samuel", "slug": "2-Samuel", "usfm": "2SA", "bh": "2_samuel", "sbl": "", "mob": "2sa", "chapters": 24},
-    {"num": 11, "name": "1 Rois", "slug": "1-Rois", "usfm": "1KI", "bh": "1_kings", "sbl": "", "mob": "1ki", "chapters": 22},
-    {"num": 12, "name": "2 Rois", "slug": "2-Rois", "usfm": "2KI", "bh": "2_kings", "sbl": "", "mob": "2ki", "chapters": 25},
-    {"num": 13, "name": "1 Chroniques", "slug": "1-Chroniques", "usfm": "1CH", "bh": "1_chronicles", "sbl": "", "mob": "1ch", "chapters": 29},
-    {"num": 14, "name": "2 Chroniques", "slug": "2-Chroniques", "usfm": "2CH", "bh": "2_chronicles", "sbl": "", "mob": "2ch", "chapters": 36},
-    {"num": 15, "name": "Esdras", "slug": "Esdras", "usfm": "EZR", "bh": "ezra", "sbl": "", "mob": "ezr", "chapters": 10},
-    {"num": 16, "name": "Néhémie", "slug": "Nehemie", "usfm": "NEH", "bh": "nehemiah", "sbl": "", "mob": "neh", "chapters": 13},
-    {"num": 17, "name": "Esther", "slug": "Esther", "usfm": "EST", "bh": "esther", "sbl": "", "mob": "est", "chapters": 10},
-    {"num": 18, "name": "Job", "slug": "Job", "usfm": "JOB", "bh": "job", "sbl": "", "mob": "job", "chapters": 42},
-    {"num": 19, "name": "Psaumes", "slug": "Psaumes", "usfm": "PSA", "bh": "psalms", "sbl": "", "mob": "psa", "chapters": 150},
-    {"num": 20, "name": "Proverbes", "slug": "Proverbes", "usfm": "PRO", "bh": "proverbs", "sbl": "", "mob": "pro", "chapters": 31},
-    {"num": 21, "name": "Ecclésiaste", "slug": "Ecclesiaste", "usfm": "ECC", "bh": "ecclesiastes", "sbl": "", "mob": "ecc", "chapters": 12},
-    {"num": 22, "name": "Cantique des Cantiques", "slug": "Cantique-des-Cantiques", "usfm": "SNG", "bh": "songs", "sbl": "", "mob": "sng", "chapters": 8},
-    {"num": 23, "name": "Ésaïe", "slug": "Esaie", "usfm": "ISA", "bh": "isaiah", "sbl": "", "mob": "isa", "chapters": 66},
-    {"num": 24, "name": "Jérémie", "slug": "Jeremie", "usfm": "JER", "bh": "jeremiah", "sbl": "", "mob": "jer", "chapters": 52},
-    {"num": 25, "name": "Lamentations", "slug": "Lamentations", "usfm": "LAM", "bh": "lamentations", "sbl": "", "mob": "lam", "chapters": 5},
-    {"num": 26, "name": "Ézéchiel", "slug": "Ezechiel", "usfm": "EZK", "bh": "ezekiel", "sbl": "", "mob": "eze", "chapters": 48},
-    {"num": 27, "name": "Daniel", "slug": "Daniel", "usfm": "DAN", "bh": "daniel", "sbl": "", "mob": "dan", "chapters": 12},
-    {"num": 28, "name": "Osée", "slug": "Osee", "usfm": "HOS", "bh": "hosea", "sbl": "", "mob": "hos", "chapters": 14},
-    {"num": 29, "name": "Joël", "slug": "Joel", "usfm": "JOL", "bh": "joel", "sbl": "", "mob": "joe", "chapters": 3},
-    {"num": 30, "name": "Amos", "slug": "Amos", "usfm": "AMO", "bh": "amos", "sbl": "", "mob": "amo", "chapters": 9},
-    {"num": 31, "name": "Abdias", "slug": "Abdias", "usfm": "OBA", "bh": "obadiah", "sbl": "", "mob": "oba", "chapters": 1},
-    {"num": 32, "name": "Jonas", "slug": "Jonas", "usfm": "JON", "bh": "jonah", "sbl": "", "mob": "jon", "chapters": 4},
-    {"num": 33, "name": "Michée", "slug": "Michee", "usfm": "MIC", "bh": "micah", "sbl": "", "mob": "mic", "chapters": 7},
-    {"num": 34, "name": "Nahum", "slug": "Nahum", "usfm": "NAM", "bh": "nahum", "sbl": "", "mob": "nah", "chapters": 3},
-    {"num": 35, "name": "Habacuc", "slug": "Habacuc", "usfm": "HAB", "bh": "habakkuk", "sbl": "", "mob": "hab", "chapters": 3},
-    {"num": 36, "name": "Sophonie", "slug": "Sophonie", "usfm": "ZEP", "bh": "zephaniah", "sbl": "", "mob": "zep", "chapters": 3},
-    {"num": 37, "name": "Aggée", "slug": "Aggee", "usfm": "HAG", "bh": "haggai", "sbl": "", "mob": "hag", "chapters": 2},
-    {"num": 38, "name": "Zacharie", "slug": "Zacharie", "usfm": "ZEC", "bh": "zechariah", "sbl": "", "mob": "zec", "chapters": 14},
-    {"num": 39, "name": "Malachie", "slug": "Malachie", "usfm": "MAL", "bh": "malachi", "sbl": "", "mob": "mal", "chapters": 4},
-    {"num": 40, "name": "Matthieu", "slug": "Matthieu", "usfm": "MAT", "bh": "matthew", "sbl": "Matt", "mob": "mat", "chapters": 28},
-    {"num": 41, "name": "Marc", "slug": "Marc", "usfm": "MRK", "bh": "mark", "sbl": "Mark", "mob": "mar", "chapters": 16},
-    {"num": 42, "name": "Luc", "slug": "Luc", "usfm": "LUK", "bh": "luke", "sbl": "Luke", "mob": "luk", "chapters": 24},
-    {"num": 43, "name": "Jean", "slug": "Jean", "usfm": "JHN", "bh": "john", "sbl": "John", "mob": "joh", "chapters": 21},
-    {"num": 44, "name": "Actes", "slug": "Actes", "usfm": "ACT", "bh": "acts", "sbl": "Acts", "mob": "act", "chapters": 28},
-    {"num": 45, "name": "Romains", "slug": "Romains", "usfm": "ROM", "bh": "romans", "sbl": "Rom", "mob": "rom", "chapters": 16},
-    {"num": 46, "name": "1 Corinthiens", "slug": "1-Corinthiens", "usfm": "1CO", "bh": "1_corinthians", "sbl": "1Cor", "mob": "1co", "chapters": 16},
-    {"num": 47, "name": "2 Corinthiens", "slug": "2-Corinthiens", "usfm": "2CO", "bh": "2_corinthians", "sbl": "2Cor", "mob": "2co", "chapters": 13},
-    {"num": 48, "name": "Galates", "slug": "Galates", "usfm": "GAL", "bh": "galatians", "sbl": "Gal", "mob": "gal", "chapters": 6},
-    {"num": 49, "name": "Éphésiens", "slug": "Ephesiens", "usfm": "EPH", "bh": "ephesians", "sbl": "Eph", "mob": "eph", "chapters": 6},
-    {"num": 50, "name": "Philippiens", "slug": "Philippiens", "usfm": "PHP", "bh": "philippians", "sbl": "Phil", "mob": "phi", "chapters": 4},
-    {"num": 51, "name": "Colossiens", "slug": "Colossiens", "usfm": "COL", "bh": "colossians", "sbl": "Col", "mob": "col", "chapters": 4},
-    {"num": 52, "name": "1 Thessaloniciens", "slug": "1-Thessaloniciens", "usfm": "1TH", "bh": "1_thessalonians", "sbl": "1Thess", "mob": "1th", "chapters": 5},
-    {"num": 53, "name": "2 Thessaloniciens", "slug": "2-Thessaloniciens", "usfm": "2TH", "bh": "2_thessalonians", "sbl": "2Thess", "mob": "2th", "chapters": 3},
-    {"num": 54, "name": "1 Timothée", "slug": "1-Timothee", "usfm": "1TI", "bh": "1_timothy", "sbl": "1Tim", "mob": "1ti", "chapters": 6},
-    {"num": 55, "name": "2 Timothée", "slug": "2-Timothee", "usfm": "2TI", "bh": "2_timothy", "sbl": "2Tim", "mob": "2ti", "chapters": 4},
-    {"num": 56, "name": "Tite", "slug": "Tite", "usfm": "TIT", "bh": "titus", "sbl": "Titus", "mob": "tit", "chapters": 3},
-    {"num": 57, "name": "Philémon", "slug": "Philemon", "usfm": "PHM", "bh": "philemon", "sbl": "Phlm", "mob": "phm", "chapters": 1},
-    {"num": 58, "name": "Hébreux", "slug": "Hebreux", "usfm": "HEB", "bh": "hebrews", "sbl": "Heb", "mob": "heb", "chapters": 13},
-    {"num": 59, "name": "Jacques", "slug": "Jacques", "usfm": "JAS", "bh": "james", "sbl": "Jas", "mob": "jas", "chapters": 5},
-    {"num": 60, "name": "1 Pierre", "slug": "1-Pierre", "usfm": "1PE", "bh": "1_peter", "sbl": "1Pet", "mob": "1pe", "chapters": 5},
-    {"num": 61, "name": "2 Pierre", "slug": "2-Pierre", "usfm": "2PE", "bh": "2_peter", "sbl": "2Pet", "mob": "2pe", "chapters": 3},
-    {"num": 62, "name": "1 Jean", "slug": "1-Jean", "usfm": "1JN", "bh": "1_john", "sbl": "1John", "mob": "1jn", "chapters": 5},
-    {"num": 63, "name": "2 Jean", "slug": "2-Jean", "usfm": "2JN", "bh": "2_john", "sbl": "2John", "mob": "2jn", "chapters": 1},
-    {"num": 64, "name": "3 Jean", "slug": "3-Jean", "usfm": "3JN", "bh": "3_john", "sbl": "3John", "mob": "3jn", "chapters": 1},
-    {"num": 65, "name": "Jude", "slug": "Jude", "usfm": "JUD", "bh": "jude", "sbl": "Jude", "mob": "jde", "chapters": 1},
-    {"num": 66, "name": "Apocalypse", "slug": "Apocalypse", "usfm": "REV", "bh": "revelation", "sbl": "Rev", "mob": "rev", "chapters": 22},
-]
-
-
-PLURIEL_DE = {"Nombres", "Juges", "Psaumes", "Proverbes", "Lamentations", "Actes"}
-
-
-def preposition_de(nom: str) -> str:
-    """« de », « d' » ou « des » selon le nom français du livre : « des Actes », « d'Éphésiens », « de Tite »."""
-    if nom in PLURIEL_DE:
-        return "des "
-    initiale = unicodedata.normalize("NFD", nom)[:1].lower()
-    return "d'" if initiale in "aeiouyh" else "de "
-
-
-def resolve_book(identifier: str) -> dict[str, Any]:
-    """Résout un livre biblique par son numéro (1-66), son nom français, son slug ou son code USFM."""
-    ident = identifier.strip().lower()
-    for b in BOOKS_TABLE:
-        if (
-            str(b["num"]) == ident
-            or b["name"].lower() == ident
-            or b["slug"].lower() == ident
-            or b["usfm"].lower() == ident
-            or b["bh"].lower() == ident
-        ):
-            return b
-    raise ValueError(f"Livre biblique introuvable : {identifier!r}")
+def _parse_retry_after(header_value: str | None) -> float | None:
+    """Parse l'en-tête HTTP Retry-After (secondes entières ou date HTTP) en secondes >= 0."""
+    if not header_value:
+        return None
+    raw = header_value.strip()
+    if re.fullmatch(r"\d+", raw):
+        return float(int(raw))
+    try:
+        dt = parsedate_to_datetime(raw)
+        if dt.tzinfo is None:
+            dt = dt.replace(tzinfo=timezone.utc)
+        delta = (dt - datetime.now(timezone.utc)).total_seconds()
+        return max(0.0, delta)
+    except (TypeError, ValueError):
+        return None
 
 
 class HttpClient:
-    """Client HTTP avec limitation de débit par domaine et réessais exponentiels."""
+    """Client HTTP avec limitation de débit par domaine, respect de Retry-After et réessais exponentiels."""
 
-    def __init__(self, rate_limit_rps: float = 2.0, max_retries: int = 3) -> None:
+    def __init__(
+        self,
+        rate_limit_rps: float = 2.0,
+        max_retries: int = 3,
+        max_retry_after: float = 60.0,
+    ) -> None:
         self.min_interval = 1.0 / max(rate_limit_rps, 0.1)
         self.max_retries = max_retries
+        self.max_retry_after = max_retry_after
         self.last_call_by_host: dict[str, float] = {}
 
     def _wait_rate_limit(self, host: str) -> None:
@@ -176,15 +122,31 @@ class HttpClient:
                 body = ""
                 try:
                     body = exc.read().decode("utf-8", errors="replace")[:400]
-                except Exception:
-                    pass
+                except (OSError, ValueError):
+                    body = ""
                 if exc.code == 429:
+                    retry_header = exc.headers.get("Retry-After") if exc.headers else None
+                    retry_s = _parse_retry_after(retry_header)
+                    if (
+                        retry_s is not None
+                        and retry_s <= self.max_retry_after
+                        and attempt < self.max_retries
+                    ):
+                        wait_s = max(retry_s, self.min_interval)
+                        print(
+                            f"[retry {attempt}/{self.max_retries}] HTTP 429 sur {url}, "
+                            f"Retry-After={retry_s:.1f}s, attente {wait_s:.1f}s...",
+                            file=sys.stderr,
+                        )
+                        time.sleep(wait_s)
+                        continue
                     raise RateLimitError(
                         f"HTTP 429 (Too Many Requests) sur {url} "
-                        f"(intervalle min={self.min_interval:.2f}s). Corps: {body}"
+                        f"(Retry-After={retry_header!r}, intervalle min={self.min_interval:.2f}s). "
+                        f"Corps: {body}"
                     ) from exc
                 if 500 <= exc.code < 600 and attempt < self.max_retries:
-                    delay = 1.5 ** attempt
+                    delay = 1.5**attempt
                     print(
                         f"[retry {attempt}/{self.max_retries}] HTTP {exc.code} sur {url}, "
                         f"attente {delay:.1f}s...",
@@ -197,7 +159,7 @@ class HttpClient:
                 ) from exc
             except urllib.error.URLError as exc:
                 if attempt < self.max_retries:
-                    delay = 1.5 ** attempt
+                    delay = 1.5**attempt
                     print(
                         f"[retry {attempt}/{self.max_retries}] Erreur réseau sur {url} ({exc}), "
                         f"attente {delay:.1f}s...",
@@ -252,16 +214,20 @@ def cmd_collect(args: argparse.Namespace) -> None:
                 for p in re.findall(r"<(?:p|h[1-6]|li|tr)[^>]*>(.*?)</(?:p|h[1-6]|li|tr)>", intro_text, re.S)
             ]
             intro_clean = "\n".join(p for p in intro_paras if p)
-            (out_dir / f"intro_{book['mob']}.txt").write_text(intro_clean, encoding="utf-8")
-        except Exception as exc:
+            evangile_common.atomic_write_text(out_dir / f"intro_{book['mob']}.txt", intro_clean + "\n")
+        except RateLimitError:
+            raise
+        except (RuntimeError, urllib.error.URLError, OSError) as exc:
             print(f"[info] Introduction non récupérée sur {intro_url}: {exc}", file=sys.stderr)
 
     if book["sbl"]:
         app_url = f"https://raw.githubusercontent.com/LogosBible/SBLGNT/master/data/sblgntapp/text/{book['sbl']}.txt"
         try:
             app_txt = client.get(app_url)
-            (out_dir / f"sblgntapp_{book['sbl']}.txt").write_text(app_txt, encoding="utf-8")
-        except Exception as exc:
+            evangile_common.atomic_write_text(out_dir / f"sblgntapp_{book['sbl']}.txt", app_txt)
+        except RateLimitError:
+            raise
+        except (RuntimeError, urllib.error.URLError, OSError) as exc:
             print(f"[info] Apparat SBLGNT non récupéré: {exc}", file=sys.stderr)
 
     sermon_codes: list[str] = []
@@ -275,7 +241,10 @@ def cmd_collect(args: argparse.Namespace) -> None:
         url = f"https://www.gty.org/sermons/{code}"
         try:
             raw = client.get(url)
-        except Exception:
+        except RateLimitError:
+            raise
+        except (RuntimeError, urllib.error.URLError, OSError) as exc:
+            print(f"[info] Sermon {code} non récupéré sur {url}: {exc}", file=sys.stderr)
             if not args.sermon_codes:
                 break
             continue
@@ -300,7 +269,7 @@ def cmd_collect(args: argparse.Namespace) -> None:
             if not args.sermon_codes:
                 break
             continue
-        (sermons_dir / f"{code}.txt").write_text(text, encoding="utf-8")
+        evangile_common.atomic_write_text(sermons_dir / f"{code}.txt", text + "\n")
         s_results.append(
             {
                 "code": code,
@@ -311,8 +280,9 @@ def cmd_collect(args: argparse.Namespace) -> None:
                 "paras": len(paras),
             }
         )
-    (sermons_dir / "summary.json").write_text(
-        json.dumps(s_results, ensure_ascii=False, indent=2), encoding="utf-8"
+    evangile_common.atomic_write_text(
+        sermons_dir / "summary.json",
+        json.dumps(s_results, ensure_ascii=False, indent=2) + "\n",
     )
 
     bg_neg: dict[str, str] = {}
@@ -340,7 +310,9 @@ def cmd_collect(args: argparse.Namespace) -> None:
         for v in range(1, max_v + 1):
             chunks = [
                 clean_inline(m.group(1))
-                for m in re.finditer(rf'<span[^>]*class="text [A-Za-z0-9]+-{c}-{v}"[^>]*>(.*?)</span>', raw_bg, re.S)
+                for m in re.finditer(
+                    rf'<span[^>]*class="text [A-Za-z0-9]+-{c}-{v}"[^>]*>(.*?)</span>', raw_bg, re.S
+                )
             ]
             bg_neg[f"{c}.{v}"] = clean_neg(" ".join(x for x in chunks if x))
 
@@ -385,8 +357,9 @@ def cmd_collect(args: argparse.Namespace) -> None:
                 }
             )
 
-    (out_dir / "interlinear_parsed.json").write_text(
-        json.dumps(il_data, ensure_ascii=False, indent=2), encoding="utf-8"
+    evangile_common.atomic_write_text(
+        out_dir / "interlinear_parsed.json",
+        json.dumps(il_data, ensure_ascii=False, indent=2) + "\n",
     )
 
     all_data: dict[str, Any] = {}
@@ -430,7 +403,10 @@ def cmd_collect(args: argparse.Namespace) -> None:
             }
 
     verses_path = out_dir / "verses_data.json"
-    verses_path.write_text(json.dumps(all_data, ensure_ascii=False, indent=2), encoding="utf-8")
+    evangile_common.atomic_write_text(
+        verses_path,
+        json.dumps(all_data, ensure_ascii=False, indent=2) + "\n",
+    )
     print(f"Succès! Données collectées dans : {out_dir} ({len(all_data)} versets, {len(s_results)} sermons)")
 
 
@@ -440,13 +416,19 @@ def cmd_lexicon(args: argparse.Namespace) -> None:
     if lang not in ("greek", "hebrew"):
         raise ValueError("--lang doit être 'greek' ou 'hebrew'")
     numbers = [s.strip() for s in args.strong.split(",") if s.strip()]
+    if not numbers:
+        raise ValueError("--strong doit contenir au moins un numéro Strong numérique")
+    for num in numbers:
+        if not re.fullmatch(r"\d+", num):
+            raise ValueError(f"Numéro Strong invalide (chiffres uniquement attendus) : {num!r}")
+
     results: dict[str, str] = {}
     for num in numbers:
         url = f"https://biblehub.com/{lang}/{num}.htm"
         raw = client.get(url)
         if lang == "greek":
             m = re.search(
-                r"Thayer's Greek Lexicon(.*?)(?:Strong's Exhaustive Concordance|Forms and Transliterations| Englishman's Concordance)",
+                r"Thayer's Greek Lexicon(.*?)(?:Strong's Exhaustive Concordance|Forms and Transliterations|Englishman's Concordance)",
                 raw,
                 re.S,
             )
@@ -456,10 +438,21 @@ def cmd_lexicon(args: argparse.Namespace) -> None:
                 raw,
                 re.S,
             )
-        results[num] = clean_inline(m.group(1)) if m else clean_inline(raw)[:2000]
+        if not m:
+            raise RuntimeError(
+                f"Échec d'extraction de l'entrée lexicale ({lang} Strong #{num}) depuis {url} : "
+                "balise de lexique introuvable dans la réponse HTTP."
+            )
+        extracted = clean_inline(m.group(1))
+        if not extracted:
+            raise RuntimeError(f"Entrée lexicale vide ({lang} Strong #{num}) sur {url}")
+        results[num] = extracted
+
     out_path = Path(args.output)
-    out_path.parent.mkdir(parents=True, exist_ok=True)
-    out_path.write_text(json.dumps(results, ensure_ascii=False, indent=2), encoding="utf-8")
+    evangile_common.atomic_write_text(
+        out_path,
+        json.dumps(results, ensure_ascii=False, indent=2) + "\n",
+    )
     print(f"Succès! Entrées lexicales écrites dans : {out_path}")
 
 
@@ -474,58 +467,99 @@ strong { color: #1A2A40; }
 hr { border: 0; border-top: 1px solid #d9c9a3; margin: 10pt 0; }
 table { border-collapse: collapse; margin: 6pt 0; font-size: 10pt; }
 th, td { border-bottom: 1px solid #e3d6b8; padding: 3pt 10pt 3pt 0; text-align: left; }
-th { color: #B8862B; font-variant: small-caps; }
+th { color: #7A5300; font-variant: small-caps; }
 a { color: #1A2A40; }
 header#title-block-header { display: none; }
 """
 
 
-def render_pdf_from_md(md_path: Path, title: str) -> Path:
-    css_path = Path(tempfile.gettempdir()) / f"plan-{md_path.stem}.css"
-    html_path = Path(tempfile.gettempdir()) / f"plan-{md_path.stem}.html"
-    css_path.write_text(PLAN_PDF_CSS, encoding="utf-8")
-    subprocess.run(
-        [
-            "pandoc",
-            str(md_path),
-            "-f",
-            "markdown+lists_without_preceding_blankline",
-            "-s",
-            "--embed-resources",
-            "--css",
-            str(css_path),
-            "--metadata",
-            f"title={title} · Plan de prédication",
-            "--metadata",
-            "lang=fr",
-            "-o",
-            str(html_path),
-        ],
-        check=True,
-    )
-    chrome_candidates = [
+def find_browser_binary() -> str | None:
+    """Résout le binaire Chrome/Chromium/Edge via CHROME_BIN, PATH ou emplacements système."""
+    env_bin = os.environ.get("CHROME_BIN", "").strip()
+    if env_bin:
+        if os.path.isfile(env_bin):
+            return env_bin
+        resolved = shutil.which(env_bin)
+        if resolved:
+            return resolved
+
+    for cmd in ("chrome", "google-chrome", "chromium", "chromium-browser", "msedge", "microsoft-edge"):
+        found = shutil.which(cmd)
+        if found:
+            return found
+
+    local_app = os.environ.get("LOCALAPPDATA", "")
+    candidates = [
         r"C:\Program Files\Google\Chrome\Application\chrome.exe",
+        r"C:\Program Files (x86)\Google\Chrome\Application\chrome.exe",
+        os.path.join(local_app, r"Google\Chrome\Application\chrome.exe") if local_app else "",
         r"C:\Program Files (x86)\Microsoft\Edge\Application\msedge.exe",
+        r"C:\Program Files\Microsoft\Edge\Application\msedge.exe",
+        "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome",
+        "/Applications/Microsoft Edge.app/Contents/MacOS/Microsoft Edge",
+        "/usr/bin/google-chrome",
+        "/usr/bin/chromium",
+        "/usr/bin/chromium-browser",
     ]
-    chrome = next((p for p in chrome_candidates if os.path.exists(p)), None)
+    return next((p for p in candidates if p and os.path.isfile(p)), None)
+
+
+def render_pdf_from_md(md_path: Path, title: str, timeout: int = 120) -> Path:
+    pandoc_bin = shutil.which("pandoc")
+    if not pandoc_bin:
+        raise RuntimeError(
+            "Binaire 'pandoc' introuvable dans le PATH. Installez Pandoc puis réessayez."
+        )
+    chrome = find_browser_binary()
     if not chrome:
-        raise RuntimeError("Navigateur Chrome ou Edge introuvable pour le rendu PDF.")
+        raise RuntimeError(
+            "Navigateur Chrome, Chromium ou Edge introuvable pour le rendu PDF "
+            "(définissez la variable d'environnement CHROME_BIN au besoin)."
+        )
+
     pdf_path = md_path.with_suffix(".pdf")
-    if pdf_path.exists():
-        pdf_path.unlink()
-    subprocess.run(
-        [
-            chrome,
-            "--headless",
-            "--disable-gpu",
-            "--no-pdf-header-footer",
-            f"--print-to-pdf={pdf_path}",
-            html_path.as_uri(),
-        ],
-        check=True,
-    )
-    if not pdf_path.exists() or pdf_path.stat().st_size == 0:
-        raise RuntimeError(f"Échec de la génération du PDF : {pdf_path}")
+    with tempfile.TemporaryDirectory(prefix="evangile-plan-") as tmp_dir_str:
+        tmp_dir = Path(tmp_dir_str)
+        css_path = tmp_dir / f"plan-{md_path.stem}.css"
+        html_path = tmp_dir / f"plan-{md_path.stem}.html"
+        tmp_pdf = tmp_dir / f"{md_path.stem}.pdf"
+
+        evangile_common.atomic_write_text(css_path, PLAN_PDF_CSS)
+        subprocess.run(
+            [
+                pandoc_bin,
+                str(md_path),
+                "-f",
+                "markdown+lists_without_preceding_blankline",
+                "-s",
+                "--embed-resources",
+                "--css",
+                str(css_path),
+                "--metadata",
+                f"title={title} · Plan de prédication",
+                "--metadata",
+                "lang=fr",
+                "-o",
+                str(html_path),
+            ],
+            check=True,
+            timeout=timeout,
+        )
+        subprocess.run(
+            [
+                chrome,
+                "--headless",
+                "--disable-gpu",
+                "--no-pdf-header-footer",
+                f"--print-to-pdf={tmp_pdf}",
+                html_path.as_uri(),
+            ],
+            check=True,
+            timeout=timeout,
+        )
+        if not tmp_pdf.exists() or tmp_pdf.stat().st_size == 0:
+            raise RuntimeError(f"Échec de la génération du PDF : {pdf_path}")
+        evangile_common.atomic_write_bytes(pdf_path, tmp_pdf.read_bytes())
     return pdf_path
 
 
@@ -534,25 +568,15 @@ def cmd_render(args: argparse.Namespace) -> None:
     md_path = Path(args.plan_md).resolve()
     if not md_path.exists():
         raise FileNotFoundError(f"Fichier Markdown introuvable : {md_path}")
-    txt = md_path.read_text(encoding="utf-8").replace("\u2014", "-")
-    md_path.write_text(txt, encoding="utf-8")
+    raw = md_path.read_text(encoding="utf-8", newline="")
+    txt = raw.replace("\r\n", "\n").replace("\r", "\n").replace("\u2014", "-")
+    if txt != raw:
+        evangile_common.atomic_write_text(md_path, txt)
     m_title = re.search(r"^#\s+(.+)$", txt, re.M)
     title = m_title.group(1).strip() if m_title else md_path.stem
     pdf_path = render_pdf_from_md(md_path, title)
     print(f"Succès! PDF généré dans : {pdf_path} ({pdf_path.stat().st_size} octets)")
 
-
-RESEARCH_SECTIONS = [
-    ("contexte", "Contexte du passage"),
-    ("arriere-plan", "Arrière-plan historique et culturel"),
-    ("texte", "État du texte"),
-    ("structure", "Structure et grammaire"),
-    ("mots-cles", "Étude des mots-clés"),
-    ("commentateurs", "Apports des commentateurs"),
-    ("renvois", "Renvois et passages parallèles"),
-    ("themes", "Thèmes théologiques"),
-    ("reflexion", "Pistes de réflexion"),
-]
 
 DEFAULT_DUREE_HTML = "environ 45 minutes par sermon, plus la lecture publique du chapitre"
 
@@ -574,6 +598,84 @@ def accueil_blocs(href: str, libelle: str) -> tuple[str, str]:
 
 def _strip_tags(s: str) -> str:
     return re.sub(r"\s+", " ", html.unescape(re.sub(r"<[^>]+>", " ", s))).strip()
+
+
+def _esc_plain(val: Any) -> str:
+    """Échappe strictement tout champ texte brut non-HTML."""
+    return html.escape(str(val).replace("\u2014", "-"), quote=False)
+
+
+class _SafePortalInlineParser(HTMLParser):
+    """Autorise uniquement les balises typographiques bénignes des champs inline de portail.
+
+    Balises permises : <span class="nw">, <abbr lang="en" title="Grace to You">, <em>, <strong>.
+    Toute autre balise ou attribut (<script>, <img onerror=...>, onclick, etc.) est neutralisé.
+    """
+
+    _ALLOWED: dict[str, dict[str, str]] = {
+        "em": {},
+        "strong": {},
+        "span": {"class": "nw"},
+        "abbr": {"lang": "en", "title": "Grace to You"},
+    }
+
+    def __init__(self) -> None:
+        super().__init__(convert_charrefs=True)
+        self.stack: list[tuple[str | None, str, list[str]]] = [(None, "", [])]
+
+    def _emit_text(self, s: str) -> None:
+        self.stack[-1][2].append(html.escape(s, quote=False))
+
+    def handle_starttag(self, tag: str, attrs: list[tuple[str, str | None]]) -> None:
+        expected = self._ALLOWED.get(tag)
+        attr_dict = {k: (v or "") for k, v in attrs}
+        if expected is not None and attr_dict == expected:
+            if expected:
+                rendered_attrs = "".join(
+                    f' {k}="{html.escape(v, quote=True)}"' for k, v in expected.items()
+                )
+                open_tag = f"<{tag}{rendered_attrs}>"
+            else:
+                open_tag = f"<{tag}>"
+            self.stack.append((tag, open_tag, []))
+            return
+        self._emit_text(self.get_starttag_text() or f"<{tag}>")
+
+    def handle_startendtag(self, tag: str, attrs: list[tuple[str, str | None]]) -> None:
+        self._emit_text(self.get_starttag_text() or f"<{tag}/>")
+
+    def handle_endtag(self, tag: str) -> None:
+        if len(self.stack) > 1 and self.stack[-1][0] == tag:
+            _, open_tag, children = self.stack.pop()
+            self.stack[-1][2].append(f"{open_tag}{''.join(children)}</{tag}>")
+            return
+        self._emit_text(f"</{tag}>")
+
+    def handle_data(self, data: str) -> None:
+        self._emit_text(data)
+
+    def handle_comment(self, data: str) -> None:
+        self._emit_text(f"<!--{data}-->")
+
+    def handle_decl(self, decl: str) -> None:
+        self._emit_text(f"<!{decl}>")
+
+    def handle_pi(self, data: str) -> None:
+        self._emit_text(f"<?{data}>")
+
+    def result(self) -> str:
+        while len(self.stack) > 1:
+            _, open_tag, children = self.stack.pop()
+            self.stack[-1][2].append(html.escape(open_tag, quote=False) + "".join(children))
+        return "".join(self.stack[0][2])
+
+
+def _esc_portal_inline(val: Any) -> str:
+    """Échappe le HTML dangereux tout en préservant <span class="nw">, <em>, <strong> et <abbr> GTY."""
+    parser = _SafePortalInlineParser()
+    parser.feed(str(val).replace("\u2014", "-"))
+    parser.close()
+    return parser.result()
 
 
 def _ensure_evangile_head(ss_head_block: str) -> str:
@@ -651,13 +753,13 @@ def render_portal_html(
         f"Accueil de l'étude {de_livre}{range_label} dans la perspective de John MacArthur.",
     )
     duree = spec.get("duree_html", DEFAULT_DUREE_HTML)
-    date_fr = spec["date_fr"]
-    research_date_fr = spec.get("research_date_fr", date_fr)
-    series_title = spec["series_title"]
-    series_phrase = spec["series_phrase"]
+    date_fr = _esc_plain(spec["date_fr"])
+    research_date_fr = _esc_plain(spec.get("research_date_fr", spec["date_fr"]))
+    series_title = _esc_plain(spec["series_title"])
+    series_phrase = _esc_plain(spec["series_phrase"])
     pied_meta_html = spec.get(
         "pied_meta_html",
-        f'Étude {de_livre}<span class="nw">{range_label}</span> · '
+        f'Étude {de_livre}<span class="nw">{html.escape(range_label)}</span> · '
         f'Recherches exégétiques et plan de série du <span class="nw">{date_fr}</span>',
     )
 
@@ -685,8 +787,8 @@ def render_portal_html(
     )
 
     mv_items = "".join(
-        f'<li><span class="mv__ref"><span class="nw">{m["ref"]}</span></span> '
-        f'<span class="mv__lib">{m["label"]}</span></li>'
+        f'<li><span class="mv__ref"><span class="nw">{_esc_plain(m["ref"])}</span></span> '
+        f'<span class="mv__lib">{_esc_portal_inline(m["label"])}</span></li>'
         for m in spec["movements"]
     )
 
@@ -702,15 +804,15 @@ def render_portal_html(
             f'{html.escape(ch_label_plain)}<span class="vh">\u00a0: {html.escape(short_title_plain)}</span></button>'
         )
         s_items = "".join(
-            f'<li><a href="#sermon-{s["num"]}"><span class="sommaire__n" aria-hidden="true">{s["num"]}</span>'
-            f'<span class="sommaire__ref">Dimanche {s["num"]} · <span class="nw">{bname} {s["num"]}</span></span>'
-            f'<span class="vh">\u00a0: </span><span class="sommaire__lib">{s["title"]}</span></a></li>'
+            f'<li><a href="#sermon-{int(s["num"])}"><span class="sommaire__n" aria-hidden="true">{int(s["num"])}</span>'
+            f'<span class="sommaire__ref">Dimanche {int(s["num"])} · <span class="nw">{html.escape(bname)} {int(s["num"])}</span></span>'
+            f'<span class="vh">\u00a0: </span><span class="sommaire__lib">{_esc_portal_inline(s["title"])}</span></a></li>'
             for s in b["sermons"]
         )
         sommaire_blocs_html.append(
             f'<li class="sommaire__bloc"><p class="sommaire__nom">'
-            f'<span class="sommaire__ch">{b["ch_label"]}</span><span class="vh">\u00a0: </span>'
-            f'<span class="sommaire__titre">{b["short_title"]}</span></p>'
+            f'<span class="sommaire__ch">{_esc_plain(b["ch_label"])}</span><span class="vh">\u00a0: </span>'
+            f'<span class="sommaire__titre">{_esc_plain(b["short_title"])}</span></p>'
             f'<ol role="list">{s_items}</ol></li>'
         )
     sommaire_nav_html = "".join(sommaire_blocs_html)
@@ -723,7 +825,7 @@ def render_portal_html(
 
     blocs_sections_html = []
     dialog_chapters_items = [
-        f'<li data-ev-dialog-item data-search="sommaire livre entier {html.escape(bname.lower())}">'
+        f'<li data-ev-dialog-item data-search="sommaire livre entier {html.escape(bname.lower(), quote=True)}">'
         f'<a class="ev-chapters__item" href="{sommaire_base}.html">'
         f'<span class="ev-chapters__num" aria-hidden="true">S</span>'
         f'<span class="ev-chapters__label">Sommaire · {html.escape(range_label)}</span></a></li>'
@@ -731,7 +833,7 @@ def render_portal_html(
     for b_idx, b in enumerate(blocks, start=1):
         cards_html = []
         for s in b["sermons"]:
-            snum = s["num"]
+            snum = int(s["num"])
             stitle_plain = _strip_tags(s["title"])
             ch_dir = f"{snum:0{pad}d}-{slug}-{snum}"
             ch_base = f"{ch_dir}/Recherche-MacArthur-{slug}-{snum}"
@@ -741,9 +843,10 @@ def render_portal_html(
                 for sec_id, sec_label in RESEARCH_SECTIONS
             )
             steps_html = "".join(
-                f'<li><span class="etape__num" aria-hidden="true">{st["num"]}</span>'
-                f'<span><span class="vh">{st["num"]} </span><span class="etape__nom">{st["name"]}</span> '
-                f'<span class="etape__ref">{st["ref"]}</span></span></li>'
+                f'<li><span class="etape__num" aria-hidden="true">{_esc_plain(st["num"])}</span>'
+                f'<span><span class="vh">{_esc_plain(st["num"])} </span>'
+                f'<span class="etape__nom">{_esc_plain(st["name"])}</span> '
+                f'<span class="etape__ref">{_esc_portal_inline(st["ref"])}</span></span></li>'
                 for st in s["steps"]
             )
             gty_details = ""
@@ -754,9 +857,9 @@ def render_portal_html(
                     else ""
                 )
                 gty_list = "".join(
-                    f'<li><span class="gty__code"><span class="nw">{g["code"]}</span></span> '
-                    f'<span><span class="gty__titre" lang="en">{g["title"]}</span> '
-                    f'<span class="gty__ref"><span class="nw">{g["ref"]}</span></span></span></li>'
+                    f'<li><span class="gty__code"><span class="nw">{_esc_plain(g["code"])}</span></span> '
+                    f'<span><span class="gty__titre" lang="en">{_esc_portal_inline(g["title"])}</span> '
+                    f'<span class="gty__ref"><span class="nw">{_esc_plain(g["ref"])}</span></span></span></li>'
                     for g in s["gty_sermons"]
                 )
                 gty_details = (
@@ -770,12 +873,13 @@ def render_portal_html(
             trans_html = ""
             if s.get("transition"):
                 tr = s["transition"]
+                next_num = int(tr["next_num"])
                 trans_html = (
                     f'<div class="transition">'
                     f'<p class="etiquette">Transition</p>'
-                    f'<p class="transition__texte">{tr["text"]}</p>'
-                    f'<p><a class="transition__lien" href="#sermon-{tr["next_num"]}">'
-                    f'Vers le dimanche {tr["next_num"]}\u00a0: {tr["next_title"]}'
+                    f'<p class="transition__texte">{_esc_portal_inline(tr["text"])}</p>'
+                    f'<p><a class="transition__lien" href="#sermon-{next_num}">'
+                    f'Vers le dimanche {next_num}\u00a0: {_esc_plain(tr["next_title"])}'
                     f'<span aria-hidden="true">\u00a0↓</span></a></p>'
                     f"</div>"
                 )
@@ -799,11 +903,11 @@ def render_portal_html(
                 f'<li class="sermon" id="sermon-{snum}" data-nav="sermon-{snum}" '
                 f'data-bloc="bloc-{b_idx}" data-search="{html.escape(search_tokens, quote=True)}" tabindex="-1">'
                 f'<span class="s-n" aria-hidden="true">{snum}</span>'
-                f'<h4 class="s-titre"><span class="s-kicker">Dimanche {snum} · <span class="nw">{bname} {snum}</span></span>'
-                f'<span class="vh">\u00a0: </span><a href="{ch_base}.html">{s["title"]}<span class="vh"> (recherche exégétique)</span></a></h4>'
-                f'<p class="s-gty">{s["gty_range"]}</p>'
+                f'<h4 class="s-titre"><span class="s-kicker">Dimanche {snum} · <span class="nw">{html.escape(bname)} {snum}</span></span>'
+                f'<span class="vh">\u00a0: </span><a href="{ch_base}.html">{_esc_portal_inline(s["title"])}<span class="vh"> (recherche exégétique)</span></a></h4>'
+                f'<p class="s-gty">{_esc_portal_inline(s["gty_range"])}</p>'
                 f'<p class="s-phrase"><span class="etiquette">Phrase à faire retenir</span> '
-                f'<span class="s-phrase__txt"><span class="q">«</span>\u00a0{s["phrase"]}\u00a0<span class="q">»</span></span></p>'
+                f'<span class="s-phrase__txt"><span class="q">«</span>\u00a0{_esc_plain(s["phrase"])}\u00a0<span class="q">»</span></span></p>'
                 f'<div class="s-docs">'
                 f'<a class="ev-btn ev-btn--primary" href="{ch_base}.html"><span>Lire la recherche<span class="vh"> du dimanche {snum}\u00a0: {html.escape(stitle_plain)}</span></span></a>'
                 f'<a class="ev-btn" href="{ch_base}.pdf" target="_blank" rel="noopener"><span><span class="vh">Recherche du dimanche {snum}\u00a0: {html.escape(stitle_plain)}, version </span>PDF</span></a>'
@@ -811,11 +915,11 @@ def render_portal_html(
                 f'<div class="corps">'
                 f'<div class="corps__col">'
                 f'<p class="etiquette">Verset clé</p>'
-                f'<figure class="verse"><blockquote><p class="verse__text"><span class="q">«</span>\u00a0{s["key_verse"]["text"]}\u00a0<span class="q">»</span></p></blockquote>'
-                f'<figcaption class="verse__ref"><span class="nw">{s["key_verse"]["ref"]}</span> · NEG79</figcaption></figure>'
+                f'<figure class="verse"><blockquote><p class="verse__text"><span class="q">«</span>\u00a0{_esc_portal_inline(s["key_verse"]["text"])}\u00a0<span class="q">»</span></p></blockquote>'
+                f'<figcaption class="verse__ref"><span class="nw">{_esc_plain(s["key_verse"]["ref"])}</span> · NEG79</figcaption></figure>'
                 f"</div>"
                 f'<div class="corps__col">'
-                f'<p class="etiquette">Idée centrale</p><p class="idee">{s["central_idea"]}</p>'
+                f'<p class="etiquette">Idée centrale</p><p class="idee">{_esc_portal_inline(s["central_idea"])}</p>'
                 f'<p class="etiquette">Étapes</p><ol class="etapes" role="list">{steps_html}</ol>'
                 f"</div></div>"
                 f'<div class="pied-fiche">'
@@ -833,14 +937,14 @@ def render_portal_html(
             )
         blocs_sections_html.append(
             f'<section class="bloc" id="bloc-{b_idx}" aria-labelledby="bloc-{b_idx}-titre" tabindex="-1">'
-            f'<h3 class="bloc__titre" id="bloc-{b_idx}-titre"><span class="bloc__ch">{b["ch_label"]}</span>'
-            f'<span class="vh">\u00a0: </span><span class="bloc__nom">{b["full_title"]}</span></h3>'
+            f'<h3 class="bloc__titre" id="bloc-{b_idx}-titre"><span class="bloc__ch">{_esc_plain(b["ch_label"])}</span>'
+            f'<span class="vh">\u00a0: </span><span class="bloc__nom">{_esc_plain(b["full_title"])}</span></h3>'
             f'<ol class="sermons" role="list">{"".join(cards_html)}</ol></section>'
         )
 
     rappel_html = "".join(
-        f'<li><a href="#sermon-{s["num"]}"><span class="rappel__n" aria-hidden="true">{s["num"]}</span>'
-        f'<span class="vh">Dimanche {s["num"]}\u00a0: </span><span class="rappel__t">{s["rappel_short"]}</span></a></li>'
+        f'<li><a href="#sermon-{int(s["num"])}"><span class="rappel__n" aria-hidden="true">{int(s["num"])}</span>'
+        f'<span class="vh">Dimanche {int(s["num"])}\u00a0: </span><span class="rappel__t">{_esc_plain(s["rappel_short"])}</span></a></li>'
         for s in all_sermons
     )
 
@@ -865,10 +969,10 @@ def render_portal_html(
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Étude {de_livre}{range_label}</title>
-<meta name="description" content="{html.escape(meta_description)}">
+<title>Étude {de_livre}{html.escape(range_label)}</title>
+<meta name="description" content="{html.escape(meta_description, quote=True)}">
 <meta name="author" content="André-Guy Bruneau">
-<meta name="color-scheme" content="dark">
+<meta name="color-scheme" content="dark light">
 <meta name="text-scale" content="scale">
 {ss_head}</head>
 <body{body_attr}>
@@ -876,7 +980,7 @@ def render_portal_html(
 
 <div class="ev-subbar" role="region" aria-label="Navigation du livre">
   <div class="ev-subbar__in">
-    <a class="ev-subbar__brand" href="#haut"><span class="nw">{range_label}</span><span class="vh">\u00a0: haut de la page</span></a>
+    <a class="ev-subbar__brand" href="#haut"><span class="nw">{html.escape(range_label)}</span><span class="vh">\u00a0: haut de la page</span></a>
     <nav aria-label="Sections du portail">
       <ul class="ev-subbar__links" role="list">
         <li><a href="#livre">Livre et plan</a></li>
@@ -894,11 +998,11 @@ def render_portal_html(
 
 <header class="tete" id="haut" data-nav="">
 {header_nav}  <div class="tete__cadre">
-    <p class="tete__kicker">Étude · <span class="nw">{range_label}</span></p>
+    <p class="tete__kicker">Étude · <span class="nw">{html.escape(range_label)}</span></p>
     <h1>{series_title}</h1>
     <figure class="tete__verset">
-      <blockquote><p><span class="q">«</span>\u00a0{spec["header_verse"]["text"]}\u00a0<span class="q">»</span></p></blockquote>
-      <figcaption><span class="nw">{spec["header_verse"]["ref"]}</span> · NEG79</figcaption>
+      <blockquote><p><span class="q">«</span>\u00a0{_esc_portal_inline(spec["header_verse"]["text"])}\u00a0<span class="q">»</span></p></blockquote>
+      <figcaption><span class="nw">{_esc_plain(spec["header_verse"]["ref"])}</span> · NEG79</figcaption>
     </figure>
     <p class="tete__serie"><span class="etiquette">Phrase de la série</span><span class="vh">\u00a0: </span><span class="tete__phrase">{series_phrase}</span></p>
     <p class="tete__meta">Recherche exégétique et plan de série · Perspective John MacArthur · <span class="nw">André-Guy Bruneau</span></p>
@@ -918,12 +1022,12 @@ def render_portal_html(
     </div>
     <div class="livre">
       <article class="carte" aria-labelledby="carte-recherche">
-        <p class="etiquette"><span class="nw">{range_label}</span><span class="carte__sep"> · </span><span class="carte__date nw">{research_date_fr}</span></p>
+        <p class="etiquette"><span class="nw">{html.escape(range_label)}</span><span class="carte__sep"> · </span><span class="carte__date nw">{research_date_fr}</span></p>
         <h3 id="carte-recherche">Recherche sur tout le livre</h3>
         <p class="carte__texte">{spec["book_card"]["summary_html"]}</p>
         <p class="carte__question">{spec["book_card"]["question_html"]}</p>
         <div class="actions">
-          <a class="ev-btn ev-btn--primary" href="{sommaire_base}.html"><span>Lire la recherche<span class="vh"> sur tout le livre, <span class="nw">{range_label}</span></span></span></a>
+          <a class="ev-btn ev-btn--primary" href="{sommaire_base}.html"><span>Lire la recherche<span class="vh"> sur tout le livre, <span class="nw">{html.escape(range_label)}</span></span></span></a>
           <a class="ev-btn" href="{sommaire_base}.pdf" target="_blank" rel="noopener"><span><span class="vh">Recherche sur tout le livre, version </span>PDF</span></a>
         </div>
         <p class="etiquette">Sections de la recherche</p>
@@ -931,7 +1035,7 @@ def render_portal_html(
       </article>
       <article class="carte" aria-labelledby="carte-plan">
         <p class="etiquette">Plan de série<span class="carte__sep"> · </span><span class="carte__date nw">{date_fr}</span></p>
-        <h3 id="carte-plan">{spec["plan_card"]["heading"]}</h3>
+        <h3 id="carte-plan">{_esc_plain(spec["plan_card"]["heading"])}</h3>
         <p class="carte__texte">{spec["plan_card"]["summary_html"]}</p>
         <p class="carte__duree"><span class="etiquette">Durée visée</span><span class="vh">\u00a0: </span>{duree}</p>
         <p class="etiquette">Pour chaque sermon</p>
@@ -943,7 +1047,7 @@ def render_portal_html(
     </div>
     <section class="mouvements" aria-labelledby="mouvements-titre">
       <div class="mouvements__tete">
-        <h3 id="mouvements-titre">{spec["movements_heading"]}</h3>
+        <h3 id="mouvements-titre">{_esc_plain(spec["movements_heading"])}</h3>
         <a class="mouvements__lien" href="{sommaire_base}.html#structure">Structure et grammaire<span class="vh"> (recherche sur tout le livre)</span>\u00a0<span aria-hidden="true">→</span></a>
       </div>
       <ol class="mv" role="list">{mv_items}</ol>
@@ -955,7 +1059,7 @@ def render_portal_html(
   <section class="sec" id="sermons" aria-labelledby="sermons-titre" data-nav="sermons" tabindex="-1">
     <div class="sec-tete">
       <p class="kicker">Plan de série</p>
-      <h2 id="sermons-titre">{spec["sermons_section"]["heading"]}</h2>
+      <h2 id="sermons-titre">{_esc_plain(spec["sermons_section"]["heading"])}</h2>
     </div>
     <p class="lead">{spec["sermons_section"]["lead_html"]}</p>
     <p class="question">{spec["sermons_section"]["question_html"]}</p>
@@ -978,7 +1082,7 @@ def render_portal_html(
   <section class="sec conclusion" id="conclusion" aria-labelledby="conclusion-titre" data-nav="conclusion" tabindex="-1">
     <div class="sec-tete">
       <p class="kicker">Conclusion de la série</p>
-      <h2 id="conclusion-titre">{spec["conclusion"]["heading"]}</h2>
+      <h2 id="conclusion-titre">{_esc_plain(spec["conclusion"]["heading"])}</h2>
     </div>
     <ol class="rappel" role="list">{rappel_html}</ol>
     <div class="ev-divider" aria-hidden="true"><span>◆</span></div>
@@ -987,8 +1091,8 @@ def render_portal_html(
     <div class="benediction">
       <p class="etiquette">Bénédiction</p>
       <figure class="verse">
-        <blockquote><p class="verse__text"><span class="q">«</span>\u00a0{spec["conclusion"]["benediction"]["text"]}\u00a0<span class="q">»</span></p></blockquote>
-        <figcaption class="verse__ref"><span class="nw">{spec["conclusion"]["benediction"]["ref"]}</span> · NEG79</figcaption>
+        <blockquote><p class="verse__text"><span class="q">«</span>\u00a0{_esc_portal_inline(spec["conclusion"]["benediction"]["text"])}\u00a0<span class="q">»</span></p></blockquote>
+        <figcaption class="verse__ref"><span class="nw">{_esc_plain(spec["conclusion"]["benediction"]["ref"])}</span> · NEG79</figcaption>
       </figure>
     </div>
   </section>
@@ -1010,6 +1114,8 @@ def render_portal_html(
   <p class="pied__nom">André-Guy Bruneau</p>
   <p>{pied_meta_html}</p>
   <p>Citations bibliques\u00a0: Nouvelle Édition de Genève <span class="nw">1979 (NEG79)</span></p>
+  <p class="footer__ia">{html.escape(evangile_common.FOOTER_IA_TEXT)}</p>
+  <p>{evangile_common.footer_license_html("../../LICENSE")}</p>
 {accueil_pied}  <p class="pied__sdg" lang="la">Soli Deo Gloria</p>
 </footer>
 {ss_script}</body>
@@ -1027,8 +1133,7 @@ def cmd_portal(args: argparse.Namespace) -> None:
         accueil_libelle=getattr(args, "accueil_libelle", "Évangile"),
     )
     out_path = Path(args.output)
-    out_path.parent.mkdir(parents=True, exist_ok=True)
-    out_path.write_text(out_html, encoding="utf-8")
+    evangile_common.atomic_write_text(out_path, out_html)
     print(f"Succès! Portail HTML écrit dans : {out_path} ({out_path.stat().st_size} octets)")
 
 
@@ -1048,7 +1153,7 @@ def cmd_build_portals(args: argparse.Namespace) -> None:
         spec = json.loads(spec_path.read_text(encoding="utf-8"))
         out_html = render_portal_html(spec, accueil_href=accueil_href, accueil_libelle=accueil_libelle)
         out_path = ev_dir / nav_evangile.book_ev_dir(nt_book) / "index.html"
-        out_path.write_text(out_html, encoding="utf-8")
+        evangile_common.atomic_write_text(out_path, out_html)
         count += 1
         total_bytes += len(out_html.encode("utf-8"))
 
@@ -1058,271 +1163,440 @@ def cmd_build_portals(args: argparse.Namespace) -> None:
     )
 
 
-def _require_match(pattern: str, text: str, label: str, book_name: str) -> re.Match[str]:
-    m = re.search(pattern, text, re.S)
-    if not m:
+# --- Analyseur DOM minimal sur html.parser (stdlib) pour extract_portal_spec et verify ---
+
+_VOID_TAGS: frozenset[str] = frozenset(
+    {"area", "base", "br", "col", "embed", "hr", "img", "input", "link", "meta", "param", "source", "track", "wbr"}
+)
+
+
+class _DomNode:
+    """Nœud léger construit par html.parser conservant le balisage interne exact."""
+
+    __slots__ = ("tag", "attrs", "raw_start", "children", "void")
+
+    def __init__(self, tag: str, attrs: dict[str, str], raw_start: str = "", void: bool = False) -> None:
+        self.tag = tag
+        self.attrs = attrs
+        self.raw_start = raw_start
+        self.children: list[_DomNode | str] = []
+        self.void = void
+
+    def classes(self) -> set[str]:
+        return set(self.attrs.get("class", "").split())
+
+    def has_class(self, cls: str) -> bool:
+        return cls in self.classes()
+
+    def matches(
+        self,
+        tag: str | None = None,
+        cls: str | None = None,
+        id_: str | None = None,
+        attrs: dict[str, str] | None = None,
+    ) -> bool:
+        if tag is not None and self.tag != tag:
+            return False
+        if cls is not None and not self.has_class(cls):
+            return False
+        if id_ is not None and self.attrs.get("id") != id_:
+            return False
+        if attrs:
+            for k, v in attrs.items():
+                if self.attrs.get(k) != v:
+                    return False
+        return True
+
+    def find_all(
+        self,
+        tag: str | None = None,
+        cls: str | None = None,
+        id_: str | None = None,
+        attrs: dict[str, str] | None = None,
+        direct_only: bool = False,
+    ) -> list[_DomNode]:
+        out: list[_DomNode] = []
+        for ch in self.children:
+            if isinstance(ch, _DomNode):
+                if ch.matches(tag=tag, cls=cls, id_=id_, attrs=attrs):
+                    out.append(ch)
+                if not direct_only:
+                    out.extend(ch.find_all(tag=tag, cls=cls, id_=id_, attrs=attrs))
+        return out
+
+    def find(
+        self,
+        tag: str | None = None,
+        cls: str | None = None,
+        id_: str | None = None,
+        attrs: dict[str, str] | None = None,
+        direct_only: bool = False,
+    ) -> _DomNode | None:
+        for ch in self.children:
+            if isinstance(ch, _DomNode):
+                if ch.matches(tag=tag, cls=cls, id_=id_, attrs=attrs):
+                    return ch
+                if not direct_only:
+                    hit = ch.find(tag=tag, cls=cls, id_=id_, attrs=attrs)
+                    if hit is not None:
+                        return hit
+        return None
+
+    def outer_html(self) -> str:
+        if self.void:
+            return self.raw_start
+        return f"{self.raw_start}{self.inner_html()}</{self.tag}>"
+
+    def inner_html(self, *, skip_classes: frozenset[str] = frozenset(), skip_aria_hidden: bool = False) -> str:
+        parts: list[str] = []
+        for ch in self.children:
+            if isinstance(ch, str):
+                parts.append(ch)
+            else:
+                if skip_classes and (ch.classes() & skip_classes):
+                    continue
+                if skip_aria_hidden and ch.attrs.get("aria-hidden") == "true":
+                    continue
+                parts.append(ch.outer_html())
+        return "".join(parts)
+
+    def inner_inline_unescaped(
+        self, *, skip_classes: frozenset[str] = frozenset(), skip_aria_hidden: bool = False
+    ) -> str:
+        """Reconstruit le contenu inline en déséchappant les nœuds texte (round-trip &amp; -> &)."""
+        parts: list[str] = []
+        for ch in self.children:
+            if isinstance(ch, str):
+                parts.append(html.unescape(ch))
+            else:
+                if skip_classes and (ch.classes() & skip_classes):
+                    continue
+                if skip_aria_hidden and ch.attrs.get("aria-hidden") == "true":
+                    continue
+                if ch.void:
+                    parts.append(ch.raw_start)
+                else:
+                    parts.append(f"{ch.raw_start}{ch.inner_inline_unescaped()}</{ch.tag}>")
+        return "".join(parts)
+
+    def plain_text(self, *, skip_classes: frozenset[str] = frozenset()) -> str:
+        parts: list[str] = []
+        for ch in self.children:
+            if isinstance(ch, str):
+                parts.append(html.unescape(ch))
+            else:
+                if skip_classes and (ch.classes() & skip_classes):
+                    continue
+                parts.append(ch.plain_text(skip_classes=skip_classes))
+        return "".join(parts)
+
+
+class _DomBuilder(HTMLParser):
+    """Parseur HTML stdlib bâtissant un arbre _DomNode sans altérer les entités brutes."""
+
+    def __init__(self) -> None:
+        super().__init__(convert_charrefs=False)
+        self.root = _DomNode("#document", {})
+        self.stack: list[_DomNode] = [self.root]
+
+    def handle_starttag(self, tag: str, attrs: list[tuple[str, str | None]]) -> None:
+        t = tag.lower()
+        attr_map = {k.lower(): html.unescape(v or "") for k, v in attrs}
+        raw_start = self.get_starttag_text() or f"<{tag}>"
+        is_void = t in _VOID_TAGS
+        node = _DomNode(t, attr_map, raw_start=raw_start, void=is_void)
+        self.stack[-1].children.append(node)
+        if not is_void:
+            self.stack.append(node)
+
+    def handle_startendtag(self, tag: str, attrs: list[tuple[str, str | None]]) -> None:
+        t = tag.lower()
+        attr_map = {k.lower(): html.unescape(v or "") for k, v in attrs}
+        raw_start = self.get_starttag_text() or f"<{tag}/>"
+        node = _DomNode(t, attr_map, raw_start=raw_start, void=True)
+        self.stack[-1].children.append(node)
+
+    def handle_endtag(self, tag: str) -> None:
+        t = tag.lower()
+        for idx in range(len(self.stack) - 1, 0, -1):
+            if self.stack[idx].tag == t:
+                del self.stack[idx:]
+                return
+
+    def handle_data(self, data: str) -> None:
+        self.stack[-1].children.append(data)
+
+    def handle_entityref(self, name: str) -> None:
+        self.stack[-1].children.append(f"&{name};")
+
+    def handle_charref(self, name: str) -> None:
+        self.stack[-1].children.append(f"&#{name};")
+
+
+def _parse_dom(html_text: str) -> _DomNode:
+    builder = _DomBuilder()
+    builder.feed(html_text)
+    builder.close()
+    return builder.root
+
+
+def _require_node(node: _DomNode | None, label: str, book_name: str) -> _DomNode:
+    if node is None:
         raise ValueError(f"[{book_name}] Champ introuvable lors de l'extraction du portail : {label}")
-    return m
+    return node
 
 
-def _extract_sermon_blocks(bloc_body: str, book_name: str) -> list[tuple[int, str]]:
-    """Découpe proprement les <li class="sermon" id="sermon-N"> dans une section .bloc."""
-    starts = list(re.finditer(r'<li class="sermon" id="sermon-(\d+)"[^>]*>', bloc_body))
-    if not starts:
-        raise ValueError(f"[{book_name}] Aucun sermon trouvé dans un bloc du portail")
-    end_ol = bloc_body.rfind("</ol>")
-    if end_ol == -1:
-        end_ol = len(bloc_body)
-    out: list[tuple[int, str]] = []
-    for idx, m in enumerate(starts):
-        snum = int(m.group(1))
-        seg_start = m.end()
-        seg_end = starts[idx + 1].start() if idx + 1 < len(starts) else end_ol
-        seg = bloc_body[seg_start:seg_end]
-        # Retirer la balise fermante </li> du sermon en fin de segment
-        seg = re.sub(r"</li>\s*$", "", seg.rstrip())
-        out.append((snum, seg))
-    return out
+def _extract_quoted_inline(node: _DomNode) -> str:
+    """Extrait le contenu entre <span class="q">«</span>\\u00a0...\\u00a0<span class="q">»</span>."""
+    raw = node.inner_inline_unescaped(skip_classes=frozenset({"q"}))
+    return raw.strip("\u00a0")
+
+
+def _extract_verse_figure(fig: _DomNode, label: str, book_name: str) -> dict[str, str]:
+    bq = _require_node(fig.find(tag="blockquote"), f"{label}.blockquote", book_name)
+    p = _require_node(bq.find(tag="p"), f"{label}.p", book_name)
+    fc = _require_node(fig.find(tag="figcaption"), f"{label}.figcaption", book_name)
+    nw = _require_node(fc.find(tag="span", cls="nw"), f"{label}.ref", book_name)
+    return {
+        "text": _extract_quoted_inline(p),
+        "ref": nw.plain_text().strip(),
+    }
 
 
 def extract_portal_spec(html_text: str, book: dict[str, Any]) -> dict[str, Any]:
-    """Extrait sans perte la spécification JSON complète depuis un portail <Livre>/index.html."""
-    text = html_text.replace("\r\n", "\n")
+    """Extrait sans perte la spécification JSON complète depuis un portail <Livre>/index.html via html.parser."""
+    text = html_text.replace("\r\n", "\n").replace("\r", "\n")
+    dom = _parse_dom(text)
     bname = book["name"]
     n_chapters = book["chapters"]
     range_suffix = f"1-{n_chapters}" if n_chapters > 1 else "1"
     range_label = f"{bname} {range_suffix}"
     de_livre = preposition_de(bname)
 
-    meta_desc = html.unescape(
-        _require_match(r'<meta name="description" content="([^"]*)"', text, "meta_description", bname).group(1)
+    meta_node = _require_node(
+        dom.find(tag="meta", attrs={"name": "description"}), "meta_description", bname
     )
-    series_title = _require_match(r"<h1>(.*?)</h1>", text, "series_title", bname).group(1).strip()
-    series_phrase = _require_match(
-        r'<span class="tete__phrase">(.*?)</span>', text, "series_phrase", bname
-    ).group(1).strip()
+    meta_desc = meta_node.attrs.get("content", "")
 
-    hv_m = _require_match(
-        r'<figure class="tete__verset">\s*<blockquote><p><span class="q">«</span>\u00a0(.*?)\u00a0<span class="q">»</span></p></blockquote>\s*'
-        r'<figcaption><span class="nw">(.*?)</span> · NEG79</figcaption>\s*</figure>',
-        text,
-        "header_verse",
-        bname,
+    header = _require_node(dom.find(tag="header", cls="tete"), "header.tete", bname)
+    series_title = _require_node(header.find(tag="h1"), "series_title", bname).plain_text().strip()
+    series_phrase = (
+        _require_node(header.find(tag="span", cls="tete__phrase"), "series_phrase", bname)
+        .plain_text()
+        .strip()
     )
-    header_verse = {"text": hv_m.group(1), "ref": hv_m.group(2)}
+    hv_fig = _require_node(header.find(tag="figure", cls="tete__verset"), "header_verse", bname)
+    header_verse = _extract_verse_figure(hv_fig, "header_verse", bname)
 
     # Carte « Recherche sur tout le livre »
-    rc_art = _require_match(
-        r'<article class="carte" aria-labelledby="carte-recherche">(.*?)</article>',
-        text,
+    rc_art = _require_node(
+        dom.find(tag="article", cls="carte", attrs={"aria-labelledby": "carte-recherche"}),
         "book_card",
         bname,
-    ).group(1)
-    research_date_fr = _require_match(
-        r'<span class="carte__date nw">([^<]+)</span>', rc_art, "research_date_fr", bname
-    ).group(1).strip()
+    )
+    research_date_fr = (
+        _require_node(rc_art.find(tag="span", cls="carte__date"), "research_date_fr", bname)
+        .plain_text()
+        .strip()
+    )
     book_card = {
-        "summary_html": _require_match(
-            r'<p class="carte__texte">(.*?)</p>', rc_art, "book_card.summary_html", bname
-        ).group(1).strip(),
-        "question_html": _require_match(
-            r'<p class="carte__question">(.*?)</p>', rc_art, "book_card.question_html", bname
-        ).group(1).strip(),
+        "summary_html": _require_node(
+            rc_art.find(tag="p", cls="carte__texte"), "book_card.summary_html", bname
+        ).inner_html().strip(),
+        "question_html": _require_node(
+            rc_art.find(tag="p", cls="carte__question"), "book_card.question_html", bname
+        ).inner_html().strip(),
     }
 
     # Carte « Plan de série »
-    pc_art = _require_match(
-        r'<article class="carte" aria-labelledby="carte-plan">(.*?)</article>',
-        text,
+    pc_art = _require_node(
+        dom.find(tag="article", cls="carte", attrs={"aria-labelledby": "carte-plan"}),
         "plan_card",
         bname,
-    ).group(1)
-    date_fr = _require_match(
-        r'<span class="carte__date nw">([^<]+)</span>', pc_art, "date_fr", bname
-    ).group(1).strip()
+    )
+    date_fr = (
+        _require_node(pc_art.find(tag="span", cls="carte__date"), "date_fr", bname)
+        .plain_text()
+        .strip()
+    )
     plan_card = {
-        "heading": _require_match(
-            r'<h3 id="carte-plan">(.*?)</h3>', pc_art, "plan_card.heading", bname
-        ).group(1).strip(),
-        "summary_html": _require_match(
-            r'<p class="carte__texte">(.*?)</p>', pc_art, "plan_card.summary_html", bname
-        ).group(1).strip(),
+        "heading": _require_node(
+            pc_art.find(tag="h3", id_="carte-plan"), "plan_card.heading", bname
+        ).plain_text().strip(),
+        "summary_html": _require_node(
+            pc_art.find(tag="p", cls="carte__texte"), "plan_card.summary_html", bname
+        ).inner_html().strip(),
     }
-    duree_html = _require_match(
-        r'<p class="carte__duree"><span class="etiquette">Durée visée</span><span class="vh">\u00a0: </span>(.*?)</p>',
-        pc_art,
-        "duree_html",
-        bname,
-    ).group(1).strip()
+    duree_p = _require_node(pc_art.find(tag="p", cls="carte__duree"), "duree_html", bname)
+    duree_html = duree_p.inner_html(skip_classes=frozenset({"etiquette", "vh"})).strip()
 
     # Mouvements
-    mv_sec = _require_match(
-        r'<section class="mouvements"[^>]*>(.*?)</section>', text, "mouvements", bname
-    ).group(1)
-    movements_heading = _require_match(
-        r'<h3 id="mouvements-titre">(.*?)</h3>', mv_sec, "movements_heading", bname
-    ).group(1).strip()
-    movements = [
-        {"ref": m.group(1), "label": m.group(2)}
-        for m in re.finditer(
-            r'<li><span class="mv__ref"><span class="nw">(.*?)</span></span> <span class="mv__lib">(.*?)</span></li>',
-            mv_sec,
-            re.S,
+    mv_sec = _require_node(dom.find(tag="section", cls="mouvements"), "mouvements", bname)
+    movements_heading = (
+        _require_node(mv_sec.find(tag="h3", id_="mouvements-titre"), "movements_heading", bname)
+        .plain_text()
+        .strip()
+    )
+    mv_ol = _require_node(mv_sec.find(tag="ol", cls="mv"), "movements.ol", bname)
+    movements: list[dict[str, str]] = []
+    for li in mv_ol.find_all(tag="li", direct_only=True):
+        mv_ref_span = _require_node(li.find(tag="span", cls="mv__ref"), "movements.ref", bname)
+        mv_lib_span = _require_node(li.find(tag="span", cls="mv__lib"), "movements.label", bname)
+        movements.append(
+            {
+                "ref": mv_ref_span.plain_text().strip(),
+                "label": mv_lib_span.inner_inline_unescaped().strip(),
+            }
         )
-    ]
     if not movements:
         raise ValueError(f"[{bname}] Liste movements vide")
 
-    # Section sermons (en-tête jusqu'au sommaire inclus, compatible ancien et nouveau gabarit)
-    serm_head = _require_match(
-        r'<section class="sec" id="sermons"[^>]*>(.*?<nav class="sommaire-nav"[^>]*>.*?</nav>)',
-        text,
-        "sermons_section",
-        bname,
-    ).group(1)
+    # Section sermons
+    serm_sec = _require_node(dom.find(tag="section", id_="sermons"), "sermons_section", bname)
     sermons_section = {
-        "heading": _require_match(
-            r'<h2 id="sermons-titre">(.*?)</h2>', serm_head, "sermons_section.heading", bname
-        ).group(1).strip(),
-        "lead_html": _require_match(
-            r'<p class="lead">(.*?)</p>', serm_head, "sermons_section.lead_html", bname
-        ).group(1).strip(),
-        "question_html": _require_match(
-            r'<p class="question">(.*?)</p>', serm_head, "sermons_section.question_html", bname
-        ).group(1).strip(),
+        "heading": _require_node(
+            serm_sec.find(tag="h2", id_="sermons-titre"), "sermons_section.heading", bname
+        ).plain_text().strip(),
+        "lead_html": _require_node(
+            serm_sec.find(tag="p", cls="lead"), "sermons_section.lead_html", bname
+        ).inner_html().strip(),
+        "question_html": _require_node(
+            serm_sec.find(tag="p", cls="question"), "sermons_section.question_html", bname
+        ).inner_html().strip(),
     }
 
     # Sommaire (titres courts des blocs)
-    som_blocks = [
-        (m.group(1), m.group(2))
-        for m in re.finditer(
-            r'<li class="sommaire__bloc"><p class="sommaire__nom">'
-            r'<span class="sommaire__ch">(.*?)</span><span class="vh">\u00a0: </span>'
-            r'<span class="sommaire__titre">(.*?)</span></p>',
-            serm_head,
-            re.S,
-        )
-    ]
+    som_nav = _require_node(serm_sec.find(tag="nav", cls="sommaire-nav"), "sommaire-nav", bname)
+    som_blocks: list[tuple[str, str]] = []
+    for li in som_nav.find_all(tag="li", cls="sommaire__bloc"):
+        s_ch = _require_node(li.find(tag="span", cls="sommaire__ch"), "sommaire__ch", bname)
+        s_tit = _require_node(li.find(tag="span", cls="sommaire__titre"), "sommaire__titre", bname)
+        som_blocks.append((s_ch.plain_text().strip(), s_tit.plain_text().strip()))
 
-    # Rappel dans la conclusion (rappel_short par numéro de sermon)
+    # Conclusion & rappel
+    concl_sec = _require_node(dom.find(tag="section", id_="conclusion"), "conclusion", bname)
+    rappel_ol = _require_node(concl_sec.find(tag="ol", cls="rappel"), "conclusion.rappel", bname)
     rappel_map: dict[int, str] = {}
-    for rm in re.finditer(
-        r'<li><a href="#sermon-(\d+)"><span class="rappel__n" aria-hidden="true">\d+</span>'
-        r'<span class="vh">[^<]*</span><span class="rappel__t">(.*?)</span></a></li>',
-        text,
-        re.S,
-    ):
-        rappel_map[int(rm.group(1))] = rm.group(2)
+    for li in rappel_ol.find_all(tag="li", direct_only=True):
+        a = _require_node(li.find(tag="a"), "rappel.a", bname)
+        m_href = re.fullmatch(r"#sermon-(\d+)", a.attrs.get("href", ""))
+        if not m_href:
+            raise ValueError(f"[{bname}] Lien rappel inattendu : {a.attrs.get('href')!r}")
+        rt = _require_node(a.find(tag="span", cls="rappel__t"), "rappel__t", bname)
+        rappel_map[int(m_href.group(1))] = rt.plain_text().strip()
 
     # Blocs et sermons
-    bloc_matches = list(
-        re.finditer(
-            r'<section class="bloc" id="bloc-(\d+)"[^>]*>'
-            r'\s*<h3 class="bloc__titre"[^>]*><span class="bloc__ch">(.*?)</span>'
-            r'<span class="vh">\u00a0: </span><span class="bloc__nom">(.*?)</span></h3>(.*?)</section>',
-            text,
-            re.S,
-        )
-    )
-    if not bloc_matches:
+    bloc_nodes = serm_sec.find_all(tag="section", cls="bloc")
+    if not bloc_nodes:
         raise ValueError(f"[{bname}] Aucun bloc structurel trouvé")
-    if len(bloc_matches) != len(som_blocks):
+    if len(bloc_nodes) != len(som_blocks):
         raise ValueError(
-            f"[{bname}] Décalage blocs ({len(bloc_matches)}) vs sommaire ({len(som_blocks)})"
+            f"[{bname}] Décalage blocs ({len(bloc_nodes)}) vs sommaire ({len(som_blocks)})"
         )
 
     blocks: list[dict[str, Any]] = []
     seen_nums: list[int] = []
-    for idx, bm in enumerate(bloc_matches):
+    for idx, bloc_node in enumerate(bloc_nodes):
         som_ch, short_title = som_blocks[idx]
-        ch_label = bm.group(2)
-        full_title = bm.group(3)
-        bloc_body = bm.group(4)
+        h3 = _require_node(bloc_node.find(tag="h3", cls="bloc__titre"), f"bloc-{idx + 1}.h3", bname)
+        ch_label = _require_node(h3.find(tag="span", cls="bloc__ch"), "bloc__ch", bname).plain_text().strip()
+        full_title = _require_node(h3.find(tag="span", cls="bloc__nom"), "bloc__nom", bname).plain_text().strip()
+
+        sermons_ol = _require_node(bloc_node.find(tag="ol", cls="sermons"), f"bloc-{idx + 1}.sermons", bname)
+        sermon_lis = sermons_ol.find_all(tag="li", cls="sermon", direct_only=True)
+        if not sermon_lis:
+            raise ValueError(f"[{bname}] Aucun sermon trouvé dans le bloc {idx + 1}")
 
         sermons_list: list[dict[str, Any]] = []
-        for snum, seg in _extract_sermon_blocks(bloc_body, bname):
+        for s_li in sermon_lis:
+            m_sid = re.fullmatch(r"sermon-(\d+)", s_li.attrs.get("id", ""))
+            if not m_sid:
+                raise ValueError(f"[{bname}] Attribut id de sermon invalide : {s_li.attrs.get('id')!r}")
+            snum = int(m_sid.group(1))
             seen_nums.append(snum)
-            stitle = _require_match(
-                r'<h4 class="s-titre">.*?<a href="[^"]+">(.*?)<span class="vh"> \(recherche exégétique\)</span></a></h4>',
-                seg,
-                f"sermon-{snum}.title",
-                bname,
-            ).group(1)
-            gty_range = _require_match(
-                r'<p class="s-gty">(.*?)</p>', seg, f"sermon-{snum}.gty_range", bname
-            ).group(1)
-            phrase = _require_match(
-                r'<span class="s-phrase__txt"><span class="q">«</span>\u00a0(.*?)\u00a0<span class="q">»</span></span>',
-                seg,
-                f"sermon-{snum}.phrase",
-                bname,
-            ).group(1)
-            kv_m = _require_match(
-                r'<figure class="(?:verset|verse)">\s*<blockquote><p[^>]*><span class="q">«</span>\u00a0(.*?)\u00a0<span class="q">»</span></p></blockquote>\s*'
-                r'<figcaption[^>]*><span class="nw">(.*?)</span> · NEG79</figcaption>\s*</figure>',
-                seg,
+
+            h4 = _require_node(s_li.find(tag="h4", cls="s-titre"), f"sermon-{snum}.h4", bname)
+            a_title = _require_node(h4.find(tag="a"), f"sermon-{snum}.title", bname)
+            stitle = a_title.inner_inline_unescaped(skip_classes=frozenset({"vh"})).strip()
+
+            gty_range = _require_node(
+                s_li.find(tag="p", cls="s-gty"), f"sermon-{snum}.gty_range", bname
+            ).inner_inline_unescaped().strip()
+
+            phrase_span = _require_node(
+                s_li.find(tag="span", cls="s-phrase__txt"), f"sermon-{snum}.phrase", bname
+            )
+            phrase = phrase_span.plain_text(skip_classes=frozenset({"q"})).strip("\u00a0")
+
+            kv_fig = s_li.find(tag="figure", cls="verse") or s_li.find(tag="figure", cls="verset")
+            key_verse = _extract_verse_figure(
+                _require_node(kv_fig, f"sermon-{snum}.key_verse", bname),
                 f"sermon-{snum}.key_verse",
                 bname,
             )
-            central_idea = _require_match(
-                r'<p class="idee">(.*?)</p>', seg, f"sermon-{snum}.central_idea", bname
-            ).group(1)
 
-            etapes_m = _require_match(
-                r'<ol class="etapes"[^>]*>(.*?)</ol>', seg, f"sermon-{snum}.steps", bname
-            ).group(1)
-            steps = [
-                {"num": sm.group(1), "name": sm.group(2), "ref": sm.group(3)}
-                for sm in re.finditer(
-                    r'<li><span class="etape__num" aria-hidden="true">(.*?)</span>'
-                    r'<span><span class="vh">.*?</span><span class="etape__nom">(.*?)</span> '
-                    r'<span class="etape__ref">(.*?)</span></span></li>',
-                    etapes_m,
-                    re.S,
+            central_idea = _require_node(
+                s_li.find(tag="p", cls="idee"), f"sermon-{snum}.central_idea", bname
+            ).inner_inline_unescaped().strip()
+
+            etapes_ol = _require_node(s_li.find(tag="ol", cls="etapes"), f"sermon-{snum}.steps", bname)
+            steps: list[dict[str, str]] = []
+            for st_li in etapes_ol.find_all(tag="li", direct_only=True):
+                st_num = _require_node(st_li.find(tag="span", cls="etape__num"), "etape__num", bname)
+                st_nom = _require_node(st_li.find(tag="span", cls="etape__nom"), "etape__nom", bname)
+                st_ref = _require_node(st_li.find(tag="span", cls="etape__ref"), "etape__ref", bname)
+                steps.append(
+                    {
+                        "num": st_num.plain_text().strip(),
+                        "name": st_nom.plain_text().strip(),
+                        "ref": st_ref.inner_inline_unescaped().strip(),
+                    }
                 )
-            ]
             if not steps:
                 raise ValueError(f"[{bname}] Sermon {snum} : aucune étape extraite")
 
-            gty_note_html = ""
-            gty_note_m = re.search(r'<p class="repli__note">(.*?)</p>', seg, re.S)
-            if gty_note_m:
-                gty_note_html = gty_note_m.group(1).strip()
+            gty_note_node = s_li.find(tag="p", cls="repli__note")
+            gty_note_html = gty_note_node.inner_html().strip() if gty_note_node is not None else ""
 
             gty_sermons: list[dict[str, str]] = []
-            gty_ul = re.search(r'<ul class="gty"[^>]*>(.*?)</ul>', seg, re.S)
-            if gty_ul:
-                gty_sermons = [
-                    {"code": gm.group(1), "title": gm.group(2), "ref": gm.group(3)}
-                    for gm in re.finditer(
-                        r'<li><span class="gty__code"><span class="nw">(.*?)</span></span> '
-                        r'<span><span class="gty__titre" lang="en">(.*?)</span> '
-                        r'<span class="gty__ref"><span class="nw">(.*?)</span></span></span></li>',
-                        gty_ul.group(1),
-                        re.S,
+            gty_ul = s_li.find(tag="ul", cls="gty")
+            if gty_ul is not None:
+                for g_li in gty_ul.find_all(tag="li", direct_only=True):
+                    g_code = _require_node(g_li.find(tag="span", cls="gty__code"), "gty__code", bname)
+                    g_tit = _require_node(g_li.find(tag="span", cls="gty__titre"), "gty__titre", bname)
+                    g_ref = _require_node(g_li.find(tag="span", cls="gty__ref"), "gty__ref", bname)
+                    gty_sermons.append(
+                        {
+                            "code": g_code.plain_text().strip(),
+                            "title": g_tit.inner_inline_unescaped().strip(),
+                            "ref": g_ref.plain_text().strip(),
+                        }
                     )
-                ]
 
             transition: dict[str, Any] | None = None
-            tr_div = re.search(r'<div class="transition">(.*?)</div>', seg, re.S)
-            if tr_div:
-                tr_body = tr_div.group(1)
-                tr_text = _require_match(
-                    r'<p class="transition__texte">(.*?)</p>',
-                    tr_body,
+            tr_div = s_li.find(tag="div", cls="transition")
+            if tr_div is not None:
+                tr_text = _require_node(
+                    tr_div.find(tag="p", cls="transition__texte"),
                     f"sermon-{snum}.transition.text",
                     bname,
-                ).group(1)
-                tr_link = _require_match(
-                    r'<a class="transition__lien" href="#sermon-(\d+)">Vers le dimanche \d+\u00a0: (.*?)<span aria-hidden="true">\u00a0↓</span></a>',
-                    tr_body,
+                ).inner_inline_unescaped().strip()
+                tr_a = _require_node(
+                    tr_div.find(tag="a", cls="transition__lien"),
                     f"sermon-{snum}.transition.link",
                     bname,
                 )
+                m_tn = re.fullmatch(r"#sermon-(\d+)", tr_a.attrs.get("href", ""))
+                if not m_tn:
+                    raise ValueError(f"[{bname}] Sermon {snum} : lien transition invalide")
+                tr_label = html.unescape(tr_a.inner_html(skip_aria_hidden=True)).strip()
+                m_tt = re.match(r"Vers le dimanche \d+\u00a0:\s*(.*)$", tr_label)
+                if not m_tt:
+                    raise ValueError(f"[{bname}] Sermon {snum} : libellé transition inattendu : {tr_label!r}")
                 transition = {
                     "text": tr_text,
-                    "next_num": int(tr_link.group(1)),
-                    "next_title": tr_link.group(2),
+                    "next_num": int(m_tn.group(1)),
+                    "next_title": m_tt.group(1),
                 }
 
             if snum not in rappel_map:
@@ -1333,7 +1607,7 @@ def extract_portal_spec(html_text: str, book: dict[str, Any]) -> dict[str, Any]:
                 "title": stitle,
                 "gty_range": gty_range,
                 "phrase": phrase,
-                "key_verse": {"text": kv_m.group(1), "ref": kv_m.group(2)},
+                "key_verse": key_verse,
                 "central_idea": central_idea,
                 "steps": steps,
             }
@@ -1358,35 +1632,30 @@ def extract_portal_spec(html_text: str, book: dict[str, Any]) -> dict[str, Any]:
     if seen_nums != expected_nums:
         raise ValueError(f"[{bname}] Numéros de sermons extraits {seen_nums} != {expected_nums}")
 
-    # Conclusion & bénédiction
-    concl_sec = _require_match(
-        r'<section class="sec conclusion"[^>]*>(.*?)</section>', text, "conclusion", bname
-    ).group(1)
-    concl_heading = _require_match(
-        r'<h2 id="conclusion-titre">(.*?)</h2>', concl_sec, "conclusion.heading", bname
-    ).group(1).strip()
-    bened_m = _require_match(
-        r'<div class="benediction">.*?<blockquote><p[^>]*><span class="q">«</span>\u00a0(.*?)\u00a0<span class="q">»</span></p></blockquote>\s*'
-        r'<figcaption[^>]*><span class="nw">(.*?)</span> · NEG79</figcaption>',
-        concl_sec,
+    concl_heading = (
+        _require_node(concl_sec.find(tag="h2", id_="conclusion-titre"), "conclusion.heading", bname)
+        .plain_text()
+        .strip()
+    )
+    bened_div = _require_node(concl_sec.find(tag="div", cls="benediction"), "conclusion.benediction", bname)
+    bened_fig = bened_div.find(tag="figure", cls="verse") or bened_div.find(tag="figure", cls="verset")
+    benediction = _extract_verse_figure(
+        _require_node(bened_fig, "conclusion.benediction.figure", bname),
         "conclusion.benediction",
         bname,
     )
     conclusion = {
         "heading": concl_heading,
-        "benediction": {"text": bened_m.group(1), "ref": bened_m.group(2)},
+        "benediction": benediction,
     }
 
-    # Pied de page : vérifier s'il diffère du texte standard généré par cmd_portal
-    pied_sec = _require_match(
-        r'<footer class="pied">(.*?)</footer>', text, "footer.pied", bname
-    ).group(1)
-    pied_ps = re.findall(r"<p[^>]*>(.*?)</p>", pied_sec, re.S)
+    pied_footer = _require_node(dom.find(tag="footer", cls="pied"), "footer.pied", bname)
+    pied_ps = pied_footer.find_all(tag="p", direct_only=True)
     std_pied_meta = (
-        f'Étude {de_livre}<span class="nw">{range_label}</span> · '
-        f'Recherches exégétiques et plan de série du <span class="nw">{date_fr}</span>'
+        f'Étude {de_livre}<span class="nw">{html.escape(range_label)}</span> · '
+        f'Recherches exégétiques et plan de série du <span class="nw">{html.escape(date_fr)}</span>'
     )
-    pied_meta_html = pied_ps[1].strip() if len(pied_ps) >= 2 else std_pied_meta
+    pied_meta_html = pied_ps[1].inner_html().strip() if len(pied_ps) >= 2 else std_pied_meta
 
     spec: dict[str, Any] = {
         "book": bname,
@@ -1439,7 +1708,7 @@ def cmd_extract_portals(args: argparse.Namespace) -> None:
             em_dash_errors.append(nt_book["name"])
             payload = payload.replace("\u2014", "-")
         spec_path = out_dir / f"{nt_book['rank']:02d}-{nt_book['slug']}.portal.json"
-        spec_path.write_text(payload, encoding="utf-8")
+        evangile_common.atomic_write_text(spec_path, payload)
         total_books += 1
         total_sermons += sum(len(b["sermons"]) for b in spec["blocks"])
 
@@ -1464,8 +1733,146 @@ def cmd_nav(args: argparse.Namespace) -> None:
     )
 
 
+# --- Vérification durcie (cmd_verify) : 8 angles morts PROTO-04 + script mixte ---
+
+
+class _HtmlAuditParser(HTMLParser):
+    """Collecte tous les attributs id (avec doublons) et liens relatifs (href/src) d'un fichier HTML."""
+
+    def __init__(self) -> None:
+        super().__init__(convert_charrefs=True)
+        self.ids: list[str] = []
+        self.hrefs: list[str] = []
+        self.srcs: list[str] = []
+
+    def handle_starttag(self, tag: str, attrs: list[tuple[str, str | None]]) -> None:
+        t = tag.lower()
+        for k, v in attrs:
+            kl = k.lower()
+            if kl == "id":
+                self.ids.append("" if v is None else v)
+            elif kl == "href" and t in ("a", "link", "area") and v is not None:
+                self.hrefs.append(v)
+            elif kl == "src" and t in ("img", "script", "source") and v is not None:
+                self.srcs.append(v)
+
+    def handle_startendtag(self, tag: str, attrs: list[tuple[str, str | None]]) -> None:
+        self.handle_starttag(tag, attrs)
+
+
+def _exists_case_sensitive(
+    base_dir: Path,
+    rel_posix: str,
+    dir_cache: dict[Path, set[str]],
+) -> Path | None:
+    """Résout rel_posix depuis base_dir en vérifiant la casse exacte de chaque segment (même sous Windows)."""
+    cur = base_dir.resolve()
+    for seg in rel_posix.split("/"):
+        if not seg or seg == ".":
+            continue
+        if seg == "..":
+            cur = cur.parent
+            continue
+        if not cur.is_dir():
+            return None
+        entries = dir_cache.get(cur)
+        if entries is None:
+            try:
+                entries = set(os.listdir(cur))
+            except OSError:
+                return None
+            dir_cache[cur] = entries
+        if seg not in entries:
+            return None
+        cur = cur / seg
+    return cur if cur.exists() else None
+
+
+def _md_heading_slug(title: str) -> str:
+    """Calcule l'ancre Markdown/GitHub/Pandoc standard d'un titre."""
+    s = re.sub(r"[`*_~]", "", title)
+    s = re.sub(r"\[([^\]]+)\]\([^)]+\)", r"\1", s)
+    s = unicodedata.normalize("NFKD", s).encode("ascii", "ignore").decode()
+    return re.sub(r"[^a-z0-9]+", "-", s.lower()).strip("-")
+
+
+def _check_pdf_integrity(pdf_path: Path, rel: str, errors: list[str]) -> None:
+    """Vérifie l'en-tête %PDF-, la fin %%EOF, la lecture PyMuPDF et l'absence de \\x00 / .notdef."""
+    try:
+        raw = pdf_path.read_bytes()
+    except OSError as exc:
+        errors.append(f"PDF illisible ({rel}) : {exc}")
+        return
+    if not raw.startswith(b"%PDF-") or b"%%EOF" not in raw[-2048:]:
+        errors.append(f"PDF structurellement invalide (%PDF-/%%EOF absent) : {rel}")
+        return
+    if pymupdf is None:
+        return
+    try:
+        doc = pymupdf.open(str(pdf_path))
+        try:
+            if len(doc) == 0:
+                errors.append(f"PDF sans aucune page : {rel}")
+                return
+            null_count = 0
+            for page in doc:
+                txt = page.get_text("text")
+                null_count += txt.count("\x00")
+            if null_count > 0:
+                errors.append(
+                    f"PDF contenant des glyphes .notdef (\\x00) dans {rel} : {null_count} occurrence(s)"
+                )
+        finally:
+            doc.close()
+    except Exception as exc:
+        errors.append(f"PDF corrompu (échec PyMuPDF) dans {rel} : {exc}")
+
+
+def _check_chapter_verses_coverage(
+    data: dict[str, Any],
+    book: dict[str, Any],
+    ch_num: int,
+    rel: str,
+    errors: list[str],
+) -> None:
+    """Vérifie que le tableau verses d'un chapitre couvre exactement 1..V_max NEG79 sans omission ni regroupement."""
+    verses = data.get("verses")
+    if not isinstance(verses, list) or not verses:
+        errors.append(f"Tableau 'verses' vide ou manquant dans {rel}")
+        return
+
+    bname = book["name"]
+    actual_nums: list[int] = []
+    for idx, item in enumerate(verses):
+        if not isinstance(item, dict):
+            errors.append(f"verses[{idx}] invalide dans {rel}")
+            continue
+        v_text = str(item.get("text", "")).strip()
+        v_ref = str(item.get("ref", "")).strip()
+        if not v_text:
+            errors.append(f"Verset vide à verses[{idx}] dans {rel}")
+        m = re.fullmatch(rf"{re.escape(bname)}\s+{ch_num}\.(\d+)", v_ref)
+        if not m:
+            errors.append(
+                f"Référence de verset non individuelle ou mal formée dans {rel} : {v_ref!r} "
+                f"(attendu '{bname} {ch_num}.<n>')"
+            )
+            continue
+        actual_nums.append(int(m.group(1)))
+
+    expected_nums = evangile_common.expected_chapter_verses(book["num"], ch_num)
+    if expected_nums is not None and actual_nums != expected_nums:
+        missing = sorted(set(expected_nums) - set(actual_nums))
+        extra = sorted(set(actual_nums) - set(expected_nums))
+        errors.append(
+            f"Couverture de versets NEG79 incomplète ou non conforme dans {rel} : "
+            f"{len(actual_nums)}/{len(expected_nums)} versets "
+            f"(manquants={missing[:10]}, en trop={extra[:10]})"
+        )
+
+
 def cmd_verify(args: argparse.Namespace) -> None:
-    book_dir = Path(args.book_dir)
+    book_dir = Path(args.book_dir).resolve()
     book = resolve_book(args.book)
     n_chapters = book["chapters"]
     slug = book["slug"]
@@ -1481,75 +1888,189 @@ def cmd_verify(args: argparse.Namespace) -> None:
         f"Sommaire/Recherche-MacArthur-{slug}-{range_suffix}.html",
         f"Sommaire/Recherche-MacArthur-{slug}-{range_suffix}.pdf",
     ]
+    chapter_json_map: dict[str, int] = {}
     for i in range(1, n_chapters + 1):
         prefix = f"{i:0{pad}d}-{slug}-{i}"
         for ext in ("json", "md", "html", "pdf"):
-            expected.append(f"{prefix}/Recherche-MacArthur-{slug}-{i}.{ext}")
+            rel = f"{prefix}/Recherche-MacArthur-{slug}-{i}.{ext}"
+            expected.append(rel)
+            if ext == "json":
+                chapter_json_map[rel] = i
 
+    expected_set = set(expected)
     errors: list[str] = []
+    dir_cache: dict[Path, set[str]] = {}
+
+    # 1. Existence, non-vacuité et casse exacte des 4*N+7 fichiers attendus
+    for rel in expected:
+        resolved = _exists_case_sensitive(book_dir, rel, dir_cache)
+        if resolved is None:
+            errors.append(f"Fichier manquant (ou casse incorrecte) : {rel}")
+        elif resolved.stat().st_size == 0:
+            errors.append(f"Fichier vide : {rel}")
+
+    # 2. Détection de tout fichier orphelin / inattendu dans book_dir (angle mort #1)
+    if book_dir.is_dir():
+        for root_str, _dirs, files in os.walk(book_dir):
+            root_path = Path(root_str)
+            for fname in files:
+                rel_posix = (root_path / fname).relative_to(book_dir).as_posix()
+                if rel_posix not in expected_set:
+                    errors.append(f"Fichier orphelin inattendu : {rel_posix}")
+
+    # 3. Contrôles PDF structurels + PyMuPDF .notdef (angle mort #2)
+    for rel in expected:
+        if rel.endswith(".pdf"):
+            p = book_dir / rel
+            if p.exists() and p.stat().st_size > 0:
+                _check_pdf_integrity(p, rel, errors)
+
+    # 4. Tirets cadratins (\u2014), script mixte latin/grec, et parsing JSON systématique (angles morts #6, #7, #9)
+    parsed_jsons: dict[str, dict[str, Any]] = {}
     for rel in expected:
         p = book_dir / rel
         if not p.exists():
-            errors.append(f"Fichier manquant : {rel}")
-        elif p.stat().st_size == 0:
-            errors.append(f"Fichier vide : {rel}")
-
-    for rel in expected:
-        p = book_dir / rel
-        if p.exists() and rel.endswith((".json", ".md", ".html")):
+            continue
+        if rel.endswith((".json", ".md", ".html")):
             txt = p.read_text(encoding="utf-8")
             if "\u2014" in txt:
                 errors.append(f"Tiret cadratin (\\u2014) détecté dans : {rel}")
+            mixed = evangile_common.find_mixed_script_tokens(txt)
+            if mixed:
+                errors.append(
+                    f"Mot à script mixte latin/grec détecté dans {rel} : {', '.join(sorted(set(mixed)))}"
+                )
+            if rel.endswith(".json"):
+                try:
+                    j_obj = json.loads(txt)
+                except json.JSONDecodeError as exc:
+                    errors.append(f"JSON invalide dans {rel} : {exc}")
+                    continue
+                if not isinstance(j_obj, dict):
+                    errors.append(f"Objet JSON racine attendu dans {rel}")
+                    continue
+                parsed_jsons[rel] = j_obj
+                if rel in chapter_json_map:
+                    _check_chapter_verses_coverage(j_obj, book, chapter_json_map[rel], rel, errors)
+                else:
+                    # Sommaire : tableau verses non vide requis
+                    sv = j_obj.get("verses")
+                    if not isinstance(sv, list) or not sv:
+                        errors.append(f"Tableau 'verses' vide ou manquant dans {rel}")
 
+    # 5. Recoupement textuel NEG79 si --verses fourni
     if args.verses:
         vdata = json.loads(Path(args.verses).read_text(encoding="utf-8"))
         full_book_neg = " ".join(clean_neg(vdata[k]["NEG79_BG"]) for k in vdata)
         full_book_raw = " ".join(vdata[k]["NEG79_BG"] for k in vdata)
-        for rel in expected:
-            p = book_dir / rel
-            if p.exists() and rel.endswith(".json"):
-                j = json.loads(p.read_text(encoding="utf-8"))
-                kv = j.get("key_verse", {}).get("text", "")
-                if kv and kv not in full_book_neg and kv not in full_book_raw:
-                    errors.append(f"key_verse non conforme à la NEG79 dans {rel} : {kv}")
-                for v_item in j.get("verses", []):
-                    vt = v_item.get("text", "")
-                    if vt not in full_book_neg and vt not in full_book_raw:
-                        errors.append(f"Verset {v_item.get('ref')} non conforme dans {rel} : {vt}")
+        for rel, j in parsed_jsons.items():
+            kv = j.get("key_verse", {}).get("text", "")
+            if kv and kv not in full_book_neg and kv not in full_book_raw:
+                errors.append(f"key_verse non conforme à la NEG79 dans {rel} : {kv}")
+            for v_item in j.get("verses", []):
+                vt = v_item.get("text", "") if isinstance(v_item, dict) else ""
+                if not vt or (vt not in full_book_neg and vt not in full_book_raw):
+                    errors.append(f"Verset {v_item.get('ref') if isinstance(v_item, dict) else '?'} non conforme dans {rel} : {vt}")
 
-    idx_path = book_dir / "index.html"
-    if idx_path.exists():
-        idx_txt = idx_path.read_text(encoding="utf-8")
-        idx_ids = set(re.findall(r'id="([^"]+)"', idx_txt))
-        for href in re.findall(r'href="([^"]+)"', idx_txt):
-            if href.startswith(("http://", "https://", "mailto:")):
+    # 6. Audit HTML complet : index.html + TOUTES les feuilles HTML (angles morts #3, #4, #5)
+    html_ids_cache: dict[Path, set[str]] = {}
+
+    def _get_html_ids(target_html: Path) -> set[str]:
+        resolved = target_html.resolve()
+        cached = html_ids_cache.get(resolved)
+        if cached is not None:
+            return cached
+        p_audit = _HtmlAuditParser()
+        p_audit.feed(resolved.read_text(encoding="utf-8"))
+        p_audit.close()
+        id_set = {i for i in p_audit.ids if i}
+        html_ids_cache[resolved] = id_set
+        return id_set
+
+    for rel in expected:
+        if not rel.endswith(".html"):
+            continue
+        html_path = book_dir / rel
+        if not html_path.exists():
+            continue
+        parser = _HtmlAuditParser()
+        parser.feed(html_path.read_text(encoding="utf-8"))
+        parser.close()
+
+        # Unicité des id (compteur, pas set)
+        id_counts = Counter(parser.ids)
+        for id_val, cnt in id_counts.items():
+            if id_val == "":
+                errors.append(f"Attribut id vide dans {rel}")
+            elif cnt > 1:
+                errors.append(f"Attribut id dupliqué dans {rel} : {id_val!r} ({cnt}×)")
+        own_ids = {i for i in parser.ids if i}
+        html_ids_cache[html_path.resolve()] = own_ids
+
+        # Vérification des liens href et src avec résolution sensible à la casse
+        for href in parser.hrefs:
+            if href.startswith(("http://", "https://", "mailto:", "tel:")):
                 continue
             if href.startswith("#"):
                 aid = href[1:]
-                if aid not in idx_ids:
-                    errors.append(f"Ancre interne introuvable dans index.html : {href}")
-            else:
-                parts = href.split("#", 1)
-                target_file = book_dir / urllib.parse.unquote(parts[0])
-                if not target_file.exists():
-                    errors.append(f"Lien relatif brisé dans index.html : {href}")
-                elif len(parts) == 2 and target_file.suffix == ".html":
-                    t_txt = target_file.read_text(encoding="utf-8")
-                    t_ids = set(re.findall(r'id="([^"]+)"', t_txt))
-                    if parts[1] not in t_ids:
-                        errors.append(f"Ancre cible #{parts[1]} introuvable dans {parts[0]}")
+                if aid not in own_ids:
+                    errors.append(f"Ancre interne introuvable dans {rel} : {href}")
+                continue
+            parts = href.split("#", 1)
+            rel_target = urllib.parse.unquote(parts[0])
+            target_file = _exists_case_sensitive(html_path.parent, rel_target, dir_cache)
+            if target_file is None:
+                errors.append(f"Lien relatif brisé (ou casse incorrecte) dans {rel} : {href}")
+            elif len(parts) == 2 and parts[1] and target_file.suffix.lower() == ".html":
+                target_ids = _get_html_ids(target_file)
+                if parts[1] not in target_ids:
+                    errors.append(f"Ancre cible #{parts[1]} introuvable dans {parts[0]} (depuis {rel})")
 
+        for src in parser.srcs:
+            if src.startswith(("http://", "https://", "data:")):
+                continue
+            rel_target = urllib.parse.unquote(src.split("#", 1)[0].split("?", 1)[0])
+            if rel_target and _exists_case_sensitive(html_path.parent, rel_target, dir_cache) is None:
+                errors.append(f"Ressource src introuvable (ou casse incorrecte) dans {rel} : {src}")
+
+    # 7. Liens et ancres #fragment dans Plan-Serie-*.md (angle mort #8 + casse stricte)
     md_path = book_dir / f"Plan-Serie-{slug}-{range_suffix}.md"
     if md_path.exists():
         md_txt = md_path.read_text(encoding="utf-8")
-        # Liens [texte](cible) et [texte](<cible avec espaces>); l'ancre éventuelle est ignorée.
+        md_heading_slugs = {
+            _md_heading_slug(m.group(1))
+            for m in re.finditer(r"^#{1,6}\s+(.+)$", md_txt, re.M)
+        }
         for m_chevrons, m_simple in re.findall(r"\]\(<([^>]+)>\)|\]\(([^)\s]+)(?:\s+\"[^\"]*\")?\)", md_txt):
-            m = m_chevrons or m_simple
-            if m.startswith(("http://", "https://", "mailto:")):
+            m_target = m_chevrons or m_simple
+            if m_target.startswith(("http://", "https://", "mailto:")):
                 continue
-            cible = urllib.parse.unquote(m.split("#", 1)[0])
-            if cible and not (book_dir / cible).exists():
-                errors.append(f"Lien brisé dans {md_path.name} : {m}")
+            parts = m_target.split("#", 1)
+            cible = urllib.parse.unquote(parts[0])
+            frag = urllib.parse.unquote(parts[1]) if len(parts) == 2 else ""
+            if not cible:
+                if frag and frag not in md_heading_slugs:
+                    errors.append(f"Ancre interne brisée dans {md_path.name} : #{frag}")
+                continue
+            target_file = _exists_case_sensitive(book_dir, cible, dir_cache)
+            if target_file is None:
+                errors.append(f"Lien brisé (ou casse incorrecte) dans {md_path.name} : {m_target}")
+            elif frag and target_file.suffix.lower() == ".html":
+                target_ids = _get_html_ids(target_file)
+                if frag not in target_ids:
+                    errors.append(
+                        f"Ancre #{frag} introuvable dans {cible} (depuis {md_path.name})"
+                    )
+            elif frag and target_file.suffix.lower() == ".md":
+                t_md = target_file.read_text(encoding="utf-8")
+                t_slugs = {
+                    _md_heading_slug(hm.group(1))
+                    for hm in re.finditer(r"^#{1,6}\s+(.+)$", t_md, re.M)
+                }
+                if frag not in t_slugs:
+                    errors.append(
+                        f"Ancre Markdown #{frag} introuvable dans {cible} (depuis {md_path.name})"
+                    )
 
     report = {
         "book": book["name"],
@@ -1561,8 +2082,10 @@ def cmd_verify(args: argparse.Namespace) -> None:
         "passed": len(errors) == 0,
     }
     out_path = Path(args.output)
-    out_path.parent.mkdir(parents=True, exist_ok=True)
-    out_path.write_text(json.dumps(report, ensure_ascii=False, indent=2), encoding="utf-8")
+    evangile_common.atomic_write_text(
+        out_path,
+        json.dumps(report, ensure_ascii=False, indent=2) + "\n",
+    )
     if errors:
         print(f"Échec de la vérification ({len(errors)} erreurs). Rapport : {out_path}", file=sys.stderr)
         sys.exit(1)

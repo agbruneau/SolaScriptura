@@ -10,17 +10,71 @@
 
 ## Contexte du passage
 
+> « Frères, je ne veux pas que vous ignoriez que nos pères ont tous été sous la nuée, qu’ils ont tous passé au travers de la mer, » (1 Corinthiens 10.1, NEG)
+
+> « qu’ils ont tous été baptisés en Moïse dans la nuée et dans la mer, » (1 Corinthiens 10.2, NEG)
+
+> « qu’ils ont tous mangé le même aliment spirituel, » (1 Corinthiens 10.3, NEG)
+
 > « et qu’ils ont tous bu le même breuvage spirituel, car ils buvaient à un rocher spirituel qui les suivait, et ce rocher était Christ. » (1 Corinthiens 10.4, NEG)
 
-> « Ces choses leur sont arrivées pour servir d’exemples, et elles ont été écrites pour notre instruction, à nous qui sommes parvenus à la fin des siècles. Ainsi donc, que celui qui croit être debout prenne garde de tomber! Aucune tentation ne vous est survenue qui n’ait été humaine, et Dieu, qui est fidèle, ne permettra pas que vous soyez tentés au-delà de vos forces; mais avec la tentation il préparera aussi le moyen d’en sortir, afin que vous puissiez la supporter. » (1 Corinthiens 10.11-13, NEG)
+> « Mais la plupart d’entre eux ne furent point agréables à Dieu, puisqu’ils périrent dans le désert. » (1 Corinthiens 10.5, NEG)
+
+> « Or, ces choses sont arrivées pour nous servir d’exemples, afin que nous n’ayons pas de mauvais désirs, comme ils en ont eu. » (1 Corinthiens 10.6, NEG)
+
+> « Ne devenez point idolâtres, comme quelques-uns d’entre eux, selon qu’il est écrit: Le peuple s’assit pour manger et pour boire; puis ils se levèrent pour se divertir. » (1 Corinthiens 10.7, NEG)
+
+> « Ne nous livrons point à la débauche, comme quelques-uns d’entre eux s’y livrèrent, de sorte qu’il en tomba vingt-trois mille en un seul jour. » (1 Corinthiens 10.8, NEG)
+
+> « Ne tentons point le Seigneur, comme le tentèrent quelques-uns d’entre eux, qui périrent par les serpents. » (1 Corinthiens 10.9, NEG)
+
+> « Ne murmurez point, comme murmurèrent quelques-uns d’entre eux, qui périrent par l’exterminateur. » (1 Corinthiens 10.10, NEG)
+
+> « Ces choses leur sont arrivées pour servir d’exemples, et elles ont été écrites pour notre instruction, à nous qui sommes parvenus à la fin des siècles. » (1 Corinthiens 10.11, NEG)
+
+> « Ainsi donc, que celui qui croit être debout prenne garde de tomber! » (1 Corinthiens 10.12, NEG)
+
+> « Aucune tentation ne vous est survenue qui n’ait été humaine, et Dieu, qui est fidèle, ne permettra pas que vous soyez tentés au-delà de vos forces; mais avec la tentation il préparera aussi le moyen d’en sortir, afin que vous puissiez la supporter. » (1 Corinthiens 10.13, NEG)
 
 > « C’est pourquoi, mes bien-aimés, fuyez l’idolâtrie. » (1 Corinthiens 10.14, NEG)
 
+> « Je parle comme à des hommes intelligents; jugez vous-mêmes de ce que je dis. » (1 Corinthiens 10.15, NEG)
+
 > « La coupe de bénédiction que nous bénissons, n’est-elle pas la communion au sang de Christ? Le pain que nous rompons, n’est-il pas la communion au corps de Christ? » (1 Corinthiens 10.16, NEG)
+
+> « Puisqu’il y a un seul pain, nous qui sommes plusieurs, nous formons un seul corps; car nous participons tous à un même pain. » (1 Corinthiens 10.17, NEG)
+
+> « Voyez les Israélites selon la chair: ceux qui mangent les victimes ne sont-ils pas en communion avec l’autel? » (1 Corinthiens 10.18, NEG)
+
+> « Que dis-je donc? Que la viande sacrifiée aux idoles est quelque chose, ou qu’une idole est quelque chose? Nullement. » (1 Corinthiens 10.19, NEG)
+
+> « Je dis que ce qu’on sacrifie, on le sacrifie à des démons, et non à Dieu; or, je ne veux pas que vous soyez en communion avec les démons. » (1 Corinthiens 10.20, NEG)
 
 > « Vous ne pouvez boire la coupe du Seigneur, et la coupe des démons; vous ne pouvez participer à la table du Seigneur, et à la table des démons. » (1 Corinthiens 10.21, NEG)
 
-> « Tout est permis, mais tout n’est pas utile; tout est permis, mais tout n’édifie pas. Que personne ne cherche son propre intérêt, mais que chacun cherche celui d’autrui. » (1 Corinthiens 10.23-24, NEG)
+> « Voulons-nous provoquer la jalousie du Seigneur? Sommes-nous plus forts que lui? » (1 Corinthiens 10.22, NEG)
+
+> « Tout est permis, mais tout n’est pas utile; tout est permis, mais tout n’édifie pas. » (1 Corinthiens 10.23, NEG)
+
+> « Que personne ne cherche son propre intérêt, mais que chacun cherche celui d’autrui. » (1 Corinthiens 10.24, NEG)
+
+> « Mangez de tout ce qui se vend au marché, sans vous enquérir de rien par motif de conscience; » (1 Corinthiens 10.25, NEG)
+
+> « car la terre et tout ce qu’elle renferme est au Seigneur. » (1 Corinthiens 10.26, NEG)
+
+> « Si un non-croyant vous invite et que vous vouliez aller, mangez de tout ce qu’on vous présentera, sans vous enquérir de rien par motif de conscience. » (1 Corinthiens 10.27, NEG)
+
+> « Mais si quelqu’un vous dit: Ceci a été offert en sacrifice! n’en mangez pas, à cause de celui qui a donné l’avertissement, et à cause de la conscience. » (1 Corinthiens 10.28, NEG)
+
+> « Je parle ici, non de votre conscience, mais de celle de l’autre. Pourquoi, en effet, ma liberté serait-elle jugée par une conscience étrangère? » (1 Corinthiens 10.29, NEG)
+
+> « Si je mange avec actions de grâces, pourquoi serais-je blâmé au sujet d’une chose dont je rends grâces? » (1 Corinthiens 10.30, NEG)
+
+> « Soit donc que vous mangiez, soit que vous buviez, soit que vous fassiez quelque autre chose, faites tout pour la gloire de Dieu. » (1 Corinthiens 10.31, NEG)
+
+> « Ne soyez en scandale ni aux Grecs, ni aux Juifs, ni à l’Eglise de Dieu, » (1 Corinthiens 10.32, NEG)
+
+> « de la même manière que moi aussi je m’efforce en toutes choses de complaire à tous, cherchant, non mon avantage, mais celui du plus grand nombre, afin qu’ils soient sauvés. » (1 Corinthiens 10.33, NEG)
 
 Relié directement à la finale du chapitre 9 par la conjonction explicative *gar* (« Car je ne veux pas que vous ignoriez, frères... », 10.1), le chapitre 10 (qui forme une unité indissoluble jusqu'à 11.1, couverte par le sermon charnière 1843) apporte le dernier volet décisif de la réponse de Paul sur les viandes sacrifiées aux idoles (8.1-11.1). En 9.27, Paul venait de dire qu'il maîtrisait durement son corps de peur d'être « disqualifié » (*adokimos*); en 10.1-12, il prouve la réalité de ce danger par l'histoire tragique de la génération de l'Exode : bien qu'ayant tous joui de privilèges miraculeux extraordinaires, la plupart d'entre eux furent disqualifiés et périrent dans le désert pour avoir flirté avec l'idolâtrie et la débauche.
 

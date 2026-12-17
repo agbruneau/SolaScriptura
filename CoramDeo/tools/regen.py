@@ -1,18 +1,19 @@
 # -*- coding: utf-8 -*-
 """Régénère les dérivés d'une péricope depuis son index.html (décision D2 : HTML canonique).
 
-    python tools/regen.py [--only-md] [--footers] [dossier ...]
+    python tools/regen.py [--only-md] [--footers] [--intros] [dossier ...]
 
 Sans dossier : tout le corpus. Chaque péricope reçoit son .md et son .pdf,
 produits par le générateur du skill sermon-research avec le `source_hash` du HTML.
 --only-md  : saute le PDF (passe rapide ; check.py signalera les PDF périmés).
---footers  : réécrit seulement la ligne de déclaration dans le pied des 925 pages.
+--footers  : réécrit seulement la ligne de déclaration dans le pied des 924 pages.
 --intros   : recherches globales (00 - Introduction/Recherche.md, source) vers leur .pdf.
 
 Le pied de chaque page porte la déclaration d'usage de l'IA et, pour une péricope,
 l'état de la vérification d'attribution lu dans tools/couverture.json. Corriger le
 contenu dans le HTML, jamais dans le .md ni le .pdf.
 """
+import argparse
 import glob
 import importlib.util
 import json
@@ -21,8 +22,12 @@ import re
 import sys
 import tempfile
 
-sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-import pages  # noqa: E402
+if __package__:
+    from . import common, pages, sources
+else:
+    import common
+    import pages
+    import sources
 
 GEN = os.path.join(pages.ROOT, '.claude', 'skills', 'sermon-research', 'assets', 'generate-pdf.py')
 COUVERTURE = os.path.join(pages.ROOT, 'tools', 'couverture.json')
@@ -32,7 +37,7 @@ IA = ("Texte produit avec l'assistance de l'IA générative (Claude, Anthropic) 
 
 def generator():
     from reportlab import rl_config
-    rl_config.invariant = 1  # PDF identique octet pour octet si le contenu ne change pas : pas de churn Git
+    rl_config.invariant = 1
     spec = importlib.util.spec_from_file_location('generate_pdf', GEN)
     mod = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(mod)
@@ -58,12 +63,12 @@ def footer_line(page_dir, cov, pericopes):
 
 
 def stamp_footer(page_html, line):
-    """Pose (ou remplace) la ligne de déclaration juste avant les boutons de retour du pied."""
+    """Pose (ou remplace) la ligne de déclaration juste avant licence/retour/sdg du pied."""
     tag = f'  <p class="footer__line footer__ia">{line}</p>\n'
-    s = re.sub(r'  <p class="footer__line footer__ia">.*?</p>\n', '', page_html)
-    anchor = re.search(r'  <p class="footer__(?:retour|sdg)"', s)
+    s = re.sub(r'[ \t]*<p class="footer__line footer__ia">.*?</p>\r?\n?', '', page_html, flags=re.S)
+    anchor = re.search(r'[ \t]*(?:<!-- SS:LICENSE:START -->|<p class="footer__(?:licence|retour|sdg)")', s)
     if not anchor:
-        raise ValueError('pied sans footer__retour ni footer__sdg')
+        raise ValueError('pied sans footer__licence, footer__retour ni footer__sdg')
     return s[:anchor.start()] + tag + s[anchor.start():]
 
 
@@ -75,12 +80,11 @@ def stamp_all(cov, targets=()):
             continue
         if targets and not any(p.startswith(t + os.sep) for t in targets):
             continue
-        with open(p, encoding='utf-8') as f:  # fins de ligne normalisées en LF (core.autocrlf s'en charge)
+        with open(p, encoding='utf-8') as f:
             s = f.read()
         new = stamp_footer(s, footer_line(rel(os.path.dirname(p)), cov, pericopes))
         if new != s:
-            with open(p, 'w', encoding='utf-8', newline='') as f:
-                f.write(new)
+            common.atomic_write_text(p, new)
             changed += 1
     return changed
 
@@ -92,17 +96,17 @@ def regen(d, gen, only_md=False):
     if only_md:
         gen.generate_markdown(data, md)
         return
-    with tempfile.NamedTemporaryFile('w', suffix='.json', delete=False, encoding='utf-8') as tmp:
+    with tempfile.NamedTemporaryFile('w', suffix='.json', delete=False, encoding='utf-8', newline='\n') as tmp:
         json.dump(data, tmp, ensure_ascii=False)
+        tmp_name = tmp.name
     try:
-        gen.generate_pdf(tmp.name, os.path.splitext(md)[0] + '.pdf')
+        gen.generate_pdf(tmp_name, os.path.splitext(md)[0] + '.pdf')
     finally:
-        os.unlink(tmp.name)
+        os.unlink(tmp_name)
 
 
 def regen_intro(book_dir, gen, index):
     """Recherche globale d'un livre : le .md est la source ; niveau de source posé s'il manque."""
-    import sources
     md = os.path.join(book_dir, '00 - Introduction', 'Recherche.md')
     with open(md, encoding='utf-8') as f:
         data = pages.parse_md(f.read())
@@ -114,27 +118,33 @@ def regen_intro(book_dir, gen, index):
             "voir la page de chaque péricope) ; introduction et notes de La Bible d'étude MacArthur." if n and en != 'Psalm'
             else "Niveau 3, introduction et notes de La Bible d'étude MacArthur.")
     data['source_hash'] = pages.source_hash(data)
-    with tempfile.NamedTemporaryFile('w', suffix='.json', delete=False, encoding='utf-8') as tmp:
+    with tempfile.NamedTemporaryFile('w', suffix='.json', delete=False, encoding='utf-8', newline='\n') as tmp:
         json.dump(data, tmp, ensure_ascii=False)
+        tmp_name = tmp.name
     try:
-        gen.generate_pdf(tmp.name, os.path.splitext(md)[0] + '.pdf')
+        gen.generate_pdf(tmp_name, os.path.splitext(md)[0] + '.pdf')
     finally:
-        os.unlink(tmp.name)
+        os.unlink(tmp_name)
 
 
-def main(argv):
+def _build_parser():
+    p = argparse.ArgumentParser(description='Régénère les dérivés .md et .pdf de CoramDeo.')
+    p.add_argument('--only-md', action='store_true', help='Régénère uniquement les fichiers .md.')
+    p.add_argument('--footers', action='store_true', help='Met à jour la ligne IA dans les 924 pieds de page.')
+    p.add_argument('--intros', action='store_true', help='Régénère les 30 Recherche.pdf depuis Recherche.md.')
+    p.add_argument('targets', nargs='*', help='Dossiers ciblés (défaut : tout le corpus).')
+    return p
+
+
+def main(argv=None):
     sys.stdout.reconfigure(encoding='utf-8')
-    unknown = [a for a in argv if a.startswith('-') and a not in ('--only-md', '--footers', '--intros')]
-    if unknown:
-        sys.exit(f'option inconnue : {" ".join(unknown)}\n{__doc__}')
-    only_md = '--only-md' in argv
-    if '--footers' in argv:
-        targets = [os.path.abspath(a) for a in argv if not a.startswith('--')]
+    args = _build_parser().parse_args(argv)
+    targets = [os.path.abspath(a) for a in args.targets]
+
+    if args.footers:
         print(f'{stamp_all(couverture(), targets)} pages : ligne de déclaration posée ou mise à jour')
         return 0
-    if '--intros' in argv:
-        import sources
-        targets = [os.path.abspath(a) for a in argv if not a.startswith('--')]
+    if args.intros:
         books = sorted(d for d in glob.glob(os.path.join(pages.CORPUS, '[0-9][0-9] - *'))
                        if os.path.isfile(os.path.join(d, '00 - Introduction', 'Recherche.md'))
                        and (not targets or d in targets))
@@ -143,25 +153,25 @@ def main(argv):
             regen_intro(d, gen, index)
         print(f'{len(books)} recherches globales régénérées')
         return 0
-    targets = [os.path.abspath(a) for a in argv if not a.startswith('--')]
     dirs = [d for d in pages.pericope_dirs() if not targets or any(
         d == t or d.startswith(t + os.sep) for t in targets)]
     if not dirs:
-        sys.exit('aucun dossier de péricope ne correspond')
+        print('aucun dossier de péricope ne correspond', file=sys.stderr)
+        return 1
     gen = generator()
     failures = []
     for i, d in enumerate(dirs, 1):
         try:
-            regen(d, gen, only_md)
-        except Exception as e:  # une page cassée ne doit pas arrêter le lot : on la rapporte
+            regen(d, gen, args.only_md)
+        except Exception as e:
             failures.append((rel(d), repr(e)))
         if i % 50 == 0:
             print(f'{i}/{len(dirs)}', flush=True)
-    print(f'{len(dirs) - len(failures)}/{len(dirs)} péricopes régénérées' + (' (.md seulement)' if only_md else ''))
+    print(f'{len(dirs) - len(failures)}/{len(dirs)} péricopes régénérées' + (' (.md seulement)' if args.only_md else ''))
     for f in failures:
         print('ÉCHEC', *f)
     return 1 if failures else 0
 
 
 if __name__ == '__main__':
-    sys.exit(main(sys.argv[1:]))
+    sys.exit(main())

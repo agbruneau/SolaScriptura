@@ -3,7 +3,7 @@ name: sermon-research
 description: Recherche exégétique hebdomadaire conformée exclusivement à la théologie de John MacArthur. Fournir un passage; recevoir contexte, arrière-plan, étude des mots, exposition MacArthur, renvois, thèmes doctrinaux et pistes de réflexion, en français canadien, sous forme de PDF, Markdown et présentation HTML. Recherche seulement: aucun plan de prédication.
 ---
 
-# Recherche exégétique — perspective John MacArthur
+# Recherche exégétique : perspective John MacArthur
 
 Aller plus loin dans le texte, avec chaque ligne conformée à l'exposition de John MacArthur.
 
@@ -27,7 +27,7 @@ Parler de lui au passé. Ses positions, elles, se citent au présent : elles son
 
 ---
 
-## Échelle de sources — obligatoire
+## Échelle de sources (obligatoire)
 
 Descendre l'échelle dans l'ordre. **S'arrêter au premier niveau qui traite réellement le passage.** Le niveau atteint est déclaré dans le livrable (champ `source_level`), sans exception.
 
@@ -42,7 +42,7 @@ Descendre l'échelle dans l'ordre. **S'arrêter au premier niveau qui traite ré
 
 ### Protocole de lacune
 
-Au niveau ∅, la skill produit quand même les étapes 1, 2, 3 et 5 — contexte, arrière-plan, mots, renvois relèvent du travail grammatico-historique, pas d'une position propriétaire. Mais :
+Au niveau ∅, la skill produit quand même les étapes 1, 2, 3 et 5 (contexte, arrière-plan, mots, renvois relèvent du travail grammatico-historique, pas d'une position propriétaire). Mais :
 
 - l'étape 4 s'ouvre par la mention explicite qu'aucune exposition de MacArthur n'a été trouvée sur ce passage;
 - l'étape 6 ne rattache le passage à la doctrine que par *Biblical Doctrine*, en le disant : rattachement systématique, non exposition du texte;
@@ -58,7 +58,7 @@ Chaque sermon porte un code (`90-226`, `45-58`). L'URL canonique est **`https://
 
 Tout sermon retenu au niveau 1 est reporté dans `sermon_links` (voir la structure JSON), pour que le lecteur du livrable ouvre l'exposition d'un clic. **Un code non vérifié ne se lie pas** : un lien fabriqué est une citation fabriquée par un autre moyen.
 
-Dans le dépôt CoramDeo, **`tools/gty-index.json` est la seule source autorisée de codes** (2 647 sermons extraits de l'archive par Écriture) : `python tools/sources.py match <dossier>` donne les sermons et les notes de la Bible d'étude qui couvrent une péricope, et `tools/check.py` refuse tout code absent de l'index. Pour une péricope existante, la page `index.html` est la source canonique : corriger le HTML, puis régénérer `.md` et `.pdf` avec `tools/regen.py`.
+Dans le dépôt CoramDeo, **`tools/gty-index.json` est la seule source autorisée de codes** (2 652 sermons) : `python tools/sources.py match <dossier>` donne les sermons et les notes de la Bible d'étude qui couvrent une péricope, et `tools/check.py` refuse tout code absent de l'index. Pour une péricope existante, la page `index.html` est la source canonique : corriger le HTML, puis régénérer `.md` et `.pdf` avec `tools/regen.py`.
 
 ---
 
@@ -103,9 +103,9 @@ Un passage suffit. Ne pas enchaîner cinq questions de clarification avant de co
 
 **2. Arrière-plan historique et culturel.** Réalités politiques et sociales, contexte religieux, pratiques culturelles (hospitalité, honneur et honte, relations patron-client, lois de pureté, cycles agricoles). Signaler deux ou trois détails qu'un lecteur contemporain franchit sans les voir et que l'auditoire d'origine saisissait immédiatement. 2-3 paragraphes, denses et précis.
 
-**3. Étude des mots-clés.** 3 à 5 mots qui portent un poids théologique, dont le champ sémantique compte pour l'interprétation, ou que les versions rendent différemment. Pour chacun : mot français (NEG79), translittération, sens littéral, champ sémantique, comparaison S21 / NEG79 / Darby / LSG / KJF. **Le jugement interprétatif sur chaque mot suit la lecture de MacArthur** — au niveau ∅, il suit la lexicographie seule, et le dit.
+**3. Étude des mots-clés.** 3 à 5 mots qui portent un poids théologique, dont le champ sémantique compte pour l'interprétation, ou que les versions rendent différemment. Pour chacun : mot français (NEG79), translittération, sens littéral, champ sémantique, comparaison S21 / NEG79 / Darby / LSG / KJF. **Le jugement interprétatif sur chaque mot suit la lecture de MacArthur** (au niveau ∅, il suit la lexicographie seule, et le dit).
 
-**4. Exposition MacArthur.** Déclarer le niveau de l'échelle atteint, puis : la question interprétative principale du passage, où MacArthur se situe, et l'exposition de cette position comme le sens du texte. Citer avec parcimonie et exactitude. **Ne jamais fabriquer une citation.** Si seule la position est documentée et non les mots, résumer la position — ne pas inventer de formulation entre guillemets.
+**4. Exposition MacArthur.** Déclarer le niveau de l'échelle atteint, puis : la question interprétative principale du passage, où MacArthur se situe, et l'exposition de cette position comme le sens du texte. Citer avec parcimonie et exactitude. **Ne jamais fabriquer une citation.** Si seule la position est documentée et non les mots, résumer la position sans inventer de formulation entre guillemets.
 
 **5. Renvois et passages parallèles.** 5 à 8 passages, chacun avec une phrase de justification et un type : *Parallèle direct*, *Lien thématique*, *Arrière-plan AT*.
 
@@ -129,20 +129,20 @@ Prérequis : `pip install reportlab`.
 
 Nom de base : `Recherche-MacArthur-<passage>` (p. ex. `Recherche-MacArthur-Luc-17-1-10.pdf/.md/.html`).
 
-Emplacement : les trois fichiers sont écrits dans `4 - Sermon/` du dépôt CoramDeo, sauf si l'utilisateur indique un autre dossier.
+Emplacement dans le corpus : `3 - Pérégrination/<livre>/<péricope>/` (`index.html` est la source canonique ; régénérer `.md` et `.pdf` via `python tools/regen.py <dossier>`). Hors corpus, écrire dans le dossier indiqué par l'utilisateur.
 
 ### Présentation HTML
 
-Adapter `assets/template-presentation.html` (repris du site Discipulat-EBC). Fichier autonome, CSS et JS en ligne, aucune dépendance externe.
+Adapter `assets/template-presentation.html` (coquille MWG Sola Scriptura : feuilles externes `assets/nav.css`, `Evangile/assets/evangile.css`, `CoramDeo/assets/coramdeo.css` et scripts différés `nav.js`, `evangile.js`, `coramdeo.js` ; zéro dépendance réseau, zéro `<style>` ni `<script>` inline).
 
-- **Ne pas toucher à la charpente :** bloc `<style>`, bloc `<script>`, barre de progression, nav, couches `.grain` / `.vignette`, balisage des animations.
+- **Ne pas toucher à la coquille MWG :** marqueurs `SS:*`, `<body class="cd-pericope">`, `<main>` strictement nu (zéro attribut), `<meta name="color-scheme" content="dark light">`, `tabindex="-1"` sur `#hero`. Lancer `python tools/modernize.py` puis `python tools/nav.py` après modification.
 - **En-tête :** `<title>`, `<meta name="description">`, `<meta name="author">`.
 - **Hero :** accroche (`Recherche · <passage>`), titre français court, verset-clé avec référence (NEG), ligne de série (omettre l'élément s'il n'y en a pas), ligne méta (date · André-Guy Bruneau).
-- **Sections, ids conservés :** `#contexte`, `#arriere-plan`, `#mots-cles`, `#commentateurs`, `#renvois`, `#themes`, `#reflexion`. Les liens de nav doivent correspondre aux ids réellement présents.
-- **Pied :** André-Guy Bruneau, passage, date, série, note de traduction. Retirer le logo du dépôt, les lignes église/pasteur et les liens « retour ».
-- **Liens de sermons :** reprendre `sermon_links` dans `#commentateurs`, sous le niveau de source, sous forme de **tableau à trois colonnes : Code, Sermon, Passage**, pour rester en parité avec le PDF et le Markdown. Réutiliser le gabarit de tableau existant (`<div class="table-wrap"><table class="mots">`, code dans un `<th scope="row"><span class="mot-fr">`), sans ajouter de CSS. Le code se lit dans l'URL : `.../sermons/90-226` donne `90-226`, `.../sermons/series/255/...` donne `Série 255`; colonne vide si l'URL n'a pas cette forme. Le titre porte le lien : `<a href="…" target="_blank" rel="noopener">`.
+- **Sections, ids conservés :** `#contexte`, `#arriere-plan`, `#mots-cles`, `#commentateurs`, `#renvois`, `#themes`, `#reflexion`. Poser `lang="el"` (NT) ou `lang="he"` (AT) sur chaque `<span class="mot-gr">`.
+- **Pied :** André-Guy Bruneau, passage, date, série, note de traduction, mention `.footer__ia`, ligne de licence (`SS:LICENSE`) et `<p class="footer__sdg" lang="la">Soli Deo Gloria</p>`.
+- **Liens de sermons :** reprendre `sermon_links` dans `#commentateurs`, sous le niveau de source, sous forme de **tableau à trois colonnes : Code, Sermon, Passage**, pour rester en parité avec le PDF et le Markdown. Réutiliser le gabarit de tableau existant (`<div class="table-wrap"><table class="mots">`, code dans un `<th scope="row"><span class="mot-fr">`), sans ajouter de CSS. Le code se lit dans l'URL : `.../sermons/90-226` donne `90-226`, `.../sermons/series/255/...` donne `Série 255`; colonne vide si l'URL n'a pas cette forme. Le titre porte le lien : `<a href="…" lang="en" target="_blank" rel="noopener">`.
 - **Parité de contenu** avec le Markdown, condensée seulement là où la mise en page l'exige.
-- **Texte justifié.** Le gabarit justifie tout le corps du texte (`.lead`, `.points li`, `.section > p`, `.section .body p`, `.verse__text`, cellules de prose de `.mots`, renvois, thèmes, questions), comme le fait le PDF et `assets/nav.css`. Ne pas réintroduire d'alignement à gauche sur ces blocs. En-têtes de section, étiquettes, titres et colonnes tabulaires courtes (`.trad`, tableau des sermons GTY) restent tels quels.
+- **Texte justifié.** La feuille `CoramDeo/assets/coramdeo.css` justifie la prose (`.lead`, `.points li`, `.section > p`, `.section .body p`, cellules de prose de `.mots`, renvois, thèmes, questions), comme le fait le PDF. Ne pas introduire d'attribut `style="..."` inline. En-têtes de section, étiquettes, titres, épigraphes et colonnes tabulaires courtes (`.trad`, tableau des sermons GTY) restent ferrés à gauche.
 
 ### Structure JSON
 

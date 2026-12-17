@@ -108,9 +108,9 @@ Exposition intégrale des treize versets d'Apocalypse 8 : 8.1-5 est exposé dans
 
 | Code | Sermon | Passage |
 |---|---|---|
-| 66-31 | [The Seventh Seal](https://www.gty.org/sermons/66-31/the-seventh-seal) | Ap 8.1-5 |
-| 66-32 | [Divine Destruction of Earth's Ecology](https://www.gty.org/sermons/66-32/divine-destruction-of-earths-ecology) | Ap 8.6-13 |
-| 66-33 | [Hell on Earth](https://www.gty.org/sermons/66-33/hell-on-earth) | Ap 8.13; 9.1-12 |
+| 66-31 | [The Seventh Seal](https://www.gty.org/sermons/66-31) | Ap 8.1-5 |
+| 66-32 | [Divine Destruction of Earth's Ecology](https://www.gty.org/sermons/66-32) | Ap 8.6-13 |
+| 66-33 | [Hell on Earth](https://www.gty.org/sermons/66-33) | Ap 8.13; 9.1-12 |
 
 La question centrale d'Apocalypse 8 est de comprendre ce que contient le septième sceau et la nature réelle des jugements déclenchés par les quatre premières trompettes. MacArthur expose que le septième sceau englobe l'ensemble des quatorze derniers jugements (les sept trompettes et les sept coupes) et que les quatre premières trompettes frappent littéralement l'écologie terrestre en réponse directe aux prières des saints et au rejet obstiné du Créateur (66-31, 66-32).
 

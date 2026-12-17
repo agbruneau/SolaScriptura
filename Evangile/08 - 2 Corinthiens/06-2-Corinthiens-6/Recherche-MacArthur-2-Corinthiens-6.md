@@ -10,15 +10,41 @@
 
 ## Contexte du passage
 
-> « Puisque nous travaillons avec Dieu, nous vous exhortons à ne pas recevoir la grâce de Dieu en vain. Car il dit: Au temps favorable je t’ai exaucé, Au jour du salut je t’ai secouru. Voici maintenant le temps favorable, voici maintenant le jour du salut. » (2 Corinthiens 6.1-2, NEG)
+> « Puisque nous travaillons avec Dieu, nous vous exhortons à ne pas recevoir la grâce de Dieu en vain. » (2 Corinthiens 6.1, NEG)
 
-> « Nous ne voulons scandaliser personne en quoi que ce soit, afin que le ministère ne soit pas un objet de blâme. Mais nous nous rendons recommandables à tous égards, comme serviteurs de Dieu, par beaucoup de patience dans les tribulations, dans les calamités, dans les détresses, sous les coups, dans les prisons, dans les séditions, dans les travaux, dans les veilles, dans les jeûnes; par la pureté, par la connaissance, par la longanimité, par la bonté, par l’Esprit saint, par un amour sincère, » (2 Corinthiens 6.3-6, NEG)
+> « Car il dit: Au temps favorable je t’ai exaucé, Au jour du salut je t’ai secouru. Voici maintenant le temps favorable, voici maintenant le jour du salut. » (2 Corinthiens 6.2, NEG)
 
-> « au milieu de la gloire et de l’ignominie, au milieu de la mauvaise et de la bonne réputation; étant regardés comme imposteurs, quoique véridiques; comme inconnus, quoique bien connus; comme mourants, et voici nous vivons; comme châtiés, quoique non mis à mort; comme attristés, et nous sommes toujours joyeux; comme pauvres, et nous en enrichissons plusieurs; comme n’ayant rien, et nous possédons toutes choses. » (2 Corinthiens 6.8-10, NEG)
+> « Nous ne voulons scandaliser personne en quoi que ce soit, afin que le ministère ne soit pas un objet de blâme. » (2 Corinthiens 6.3, NEG)
 
-> « Notre bouche s’est ouverte pour vous, Corinthiens, notre cœur s’est élargi; vous n’y êtes point à l’étroit, mais c’est votre cœur qui s’est rétréci pour nous. Rendez-nous la pareille – je vous parle comme à mes enfants – élargissez aussi votre cœur! » (2 Corinthiens 6.11-13, NEG)
+> « Mais nous nous rendons recommandables à tous égards, comme serviteurs de Dieu, par beaucoup de patience dans les tribulations, dans les calamités, dans les détresses, » (2 Corinthiens 6.4, NEG)
 
-> « Ne vous mettez pas avec les infidèles sous un joug étranger. Car quel rapport y a-t-il entre la justice et l’iniquité? ou qu’y a-t-il de commun entre la lumière et les ténèbres? Quel accord y a-t-il entre Christ et Bélial? ou quelle part a le fidèle avec l’infidèle? Quel rapport y a-t-il entre le temple de Dieu et les idoles? Car nous sommes le temple du Dieu vivant, comme Dieu l’a dit: J’habiterai et je marcherai au milieu d’eux; je serai leur Dieu, et ils seront mon peuple. C’est pourquoi, Sortez du milieu d’eux, Et séparez-vous, dit le Seigneur; Ne touchez pas à ce qui est impur, Et je vous accueillerai. Je serai pour vous un Père, Et vous serez pour moi des fils et des filles, Dit le Seigneur tout-puissant. » (2 Corinthiens 6.14-18, NEG)
+> « sous les coups, dans les prisons, dans les séditions, dans les travaux, dans les veilles, dans les jeûnes; » (2 Corinthiens 6.5, NEG)
+
+> « par la pureté, par la connaissance, par la longanimité, par la bonté, par l’Esprit saint, par un amour sincère, » (2 Corinthiens 6.6, NEG)
+
+> « par la parole de vérité, par la puissance de Dieu, par les armes offensives et défensives de la justice; » (2 Corinthiens 6.7, NEG)
+
+> « au milieu de la gloire et de l’ignominie, au milieu de la mauvaise et de la bonne réputation; étant regardés comme imposteurs, quoique véridiques; » (2 Corinthiens 6.8, NEG)
+
+> « comme inconnus, quoique bien connus; comme mourants, et voici nous vivons; comme châtiés, quoique non mis à mort; » (2 Corinthiens 6.9, NEG)
+
+> « comme attristés, et nous sommes toujours joyeux; comme pauvres, et nous en enrichissons plusieurs; comme n’ayant rien, et nous possédons toutes choses. » (2 Corinthiens 6.10, NEG)
+
+> « Notre bouche s’est ouverte pour vous, Corinthiens, notre cœur s’est élargi; » (2 Corinthiens 6.11, NEG)
+
+> « vous n’y êtes point à l’étroit, mais c’est votre cœur qui s’est rétréci pour nous. » (2 Corinthiens 6.12, NEG)
+
+> « Rendez-nous la pareille – je vous parle comme à mes enfants – élargissez aussi votre cœur! » (2 Corinthiens 6.13, NEG)
+
+> « Ne vous mettez pas avec les infidèles sous un joug étranger. Car quel rapport y a-t-il entre la justice et l’iniquité? ou qu’y a-t-il de commun entre la lumière et les ténèbres? » (2 Corinthiens 6.14, NEG)
+
+> « Quel accord y a-t-il entre Christ et Bélial? ou quelle part a le fidèle avec l’infidèle? » (2 Corinthiens 6.15, NEG)
+
+> « Quel rapport y a-t-il entre le temple de Dieu et les idoles? Car nous sommes le temple du Dieu vivant, comme Dieu l’a dit: J’habiterai et je marcherai au milieu d’eux; je serai leur Dieu, et ils seront mon peuple. » (2 Corinthiens 6.16, NEG)
+
+> « C’est pourquoi, Sortez du milieu d’eux, Et séparez-vous, dit le Seigneur; Ne touchez pas à ce qui est impur, Et je vous accueillerai. » (2 Corinthiens 6.17, NEG)
+
+> « Je serai pour vous un Père, Et vous serez pour moi des fils et des filles, Dit le Seigneur tout-puissant. » (2 Corinthiens 6.18, NEG)
 
 Prolongeant immédiatement la supplication des ambassadeurs de 5.20 (« Puisque nous travaillons avec Dieu, nous vous exhortons... », 6.1), le chapitre 6 s'articule en trois mouvements majeurs : 1) Paul presse les Corinthiens exposés aux faux apôtres de ne pas recevoir l'Évangile de la grâce en vain, car « voici maintenant le jour du salut » (6.1-2); 2) dans son catalogue péristatique le plus développé (27 traits répartis en 6.3-10), il démontre l'authenticité de son ministère par son endurance irréprochable dans les tribulations, la pureté de ses armes spirituelles et les neuf paradoxes de sa vie chrétienne; 3) ouvrant tout grand son cœur paternel (6.11-13), il leur ordonne de rompre tout « joug mal assorti » (*heterozygountes*) avec les incrédules et l'idolâtrie parce que l'Église est le temple du Dieu vivant (6.14-18, unité qui culmine au verset 7.1 avant de reprendre l'appel d'affection en 7.2-4).
 

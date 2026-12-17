@@ -10,11 +10,63 @@
 
 ## Contexte du passage
 
-> « Comme Abraham crut à Dieu, et que cela lui fut imputé à justice, reconnaissez donc que ce sont ceux qui ont la foi qui sont fils d’Abraham. » (Galates 3.6-7, NEG)
+> « O Galates dépourvus de sens! qui vous a fascinés, vous, aux yeux de qui Jésus-Christ a été peint comme crucifié? » (Galates 3.1, NEG)
+
+> « Voici seulement ce que je veux apprendre de vous: Est-ce par les œuvres de la loi que vous avez reçu l’Esprit, ou par la prédication de la foi? » (Galates 3.2, NEG)
+
+> « Etes-vous tellement dépourvus de sens? Après avoir commencé par l’Esprit, voulez-vous maintenant finir par la chair? » (Galates 3.3, NEG)
+
+> « Avez-vous tant souffert en vain? si toutefois c’est en vain. » (Galates 3.4, NEG)
+
+> « Celui qui vous accorde l’Esprit, et qui opère des miracles parmi vous, le fait-il donc par les œuvres de la loi, ou par la prédication de la foi? » (Galates 3.5, NEG)
+
+> « Comme Abraham crut à Dieu, et que cela lui fut imputé à justice, » (Galates 3.6, NEG)
+
+> « reconnaissez donc que ce sont ceux qui ont la foi qui sont fils d’Abraham. » (Galates 3.7, NEG)
+
+> « Aussi l’Ecriture, prévoyant que Dieu justifierait les païens par la foi, a d’avance annoncé cette bonne nouvelle à Abraham: Toutes les nations seront bénies en toi! » (Galates 3.8, NEG)
+
+> « Ainsi, ceux qui croient sont bénis avec Abraham le croyant. » (Galates 3.9, NEG)
+
+> « Car tous ceux qui s’attachent aux œuvres de la loi sont sous la malédiction; car il est écrit: Maudit est quiconque n’observe pas tout ce qui est écrit dans le livre de la loi, et ne le met pas en pratique. » (Galates 3.10, NEG)
+
+> « Et que nul ne soit justifié devant Dieu par la loi, cela est évident, puisqu’il est dit: Le juste vivra par la foi. » (Galates 3.11, NEG)
+
+> « Or, la loi ne procède pas de la foi; mais elle dit: Celui qui mettra ces choses en pratique vivra par elles. » (Galates 3.12, NEG)
+
+> « Christ nous a rachetés de la malédiction de la loi, étant devenu malédiction pour nous – car il est écrit: Maudit est quiconque est pendu au bois – » (Galates 3.13, NEG)
+
+> « afin que la bénédiction d’Abraham ait pour les païens son accomplissement en Jésus-Christ, et que nous recevions par la foi l’Esprit qui avait été promis. » (Galates 3.14, NEG)
+
+> « Frères (je parle à la manière des hommes), un testament en bonne forme, bien que fait par un homme, n’est annulé par personne, et personne n’y ajoute. » (Galates 3.15, NEG)
+
+> « Or, les promesses ont été faites à Abraham et à sa descendance. Il n’est pas dit: et aux descendances, comme s’il s’agissait de plusieurs, mais comme il s’agit d’une seule: et à ta descendance, c’est-à-dire à Christ. » (Galates 3.16, NEG)
 
 > « Voici ce que je veux dire: un testament, que Dieu a confirmé antérieurement, ne peut pas être annulé, et ainsi la promesse rendue sans effet, par la loi survenue quatre cent trente ans plus tard. » (Galates 3.17, NEG)
 
+> « Car si l’héritage venait de la loi, il ne viendrait plus de la promesse; or, c’est par la promesse que Dieu a fait à Abraham ce don de sa grâce. » (Galates 3.18, NEG)
+
+> « Pourquoi donc la loi? Elle a été donnée ensuite à cause des transgressions, jusqu’à ce que vienne la descendance à qui la promesse avait été faite; elle a été promulguée par des anges, au moyen d’un médiateur. » (Galates 3.19, NEG)
+
+> « Or, le médiateur n’est pas médiateur d’un seul, tandis que Dieu est un seul. » (Galates 3.20, NEG)
+
+> « La loi est-elle donc contre les promesses de Dieu? Loin de là! S’il avait été donné une loi qui puisse procurer la vie, la justice viendrait réellement de la loi. » (Galates 3.21, NEG)
+
+> « Mais l’Ecriture a tout renfermé sous le péché, afin que ce qui avait été promis soit donné par la foi en Jésus-Christ à ceux qui croient. » (Galates 3.22, NEG)
+
+> « Avant que la foi vienne, nous étions enfermés sous la garde de la loi, en vue de la foi qui devait être révélée. » (Galates 3.23, NEG)
+
 > « Ainsi la loi a été comme un précepteur pour nous conduire à Christ, afin que nous soyons justifiés par la foi. » (Galates 3.24, NEG)
+
+> « La foi étant venue, nous ne sommes plus sous ce précepteur. » (Galates 3.25, NEG)
+
+> « Car vous êtes tous fils de Dieu par la foi en Jésus-Christ; » (Galates 3.26, NEG)
+
+> « vous tous, qui avez été baptisés en Christ, vous avez revêtu Christ. » (Galates 3.27, NEG)
+
+> « Il n’y a plus ni Juif ni Grec, il n’y a plus ni esclave ni libre, il n’y a plus ni homme ni femme; car tous vous êtes un en Jésus-Christ. » (Galates 3.28, NEG)
+
+> « Et si vous êtes à Christ, vous êtes donc la descendance d’Abraham, héritiers selon la promesse. » (Galates 3.29, NEG)
 
 Galates 3 ouvre la partie doctrinale de la lettre : Paul ne défend plus son apostolat, il prouve que l'Esprit, la justice et l'héritage se reçoivent par la foi, et que la loi, venue après la promesse, ne l'annule pas ni ne la complète.
 

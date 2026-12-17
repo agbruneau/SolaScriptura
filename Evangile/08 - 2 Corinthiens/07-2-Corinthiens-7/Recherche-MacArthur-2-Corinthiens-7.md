@@ -12,13 +12,35 @@
 
 > « Ayant donc de telles promesses, bien-aimés, purifions-nous de toute souillure de la chair et de l’esprit, en achevant notre sanctification dans la crainte de Dieu. » (2 Corinthiens 7.1, NEG)
 
-> « Donnez-nous une place dans vos cœurs! Nous n’avons fait tort à personne, nous n’avons ruiné personne, nous n’avons tiré du profit de personne. Ce n’est pas pour vous condamner que je parle de la sorte; car j’ai déjà dit que vous êtes dans nos cœurs à la vie et à la mort. J’ai une grande confiance en vous, j’ai tout sujet de me glorifier de vous; je suis rempli de consolation, je suis comblé de joie au milieu de toutes nos afflictions. » (2 Corinthiens 7.2-4, NEG)
+> « Donnez-nous une place dans vos cœurs! Nous n’avons fait tort à personne, nous n’avons ruiné personne, nous n’avons tiré du profit de personne. » (2 Corinthiens 7.2, NEG)
 
-> « Car, depuis notre arrivée en Macédoine, notre chair n’eut aucun repos; nous étions affligés de toute manière: luttes au-dehors, craintes au-dedans. Mais Dieu, qui console ceux qui sont abattus, nous a consolés par l’arrivée de Tite, et non seulement par son arrivée, mais encore par la consolation que Tite lui-même ressentait à votre sujet: il nous a raconté votre ardent désir, vos larmes, votre zèle pour moi, en sorte que ma joie a été d’autant plus grande. » (2 Corinthiens 7.5-7, NEG)
+> « Ce n’est pas pour vous condamner que je parle de la sorte; car j’ai déjà dit que vous êtes dans nos cœurs à la vie et à la mort. » (2 Corinthiens 7.3, NEG)
 
-> « Quoique je vous aie attristés par ma lettre, je ne m’en repens pas. Et, si je m’en suis repenti – car je vois que cette lettre vous a attristés, bien que momentanément – je me réjouis à cette heure, non pas de ce que vous avez été attristés, mais de ce que votre tristesse vous a portés à la repentance; car vous avez été attristés selon Dieu, afin de ne recevoir de notre part aucun dommage. En effet, la tristesse selon Dieu produit une repentance à salut dont on ne se repent jamais, tandis que la tristesse du monde produit la mort. Et voici, cette même tristesse selon Dieu, quel empressement n’a-t-elle pas produit en vous! Quelle justification, quelle indignation, quelle crainte, quel désir ardent, quel zèle, quelle punition! Vous avez montré à tous égards que vous étiez purs dans cette affaire. » (2 Corinthiens 7.8-11, NEG)
+> « J’ai une grande confiance en vous, j’ai tout sujet de me glorifier de vous; je suis rempli de consolation, je suis comblé de joie au milieu de toutes nos afflictions. » (2 Corinthiens 7.4, NEG)
 
-> « C’est pourquoi nous avons été consolés. Mais, outre notre consolation, nous avons été réjouis beaucoup plus encore par la joie de Tite, dont l’esprit a été tranquillisé par vous tous. Et si devant lui je me suis un peu glorifié à votre sujet, je n’en ai point eu de confusion; mais, comme nous vous avons toujours parlé selon la vérité, ce dont nous nous sommes glorifiés auprès de Tite s’est trouvé être aussi la vérité. Il éprouve pour vous un redoublement d’affection, au souvenir de votre obéissance à tous, et de l’accueil que vous lui avez réservé avec crainte et tremblement. Je me réjouis de pouvoir en toutes choses me confier en vous. » (2 Corinthiens 7.13-16, NEG)
+> « Car, depuis notre arrivée en Macédoine, notre chair n’eut aucun repos; nous étions affligés de toute manière: luttes au-dehors, craintes au-dedans. » (2 Corinthiens 7.5, NEG)
+
+> « Mais Dieu, qui console ceux qui sont abattus, nous a consolés par l’arrivée de Tite, » (2 Corinthiens 7.6, NEG)
+
+> « et non seulement par son arrivée, mais encore par la consolation que Tite lui-même ressentait à votre sujet: il nous a raconté votre ardent désir, vos larmes, votre zèle pour moi, en sorte que ma joie a été d’autant plus grande. » (2 Corinthiens 7.7, NEG)
+
+> « Quoique je vous aie attristés par ma lettre, je ne m’en repens pas. Et, si je m’en suis repenti – car je vois que cette lettre vous a attristés, bien que momentanément – » (2 Corinthiens 7.8, NEG)
+
+> « je me réjouis à cette heure, non pas de ce que vous avez été attristés, mais de ce que votre tristesse vous a portés à la repentance; car vous avez été attristés selon Dieu, afin de ne recevoir de notre part aucun dommage. » (2 Corinthiens 7.9, NEG)
+
+> « En effet, la tristesse selon Dieu produit une repentance à salut dont on ne se repent jamais, tandis que la tristesse du monde produit la mort. » (2 Corinthiens 7.10, NEG)
+
+> « Et voici, cette même tristesse selon Dieu, quel empressement n’a-t-elle pas produit en vous! Quelle justification, quelle indignation, quelle crainte, quel désir ardent, quel zèle, quelle punition! Vous avez montré à tous égards que vous étiez purs dans cette affaire. » (2 Corinthiens 7.11, NEG)
+
+> « Si donc je vous ai écrit, ce n’était ni à cause de celui qui a fait l’injure, ni à cause de celui qui l’a reçue; c’était afin que votre empressement pour nous soit manifesté parmi vous devant Dieu. » (2 Corinthiens 7.12, NEG)
+
+> « C’est pourquoi nous avons été consolés. Mais, outre notre consolation, nous avons été réjouis beaucoup plus encore par la joie de Tite, dont l’esprit a été tranquillisé par vous tous. » (2 Corinthiens 7.13, NEG)
+
+> « Et si devant lui je me suis un peu glorifié à votre sujet, je n’en ai point eu de confusion; mais, comme nous vous avons toujours parlé selon la vérité, ce dont nous nous sommes glorifiés auprès de Tite s’est trouvé être aussi la vérité. » (2 Corinthiens 7.14, NEG)
+
+> « Il éprouve pour vous un redoublement d’affection, au souvenir de votre obéissance à tous, et de l’accueil que vous lui avez réservé avec crainte et tremblement. » (2 Corinthiens 7.15, NEG)
+
+> « Je me réjouis de pouvoir en toutes choses me confier en vous. » (2 Corinthiens 7.16, NEG)
 
 Le chapitre 7 clôt la première grande section de l'épître (ch. 1-7) en ramenant à leur dénouement trois fils majeurs : 1) le verset 1 achève directement l'exhortation de 6.14-18 en tirant des promesses d'alliance de Dieu l'appel à se purifier de toute souillure de la chair et de l'esprit; 2) les versets 2 à 4 reprennent le plaidoyer d'affection paternelle ouvert en 6.11-13 (« Donnez-nous une place dans vos cœurs ! »); 3) les versets 5 à 16 renouent enfin le fil narratif interrompu en 2.13 (après la grande parenthèse apologétique de 2.14 à 7.4) : arrivé en Macédoine le cœur rongé d'inquiétude, Paul est consolé par l'arrivée de Tite qui lui annonce que la « lettre de larmes » a produit chez les Corinthiens la tristesse selon Dieu menant à une repentance authentique.
 

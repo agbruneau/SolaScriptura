@@ -10,15 +10,41 @@
 
 ## Contexte du passage
 
-> « C’est pourquoi, ayant ce ministère selon la miséricorde qui nous a été faite, nous ne perdons pas courage. Nous rejetons les choses honteuses qui se font en secret, nous n’avons point une conduite astucieuse, et nous n’altérons point la parole de Dieu. Mais en publiant la vérité, nous nous recommandons à toute conscience d’homme devant Dieu. » (2 Corinthiens 4.1-2, NEG)
+> « C’est pourquoi, ayant ce ministère selon la miséricorde qui nous a été faite, nous ne perdons pas courage. » (2 Corinthiens 4.1, NEG)
 
-> « pour les incrédules dont le dieu de ce siècle a aveuglé l’intelligence, afin qu’ils ne voient pas briller la splendeur de l’Evangile de la gloire de Christ, qui est l’image de Dieu. Nous ne nous prêchons pas nous-mêmes; c’est Jésus-Christ le Seigneur que nous prêchons, et nous nous disons vos serviteurs à cause de Jésus. Car Dieu, qui a dit: La lumière brillera du sein des ténèbres! a fait briller la lumière dans nos cœurs pour faire resplendir la connaissance de la gloire de Dieu sur la face de Christ. » (2 Corinthiens 4.4-6, NEG)
+> « Nous rejetons les choses honteuses qui se font en secret, nous n’avons point une conduite astucieuse, et nous n’altérons point la parole de Dieu. Mais en publiant la vérité, nous nous recommandons à toute conscience d’homme devant Dieu. » (2 Corinthiens 4.2, NEG)
 
-> « Nous portons ce trésor dans des vases de terre, afin que cette grande puissance soit attribuée à Dieu, et non pas à nous. Nous sommes pressés de toute manière, mais non réduits à l’extrémité; dans la détresse, mais non dans le désespoir; persécutés, mais non abandonnés; abattus, mais non perdus; portant toujours avec nous dans notre corps la mort de Jésus, afin que la vie de Jésus soit aussi manifestée dans notre corps. » (2 Corinthiens 4.7-10, NEG)
+> « Si notre Evangile est encore voilé, il est voilé pour ceux qui périssent, » (2 Corinthiens 4.3, NEG)
 
-> « Et comme nous avons le même esprit de foi qui est exprimé dans cette parole de l’Ecriture: J’ai cru, c’est pourquoi j’ai parlé! nous aussi nous croyons, et c’est pour cela que nous parlons, sachant que celui qui a ressuscité le Seigneur Jésus nous ressuscitera aussi avec Jésus, et nous fera paraître avec vous en sa présence. Car tout cela arrive à cause de vous, afin que la grâce, en se multipliant, fasse abonder, à la gloire de Dieu, les actions de grâces d’un plus grand nombre. » (2 Corinthiens 4.13-15, NEG)
+> « pour les incrédules dont le dieu de ce siècle a aveuglé l’intelligence, afin qu’ils ne voient pas briller la splendeur de l’Evangile de la gloire de Christ, qui est l’image de Dieu. » (2 Corinthiens 4.4, NEG)
 
-> « C’est pourquoi nous ne perdons pas courage. Et même si notre homme extérieur se détruit, notre homme intérieur se renouvelle de jour en jour. Car nos légères afflictions du moment présent produisent pour nous, au-delà de toute mesure, un poids éternel de gloire, parce que nous regardons, non point aux choses visibles, mais à celles qui sont invisibles; car les choses visibles sont passagères, et les invisibles sont éternelles. » (2 Corinthiens 4.16-18, NEG)
+> « Nous ne nous prêchons pas nous-mêmes; c’est Jésus-Christ le Seigneur que nous prêchons, et nous nous disons vos serviteurs à cause de Jésus. » (2 Corinthiens 4.5, NEG)
+
+> « Car Dieu, qui a dit: La lumière brillera du sein des ténèbres! a fait briller la lumière dans nos cœurs pour faire resplendir la connaissance de la gloire de Dieu sur la face de Christ. » (2 Corinthiens 4.6, NEG)
+
+> « Nous portons ce trésor dans des vases de terre, afin que cette grande puissance soit attribuée à Dieu, et non pas à nous. » (2 Corinthiens 4.7, NEG)
+
+> « Nous sommes pressés de toute manière, mais non réduits à l’extrémité; dans la détresse, mais non dans le désespoir; » (2 Corinthiens 4.8, NEG)
+
+> « persécutés, mais non abandonnés; abattus, mais non perdus; » (2 Corinthiens 4.9, NEG)
+
+> « portant toujours avec nous dans notre corps la mort de Jésus, afin que la vie de Jésus soit aussi manifestée dans notre corps. » (2 Corinthiens 4.10, NEG)
+
+> « Car nous qui vivons, nous sommes sans cesse livrés à la mort à cause de Jésus, afin que la vie de Jésus soit aussi manifestée dans notre chair mortelle. » (2 Corinthiens 4.11, NEG)
+
+> « Ainsi la mort agit en nous, et la vie agit en vous. » (2 Corinthiens 4.12, NEG)
+
+> « Et comme nous avons le même esprit de foi qui est exprimé dans cette parole de l’Ecriture: J’ai cru, c’est pourquoi j’ai parlé! nous aussi nous croyons, et c’est pour cela que nous parlons, » (2 Corinthiens 4.13, NEG)
+
+> « sachant que celui qui a ressuscité le Seigneur Jésus nous ressuscitera aussi avec Jésus, et nous fera paraître avec vous en sa présence. » (2 Corinthiens 4.14, NEG)
+
+> « Car tout cela arrive à cause de vous, afin que la grâce, en se multipliant, fasse abonder, à la gloire de Dieu, les actions de grâces d’un plus grand nombre. » (2 Corinthiens 4.15, NEG)
+
+> « C’est pourquoi nous ne perdons pas courage. Et même si notre homme extérieur se détruit, notre homme intérieur se renouvelle de jour en jour. » (2 Corinthiens 4.16, NEG)
+
+> « Car nos légères afflictions du moment présent produisent pour nous, au-delà de toute mesure, » (2 Corinthiens 4.17, NEG)
+
+> « un poids éternel de gloire, parce que nous regardons, non point aux choses visibles, mais à celles qui sont invisibles; car les choses visibles sont passagères, et les invisibles sont éternelles. » (2 Corinthiens 4.18, NEG)
 
 Encadré par la double déclaration « C'est pourquoi... nous ne perdons pas courage » (*ouk enkakoumen*, 4.1 et 4.16), le chapitre 4 poursuit directement la pensée de 3.18 : parce que Dieu lui a confié par pure miséricorde un ministère aussi glorieux que celui de la nouvelle alliance, Paul rejette toute ruse honteuse et toute falsification de la Parole (4.1-2). Si son Évangile demeure voilé pour ceux qui périssent, c'est que le dieu de ce siècle a aveuglé leur intelligence; mais le Dieu créateur de la lumière fait briller dans les cœurs la connaissance de sa gloire sur la face de Christ (4.3-6). Puis Paul répond à l'objection des Corinthiens séduits par le prestige des faux apôtres : pourquoi l'apôtre d'une alliance si glorieuse est-il si faible et persécuté ? Parce que Dieu place ce trésor dans de fragiles vases de terre afin que l'excellence de la puissance soit attribuée à Dieu seul (4.7-15), et que les légères afflictions présentes produisent un poids éternel de gloire (4.16-18).
 

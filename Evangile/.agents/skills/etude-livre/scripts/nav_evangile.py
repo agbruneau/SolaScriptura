@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Injection idempotente de la navigation unifiee Sola Scriptura dans Evangile/.
+"""Injection idempotente de la navigation unifiée Sola Scriptura dans Evangile/.
 
 Traite les 314 fichiers HTML de l'arborescence Evangile/ :
   - 27 portails de livres : Evangile/<Rang> - <Livre>/index.html (prof. 2, ROOT="../../")
@@ -7,10 +7,11 @@ Traite les 314 fichiers HTML de l'arborescence Evangile/ :
   - 260 recherches par chapitre : .../<pad>-<Slug>-<n>/Recherche-MacArthur-<Slug>-<n>.html (prof. 3, ROOT="../../../")
 
 Respecte strictement :
-  - Contrat HTML unifie (marqueurs SS:HEAD, SS:BAR, SS:CRUMB, SS:PAGER, SS:SCRIPT)
-  - 100 % chemins relatifs percent-encodes (compatible file://, localhost et GitHub Pages)
-  - Zero tiret cadratin (\\u2014)
-  - Idempotence complete (re-executable sans duplication)
+  - Contrat HTML unifié (marqueurs SS:HEAD, SS:BAR, SS:CRUMB, SS:PAGER, SS:SCRIPT)
+  - 100 % chemins relatifs percent-encodés (compatible file://, localhost et GitHub Pages)
+  - Zéro tiret cadratin (\\u2014)
+  - Fins de ligne LF UTF-8 sans BOM et écriture atomique
+  - Idempotence complète (ré-exécutable sans duplication, y compris par livre)
 """
 
 from __future__ import annotations
@@ -19,62 +20,23 @@ import argparse
 import html
 import re
 import sys
-import time
-import urllib.parse
+from collections.abc import Callable
 from pathlib import Path
 from typing import Any
 
-
-NT_BOOKS: list[dict[str, Any]] = [
-    {"rank": 1, "cd_num": 40, "name": "Matthieu", "slug": "Matthieu", "chapters": 28, "corpus_id": "bloc-evangiles", "corpus_label": "Évangiles et Actes"},
-    {"rank": 2, "cd_num": 41, "name": "Marc", "slug": "Marc", "chapters": 16, "corpus_id": "bloc-evangiles", "corpus_label": "Évangiles et Actes"},
-    {"rank": 3, "cd_num": 42, "name": "Luc", "slug": "Luc", "chapters": 24, "corpus_id": "bloc-evangiles", "corpus_label": "Évangiles et Actes"},
-    {"rank": 4, "cd_num": 43, "name": "Jean", "slug": "Jean", "chapters": 21, "corpus_id": "bloc-evangiles", "corpus_label": "Évangiles et Actes"},
-    {"rank": 5, "cd_num": 44, "name": "Actes", "slug": "Actes", "chapters": 28, "corpus_id": "bloc-evangiles", "corpus_label": "Évangiles et Actes"},
-    {"rank": 6, "cd_num": 45, "name": "Romains", "slug": "Romains", "chapters": 16, "corpus_id": "bloc-paul", "corpus_label": "Épîtres de Paul"},
-    {"rank": 7, "cd_num": 46, "name": "1 Corinthiens", "slug": "1-Corinthiens", "chapters": 16, "corpus_id": "bloc-paul", "corpus_label": "Épîtres de Paul"},
-    {"rank": 8, "cd_num": 47, "name": "2 Corinthiens", "slug": "2-Corinthiens", "chapters": 13, "corpus_id": "bloc-paul", "corpus_label": "Épîtres de Paul"},
-    {"rank": 9, "cd_num": 48, "name": "Galates", "slug": "Galates", "chapters": 6, "corpus_id": "bloc-paul", "corpus_label": "Épîtres de Paul"},
-    {"rank": 10, "cd_num": 49, "name": "Éphésiens", "slug": "Ephesiens", "chapters": 6, "corpus_id": "bloc-paul", "corpus_label": "Épîtres de Paul"},
-    {"rank": 11, "cd_num": 50, "name": "Philippiens", "slug": "Philippiens", "chapters": 4, "corpus_id": "bloc-paul", "corpus_label": "Épîtres de Paul"},
-    {"rank": 12, "cd_num": 51, "name": "Colossiens", "slug": "Colossiens", "chapters": 4, "corpus_id": "bloc-paul", "corpus_label": "Épîtres de Paul"},
-    {"rank": 13, "cd_num": 52, "name": "1 Thessaloniciens", "slug": "1-Thessaloniciens", "chapters": 5, "corpus_id": "bloc-paul", "corpus_label": "Épîtres de Paul"},
-    {"rank": 14, "cd_num": 53, "name": "2 Thessaloniciens", "slug": "2-Thessaloniciens", "chapters": 3, "corpus_id": "bloc-paul", "corpus_label": "Épîtres de Paul"},
-    {"rank": 15, "cd_num": 54, "name": "1 Timothée", "slug": "1-Timothee", "chapters": 6, "corpus_id": "bloc-paul", "corpus_label": "Épîtres de Paul"},
-    {"rank": 16, "cd_num": 55, "name": "2 Timothée", "slug": "2-Timothee", "chapters": 4, "corpus_id": "bloc-paul", "corpus_label": "Épîtres de Paul"},
-    {"rank": 17, "cd_num": 56, "name": "Tite", "slug": "Tite", "chapters": 3, "corpus_id": "bloc-paul", "corpus_label": "Épîtres de Paul"},
-    {"rank": 18, "cd_num": 57, "name": "Philémon", "slug": "Philemon", "chapters": 1, "corpus_id": "bloc-paul", "corpus_label": "Épîtres de Paul"},
-    {"rank": 19, "cd_num": 58, "name": "Hébreux", "slug": "Hebreux", "chapters": 13, "corpus_id": "bloc-generales", "corpus_label": "Épîtres générales"},
-    {"rank": 20, "cd_num": 59, "name": "Jacques", "slug": "Jacques", "chapters": 5, "corpus_id": "bloc-generales", "corpus_label": "Épîtres générales"},
-    {"rank": 21, "cd_num": 60, "name": "1 Pierre", "slug": "1-Pierre", "chapters": 5, "corpus_id": "bloc-generales", "corpus_label": "Épîtres générales"},
-    {"rank": 22, "cd_num": 61, "name": "2 Pierre", "slug": "2-Pierre", "chapters": 3, "corpus_id": "bloc-generales", "corpus_label": "Épîtres générales"},
-    {"rank": 23, "cd_num": 62, "name": "1 Jean", "slug": "1-Jean", "chapters": 5, "corpus_id": "bloc-generales", "corpus_label": "Épîtres générales"},
-    {"rank": 24, "cd_num": 63, "name": "2 Jean", "slug": "2-Jean", "chapters": 1, "corpus_id": "bloc-generales", "corpus_label": "Épîtres générales"},
-    {"rank": 25, "cd_num": 64, "name": "3 Jean", "slug": "3-Jean", "chapters": 1, "corpus_id": "bloc-generales", "corpus_label": "Épîtres générales"},
-    {"rank": 26, "cd_num": 65, "name": "Jude", "slug": "Jude", "chapters": 1, "corpus_id": "bloc-generales", "corpus_label": "Épîtres générales"},
-    {"rank": 27, "cd_num": 66, "name": "Apocalypse", "slug": "Apocalypse", "chapters": 22, "corpus_id": None, "corpus_label": None},
-]
-
-NT_BY_CD_NUM: dict[int, dict[str, Any]] = {b["cd_num"]: b for b in NT_BOOKS}
-NT_BY_RANK: dict[int, dict[str, Any]] = {b["rank"]: b for b in NT_BOOKS}
+try:
+    from . import evangile_common
+except ImportError:
+    import evangile_common
 
 
-def quote_segments(*segments: str) -> str:
-    """Percent-encode chaque segment de chemin relatif (UTF-8, espaces -> %20)."""
-    return "/".join(urllib.parse.quote(seg, safe="") for seg in segments)
-
-
-def book_ev_dir(book: dict[str, Any]) -> str:
-    return f"{book['rank']:02d} - {book['name']}"
-
-
-def book_cd_dir(book: dict[str, Any]) -> str:
-    return f"{book['cd_num']:02d} - {book['name']}"
-
-
-def book_range_suffix(book: dict[str, Any]) -> str:
-    n = book["chapters"]
-    return f"1-{n}" if n > 1 else "1"
+NT_BOOKS = evangile_common.NT_BOOKS
+NT_BY_CD_NUM = evangile_common.NT_BY_CD_NUM
+NT_BY_RANK = evangile_common.NT_BY_RANK
+quote_segments = evangile_common.quote_segments
+book_ev_dir = evangile_common.book_ev_dir
+book_cd_dir = evangile_common.book_cd_dir
+book_range_suffix = evangile_common.book_range_suffix
 
 
 def cross_href_coram_deo(book: dict[str, Any], root_prefix: str) -> str:
@@ -311,7 +273,12 @@ def portal_nav_blocks(book_num: int, root_prefix: str = "../../") -> dict[str, s
     }
 
 
-def _replace_or_insert_block(text: str, marker: str, block: str, insert_fn) -> str:
+def _replace_or_insert_block(
+    text: str,
+    marker: str,
+    block: str,
+    insert_fn: Callable[[str, str], str],
+) -> str:
     pat = re.compile(
         rf"[ \t]*<!-- SS:{marker}:START -->.*?<!-- SS:{marker}:END -->",
         re.S,
@@ -322,7 +289,7 @@ def _replace_or_insert_block(text: str, marker: str, block: str, insert_fn) -> s
 
 
 def _strip_outside_marker(text: str, marker: str, pattern: re.Pattern[str]) -> str:
-    """Supprime les occurrences correspondant a pattern en dehors d'un bloc SS:<marker>."""
+    """Supprime les occurrences correspondant à pattern en dehors d'un bloc SS:<marker>."""
     blk_pat = re.compile(
         rf"([ \t]*<!-- SS:{marker}:START -->.*?<!-- SS:{marker}:END -->)",
         re.S,
@@ -348,12 +315,18 @@ _DUP_SKIP_RE = re.compile(
 
 
 def _ensure_meta_tags(text: str) -> str:
-    """Garantit color-scheme=dark et text-scale=scale dans <head> sans duplication."""
+    """Garantit color-scheme='dark light' et text-scale='scale' dans <head> sans duplication."""
     for meta_name, meta_tag in (
-        ("color-scheme", '<meta name="color-scheme" content="dark">'),
+        ("color-scheme", '<meta name="color-scheme" content="dark light">'),
         ("text-scale", '<meta name="text-scale" content="scale">'),
     ):
-        if re.search(rf'<meta\b[^>]*name=["\']{meta_name}["\']', text, re.I):
+        existing_re = re.compile(
+            rf'<meta\b[^>]*name=["\']{meta_name}["\'][^>]*>',
+            re.I,
+        )
+        if existing_re.search(text):
+            if meta_name == "color-scheme":
+                text = existing_re.sub(meta_tag, text, count=1)
             continue
         out, n = re.subn(
             r'(<meta\b[^>]*name=["\']viewport["\'][^>]*>\n)',
@@ -391,9 +364,8 @@ def _set_html_root_attr(text: str, root_prefix: str) -> str:
 
 
 def inject_portal(html_text: str, book: dict[str, Any]) -> str:
-    """Injecte de facon idempotente la navigation unifiee dans un portail <Livre>/index.html."""
-    crlf = "\r\n" in html_text
-    text = html_text.replace("\r\n", "\n")
+    """Injecte de façon idempotente la navigation unifiée dans un portail <Livre>/index.html (sortie LF)."""
+    text = html_text.replace("\r\n", "\n").replace("\r", "\n")
 
     blocks = portal_nav_blocks(book["cd_num"], root_prefix="../../")
     text = _set_html_root_attr(text, "../../")
@@ -410,7 +382,7 @@ def inject_portal(html_text: str, book: dict[str, Any]) -> str:
 
     text = _replace_or_insert_block(text, "HEAD", blocks["head"], insert_head)
 
-    # 2. BAR (un seul skip-link .ss-skip vers #contenu, juste apres <body>)
+    # 2. BAR (un seul skip-link .ss-skip vers #contenu, juste après <body>)
     text = _strip_outside_marker(text, "BAR", _DUP_SKIP_RE)
 
     def insert_bar(s: str, blk: str) -> str:
@@ -427,7 +399,7 @@ def inject_portal(html_text: str, book: dict[str, Any]) -> str:
 
     text = _replace_or_insert_block(text, "BAR", blocks["bar"], insert_bar)
 
-    # 3. CRUMB (remplace <nav class="fil">...</nav> ou insere dans <header class="tete"> / avant <main>)
+    # 3. CRUMB (remplace <nav class="fil">...</nav> ou insère dans <header class="tete"> / avant <main>)
     def insert_crumb(s: str, blk: str) -> str:
         out, n = re.subn(
             r'[ \t]*<nav class="fil"[^>]*>.*?</nav>',
@@ -454,7 +426,7 @@ def inject_portal(html_text: str, book: dict[str, Any]) -> str:
             flags=re.I,
         )
         if n != 1:
-            raise ValueError('En-tete <header class="tete"> ou <main> introuvable dans portail')
+            raise ValueError('En-tête <header class="tete"> ou <main> introuvable dans portail')
         return out
 
     text = _replace_or_insert_block(text, "CRUMB", blocks["crumb"], insert_crumb)
@@ -494,8 +466,7 @@ def inject_portal(html_text: str, book: dict[str, Any]) -> str:
 
     text = _replace_or_insert_block(text, "SCRIPT", blocks["script"], insert_script)
 
-    text = text.replace("\u2014", "-")
-    return text.replace("\n", "\r\n") if crlf else text
+    return text.replace("\u2014", "-")
 
 
 def inject_leaf(
@@ -505,9 +476,8 @@ def inject_leaf(
     prev_item: tuple[str, str] | None,
     next_item: tuple[str, str] | None,
 ) -> str:
-    """Injecte de facon idempotente la navigation unifiee dans une feuille Recherche-MacArthur-*.html."""
-    crlf = "\r\n" in html_text
-    text = html_text.replace("\r\n", "\n")
+    """Injecte de façon idempotente la navigation unifiée dans une feuille Recherche-MacArthur-*.html (sortie LF)."""
+    text = html_text.replace("\r\n", "\n").replace("\r", "\n")
 
     root_prefix = "../../../"
     text = _set_html_root_attr(text, root_prefix)
@@ -525,7 +495,7 @@ def inject_leaf(
 
     text = _replace_or_insert_block(text, "HEAD", head_blk, insert_head)
 
-    # 2. BAR (juste apres <body>, un seul skip-link .ss-skip vers #contenu)
+    # 2. BAR (juste après <body>, un seul skip-link .ss-skip vers #contenu)
     bar_blk = render_bar_block(root_prefix, include_skip=True, skip_target="#contenu")
     text = _strip_outside_marker(text, "BAR", _DUP_SKIP_RE)
 
@@ -616,20 +586,7 @@ def inject_leaf(
 
     text = _replace_or_insert_block(text, "SCRIPT", script_blk, insert_script)
 
-    text = text.replace("\u2014", "-")
-    return text.replace("\n", "\r\n") if crlf else text
-
-
-def _write_text_retry(path: Path, content: str, retries: int = 5) -> None:
-    """Ecrit un fichier UTF-8 avec reessais brefs (antivirus/indexeur Windows)."""
-    for attempt in range(retries):
-        try:
-            path.write_text(content, encoding="utf-8")
-            return
-        except OSError:
-            if attempt == retries - 1:
-                raise
-            time.sleep(0.06 * (attempt + 1))
+    return text.replace("\u2014", "-")
 
 
 def process_evangile(
@@ -637,11 +594,17 @@ def process_evangile(
     dry_run: bool = False,
     leaves_only: bool = False,
     portals_only: bool = False,
+    book_filter: str = "",
 ) -> dict[str, int]:
-    """Met a jour de facon idempotente les 314 fichiers HTML sous Evangile/."""
+    """Met à jour de façon idempotente les 314 fichiers HTML sous Evangile/ (ou un livre ciblé)."""
     stats = {"portals": 0, "sommaires": 0, "chapters": 0, "changed": 0}
+    books = (
+        [evangile_common.resolve_nt_book(book_filter)]
+        if book_filter.strip()
+        else list(NT_BOOKS)
+    )
 
-    for book in NT_BOOKS:
+    for book in books:
         bdir = evangile_dir / book_ev_dir(book)
         if not bdir.is_dir():
             raise FileNotFoundError(f"Dossier de livre introuvable : {bdir}")
@@ -655,18 +618,20 @@ def process_evangile(
         # 1. Portail index.html
         if not leaves_only:
             portal_path = bdir / "index.html"
-            raw_portal = portal_path.read_text(encoding="utf-8")
+            if not portal_path.is_file():
+                raise FileNotFoundError(f"Portail introuvable : {portal_path}")
+            raw_portal = portal_path.read_text(encoding="utf-8", newline="")
             new_portal = inject_portal(raw_portal, book)
             stats["portals"] += 1
             if new_portal != raw_portal:
                 stats["changed"] += 1
                 if not dry_run:
-                    _write_text_retry(portal_path, new_portal)
+                    evangile_common.atomic_write_text(portal_path, new_portal)
 
         if portals_only:
             continue
 
-        # Pre-lecture des titres de chapitres pour des libelles de pager explicites
+        # Pré-lecture des titres de chapitres pour des libellés de pager explicites
         ch_paths: dict[int, Path] = {}
         ch_rel_from_sibling: dict[int, str] = {}
         ch_titles: dict[int, str] = {}
@@ -678,7 +643,7 @@ def process_evangile(
                 raise FileNotFoundError(f"Feuille chapitre introuvable : {ch_path}")
             ch_paths[ch] = ch_path
             ch_rel_from_sibling[ch] = f"../{ch_dir_name}/{ch_file_name}"
-            hero_t = extract_hero_title(ch_path.read_text(encoding="utf-8"))
+            hero_t = extract_hero_title(ch_path.read_text(encoding="utf-8", newline=""))
             short_t = shorten_title(hero_t) if hero_t else ""
             ch_titles[ch] = f"{book['name']} {ch} · {short_t}" if short_t else f"{book['name']} {ch}"
 
@@ -690,7 +655,7 @@ def process_evangile(
         som_rel_from_sibling = f"../Sommaire/{som_file_name}"
         som_label = f"Sommaire · {book['name']} {range_suffix}"
 
-        raw_som = som_path.read_text(encoding="utf-8")
+        raw_som = som_path.read_text(encoding="utf-8", newline="")
         new_som = inject_leaf(
             raw_som,
             book=book,
@@ -702,7 +667,7 @@ def process_evangile(
         if new_som != raw_som:
             stats["changed"] += 1
             if not dry_run:
-                _write_text_retry(som_path, new_som)
+                evangile_common.atomic_write_text(som_path, new_som)
 
         # 3. Chapitres 1..N
         for ch in range(1, n_chapters + 1):
@@ -720,7 +685,7 @@ def process_evangile(
                 next_item = None
 
             ch_path = ch_paths[ch]
-            raw_ch = ch_path.read_text(encoding="utf-8")
+            raw_ch = ch_path.read_text(encoding="utf-8", newline="")
             new_ch = inject_leaf(
                 raw_ch,
                 book=book,
@@ -732,21 +697,26 @@ def process_evangile(
             if new_ch != raw_ch:
                 stats["changed"] += 1
                 if not dry_run:
-                    _write_text_retry(ch_path, new_ch)
+                    evangile_common.atomic_write_text(ch_path, new_ch)
 
     return stats
 
 
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(
-        description="Injecte la navigation unifiee Sola Scriptura dans les 314 HTML d'Evangile/."
+        description="Injecte la navigation unifiée Sola Scriptura dans les 314 HTML d'Evangile/."
     )
     parser.add_argument(
         "--evangile-dir",
         default=str(Path(__file__).resolve().parents[4]),
-        help="Chemin du dossier Evangile/ (defaut: detecte depuis ce script).",
+        help="Chemin du dossier Evangile/ (défaut : détecté depuis ce script).",
     )
-    parser.add_argument("--dry-run", action="store_true", help="Analyse sans ecrire sur disque.")
+    parser.add_argument(
+        "--book",
+        default="",
+        help="Filtrer sur un seul livre (nom, slug, rang 1-27 ou numéro 40-66).",
+    )
+    parser.add_argument("--dry-run", action="store_true", help="Analyse sans écrire sur disque.")
     scope = parser.add_mutually_exclusive_group()
     scope.add_argument(
         "--leaves-only",
@@ -761,12 +731,18 @@ def main(argv: list[str] | None = None) -> int:
     args = parser.parse_args(argv)
 
     ev_dir = Path(args.evangile_dir).resolve()
-    stats = process_evangile(
-        ev_dir,
-        dry_run=args.dry_run,
-        leaves_only=args.leaves_only,
-        portals_only=args.portals_only,
-    )
+    try:
+        stats = process_evangile(
+            ev_dir,
+            dry_run=args.dry_run,
+            leaves_only=args.leaves_only,
+            portals_only=args.portals_only,
+            book_filter=args.book,
+        )
+    except (FileNotFoundError, ValueError, OSError) as exc:
+        print(f"Erreur : {exc}", file=sys.stderr)
+        return 1
+
     total = stats["portals"] + stats["sommaires"] + stats["chapters"]
     mode = "[dry-run] " if args.dry_run else ""
     print(

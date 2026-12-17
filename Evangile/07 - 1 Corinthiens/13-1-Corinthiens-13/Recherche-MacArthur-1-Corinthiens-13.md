@@ -10,15 +10,31 @@
 
 ## Contexte du passage
 
-> « Quand je parlerais les langues des hommes et des anges, si je n’ai pas l’amour, je suis un airain qui résonne, ou une cymbale qui retentit. Et quand j’aurais le don de prophétie, la science de tous les mystères et toute la connaissance, quand j’aurais même toute la foi jusqu’à transporter des montagnes, si je n’ai pas l’amour, je ne suis rien. Et quand je distribuerais tous mes biens pour la nourriture des pauvres, quand je livrerais même mon corps pour être brûlé, si je n’ai pas l’amour, cela ne me sert à rien. » (1 Corinthiens 13.1-3, NEG)
+> « Quand je parlerais les langues des hommes et des anges, si je n’ai pas l’amour, je suis un airain qui résonne, ou une cymbale qui retentit. » (1 Corinthiens 13.1, NEG)
 
-> « L’amour est patient, il est plein de bonté; l’amour n’est point envieux; l’amour ne se vante point, il ne s’enfle point d’orgueil, il ne fait rien de malhonnête, il ne cherche point son intérêt, il ne s’irrite point, il ne soupçonne point le mal, il ne se réjouit point de l’injustice, mais il se réjouit de la vérité; il excuse tout, il croit tout, il espère tout, il supporte tout. » (1 Corinthiens 13.4-7, NEG)
+> « Et quand j’aurais le don de prophétie, la science de tous les mystères et toute la connaissance, quand j’aurais même toute la foi jusqu’à transporter des montagnes, si je n’ai pas l’amour, je ne suis rien. » (1 Corinthiens 13.2, NEG)
+
+> « Et quand je distribuerais tous mes biens pour la nourriture des pauvres, quand je livrerais même mon corps pour être brûlé, si je n’ai pas l’amour, cela ne me sert à rien. » (1 Corinthiens 13.3, NEG)
+
+> « L’amour est patient, il est plein de bonté; l’amour n’est point envieux; l’amour ne se vante point, il ne s’enfle point d’orgueil, » (1 Corinthiens 13.4, NEG)
+
+> « il ne fait rien de malhonnête, il ne cherche point son intérêt, il ne s’irrite point, il ne soupçonne point le mal, » (1 Corinthiens 13.5, NEG)
+
+> « il ne se réjouit point de l’injustice, mais il se réjouit de la vérité; » (1 Corinthiens 13.6, NEG)
+
+> « il excuse tout, il croit tout, il espère tout, il supporte tout. » (1 Corinthiens 13.7, NEG)
 
 > « L’amour ne périt jamais. Les prophéties seront abolies, les langues cesseront, la connaissance sera abolie. » (1 Corinthiens 13.8, NEG)
 
+> « Car nous connaissons en partie, et nous prophétisons en partie, » (1 Corinthiens 13.9, NEG)
+
 > « mais quand ce qui est parfait sera venu, ce qui est partiel sera aboli. » (1 Corinthiens 13.10, NEG)
 
+> « Lorsque j’étais enfant, je parlais comme un enfant, je pensais comme un enfant, je raisonnais comme un enfant; lorsque je suis devenu homme, j’ai fait disparaître ce qui était de l’enfant. » (1 Corinthiens 13.11, NEG)
+
 > « Aujourd’hui nous voyons au moyen d’un miroir, d’une manière obscure, mais alors nous verrons face à face; aujourd’hui je connais en partie, mais alors je connaîtrai comme j’ai été connu. » (1 Corinthiens 13.12, NEG)
+
+> « Maintenant donc ces trois choses demeurent: la foi, l’espérance, l’amour; mais la plus grande de ces choses, c’est l’amour. » (1 Corinthiens 13.13, NEG)
 
 Annoncé par la dernière phrase du chapitre 12 (« Et je vais encore vous montrer une voie par excellence », 12.31b) et repris dès le premier mot du chapitre 14 (« Recherchez l'amour », 14.1a), le chapitre 13 n'est pas un poème lyrique indépendant inséré par hasard : il constitue le pivot théologique et éthique de toute la section sur les dons spirituels (chapitres 12 à 14). Aux Corinthiens qui s'enorgueillissaient de leurs charismes spectaculaires tout en se jalousant, en se poursuivant en justice et en méprisant les pauvres lors de la Cène, Paul démontre que l'exercice des dons les plus extraordinaires sans l'amour *agapē* équivaut à un zéro spirituel absolu.
 

@@ -10,15 +10,31 @@
 
 ## Contexte du passage
 
-> « On entend dire généralement qu’il y a parmi vous de la débauche, et une débauche telle qu’elle ne se rencontre même pas chez les païens; c’est au point que l’un de vous a la femme de son père. Et vous êtes enflés d’orgueil! Et vous n’avez pas été plutôt dans l’affliction, afin que celui qui a commis cet acte soit ôté du milieu de vous! » (1 Corinthiens 5.1-2, NEG)
+> « On entend dire généralement qu’il y a parmi vous de la débauche, et une débauche telle qu’elle ne se rencontre même pas chez les païens; c’est au point que l’un de vous a la femme de son père. » (1 Corinthiens 5.1, NEG)
+
+> « Et vous êtes enflés d’orgueil! Et vous n’avez pas été plutôt dans l’affliction, afin que celui qui a commis cet acte soit ôté du milieu de vous! » (1 Corinthiens 5.2, NEG)
+
+> « Pour moi, absent de corps, mais présent d’esprit, j’ai déjà jugé, comme si j’étais présent, celui qui a commis un tel acte. » (1 Corinthiens 5.3, NEG)
+
+> « Au nom du Seigneur Jésus, vous et mon esprit étant assemblés avec la puissance de notre Seigneur Jésus, » (1 Corinthiens 5.4, NEG)
 
 > « qu’un tel homme soit livré à Satan pour la destruction de la chair, afin que l’esprit soit sauvé au jour du Seigneur Jésus. » (1 Corinthiens 5.5, NEG)
 
 > « C’est bien à tort que vous vous glorifiez. Ne savez-vous pas qu’un peu de levain fait lever toute la pâte? » (1 Corinthiens 5.6, NEG)
 
+> « Faites disparaître le vieux levain, afin que vous soyez une pâte nouvelle, puisque vous êtes sans levain, car Christ, notre Pâque, a été immolé. » (1 Corinthiens 5.7, NEG)
+
 > « Célébrons donc la fête, non avec du vieux levain, non avec un levain de malice et de méchanceté, mais avec les pains sans levain de la pureté et de la vérité. » (1 Corinthiens 5.8, NEG)
 
-> « Maintenant, ce que je vous ai écrit, c’est de ne pas avoir des relations avec quelqu’un qui, se nommant frère, est débauché, ou cupide, ou idolâtre, ou outrageux, ou ivrogne, ou ravisseur, de ne pas même manger avec un tel homme. Qu’ai-je, en effet, à juger ceux du dehors? N’est-ce pas ceux du dedans que vous avez à juger? Pour ceux du dehors, Dieu les juge. Otez le méchant du milieu de vous. » (1 Corinthiens 5.11-13, NEG)
+> « Je vous ai écrit dans ma lettre de ne pas avoir de relations avec les débauchés, » (1 Corinthiens 5.9, NEG)
+
+> « non pas d’une manière absolue avec les débauchés de ce monde, ou avec les cupides et les ravisseurs, ou avec les idolâtres; autrement, il vous faudrait sortir du monde. » (1 Corinthiens 5.10, NEG)
+
+> « Maintenant, ce que je vous ai écrit, c’est de ne pas avoir des relations avec quelqu’un qui, se nommant frère, est débauché, ou cupide, ou idolâtre, ou outrageux, ou ivrogne, ou ravisseur, de ne pas même manger avec un tel homme. » (1 Corinthiens 5.11, NEG)
+
+> « Qu’ai-je, en effet, à juger ceux du dehors? N’est-ce pas ceux du dedans que vous avez à juger? » (1 Corinthiens 5.12, NEG)
+
+> « Pour ceux du dehors, Dieu les juge. Otez le méchant du milieu de vous. » (1 Corinthiens 5.13, NEG)
 
 Après avoir achevé au chapitre 4 sa réponse au problème des factions intellectuelles en avertissant les arrogants qu'il était prêt à venir « avec la verge » (4.21), Paul entame en 5.1 son deuxième grand bloc structurel (chapitres 5 et 6), consacré à la purification morale et communautaire de l'Église face à l'immoralité et à l'injustice. La transition est directe : les Corinthiens qui se vantaient de leur sagesse au chapitre 4 tolèrent au milieu d'eux un cas d'inceste flagrant tout en restant « enflés d'orgueil » (5.2, même verbe *physioō* qu'en 4.6, 18, 19).
 

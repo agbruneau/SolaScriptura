@@ -77,7 +77,7 @@ La sélection du corpus obéit à des critères strictement doctrinaux, historiq
 La densité conceptuelle et syntaxique de l'anglais théologique du XVIIe siècle commande une progression lente et analytique (~55 à 65 pages par semaine) plutôt qu'un survol accéléré. Le cursus adopte une **organisation académique modulaire sur 36 mois** (~11 h/semaine, équivalent d'un programme gradué soutenu sur trois années civiles) :
 
 * **Découpage en 6 phases semestrielles de 24 semaines chacune** :
-  - **18 semaines d'étude active** par semestre : 3 modules de 6 semaines (~330 à 400 pages par module, soit **~55 à 65 pages par semaine**).
+  - **18 semaines d'étude active** par semestre : 3 modules de 6 semaines (360 à 420 pages par module, soit **~60 à 70 pages par semaine**, 7 180 pages au total).
   - **6 semaines de synthèse et de révision** par semestre : rédaction du jalon semestriel, relecture critique des sections difficiles, consolidation exégétique et marge de régulation académique (coussin de 25 % garantissant l'achèvement intégral du syllabus sur trois ans).
 * **Répartition hebdomadaire de la charge (5 séances de ~2 h 15 = ~11 h/semaine)** :
 

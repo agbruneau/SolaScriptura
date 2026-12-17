@@ -1,4 +1,4 @@
-# Sources — cadre John MacArthur exclusif
+# Sources : cadre John MacArthur exclusif
 
 Liste des ressources sur lesquelles s'appuient les skills `sermon-research` et `sermon-series`. Le cadre interprétatif est **John MacArthur exclusivement**.
 
@@ -14,7 +14,7 @@ Descendre dans l'ordre, s'arrêter au premier niveau qui traite réellement le p
 
 | Niveau | Source | Statut |
 |---|---|---|
-| 1 | Sermon Grace to You — [archive par Écriture](https://www.gty.org/sermons/archive?tab=scripture) | Exposition documentée. Autorité pleine. Lier le sermon : `https://www.gty.org/sermons/<code>`. |
+| 1 | Sermon Grace to You ([archive par Écriture](https://www.gty.org/sermons/archive?tab=scripture)) | Exposition documentée. Autorité pleine. Lier le sermon : `https://www.gty.org/sermons/<code>`. |
 | 2 | *MacArthur New Testament Commentary* | Exposition documentée. Autorité pleine. |
 | 3 | Notes de la *Bible d'étude MacArthur* | Position condensée. Trancher oui, nuancer non. |
 | 4 | *MacArthur Bible Commentary* (un volume) | Position, non exposition. Souvent le dernier recours sur l'AT. |
@@ -35,7 +35,7 @@ Sources fall into three groups: **MacArthur's own corpus** (the governing voice)
 
 ---
 
-## Group 1 — John MacArthur's Corpus (the governing voice)
+## Group 1: John MacArthur's Corpus (the governing voice)
 
 These are the sources whose readings set the interpretation. When they treat a passage or doctrine, they decide the frame.
 
@@ -67,7 +67,7 @@ Cite these when the passage touches a doctrine MacArthur has treated at length.
 
 ---
 
-## Group 2 — The Grace / Master's Seminary Circle (supporting, never redirecting)
+## Group 2: The Grace / Master's Seminary Circle (supporting, never redirecting)
 
 These authors teach within MacArthur's exact framework. They are used to fill out exegetical and doctrinal detail under MacArthur's frame, not to introduce a competing reading.
 
@@ -85,14 +85,14 @@ These authors teach within MacArthur's exact framework. They are used to fill ou
 
 ---
 
-## Group 3 — Historic Voices (only where MacArthur uses them)
+## Group 3: Historic Voices (only where MacArthur uses them)
 
-MacArthur stands in continuity with the Reformers and Puritans on the Doctrines of Grace and frequently cites them. In this skill they appear **only where MacArthur himself appeals to them**, and only to reinforce his exposition — never as an independent authority that reshapes the read.
+MacArthur stands in continuity with the Reformers and Puritans on the Doctrines of Grace and frequently cites them. In this skill they appear **only where MacArthur himself appeals to them**, and only to reinforce his exposition, never as an independent authority that reshapes the read.
 
 | Name | When it appears here |
 |---|---|
-| **John Calvin — Commentaries / Institutes** | Where MacArthur cites Calvin on sovereignty, election, or a specific text. Public domain ([CCEL](https://ccel.org/ccel/calvin)). |
-| **Charles Spurgeon — sermons / Treasury of David** | Where MacArthur draws on Spurgeon for the doctrines of grace or a Psalms exposition. Public domain ([spurgeon.org](https://www.spurgeon.org)). |
+| **John Calvin (Commentaries / Institutes)** | Where MacArthur cites Calvin on sovereignty, election, or a specific text. Public domain ([CCEL](https://ccel.org/ccel/calvin)). |
+| **Charles Spurgeon (sermons / Treasury of David)** | Where MacArthur draws on Spurgeon for the doctrines of grace or a Psalms exposition. Public domain ([spurgeon.org](https://www.spurgeon.org)). |
 | **John Owen, the Puritans** | Where MacArthur appeals to Puritan treatment of sin, sanctification, or the atonement (e.g., Owen on mortification). |
 
 Do not import these voices to set a frame MacArthur has not himself adopted. If MacArthur does not use them on a given point, leave them out.

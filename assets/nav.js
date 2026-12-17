@@ -34,12 +34,18 @@
   }
 
   function applyTheme(t) {
+    if (t !== 'dark' && t !== 'sepia' && t !== 'light') t = 'dark';
     currentTheme = t;
     if (t === 'dark') docEl.removeAttribute('data-ss-theme');
     else docEl.setAttribute('data-ss-theme', t);
+    var metaCs = document.querySelector('meta[name="color-scheme"]');
+    if (metaCs) {
+      metaCs.setAttribute('content', t === 'dark' ? 'dark' : 'light');
+    }
     safeSet(STORAGE_THEME, t);
   }
   function applySize(sz) {
+    if (sz !== 'sm' && sz !== 'md' && sz !== 'lg') sz = 'md';
     currentSize = sz;
     if (sz === 'md') docEl.removeAttribute('data-ss-size');
     else docEl.setAttribute('data-ss-size', sz);
@@ -48,7 +54,7 @@
   applyTheme(currentTheme);
   applySize(currentSize);
 
-  /* ---- 2. Resolution du prefixe relatif vers la racine du depot ---- */
+  /* ---- 2. Resolution du prefixe relatif vers la racine du depot & validation URL ---- */
   function resolveRoot() {
     var attr = docEl.getAttribute('data-ss-root');
     if (attr !== null) return attr;
@@ -66,9 +72,27 @@
   }
 
   var ROOT = resolveRoot();
+  var SAFE_REL_RE = /^(?:index\.html|(?:Evangile|CoramDeo)\/(?:[^\\?#\s]+\.html?|[^\\?#\s]+\/))(?:#[\w-]+)?$/;
+
+  function isSafeRelPath(p) {
+    if (typeof p !== 'string' || !p || p.length > 512) return false;
+    if (/[\u0000-\u001f\u007f\s\\]/.test(p)) return false;
+    if (/^[a-z][a-z0-9+.-]*:/i.test(p)) return false;
+    if (p.indexOf('//') !== -1 || p.indexOf('..') !== -1) return false;
+    var decoded;
+    try {
+      decoded = decodeURIComponent(p);
+    } catch (e) {
+      return false;
+    }
+    if (/[\u0000-\u001f\u007f\\]/.test(decoded)) return false;
+    if (/^[a-z][a-z0-9+.-]*:/i.test(decoded)) return false;
+    if (decoded.indexOf('//') !== -1 || decoded.indexOf('..') !== -1) return false;
+    return SAFE_REL_RE.test(p);
+  }
 
   function relUrl(path) {
-    if (!path) return ROOT === '' ? '#haut' : ROOT + 'index.html';
+    if (!path || !isSafeRelPath(path)) return ROOT === '' ? '#haut' : ROOT + 'index.html';
     if (ROOT === '' && path === 'index.html') return '#haut';
     if (ROOT === '' && path.indexOf('index.html#') === 0) {
       return path.slice('index.html'.length);
@@ -150,6 +174,9 @@
     syncPrefsUI();
     prefsPop.hidden = false;
     if (prefsBtn) prefsBtn.setAttribute('aria-expanded', 'true');
+    var activeThemeBtn = prefsPop.querySelector('[data-ss-set-theme][aria-pressed="true"]') ||
+      prefsPop.querySelector('.ss-prefs__btn');
+    if (activeThemeBtn) activeThemeBtn.focus();
   }
 
   if (actionsEl) {
@@ -165,6 +192,7 @@
     prefsPop = document.createElement('div');
     prefsPop.className = 'ss-prefs';
     prefsPop.id = 'ss-prefs-pop';
+    prefsPop.tabIndex = -1;
     prefsPop.setAttribute('role', 'dialog');
     prefsPop.setAttribute('aria-label', 'Confort de lecture');
     prefsPop.hidden = true;
@@ -187,7 +215,7 @@
       '</div>';
 
     actionsEl.insertBefore(prefsBtn, actionsEl.firstChild);
-    actionsEl.appendChild(prefsPop);
+    actionsEl.insertBefore(prefsPop, prefsBtn.nextSibling);
     syncPrefsUI();
 
     prefsBtn.addEventListener('click', function (e) {
@@ -208,6 +236,27 @@
         syncPrefsUI();
       }
     });
+
+    function handlePrefsFocusOut(e) {
+      if (!prefsPop || prefsPop.hidden) return;
+      var next = e.relatedTarget;
+      if (next) {
+        if (!prefsPop.contains(next) && next !== prefsBtn) {
+          closePrefs();
+        }
+        return;
+      }
+      window.setTimeout(function () {
+        if (!prefsPop || prefsPop.hidden) return;
+        var active = document.activeElement;
+        if (!active || (!prefsPop.contains(active) && active !== prefsBtn)) {
+          closePrefs();
+        }
+      }, 0);
+    }
+    prefsPop.addEventListener('focusout', handlePrefsFocusOut);
+    prefsBtn.addEventListener('focusout', handlePrefsFocusOut);
+
     document.addEventListener('click', function (e) {
       if (!prefsPop.hidden && !prefsPop.contains(e.target) && e.target !== prefsBtn) {
         closePrefs();
@@ -229,13 +278,24 @@
     return '';
   }
 
+  function saveLastRead(rel, title) {
+    if (!isSafeRelPath(rel) || typeof title !== 'string') return;
+    var cleanTitle = title.replace(/\s+/g, ' ').trim();
+    if (!cleanTitle) return;
+    safeSet(STORAGE_LAST, JSON.stringify({ rel: rel, title: cleanTitle.slice(0, 200) }));
+  }
+
   function getLastRead() {
     var raw = safeGet(STORAGE_LAST);
     if (!raw) return null;
     try {
       var obj = JSON.parse(raw);
-      if (obj && obj.rel && obj.title) return obj;
+      if (obj && typeof obj === 'object' && isSafeRelPath(obj.rel) && typeof obj.title === 'string') {
+        var cleanTitle = obj.title.replace(/\s+/g, ' ').trim();
+        if (cleanTitle) return { rel: obj.rel, title: cleanTitle };
+      }
     } catch (e) { /* noop */ }
+    safeRemove(STORAGE_LAST);
     return null;
   }
 
@@ -244,7 +304,7 @@
     var h1 = document.querySelector('h1');
     var pageTitle = (h1 && h1.textContent ? h1.textContent : document.title).replace(/\s+/g, ' ').trim();
     if (relPath && pageTitle) {
-      safeSet(STORAGE_LAST, JSON.stringify({ rel: relPath, title: pageTitle }));
+      saveLastRead(relPath, pageTitle);
     }
   } else {
     var last = getLastRead();
@@ -290,78 +350,7 @@
     }
   }
 
-  /* ---- 7. Securite .reveal (evite qu'une longue section reste invisible sur mobile) ---- */
-  var reveals = [].slice.call(document.querySelectorAll('.reveal:not(.in)'));
-  if (reveals.length) {
-    if ('IntersectionObserver' in window) {
-      var safeRevObs = new IntersectionObserver(function (entries) {
-        entries.forEach(function (entry) {
-          if (entry.isIntersecting) {
-            entry.target.classList.add('in');
-            safeRevObs.unobserve(entry.target);
-          }
-        });
-      }, { rootMargin: '120px 0px 120px 0px', threshold: 0 });
-      reveals.forEach(function (el) { safeRevObs.observe(el); });
-    } else {
-      reveals.forEach(function (el) { el.classList.add('in'); });
-    }
-  }
-
-  /* ---- 8. Scrollspy et masque de defilement sur header.nav .nav__links ---- */
-  var localNavLinks = document.querySelector('header.nav .nav__links');
-  if (localNavLinks) {
-    function syncNavFade() {
-      var maxScroll = localNavLinks.scrollWidth - localNavLinks.clientWidth;
-      if (maxScroll <= 4) {
-        localNavLinks.removeAttribute('data-ss-scroll');
-        return;
-      }
-      var left = localNavLinks.scrollLeft > 4;
-      var right = localNavLinks.scrollLeft < maxScroll - 4;
-      if (left && right) localNavLinks.setAttribute('data-ss-scroll', 'gd');
-      else if (right) localNavLinks.setAttribute('data-ss-scroll', 'd');
-      else if (left) localNavLinks.setAttribute('data-ss-scroll', 'g');
-      else localNavLinks.removeAttribute('data-ss-scroll');
-    }
-    localNavLinks.addEventListener('scroll', syncNavFade, { passive: true });
-    window.addEventListener('resize', syncNavFade, { passive: true });
-    syncNavFade();
-
-    /* Scrollspy actif sur les 924 pages CoramDeo (non gere en JS inline) */
-    if (!document.body.classList.contains('recherche') && 'IntersectionObserver' in window) {
-      var spyMap = {};
-      var spyTargets = [];
-      [].forEach.call(localNavLinks.querySelectorAll('a[href^="#"]'), function (a) {
-        var id = a.getAttribute('href').slice(1);
-        var tgt = id ? document.getElementById(id) : null;
-        if (tgt) {
-          spyMap[id] = a;
-          spyTargets.push(tgt);
-        }
-      });
-      if (spyTargets.length) {
-        var spyObs = new IntersectionObserver(function (entries) {
-          entries.forEach(function (entry) {
-            if (!entry.isIntersecting) return;
-            var activeLink = spyMap[entry.target.id];
-            if (!activeLink) return;
-            Object.keys(spyMap).forEach(function (k) {
-              spyMap[k].classList.remove('actif');
-              spyMap[k].removeAttribute('aria-current');
-            });
-            activeLink.classList.add('actif');
-            activeLink.setAttribute('aria-current', 'location');
-            localNavLinks.scrollLeft = activeLink.offsetLeft - (localNavLinks.clientWidth - activeLink.offsetWidth) / 2;
-            syncNavFade();
-          });
-        }, { rootMargin: '-32% 0px -60% 0px', threshold: 0 });
-        spyTargets.forEach(function (t) { spyObs.observe(t); });
-      }
-    }
-  }
-
-  /* ---- 9. Catalogue embarque pour la palette d'acces rapide ---- */
+  /* ---- 7. Catalogue embarque pour la palette d'acces rapide ---- */
   var CATALOG = [
     /* Sections racine */
     { g: 'sections', name: 'Accueil · Portail Sola Scriptura', meta: 'Racine · Vue d\'ensemble et recherche', url: 'index.html', q: 'accueil portail racine recherche' },
@@ -437,7 +426,11 @@
 
   function norm(s) {
     if (!s) return '';
-    var t = s.toLowerCase().replace(/\u0153/g, 'oe').replace(/\u00e6/g, 'ae');
+    var t = String(s)
+      .toLowerCase()
+      .replace(/[\u2018\u2019\u02BC]/g, "'")
+      .replace(/\u0153/g, 'oe')
+      .replace(/\u00e6/g, 'ae');
     if (t.normalize) t = t.normalize('NFD').replace(/[\u0300-\u036f]/g, '');
     return t.replace(/\s+/g, ' ').trim();
   }
@@ -447,8 +440,9 @@
     entry._norm = norm((entry.label || entry.name) + ' ' + entry.meta + ' ' + (entry.q || ''));
   }
 
-  /* ---- 10. Construction paresseuse de la palette modale (clavier haut/bas) ---- */
+  /* ---- 8. Palette modale native (<dialog>) & motif WAI-ARIA APG combobox ---- */
   var modal = null;
+  var modalPanel = null;
   var modalInput = null;
   var modalList = null;
   var modalResume = null;
@@ -460,31 +454,48 @@
   function setActiveItem(idx) {
     if (!modalList) return;
     var items = modalList.querySelectorAll('.ss-modal__item');
-    if (!items.length) { activeIndex = -1; return; }
+    if (!items.length) {
+      activeIndex = -1;
+      if (modalInput) modalInput.removeAttribute('aria-activedescendant');
+      return;
+    }
     if (idx < 0) idx = items.length - 1;
     if (idx >= items.length) idx = 0;
     activeIndex = idx;
     for (var k = 0; k < items.length; k++) {
-      items[k].classList.toggle('is-active', k === activeIndex);
+      var isAct = k === activeIndex;
+      items[k].classList.toggle('is-active', isAct);
+      items[k].setAttribute('aria-selected', isAct ? 'true' : 'false');
+    }
+    if (modalInput && items[activeIndex].id) {
+      modalInput.setAttribute('aria-activedescendant', items[activeIndex].id);
     }
     items[activeIndex].scrollIntoView({ block: 'nearest' });
   }
 
+  function getModalFocusables() {
+    if (!modal) return [];
+    var all = [].slice.call(modal.querySelectorAll(
+      'a[href], button:not([disabled]), input:not([disabled]), [tabindex]:not([tabindex="-1"])'
+    ));
+    return all.filter(function (el) {
+      return !el.hidden && !el.closest('[hidden]') && el.offsetParent !== null;
+    });
+  }
+
   function buildModal() {
     if (modal) return;
-    modal = document.createElement('div');
+    modal = document.createElement('dialog');
     modal.className = 'ss-modal';
     modal.id = 'ss-jump-modal';
-    modal.setAttribute('role', 'dialog');
-    modal.setAttribute('aria-modal', 'true');
     modal.setAttribute('aria-labelledby', 'ss-modal-title');
-    modal.hidden = true;
+    modal.setAttribute('closedby', 'any');
 
     modal.innerHTML =
       '<div class="ss-modal__panel">' +
         '<div class="ss-modal__head">' +
           '<label class="ss-vh" id="ss-modal-title" for="ss-modal-input">Acc\u00e8s rapide aux trait\u00e9s, parcours et livres</label>' +
-          '<input class="ss-modal__input" id="ss-modal-input" type="search" autocomplete="off" placeholder="Aller \u00e0 un livre, trait\u00e9 ou parcours (ex. Romains, Psaume 119, Christologie)...">' +
+          '<input class="ss-modal__input" id="ss-modal-input" type="search" autocomplete="off" role="combobox" aria-expanded="false" aria-autocomplete="list" aria-controls="ss-modal-list" placeholder="Aller \u00e0 un livre, trait\u00e9 ou parcours (ex. Romains, Psaume 119, Christologie)...">' +
           '<button class="ss-modal__close" type="button" aria-label="Fermer la fen\u00eatre">\u00d7</button>' +
         '</div>' +
         '<div class="ss-modal__tabs" role="group" aria-label="Filtrer par cat\u00e9gorie">' +
@@ -495,7 +506,7 @@
           '<button class="ss-modal__tab" type="button" data-ss-tab="sections" aria-pressed="false">Accueil &amp; Docs (3)</button>' +
         '</div>' +
         '<div class="ss-modal__resume" hidden></div>' +
-        '<ul class="ss-modal__list" role="list"></ul>' +
+        '<ul class="ss-modal__list" id="ss-modal-list" role="listbox" aria-label="R\u00e9sultats d\'acc\u00e8s rapide"></ul>' +
         '<div class="ss-modal__foot">' +
           '<span>\u2191\u2193 choisir · Entr\u00e9e ouvrir · \u00c9chap fermer</span>' +
           '<span>Alt+\u2190 / Alt+\u2192 page pr\u00e9c\u00e9dente / suivante</span>' +
@@ -503,15 +514,56 @@
       '</div>';
 
     document.body.appendChild(modal);
+    modalPanel = modal.querySelector('.ss-modal__panel');
     modalInput = modal.querySelector('#ss-modal-input');
-    modalList = modal.querySelector('.ss-modal__list');
+    modalList = modal.querySelector('#ss-modal-list');
     modalResume = modal.querySelector('.ss-modal__resume');
     modalTabs = [].slice.call(modal.querySelectorAll('[data-ss-tab]'));
 
+    modal.addEventListener('close', function () {
+      if (modalInput) {
+        modalInput.setAttribute('aria-expanded', 'false');
+        modalInput.removeAttribute('aria-activedescendant');
+      }
+      if (lastFocus && typeof lastFocus.focus === 'function' && document.contains(lastFocus)) {
+        lastFocus.focus();
+      }
+    });
+
+    var pressedBackdrop = false;
+    function isOutsidePanel(ev) {
+      if (!modalPanel) return ev.target === modal;
+      var r = modalPanel.getBoundingClientRect();
+      return ev.clientX < r.left || ev.clientX > r.right || ev.clientY < r.top || ev.clientY > r.bottom;
+    }
+    modal.addEventListener('pointerdown', function (ev) {
+      pressedBackdrop = (ev.target === modal) && isOutsidePanel(ev);
+    });
     modal.addEventListener('click', function (e) {
-      if (e.target === modal) closeModal();
+      if (e.target === modal && pressedBackdrop && isOutsidePanel(e)) {
+        closeModal();
+      }
+      pressedBackdrop = false;
       if (e.target && e.target.closest('.ss-modal__close')) closeModal();
       if (e.target && e.target.closest('a')) closeModal();
+    });
+
+    /* Confinement Tab / Shift+Tab garanti meme sous pilotage clavier synthetique */
+    modal.addEventListener('keydown', function (e) {
+      if (e.key !== 'Tab' || !modal.open) return;
+      var focusables = getModalFocusables();
+      if (!focusables.length) return;
+      var first = focusables[0];
+      var lastEl = focusables[focusables.length - 1];
+      if (e.shiftKey) {
+        if (document.activeElement === first || !modal.contains(document.activeElement)) {
+          e.preventDefault();
+          lastEl.focus();
+        }
+      } else if (document.activeElement === lastEl || !modal.contains(document.activeElement)) {
+        e.preventDefault();
+        first.focus();
+      }
     });
 
     modalInput.addEventListener('input', renderList);
@@ -574,10 +626,13 @@
         if (it._norm.indexOf(tokens[t]) === -1) { ok = false; break; }
       }
       if (!ok) continue;
-      count++;
 
       var li = document.createElement('li');
       li.className = 'ss-modal__item';
+      li.id = 'ss-modal-opt-' + count;
+      li.setAttribute('role', 'option');
+      li.setAttribute('aria-selected', 'false');
+      count++;
 
       var main = document.createElement('div');
       main.className = 'ss-modal__main';
@@ -621,9 +676,11 @@
 
     modalList.innerHTML = '';
     activeIndex = -1;
+    if (modalInput) modalInput.removeAttribute('aria-activedescendant');
     if (count === 0) {
       var empty = document.createElement('li');
       empty.className = 'ss-modal__empty';
+      empty.setAttribute('role', 'status');
       empty.textContent = 'Aucun r\u00e9sultat pour cette recherche.';
       modalList.appendChild(empty);
     } else {
@@ -636,8 +693,11 @@
     buildModal();
     closePrefs();
     setMenuOpen(false);
+    if (modal.open) return;
     lastFocus = document.activeElement;
-    modal.hidden = false;
+    if (typeof modal.showModal === 'function') modal.showModal();
+    else modal.setAttribute('open', '');
+    if (modalInput) modalInput.setAttribute('aria-expanded', 'true');
     renderModalResume();
     renderList();
     if (modalInput) {
@@ -647,10 +707,17 @@
   }
 
   function closeModal() {
-    if (!modal || modal.hidden) return;
-    modal.hidden = true;
-    if (lastFocus && typeof lastFocus.focus === 'function') {
-      lastFocus.focus();
+    if (!modal || !modal.open) return;
+    if (typeof modal.close === 'function') modal.close();
+    else {
+      modal.removeAttribute('open');
+      if (modalInput) {
+        modalInput.setAttribute('aria-expanded', 'false');
+        modalInput.removeAttribute('aria-activedescendant');
+      }
+      if (lastFocus && typeof lastFocus.focus === 'function' && document.contains(lastFocus)) {
+        lastFocus.focus();
+      }
     }
   }
 
@@ -661,7 +728,7 @@
     });
   });
 
-  /* ---- 11. Raccourcis clavier (Ctrl+K, Echap, Alt+Fleches sur .ss-pager) ---- */
+  /* ---- 9. Raccourcis clavier (Ctrl+K, Echap, Alt+Fleches sur .ss-pager) ---- */
   function isEditable(el) {
     if (!el) return false;
     var tag = (el.tagName || '').toLowerCase();
@@ -671,15 +738,15 @@
   document.addEventListener('keydown', function (e) {
     if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') {
       e.preventDefault();
-      if (modal && !modal.hidden) closeModal();
+      if (modal && modal.open) closeModal();
       else openModal();
       return;
     }
     if (e.key === 'Escape') {
-      if (modal && !modal.hidden) {
-        e.preventDefault();
-        closeModal();
-      } else if (prefsPop && !prefsPop.hidden) {
+      if (modal && modal.open) {
+        return;
+      }
+      if (prefsPop && !prefsPop.hidden) {
         e.preventDefault();
         closePrefs();
         if (prefsBtn) prefsBtn.focus();
@@ -701,7 +768,7 @@
     }
   });
 
-  /* ---- 12. Bouton discret Retour en haut ---- */
+  /* ---- 10. Bouton discret Retour en haut ---- */
   var topBtn = document.createElement('button');
   topBtn.type = 'button';
   topBtn.className = 'ss-top';

@@ -10,15 +10,41 @@
 
 ## Contexte du passage
 
-> « Commençons-nous de nouveau à nous recommander nous-mêmes? Ou avons-nous besoin, comme quelques-uns, de lettres de recommandation auprès de vous, ou de votre part? C’est vous qui êtes notre lettre, écrite dans nos cœurs, connue et lue de tous les hommes. Vous êtes manifestement une lettre de Christ, écrite par notre ministère, non avec de l’encre, mais avec l’Esprit du Dieu vivant, non sur des tables de pierre, mais sur des tables de chair, sur les cœurs. » (2 Corinthiens 3.1-3, NEG)
+> « Commençons-nous de nouveau à nous recommander nous-mêmes? Ou avons-nous besoin, comme quelques-uns, de lettres de recommandation auprès de vous, ou de votre part? » (2 Corinthiens 3.1, NEG)
 
-> « Cette assurance-là, nous l’avons par Christ auprès de Dieu. Ce n’est pas à dire que nous soyons par nous-mêmes capables de concevoir quelque chose comme venant de nous-mêmes. Notre capacité, au contraire, vient de Dieu. Il nous a aussi rendus capables d’être ministres d’une nouvelle alliance, non de la lettre, mais de l’Esprit; car la lettre tue, mais l’Esprit vivifie. » (2 Corinthiens 3.4-6, NEG)
+> « C’est vous qui êtes notre lettre, écrite dans nos cœurs, connue et lue de tous les hommes. » (2 Corinthiens 3.2, NEG)
 
-> « Or, si le ministère de la mort, gravé avec des lettres sur des pierres, a été glorieux, au point que les fils d’Israël ne pouvaient fixer les regards sur le visage de Moïse, à cause de la gloire de son visage, bien que cette gloire ait été passagère, combien le ministère de l’Esprit ne sera-t-il pas plus glorieux! Si le ministère de la condamnation a été glorieux, le ministère de la justice est de beaucoup supérieur en gloire. Et, sous ce rapport, ce qui a été glorieux ne l’a point été, à cause de cette gloire qui lui est supérieure. En effet, si ce qui était passager a été glorieux, ce qui est permanent est bien plus glorieux. » (2 Corinthiens 3.7-11, NEG)
+> « Vous êtes manifestement une lettre de Christ, écrite par notre ministère, non avec de l’encre, mais avec l’Esprit du Dieu vivant, non sur des tables de pierre, mais sur des tables de chair, sur les cœurs. » (2 Corinthiens 3.3, NEG)
 
-> « Mais ils sont devenus durs d’entendement. Car jusqu’à ce jour, le même voile demeure quand ils font la lecture de l’Ancien Testament, et il ne se lève pas, parce que c’est en Christ qu’il disparaît. Jusqu’à ce jour, quand on lit Moïse, un voile est jeté sur leur cœur; mais lorsque les cœurs se convertissent au Seigneur, le voile est ôté. » (2 Corinthiens 3.14-16, NEG)
+> « Cette assurance-là, nous l’avons par Christ auprès de Dieu. » (2 Corinthiens 3.4, NEG)
 
-> « Or, le Seigneur, c’est l’Esprit; et là où est l’Esprit du Seigneur, là est la liberté. Nous tous dont le visage découvert reflète la gloire du Seigneur, nous sommes transformés en la même image, de gloire en gloire, par l’Esprit du Seigneur. » (2 Corinthiens 3.17-18, NEG)
+> « Ce n’est pas à dire que nous soyons par nous-mêmes capables de concevoir quelque chose comme venant de nous-mêmes. Notre capacité, au contraire, vient de Dieu. » (2 Corinthiens 3.5, NEG)
+
+> « Il nous a aussi rendus capables d’être ministres d’une nouvelle alliance, non de la lettre, mais de l’Esprit; car la lettre tue, mais l’Esprit vivifie. » (2 Corinthiens 3.6, NEG)
+
+> « Or, si le ministère de la mort, gravé avec des lettres sur des pierres, a été glorieux, au point que les fils d’Israël ne pouvaient fixer les regards sur le visage de Moïse, à cause de la gloire de son visage, bien que cette gloire ait été passagère, » (2 Corinthiens 3.7, NEG)
+
+> « combien le ministère de l’Esprit ne sera-t-il pas plus glorieux! » (2 Corinthiens 3.8, NEG)
+
+> « Si le ministère de la condamnation a été glorieux, le ministère de la justice est de beaucoup supérieur en gloire. » (2 Corinthiens 3.9, NEG)
+
+> « Et, sous ce rapport, ce qui a été glorieux ne l’a point été, à cause de cette gloire qui lui est supérieure. » (2 Corinthiens 3.10, NEG)
+
+> « En effet, si ce qui était passager a été glorieux, ce qui est permanent est bien plus glorieux. » (2 Corinthiens 3.11, NEG)
+
+> « Ayant donc cette espérance, nous usons d’une grande liberté, » (2 Corinthiens 3.12, NEG)
+
+> « et nous ne faisons pas comme Moïse, qui mettait un voile sur son visage, pour que les fils d’Israël ne fixent pas les regards sur la fin de ce qui était passager. » (2 Corinthiens 3.13, NEG)
+
+> « Mais ils sont devenus durs d’entendement. Car jusqu’à ce jour, le même voile demeure quand ils font la lecture de l’Ancien Testament, et il ne se lève pas, parce que c’est en Christ qu’il disparaît. » (2 Corinthiens 3.14, NEG)
+
+> « Jusqu’à ce jour, quand on lit Moïse, un voile est jeté sur leur cœur; » (2 Corinthiens 3.15, NEG)
+
+> « mais lorsque les cœurs se convertissent au Seigneur, le voile est ôté. » (2 Corinthiens 3.16, NEG)
+
+> « Or, le Seigneur, c’est l’Esprit; et là où est l’Esprit du Seigneur, là est la liberté. » (2 Corinthiens 3.17, NEG)
+
+> « Nous tous dont le visage découvert reflète la gloire du Seigneur, nous sommes transformés en la même image, de gloire en gloire, par l’Esprit du Seigneur. » (2 Corinthiens 3.18, NEG)
 
 Après avoir affirmé en 2.17 qu'il ne falsifie pas la Parole de Dieu mais parle en Christ devant Dieu, Paul anticipe l'accusation des faux docteurs judaïsants qui arrivaient à Corinthe munis de lettres de recommandation officielles (3.1). Il expose dans ce chapitre la défense théologique la plus profonde du ministère de la nouvelle alliance dans tout le Nouveau Testament : les Corinthiens régénérés sont eux-mêmes sa lettre de recommandation vivante (3.1-3), sa capacité ministérielle vient exclusivement de Dieu (3.4-6), et la gloire permanente du ministère de l'Esprit et de la justice surpasse infiniment la gloire passagère du ministère mosaïque de la mort et de la condamnation (3.7-17). Le verset 18 forme une charnière indissociable avec 4.1-6 : la gloire divine contemplée à visage découvert dans le miroir de l'Écriture (3.18) resplendit sur la face de Jésus-Christ proclamée dans l'Évangile (4.4-6).
 

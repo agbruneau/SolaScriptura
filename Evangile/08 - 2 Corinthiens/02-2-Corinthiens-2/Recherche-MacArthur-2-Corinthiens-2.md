@@ -10,13 +10,37 @@
 
 ## Contexte du passage
 
+> « Je résolus donc en moi-même de ne pas retourner chez vous dans la tristesse. » (2 Corinthiens 2.1, NEG)
+
+> « Car si je vous attriste, qui peut me réjouir, sinon celui qui est attristé par moi? » (2 Corinthiens 2.2, NEG)
+
+> « J’ai écrit comme je l’ai fait pour ne pas éprouver, à mon arrivée, de la tristesse de la part de ceux qui devaient me donner de la joie, ayant en vous tous cette confiance que ma joie est la vôtre à tous. » (2 Corinthiens 2.3, NEG)
+
 > « C’est dans une grande affliction, le cœur angoissé, et avec beaucoup de larmes, que je vous ai écrit, non pas afin que vous soyez attristés, mais afin que vous connaissiez l’amour extrême que j’ai pour vous. » (2 Corinthiens 2.4, NEG)
 
-> « en sorte que vous devez bien plutôt lui pardonner et le consoler, de peur qu’il ne soit accablé par une tristesse excessive. Je vous exhorte donc à faire acte de charité envers lui; » (2 Corinthiens 2.7-8, NEG)
+> « Si quelqu’un a été une cause de tristesse, ce n’est pas moi qu’il a attristé, c’est vous tous, du moins en partie, pour ne rien exagérer. » (2 Corinthiens 2.5, NEG)
 
-> « Or, à qui vous pardonnez, je pardonne aussi; et ce que j’ai pardonné, si j’ai pardonné quelque chose, c’est à cause de vous, en présence de Christ, afin de ne pas laisser à Satan l’avantage sur nous, car nous n’ignorons pas ses desseins. » (2 Corinthiens 2.10-11, NEG)
+> « Il suffit pour cet homme du châtiment qui lui a été infligé par le plus grand nombre, » (2 Corinthiens 2.6, NEG)
 
-> « Grâces soient rendues à Dieu, qui nous fait toujours triompher en Christ, et qui répand par nous en tout lieu l’odeur de sa connaissance! Nous sommes, en effet, pour Dieu le parfum de Christ, parmi ceux qui sont sauvés et parmi ceux qui périssent: aux uns, une odeur de mort, donnant la mort; aux autres, une odeur de vie, donnant la vie. – Et qui est suffisant pour ces choses? – » (2 Corinthiens 2.14-16, NEG)
+> « en sorte que vous devez bien plutôt lui pardonner et le consoler, de peur qu’il ne soit accablé par une tristesse excessive. » (2 Corinthiens 2.7, NEG)
+
+> « Je vous exhorte donc à faire acte de charité envers lui; » (2 Corinthiens 2.8, NEG)
+
+> « car je vous ai écrit aussi dans le but de connaître, en vous mettant à l’épreuve, si vous êtes obéissants en toutes choses. » (2 Corinthiens 2.9, NEG)
+
+> « Or, à qui vous pardonnez, je pardonne aussi; et ce que j’ai pardonné, si j’ai pardonné quelque chose, c’est à cause de vous, en présence de Christ, » (2 Corinthiens 2.10, NEG)
+
+> « afin de ne pas laisser à Satan l’avantage sur nous, car nous n’ignorons pas ses desseins. » (2 Corinthiens 2.11, NEG)
+
+> « Au reste, lorsque je fus arrivé à Troas pour l’Evangile de Christ, quoique le Seigneur m’y ait ouvert une porte, je n’eus point de repos d’esprit, parce que je ne trouvai pas Tite, mon frère; » (2 Corinthiens 2.12, NEG)
+
+> « c’est pourquoi, ayant pris congé d’eux, je partis pour la Macédoine. » (2 Corinthiens 2.13, NEG)
+
+> « Grâces soient rendues à Dieu, qui nous fait toujours triompher en Christ, et qui répand par nous en tout lieu l’odeur de sa connaissance! » (2 Corinthiens 2.14, NEG)
+
+> « Nous sommes, en effet, pour Dieu le parfum de Christ, parmi ceux qui sont sauvés et parmi ceux qui périssent: » (2 Corinthiens 2.15, NEG)
+
+> « aux uns, une odeur de mort, donnant la mort; aux autres, une odeur de vie, donnant la vie. – Et qui est suffisant pour ces choses? – » (2 Corinthiens 2.16, NEG)
 
 > « Car nous ne falsifions point la parole de Dieu, comme font plusieurs; mais c’est avec sincérité, mais c’est de la part de Dieu, que nous parlons en Christ devant Dieu. » (2 Corinthiens 2.17, NEG)
 

@@ -1,43 +1,44 @@
 # -*- coding: utf-8 -*-
 """Déploiement idempotent de la navigation et coquille MWG Sola Scriptura dans CoramDeo/.
 
-    python tools/nav.py              applique aux 924 pages publiées + 2 gabarits .claude/
+    python tools/nav.py              applique aux 924 pages + Puritains.html + 2 gabarits .claude/
     python tools/nav.py --check      vérifie sans modifier (retourne 1 si des pages diffèrent)
 
 Injecte, entre marqueurs idempotents (SS:HEAD, SS:BAR, SS:SUBBAR, SS:CRUMB, SS:LAYOUT_START,
-SS:LAYOUT_END, SS:PAGER, SS:DIALOGS, SS:SCRIPT) :
+SS:LAYOUT_END, SS:PAGER, SS:LICENSE, SS:DIALOGS, SS:SCRIPT) :
 - data-ss-root sur <html>
-- <link rel="stylesheet"> : assets/nav.css -> Evangile/assets/evangile.css -> CoramDeo/assets/coramdeo.css
+- <link rel="stylesheet"> : assets/nav.css -> Evangile/assets/evangile.css -> CoramDeo/assets/coramdeo.css (+ locaux)
 - lien d'évitement + barre de progression .ev-progress + barre globale .ss-bar en début de <body>
 - barre locale .ev-subbar (marque, bouton Plan, bouton Péricopes, accès rapide PDF)
 - fil d'Ariane .ss-crumb (+ lien croisé NT vers Evangile/)
 - coquille 2 colonnes <div class="ev-layout"><aside class="ev-toc">...</aside><main>...</main></div>
   (en préservant strictement <main> nu sans aucun attribut pour tools/pages.py et tools/check.py)
 - navigation contextuelle .ss-pager (Précédent / Sommaire / Suivant) entre </div> et <footer>
+- mention de licence CC BY-NC-ND 4.0 / MIT (lien vers LICENSE) dans le <footer>
 - dialogues natifs #ev-toc-dialog et #cd-pericopes-dialog hors <main>
-- <script defer> : assets/nav.js -> Evangile/assets/evangile.js -> CoramDeo/assets/coramdeo.js
+- <script defer> : assets/nav.js -> Evangile/assets/evangile.js -> CoramDeo/assets/coramdeo.js (+ locaux)
 
 Harmonise aussi les ancres et libellés de .footer__retour sans modifier <main> ni les champs
 extraits par tools/pages.py (source_hash inchangé sur les 886 péricopes).
 """
+import argparse
 import html as html_lib
 import os
 import re
 import sys
 import urllib.parse
 
-sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-import pages  # noqa: E402
+if __package__:
+    from . import common, pages
+else:
+    import common
+    import pages
 
 CORAM_ROOT = pages.ROOT
-REPO_ROOT = os.path.dirname(CORAM_ROOT)
+REPO_ROOT = common.REPO_ROOT
 PEREG_ROOT = pages.CORPUS
-
-AT_LABELS = {
-    '01 - Genèse': 'Genèse 1 à 11',
-    '19 - Psaume 19': 'Psaume 19',
-    '19 - Psaume 119': 'Psaume 119',
-}
+AT_LABELS = common.AT_LABELS
+PURITAINS_HTML = os.path.join(PEREG_ROOT, '00 - Avant-propos', 'Puritains', 'Puritains.html')
 
 TEMPLATES = [
     os.path.join(CORAM_ROOT, '.claude', 'skills', 'sermon-research', 'assets', 'template-presentation.html'),
@@ -52,6 +53,24 @@ PERICOPE_TOC_LABELS = {
     'renvois': 'Renvois',
     'themes': 'Thèmes',
     'reflexion': 'Réflexion',
+}
+
+SERIES_TOC_LABELS = {
+    'introduction': 'Introduction',
+    'argument': 'Structure',
+    'unites': 'Unités',
+    'doctrine': 'Carte doctrinale',
+    'textes-exigeants': 'Textes exigeants',
+    'mise-en-oeuvre': 'Mise en œuvre',
+}
+
+PURITAINS_TOC_LABELS = {
+    'vocation': 'Calibrage académique & objet',
+    'architecture': 'Architecture & garde-fous',
+    'corpus': 'Les huit puritains',
+    'cadence': 'Charge & simulateur',
+    'parcours': 'Syllabus triennal (18 mod.)',
+    'livrables': 'Jalons & variantes',
 }
 
 
@@ -71,7 +90,7 @@ def natural_key(name):
 
 
 def esc(text):
-    return html_lib.escape(text, quote=False)
+    return html_lib.escape(str(text), quote=True)
 
 
 def clean_text(fragment):
@@ -93,7 +112,7 @@ def extract_passage(page_html, fallback=''):
 
 
 def extract_toc_items(page_html, kind):
-    """Extrait la liste (id, libelle) des <article class="section..." id="..."> dans <main>."""
+    """Extrait la liste (id, libellé) des <article class="section..." id="..."> dans <main>."""
     items = []
     main_m = re.search(r'<main>(.*?)</main>', page_html, re.S)
     body = main_m.group(1) if main_m else page_html
@@ -102,8 +121,12 @@ def extract_toc_items(page_html, kind):
         if not idm:
             continue
         sid = idm.group(1)
-        if kind in ('pericope', 'template') and sid in PERICOPE_TOC_LABELS:
+        if kind in ('pericope', 'template_research') and sid in PERICOPE_TOC_LABELS:
             label = PERICOPE_TOC_LABELS[sid]
+        elif kind == 'template_series' and sid in SERIES_TOC_LABELS:
+            label = SERIES_TOC_LABELS[sid]
+        elif kind == 'puritains' and sid in PURITAINS_TOC_LABELS:
+            label = PURITAINS_TOC_LABELS[sid]
         else:
             h2 = re.search(r'<h2[^>]*>(.*?)</h2>', m.group(2), re.S)
             if h2:
@@ -135,40 +158,44 @@ def evangile_folder_for_nt(cd_folder):
     return f'{num - 39:02d} - {name}'
 
 
-def render_head(root_prefix):
-    return (
-        '<!-- SS:HEAD:START -->\n'
-        f'<link rel="stylesheet" href="{root_prefix}assets/nav.css">\n'
-        f'<link rel="stylesheet" href="{root_prefix}Evangile/assets/evangile.css">\n'
-        f'<link rel="stylesheet" href="{root_prefix}CoramDeo/assets/coramdeo.css">\n'
-        '<!-- SS:HEAD:END -->'
-    )
+def render_head(root_prefix, extra_css=()):
+    lines = [
+        '<!-- SS:HEAD:START -->',
+        f'<link rel="stylesheet" href="{esc(root_prefix)}assets/nav.css">',
+        f'<link rel="stylesheet" href="{esc(root_prefix)}Evangile/assets/evangile.css">',
+        f'<link rel="stylesheet" href="{esc(root_prefix)}CoramDeo/assets/coramdeo.css">',
+    ]
+    for href in extra_css:
+        lines.append(f'<link rel="stylesheet" href="{esc(href)}">')
+    lines.append('<!-- SS:HEAD:END -->')
+    return '\n'.join(lines)
 
 
 def render_bar(root_prefix, active_anchor):
     def cur(anchor):
         return ' aria-current="page"' if anchor == active_anchor else ''
 
+    rp = esc(root_prefix)
     return (
         '<!-- SS:BAR:START -->\n'
         '<a class="ss-skip" href="#hero">Aller au contenu</a>\n'
         '<div class="ev-progress" aria-hidden="true"></div>\n'
         '<nav class="ss-bar" aria-label="Navigation du site">\n'
         '  <div class="ss-bar__in">\n'
-        f'    <a class="ss-bar__brand" href="{root_prefix}index.html" aria-label="Sola Scriptura : accueil du site">\n'
-        f'      <img src="{root_prefix}CoramDeo/LogoEBC.avif" width="336" height="506" alt="" decoding="async">\n'
+        f'    <a class="ss-bar__brand" href="{rp}index.html" aria-label="Sola Scriptura : accueil du site">\n'
+        f'      <img src="{rp}CoramDeo/LogoEBC.avif" width="336" height="506" alt="" decoding="async">\n'
         '      <span>Sola Scriptura</span>\n'
         '    </a>\n'
         '    <ul class="ss-bar__links" id="ss-nav-menu" role="list">\n'
-        f'      <li><a href="{root_prefix}index.html">Accueil</a></li>\n'
-        f'      <li><a href="{root_prefix}index.html#vision"{cur("#vision")}>Vision</a></li>\n'
-        f'      <li><a href="{root_prefix}index.html#mission"{cur("#mission")}>Mission</a></li>\n'
-        f'      <li><a href="{root_prefix}index.html#peregrination"{cur("#peregrination")}>Pérégrination</a></li>\n'
-        f'      <li><a href="{root_prefix}index.html#coramdeo-nt"{cur("#coramdeo-nt")}>NT · Péricopes</a></li>\n'
-        f'      <li><a href="{root_prefix}index.html#evangile"{cur("#evangile")}>NT · Chapitres</a></li>\n'
+        f'      <li><a href="{rp}index.html">Accueil</a></li>\n'
+        f'      <li><a href="{rp}index.html#vision"{cur("#vision")}>Vision</a></li>\n'
+        f'      <li><a href="{rp}index.html#mission"{cur("#mission")}>Mission</a></li>\n'
+        f'      <li><a href="{rp}index.html#peregrination"{cur("#peregrination")}>Pérégrination</a></li>\n'
+        f'      <li><a href="{rp}index.html#coramdeo-nt"{cur("#coramdeo-nt")}>NT · Péricopes</a></li>\n'
+        f'      <li><a href="{rp}index.html#evangile"{cur("#evangile")}>NT · Chapitres</a></li>\n'
         '    </ul>\n'
         '    <div class="ss-bar__actions">\n'
-        f'      <a class="ss-bar__jump" href="{root_prefix}index.html#recherche" data-ss-jump aria-label="Accès rapide aux livres et traités">\n'
+        f'      <a class="ss-bar__jump" href="{rp}index.html#recherche" data-ss-jump aria-label="Accès rapide aux livres et traités">\n'
         '        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>\n'
         '        <span class="ss-bar__jump-txt">Explorer</span>\n'
         '        <kbd class="ss-bar__kbd" aria-hidden="true">Ctrl+K</kbd>\n'
@@ -183,22 +210,29 @@ def render_bar(root_prefix, active_anchor):
     )
 
 
-def render_subbar(brand_label, toc_count, pericope_count, format_links):
+def render_subbar(brand_label, toc_count, pericope_count, format_links,
+                  prefix_html='', suffix_html='', aria_label="Navigation de l'étude"):
     lines = [
         '<!-- SS:SUBBAR:START -->',
-        '<div class="ev-subbar" role="region" aria-label="Navigation de l\'étude">',
+        f'<div class="ev-subbar" role="region" aria-label="{esc(aria_label)}">',
         '  <div class="ev-subbar__in">',
         f'    <a class="ev-subbar__brand" href="#hero">{esc(brand_label)}</a>',
         '    <div class="ev-subbar__group">',
-        f'      <button class="ev-btn ev-btn--compact ev-subbar__toc-btn" type="button" data-ev-open-dialog="ev-toc-dialog">Plan ({toc_count})</button>',
     ]
+    if prefix_html:
+        lines.append(f'      {prefix_html}')
+    lines.append(
+        f'      <button class="ev-btn ev-btn--compact ev-subbar__toc-btn" type="button" data-ev-open-dialog="ev-toc-dialog">Plan ({toc_count})</button>'
+    )
     if pericope_count:
         lines.append(
             f'      <button class="ev-btn ev-btn--compact ev-subbar__chapters-btn" type="button" data-ev-open-dialog="cd-pericopes-dialog">Péricopes ({pericope_count})</button>'
         )
     for href, label, is_external in format_links:
         extra = ' target="_blank" rel="noopener"' if is_external else ''
-        lines.append(f'      <a class="ev-btn ev-btn--compact" href="{href}"{extra}>{esc(label)}</a>')
+        lines.append(f'      <a class="ev-btn ev-btn--compact" href="{esc(href)}"{extra}>{esc(label)}</a>')
+    if suffix_html:
+        lines.append(f'      {suffix_html}')
     lines += [
         '    </div>',
         '  </div>',
@@ -219,12 +253,12 @@ def render_crumb(items, cross=None):
         if href is None:
             lines.append(f'      <li><span aria-current="page">{esc(label)}</span></li>')
         else:
-            lines.append(f'      <li><a href="{href}">{esc(label)}</a></li>')
+            lines.append(f'      <li><a href="{esc(href)}">{esc(label)}</a></li>')
     lines.append('    </ol>')
     if cross:
         cross_href, cross_label = cross
         lines.append(
-            f'    <a class="ss-crumb__cross" href="{cross_href}">'
+            f'    <a class="ss-crumb__cross" href="{esc(cross_href)}">'
             f'<span aria-hidden="true">&#8644;</span> <span>{esc(cross_label)}</span></a>'
         )
     lines += [
@@ -239,18 +273,18 @@ def _render_toc_list_lines(toc_items, indent='      '):
     out = []
     for idx, (sid, label) in enumerate(toc_items, 1):
         out.append(
-            f'{indent}<li><a class="ev-toc__link" href="#{sid}">'
+            f'{indent}<li><a class="ev-toc__link" href="#{esc(sid)}">'
             f'<span class="ev-toc__num">{idx:02d}</span><span>{esc(label)}</span></a></li>'
         )
     return out
 
 
-def render_layout_start(toc_items, format_links):
+def render_layout_start(toc_items, format_links, toc_title='Plan de la page'):
     lines = [
         '<!-- SS:LAYOUT_START:START -->',
         '<div class="ev-layout">',
         '  <aside class="ev-toc" aria-label="Plan de la page">',
-        '    <p class="ev-toc__title">Plan de la page</p>',
+        f'    <p class="ev-toc__title">{esc(toc_title)}</p>',
         '    <ul class="ev-toc__list" role="list">',
     ]
     lines += _render_toc_list_lines(toc_items, '      ')
@@ -259,7 +293,7 @@ def render_layout_start(toc_items, format_links):
         lines.append('    <div class="ev-toc__formats">')
         for href, label, is_external in format_links:
             extra = ' target="_blank" rel="noopener"' if is_external else ''
-            lines.append(f'      <a class="ev-btn ev-btn--compact" href="{href}"{extra}>{esc(label)}</a>')
+            lines.append(f'      <a class="ev-btn ev-btn--compact" href="{esc(href)}"{extra}>{esc(label)}</a>')
         lines.append('    </div>')
     lines += [
         '  </aside>',
@@ -276,7 +310,8 @@ def render_layout_end():
     )
 
 
-def render_pager(prev_item, up_item, next_item, extra_links=()):
+def render_pager(prev_item, up_item, next_item, extra_links=(),
+                 prev_label='&#8592; Précédent', up_label='&#8593; Sommaire', next_label='Suivant &#8594;'):
     lines = [
         '<!-- SS:PAGER:START -->',
         '<nav class="ss-pager" aria-label="Navigation entre pages">',
@@ -285,23 +320,23 @@ def render_pager(prev_item, up_item, next_item, extra_links=()):
     if prev_item:
         href, title = prev_item
         lines += [
-            f'    <a class="ss-pager__link ss-pager__link--prev" href="{href}">',
-            '      <span class="ss-pager__label">&#8592; Précédent</span>',
+            f'    <a class="ss-pager__link ss-pager__link--prev" href="{esc(href)}">',
+            f'      <span class="ss-pager__label">{prev_label}</span>',
             f'      <span class="ss-pager__title">{esc(title)}</span>',
             '    </a>',
         ]
     up_href, up_title = up_item
     lines += [
-        f'    <a class="ss-pager__link ss-pager__link--up" href="{up_href}">',
-        '      <span class="ss-pager__label">&#8593; Sommaire</span>',
+        f'    <a class="ss-pager__link ss-pager__link--up" href="{esc(up_href)}">',
+        f'      <span class="ss-pager__label">{up_label}</span>',
         f'      <span class="ss-pager__title">{esc(up_title)}</span>',
         '    </a>',
     ]
     if next_item:
         href, title = next_item
         lines += [
-            f'    <a class="ss-pager__link ss-pager__link--next" href="{href}">',
-            '      <span class="ss-pager__label">Suivant &#8594;</span>',
+            f'    <a class="ss-pager__link ss-pager__link--next" href="{esc(href)}">',
+            f'      <span class="ss-pager__label">{next_label}</span>',
             f'      <span class="ss-pager__title">{esc(title)}</span>',
             '    </a>',
         ]
@@ -309,7 +344,7 @@ def render_pager(prev_item, up_item, next_item, extra_links=()):
     if extra_links:
         lines.append('  <div class="ss-pager__extra">')
         for href, label in extra_links:
-            lines.append(f'    <a href="{href}">{esc(label)}</a>')
+            lines.append(f'    <a href="{esc(href)}">{esc(label)}</a>')
         lines.append('  </div>')
     lines += [
         '</nav>',
@@ -318,12 +353,22 @@ def render_pager(prev_item, up_item, next_item, extra_links=()):
     return '\n'.join(lines)
 
 
-def render_dialogs(toc_items, format_links, pericopes_dialog=None):
+def render_license(root_prefix):
+    return (
+        '<!-- SS:LICENSE:START -->\n'
+        '  <p class="footer__line footer__licence">Contenu sous licence '
+        '<a href="https://creativecommons.org/licenses/by-nc-nd/4.0/deed.fr" target="_blank" rel="noopener">CC BY-NC-ND 4.0</a> '
+        f'· code sous licence MIT : voir <a href="{esc(root_prefix)}LICENSE">LICENSE</a></p>\n'
+        '<!-- SS:LICENSE:END -->'
+    )
+
+
+def render_dialogs(toc_items, format_links, pericopes_dialog=None, toc_title='Plan de la page'):
     lines = [
         '<!-- SS:DIALOGS:START -->',
         '<dialog class="ev-dialog ev-dialog--drawer" id="ev-toc-dialog" closedby="any" aria-labelledby="ev-toc-dialog-title">',
         '  <div class="ev-dialog__head">',
-        '    <h2 class="ev-dialog__title" id="ev-toc-dialog-title">Plan de la page</h2>',
+        f'    <h2 class="ev-dialog__title" id="ev-toc-dialog-title">{esc(toc_title)}</h2>',
         '    <button class="ev-dialog__close" type="button" data-ev-close-dialog aria-label="Fermer">&times;</button>',
         '  </div>',
         '  <div class="ev-dialog__body">',
@@ -335,7 +380,7 @@ def render_dialogs(toc_items, format_links, pericopes_dialog=None):
         lines.append('    <div class="ev-toc__formats">')
         for href, label, is_external in format_links:
             extra = ' target="_blank" rel="noopener"' if is_external else ''
-            lines.append(f'      <a class="ev-btn ev-btn--compact" href="{href}"{extra}>{esc(label)}</a>')
+            lines.append(f'      <a class="ev-btn ev-btn--compact" href="{esc(href)}"{extra}>{esc(label)}</a>')
         lines.append('    </div>')
     lines += [
         '  </div>',
@@ -359,14 +404,14 @@ def render_dialogs(toc_items, format_links, pericopes_dialog=None):
         ]
         cur_attr = ' aria-current="page"' if intro_is_cur else ''
         lines.append(
-            f'      <li data-ev-dialog-item><a class="ev-chapters__item" href="{intro_href}"{cur_attr}>'
+            f'      <li data-ev-dialog-item><a class="ev-chapters__item" href="{esc(intro_href)}"{cur_attr}>'
             f'<span class="ev-chapters__num" aria-hidden="true">Intro</span>'
             f'<span class="ev-chapters__label">Vue d\'ensemble · {esc(b_label)}</span></a></li>'
         )
         for num_str, title_txt, href, is_cur in entries:
             c_attr = ' aria-current="page"' if is_cur else ''
             lines.append(
-                f'      <li data-ev-dialog-item><a class="ev-chapters__item" href="{href}"{c_attr}>'
+                f'      <li data-ev-dialog-item><a class="ev-chapters__item" href="{esc(href)}"{c_attr}>'
                 f'<span class="ev-chapters__num" aria-hidden="true">{esc(num_str)}</span>'
                 f'<span class="ev-chapters__label">{esc(title_txt)}</span></a></li>'
             )
@@ -380,37 +425,50 @@ def render_dialogs(toc_items, format_links, pericopes_dialog=None):
     return '\n'.join(lines)
 
 
-def render_script(root_prefix):
-    return (
-        '<!-- SS:SCRIPT:START -->\n'
-        f'<script src="{root_prefix}assets/nav.js" defer></script>\n'
-        f'<script src="{root_prefix}Evangile/assets/evangile.js" defer></script>\n'
-        f'<script src="{root_prefix}CoramDeo/assets/coramdeo.js" defer></script>\n'
-        '<!-- SS:SCRIPT:END -->'
-    )
+def render_script(root_prefix, extra_js=()):
+    rp = esc(root_prefix)
+    lines = [
+        '<!-- SS:SCRIPT:START -->',
+        f'<script src="{rp}assets/nav.js" defer></script>',
+        f'<script src="{rp}Evangile/assets/evangile.js" defer></script>',
+        f'<script src="{rp}CoramDeo/assets/coramdeo.js" defer></script>',
+    ]
+    for src in extra_js:
+        lines.append(f'<script src="{esc(src)}" defer></script>')
+    lines.append('<!-- SS:SCRIPT:END -->')
+    return '\n'.join(lines)
 
 
 def strip_marked(s, name):
     return re.sub(rf'\n?<!-- SS:{name}:START -->.*?<!-- SS:{name}:END -->\n?', '\n', s, flags=re.S)
 
 
+def _inject_license(s, license_block):
+    s = re.sub(r'[ \t]*<p class="footer__line footer__licence">.*?</p>\r?\n?', '', s, flags=re.S)
+    anchor = re.search(r'([ \t]*<p class="footer__(?:retour|sdg)")', s)
+    if not anchor:
+        raise ValueError('pied sans footer__retour ni footer__sdg pour SS:LICENSE')
+    return s[:anchor.start()] + license_block + '\n' + s[anchor.start():]
+
+
 def inject_blocks(s, root_prefix, head_block, bar_block, subbar_block, crumb_block,
-                  layout_start_block, layout_end_block, pager_block, dialogs_block, script_block):
+                  layout_start_block, layout_end_block, pager_block, license_block,
+                  dialogs_block, script_block):
     # 1. Attribut data-ss-root sur <html>
     s, n = re.subn(r'<html\b([^>]*)>', lambda m: _set_html_root(m.group(1), root_prefix), s, count=1)
     if n != 1:
         raise ValueError('balise <html> introuvable')
 
-    # 2. Retirer tous les anciens blocs marques SS:*
-    for name in ('HEAD', 'BAR', 'SUBBAR', 'CRUMB', 'LAYOUT_START', 'LAYOUT_END', 'PAGER', 'DIALOGS', 'SCRIPT'):
+    # 2. Retirer tous les anciens blocs marqués SS:*
+    for name in ('HEAD', 'BAR', 'SUBBAR', 'CRUMB', 'LAYOUT_START', 'LAYOUT_END', 'PAGER', 'LICENSE', 'DIALOGS', 'SCRIPT'):
         s = strip_marked(s, name)
 
-    # 3. <head> : inserer SS:HEAD juste avant </head>
+    # 3. <head> : insérer SS:HEAD juste avant </head>
     s, n = re.subn(r'[ \t]*</head>', lambda _: f'{head_block}\n</head>', s, count=1)
     if n != 1:
         raise ValueError('balise </head> introuvable')
 
-    # 4. <body> : inserer SS:BAR + SS:SUBBAR + SS:CRUMB juste apres <body...>
+    # 4. <body> : insérer SS:BAR + SS:SUBBAR + SS:CRUMB juste après <body...>
     s, n = re.subn(
         r'(<body\b[^>]*>)\s*\n',
         lambda m: f'{m.group(1)}\n{bar_block}\n\n{subbar_block}\n\n{crumb_block}\n',
@@ -420,10 +478,10 @@ def inject_blocks(s, root_prefix, head_block, bar_block, subbar_block, crumb_blo
     if n != 1:
         raise ValueError('balise <body> introuvable')
 
-    # 5. Coquille 2 colonnes juste avant <main> (sans jamais ajouter d'attribut a <main>)
-    s, n = re.subn(r'\n*<main>', lambda _: f'\n\n{layout_start_block}\n\n<main>', s, count=1)
+    # 5. Coquille 2 colonnes juste avant <main> (strictement nu, tolère indentation horizontale)
+    s, n = re.subn(r'\n*[ \t]*<main>', lambda _: f'\n\n{layout_start_block}\n\n<main>', s, count=1)
     if n != 1:
-        raise ValueError('balise <main> introuvable')
+        raise ValueError('balise <main> nue introuvable')
 
     # 6. Fermeture coquille + Pager entre </main> et <footer class="footer">
     s, n = re.subn(
@@ -435,7 +493,10 @@ def inject_blocks(s, root_prefix, head_block, bar_block, subbar_block, crumb_blo
     if n != 1:
         raise ValueError('séquence </main> ... <footer class="footer"> introuvable')
 
-    # 7. Dialogues + Scripts partages juste avant </body>
+    # 7. Mention de licence dans <footer>
+    s = _inject_license(s, license_block)
+
+    # 8. Dialogues + Scripts partagés juste avant </body>
     s, n = re.subn(r'[ \t]*</body>', lambda _: f'{dialogs_block}\n\n{script_block}\n</body>', s, count=1)
     if n != 1:
         raise ValueError('balise </body> introuvable')
@@ -446,7 +507,7 @@ def inject_blocks(s, root_prefix, head_block, bar_block, subbar_block, crumb_blo
 
 def _set_html_root(attrs, root_prefix):
     cleaned = re.sub(r'\s+data-ss-root="[^"]*"', '', attrs)
-    return f'<html{cleaned} data-ss-root="{root_prefix}">'
+    return f'<html{cleaned} data-ss-root="{esc(root_prefix)}">'
 
 
 def harmonize_intro_footer(s, is_at):
@@ -483,12 +544,11 @@ def read_text(path):
 
 
 def write_text(path, content):
-    with open(path, 'w', encoding='utf-8', newline='\n') as f:
-        f.write(content)
+    common.atomic_write_text(path, content)
 
 
 def build_plan():
-    """Construit la liste ordonnée des 924 pages publiées et leurs métadonnées de navigation."""
+    """Construit la liste ordonnée des 924 pages index.html + Puritains.html."""
     plan = []
 
     # 1. Vision (4) et Mission (4)
@@ -532,6 +592,43 @@ def build_plan():
                 'extra': (),
             })
 
+    # 1b. Puritains.html (Avant-propos)
+    if os.path.isfile(PURITAINS_HTML):
+        root_prefix = '../../../../'
+        plan.append({
+            'kind': 'puritains',
+            'path': PURITAINS_HTML,
+            'root': root_prefix,
+            'active': '#peregrination',
+            'brand': 'Études puritaines · Coram Deo',
+            'subbar_aria': "Actions du programme d'études puritaines",
+            'subbar_prefix': '<span class="pur-subbar-badge" id="pur-subbar-prog" aria-live="polite">0 / 18 modules</span>',
+            'subbar_suffix': '<button class="ev-btn ev-btn--compact no-print" type="button" id="pur-print-btn">Imprimer</button>',
+            'toc_title': 'Plan du programme',
+            'formats': (('Puritains.pdf', 'PDF vectoriel', True),),
+            'toc_formats': (
+                ('Puritains.pdf', 'Version PDF', True),
+                ('../../../Coram%20Deo.pdf', 'Affiche Coram Deo', True),
+            ),
+            'extra_css': ('puritains.css',),
+            'extra_js': ('puritains.js',),
+            'pericopes_dialog': None,
+            'crumb': [
+                ('Accueil', f'{root_prefix}index.html'),
+                ('Coram Deo', f'{root_prefix}index.html#coram-deo'),
+                ('Avant-propos', f'{root_prefix}index.html#avant-propos'),
+                ("Programme académique d'études puritaines", None),
+            ],
+            'cross': None,
+            'prev': (f'{root_prefix}index.html#avant-propos', 'Fondations confessionnelles'),
+            'prev_label': '&#8592; Avant-propos',
+            'up': (f'{root_prefix}index.html#coram-deo', 'Coram Deo · Sola Scriptura'),
+            'up_label': '&#8593; Portail',
+            'next': ('../../../1%20-%20Vision/1%20-%20Bibliologie/index.html', 'La Parole de Dieu'),
+            'next_label': 'Vision · Bibliologie &#8594;',
+            'extra': (),
+        })
+
     # 2. Pérégrination : séparation AT (tri numérique) et NT (ordre canonique 40..66)
     all_books = [
         d for d in os.listdir(PEREG_ROOT)
@@ -553,7 +650,6 @@ def build_plan():
             ev_folder = evangile_folder_for_nt(b_folder)
             ev_href = f'{root_prefix}{quote_path("Evangile", ev_folder, "index.html")}' if ev_folder else None
 
-            # Péricopes de ce livre (tri numérique)
             p_folders = sorted(
                 [
                     d for d in os.listdir(b_path)
@@ -572,7 +668,6 @@ def build_plan():
                 pdf_file = os.path.splitext(os.path.basename(pages.research_md(pdir)))[0] + '.pdf'
                 pericopes.append((pf, num_str, h1, passage, ppath, pdf_file))
 
-            # Intro du livre
             prev_book = (
                 (quote_path('..', '..', books[b_idx - 1], '00 - Introduction', 'index.html'), book_label(books[b_idx - 1]))
                 if b_idx > 0
@@ -630,7 +725,6 @@ def build_plan():
                 'extra': tuple(intro_extra),
             })
 
-            # Péricopes du livre
             intro_rel = quote_path('..', '00 - Introduction', 'index.html')
             for p_idx, (pf, num_str, h1, passage, ppath, pdf_file) in enumerate(pericopes):
                 p_label = f'{num_str} · {h1}'
@@ -693,19 +787,38 @@ def process_page(item):
     pdlg = item.get('pericopes_dialog')
     p_count = len(pdlg[3]) if pdlg else 0
     formats = item.get('formats', ())
+    toc_formats = item.get('toc_formats', formats)
+    toc_title = item.get('toc_title', 'Plan de la page')
 
     new = inject_blocks(
         s,
         item['root'],
-        render_head(item['root']),
+        render_head(item['root'], item.get('extra_css', ())),
         render_bar(item['root'], item['active']),
-        render_subbar(item['brand'], len(toc_items), p_count, formats),
+        render_subbar(
+            item['brand'],
+            len(toc_items),
+            p_count,
+            formats,
+            prefix_html=item.get('subbar_prefix', ''),
+            suffix_html=item.get('subbar_suffix', ''),
+            aria_label=item.get('subbar_aria', "Navigation de l'étude"),
+        ),
         render_crumb(item['crumb'], item['cross']),
-        render_layout_start(toc_items, formats),
+        render_layout_start(toc_items, toc_formats, toc_title=toc_title),
         render_layout_end(),
-        render_pager(item['prev'], item['up'], item['next'], item['extra']),
-        render_dialogs(toc_items, formats, pdlg),
-        render_script(item['root']),
+        render_pager(
+            item['prev'],
+            item['up'],
+            item['next'],
+            item['extra'],
+            prev_label=item.get('prev_label', '&#8592; Précédent'),
+            up_label=item.get('up_label', '&#8593; Sommaire'),
+            next_label=item.get('next_label', 'Suivant &#8594;'),
+        ),
+        render_license(item['root']),
+        render_dialogs(toc_items, toc_formats, pdlg, toc_title=toc_title),
+        render_script(item['root'], item.get('extra_js', ())),
     )
     if item['kind'] == 'intro':
         new = harmonize_intro_footer(new, item['is_at'])
@@ -717,10 +830,43 @@ def process_page(item):
 def process_template(path):
     """Met à jour les gabarits .claude/skills/*/assets/template-presentation.html."""
     s = read_text(path)
-    toc_items = extract_toc_items(s, 'template')
+    is_series = (os.sep + 'sermon-series' + os.sep) in path
     root_prefix = '../../../../'
-    intro_rel = quote_path('..', '00 - Introduction', 'index.html')
     ev_href = f'{root_prefix}{quote_path("Evangile", "20 - Jacques", "index.html")}'
+
+    if is_series:
+        toc_items = extract_toc_items(s, 'template_series')
+        formats = (('Serie.pdf', 'Série PDF', True),)
+        new = inject_blocks(
+            s,
+            root_prefix,
+            render_head(root_prefix),
+            render_bar(root_prefix, '#coramdeo-nt'),
+            render_subbar('Série · Jacques', len(toc_items), 0, formats),
+            render_crumb(
+                [
+                    ('Accueil', f'{root_prefix}index.html'),
+                    ('Coram Deo', f'{root_prefix}index.html#coram-deo'),
+                    ('NT · Péricopes', f'{root_prefix}index.html#coramdeo-nt'),
+                    ('Plan de série · Jacques', None),
+                ],
+                (ev_href, 'Jacques · Chapitres (Évangile)'),
+            ),
+            render_layout_start(toc_items, formats),
+            render_layout_end(),
+            render_pager(
+                None,
+                (f'{root_prefix}index.html#coramdeo-nt', 'Nouveau Testament · Péricopes'),
+                None,
+            ),
+            render_license(root_prefix),
+            render_dialogs(toc_items, formats, None),
+            render_script(root_prefix),
+        )
+        return s, new
+
+    toc_items = extract_toc_items(s, 'template_research')
+    intro_rel = quote_path('..', '00 - Introduction', 'index.html')
     formats = (('Recherche-MacArthur-Jacques-1-1-12.pdf', 'PDF', True),)
     pdlg = (
         'Jacques',
@@ -751,6 +897,7 @@ def process_template(path):
             (intro_rel, "Vue d'ensemble · Jacques"),
             None,
         ),
+        render_license(root_prefix),
         render_dialogs(toc_items, formats, pdlg),
         render_script(root_prefix),
     )
@@ -758,12 +905,16 @@ def process_template(path):
     return s, new
 
 
-def main(argv):
+def _build_parser():
+    p = argparse.ArgumentParser(description='Déploiement idempotent de la coquille MWG dans CoramDeo.')
+    p.add_argument('--check', action='store_true', help='Vérifie sans modifier (code 1 si différence).')
+    return p
+
+
+def main(argv=None):
     sys.stdout.reconfigure(encoding='utf-8')
-    check_only = '--check' in argv
-    unknown = [a for a in argv if a not in ('--check',)]
-    if unknown:
-        sys.exit(f'option inconnue : {" ".join(unknown)}\n{__doc__}')
+    args = _build_parser().parse_args(argv)
+    check_only = args.check
 
     plan = build_plan()
     changed = 0
@@ -790,4 +941,4 @@ def main(argv):
 
 
 if __name__ == '__main__':
-    sys.exit(main(sys.argv[1:]))
+    sys.exit(main())

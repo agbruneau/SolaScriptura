@@ -10,15 +10,59 @@
 
 ## Contexte du passage
 
-> « Ne suis-je pas libre? Ne suis-je pas apôtre? N’ai-je pas vu Jésus notre Seigneur? N’êtes-vous pas mon œuvre dans le Seigneur? Si pour d’autres je ne suis pas apôtre, je le suis au moins pour vous; car vous êtes le sceau de mon apostolat dans le Seigneur. » (1 Corinthiens 9.1-2, NEG)
+> « Ne suis-je pas libre? Ne suis-je pas apôtre? N’ai-je pas vu Jésus notre Seigneur? N’êtes-vous pas mon œuvre dans le Seigneur? » (1 Corinthiens 9.1, NEG)
+
+> « Si pour d’autres je ne suis pas apôtre, je le suis au moins pour vous; car vous êtes le sceau de mon apostolat dans le Seigneur. » (1 Corinthiens 9.2, NEG)
+
+> « C’est là ma défense contre ceux qui m’accusent. » (1 Corinthiens 9.3, NEG)
+
+> « N’avons-nous pas le droit de manger et de boire? » (1 Corinthiens 9.4, NEG)
+
+> « N’avons-nous pas le droit de mener avec nous une sœur qui soit notre femme, comme font les autres apôtres, et les frères du Seigneur, et Céphas? » (1 Corinthiens 9.5, NEG)
+
+> « Ou bien, est-ce que moi seul et Barnabas nous n’avons pas le droit de ne point travailler? » (1 Corinthiens 9.6, NEG)
+
+> « Qui jamais est engagé dans une armée à ses propres frais? Qui est-ce qui plante une vigne, et n’en mange pas le fruit? Qui est-ce qui fait paître un troupeau, et ne se nourrit pas du lait du troupeau? » (1 Corinthiens 9.7, NEG)
+
+> « Ces choses que je dis, n’existent-elles que dans les usages des hommes? La loi ne les dit-elle pas aussi? » (1 Corinthiens 9.8, NEG)
+
+> « Car il est écrit dans la loi de Moïse: Tu ne muselleras point le bœuf quand il foule le grain. Dieu se met-il en peine des bœufs, » (1 Corinthiens 9.9, NEG)
+
+> « ou parle-t-il uniquement à cause de nous? Oui, c’est à cause de nous qu’il a été écrit que celui qui laboure doit labourer avec espérance, et celui qui foule le grain fouler avec l’espérance d’y avoir part. » (1 Corinthiens 9.10, NEG)
+
+> « Si nous avons semé parmi vous les biens spirituels, est-ce une grosse affaire si nous moissonnons vos biens temporels? » (1 Corinthiens 9.11, NEG)
 
 > « Si d’autres jouissent de ce droit sur vous, n’est-ce pas plutôt à nous d’en jouir? Mais nous n’avons point usé de ce droit; au contraire, nous souffrons tout, afin de ne pas créer d’obstacle à l’Evangile de Christ. » (1 Corinthiens 9.12, NEG)
 
-> « Si j’annonce l’Evangile, ce n’est pas pour moi un sujet de gloire, car la nécessité m’en est imposée, et malheur à moi si je n’annonce pas l’Evangile! Si je le fais de bon cœur, j’en ai la récompense; mais si je le fais malgré moi, c’est une charge qui m’est confiée. » (1 Corinthiens 9.16-17, NEG)
+> « Ne savez-vous pas que ceux qui remplissent les fonctions sacrées sont nourris par le temple, que ceux qui servent à l’autel ont part à l’autel? » (1 Corinthiens 9.13, NEG)
+
+> « De même aussi, le Seigneur a ordonné à ceux qui annoncent l’Evangile de vivre de l’Evangile. » (1 Corinthiens 9.14, NEG)
+
+> « Pour moi, je n’ai usé d’aucun de ces droits, et ce n’est pas afin de les réclamer en ma faveur que j’écris ainsi; car j’aimerais mieux mourir que de me laisser enlever ce sujet de gloire. » (1 Corinthiens 9.15, NEG)
+
+> « Si j’annonce l’Evangile, ce n’est pas pour moi un sujet de gloire, car la nécessité m’en est imposée, et malheur à moi si je n’annonce pas l’Evangile! » (1 Corinthiens 9.16, NEG)
+
+> « Si je le fais de bon cœur, j’en ai la récompense; mais si je le fais malgré moi, c’est une charge qui m’est confiée. » (1 Corinthiens 9.17, NEG)
+
+> « Quelle est donc ma récompense? C’est d’offrir gratuitement l’Evangile que j’annonce, sans user de mon droit de prédicateur de l’Evangile. » (1 Corinthiens 9.18, NEG)
+
+> « Car, bien que je sois libre à l’égard de tous, je me suis rendu le serviteur de tous, afin de gagner le plus grand nombre. » (1 Corinthiens 9.19, NEG)
+
+> « Avec les Juifs, j’ai été comme Juif, afin de gagner les Juifs; avec ceux qui sont sous la loi, comme sous la loi (quoique je ne sois pas moi-même sous la loi), afin de gagner ceux qui sont sous la loi; » (1 Corinthiens 9.20, NEG)
+
+> « avec ceux qui sont sans loi, comme sans loi (quoique je ne sois point sans la loi de Dieu, étant sous la loi de Christ), afin de gagner ceux qui sont sans loi. » (1 Corinthiens 9.21, NEG)
 
 > « J’ai été faible avec les faibles, afin de gagner les faibles. Je me suis fait tout à tous, afin d’en sauver de toute manière quelques-uns. » (1 Corinthiens 9.22, NEG)
 
-> « Ne savez-vous pas que ceux qui courent dans le stade courent tous, mais qu’un seul remporte le prix? Courez de manière à le remporter. Tous ceux qui combattent s’imposent toute espèce d’abstinences, et ils le font pour obtenir une couronne corruptible; mais nous, faisons-le pour une couronne incorruptible. Moi donc, je cours, non pas comme à l’aventure; je frappe, non pas comme battant l’air. Mais je traite durement mon corps et je le tiens assujetti, de peur d’être moi-même désapprouvé après avoir prêché aux autres. » (1 Corinthiens 9.24-27, NEG)
+> « Je fais tout à cause de l’Evangile, afin d’y avoir part. » (1 Corinthiens 9.23, NEG)
+
+> « Ne savez-vous pas que ceux qui courent dans le stade courent tous, mais qu’un seul remporte le prix? Courez de manière à le remporter. » (1 Corinthiens 9.24, NEG)
+
+> « Tous ceux qui combattent s’imposent toute espèce d’abstinences, et ils le font pour obtenir une couronne corruptible; mais nous, faisons-le pour une couronne incorruptible. » (1 Corinthiens 9.25, NEG)
+
+> « Moi donc, je cours, non pas comme à l’aventure; je frappe, non pas comme battant l’air. » (1 Corinthiens 9.26, NEG)
+
+> « Mais je traite durement mon corps et je le tiens assujetti, de peur d’être moi-même désapprouvé après avoir prêché aux autres. » (1 Corinthiens 9.27, NEG)
 
 Situé au centre du quatrième grand bloc de l'épître consacré à la liberté chrétienne et aux viandes sacrifiées aux idoles (8.1-11.1), le chapitre 9 n'est nullement une digression sans rapport avec ce qui précède : il constitue l'illustration vivante et personnelle du principe de renoncement énoncé en 8.9-13. Au chapitre 8, Paul venait de demander aux « forts » de Corinthe de renoncer volontairement à leur droit (*exousia*, 8.9) de manger de la viande par amour pour leurs frères; au chapitre 9, il leur montre qu'il pratique lui-même exactement ce sacrifice en renonçant à son droit apostolique incontestable (*exousia*, répété six fois en 9.4, 5, 6, 12 [2x], 18) de recevoir un soutien financier de l'Église, uniquement « afin de ne pas créer d'obstacle à l'Évangile de Christ » (9.12).
 

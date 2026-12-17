@@ -10,13 +10,31 @@
 
 ## Contexte du passage
 
-> « nous envoyâmes Timothée, notre frère, ministre de Dieu dans l’Evangile de Christ, pour vous affermir et vous exhorter au sujet de votre foi, afin que personne ne soit ébranlé au milieu des afflictions présentes; car vous savez vous-mêmes que nous sommes destinés à cela. » (1 Thessaloniciens 3.2-3, NEG)
+> « C’est pourquoi, impatients que nous étions, et nous décidant à rester seuls à Athènes, » (1 Thessaloniciens 3.1, NEG)
+
+> « nous envoyâmes Timothée, notre frère, ministre de Dieu dans l’Evangile de Christ, pour vous affermir et vous exhorter au sujet de votre foi, » (1 Thessaloniciens 3.2, NEG)
+
+> « afin que personne ne soit ébranlé au milieu des afflictions présentes; car vous savez vous-mêmes que nous sommes destinés à cela. » (1 Thessaloniciens 3.3, NEG)
+
+> « Et lorsque nous étions auprès de vous, nous vous annoncions d’avance que nous serions exposés à des afflictions, comme cela est arrivé, et comme vous le savez. » (1 Thessaloniciens 3.4, NEG)
+
+> « Ainsi, dans mon impatience, j’envoyai quelqu’un pour m’informer de votre foi, dans la crainte que le tentateur ne vous ait tentés, et que nous n’ayons travaillé en vain. » (1 Thessaloniciens 3.5, NEG)
 
 > « Mais Timothée, récemment arrivé ici de chez vous, nous a donné de bonnes nouvelles de votre foi et de votre amour, et nous a dit que vous avez toujours de nous un bon souvenir, désirant nous voir comme nous désirons aussi vous voir. » (1 Thessaloniciens 3.6, NEG)
 
+> « En conséquence, frères, dans nos angoisses et nos épreuves, nous avons été consolés à votre sujet, à cause de votre foi. » (1 Thessaloniciens 3.7, NEG)
+
+> « Car maintenant nous vivons, puisque vous demeurez fermes dans le Seigneur. » (1 Thessaloniciens 3.8, NEG)
+
+> « Quelles actions de grâces, en effet, nous pouvons rendre à Dieu à votre sujet, pour toute la joie que nous éprouvons à cause de vous, devant notre Dieu! » (1 Thessaloniciens 3.9, NEG)
+
 > « Nuit et jour, nous le prions avec une extrême ardeur de nous permettre de vous voir, et de compléter ce qui manque à votre foi. » (1 Thessaloniciens 3.10, NEG)
 
-> « Que Dieu lui-même, notre Père, et notre Seigneur Jésus, aplanissent notre route pour que nous allions vers vous! Et que le Seigneur fasse croître et abonder l’amour que vous avez les uns pour les autres, et pour tous, à l’exemple de celui que nous avons pour vous; qu’il affermisse vos cœurs pour qu’ils soient irréprochables dans la sainteté devant Dieu notre Père, lors de l’avènement de notre Seigneur Jésus avec tous ses saints! » (1 Thessaloniciens 3.11-13, NEG)
+> « Que Dieu lui-même, notre Père, et notre Seigneur Jésus, aplanissent notre route pour que nous allions vers vous! » (1 Thessaloniciens 3.11, NEG)
+
+> « Et que le Seigneur fasse croître et abonder l’amour que vous avez les uns pour les autres, et pour tous, à l’exemple de celui que nous avons pour vous; » (1 Thessaloniciens 3.12, NEG)
+
+> « qu’il affermisse vos cœurs pour qu’ils soient irréprochables dans la sainteté devant Dieu notre Père, lors de l’avènement de notre Seigneur Jésus avec tous ses saints! » (1 Thessaloniciens 3.13, NEG)
 
 Le chapitre 3 achève la première grande partie de l'épître (chapitres 1 à 3), de genre apologétique, narratif et pastoral, avant le passage aux exhortations pratiques qui s'ouvrent par « Au reste, frères » en 4.1 (52-12). Après avoir exposé aux chapitres 1 et 2 ce qu'un pasteur fait, ce qu'il dit et ce qu'il est, Paul dévoile au chapitre 3 ce qu'un pasteur *ressent* au plus profond de lui-même (52-10, 52-11), avant de conclure toute cette section par une prière pastorale solennelle (3.11-13) (52-12).
 

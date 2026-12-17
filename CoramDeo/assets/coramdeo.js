@@ -1,8 +1,8 @@
 /* ==========================================================================
    Sola Scriptura · Coram Deo : Comportements ergonomiques MWG (coramdeo.js)
-   Complete Evangile/assets/evangile.js pour body.cd-treatise, .cd-intro, .cd-pericope.
-   Preserve 100 % du HTML statique extrait par CoramDeo/tools/pages.py (0 impact hash).
-   Zero dependance reseau, zero fetch() : autonome en file://, localhost et GitHub Pages.
+   Complète Evangile/assets/evangile.js pour body.cd-treatise, .cd-intro, .cd-pericope.
+   Préserve 100 % du HTML statique extrait par CoramDeo/tools/pages.py (0 impact hash).
+   Zéro dépendance réseau, zéro fetch() : autonome en file://, localhost et GitHub Pages.
    ========================================================================== */
 (function () {
   'use strict';
@@ -17,13 +17,17 @@
 
   function norm(s) {
     if (!s) return '';
-    var t = String(s).toLowerCase().replace(/\u0153/g, 'oe').replace(/\u00e6/g, 'ae');
+    var t = String(s)
+      .toLowerCase()
+      .replace(/[\u2018\u2019\u02BC]/g, "'")
+      .replace(/\u0153/g, 'oe')
+      .replace(/\u00e6/g, 'ae');
     if (t.normalize) t = t.normalize('NFD').replace(/[\u0300-\u036f]/g, '');
     return t.replace(/\s+/g, ' ').trim();
   }
 
   /* ------------------------------------------------------------------------
-     1. Accessibilite runtime (sans modifier le HTML canonique lu par pages.py)
+     1. Accessibilité runtime (sans modifier le HTML canonique lu par pages.py)
         - tabindex="-1" sur #hero et <article class="section" id="...">
         - role="region" + tabindex="0" sur les wrappers de tableaux
         - data-label sur les <td> depuis <thead> th pour les fiches mobiles
@@ -71,8 +75,9 @@
   });
 
   /* ------------------------------------------------------------------------
-     2. Filtre instantane des pericopes sur les introductions (body.cd-intro)
-        Gere aussi bien les series courtes que Luc (129) ou Matthieu (89).
+     2. Filtre instantané des péricopes sur les introductions (body.cd-intro)
+        Gère aussi bien les séries courtes que Luc (129) ou Matthieu (89),
+        masque les .divider orphelins et réinitialise sur clic TOC masqué.
      ------------------------------------------------------------------------ */
   if (isIntro) {
     var searchInput = document.getElementById('cd-pericope-search');
@@ -81,6 +86,7 @@
     var mvtsHost = document.querySelector('.cd-intro-tools__mvts');
     var serieSec = document.getElementById('serie') || document;
     var semaineLists = [].slice.call(serieSec.querySelectorAll('ul.semaines'));
+    var introDividers = [].slice.call(document.querySelectorAll('main .divider, main .ev-divider'));
     var allCards = [];
     var groups = [];
 
@@ -114,7 +120,7 @@
       });
     });
 
-    /* Si des mouvements existent et que le conteneur de puces est vide, generer les puces */
+    /* Si des mouvements existent et que le conteneur de puces est vide, générer les puces */
     var mvtBtns = [].slice.call(document.querySelectorAll('[data-cd-mvt-filter]'));
     if (mvtsHost && !mvtBtns.length && groups.length > 1) {
       var allBtn = document.createElement('button');
@@ -139,6 +145,50 @@
     }
 
     var activeMvt = 'tous';
+
+    function isDividerEl(el) {
+      return !!(el && (el.classList.contains('divider') || el.classList.contains('ev-divider')));
+    }
+
+    function syncOrphanDividers(filtering) {
+      if (!introDividers.length) return;
+      if (!filtering) {
+        introDividers.forEach(function (div) {
+          div.classList.remove('is-hidden');
+        });
+        return;
+      }
+      var containers = [];
+      introDividers.forEach(function (div) {
+        var p = div.parentElement;
+        if (p && containers.indexOf(p) === -1) containers.push(p);
+      });
+      containers.forEach(function (parent) {
+        var lastKind = 'none';
+        var lastVisibleDivider = null;
+        var children = parent.children;
+        for (var i = 0; i < children.length; i++) {
+          var child = children[i];
+          if (isDividerEl(child)) {
+            if (lastKind === 'content') {
+              child.classList.remove('is-hidden');
+              lastKind = 'divider';
+              lastVisibleDivider = child;
+            } else {
+              child.classList.add('is-hidden');
+            }
+          } else if (child.classList.contains('is-hidden')) {
+            continue;
+          } else {
+            lastKind = 'content';
+            lastVisibleDivider = null;
+          }
+        }
+        if (lastKind === 'divider' && lastVisibleDivider) {
+          lastVisibleDivider.classList.add('is-hidden');
+        }
+      });
+    }
 
     function applyIntroFilter() {
       if (!allCards.length) return;
@@ -168,30 +218,38 @@
         if (g.wrapper) g.wrapper.classList.toggle('is-hidden', !hasVis);
       });
 
+      syncOrphanDividers(filtering);
+
       if (clearBtn) {
         clearBtn.classList.toggle('is-hidden', !filtering);
       }
 
       if (statusEl) {
         if (!filtering) {
-          statusEl.textContent = allCards.length + ' p\u00e9ricopes affich\u00e9es.';
+          var sPl = allCards.length > 1 ? 's' : '';
+          statusEl.textContent = allCards.length + ' p\u00e9ricope' + sPl + ' affich\u00e9e' + sPl + '.';
         } else if (visible === 0) {
           statusEl.textContent = 'Aucune p\u00e9ricope ne correspond \u00e0 ce filtre. R\u00e9initialisez pour tout afficher.';
         } else {
-          statusEl.textContent = visible + ' p\u00e9ricope' + (visible > 1 ? 's' : '') + ' affich\u00e9e' + (visible > 1 ? 's' : '') + ' sur ' + allCards.length + '.';
+          var vPl = visible > 1 ? 's' : '';
+          statusEl.textContent = visible + ' p\u00e9ricope' + vPl + ' affich\u00e9e' + vPl + ' sur ' + allCards.length + '.';
         }
       }
+    }
+
+    function resetIntroFilter() {
+      if (searchInput) searchInput.value = '';
+      activeMvt = 'tous';
+      mvtBtns.forEach(function (b) {
+        b.setAttribute('aria-pressed', b.getAttribute('data-cd-mvt-filter') === 'tous' ? 'true' : 'false');
+      });
+      applyIntroFilter();
     }
 
     if (searchInput) searchInput.addEventListener('input', applyIntroFilter);
     if (clearBtn) {
       clearBtn.addEventListener('click', function () {
-        if (searchInput) searchInput.value = '';
-        activeMvt = 'tous';
-        mvtBtns.forEach(function (b) {
-          b.setAttribute('aria-pressed', b.getAttribute('data-cd-mvt-filter') === 'tous' ? 'true' : 'false');
-        });
-        applyIntroFilter();
+        resetIntroFilter();
         if (searchInput) searchInput.focus();
       });
     }
@@ -203,6 +261,18 @@
         });
         applyIntroFilter();
       });
+    });
+
+    /* Si on clique un lien TOC vers un mouvement (#mvtK) masqué par le filtre, réinitialiser */
+    document.addEventListener('click', function (e) {
+      var a = e.target && e.target.closest('a[href^="#"]');
+      if (!a) return;
+      var id = a.getAttribute('href').slice(1);
+      if (!id) return;
+      var target = document.getElementById(id);
+      if (target && (target.classList.contains('is-hidden') || target.closest('.is-hidden'))) {
+        resetIntroFilter();
+      }
     });
   }
 })();

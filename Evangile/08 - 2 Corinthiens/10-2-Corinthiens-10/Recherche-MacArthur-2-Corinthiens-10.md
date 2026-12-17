@@ -10,15 +10,41 @@
 
 ## Contexte du passage
 
-> « Moi Paul, je vous prie, par la douceur et la bonté de Christ – moi, humble d’apparence quand je suis au milieu de vous, et plein de hardiesse à votre égard quand je suis éloigné – je vous prie, lorsque je serai présent, de ne pas me forcer à recourir avec assurance à cette hardiesse, dont je me propose d’user contre quelques-uns qui nous regardent comme marchant selon la chair. » (2 Corinthiens 10.1-2, NEG)
+> « Moi Paul, je vous prie, par la douceur et la bonté de Christ – moi, humble d’apparence quand je suis au milieu de vous, et plein de hardiesse à votre égard quand je suis éloigné – » (2 Corinthiens 10.1, NEG)
 
-> « Si nous marchons dans la chair, nous ne combattons pas selon la chair. Car les armes avec lesquelles nous combattons ne sont pas charnelles; mais elles sont puissantes, par la vertu de Dieu, pour renverser des forteresses. Nous renversons les raisonnements et toute hauteur qui s’élève contre la connaissance de Dieu, et nous amenons toute pensée captive à l’obéissance de Christ. » (2 Corinthiens 10.3-5, NEG)
+> « je vous prie, lorsque je serai présent, de ne pas me forcer à recourir avec assurance à cette hardiesse, dont je me propose d’user contre quelques-uns qui nous regardent comme marchant selon la chair. » (2 Corinthiens 10.2, NEG)
 
-> « Vous regardez à l’apparence! Si quelqu’un se persuade qu’il est de Christ, qu’il se dise bien en lui-même que, comme il est de Christ, nous aussi nous sommes de Christ. Et même si je me glorifiais un peu trop de l’autorité que le Seigneur nous a donnée pour votre édification et non pour votre destruction, je ne saurais en avoir honte, » (2 Corinthiens 10.7-8, NEG)
+> « Si nous marchons dans la chair, nous ne combattons pas selon la chair. » (2 Corinthiens 10.3, NEG)
+
+> « Car les armes avec lesquelles nous combattons ne sont pas charnelles; mais elles sont puissantes, par la vertu de Dieu, pour renverser des forteresses. » (2 Corinthiens 10.4, NEG)
+
+> « Nous renversons les raisonnements et toute hauteur qui s’élève contre la connaissance de Dieu, et nous amenons toute pensée captive à l’obéissance de Christ. » (2 Corinthiens 10.5, NEG)
+
+> « Nous sommes prêts aussi à punir toute désobéissance, lorsque votre obéissance sera complète. » (2 Corinthiens 10.6, NEG)
+
+> « Vous regardez à l’apparence! Si quelqu’un se persuade qu’il est de Christ, qu’il se dise bien en lui-même que, comme il est de Christ, nous aussi nous sommes de Christ. » (2 Corinthiens 10.7, NEG)
+
+> « Et même si je me glorifiais un peu trop de l’autorité que le Seigneur nous a donnée pour votre édification et non pour votre destruction, je ne saurais en avoir honte, » (2 Corinthiens 10.8, NEG)
+
+> « afin que je ne paraisse pas vouloir vous intimider par mes lettres. » (2 Corinthiens 10.9, NEG)
+
+> « Car, dit-on, ses lettres sont sévères et fortes; mais, présent en personne, il est faible, et sa parole est méprisable. » (2 Corinthiens 10.10, NEG)
+
+> « Que celui qui parle de la sorte considère que tels nous sommes en paroles dans nos lettres, étant absents, tels aussi nous sommes dans nos actes, étant présents. » (2 Corinthiens 10.11, NEG)
 
 > « Nous n’osons pas nous égaler ou nous comparer à quelques-uns de ceux qui se recommandent eux-mêmes. Mais, en se mesurant à leur propre mesure et en se comparant à eux-mêmes, ils manquent d’intelligence. » (2 Corinthiens 10.12, NEG)
 
-> « Que celui qui se glorifie se glorifie dans le Seigneur. Car ce n’est pas celui qui se recommande lui-même qui est approuvé, c’est celui que le Seigneur recommande. » (2 Corinthiens 10.17-18, NEG)
+> « Pour nous, nous ne voulons pas nous glorifier outre mesure, mais seulement dans la limite du champ d’action que Dieu nous a assigné en nous amenant jusqu’à vous. » (2 Corinthiens 10.13, NEG)
+
+> « Nous ne dépassons point nos limites, comme si nous n’étions pas venus jusqu’à vous; car c’est bien jusqu’à vous que nous sommes arrivés avec l’Evangile de Christ. » (2 Corinthiens 10.14, NEG)
+
+> « Nous ne nous glorifions pas des travaux d’autrui qui sont hors de nos limites. Mais nous avons l’espérance, si votre foi augmente, de devenir encore plus grands parmi vous, dans notre propre domaine, » (2 Corinthiens 10.15, NEG)
+
+> « en évangélisant les contrées situées au-delà de chez vous, au lieu de nous glorifier de ce qui a déjà été fait dans le domaine des autres. » (2 Corinthiens 10.16, NEG)
+
+> « Que celui qui se glorifie se glorifie dans le Seigneur. » (2 Corinthiens 10.17, NEG)
+
+> « Car ce n’est pas celui qui se recommande lui-même qui est approuvé, c’est celui que le Seigneur recommande. » (2 Corinthiens 10.18, NEG)
 
 Avec le chapitre 10 (« Moi Paul, je vous prie... », *Autos de egō Paulos*) s'ouvre brusquement la troisième et dernière grande partie de l'épître (chapitres 10 à 13). Ce changement de ton - de la joie reconnaissante des chapitres 7 à 9 à une apologie incisive et vigoureuse - ne s'explique nullement par la suture artificielle d'une autre lettre (hypothèse critique réfutée par l'unité de tous les manuscrits), mais par le changement de cible pastorale : après s'être adressé à la majorité repentante (ch. 1-9), Paul prend maintenant directement à partie la minorité rebelle et les faux apôtres (« certains », *tines*, 10.2, 12) qui continuaient de dénigrer sa personne et son autorité à Corinthe. Au chapitre 10, il réfute l'accusation de lâcheté charnelle en dévoilant la puissance divine de ses armes spirituelles dans le combat pour la vérité (10.1-6), puis il oppose l'autorité édifiante et la sphère légitime de son ministère à l'orgueil insensé de ceux qui se comparent et se recommandent eux-mêmes (10.7-18).
 

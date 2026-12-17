@@ -82,6 +82,6 @@ Le discipulat a une direction et une fin que les sources nomment peu : la sancti
 
 **Raphael Charier** : *Vivre pour Jésus* - https://blfstore.com/products/vivre-pour-jesus
 
-**Dominique Angers** : *Éphésiens* - https://blfstore.com/products/parle-moi-maintenant-par-ephesiens?srsltid=AfmBOoqnDKPkg7P4mRQkdpcfQ4h73JIEXStpSL7vDyzhbcqrMymnGbBM
+**Dominique Angers** : *Éphésiens* - https://blfstore.com/products/parle-moi-maintenant-par-ephesiens
 
-**Joel Beeke** : *The redeemed man* - https://heritagebooks.org/products/the-redeemed-man-beeke-smalley-and-phillips-eds.html?srsltid=AfmBOorWzbJDxANzQg-mXO-zNbiUxqsLK8vQoDErQYDx9LLwD_VcMNFc
+**Joel Beeke** : *The redeemed man* - https://heritagebooks.org/products/the-redeemed-man-beeke-smalley-and-phillips-eds.html

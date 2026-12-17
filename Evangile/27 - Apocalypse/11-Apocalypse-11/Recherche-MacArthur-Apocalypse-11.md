@@ -123,11 +123,11 @@ Exposition intégrale des dix-neuf versets d'Apocalypse 11 à travers cinq sermo
 
 | Code | Sermon | Passage |
 |---|---|---|
-| 66-36 | [Two Witnesses, Part 1](https://www.gty.org/sermons/66-36/two-witnesses-part-1) | Ap 11.1-2 |
-| 66-37 | [Two Witnesses, Part 2](https://www.gty.org/sermons/66-37/two-witnesses-part-2) | Ap 11.3-6 |
-| 66-38 | [Two Witnesses, Part 3](https://www.gty.org/sermons/66-38/two-witnesses-part-3) | Ap 11.7-14 |
-| 66-39 | [The Seventh Trumpet, Part 1](https://www.gty.org/sermons/66-39/the-seventh-trumpet-part-1) | Ap 11.14-17 |
-| 66-40 | [The Seventh Trumpet, Part 2](https://www.gty.org/sermons/66-40/the-seventh-trumpet-part-2) | Ap 11.14-19 |
+| 66-36 | [Two Witnesses, Part 1](https://www.gty.org/sermons/66-36) | Ap 11.1-2 |
+| 66-37 | [Two Witnesses, Part 2](https://www.gty.org/sermons/66-37) | Ap 11.3-6 |
+| 66-38 | [Two Witnesses, Part 3](https://www.gty.org/sermons/66-38) | Ap 11.7-14 |
+| 66-39 | [The Seventh Trumpet, Part 1](https://www.gty.org/sermons/66-39) | Ap 11.14-17 |
+| 66-40 | [The Seventh Trumpet, Part 2](https://www.gty.org/sermons/66-40) | Ap 11.14-19 |
 
 La question centrale d'Apocalypse 11 est de comprendre comment Dieu préserve un témoignage invincible et sauve un reste d'Israël au cœur de la seconde moitié de la Tribulation, avant que la septième trompette ne proclame irréversiblement la remise du royaume mondial à Christ. MacArthur expose les dix-neuf versets selon une lecture grammatico-historique unifiée qui articule la fidélité d'alliance envers Israël (11.1-14) et l'avènement universel du règne messianique (11.15-19; 66-36 à 66-40).
 

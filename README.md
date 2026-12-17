@@ -24,8 +24,12 @@ SolaScriptura/
 ├── index.html                portail web unifié (CoramDeo et Évangile)
 ├── README.md
 ├── LICENSE                   licence de tout le dépôt
-├── .gitattributes            PDF et images traités en binaire
-├── .gitignore                caches Python
+├── .gitattributes            fins de ligne LF et binaires protégés
+├── .gitignore                caches, artefacts temporaires et sources protégées
+├── .github/workflows/        intégration continue (Ubuntu + Windows)
+├── assets/                   navigation globale et thèmes partagés (nav.css, nav.js)
+├── scripts/                  orchestrateur de vérification global (verify_all.py)
+├── tests/                    tests automatisés de la couche Web partagée
 ├── CoramDeo/
 │   ├── 1 - Vision/           bibliologie, christologie, pneumatologie, ecclésiologie
 │   ├── 2 - Mission/          Trinité, autrui, travail, héritage
@@ -63,8 +67,17 @@ versionnés (`CoramDeo/.claude/skills/`, `Evangile/.agents/skills/etude-livre/`)
 de l'auteur, qui en a fixé le cadre théologique, les sources autorisées et les règles de
 vérification. La portée des relectures et des audits est documentée dans chaque projet.
 
-Le dépôt n'a pas d'intégration continue. Les contrôles de CoramDeo se lancent localement, depuis
-`CoramDeo/`, avec Python 3 (et `reportlab` pour régénérer les PDF) :
+Le dépôt dispose d'un orchestrateur de vérification global en lecture seule (`scripts/verify_all.py`)
+et d'une intégration continue GitHub Actions (`.github/workflows/verify.yml`, matrice Ubuntu +
+Windows) vérifiant l'hygiène EOL/BOM, les liens/ancres, les contrastes WCAG AA, toutes les portes
+`Evangile/` et `CoramDeo/`, les suites `pytest` et la suite navigateur Chrome CDP :
+
+```bash
+python -B scripts/verify_all.py --all
+```
+
+Les contrôles de CoramDeo peuvent aussi se lancer directement depuis `CoramDeo/` avec Python 3 (et
+`reportlab` pour régénérer les PDF) :
 
 ```bash
 python tools/pages.py --selftest
@@ -92,7 +105,7 @@ Une licence unique couvre tout le dépôt, CoramDeo et Evangile compris : texte 
 - **Contenu** (pages, recherches, plans de série, présentations) :
   [CC BY-NC-ND 4.0](https://creativecommons.org/licenses/by-nc-nd/4.0/deed.fr), © 2026 André-Guy
   Bruneau.
-- **Code** (fichiers `*.py`, `CoramDeo/tools/`, `CoramDeo/.claude/`, `Evangile/.agents/`) : MIT.
+- **Code** (fichiers `*.py`, `*.css`, `*.js`, `*.mjs`, `assets/`, `Evangile/assets/`, `CoramDeo/assets/`, `CoramDeo/tools/`, `CoramDeo/.claude/`, `Evangile/.agents/`, `scripts/`, `tests/`) : MIT.
 - **Exclus** : la confession de foi et les logos appartiennent à leurs titulaires, et les
   citations bibliques et celles de John MacArthur restent sous le droit de leurs éditeurs.
 

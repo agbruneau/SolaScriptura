@@ -10,17 +10,85 @@
 
 ## Contexte du passage
 
-> « Que le mari rende à sa femme ce qu’il lui doit, et que la femme agisse de même envers son mari. Ce n’est pas la femme qui dispose de son corps, c’est son mari. De même, ce n’est pas le mari qui dispose de son corps, c’est sa femme. Ne vous privez point l’un de l’autre, si ce n’est d’un commun accord pour un temps, afin de vaquer à la prière; puis retournez ensemble, de peur que Satan ne vous tente en raison de votre manque de maîtrise. » (1 Corinthiens 7.3-5, NEG)
+> « Pour ce qui concerne les choses au sujet desquelles vous m’avez écrit, je pense qu’il est bon pour l’homme de ne point toucher de femme. » (1 Corinthiens 7.1, NEG)
+
+> « Toutefois, pour éviter la débauche, que chacun ait sa femme, et que chaque femme ait son mari. » (1 Corinthiens 7.2, NEG)
+
+> « Que le mari rende à sa femme ce qu’il lui doit, et que la femme agisse de même envers son mari. » (1 Corinthiens 7.3, NEG)
+
+> « Ce n’est pas la femme qui dispose de son corps, c’est son mari. De même, ce n’est pas le mari qui dispose de son corps, c’est sa femme. » (1 Corinthiens 7.4, NEG)
+
+> « Ne vous privez point l’un de l’autre, si ce n’est d’un commun accord pour un temps, afin de vaquer à la prière; puis retournez ensemble, de peur que Satan ne vous tente en raison de votre manque de maîtrise. » (1 Corinthiens 7.5, NEG)
+
+> « Je dis cela par condescendance, je n’en fais pas un ordre. » (1 Corinthiens 7.6, NEG)
 
 > « Je voudrais que tous les hommes soient comme moi; mais chacun tient de Dieu un don particulier, l’un d’une manière, l’autre d’une autre. » (1 Corinthiens 7.7, NEG)
 
-> « A ceux qui sont mariés, j’ordonne, non pas moi, mais le Seigneur, que la femme ne se sépare point de son mari (si elle est séparée, qu’elle demeure sans se marier ou qu’elle se réconcilie avec son mari), et que le mari ne répudie point sa femme. » (1 Corinthiens 7.10-11, NEG)
+> « A ceux qui ne sont pas mariés et aux veuves, je dis qu’il leur est bon de rester comme moi. » (1 Corinthiens 7.8, NEG)
 
-> « Car le mari non croyant est sanctifié par la femme, et la femme non croyante est sanctifiée par le mari; autrement, vos enfants seraient impurs, tandis que maintenant ils sont saints. Si le non-croyant se sépare, qu’il se sépare; le frère ou la sœur ne sont pas liés dans ces cas-là. Dieu nous a appelés à vivre en paix. » (1 Corinthiens 7.14-15, NEG)
+> « Mais s’ils manquent de maîtrise d’eux-mêmes, qu’ils se marient; car il vaut mieux se marier que de brûler. » (1 Corinthiens 7.9, NEG)
 
-> « Voici ce que je dis, frères, c’est que le temps est court; que désormais ceux qui ont une femme soient comme n’en ayant pas, ceux qui pleurent comme ne pleurant pas, ceux qui se réjouissent comme ne se réjouissant pas, ceux qui achètent comme ne possédant pas, et ceux qui usent du monde comme n’en usant pas, car la figure de ce monde passe. Or, je voudrais que vous soyez sans inquiétude. Celui qui n’est pas marié s’inquiète des choses du Seigneur, des moyens de plaire au Seigneur; » (1 Corinthiens 7.29-32, NEG)
+> « A ceux qui sont mariés, j’ordonne, non pas moi, mais le Seigneur, que la femme ne se sépare point de son mari » (1 Corinthiens 7.10, NEG)
+
+> « (si elle est séparée, qu’elle demeure sans se marier ou qu’elle se réconcilie avec son mari), et que le mari ne répudie point sa femme. » (1 Corinthiens 7.11, NEG)
+
+> « Aux autres, ce n’est pas le Seigneur, c’est moi qui dis: Si un frère a une femme non croyante, et qu’elle consente à habiter avec lui, qu’il ne la répudie point; » (1 Corinthiens 7.12, NEG)
+
+> « et si une femme a un mari non croyant, et qu’il consente à habiter avec elle, qu’elle ne répudie point son mari. » (1 Corinthiens 7.13, NEG)
+
+> « Car le mari non croyant est sanctifié par la femme, et la femme non croyante est sanctifiée par le mari; autrement, vos enfants seraient impurs, tandis que maintenant ils sont saints. » (1 Corinthiens 7.14, NEG)
+
+> « Si le non-croyant se sépare, qu’il se sépare; le frère ou la sœur ne sont pas liés dans ces cas-là. Dieu nous a appelés à vivre en paix. » (1 Corinthiens 7.15, NEG)
+
+> « Car sais-tu, femme, si tu sauveras ton mari? Ou sais-tu, mari, si tu sauveras ta femme? » (1 Corinthiens 7.16, NEG)
+
+> « Seulement, que chacun marche selon la part que le Seigneur lui a faite, selon l’appel qu’il a reçu de Dieu. C’est ainsi que je l’ordonne dans toutes les Eglises. » (1 Corinthiens 7.17, NEG)
+
+> « Quelqu’un a-t-il été appelé étant circoncis, qu’il demeure circoncis; quelqu’un a-t-il été appelé étant incirconcis, qu’il ne se fasse pas circoncire. » (1 Corinthiens 7.18, NEG)
+
+> « La circoncision n’est rien, et l’incirconcision n’est rien, mais l’observation des commandements de Dieu est tout. » (1 Corinthiens 7.19, NEG)
+
+> « Que chacun demeure dans l’état où il était lorsqu’il a été appelé. » (1 Corinthiens 7.20, NEG)
+
+> « As-tu été appelé étant esclave, ne t’en inquiète pas; mais si tu peux devenir libre, profites-en plutôt. » (1 Corinthiens 7.21, NEG)
+
+> « Car l’esclave qui a été appelé dans le Seigneur est un affranchi du Seigneur; de même, l’homme libre qui a été appelé est un esclave de Christ. » (1 Corinthiens 7.22, NEG)
+
+> « Vous avez été rachetés à un grand prix; ne devenez pas esclaves des hommes. » (1 Corinthiens 7.23, NEG)
+
+> « Que chacun, frères, demeure devant Dieu dans l’état où il était lorsqu’il a été appelé. » (1 Corinthiens 7.24, NEG)
+
+> « Pour ce qui est des vierges, je n’ai point d’ordre du Seigneur; mais je donne un avis, comme ayant reçu du Seigneur miséricorde pour être fidèle. » (1 Corinthiens 7.25, NEG)
+
+> « Voici donc ce que j’estime bon, à cause des temps difficiles qui s’approchent: il est bon à un homme d’être ainsi. » (1 Corinthiens 7.26, NEG)
+
+> « Es-tu lié à une femme, ne cherche pas à rompre ce lien; n’es-tu pas lié à une femme, ne cherche pas une femme. » (1 Corinthiens 7.27, NEG)
+
+> « Si tu t’es marié, tu n’as point péché; et si la vierge s’est mariée, elle n’a point péché; mais ces personnes auront des tribulations dans la chair, et je voudrais vous les épargner. » (1 Corinthiens 7.28, NEG)
+
+> « Voici ce que je dis, frères, c’est que le temps est court; que désormais ceux qui ont une femme soient comme n’en ayant pas, » (1 Corinthiens 7.29, NEG)
+
+> « ceux qui pleurent comme ne pleurant pas, ceux qui se réjouissent comme ne se réjouissant pas, ceux qui achètent comme ne possédant pas, » (1 Corinthiens 7.30, NEG)
+
+> « et ceux qui usent du monde comme n’en usant pas, car la figure de ce monde passe. » (1 Corinthiens 7.31, NEG)
+
+> « Or, je voudrais que vous soyez sans inquiétude. Celui qui n’est pas marié s’inquiète des choses du Seigneur, des moyens de plaire au Seigneur; » (1 Corinthiens 7.32, NEG)
+
+> « et celui qui est marié s’inquiète des choses du monde, des moyens de plaire à sa femme. » (1 Corinthiens 7.33, NEG)
+
+> « Il y a de même une différence entre la femme et la vierge: celle qui n’est pas mariée s’inquiète des choses du Seigneur, afin d’être sainte de corps et d’esprit; et celle qui est mariée s’inquiète des choses du monde, des moyens de plaire à son mari. » (1 Corinthiens 7.34, NEG)
 
 > « Je dis cela dans votre intérêt; ce n’est pas pour vous prendre au piège, c’est pour vous porter à ce qui est bienséant et propre à vous attacher au Seigneur sans distraction. » (1 Corinthiens 7.35, NEG)
+
+> « Si quelqu’un regarde comme déshonorant pour sa fille de dépasser l’âge nubile, et comme nécessaire de la marier, qu’il fasse ce qu’il veut, il ne pèche point; qu’on se marie. » (1 Corinthiens 7.36, NEG)
+
+> « Mais celui qui a pris une ferme résolution, sans contrainte et avec l’exercice de sa propre volonté, et qui a décidé en son cœur de garder sa fille vierge, celui-là fait bien. » (1 Corinthiens 7.37, NEG)
+
+> « Ainsi, celui qui marie sa fille fait bien, et celui qui ne la marie pas fait mieux. » (1 Corinthiens 7.38, NEG)
+
+> « Une femme est liée aussi longtemps que son mari est vivant; mais si le mari meurt, elle est libre de se marier avec qui elle veut; seulement, que ce soit dans le Seigneur. » (1 Corinthiens 7.39, NEG)
+
+> « Elle est plus heureuse, néanmoins, si elle demeure comme elle est, suivant mon avis. Et moi aussi, je crois avoir l’Esprit de Dieu. » (1 Corinthiens 7.40, NEG)
 
 Avec la formule inaugurale *Peri de hōn egrapsate* (« Pour ce qui concerne les choses au sujet desquelles vous m'avez écrit », 7.1), Paul ouvre la seconde grande partie de son épître (chapitres 7 à 16), où il répond point par point aux consultations écrites que la délégation de Corinthe (16.17) lui avait apportées à Éphèse. Après avoir condamné l'inceste au chapitre 5 et la fornication au chapitre 6, il traite naturellement en premier lieu la question du mariage et du célibat (chapitre 7, troisième bloc structurel du livre).
 

@@ -1,9 +1,9 @@
 ---
 name: sermon-series
-description: Planifie une série de prédication expositive suivie (lectio continua) sur un livre de la Bible, conformée exclusivement à la théologie de John MacArthur. Fournir un livre; recevoir introduction, structure de l'argument, découpage en unités de texte, carte doctrinale, textes exigeants et notes de mise en oeuvre, en français canadien, sous forme de PDF, Markdown et présentation HTML.
+description: Planifie une série de prédication expositive suivie (lectio continua) sur un livre de la Bible, conformée exclusivement à la théologie de John MacArthur. Fournir un livre; recevoir introduction, structure de l'argument, découpage en unités de texte, carte doctrinale, textes exigeants et notes de mise en œuvre, en français canadien, sous forme de PDF, Markdown et présentation HTML.
 ---
 
-# Série expositive — perspective John MacArthur
+# Série expositive : perspective John MacArthur
 
 Découper un livre de la Bible en unités d'exposition suivies, dans l'ordre du texte.
 
@@ -43,10 +43,10 @@ Identique à celle de `sermon-research`. Descendre dans l'ordre, s'arrêter au p
 | 2 | *MacArthur New Testament Commentary*, volume du livre |
 | 3 | Notes de la *Bible d'étude MacArthur* |
 | 4 | *MacArthur Bible Commentary* (un volume) |
-| 5 | Cercle Grace / Master's Seminary appliquant sa méthode — **pas** la voix de MacArthur, nommer l'auteur réel |
-| ∅ | Aucune de ces sources — lacune déclarée |
+| 5 | Cercle Grace / Master's Seminary appliquant sa méthode (**pas** la voix de MacArthur, nommer l'auteur réel) |
+| ∅ | Aucune de ces sources (lacune déclarée) |
 
-**Cas particulier, décisif pour cette skill :** MacArthur a prêché tout le Nouveau Testament verset par verset (achevé le 5 juin 2011), et il est mort le 14 juillet 2025 — le corpus est clos. Sur un livre du NT, le découpage en unités de MacArthur lui-même est donc **disponible et vérifiable** : le reprendre plutôt que d'en inventer un. Sur l'Ancien Testament, la couverture est partielle; là où elle manque, découper selon la méthode grammatico-historique et le déclarer au niveau ∅, sans attribuer le découpage à MacArthur.
+**Cas particulier, décisif pour cette skill :** MacArthur a prêché tout le Nouveau Testament verset par verset (achevé le 5 juin 2011), et il est mort le 14 juillet 2025 : le corpus est clos. Sur un livre du NT, le découpage en unités de MacArthur lui-même est donc **disponible et vérifiable** : le reprendre plutôt que d'en inventer un. Sur l'Ancien Testament, la couverture est partielle; là où elle manque, découper selon la méthode grammatico-historique et le déclarer au niveau ∅, sans attribuer le découpage à MacArthur.
 
 Détail des sources : `../sermon-research/assets/references/commentary-sources.md`.
 
@@ -78,7 +78,7 @@ Un livre suffit. Si la demande est thématique, redemander le livre plutôt que 
 
 **2. Structure de l'argument.** Le fil du livre en unités majeures, avec les charnières. C'est cette structure qui justifie le découpage de l'étape 3; sans elle, le découpage est arbitraire.
 
-**3. Découpage en unités d'exposition.** Le livrable central. Pour chaque unité : numéro, passage, **base du découpage** (pourquoi la coupe tombe là — charnière argumentative, changement d'interlocuteur, inclusion, formule de transition), titre d'exposition, propos central en une phrase affirmative, et le niveau de source MacArthur pour cette unité précise.
+**3. Découpage en unités d'exposition.** Le livrable central. Pour chaque unité : numéro, passage, **base du découpage** (pourquoi la coupe tombe là : charnière argumentative, changement d'interlocuteur, inclusion, formule de transition), titre d'exposition, propos central en une phrase affirmative, et le niveau de source MacArthur pour cette unité précise.
 
 Le titre nomme le texte et son propos. Pas de jeu de mots, pas de formule de campagne, pas d'uniformité imposée entre les titres.
 
@@ -86,7 +86,7 @@ Le titre nomme le texte et son propos. Pas de jeu de mots, pas de formule de cam
 
 **5. Textes exigeants.** Les passages qui demandent une décision doctrinale explicite avant d'y arriver au pupitre : textes contestés, textes que le cadre dispensationaliste ou cessationniste traite d'une manière précise, textes que l'assemblée entendra mal sans préparation. Pour chacun : la difficulté, la lecture retenue, et le niveau de source qui l'appuie.
 
-**6. Notes de mise en oeuvre.** Cadence retenue et durée réelle qui en découle. Calibrage des unités (celles qui sont denses et pourraient se scinder, celles qui sont minces et se regroupent). Lacunes du corpus : les unités où aucune exposition de MacArthur n'existe.
+**6. Notes de mise en œuvre.** Cadence retenue et durée réelle qui en découle. Calibrage des unités (celles qui sont denses et pourraient se scinder, celles qui sont minces et se regroupent). Lacunes du corpus : les unités où aucune exposition de MacArthur n'existe.
 
 ---
 
@@ -99,14 +99,12 @@ Prérequis : `pip install reportlab`.
 1. Écrire le JSON dans un fichier temporaire (p. ex. `serie-temp.json`).
 2. Exécuter `python assets/generate-pdf.py serie-temp.json` (produit le PDF **et** le Markdown).
 3. Supprimer le JSON temporaire.
-4. Rédiger la présentation HTML en adaptant `assets/template-presentation.html`, mêmes règles que `sermon-research` : charpente `<style>` / `<script>` intacte, ids de sections `#introduction`, `#argument`, `#unites`, `#doctrine`, `#textes-exigeants`, `#mise-en-oeuvre`, nav alignée sur les ids présents, pied sans logo de dépôt ni liens « retour ».
+4. Rédiger la présentation HTML en adaptant `assets/template-presentation.html` (coquille MWG : feuilles externes `assets/nav.css`, `Evangile/assets/evangile.css`, `CoramDeo/assets/coramdeo.css`, zéro `<style>`/`<script>` inline, `<main>` strictement nu, ids `#introduction`, `#argument`, `#unites`, `#doctrine`, `#textes-exigeants`, `#mise-en-oeuvre`, puis synchroniser la navigation par `python tools/modernize.py` et `python tools/nav.py`).
 5. Indiquer les trois noms de fichiers et leur emplacement.
 
 Nom de base : `Serie-MacArthur-<livre>` (p. ex. `Serie-MacArthur-Jacques.pdf/.md/.html`).
 
-Emplacement : les trois fichiers sont écrits dans `4 - Sermon/` du dépôt CoramDeo, sauf si l'utilisateur indique un autre dossier.
-
-Séries du corpus (`3 - Pérégrination/<livre>/00 - Introduction/`) : `Serie.json` est la source, `Serie.md` et `Serie.pdf` en sont dérivés par `python tools/series.py "<dossier du livre>"`, qui recalcule aussi depuis `tools/gty-index.json` le niveau de source, la colonne Source et les lacunes du corpus. Ne jamais écrire ces trois champs à la main.
+Emplacement dans le corpus : `3 - Pérégrination/<livre>/00 - Introduction/` (`Serie.json` est la source, `Serie.md` et `Serie.pdf` en sont dérivés par `python tools/series.py "<dossier du livre>"`, qui recalcule aussi depuis `tools/gty-index.json` le niveau de source, la colonne Source et les lacunes du corpus ; ne jamais écrire ces trois champs à la main). Hors corpus, écrire dans le dossier demandé par l'utilisateur.
 
 ### Structure JSON
 
@@ -116,7 +114,7 @@ Séries du corpus (`3 - Pérégrination/<livre>/00 - Introduction/`) : `Serie.js
   "series_title": "L'épreuve de la foi vivante",
   "date": "2026-07-27",
   "pastor_name": "André-Guy Bruneau",
-  "source_level": "Niveau 1 — série Grace to You sur Jacques, et MacArthur NT Commentary",
+  "source_level": "Niveau 1, série Grace to You sur Jacques, et MacArthur NT Commentary",
   "book_survey": "Texte complet. Paragraphes séparés par \n\n.",
   "argument_structure": "Texte complet. Paragraphes séparés par \n\n.",
   "pericope_division": [
@@ -131,7 +129,7 @@ Séries du corpus (`3 - Pérégrination/<livre>/00 - Introduction/`) : `Serie.js
     }
   ],
   "doctrinal_map": [
-    {"locus": "Sotériologie — nature de la foi salvatrice", "units": "1, 5, 6", "note": "Le coeur du débat sur la foi et les oeuvres, traité dans The Gospel According to Jesus."}
+    {"locus": "Sotériologie : nature de la foi salvatrice", "units": "1, 5, 6", "note": "Le cœur du débat sur la foi et les œuvres, traité dans The Gospel According to Jesus."}
   ],
   "difficult_texts": [
     {
@@ -151,7 +149,7 @@ Séries du corpus (`3 - Pérégrination/<livre>/00 - Introduction/`) : `Serie.js
 
 Notes :
 
-- `source_level` est **obligatoire**, au niveau de la série et par unité (`macarthur_source`). Format : `Niveau <n> — <source précise>`, ou `Niveau ∅ — aucune exposition de MacArthur sur ce livre`.
+- `source_level` est **obligatoire**, au niveau de la série et par unité (`macarthur_source`). Format : `Niveau <n>, <source précise>`, ou `Niveau ∅, aucune exposition de MacArthur sur ce livre`.
 - `pericope_division` compte autant d'entrées que le texte a d'unités. Ce nombre n'est pas négociable contre le calendrier.
 - `pastor_name` vaut toujours « André-Guy Bruneau ». Aucun `church_name`.
 - Aucun tiret cadratin dans le contenu.

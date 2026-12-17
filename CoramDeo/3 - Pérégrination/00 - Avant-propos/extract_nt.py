@@ -3,46 +3,81 @@
 Extraction du Nouveau Testament depuis « NEG - MacArthur.pdf ».
 
 Pour chaque livre du NT, produit deux fichiers dans son dossier :
-  - NEG - <Livre>.md : texte biblique NEG (chapitres, pericopes, versets numerotes)
-  - JMA - <Livre>.md : notes d'etude MacArthur (intro, plan, notes verset par verset)
+  - NEG - <Livre>.md : texte biblique NEG (chapitres, péricopes, versets numérotés)
+  - JMA - <Livre>.md : notes d'étude MacArthur (intro, plan, notes verset par verset)
 
-Sources protegees, hors depot (licence d'usage personnel, non redistribuees) :
+Sources protégées, hors dépôt (licence d'usage personnel, non redistribuées) :
 le PDF et les fichiers produits vivent dans CORAMDEO_SOURCES
-(defaut : %USERPROFILE%\\CoramDeo-sources), sous la meme arborescence que le depot.
+(défaut : %USERPROFILE%\\CoramDeo-sources), sous la même arborescence que le dépôt.
 
-Separation par police + taille + region (haut texte / bas commentaire) :
+Séparation par police + taille + région (haut texte / bas commentaire) :
   Utopia-Regular 8.5 / capitale 24      -> texte biblique NEG
-  Humanist BoldCond ~7.1 (region haut)  -> numero de verset (NEG)
-  Utopia-Semibold 8.0-8.9 inline        -> en-tete de pericope (NEG)
-  Humanist Light ~6.7 (bande etroite)   -> renvois marginaux (exclus par defaut)
-  Humanist Light ~7.8 (region bas)      -> commentaire MacArthur (JMA)
-  Humanist BoldCond ~7.4 (region bas)   -> amorce de note c:v + lemme (JMA)
-  Humanist Roman/Bold ~8.8              -> plan + tableaux d'etude (JMA)
+  Humanist BoldCond ~7.1 (région haut)  -> numéro de verset (NEG)
+  Utopia-Semibold 8.0-8.9 inline        -> en-tête de péricope (NEG)
+  Humanist Light ~6.7 (bande étroite)   -> renvois marginaux (exclus par défaut)
+  Humanist Light ~7.8 (région bas)      -> commentaire MacArthur (JMA)
+  Humanist BoldCond ~7.4 (région bas)   -> amorce de note c:v + lemme (JMA)
+  Humanist Roman/Bold ~8.8              -> plan + tableaux d'étude (JMA)
 """
-import fitz, re, sys, os
+import argparse
+import importlib.util
+import os
+import re
+import sys
 
-SOURCES = os.environ.get('CORAMDEO_SOURCES') or os.path.join(os.path.expanduser('~'), 'CoramDeo-sources')
-PDF = os.path.join(SOURCES, '00 - Avant-propos', 'NEG - MacArthur.pdf')
+import pymupdf
 
-# (num, nom de dossier/livre, page index PyMuPDF du debut de l'intro)
-BOOKS = [
-    (40, 'Matthieu', 1374), (41, 'Marc', 1439), (42, 'Luc', 1493), (43, 'Jean', 1560),
-    (44, 'Actes', 1623), (45, 'Romains', 1684), (46, '1 Corinthiens', 1724),
-    (47, '2 Corinthiens', 1762), (48, 'Galates', 1791), (49, 'Éphésiens', 1809),
-    (50, 'Philippiens', 1827), (51, 'Colossiens', 1841), (52, '1 Thessaloniciens', 1854),
-    (53, '2 Thessaloniciens', 1865), (54, '1 Timothée', 1872), (55, '2 Timothée', 1890),
-    (56, 'Tite', 1901), (57, 'Philémon', 1908), (58, 'Hébreux', 1912), (59, 'Jacques', 1945),
-    (60, '1 Pierre', 1958), (61, '2 Pierre', 1973), (62, '1 Jean', 1986), (63, '2 Jean', 2003),
-    (64, '3 Jean', 2007), (65, 'Jude', 2011), (66, 'Apocalypse', 2018),
-]
-BACK_MATTER = 2057  # 1re page apres l'Apocalypse (Table des matieres / index)
 
-TOP_MARGIN = 28      # y0 < TOP_MARGIN -> en-tete courant / pagination (rejete)
+def _load_common():
+    if "coramdeo_tools_common" in sys.modules:
+        return sys.modules["coramdeo_tools_common"]
+    here = os.path.dirname(os.path.abspath(__file__))
+    path = os.path.normpath(os.path.join(here, "..", "..", "tools", "common.py"))
+    spec = importlib.util.spec_from_file_location("coramdeo_tools_common", path)
+    mod = importlib.util.module_from_spec(spec)
+    sys.modules["coramdeo_tools_common"] = mod
+    spec.loader.exec_module(mod)
+    return mod
+
+
+_common = _load_common()
+SOURCES = _common.sources_dir()
+PDF_REL = ("00 - Avant-propos", "NEG - MacArthur.pdf")
+PDF = os.path.join(SOURCES, *PDF_REL)
+
+# Index de page PyMuPDF du début de l'introduction de chaque livre du NT dans NEG - MacArthur.pdf.
+_NT_PDF_PAGES = {
+    40: 1374, 41: 1439, 42: 1493, 43: 1560, 44: 1623, 45: 1684, 46: 1724,
+    47: 1762, 48: 1791, 49: 1809, 50: 1827, 51: 1841, 52: 1854, 53: 1865,
+    54: 1872, 55: 1890, 56: 1901, 57: 1908, 58: 1912, 59: 1945, 60: 1958,
+    61: 1973, 62: 1986, 63: 2003, 64: 2007, 65: 2011, 66: 2018,
+}
+
+# (num, nom de dossier/livre, page index PyMuPDF du début de l'intro) — noms depuis la table canonique.
+BOOKS = [(num, name, _NT_PDF_PAGES[num]) for num, name in _common.NT_BOOKS]
+BACK_MATTER = 2057  # 1re page après l'Apocalypse (Table des matières / index)
+
+TOP_MARGIN = 28      # y0 < TOP_MARGIN -> en-tête courant / pagination (rejeté)
 KEEP_XREF = False    # inclure les renvois marginaux (False = exclus)
+
+_UNICODE_SPACES = (
+    '\u00a0',  # NO-BREAK SPACE
+    '\u2002',  # EN SPACE
+    '\u2003',  # EM SPACE
+    '\u2004',  # THREE-PER-EM SPACE
+    '\u2005',  # FOUR-PER-EM SPACE
+    '\u2009',  # THIN SPACE
+    '\u202f',  # NARROW NO-BREAK SPACE
+)
+
+
+def require_pdf_path():
+    """Retourne le chemin vers NEG - MacArthur.pdf ou quitte proprement (code 2)."""
+    return _common.require_sources_path(*PDF_REL)
 
 
 def cat(s):
-    """Categorie brute d'un span selon police + taille (region traitee ailleurs)."""
+    """Catégorie brute d'un span selon police + taille (région traitée ailleurs)."""
     f, sz = s['font'], s['size']
     if f.startswith('Utopia'):
         if 'Semibold' in f:
@@ -52,33 +87,33 @@ def cat(s):
         if 'Light' in f:
             return 'commentary' if sz >= 7.3 else 'xref'
         if 'Bold' in f and 'Cond' in f:
-            return 'boldcond'        # 7.1 num verset / 7.4 amorce note / 6.6 cle renvoi
+            return 'boldcond'        # 7.1 num verset / 7.4 amorce note / 6.6 clé renvoi
         return 'apparatus'           # Roman/Bold ~8.8 : plan, tableaux
     return 'other'                   # ArialMT (filigrane), etc.
 
 
 def clean(t):
-    for ch in (' ', ' ', ' ', ' ', ' ', ' '):
+    for ch in _UNICODE_SPACES:
         t = t.replace(ch, ' ')
-    t = t.replace('\xad', '')        # soft hyphen residuel
-    t = t.replace('‑', '-')          # tiret insecable -> tiret
+    t = t.replace('\xad', '')        # soft hyphen résiduel
+    t = t.replace('\u2011', '-')     # tiret insécable -> tiret
     return t
 
 
 def smart_join(acc, frag):
-    """Concatene en gerant la cesure de fin de ligne.
-    \xad (texte biblique) et ‑ (commentaire) = cesure -> oter le tiret.
-    - (U+002D) = vrai trait d'union compose (ex. Jesus-Christ) -> garder, sans espace."""
+    """Concatène en gérant la césure de fin de ligne.
+    \xad (texte biblique) et \u2011 (commentaire) = césure -> ôter le tiret.
+    - (U+002D) = vrai trait d'union composé (ex. Jésus-Christ) -> garder, sans espace."""
     if not acc:
         return frag
     a = acc.rstrip()
     f = frag.lstrip()
-    if a.endswith('\xad') or a.endswith('‑'):     # soft hyphen / U+2011 = cesure
+    if a.endswith('\xad') or a.endswith('\u2011'):  # soft hyphen / U+2011 = césure
         return a[:-1] + f
-    if a.endswith('-'):                            # U+002D
-        if f[:1].islower():                        # cesure (ex. Sal-mon) -> oter
+    if a.endswith('-'):                             # U+002D
+        if f[:1].islower():                         # césure (ex. Sal-mon) -> ôter
             return a[:-1] + f
-        return a + f                               # compose (Jesus-Christ) / plage (1-17) -> garder
+        return a + f                                # composé (Jésus-Christ) / plage (1-17) -> garder
     if acc.endswith(' ') or frag.startswith(' '):
         return acc + frag
     return acc + ' ' + frag
@@ -91,8 +126,8 @@ def page_spans(page):
     for b in page.get_text('dict')['blocks']:
         if b.get('type') != 0:
             continue
-        for l in b['lines']:
-            for s in l['spans']:
+        for line in b['lines']:
+            for s in line['spans']:
                 if not s['text'].strip():
                     continue
                 y0 = s['bbox'][1]
@@ -100,7 +135,6 @@ def page_spans(page):
                     continue
                 raw.append({'text': s['text'], 'x0': s['bbox'][0], 'y0': y0,
                             'size': s['size'], 'cat': cat(s)})
-    # region : cy = haut du commentaire (1er span commentary)
     cy = min([s['y0'] for s in raw if s['cat'] == 'commentary'], default=1e9)
     for s in raw:
         s['col'] = 0 if s['x0'] < divider else 1
@@ -132,8 +166,6 @@ def vlines(spans):
 
 
 def extract_book(doc, start, end):
-    # 1re page de texte biblique = 1re page avec une capitale de chapitre OU un
-    # numero de verset (livres a 1 chapitre : Phm, 2-3 Jn, Jude -> pas de capitale)
     first_bible = start
     for p in range(start, end + 1):
         if any(s['cat'] in ('chapnum', 'versenum') and re.fullmatch(r'\d{1,3}', s['text'].strip())
@@ -141,17 +173,17 @@ def extract_book(doc, start, end):
             first_bible = p
             break
 
-    neg = []        # evenements NEG : chap / head / verse / text
-    intro = []      # (H|P, texte) pour l'intro JMA
-    notes = []      # ('ref'|'note', texte) commentaire JMA
-    apparatus = []  # plan + tableaux (JMA)
+    neg = []
+    intro = []
+    notes = []
+    apparatus = []
 
     for p in range(start, end + 1):
         spans = page_spans(doc[p])
         if not spans:
             continue
 
-        if p < first_bible:                       # ---- page d'intro ----
+        if p < first_bible:
             for col in (0, 1):
                 for vl in vlines([s for s in spans if s['col'] == col and s['cat'] != 'other']):
                     txt = ''.join(z['text'] for z in vl)
@@ -162,10 +194,9 @@ def extract_book(doc, start, end):
                     intro.append(('H' if is_head else ('A' if is_app else 'P'), txt))
             continue
 
-        for col in (0, 1):                        # ---- page texte + commentaire ----
+        for col in (0, 1):
             colspans = [s for s in spans if s['col'] == col]
 
-            # texte biblique : bible / chapnum / header / versenum
             bible = [s for s in colspans if s['cat'] in ('bible', 'chapnum', 'header', 'versenum')]
             for vl in vlines(bible):
                 cats = {z['cat'] for z in vl}
@@ -191,18 +222,15 @@ def extract_book(doc, start, end):
                 if buf.strip():
                     neg.append({'t': 'text', 'text': buf})
 
-            # commentaire MacArthur : comment_ref (gras) + commentary (corps)
             comm = [s for s in colspans if s['cat'] in ('comment_ref', 'commentary')]
             for vl in vlines(comm):
                 for z in vl:
                     kind = 'ref' if z['cat'] == 'comment_ref' else 'note'
                     notes.append((kind, z['text']))
 
-            # plan / tableaux
             for vl in vlines([s for s in colspans if s['cat'] == 'apparatus']):
                 apparatus.append(''.join(z['text'] for z in vl))
 
-            # renvois marginaux (optionnel)
             if KEEP_XREF:
                 for vl in vlines([s for s in colspans if s['cat'] in ('xref', 'xref_key')]):
                     apparatus.append('RENVOI ' + ''.join(z['text'] for z in vl))
@@ -222,8 +250,8 @@ MARKER = re.compile(r'^(\d{1,2}\.|[A-Z]\.|[IVXLC]+\.)\s')
 
 def render_neg(name, neg):
     out = [f'# NEG - {name}', '',
-           '> Texte biblique - Nouvelle Edition de Geneve 1979.  '
-           'Source : *La Sainte Bible avec commentaires de John MacArthur* (Societe Biblique de Geneve).',
+           '> Texte biblique - Nouvelle Édition de Genève 1979.  '
+           'Source : *La Sainte Bible avec commentaires de John MacArthur* (Société Biblique de Genève).',
            '']
     verse = None
     buf = ''
@@ -262,7 +290,7 @@ def render_neg(name, neg):
             verse = '1'
             buf = ''
         elif ev['t'] == 'verse':
-            if ev['n'] != verse:        # numero repete (verset coupe par une colonne/page) -> fusionner
+            if ev['n'] != verse:
                 flush_verse()
                 verse = ev['n']
         elif ev['t'] == 'text':
@@ -275,8 +303,8 @@ def render_neg(name, neg):
 
 def render_jma(name, intro, notes, apparatus):
     out = [f'# JMA - {name}', '',
-           '> Notes d\'etude de *La Sainte Bible avec commentaires de John MacArthur* '
-           '(Societe Biblique de Geneve), texte NEG 1979.', '', '## Introduction', '']
+           '> Notes d\'étude de *La Sainte Bible avec commentaires de John MacArthur* '
+           '(Société Biblique de Genève), texte NEG 1979.', '', '## Introduction', '']
 
     def finish(parts):
         return re.sub(r'[ \t]+', ' ', clean(smart_reduce(parts))).strip()
@@ -299,7 +327,6 @@ def render_jma(name, intro, notes, apparatus):
     out.append('')
     out.append('## Notes verset par verset')
     out.append('')
-    # assembler les notes : chaque amorce 'ref' demarre un paragraphe
     cur_ref = ''
     cur_body = ''
     blocks = []
@@ -313,7 +340,7 @@ def render_jma(name, intro, notes, apparatus):
     prev = None
     for kind, txt in notes:
         if kind == 'ref':
-            if prev == 'note':       # nouvelle note
+            if prev == 'note':
                 push()
                 cur_ref, cur_body = '', ''
             cur_ref = smart_join(cur_ref, txt)
@@ -327,40 +354,50 @@ def render_jma(name, intro, notes, apparatus):
 
 def smart_reduce(lines):
     acc = ''
-    for l in lines:
-        acc = smart_join(acc, l)
+    for line in lines:
+        acc = smart_join(acc, line)
     return acc
 
 
-def main():
-    doc = fitz.open(PDF)
+def _build_parser():
+    p = argparse.ArgumentParser(description='Extrait le Nouveau Testament depuis NEG - MacArthur.pdf.')
+    p.add_argument('--debug', type=int, metavar='PAGE', help='Affiche les spans classés d\'une page PDF.')
+    p.add_argument('book', nargs='?', help='Numéro (40..66) ou nom du livre à extraire (défaut : tout le NT).')
+    return p
 
-    if len(sys.argv) > 1 and sys.argv[1] == '--debug':
-        p = int(sys.argv[2])
-        for s in sorted(page_spans(doc[p]), key=lambda z: (z['col'], round(z['y0']), z['x0'])):
-            print(f"col{s['col']} y={s['y0']:5.0f} x={s['x0']:4.0f} sz={s['size']:4.1f} "
-                  f"{s['cat']:11s}| {clean(s['text'])[:52]}")
-        return
 
-    targets = BOOKS
-    if len(sys.argv) > 1:
-        want = sys.argv[1]
-        targets = [b for b in BOOKS if b[1] == want or str(b[0]) == want]
+def main(argv=None):
+    sys.stdout.reconfigure(encoding='utf-8')
+    args = _build_parser().parse_args(argv)
+    pdf_path = require_pdf_path()
+    sources_root = _common.sources_dir()
 
-    for num, name, start in targets:
-        idx = next(k for k, b in enumerate(BOOKS) if b[0] == num)
-        end = (BOOKS[idx + 1][2] - 1) if idx + 1 < len(BOOKS) else BACK_MATTER - 1
-        neg, intro, notes, apparatus = extract_book(doc, start, end)
-        d = os.path.join(SOURCES, f'{num} - {name}')
-        os.makedirs(d, exist_ok=True)
-        with open(os.path.join(d, f'NEG - {name}.md'), 'w', encoding='utf-8') as f:
-            f.write(render_neg(name, neg))
-        with open(os.path.join(d, f'JMA - {name}.md'), 'w', encoding='utf-8') as f:
-            f.write(render_jma(name, intro, notes, apparatus))
-        nverse = sum(1 for e in neg if e['t'] == 'verse')
-        print(f'{num} - {name}: p.{start}-{end} | {nverse} versets, '
-              f'{len(notes)} frag. notes, {len(intro)} l. intro, {len(apparatus)} l. plan')
+    with pymupdf.open(pdf_path) as doc:
+        if args.debug is not None:
+            for s in sorted(page_spans(doc[args.debug]), key=lambda z: (z['col'], round(z['y0']), z['x0'])):
+                print(f"col{s['col']} y={s['y0']:5.0f} x={s['x0']:4.0f} sz={s['size']:4.1f} "
+                      f"{s['cat']:11s}| {clean(s['text'])[:52]}")
+            return 0
+
+        targets = BOOKS
+        if args.book:
+            targets = [b for b in BOOKS if b[1] == args.book or str(b[0]) == args.book]
+            if not targets:
+                print(f'Erreur : livre introuvable : {args.book!r}', file=sys.stderr)
+                return 2
+
+        for num, name, start in targets:
+            idx = next(k for k, b in enumerate(BOOKS) if b[0] == num)
+            end = (BOOKS[idx + 1][2] - 1) if idx + 1 < len(BOOKS) else BACK_MATTER - 1
+            neg, intro, notes, apparatus = extract_book(doc, start, end)
+            d = os.path.join(sources_root, f'{num} - {name}')
+            _common.atomic_write_text(os.path.join(d, f'NEG - {name}.md'), render_neg(name, neg))
+            _common.atomic_write_text(os.path.join(d, f'JMA - {name}.md'), render_jma(name, intro, notes, apparatus))
+            nverse = sum(1 for e in neg if e['t'] == 'verse')
+            print(f'{num} - {name}: p.{start}-{end} | {nverse} versets, '
+                  f'{len(notes)} frag. notes, {len(intro)} l. intro, {len(apparatus)} l. plan')
+    return 0
 
 
 if __name__ == '__main__':
-    main()
+    sys.exit(main())

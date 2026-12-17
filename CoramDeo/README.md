@@ -212,9 +212,9 @@ L'épître de **Jacques** (12 péricopes plus site de présentation) est le **ga
 
 Chaque dossier de livre (`NN - <Livre>/`) contient :
 
-- **`00 - Introduction/`** : le **plan de série** (`Serie.md` / `.pdf`), la **recherche globale**
-  (`Recherche.md` / `.pdf`), la **page d'accueil** (`index.html`) et les logos (`LogoEBC.avif`,
-  `LogoScriptura.webp`).
+- **`00 - Introduction/`** : le **plan de série** (`Serie.json` / `.md` / `.pdf`), la **recherche globale**
+  (`Recherche.md` / `.pdf`) et la **page d'accueil** (`index.html`). Les logos sont centralisés à la racine
+  de `CoramDeo/` (`LogoEBC.avif`, `LogoScriptura.webp`).
 - **`NN - <titre> (Réf c.v-v)/`** : un dossier par semaine de prédication (péricope), contenant la
   page web `index.html` et la recherche exégétique (`Recherche-MacArthur-<Livre>-<c>-<v>-<v>.md` plus
   son `.pdf` : dans le nom de fichier, la référence s'écrit tout en traits d'union,
@@ -314,12 +314,33 @@ Python standard, plus `reportlab` pour les PDF.
   (`python tools/regen.py [--only-md] [dossier ...]`) et pose la ligne de déclaration du pied
   (`--footers`), avec l'état de vérification lu dans [`tools/couverture.json`](tools/couverture.json).
 - **[`tools/modernize.py`](tools/modernize.py)** et **[`tools/nav.py`](tools/nav.py)** : migration
-  et déploiement idempotents de la coquille MWG, des barres de navigation, de la table des matières
-  et des dialogues sur les 924 pages publiées et les 2 gabarits (`--check` vérifie sans modifier).
-- **[`tools/check.py`](tools/check.py)** : liens internes, structure des pages et des recherches,
-  noms accessibles, ligatures, empreinte des dérivés, déclaration, niveau de source, codes de sermon,
-  sections interdites des séries, comptes du README. À lancer localement avant une poussée, avec
-  `python tools/pages.py --selftest` (aucune intégration continue).
+  et déploiement idempotents de la coquille MWG, des barres de navigation, de la table des matières,
+  des dialogues et de la mention de licence sur les 924 pages `index.html`, `Puritains.html` et les
+  2 gabarits (`--check` vérifie sans modifier).
+- **[`tools/sources.py`](tools/sources.py)**, **[`tools/series.py`](tools/series.py)** et
+  **[`tools/attributions.py`](tools/attributions.py)** : index GTY (`tools/gty-index.json`),
+  génération des plans de série et dossiers d'attribution.
+- **[`tools/check.py`](tools/check.py)** : porte complète (liens et casse sensible sous Windows,
+  ancres `#fragment`, structure HTML/accessibilité/`<main>` nu/hiérarchie `h1..h6`, dimensions
+  réelles des images, ligatures, tirets cadratins sur tout `CoramDeo/`, empreintes `.md`/`.pdf`
+  incluant les 30 recherches globales et `00 - Avant-propos/`, validation structurelle PDF réelle,
+  concordance `Serie.json` ↔ disque, zéro `# noqa`, comptes du README).
+- **[`tools/tests/test_coramdeo.py`](tools/tests/test_coramdeo.py)** : suite `pytest` de non-régression
+  (mutations `PROTO-04`, échappement XML ReportLab, déterminisme SHA-256, CLI `argparse`,
+  `extract_nt.clean()`, garde `CORAMDEO_SOURCES`, parseur `pages.py`).
+
+Commandes de vérification à lancer depuis `CoramDeo/` :
+
+```powershell
+python -B tools/pages.py --selftest
+python -B tools/sources.py --selftest
+python -B .claude/skills/sermon-research/assets/generate-pdf.py --selftest
+python -B .claude/skills/sermon-series/assets/generate-pdf.py --selftest
+python -B tools/check.py --strict
+python -B tools/modernize.py --check
+python -B tools/nav.py --check
+python -B -m pytest tools/tests/test_coramdeo.py
+```
 
 ---
 
@@ -327,10 +348,12 @@ Python standard, plus `reportlab` pour les PDF.
 
 ```
 .
-├── README.md, LICENSE
-├── LogoEBC.avif, LogoScriptura.webp          Logos de l'Église et de la Faculté de Théologie Scriptura
+├── README.md, LICENSE, .gitattributes, .gitignore
+├── LogoEBC.avif, LogoScriptura.webp          Logos partagés (Église et Faculté de Théologie Scriptura)
+├── indexPanorama.jpeg                        Bannière panoramique (repli JPEG de la page d'accueil)
 ├── Coram Deo.pdf                             Ressource d'accompagnement pastoral (affiche, 1 p.)
-├── tools/                                    Extraction, régénération, contrôle
+├── assets/                                   Feuille coramdeo.css et script coramdeo.js (MWG)
+├── tools/                                    Paquet d'extraction, régénération, contrôle et tests/
 ├── .claude/skills/                           Gabarits sermon-research et sermon-series
 │
 ├── 1 - Vision/                               Doctrine : ce que nous croyons
@@ -350,20 +373,19 @@ Python standard, plus `reportlab` pour les PDF.
     │   ├── Confession de foi-EBC.pdf         Confession de foi de l'Église (rév. 2016)
     │   ├── PrecisDicipulat.md / .pdf         Précis du discipulat chrétien
     │   ├── PlanEvangélisation.md / .pdf      Essai sur The Master Plan of Evangelism (Coleman)
-    │   ├── Puritains/Puritains.html / .md / .pdf   Programme académique d'études puritaines (2e/3e cycle)
+    │   ├── Puritains/                        Puritains.html / .md / .pdf + puritains.{css,js}
     │   └── extract_nt.py, extract_at.py, md-to-pdf.py
     │
     ├── 01 - Genèse/                          AT : Genèse 1 à 11 (série complète)
     ├── 19 - Psaume 19/  19 - Psaume 119/     AT : séries de Psaumes
     └── 40 - Matthieu/ … 66 - Apocalypse/     NT : les 27 livres (complets)
-        ├── 00 - Introduction/                Série, recherche globale, page d'accueil, logos
+        ├── 00 - Introduction/                Serie.json / .md / .pdf, Recherche.md / .pdf, index.html
         └── NN - <titre> (Réf c.v-v)/         Un dossier par péricope (index.html + .md + .pdf)
 ```
 
-Les artefacts d'outillage local (p. ex. `ruvector.db`), le cache Python, la configuration locale
-`.claude/`, les sources protégées et les fichiers temporaires sont exclus du dépôt via
-`.gitignore` ; `.gitattributes` force le traitement binaire des `.pdf`, que Git corromprait sinon en
-injectant des CRLF.
+Les artefacts d'outillage local (p. ex. `ruvector.db`), le cache Python, les sources protégées et
+les fichiers temporaires sont exclus du dépôt via `.gitignore` ; `.gitattributes` épingle les fins de
+ligne `eol=lf` pour les fichiers texte et force le traitement binaire des `.pdf` et images.
 
 ---
 
@@ -373,10 +395,12 @@ injectant des CRLF.
   [Creative Commons Attribution, Pas d'utilisation commerciale, Pas de modification 4.0 International
   (CC BY-NC-ND 4.0)](https://creativecommons.org/licenses/by-nc-nd/4.0/deed.fr), © 2026 André-Guy
   Bruneau.
-- **Code** (`tools/`, `.claude/`, fichiers `*.py`) : licence MIT, texte dans [`LICENSE`](LICENSE).
+- **Code** (`assets/`, `tools/`, `.claude/`, fichiers `*.py`, `*.css`, `*.js`) : licence MIT, texte
+  dans [`LICENSE`](LICENSE).
 - **Exclus** : la confession de foi et les logos appartiennent à leurs titulaires (Église Baptiste
-  de Charlesbourg, Faculté de Théologie Scriptura) ; les citations bibliques (NEG 1979) restent
-  sous le droit de leur éditeur.
+  de Charlesbourg, Faculté de Théologie Scriptura) ; les citations bibliques (NEG 1979) ainsi que
+  les citations et traductions de John MacArthur (sermons Grace to You, *La Bible d'étude MacArthur*,
+  *Théologie systématique*) restent sous le droit de leurs éditeurs.
 
 **Réserve.** Les pages condensent et paraphrasent des ouvrages protégés (*La Bible d'étude
 MacArthur*, *Théologie systématique*). La licence CC ne vaut que pour l'apport propre de l'auteur

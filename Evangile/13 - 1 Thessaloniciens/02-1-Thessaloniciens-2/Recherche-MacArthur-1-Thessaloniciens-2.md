@@ -10,13 +10,45 @@
 
 ## Contexte du passage
 
+> « Vous savez vous-mêmes, frères, que notre arrivée chez vous n’a pas été sans résultat. » (1 Thessaloniciens 2.1, NEG)
+
+> « Après avoir souffert et reçu des outrages à Philippes, comme vous le savez, nous avons pris de l’assurance en notre Dieu, pour vous annoncer l’Evangile de Dieu, au milieu de bien des combats. » (1 Thessaloniciens 2.2, NEG)
+
+> « Car notre prédication ne repose ni sur l’erreur, ni sur des motifs impurs, ni sur la fraude; » (1 Thessaloniciens 2.3, NEG)
+
 > « mais, puisque Dieu nous a jugés dignes de nous confier l’Evangile, nous parlons, non comme pour plaire à des hommes, mais pour plaire à Dieu qui sonde nos cœurs. » (1 Thessaloniciens 2.4, NEG)
 
-> « mais nous avons été pleins de douceur au milieu de vous. De même qu’une nourrice prend un tendre soin de ses enfants, nous aurions voulu, dans notre vive affection pour vous, non seulement vous donner l’Evangile de Dieu, mais encore notre propre vie, tant vous nous étiez devenus chers. » (1 Thessaloniciens 2.7-8, NEG)
+> « Jamais, en effet, nous n’avons usé de paroles flatteuses, comme vous le savez; jamais nous n’avons eu la cupidité pour mobile, Dieu en est témoin. » (1 Thessaloniciens 2.5, NEG)
 
-> « Vous savez aussi que nous avons été pour chacun de vous ce qu’un père est pour ses enfants, vous exhortant, vous consolant, vous conjurant de marcher d’une manière digne de Dieu, qui vous appelle à son royaume et à sa gloire. » (1 Thessaloniciens 2.11-12, NEG)
+> « Nous n’avons point cherché la gloire qui vient des hommes, ni de vous ni des autres; nous aurions pu nous imposer avec autorité comme apôtres de Christ, » (1 Thessaloniciens 2.6, NEG)
 
-> « Quelle est, en effet, notre espérance, ou notre joie, ou notre couronne de gloire? N’est-ce pas vous aussi, devant notre Seigneur Jésus, lors de son avènement? Oui, vous êtes notre gloire et notre joie. » (1 Thessaloniciens 2.19-20, NEG)
+> « mais nous avons été pleins de douceur au milieu de vous. De même qu’une nourrice prend un tendre soin de ses enfants, » (1 Thessaloniciens 2.7, NEG)
+
+> « nous aurions voulu, dans notre vive affection pour vous, non seulement vous donner l’Evangile de Dieu, mais encore notre propre vie, tant vous nous étiez devenus chers. » (1 Thessaloniciens 2.8, NEG)
+
+> « Vous vous rappelez, frères, notre travail et notre peine: nuit et jour à l’œuvre, pour n’être à la charge d’aucun de vous, nous vous avons prêché l’Evangile de Dieu. » (1 Thessaloniciens 2.9, NEG)
+
+> « Vous êtes témoins, et Dieu l’est aussi, que nous avons eu envers vous qui croyez une conduite sainte, juste et irréprochable. » (1 Thessaloniciens 2.10, NEG)
+
+> « Vous savez aussi que nous avons été pour chacun de vous ce qu’un père est pour ses enfants, » (1 Thessaloniciens 2.11, NEG)
+
+> « vous exhortant, vous consolant, vous conjurant de marcher d’une manière digne de Dieu, qui vous appelle à son royaume et à sa gloire. » (1 Thessaloniciens 2.12, NEG)
+
+> « C’est pourquoi nous rendons continuellement grâces à Dieu de ce qu’en recevant la parole de Dieu, que nous vous avons fait entendre, vous l’avez reçue, non comme la parole des hommes, mais, ainsi qu’elle l’est véritablement, comme la parole de Dieu, qui agit en vous qui croyez. » (1 Thessaloniciens 2.13, NEG)
+
+> « Car vous, frères, vous êtes devenus les imitateurs des Eglises de Dieu qui sont en Jésus-Christ dans la Judée, parce que vous aussi, vous avez souffert de la part de vos propres compatriotes les mêmes maux qu’elles ont soufferts de la part des Juifs, » (1 Thessaloniciens 2.14, NEG)
+
+> « qui ont fait mourir le Seigneur Jésus et les prophètes, qui nous ont persécutés, qui ne plaisent point à Dieu, et qui sont ennemis de tous les hommes, » (1 Thessaloniciens 2.15, NEG)
+
+> « nous empêchant de parler aux païens pour qu’ils soient sauvés, en sorte qu’ils ne cessent de mettre le comble à leurs péchés. Mais la colère a fini par les atteindre. » (1 Thessaloniciens 2.16, NEG)
+
+> « Pour nous, frères, après avoir été quelque temps séparés de vous, de corps mais non de cœur, nous avons eu d’autant plus ardemment le vif désir de vous voir. » (1 Thessaloniciens 2.17, NEG)
+
+> « Aussi voulions-nous aller vers vous, du moins moi Paul, une et même deux fois; mais Satan nous en a empêchés. » (1 Thessaloniciens 2.18, NEG)
+
+> « Quelle est, en effet, notre espérance, ou notre joie, ou notre couronne de gloire? N’est-ce pas vous aussi, devant notre Seigneur Jésus, lors de son avènement? » (1 Thessaloniciens 2.19, NEG)
+
+> « Oui, vous êtes notre gloire et notre joie. » (1 Thessaloniciens 2.20, NEG)
 
 Après l'action de grâces du chapitre 1 qui célébrait les dix marques de l'élection de l'assemblée (1.1-10), le chapitre 2 adopte le genre de l'apologie pastorale et de l'action de grâces au sein de l'épître. Paul y défend l'intégrité de son ministère à Thessalonique (2.1-12), remercie une seconde fois Dieu pour la réception de la Parole par les croyants en les opposant à l'endurcissement des Juifs incrédules (2.13-16), puis explique pourquoi il n'a pas encore pu revenir les voir malgré son ardent désir (2.17-20).
 

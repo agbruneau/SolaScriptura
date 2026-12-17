@@ -104,7 +104,7 @@ Exposition intégrale et suivie des onze versets d'Apocalypse 10 dans un seul se
 
 | Code | Sermon | Passage |
 |---|---|---|
-| 66-35 | [When God Breaks His Silence](https://www.gty.org/sermons/66-35/when-god-breaks-his-silence) | Ap 10.1-11 |
+| 66-35 | [When God Breaks His Silence](https://www.gty.org/sermons/66-35) | Ap 10.1-11 |
 
 La question centrale d'Apocalypse 10 répond au cri millénaire des saints : « Jusques à quand, Seigneur? » Quand Dieu brisera-t-il son silence apparent face au triomphe du mal? MacArthur montre que cet interlude entre la sixième et la septième trompette rassure les croyants au cœur de la Grande Tribulation en proclamant la fin imminente de tout délai et en renouvelant l'appel prophétique à annoncer toute la vérité, à la fois douce et amère (66-35).
 
